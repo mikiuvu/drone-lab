@@ -263,6 +263,9 @@ void testInputPathEquivalence() {
   checkInputEquivalence(20, 10, 16, 8);
   // 缩放并 padding。
   checkInputEquivalence(20, 10, 16, 10);
+  // 居中取整后 pad 为 0，但仍有 1 像素右/下 padding：必须补 124 而不是保留旧内容。
+  checkInputEquivalence(64, 48, 64, 49);
+  checkInputEquivalence(48, 64, 49, 64);
 }
 
 void testDecodeConfidenceAndRestore() {

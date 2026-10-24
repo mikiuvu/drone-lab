@@ -74,7 +74,8 @@ bool writeLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
   const bool unscaled =
       box.resized_width == image.width && box.resized_height == image.height;
   if (unscaled) {
-    if (box.pad_x != 0 || box.pad_y != 0)
+    // 复制区未覆盖整个输出时都要先填 124；居中取整后 pad 可能为 0，但右/下仍余 1 像素。
+    if (box.resized_width != box.input_width || box.resized_height != box.input_height)
       std::fill(out->begin(), out->end(), Traits::Fill());
     for (int y = 0; y < box.resized_height; ++y) {
       const uint8_t *source_row = image.rgb + static_cast<size_t>(y) * image.width * 3;
