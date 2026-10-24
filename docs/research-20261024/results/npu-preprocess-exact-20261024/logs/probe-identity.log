@@ -1,0 +1,36 @@
+{
+  "domain": "k = 0..255",
+  "mask_relu_equals_k_eq_255": true,
+  "identity_mismatch": [
+    255
+  ],
+  "identity_special_case": [
+    255
+  ],
+  "chain_mismatch": [],
+  "standard_preprocess_mismatch_count": 254,
+  "standard_preprocess_mismatch_head": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "bit_patterns": {
+    "0": "0x0000",
+    "1": "0x3B80",
+    "127": "0x3EFE",
+    "254": "0x3F7E",
+    "255": "0x3F80"
+  },
+  "negative_zero_count": 0,
+  "bf16_scale_1over255": 0.003936767578125,
+  "bf16_scale_1over255_bits": "0x3B81"
+}
+identity_holds_for_0_254_with_255_special_case: True
+

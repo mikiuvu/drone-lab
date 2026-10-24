@@ -1,0 +1,321 @@
+{
+  "stage": "npu-preprocess-exact-20261024",
+  "scope": "CV181x BF16 预处理融合可行性：主机侧生成/编译/对比，不连板",
+  "toolchain": {
+    "tpu_mlir_version": "v1.30.2-gecc9dd6-20260831",
+    "tpu_mlir_upstream_commit": "ecc9dd6c32e79517807610c51a9bbfdd66c41029",
+    "python_venv": "/home/devcontainers/tpumlir-venv",
+    "runtime": "pyruntime_cvi x86 cmodel, version 1.4.0, platform cv181x",
+    "deploy_flags": {
+      "variants_1_2_3": "--chip cv181x --quantize BF16",
+      "variant_4": "--chip cv181x --quantize BF16 --fuse_preprocess --customization_format RGB_PLANAR"
+    }
+  },
+  "inputs": {
+    "upstream_onnx": {
+      "path": "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e",
+      "bytes": 6429469
+    },
+    "validation_frames": [
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_000006_rgb.bin",
+        "sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+        "bytes": 921600
+      },
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_000300_rgb.bin",
+        "sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+        "bytes": 921600
+      },
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_000700_rgb.bin",
+        "sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+        "bytes": 921600
+      },
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_001100_rgb.bin",
+        "sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+        "bytes": 921600
+      },
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_001400_rgb.bin",
+        "sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+        "bytes": 921600
+      },
+      {
+        "path": "build/npu-handoff/tpumlir-opt-20261024/validation/frame_001600_rgb.bin",
+        "sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+        "bytes": 921600
+      }
+    ],
+    "input_tensor": "1x3x480x640，RGB，NCHW；帧文件为 HWC RGB8，共 921600 字节",
+    "compare_inputs": "6 个真实帧（HWC->NCHW）加 1 个 NCHW 全 256 值扫描"
+  },
+  "build_artifacts": [
+    {
+      "path": "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e",
+      "bytes": 6429469,
+      "role": "固定上游 ONNX（fp16 权重，输入 images FLOAT 1x3x480x640）"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir/infantry_v8n_cv181x_BF16.cvimodel",
+      "sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "bytes": 7675896,
+      "role": "基线：外部 f32 输入的 BF16 cvimodel"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "bytes": 7664408,
+      "role": "现 CPU 侧契约：外部 bf16 输入（trunc(fp32(k/255)) 高 16 位）"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/infantry_v8n_uint8in.onnx",
+      "sha256": "0688ff387fbeaaa7ab5704808e0b4395dcc8df5fd3ba0ba038c7925b2bcbdc69",
+      "bytes": 6430023,
+      "role": "变体 1 输入 ONNX：Cast/Equal(255)/Cast/Add/Mul(2^-8)"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/infantry_v8n_uint8in.mlir",
+      "sha256": "0c53a80b47ad1c257956f58a820488c2148433b50dca568a39a5d4bbcb31d93c",
+      "bytes": 73771,
+      "role": "变体 1 顶层 MLIR：CompareConst(Equal,255) 链"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_uint8in_relu.onnx",
+      "sha256": "98f26e63994542cef815517f16009a96afef82e6cfb37728992edbd594760071",
+      "bytes": 6429999,
+      "role": "变体 2/3 输入 ONNX：Cast/Sub(254)/Relu/Add/Mul(2^-8)"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_uint8in_relu.mlir",
+      "sha256": "c531736602e9149edb850cb4d4b23e9b4e2d3c73c6c9744e50618213789181a8",
+      "bytes": 73794,
+      "role": "变体 2/3 顶层 MLIR：AddConst(-254, relu)/Add/MulConst(2^-8)"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_cv181x_BF16_uint8in_relu.cvimodel",
+      "sha256": "083a4558fe62b6cfba7a7ac187c2df0bc0b3312595efd70b073943260cd2337f",
+      "bytes": 7721192,
+      "role": "变体 2 产物：默认部署，外部输入 f32"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_cv181x_BF16_uint8in_relu_quantinput.cvimodel",
+      "sha256": "43679b978a199d1e9a599fc5faa9a723efd467726f489cecf4226a58844bc481",
+      "bytes": 7709712,
+      "role": "变体 3 产物：--quant_input，外部输入 bf16"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/infantry_v8n_relu_fusedid.mlir",
+      "sha256": "1a3c511e3744d0abd82e8d810455022e467a33d9f1f1af89dd93f6efebf80432",
+      "bytes": 73794,
+      "role": "变体 4 顶层 MLIR：恒等前处理（mean 0、scale 1）"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/infantry_v8n_cv181x_BF16_relu_fusedid.cvimodel",
+      "sha256": "b39d6e0a6891e60aa5c386382b4ec1151a0ae293c84a234553659104cd4fd57d",
+      "bytes": 7735016,
+      "role": "变体 4 产物：--fuse_preprocess --customization_format RGB_PLANAR，外部输入 ui8"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/infantry_v8n_cv181x_BF16_relu_fusedid/final.mlir",
+      "sha256": "878ad9cc9da776f0ddbd4b44787481d7b1c42d27bd235da6005314acdc6f85b4",
+      "bytes": 384687,
+      "role": "变体 4 lowering 后 MLIR"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_cv181x_BF16_uint8in_relu/final.mlir",
+      "sha256": "bfba534cb8e3b8149d6b96dd70703c6e191b270336dd3ef0ef06259fdcf8eda8",
+      "bytes": 378296,
+      "role": "变体 2 lowering 后 MLIR"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/infantry_v8n_cv181x_BF16_uint8in_relu_quantinput/final.mlir",
+      "sha256": "28487c4059cf5324ef932cd67a15e3d724c0fe9f5db9252a920e8119b2a45bb4",
+      "bytes": 378074,
+      "role": "变体 3 lowering 后 MLIR"
+    }
+  ],
+  "archive_files": [
+    {
+      "path": "logs/build-onnx-relu.log",
+      "sha256": "d13444caa58934a1aa0577e545d25b155924236bc19953ad784573f9c3a987e2",
+      "bytes": 857
+    },
+    {
+      "path": "logs/compare-nchw-control.log",
+      "sha256": "9d3ceec1a25a73ba2c5323caf11c6a13b3f8a8e61261e80d2587c36f7901f529",
+      "bytes": 2675
+    },
+    {
+      "path": "logs/compare-nchw.log",
+      "sha256": "56f7a256b72ce67cdf3bcba585e38a5e57d622b5861d7624e4f5829643b69edf",
+      "bytes": 1676
+    },
+    {
+      "path": "logs/deploy-equal255-default.log",
+      "sha256": "2b69e77619b00a7dc70c367c0872b25344bfb01d8982a5b4da2f6fd799a27dde",
+      "bytes": 5237
+    },
+    {
+      "path": "logs/deploy-equal255-quantinput.log",
+      "sha256": "cd5ac1e8e7e81bd9c0b7ac1cdb356d448242e7214a4454e34659f682901cbfc2",
+      "bytes": 5237
+    },
+    {
+      "path": "logs/deploy-relu-default.log",
+      "sha256": "b9abe90b1da5016ca4506ac50f5b7a977d89f1fb88f73bbd20f1ebd39c1e7ebe",
+      "bytes": 24835
+    },
+    {
+      "path": "logs/deploy-relu-fusedid.log",
+      "sha256": "f5c20ab4d0e082dc6a5d3c52211bfd3a0cafaf01c0af34390a1834d66627f099",
+      "bytes": 24734
+    },
+    {
+      "path": "logs/deploy-relu-quantinput.log",
+      "sha256": "84d598336cba59ded7128f70af30d34adcad7d8af8e809cd8495c705a8e58c51",
+      "bytes": 24802
+    },
+    {
+      "path": "logs/probe-compare-verdict.log",
+      "sha256": "41ec9ef4845fa4e357d09ae9cefaf69626c7f38293a7a926ba9516a58e186d41",
+      "bytes": 694
+    },
+    {
+      "path": "logs/probe-identity.log",
+      "sha256": "caa3737518e040df5ae88a4c04bc3f2cff8fb06237ac7855902963be69ae38b2",
+      "bytes": 658
+    },
+    {
+      "path": "logs/probe-io-dtypes.log",
+      "sha256": "0ace195390c3e0c2d0ede328aec6bbe024296ef0439d08f93d5361eac37a1d00",
+      "bytes": 2116
+    },
+    {
+      "path": "logs/transform-equal255.log",
+      "sha256": "f93968f50e1da624f1d283bce0754f2a4b63da6e388eeebd810f6a2d392cf054",
+      "bytes": 2040
+    },
+    {
+      "path": "logs/transform-relu-fusedid.log",
+      "sha256": "a573df07524d400c5527d433dafbd26fe243e7c88ea062a092e2b981cbc98d2c",
+      "bytes": 2070
+    },
+    {
+      "path": "logs/transform-relu.log",
+      "sha256": "dc840aa70ffd1eca7ba7e58db532704dc81407604ba3f1f336b33659c2f93a68",
+      "bytes": 2070
+    },
+    {
+      "path": "mlir/equal255.mlir.txt",
+      "sha256": "559426484b88d7ac20936b0aa7539ee1cf9e687283f9fecf82b9e3efd54e6728",
+      "bytes": 2058
+    },
+    {
+      "path": "mlir/relu-default.mlir.txt",
+      "sha256": "9e35a08243c81de547fc2a43cb0e8d8ea021ab5801d86d370b7c4b0e78b27ff4",
+      "bytes": 5502
+    },
+    {
+      "path": "mlir/relu-fused-identity.mlir.txt",
+      "sha256": "91cbfcaab0fa8afefb0e741de216ffd33ead46782d04d35329882aabde9bb46f",
+      "bytes": 5832
+    },
+    {
+      "path": "mlir/relu-quantinput.mlir.txt",
+      "sha256": "051aa4ad6229ed574800dceb839999ca6ed2ea93a7a617982a6daf5c57e9701a",
+      "bytes": 5612
+    },
+    {
+      "path": "reports/compare-report-nchw.json",
+      "sha256": "a6dedaabd00ea76a98cc00d67be63ab900c821d0fd97ac1f1c55531559d93198",
+      "bytes": 4922
+    },
+    {
+      "path": "reports/control-reference-harness.json",
+      "sha256": "f9b320ccf1c1d4f300d4b34bbf6cdb7d883c5694cd90666d5b3a21e939d60140",
+      "bytes": 7120
+    },
+    {
+      "path": "reports/diagnose-tensors-nchw.json",
+      "sha256": "f001c0ebad98efda45ea7587d9d2958fbaff0c90d5e7b001c63df6c72595882b",
+      "bytes": 3147
+    },
+    {
+      "path": "scripts/compare_outputs_nchw.py",
+      "sha256": "e13bebdb0e4fbec2b823a8f404246dad8543b712c6887478f60d70aa3a964e53",
+      "bytes": 7106
+    },
+    {
+      "path": "scripts/diagnose_tensors_nchw.py",
+      "sha256": "c020cb3f287ddaba6a3e82649ca1ac3f8f16fe084b293e3fafe42283d0a1d48c",
+      "bytes": 3475
+    },
+    {
+      "path": "scripts/extract_mlir_excerpts.py",
+      "sha256": "63f3b83f6ce1d5aee8076f01a682ac37dba33da4a7d9cff0a1338d094b79e897",
+      "bytes": 4534
+    },
+    {
+      "path": "scripts/inspect_onnx.py",
+      "sha256": "89200e8e714efe998169389bca9e7e665343a835c78bba9a0e8df40e14b01574",
+      "bytes": 1525
+    },
+    {
+      "path": "scripts/make_manifest.py",
+      "sha256": "8ce1d7e0e28ee5096151ab47df549154adaed11fb654972e04512c3bdbf2cf78",
+      "bytes": 6422
+    },
+    {
+      "path": "scripts/make_uint8in_onnx.py",
+      "sha256": "0809ab1e088643f8b86d915d89b4987ba1d8cd846d9970f0a4a371155dfbb751",
+      "bytes": 4374
+    },
+    {
+      "path": "scripts/make_uint8in_relu_onnx.py",
+      "sha256": "0fe87d962854abd79aeeeb36c73cfa61cd944f995f8badf2ef25e7aa775c8791",
+      "bytes": 4440
+    },
+    {
+      "path": "scripts/probe_compare_verdict.py",
+      "sha256": "6c5d33433f7799cfaf79219d02af669dab767653cc87ac4309c6d50f99680a96",
+      "bytes": 1721
+    },
+    {
+      "path": "scripts/probe_identity.py",
+      "sha256": "8ab5987d1073ba024465def7d1f372ab1084669b1b925592b629002a49377da9",
+      "bytes": 2722
+    },
+    {
+      "path": "scripts/probe_io_dtypes.py",
+      "sha256": "ea5d4ece07a5ba0827d666d4edca73ce023d5bc633ac6e1fc86ac5486645c31f",
+      "bytes": 1833
+    }
+  ],
+  "excluded": [
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/compare_outputs.py",
+      "sha256": "774215df802aaea373667f90c90467cc3bd8f60d1920e2dcaec25f748c79e2a5",
+      "bytes": 4348,
+      "role": "共享内存视图未快照的比较器，产生无效结论"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/compare-report.json",
+      "sha256": "02df50d9091834039c543b41e48818ffc6943b6806aa00cf3f6f75dd82cd082f",
+      "bytes": 27347,
+      "role": "由上述比较器生成，输出张量在另一次 forward 之后读取，不作为有效结果"
+    },
+    {
+      "path": "build/npu-preprocess-exact-20261024/relu/fused-identity/compare.log",
+      "sha256": "53b8992a9675c51be45b5c6d2d8ed20930b55ea917073c4548f7c6b10fa89e6c",
+      "bytes": 1495,
+      "role": "同上，保留在 build 内便于对照，不进入结论"
+    }
+  ],
+  "not_archived": [
+    "ONNX/npz/cvimodel 等二进制按 build 路径与上表 hash 取回，不进入归档"
+  ]
+}

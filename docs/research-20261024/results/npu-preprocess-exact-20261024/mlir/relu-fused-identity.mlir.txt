@@ -1,0 +1,45 @@
+# 顶层 MLIR: D:\Robomaster code\drone\build\npu-preprocess-exact-20261024\relu\fused-identity\infantry_v8n_relu_fusedid.mlir
+#loc = loc(unknown)
+module @infantry_v8n_relu_fusedid attributes {module.FLOPs = 6563055900 : i64, module.chip = "ALL", module.platform = "ONNX", module.state = "TOP_F32", module.top_run_mode = "STATIC", module.weight_file = "infantry_v8n_relu_fusedid_top_f32_ ...<truncated>
+  func.func @main(%arg0: tensor<1x3x480x640xf32> loc(unknown)) -> tensor<1x21x6300xf32> {
+    %0 = "top.None"() : () -> none loc(#loc)
+    %1 = "top.Input"(%arg0) {channel_format = "nchw", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format  ...<truncated>
+    %2 = "top.AddConst"(%1) {const_val = -2.540000e+02 : f64, do_relu = true, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc2)
+
+# 主函数签名
+  func.func @main(%arg0: tensor<1x3x480x640xf32> loc(unknown)) -> tensor<1x21x6300xf32> {
+
+# 预处理算子链（首个网络卷积之前）
+    %1 = "top.Input"(%arg0) {channel_format = "nchw", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format  ...<truncated>
+    %2 = "top.AddConst"(%1) {const_val = -2.540000e+02 : f64, do_relu = true, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc2)
+    %3 = "top.Add"(%1, %2) {do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>, tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc3)
+    %4 = "top.MulConst"(%3) {const_val = 3.906250e-03 : f64, do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc4)
+
+# 说明: --fuse_preprocess --customization_format RGB_PLANAR：外部输入为 ui8
+
+# lowering 后 MLIR: D:\Robomaster code\drone\build\npu-preprocess-exact-20261024\relu\fused-identity\infantry_v8n_cv181x_BF16_relu_fusedid\final.mlir
+#loc = loc(unknown)
+#loc1 = loc("images_raw")
+module @infantry_v8n_relu_fusedid attributes {module.FLOPs = 6563055900 : i64, module.addr_mode = "basic", module.asymmetric = false, module.chip = "cv181x", module.cores = 1 : i64, module.devices = 1 : i64, module.high_precision = false, m ...<truncated>
+  module @infantry_v8n_relu_fusedid attributes {module.coeff_addr = 1099511627776 : i64, module.coeff_size = 6362656 : i64, module.device_id = 0 : i64, module.neuron_size = 5529600 : i64, module.private_size = 0 : i64, module.step = 0 : i64 ...<truncated>
+    func.func @main(%arg0: tensor<1x3x480x640xui8> loc(unknown)) -> tensor<1x21x6300xf32, 4398046511104 : i64> {
+      %0 = "top.Input"(%arg0) {channel_format = "nchw", customization_format = "RGB_PLANAR", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "cent ...<truncated>
+
+# 主函数签名
+    func.func @main(%arg0: tensor<1x3x480x640xui8> loc(unknown)) -> tensor<1x21x6300xf32, 4398046511104 : i64> {
+
+# 前若干个 tpu 算子
+      %1 = call @subfunc_0(%0) : (tensor<1x3x480x640x!quant.uniform<u8:f32, 1.000000e+00>, 3298534883328 : i64>) -> tensor<1x21x6300xf32, 4398046511104 : i64> loc(#loc)
+      %0 = "top.None"() : () -> none loc(#loc)
+      %1 = "top.Weight"() {path = "tpu.Conv2D.weight"} : () -> tensor<1x3x1x1xbf16, 1099515008144 : i64> loc(#loc2)
+      %2 = "top.Weight"() {path = "tpu.Conv2D.bias"} : () -> tensor<2x3x1x1xui16, 1099514102160 : i64> loc(#loc3)
+      %3 = "tpu.Group"(%arg0) ({
+        %421 = "tpu.Load"(%arg0) {do_bcast = false, ginfo = #tpu.lg<out_addr = 24576, out_size = 5760, buffer_addr = 0, buffer_size = 0, eu_align = true, can_merge = false, in_hslice_offset = [], n_idx = [0], n_slice = [1], c_idx = [0], c_s ...<truncated>
+        %422 = "tpu.Load"(%1) {do_bcast = false, ginfo = #tpu.lg<out_addr = 11520, out_size = 16, buffer_addr = 0, buffer_size = 0, eu_align = true, can_merge = false, in_hslice_offset = [], n_idx = [0], n_slice = [1], c_idx = [0], c_slice  ...<truncated>
+        %423 = "tpu.Load"(%2) {do_bcast = false, ginfo = #tpu.lg<out_addr = 11536, out_size = 4, buffer_addr = 0, buffer_size = 0, eu_align = false, can_merge = false, in_hslice_offset = [], n_idx = [0], n_slice = [2], c_idx = [0], c_slice  ...<truncated>
+        %424 = "tpu.Cast"(%421) {ginfo = #tpu.lg<out_addr = 0, out_size = 11520, buffer_addr = 0, buffer_size = 0, eu_align = true, can_merge = false, in_hslice_offset = [], n_idx = [0], n_slice = [1], c_idx = [0], c_slice = [3], d_idx = [0 ...<truncated>
+        %425 = "tpu.Conv2D"(%424, %422, %423) {coeff_merged = false, do_relu = false, ginfo = #tpu.lg<out_addr = 12288, out_size = 11520, buffer_addr = 0, buffer_size = 0, eu_align = true, can_merge = false, in_hslice_offset = [], n_idx = [ ...<truncated>
+        %426 = "tpu.Store"(%425, %0) {ginfo = #tpu.lg<out_addr = 12288, out_size = 11520, buffer_addr = 0, buffer_size = 0, eu_align = true, can_merge = false, in_hslice_offset = [], n_idx = [0], n_slice = [1], c_idx = [0], c_slice = [3], d ...<truncated>
+        "tpu.Yield"(%426) : (tensor<1x3x480x640xbf16, 0 : i64>) -> () loc(#loc4)
+      %4 = "top.Weight"() {allow_split = [1], path = "tpu.Add.1"} : () -> tensor<1xbf16, 1099515007056 : i64> loc(#loc9)
+      %5 = "tpu.Add"(%3, %4) {const_val = -2.540000e+02 : f64, do_relu = true, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xbf16, 0 : i64>, tensor<1xbf16, 1099515007056 : i64>) -> tensor<1x3x480x640xbf16, 18432 ...<truncated>

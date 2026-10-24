@@ -1,0 +1,18 @@
+# 顶层 MLIR: D:\Robomaster code\drone\build\npu-preprocess-exact-20261024\infantry_v8n_uint8in.mlir
+#loc = loc(unknown)
+module @infantry_v8n_uint8in attributes {module.FLOPs = 6562134300 : i64, module.chip = "ALL", module.platform = "ONNX", module.state = "TOP_F32", module.top_run_mode = "STATIC", module.weight_file = "infantry_v8n_uint8in_top_f32_all_weight ...<truncated>
+  func.func @main(%arg0: tensor<1x3x480x640xf32> loc(unknown)) -> tensor<1x21x6300xf32> {
+    %0 = "top.None"() : () -> none loc(#loc)
+    %1 = "top.Input"(%arg0) {channel_format = "nchw", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format  ...<truncated>
+    %2 = "top.CompareConst"(%1) {const_val = 2.550000e+02 : f64, inversed = false, is_scalar = false, mode = "Equal"} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc2)
+
+# 主函数签名
+  func.func @main(%arg0: tensor<1x3x480x640xf32> loc(unknown)) -> tensor<1x21x6300xf32> {
+
+# 预处理算子链（首个网络卷积之前）
+    %1 = "top.Input"(%arg0) {channel_format = "nchw", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format  ...<truncated>
+    %2 = "top.CompareConst"(%1) {const_val = 2.550000e+02 : f64, inversed = false, is_scalar = false, mode = "Equal"} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc2)
+    %3 = "top.Add"(%1, %2) {do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>, tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc3)
+    %4 = "top.MulConst"(%3) {const_val = 3.906250e-03 : f64, do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc4)
+
+# 说明: model_deploy 退出 1（CompareConst.cpp:32 UNREACHABLE），未生成 lowering 后 MLIR

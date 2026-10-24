@@ -1,0 +1,128 @@
+{
+  "frame": "frame_000006_rgb.bin",
+  "new": "/mnt/d/Robomaster code/drone/build/npu-preprocess-exact-20261024/relu/fused-identity/infantry_v8n_cv181x_BF16_relu_fusedid.cvimodel",
+  "old": "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+  "tensors": [
+    {
+      "name": "/model.22/Concat_1_output_0_Concat",
+      "dtype": "uint16",
+      "size": 25200,
+      "bit_diff": 11121
+    },
+    {
+      "name": "/model.22/Reshape_10_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 50400,
+      "bit_diff": 9324
+    },
+    {
+      "name": "/model.22/Reshape_2_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 2400,
+      "bit_diff": 1187
+    },
+    {
+      "name": "/model.22/Reshape_3_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 19200,
+      "bit_diff": 9712
+    },
+    {
+      "name": "/model.22/Reshape_4_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 4800,
+      "bit_diff": 1295
+    },
+    {
+      "name": "/model.22/Reshape_5_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 1200,
+      "bit_diff": 114
+    },
+    {
+      "name": "/model.22/Reshape_6_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 43200,
+      "bit_diff": 23121
+    },
+    {
+      "name": "/model.22/Reshape_7_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 10800,
+      "bit_diff": 3408
+    },
+    {
+      "name": "/model.22/Reshape_8_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 2700,
+      "bit_diff": 458
+    },
+    {
+      "name": "/model.22/Reshape_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 38400,
+      "bit_diff": 29648
+    },
+    {
+      "name": "/model.22/Sigmoid_1_output_0_Sigmoid",
+      "dtype": "uint16",
+      "size": 56700,
+      "bit_diff": 23651
+    },
+    {
+      "name": "/model.22/Sigmoid_output_0_Sigmoid",
+      "dtype": "uint16",
+      "size": 25200,
+      "bit_diff": 9722
+    },
+    {
+      "name": "/model.22/Slice_output_0_Reshape",
+      "dtype": "uint16",
+      "size": 50400,
+      "bit_diff": 37930
+    },
+    {
+      "name": "/model.22/cv4.2/cv4.2.0/conv/Conv_output_0_Conv",
+      "dtype": "uint16",
+      "size": 9600,
+      "bit_diff": 4361
+    },
+    {
+      "name": "/model.22/cvarmor.2/cvarmor.2.0/act/Mul_output_0_Mul",
+      "dtype": "uint16",
+      "size": 19200,
+      "bit_diff": 5617
+    },
+    {
+      "name": "/model.22/cvarmor.2/cvarmor.2.0/conv/Conv_output_0_Conv",
+      "dtype": "uint16",
+      "size": 19200,
+      "bit_diff": 6708
+    },
+    {
+      "name": "/model.22/cvcolor.0/cvcolor.0.0/act/Mul_output_0_Mul",
+      "dtype": "uint16",
+      "size": 307200,
+      "bit_diff": 185613
+    },
+    {
+      "name": "/model.22/cvcolor.2/cvcolor.2.0/act/Mul_output_0_Mul",
+      "dtype": "uint16",
+      "size": 19200,
+      "bit_diff": 6315
+    },
+    {
+      "name": "graph_output_cast_0_Concat",
+      "dtype": "uint16",
+      "size": 132300,
+      "bit_diff": 42697
+    },
+    {
+      "name": "graph_output_cast_0_Concat_f32",
+      "dtype": "float32",
+      "size": 132300,
+      "bit_diff": 42697
+    }
+  ],
+  "preprocess_candidates": []
+}
