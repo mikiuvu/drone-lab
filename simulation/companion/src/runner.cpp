@@ -478,7 +478,7 @@ int main(int argc,char**argv){try{
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
   Udp observation(16000+o.vehicle),peers(17000+o.vehicle),mav(o.local);std::map<int,companion::PeerEstimate>peer_cache;
   Eigen::Vector2d reliable_odometry_xy(config.initial_pose.x_m,config.initial_pose.y_m);
-  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false,yaw_aligned=false;double yaw_offset=0;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0;
+  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false,yaw_aligned=false;double yaw_offset=0;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
   companion::ImuClockMapper imu_clock(o.imu_clock=="gazebo"?
       companion::ImuClockDomain::Gazebo:companion::ImuClockDomain::FirstArrival);
   companion::ImuAttitudeHistory attitude_history;
@@ -593,16 +593,24 @@ int main(int argc,char**argv){try{
             {"body_rate_frd_radps",{a.rollspeed,a.pitchspeed,a.yawspeed}}});
         const auto stamp=companion::attitudeBootTimeUs(a.time_boot_ms,
             latest_imu_boot_us?latest_imu_boot_us:attitude_history.latestTimeUs());
+        // PX4 启动阶段可能重置估计器航向，原始 yaw 的跳变不是真实角运动。补偿在写入姿态历史时
+        // 施加，IMU 曝光时刻的插值和外推因此始终落在连续的世界航向上；只有被历史接受的姿态才
+        // 更新补偿，乱序、重复和非有限姿态不参与。
         const double raw_yaw_jump=attitude_raw_initialized?
             companion::wrapAngle(a.yaw-last_attitude_raw_yaw):0.0;
-        if(attitude_raw_initialized&&std::abs(raw_yaw_jump)>.35){
-          yaw_offset=companion::wrapAngle(yaw_offset-raw_yaw_jump);
-          if(landing_recording())emit({{"kind","attitude_reset_compensated"},{"sim_time_us",sim_us},
-              {"time_boot_ms",a.time_boot_ms},{"raw_yaw_jump_rad",raw_yaw_jump},{"yaw_offset_rad",yaw_offset}});
-        }
-        attitude_raw_initialized=true;last_attitude_raw_yaw=a.yaw;
+        const bool yaw_reset=attitude_raw_initialized&&std::abs(raw_yaw_jump)>.35;
+        // 历史存的是 ENU 航向 kPi/2-a.yaw，NED 航向增加跳变量会让它减少同样的量，补偿取反号相加。
+        const double compensated_yaw=companion::kPi/2-a.yaw+
+            (yaw_reset?companion::wrapAngle(attitude_yaw_compensation+raw_yaw_jump):attitude_yaw_compensation);
         if(stamp&&std::isfinite(a.roll)&&std::isfinite(a.pitch)&&std::isfinite(a.yaw)&&
-            attitude_history.observe(*stamp,Eigen::Quaterniond(rotation(a.roll,-a.pitch,companion::kPi/2-a.yaw)))){
+            attitude_history.observe(*stamp,Eigen::Quaterniond(rotation(a.roll,-a.pitch,compensated_yaw)))){
+          if(yaw_reset){
+            attitude_yaw_compensation=companion::wrapAngle(attitude_yaw_compensation+raw_yaw_jump);
+            if(landing_recording())emit({{"kind","attitude_reset_compensated"},{"sim_time_us",sim_us},
+                {"time_boot_ms",a.time_boot_ms},{"raw_yaw_jump_rad",raw_yaw_jump},
+                {"yaw_compensation_rad",attitude_yaw_compensation}});
+          }
+          attitude_raw_initialized=true;last_attitude_raw_yaw=a.yaw;
           yaw=a.yaw;attitude_rx=Clock::now();
           if(team_enabled)native_feedback.attitude(attitude_rx,*stamp,std::cos(a.roll)*std::cos(a.pitch));
         }else ++attitude_stamp_rejected;

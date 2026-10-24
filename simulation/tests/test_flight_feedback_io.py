@@ -260,35 +260,40 @@ class FlightFeedbackIOTest(unittest.TestCase):
             time.sleep(0.01)
         source = (stamp // 1000 + 100) * 1000
 
-        def send_sample(imu_stamp, attitude_stamp, yaw, acceleration_x=0):
-            attitude = struct.pack("<Iffffff", attitude_stamp // 1000, 0, 0, yaw, 0, 0, 1)
+        def send_sample(imu_stamp, attitude_stamp, yaw, acceleration_x=0, yaw_rate=1):
+            attitude = struct.pack("<Iffffff", attitude_stamp // 1000, 0, 0, yaw, 0, 0, yaw_rate)
             self.mav.sendto(mavlink_packet(30, attitude, 39), ("127.0.0.1", self.runner_port))
-            imu = struct.pack("<Q13fH", imu_stamp, acceleration_x, 0, -9.80665, 0, 0, 1, 0, 0, 0,
+            imu = struct.pack("<Q13fH", imu_stamp, acceleration_x, 0, -9.80665, 0, 0, yaw_rate, 0, 0, 0,
                               1013.25, 0, 0, 20, 0xFFFF)
             self.mav.sendto(mavlink_packet(105, imu, 93), ("127.0.0.1", self.runner_port))
             height = {"schema": 1, "kind": "height_assist", "source": "SIM_HEIGHT_ASSIST",
                       "vehicle": 240, "sim_time_us": imu_stamp, "z_world_m": 0.516}
             self.mav.sendto(json.dumps(height).encode("utf-8"), ("127.0.0.1", 16240))
 
-        def expect_yaw(expected):
+        def expect_yaw(expected, imu_stamp):
             deadline = time.monotonic() + 1
+            estimates = []
             while time.monotonic() < deadline:
-                estimates = [row for row in recorded_rows(self.root / "companion_240.jsonl")
-                             if row.get("kind") == "estimate" and row["sim_time_us"] >= source]
+                rows = recorded_rows(self.root / "companion_240.jsonl")
+                marker = next((index for index, row in enumerate(rows)
+                               if row.get("kind") == "imu_input" and row["time_usec"] == imu_stamp), None)
+                estimates = [row for row in rows[marker + 1:] if row.get("kind") == "estimate"] \
+                    if marker is not None else []
                 if estimates and abs(estimates[-1]["yaw_rad"] - expected) < 1e-6:
                     return estimates[-1]
                 time.sleep(0.01)
-            self.fail(f"Expected yaw {expected} at IMU exposure, latest: {estimates[-1] if estimates else None}")
+            self.fail(f"Expected yaw {expected} after IMU {imu_stamp}, latest: "
+                      f"{estimates[-1] if estimates else None}")
 
         send_sample(source + 20_000, source, 0)
-        expect_yaw(-0.02)
+        expect_yaw(-0.02, source + 20_000)
         send_sample(source + 30_000, source - 1000, 1)
-        expect_yaw(-0.03)
+        expect_yaw(-0.03, source + 30_000)
         self.send_heartbeat(armed=True)
         self.send_landed(on_ground=False)
         self.receive_status(lambda row: row["armed"] and not row["landed"])
         send_sample(source + 40_000, source, 0, acceleration_x=1)
-        before = expect_yaw(-0.04)
+        before = expect_yaw(-0.04, source + 40_000)
         target_stamp = before["sim_time_us"] + 50_000
         height = {"schema": 1, "kind": "height_assist", "source": "SIM_HEIGHT_ASSIST",
                   "vehicle": 240, "sim_time_us": target_stamp, "z_world_m": 0.516}
@@ -317,6 +322,27 @@ class FlightFeedbackIOTest(unittest.TestCase):
         attitudes = [row for row in recorded_rows(self.root / "companion_240.jsonl")
                      if row.get("kind") == "attitude_input" and row["time_boot_ms"] == source // 1000]
         self.assertEqual(attitudes[-1]["rpy_frd_rad"], [0, 0, 0])
+        # 重置判定小段：零角速度、无外推漂移，世界航向期望值就是姿态本身的航向。
+        send_sample(source + 50_000, source + 50_000, 0, yaw_rate=0)
+        expect_yaw(0.0, source + 50_000)
+        # 被接受的新时间戳大 yaw 是估计器重置：只抵消原始跳变，世界航向保持连续。
+        send_sample(source + 60_000, source + 60_000, 1.5, yaw_rate=0)
+        expect_yaw(0.0, source + 60_000)
+        # 姿态时间戳晚于 IMU 曝光，曝光落在重置前后两个姿态之间，仍必须连续。
+        send_sample(source + 70_000, source + 80_000, 2.0, yaw_rate=0)
+        expect_yaw(0.0, source + 70_000)
+        # 乱序和重复时间戳的大 yaw 不是重置，也不污染重置判定。
+        send_sample(source + 90_000, source + 70_000, -1.0, yaw_rate=0)
+        expect_yaw(0.0, source + 90_000)
+        send_sample(source + 100_000, source + 80_000, -1.0, yaw_rate=0)
+        expect_yaw(0.0, source + 100_000)
+        # 被拒绝的帧之后，正常的小角变化仍按原始 yaw 差连续变化。
+        send_sample(source + 110_000, source + 110_000, 2.1, yaw_rate=0)
+        expect_yaw(-0.1, source + 110_000)
+        # 非有限 yaw 不参与重置判定，随后的有效重置仍保持连续。
+        send_sample(source + 120_000, source + 120_000, float("nan"), yaw_rate=0)
+        send_sample(source + 130_000, source + 130_000, 3.0, yaw_rate=0)
+        expect_yaw(-0.1, source + 130_000)
 
     def test_gazebo_imu_clock_preserves_source_epoch(self):
         self.grounded()
