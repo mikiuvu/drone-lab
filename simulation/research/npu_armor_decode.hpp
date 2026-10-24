@@ -37,6 +37,25 @@ constexpr float kArmorDefaultScoreThreshold = 0.5f;
 constexpr float kArmorDefaultNmsThreshold = 0.2f;
 constexpr uint8_t kArmorLetterboxFill = 124;
 
+// uint8 输入契约：模型输入张量名与 SDK 像素格式枚举值。像素格式数值取自 tpu-mlir v1.30.2
+// 的 CV18xx/include/cviruntime.h（CVI_NN_PIXEL_RGB_PLANAR = 2）。
+constexpr const char *kArmorUint8InputName = "images_raw";
+constexpr int kArmorUint8PixelFormatRgbPlanar = 2;
+
+/**
+ * @brief 校验 uint8 输入张量是否符合"原始 RGB8 平面像素"契约。
+ * @param name SDK 张量名，须等于 kArmorUint8InputName。
+ * @param qscale SDK 量化 scale，原始像素要求 1。
+ * @param zero_point SDK 量化零点，原始像素要求 0。
+ * @param pixel_format SDK 像素格式枚举值，须等于 kArmorUint8PixelFormatRgbPlanar。
+ * @param error 非空时写入拒绝原因。
+ * @return 四项全部匹配时返回 true。
+ * @note 量化张量（qscale≠1 或 zero_point≠0）与 RGB/BGR packed 等其它布局需要各自的换算或
+ *       重排，不能按原始像素直接写出；SDK 元数据与已知契约不一致时一律拒绝。
+ */
+bool checkArmorUint8InputContract(const char *name, float qscale, int zero_point,
+                                  int pixel_format, std::string *error);
+
 /** @brief 类别名称，索引即 class_id；与上游 m_armor_names 一致。 */
 extern const std::array<const char *, kArmorClassCount> kArmorClassNames;
 /** @brief 颜色名称，索引即 color_id；与上游 m_color_names 一致。 */
@@ -139,6 +158,16 @@ const std::array<uint16_t, 256> &armorBf16InputLut();
  */
 bool writeArmorInputRgbBf16(const ArmorImage &image, const ArmorLetterbox &box,
                             std::vector<uint16_t> *out);
+
+/**
+ * @brief 直接写入调用方缓冲的 u8 版本，用于把原始 RGB8 像素直接写进 uint8 输入张量。
+ * @param out 目标缓冲首地址，须可写 capacity 个元素。
+ * @param capacity out 的元素个数；小于 3*input_width*input_height 时返回 false 且不写入。
+ * @return 参数、变换非法或容量不足时返回 false。
+ * @note 写出原始 0..255 像素，不做归一化、类型转换或额外缩放。
+ */
+bool writeArmorInputRgbU8To(const ArmorImage &image, const ArmorLetterbox &box, uint8_t *out,
+                            std::size_t capacity);
 
 /**
  * @brief 直接写入调用方缓冲的 float 版本，省去中间 std::vector 与后续拷贝。

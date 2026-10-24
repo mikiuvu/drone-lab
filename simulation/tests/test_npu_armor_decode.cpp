@@ -12,6 +12,7 @@
 #include <cmath>
 #include <cstdio>
 #include <limits>
+#include <string>
 #include <vector>
 
 using namespace drone_sim::research;
@@ -223,12 +224,21 @@ void checkInputEquivalence(int source_width, int source_height, int net_width,
   CHECK(writeArmorInputRgbFloatTo(image, box, direct_float.data(), direct_float.size()));
   CHECK(direct_float == actual_float);
 
+  // uint8 原始像素：vector 与直写必须逐字节一致，且不经过任何取值变换。
+  std::vector<uint8_t> direct_u8(actual_u8.size(), 0xFFu);
+  CHECK(writeArmorInputRgbU8To(image, box, direct_u8.data(), direct_u8.size()));
+  CHECK(direct_u8 == actual_u8);
+
   // 容量不足时拒绝写入，不留下半帧结果。
   std::vector<uint16_t> too_small(actual_bf16.size() - 1, 0xFFFFu);
   CHECK(!writeArmorInputRgbBf16To(image, box, too_small.data(), too_small.size()));
   CHECK(!writeArmorInputRgbFloatTo(image, box, direct_float.data(), direct_float.size() - 1));
   for (const uint16_t value : too_small)
     CHECK(value == 0xFFFFu);
+  std::vector<uint8_t> too_small_u8(actual_u8.size() - 1, 0xFFu);
+  CHECK(!writeArmorInputRgbU8To(image, box, too_small_u8.data(), too_small_u8.size()));
+  for (const uint8_t value : too_small_u8)
+    CHECK(value == 0xFFu);
 }
 
 // 网络输入坐标下的四角，还原后为 (200,280)(200,400)(320,400)(320,280)。
@@ -360,6 +370,113 @@ void testBf16InputLut() {
   for (int value = 0; value < 256; ++value)
     CHECK(lut[value] == kBf16ExpectedLut[value]);
   CHECK(lut[kArmorLetterboxFill] == kBf16ExpectedLut[kArmorLetterboxFill]);
+}
+
+// uint8 原始输入：0..255 全部取值必须原样写出，既不除 255 也不套 bf16 转换表。
+void testU8RawPassthrough() {
+  std::vector<uint8_t> pixels(256 * 3);
+  for (int value = 0; value < 256; ++value) {
+    for (int channel = 0; channel < 3; ++channel) {
+      pixels[static_cast<size_t>(value) * 3 + static_cast<size_t>(channel)] =
+          static_cast<uint8_t>(value);
+    }
+  }
+  const ArmorImage image{pixels.data(), 256, 1};
+  const ArmorLetterbox box = armorLetterbox(image, 256, 1);
+  CHECK(box.valid);
+  CHECK(box.resized_width == 256 && box.resized_height == 1);
+  CHECK(box.pad_x == 0 && box.pad_y == 0);
+
+  std::vector<uint8_t> tensor;
+  CHECK(writeArmorInputRgbU8(image, box, &tensor));
+  CHECK(tensor.size() == 256 * 3);
+  int mismatches = 0;
+  for (int channel = 0; channel < 3; ++channel) {
+    for (int value = 0; value < 256; ++value) {
+      if (tensor[static_cast<size_t>(channel) * 256 + static_cast<size_t>(value)] !=
+          static_cast<uint8_t>(value)) {
+        ++mismatches;
+      }
+    }
+  }
+  CHECK(mismatches == 0);
+  if (mismatches != 0)
+    std::printf("  u8 passthrough: %d mismatches\n", mismatches);
+
+  std::vector<uint8_t> direct(256 * 3, 0);
+  CHECK(writeArmorInputRgbU8To(image, box, direct.data(), direct.size()));
+  CHECK(direct == tensor);
+}
+
+// uint8 写出契约边界：空指针、容量差 1、非法变换与空图像都必须拒绝，且不写入半帧。
+void testU8WriterBoundaries() {
+  const std::vector<uint8_t> rgb = patternedImage(8, 4);
+  const ArmorImage image{rgb.data(), 8, 4};
+  const ArmorLetterbox box = armorLetterbox(image, 8, 4);
+  CHECK(box.valid);
+  const size_t required = 8u * 4u * 3u;
+
+  std::vector<uint8_t> buffer(required, 0x5Au);
+  CHECK(!writeArmorInputRgbU8To(image, box, nullptr, required));
+  CHECK(!writeArmorInputRgbU8To(image, box, buffer.data(), required - 1));
+  CHECK(!writeArmorInputRgbU8To(image, box, buffer.data(), 0));
+  for (const uint8_t value : buffer)
+    CHECK(value == 0x5Au);
+
+  // 容量大于所需长度时只写前 required 个元素，多出的一个保持原值。
+  std::vector<uint8_t> larger(required + 1, 0x5Au);
+  CHECK(writeArmorInputRgbU8To(image, box, larger.data(), larger.size()));
+  CHECK(larger[required] == 0x5Au);
+  std::vector<uint8_t> exact;
+  CHECK(writeArmorInputRgbU8(image, box, &exact));
+  CHECK(exact.size() == required);
+  for (size_t i = 0; i < required; ++i)
+    CHECK(larger[i] == exact[i]);
+
+  const ArmorImage no_pixels{nullptr, 8, 4};
+  CHECK(!writeArmorInputRgbU8To(no_pixels, box, buffer.data(), buffer.size()));
+  CHECK(!writeArmorInputRgbU8To(image, ArmorLetterbox{}, buffer.data(), buffer.size()));
+  std::vector<uint8_t> vector_out;
+  CHECK(!writeArmorInputRgbU8(no_pixels, box, &vector_out));
+  CHECK(!writeArmorInputRgbU8(image, ArmorLetterbox{}, &vector_out));
+  CHECK(!writeArmorInputRgbU8(image, box, nullptr));
+}
+
+// uint8 原始 RGB8 平面契约：名称、qscale/zero_point、pixel_format 必须同时匹配；量化张量与
+// RGB/BGR packed、纯张量标记等其它布局一律拒绝。
+void testUint8InputContract() {
+  const int rgb_planar = kArmorUint8PixelFormatRgbPlanar;
+  CHECK(rgb_planar == 2);
+  CHECK(std::string(kArmorUint8InputName) == "images_raw");
+
+  std::string error;
+  CHECK(checkArmorUint8InputContract(kArmorUint8InputName, 1.0f, 0, rgb_planar, &error));
+
+  // 非恒等量化：1/255 是量化 uint8 的典型 scale，不能按原始像素写出。
+  error.clear();
+  CHECK(!checkArmorUint8InputContract(kArmorUint8InputName, 1.0f / 255.0f, 0, rgb_planar, &error));
+  CHECK(!error.empty());
+  error.clear();
+  CHECK(!checkArmorUint8InputContract(kArmorUint8InputName, 2.0f, 0, rgb_planar, &error));
+  error.clear();
+  CHECK(!checkArmorUint8InputContract(kArmorUint8InputName, 1.0f, -128, rgb_planar, &error));
+  error.clear();
+  CHECK(!checkArmorUint8InputContract(kArmorUint8InputName, 1.0f, 1, rgb_planar, &error));
+
+  // 布局：RGB/BGR packed、BGR planar 与纯张量标记都不是原始 RGB8 平面像素。
+  for (const int layout : {0, 1, 3, 100}) {
+    error.clear();
+    CHECK(!checkArmorUint8InputContract(kArmorUint8InputName, 1.0f, 0, layout, &error));
+    CHECK(!error.empty());
+  }
+
+  // 名称：不是已知模型输入名时拒绝。
+  error.clear();
+  CHECK(!checkArmorUint8InputContract("images", 1.0f, 0, rgb_planar, &error));
+  error.clear();
+  CHECK(!checkArmorUint8InputContract("images_raw_extra", 1.0f, 0, rgb_planar, &error));
+  error.clear();
+  CHECK(!checkArmorUint8InputContract(nullptr, 1.0f, 0, rgb_planar, &error));
 }
 
 void testDecodeConfidenceAndRestore() {
@@ -663,6 +780,9 @@ int main() {
   testLetterboxPaddingFill();
   testInputPathEquivalence();
   testBf16InputLut();
+  testU8RawPassthrough();
+  testU8WriterBoundaries();
+  testUint8InputContract();
   testDecodeConfidenceAndRestore();
   testArmorSizeFromClass();
   testCandidateFiltering();

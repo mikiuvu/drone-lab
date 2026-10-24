@@ -4,7 +4,8 @@
  *
  * 通过 dlopen 解析 libcviruntime.so 的 CVI_NN_* 接口，不依赖板端头文件与链接期符号。
  * 预处理与 v8-21 解码来自 simulation/research/npu_armor_decode，本程序负责模型注册、张量绑定、
- * float 到 bf16 的运行时类型转换、前向调用、分阶段计时与原始张量导出。
+ * 输入张量按格式写出（uint8 原始像素、fp32 归一化值、bf16 截断值）、前向调用、分阶段计时与
+ * 原始张量导出。
  *
  * 输入为离线回放的固定测试帧，不是相机实时采集。
  *
@@ -15,8 +16,9 @@
  *                      [--input-write auto|staged|direct] [--loop-events <events.jsonl>]
  *
  * 输入写出方式由模型输入张量格式与 --input-write 共同决定：f32 张量默认 staged（先生成 float
- * 缓冲再拷贝），bf16 张量默认 direct（预处理直接写进张量）；direct 也可显式用于 f32 作为
- * 去除拷贝的对照路径。两种格式都按同一截断规则生成 bf16。
+ * 缓冲再拷贝），bf16 与 uint8 张量默认 direct（预处理直接写进张量）；direct 也可显式用于 f32
+ * 作为去除拷贝的对照路径。uint8 输入写出原始 0..255 像素，不归一化、不做类型转换；bf16 输入
+ * 取 float(v)/255.0f 的高 16 位。
  *
  * --loop-events 给出路径时，在每次运行自己的事件文件里写两行 JSON（稳态测量循环起点与终点的
  * event=begin/end 与 CLOCK_MONOTONIC 绝对纳秒），写完立即 flush；不给路径则不创建文件、不做
@@ -48,6 +50,12 @@
 
 #include "cviruntime.h"
 #include "npu_armor_decode.hpp"
+
+// 通用头中的 RGB_PLANAR 数值必须与真实 SDK 枚举一致：native 测试只覆盖通用常量，
+// 这里绑定到实际 SDK 头，避免 SDK 变更后两侧各自自证。
+static_assert(static_cast<int>(CVI_NN_PIXEL_RGB_PLANAR) ==
+                  drone_sim::research::kArmorUint8PixelFormatRgbPlanar,
+              "CVI_NN_PIXEL_RGB_PLANAR != kArmorUint8PixelFormatRgbPlanar");
 
 namespace {
 
@@ -198,6 +206,29 @@ const char *FormatName(CVI_FMT fmt) {
   }
 }
 
+const char *FormatPixelFormat(CVI_NN_PIXEL_FORMAT_E format) {
+  switch (format) {
+    case CVI_NN_PIXEL_RGB_PACKED: return "rgb-packed";
+    case CVI_NN_PIXEL_BGR_PACKED: return "bgr-packed";
+    case CVI_NN_PIXEL_RGB_PLANAR: return "rgb-planar";
+    case CVI_NN_PIXEL_BGR_PLANAR: return "bgr-planar";
+    case CVI_NN_PIXEL_YUV_NV12: return "yuv-nv12";
+    case CVI_NN_PIXEL_YUV_NV21: return "yuv-nv21";
+    case CVI_NN_PIXEL_YUV_420_PLANAR: return "yuv-420-planar";
+    case CVI_NN_PIXEL_GRAYSCALE: return "grayscale";
+    case CVI_NN_PIXEL_TENSOR: return "tensor";
+    case CVI_NN_PIXEL_RGBA_PLANAR: return "rgba-planar";
+    default: return "other";
+  }
+}
+
+std::string FormatPrecise(double value) {
+  std::ostringstream stream;
+  stream.precision(9);
+  stream << value;
+  return stream.str();
+}
+
 // 输入张量契约：图像模式必须是 1x3x480x640，且元素数与字节数与 dtype 一致。
 // 不满足时拒绝运行，避免按错误格式写出或覆盖越界。
 bool CheckArmorInputTensor(const CVI_TENSOR &tensor, std::string *error) {
@@ -221,6 +252,8 @@ bool CheckArmorInputTensor(const CVI_TENSOR &tensor, std::string *error) {
     bytes_per_element = sizeof(float);
   } else if (tensor.fmt == CVI_FMT_BF16) {
     bytes_per_element = sizeof(uint16_t);
+  } else if (tensor.fmt == CVI_FMT_UINT8) {
+    bytes_per_element = sizeof(uint8_t);
   } else {
     *error = std::string("unsupported input fmt ") + FormatName(tensor.fmt);
     return false;
@@ -429,10 +462,14 @@ int main(int argc, char **argv) {
   std::printf("model_version=%d.%d\n", major, minor);
   std::printf("register_ms=%.3f\n", register_ms);
   for (int32_t index = 0; index < input_count; ++index) {
-    std::printf("input[%d] name=%s shape=%s fmt=%s count=%zu mem_size=%zu\n", index,
+    std::printf("input[%d] name=%s shape=%s fmt=%s count=%zu mem_size=%zu qscale=%s "
+                "zero_point=%d pixel_format=%s\n",
+                index,
                 inputs[index].name == nullptr ? "(null)" : inputs[index].name,
                 FormatShape(inputs[index].shape).c_str(), FormatName(inputs[index].fmt),
-                inputs[index].count, inputs[index].mem_size);
+                inputs[index].count, inputs[index].mem_size,
+                FormatPrecise(inputs[index].qscale).c_str(), inputs[index].zero_point,
+                FormatPixelFormat(inputs[index].pixel_format));
   }
   for (int32_t index = 0; index < output_count; ++index) {
     std::printf("output[%d] name=%s shape=%s fmt=%s count=%zu mem_size=%zu\n", index,
@@ -454,7 +491,24 @@ int main(int argc, char **argv) {
   const bool decode_enabled = !options.image_rgb.empty();
   const bool direct_write =
       options.input_write == "direct" ||
-      (options.input_write == "auto" && input.fmt == CVI_FMT_BF16);
+      (options.input_write == "auto" &&
+       (input.fmt == CVI_FMT_BF16 || input.fmt == CVI_FMT_UINT8));
+
+  if (input.fmt == CVI_FMT_UINT8) {
+    // --input-f32 装载的是归一化 float 张量，与原始 0..255 像素不同，必须用 --image-rgb 走预处理。
+    if (!decode_enabled) {
+      Fail("uint8 input tensor requires --image-rgb; --input-f32 holds normalized floats, "
+           "not raw 0..255 pixels");
+    }
+    // 已知 uint8 契约是原始 RGB8 平面像素：名称、qscale/zero_point 与 pixel_format 由 SDK 元数据
+    // 逐项核对，任一项不符即拒绝，不按原始像素写入。
+    std::string contract_error;
+    if (!drone_sim::research::checkArmorUint8InputContract(
+            input.name, input.qscale, input.zero_point,
+            static_cast<int>(input.pixel_format), &contract_error)) {
+      Fail("input tensor contract violated: " + contract_error);
+    }
+  }
 
   // 离线回放输入：RGB8 原图与 I 的 letterbox 参数。
   std::vector<uint8_t> image_rgb;
@@ -462,6 +516,7 @@ int main(int argc, char **argv) {
   ArmorLetterbox box;
   std::vector<float> pre_buffer;      // staged 写出与 --input-f32 的 f32 暂存
   std::vector<uint16_t> bf16_buffer;  // staged 写出的 bf16 暂存
+  std::vector<uint8_t> u8_buffer;     // staged 写出的 uint8 暂存
   const std::size_t armor_input_count =
       static_cast<std::size_t>(drone_sim::research::kArmorInputWidth) *
       drone_sim::research::kArmorInputHeight * 3u;
@@ -482,6 +537,8 @@ int main(int argc, char **argv) {
     if (!direct_write) {
       if (input.fmt == CVI_FMT_BF16) {
         bf16_buffer.resize(armor_input_count);
+      } else if (input.fmt == CVI_FMT_UINT8) {
+        u8_buffer.resize(armor_input_count);
       } else {
         pre_buffer.resize(armor_input_count);
       }
@@ -523,6 +580,20 @@ int main(int argc, char **argv) {
           Fail("writeArmorInputRgbFloat failed");
         }
         std::memcpy(input_pointer, pre_buffer.data(), pre_buffer.size() * sizeof(float));
+      }
+      return;
+    }
+    if (input.fmt == CVI_FMT_UINT8) {
+      if (direct_write) {
+        if (!drone_sim::research::writeArmorInputRgbU8To(
+                image, box, static_cast<uint8_t *>(input_pointer), input.count)) {
+          Fail("writeArmorInputRgbU8To failed");
+        }
+      } else {
+        if (!drone_sim::research::writeArmorInputRgbU8(image, box, &u8_buffer)) {
+          Fail("writeArmorInputRgbU8 failed");
+        }
+        std::memcpy(input_pointer, u8_buffer.data(), u8_buffer.size());
       }
       return;
     }
@@ -704,6 +775,12 @@ int main(int argc, char **argv) {
   report << "  \"input_tensor_fmt\": \"" << FormatName(input.fmt) << "\",\n";
   report << "  \"input_tensor_count\": " << input.count << ",\n";
   report << "  \"input_tensor_mem_size\": " << input.mem_size << ",\n";
+  report << "  \"input_tensor_quant\": {\"qscale\": " << FormatPrecise(input.qscale)
+         << ", \"zero_point\": " << input.zero_point
+         << ", \"pixel_format\": \"" << FormatPixelFormat(input.pixel_format) << "\""
+         << ", \"pixel_format_id\": " << static_cast<int>(input.pixel_format)
+         << ", \"identity\": " << (input.qscale == 1.0f && input.zero_point == 0 ? "true" : "false")
+         << "},\n";
   report << "  \"input_write\": \"" << (decode_enabled ? (direct_write ? "direct" : "staged")
                                                        : "raw-tensor")
          << "\",\n";

@@ -260,6 +260,44 @@ bool writeArmorInputRgbBf16(const ArmorImage &image, const ArmorLetterbox &box,
   return writeLetterboxRgb<Bf16Traits>(image, box, out);
 }
 
+bool checkArmorUint8InputContract(const char *name, float qscale, int zero_point,
+                                  int pixel_format, std::string *error) {
+  const std::string tensor_name = name == nullptr ? std::string() : std::string(name);
+  if (tensor_name != kArmorUint8InputName) {
+    if (error != nullptr) {
+      *error = "input name \"" + tensor_name + "\" != \"" + kArmorUint8InputName + "\"";
+    }
+    return false;
+  }
+  if (qscale != 1.0f || zero_point != 0) {
+    if (error != nullptr) {
+      *error = "qscale " + std::to_string(qscale) + ", zero_point " +
+               std::to_string(zero_point) + " != 1 / 0";
+    }
+    return false;
+  }
+  if (pixel_format != kArmorUint8PixelFormatRgbPlanar) {
+    if (error != nullptr) {
+      *error = "pixel_format " + std::to_string(pixel_format) + " != " +
+               std::to_string(kArmorUint8PixelFormatRgbPlanar);
+    }
+    return false;
+  }
+  return true;
+}
+
+bool writeArmorInputRgbU8To(const ArmorImage &image, const ArmorLetterbox &box, uint8_t *out,
+                            std::size_t capacity) {
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
+    return false;
+  const std::size_t required =
+      static_cast<std::size_t>(box.input_width) * box.input_height * 3;
+  if (capacity < required)
+    return false;
+  writeLetterboxRgbTo<U8Traits>(image, box, out);
+  return true;
+}
+
 bool writeArmorInputRgbFloatTo(const ArmorImage &image, const ArmorLetterbox &box, float *out,
                                std::size_t capacity) {
   if (out == nullptr || image.rgb == nullptr || !box.valid)
