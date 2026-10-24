@@ -597,6 +597,12 @@ struct SensorStats {
   long long out_of_range{0};
   long long blackout{0};
   long long valid_returns{0};
+  // 曝光侧诊断：ToF 帧数、黑障帧数、被定时断链强制丢弃的链路数，
+  // 以及曝光时刻几何采样时间与帧时间戳的最大偏差。
+  long long tof_frames{0};
+  long long blackout_frames{0};
+  long long uwb_outage_links{0};
+  double tof_geometry_time_offset_max_s{0.0};
   std::vector<float> terrain_error;
 
   double occludedFraction() const {
@@ -754,18 +760,28 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
       if (tof_t > window.start_s + window.seconds + 1e-9) break;
       bundle.has_tof = true;
       const uint64_t tof_stamp = static_cast<uint64_t>(std::llround(tof_t * 1e6));
+      // ToF 帧按 15 Hz 曝光，射线与遮挡取该曝光时刻的轨迹位置与 yaw；
+      // 不能用 100 Hz 回放步的 bundle.truth，否则几何会比帧时间戳晚最多约 6.67 ms。
+      const double exposure_s = static_cast<double>(tof_stamp) * 1e-6;
+      const double tof_relative_s = tof_t - window.start_s;
+      const bool blackout = scenario.vehicle0_tof_blackout &&
+                            (tof_relative_s >= kVehicle0TofBlackoutStartS) &&
+                            (tof_relative_s < kVehicle0TofBlackoutEndS);
+      ++input.stats.tof_frames;
+      input.stats.tof_geometry_time_offset_max_s =
+          std::max(input.stats.tof_geometry_time_offset_max_s, std::abs(exposure_s - tof_t));
+      if (blackout) ++input.stats.blackout_frames;
       for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
-        const Truth& truth = bundle.truth[vehicle];
-        const Eigen::Matrix3d rotation = rotateZ(truth.yaw);
-        const bool blackout = scenario.vehicle0_tof_blackout && vehicle == 0 &&
-                              (t_s >= kVehicle0TofBlackoutStartS) &&
-                              (t_s < kVehicle0TofBlackoutEndS);
+        const Eigen::Vector3d exposure_position = trajectory.position(vehicle, tof_t);
+        const Eigen::Matrix3d rotation = rotateZ(trajectory.yaw(vehicle, tof_t));
+        const bool vehicle_blackout = blackout && vehicle == 0;
         for (int sensor = 0; sensor < 3; ++sensor) {
           TofFrame& frame = bundle.tof[vehicle][sensor];
           frame.sim_time_us = tof_stamp;
           frame.sensor_index = sensor;
           const TofMount& mount = mounts[sensor];
-          const Eigen::Vector3d origin = truth.position + rotation * mount.translation_body_m;
+          const Eigen::Vector3d origin =
+              exposure_position + rotation * mount.translation_body_m;
           const drone_sim::research::TofFrameError frame_error =
               drone_sim::research::MakeTofFrameError(tof_profile, static_cast<uint64_t>(seed),
                                                      vehicle, sensor,
@@ -782,7 +798,7 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
             double robot_depth = kNoRobotHit;
             for (const Robot& robot : scenario.robots) {
               robot_depth = std::min(robot_depth,
-                                     robotDepth(robot, t_s, origin, ray, mount.max_range_m));
+                                     robotDepth(robot, tof_t, origin, ray, mount.max_range_m));
             }
             const bool blocked = robot_depth < terrain_depth;
             const double true_depth = blocked ? robot_depth : terrain_depth;
@@ -792,7 +808,7 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
               frame.valid[cell] = 0;
               continue;
             }
-            if (blackout) {
+            if (vehicle_blackout) {
               ++input.stats.blackout;
               frame.valid[cell] = 0;
               continue;
@@ -842,8 +858,12 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
           sample.valid = true;
           sample.quality = 1.0;
           sample.nlos = false;
-          const bool outage = (t_s >= kIntermittentOutageStartS) && (t_s < kIntermittentOutageEndS) &&
+          // 定时断链按窗口内相对秒判定：landing 窗长 10 s，只有相对 8–10 s 段落在窗内。
+          const double uwb_relative_s = t_s - window.start_s;
+          const bool outage = (uwb_relative_s >= kIntermittentOutageStartS) &&
+                              (uwb_relative_s < kIntermittentOutageEndS) &&
                               (vehicle == 0 || peer == 0);
+          if (outage) ++input.stats.uwb_outage_links;
           bundle.uwb_drop[vehicle][peer] =
               (outage || uniform(noise) < kIntermittentDropProbability) ? 1 : 0;
         }
@@ -1423,6 +1443,10 @@ int main(int argc, char** argv) {
           entry["out_of_range"] = stats.out_of_range;
           entry["vehicle0_blackout"] = stats.blackout;
           entry["valid_returns"] = stats.valid_returns;
+          entry["tof_frames"] = stats.tof_frames;
+          entry["blackout_frames"] = stats.blackout_frames;
+          entry["uwb_outage_links"] = stats.uwb_outage_links;
+          entry["tof_geometry_time_offset_max_s"] = stats.tof_geometry_time_offset_max_s;
           entry["robot_count"] = static_cast<int>(scenario.robots.size());
           if (!stats.terrain_error.empty()) {
             std::vector<double> errors(stats.terrain_error.begin(), stats.terrain_error.end());
@@ -1512,7 +1536,13 @@ int main(int argc, char** argv) {
                              {"start_s", window.start_s},
                              {"seconds", window.seconds},
                              {"clamped_to_record", window.clamped},
-                             {"evaluation_start_s", evaluation_start_s}});
+                             {"evaluation_start_s", evaluation_start_s},
+                             {"vehicle0_blackout_effective_s",
+                              {{"start_s", kVehicle0TofBlackoutStartS},
+                               {"end_s", std::min(window.seconds, kVehicle0TofBlackoutEndS)}}},
+                             {"intermittent_outage_effective_s",
+                              {{"start_s", kIntermittentOutageStartS},
+                               {"end_s", std::min(window.seconds, kIntermittentOutageEndS)}}}});
     }
     output["windows"] = window_rows;
     output["rates_hz"] = {{"imu", 100.0},
@@ -1569,10 +1599,15 @@ int main(int argc, char** argv) {
         {"intermittent",
          {{"packet_drop_probability", kIntermittentDropProbability},
           {"vehicle0_outage_s", {kIntermittentOutageStartS, kIntermittentOutageEndS}},
-          {"outage_reference", "窗口内相对秒"}}}};
+          {"outage_reference", "窗口内相对秒"},
+          {"clipped_to_window", true}}}};
     output["vehicle0_tof_blackout_s"] = {{"start_s", kVehicle0TofBlackoutStartS},
                                           {"end_s", kVehicle0TofBlackoutEndS},
-                                          {"reference", "窗口内相对秒"}};
+                                          {"reference", "窗口内相对秒"},
+                                          {"clipped_to_window", true}};
+    output["tof_timing"] = {{"exposure_hz", kTofHz},
+                            {"geometry_sampled_at", "帧曝光时刻的轨迹位置与 yaw"},
+                            {"blackout_reference", "窗口内相对秒，超出窗口时截断"}};
     output["fusion_modes"] = {
         {"tof_imu_height", "ToF + IMU + 高度辅助，不启用光流"},
         {"tof_flow_imu_height", "ToF + IMU + 高度辅助 + 光流"}};
@@ -1604,6 +1639,33 @@ int main(int argc, char** argv) {
          "UWB 距离与方位由真值相对几何加噪生成，仅用于合成量测；队友位姿来自各估计器快照",
          "初始位置与航向偏移固定，若门控不收敛即为该配置下的实际结果"});
     output["sensor_model"] = sensor_model;
+    {
+      // 曝光侧诊断：证明黑障与定时断链在每个窗口都实际执行，且几何采样与帧时间戳一致。
+      json diagnostics = json::array();
+      for (const Window& window : windows) {
+        long long tof_frames = 0;
+        long long blackout_frames = 0;
+        long long uwb_outage_links = 0;
+        double geometry_offset = 0.0;
+        for (const auto& entry : sensor_model) {
+          if (entry.at("window").get<std::string>() != window.name) continue;
+          uwb_outage_links =
+              std::max(uwb_outage_links, entry.at("uwb_outage_links").get<long long>());
+          geometry_offset = std::max(geometry_offset,
+                                     entry.at("tof_geometry_time_offset_max_s").get<double>());
+          if (entry.at("scenario").get<std::string>() != "blackout") continue;
+          tof_frames = std::max(tof_frames, entry.at("tof_frames").get<long long>());
+          blackout_frames =
+              std::max(blackout_frames, entry.at("blackout_frames").get<long long>());
+        }
+        diagnostics.push_back({{"window", window.name},
+                               {"tof_frames", tof_frames},
+                               {"blackout_frames", blackout_frames},
+                               {"uwb_outage_links", uwb_outage_links},
+                               {"tof_geometry_time_offset_max_s", geometry_offset}});
+      }
+      output["input_diagnostics"] = diagnostics;
+    }
     output["runs"] = runs;
     output["paired_by_seed"] = paired;
 

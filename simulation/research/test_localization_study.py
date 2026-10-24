@@ -79,6 +79,7 @@ def test_top_level_sections(result):
         "initialization",
         "limitations",
         "sensor_model",
+        "input_diagnostics",
         "runs",
         "paired_by_seed",
     ):
@@ -164,10 +165,48 @@ def test_sensor_model_reports_occlusion_and_error(result):
             "dropped",
             "out_of_range",
             "valid_returns",
+            "tof_frames",
+            "blackout_frames",
+            "uwb_outage_links",
+            "tof_geometry_time_offset_max_s",
         ):
             assert key in entry, f"sensor_model missing {key}"
         assert entry["rays"] > 0
         assert entry["robot_occluded_rays"] <= entry["rays"]
+
+
+def test_tof_geometry_is_sampled_at_the_exposure_stamp(result):
+    """射线几何必须取帧曝光时刻，与帧时间戳一致；否则偏差可达一个 15 Hz 周期。"""
+    for entry in result["sensor_model"]:
+        assert entry["tof_frames"] > 0
+        assert entry["tof_geometry_time_offset_max_s"] < 1e-6, entry["tof_geometry_time_offset_max_s"]
+    for entry in result["input_diagnostics"]:
+        assert entry["tof_geometry_time_offset_max_s"] < 1e-6
+        assert entry["tof_frames"] > 0
+
+
+def test_blackout_and_outage_execute_in_every_window(result):
+    """相对窗口 8–16 s 的黑障与定时断链在 transit 与 landing 都必须实际发生。"""
+    diagnostics = {entry["window"]: entry for entry in result["input_diagnostics"]}
+    for window in ("transit", "landing"):
+        assert window in diagnostics, f"missing diagnostics for {window}"
+        assert diagnostics[window]["blackout_frames"] > 0, f"{window} never applied blackout"
+        assert diagnostics[window]["uwb_outage_links"] > 0, f"{window} never applied outage"
+    for entry in result["sensor_model"]:
+        expected = 1 if entry["scenario"] == "blackout" else 0
+        assert (entry["blackout_frames"] > 0) == bool(expected), entry["scenario"]
+
+
+def test_blackout_scenario_is_not_a_duplicate_of_combined(result):
+    """landing 窗长 10 s 时相对 8–16 s 截断为 8–10 s，黑障场景不能再等于叠加场景。"""
+    checksums = {
+        (entry["window"], entry["scenario"], entry["seed"]): entry["input_checksum"]
+        for entry in result["sensor_model"]
+    }
+    seeds = sorted({key[2] for key in checksums})
+    for window in ("transit", "landing"):
+        for seed in seeds:
+            assert checksums[(window, "blackout", seed)] != checksums[(window, "combined", seed)]
 
 
 def test_paired_by_seed_is_paired(result):
