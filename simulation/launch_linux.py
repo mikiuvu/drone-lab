@@ -425,6 +425,39 @@ def stop():
     save_manager(state)
 
 
+def research_tof_flags(research):
+    """把地图 research 块的噪声剖面翻译成 sensor_gateway 命令行参数。"""
+    tof_noise = research.get("tof_noise") or {}
+    flags = []
+    for flag, key in (
+        ("--tof-noise-std-m", "noise_std_m"),
+        ("--tof-range-sigma-per-m", "range_sigma_per_m"),
+        ("--tof-bias-bound-m", "bias_bound_m"),
+        ("--tof-scale-bound", "scale_bound"),
+        ("--tof-frame-bias-std-m", "frame_bias_std_m"),
+        ("--tof-invalid-probability", "drop_probability"),
+    ):
+        if key in tof_noise:
+            flags += [flag, repr(float(tof_noise[key]))]
+    # 有研究剖面时让 gateway 与离线消融实验使用同一量程与边缘策略。
+    if tof_noise:
+        flags.append("--tof-research-schema")
+    if "seed" in research:
+        flags += ["--seed", str(int(research["seed"]))]
+    return flags
+
+
+def gateway_arguments(run_dir, count, tof_noise_flags):
+    """组装 sensor_gateway 命令行；噪声剖面参数由 research_tof_flags 生成。"""
+    return [
+        SENSORS / "sensor_gateway",
+        "--runtime-dir",
+        run_dir / "camera",
+        "--vehicle-count",
+        str(count),
+    ] + list(tof_noise_flags)
+
+
 # 解析 start/stop/status/gui 命令；启动时准备配置、等待世界时钟、启动传感器和各 PX4 实例。
 # 每次启动后保存进程清单；异常路径从内存清单回收，避免依赖状态文件写入。
 def main():
@@ -561,6 +594,16 @@ def main():
         tof_rays=not args.no_tof_rays,
         actuation_log=args.actuation_log,
     )
+    # 研究场景的占位机器人随地图 research 块传递，按同一份数据插入已生成的世界。
+    research = config.get("research") or {}
+    if research.get("robots"):
+        try:
+            from simulation.research.scene import insert_robot_models
+        except ImportError:
+            from research.scene import insert_robot_models
+        insert_robot_models(run_dir / "world.sdf", research["robots"])
+    # 研究噪声剖面同样取自地图；缺省时不下发任何参数，保持原有白噪声行为。
+    tof_noise_flags = research_tof_flags(research)
     if args.mission == "team_contact" and "team_mission" not in config:
         raise SystemExit("Selected map has no team_mission configuration")
     source_model = ROOT / "models" / model_folder / "micro_0/model.sdf"
@@ -653,13 +696,7 @@ def main():
         items.append(
             start_one(
                 "sensors",
-                [
-                    SENSORS / "sensor_gateway",
-                    "--runtime-dir",
-                    run_dir / "camera",
-                    "--vehicle-count",
-                    str(count),
-                ],
+                gateway_arguments(run_dir, count, tof_noise_flags),
                 env,
                 run_dir,
             )

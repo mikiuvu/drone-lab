@@ -190,6 +190,10 @@ class SensorGateway final
         if (!requireValue("--tof-frame-bias-std-m", value)) return false;
         tofFrameBiasStdM_ = std::stod(value);
       }
+      else if (argument == "--tof-research-schema")
+      {
+        researchSchema_ = true;
+      }
       else if (argument == "--seed")
       {
         std::string value;
@@ -214,8 +218,11 @@ class SensorGateway final
     profile_ = drone_sim::research::TofNoiseProfile{
         tofNoiseStdM_, tofRangeSigmaPerM_, tofBiasBoundM_, tofScaleBound_,
         tofFrameBiasStdM_, tofInvalidProbability_};
+    // 研究模式与离线消融实验共用同一量程与边缘策略；未开启时保持限幅与边缘失效。
+    rangePolicy_ = researchSchema_ ? drone_sim::research::TofRangePolicy::kMarkInvalid
+                                   : drone_sim::research::TofRangePolicy::kClamp;
     edgePolicy_ = drone_sim::research::TofEdgePolicy{
-        true, tofMixedPixelProbability_, tofMixedPixelThresholdM_};
+        !researchSchema_, tofMixedPixelProbability_, tofMixedPixelThresholdM_};
     if (!drone_sim::research::TofProfileIsValid(profile_) ||
         !std::isfinite(tofMixedPixelProbability_) || tofMixedPixelProbability_ < 0.0 ||
         tofMixedPixelProbability_ > 1.0 || !std::isfinite(tofMixedPixelThresholdM_) ||
@@ -301,6 +308,7 @@ class SensorGateway final
         << "  --tof-bias-bound-m M   default 0.0\n"
         << "  --tof-scale-bound S    default 0.0\n"
         << "  --tof-frame-bias-std-m M default 0.0\n"
+        << "  --tof-research-schema   mark out-of-range pixels invalid, disable edge drop\n"
         << "  --seed N                default 0x544f465f53494d\n";
   }
 
@@ -391,10 +399,10 @@ class SensorGateway final
     }
 
     // 2. 共享误差模型按 (种子, 车辆, 传感器, 帧时间, 像素) 派生随机量，
-    //    回调先后顺序不影响同帧结果；量程外像素沿用本程序的限幅行为。
+    //    回调先后顺序不影响同帧结果；量程外像素按 rangePolicy_ 处理。
     const auto frame = drone_sim::research::ApplyTofFrame(
         profile_, edgePolicy_, seed_, _vehicle, _sensor, simUs, depth, sourceValid,
-        tofMinM_, tofMaxM_, drone_sim::research::TofRangePolicy::kClamp);
+        tofMinM_, tofMaxM_, rangePolicy_);
 
     std::ostringstream json;
     json << std::setprecision(9)
@@ -593,6 +601,10 @@ class SensorGateway final
   private: double tofFrameBiasStdM_{0.0};
   private: drone_sim::research::TofNoiseProfile profile_;
   private: drone_sim::research::TofEdgePolicy edgePolicy_;
+  // 量程外处理方式与边缘策略由研究模式选择；缺省与改造前的 gateway 行为一致。
+  private: drone_sim::research::TofRangePolicy rangePolicy_{
+      drone_sim::research::TofRangePolicy::kClamp};
+  private: bool researchSchema_{false};
   private: uint64_t seed_{0x544f465f53494dULL};
   private: std::unique_ptr<std::mutex[]> cameraMutex_;
   private: std::unique_ptr<std::atomic<uint64_t>[]> cameraSequence_;

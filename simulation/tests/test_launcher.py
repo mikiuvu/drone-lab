@@ -66,3 +66,43 @@ def test_micro_camera_not_below_contact_plane():
 
 def test_pid_not_found_does_not_kill_random_process():
     assert launcher.alive({"pid": 99999999, "start_ticks": "0"}) is False
+
+
+def test_research_tof_flags_keep_legacy_commandline_empty():
+    assert launcher.research_tof_flags({}) == []
+    assert launcher.research_tof_flags({"seed": 2027}) == ["--seed", "2027"]
+
+
+def test_research_tof_flags_forward_profile_and_schema_switch():
+    flags = launcher.research_tof_flags(
+        {"seed": 2027, "tof_noise": {"noise_std_m": 0.025, "drop_probability": 0.1}}
+    )
+    assert flags == [
+        "--tof-noise-std-m",
+        "0.025",
+        "--tof-invalid-probability",
+        "0.1",
+        "--tof-research-schema",
+        "--seed",
+        "2027",
+    ]
+
+
+def test_gateway_arguments_match_legacy_and_research_modes(tmp_path):
+    legacy = launcher.gateway_arguments(tmp_path, 4, launcher.research_tof_flags({}))
+    assert legacy == [
+        launcher.SENSORS / "sensor_gateway",
+        "--runtime-dir",
+        tmp_path / "camera",
+        "--vehicle-count",
+        "4",
+    ]
+    research = launcher.gateway_arguments(
+        tmp_path, 4, launcher.research_tof_flags({"tof_noise": {"noise_std_m": 0.025}})
+    )
+    assert research[: len(legacy)] == legacy
+    assert research[len(legacy):] == [
+        "--tof-noise-std-m",
+        "0.025",
+        "--tof-research-schema",
+    ]
