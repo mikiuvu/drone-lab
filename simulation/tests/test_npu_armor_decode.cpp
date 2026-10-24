@@ -7,6 +7,7 @@
  */
 #include "npu_armor_decode.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -76,6 +77,91 @@ ArmorLetterbox letterbox1280x720(std::vector<uint8_t> *storage) {
   *storage = zeroImage(1280, 720);
   const ArmorImage image{storage->data(), 1280, 720};
   return armorLetterbox(image, 640, 480);
+}
+
+// 确定性纹理，避免大片同值像素掩盖映射错误。
+std::vector<uint8_t> patternedImage(int width, int height) {
+  std::vector<uint8_t> rgb(static_cast<size_t>(width) * height * 3);
+  for (size_t i = 0; i < rgb.size(); ++i)
+    rgb[i] = static_cast<uint8_t>((i * 37 + 11) % 256);
+  return rgb;
+}
+
+// 独立参考实现：按 letterbox 公式逐像素双线性采样后写入 NCHW。
+std::vector<uint8_t> referenceNchwU8(const std::vector<uint8_t> &rgb, int source_width,
+                                     int source_height, const ArmorLetterbox &box) {
+  const int width = box.input_width;
+  const int height = box.input_height;
+  std::vector<uint8_t> out(static_cast<size_t>(width) * height * 3, kArmorLetterboxFill);
+  const double scale_x = static_cast<double>(source_width) / box.resized_width;
+  const double scale_y = static_cast<double>(source_height) / box.resized_height;
+  for (int y = 0; y < box.resized_height; ++y) {
+    for (int x = 0; x < box.resized_width; ++x) {
+      const double clamped_x = std::min(std::max((x + 0.5) * scale_x - 0.5, 0.0),
+                                        static_cast<double>(source_width - 1));
+      const double clamped_y = std::min(std::max((y + 0.5) * scale_y - 0.5, 0.0),
+                                        static_cast<double>(source_height - 1));
+      const int x0 = static_cast<int>(std::floor(clamped_x));
+      const int y0 = static_cast<int>(std::floor(clamped_y));
+      const int x1 = std::min(x0 + 1, source_width - 1);
+      const int y1 = std::min(y0 + 1, source_height - 1);
+      const double fx = clamped_x - x0;
+      const double fy = clamped_y - y0;
+      const double weights[4] = {(1.0 - fx) * (1.0 - fy), fx * (1.0 - fy),
+                                 (1.0 - fx) * fy, fx * fy};
+      const size_t offsets[4] = {
+          (static_cast<size_t>(y0) * source_width + x0) * 3,
+          (static_cast<size_t>(y0) * source_width + x1) * 3,
+          (static_cast<size_t>(y1) * source_width + x0) * 3,
+          (static_cast<size_t>(y1) * source_width + x1) * 3};
+      for (int channel = 0; channel < 3; ++channel) {
+        double value = 0.0;
+        for (int corner = 0; corner < 4; ++corner)
+          value += weights[corner] * rgb[offsets[corner] + channel];
+        out[(static_cast<size_t>(channel) * height + (y + box.pad_y)) * width +
+            (x + box.pad_x)] =
+            static_cast<uint8_t>(std::lround(std::min(std::max(value, 0.0), 255.0)));
+      }
+    }
+  }
+  return out;
+}
+
+// 快速路径与通用路径都必须与参考实现逐元素一致，且输出缓冲跨帧复用。
+void checkInputEquivalence(int source_width, int source_height, int net_width,
+                           int net_height) {
+  const std::vector<uint8_t> rgb = patternedImage(source_width, source_height);
+  const ArmorImage image{rgb.data(), source_width, source_height};
+  const ArmorLetterbox box = armorLetterbox(image, net_width, net_height);
+  CHECK(box.valid);
+  const std::vector<uint8_t> expected =
+      referenceNchwU8(rgb, source_width, source_height, box);
+
+  std::vector<uint8_t> actual_u8;
+  CHECK(writeArmorInputRgbU8(image, box, &actual_u8));
+  CHECK(actual_u8.size() == expected.size());
+  int mismatches = 0;
+  for (size_t i = 0; i < expected.size(); ++i)
+    if (actual_u8[i] != expected[i])
+      ++mismatches;
+  CHECK(mismatches == 0);
+  if (mismatches != 0)
+    std::printf("  input %dx%d -> %dx%d: %d u8 mismatches\n", source_width, source_height,
+                net_width, net_height, mismatches);
+
+  // 第二帧长度不变时不应重新分配缓冲。
+  const size_t capacity = actual_u8.capacity();
+  CHECK(writeArmorInputRgbU8(image, box, &actual_u8));
+  CHECK(actual_u8.capacity() == capacity);
+
+  std::vector<float> actual_float;
+  CHECK(writeArmorInputRgbFloat(image, box, &actual_float));
+  CHECK(actual_float.size() == expected.size());
+  int float_mismatches = 0;
+  for (size_t i = 0; i < expected.size(); ++i)
+    if (!(std::fabs(actual_float[i] - static_cast<double>(expected[i]) / 255.0) <= 1e-6))
+      ++float_mismatches;
+  CHECK(float_mismatches == 0);
 }
 
 // 网络输入坐标下的四角，还原后为 (200,280)(200,400)(320,400)(320,280)。
@@ -166,6 +252,17 @@ void testLetterboxPaddingFill() {
       CHECK(nchw[plane + 8 + x] == static_cast<uint8_t>(10 + channel * 10));
     }
   }
+}
+
+void testInputPathEquivalence() {
+  // 无缩放、无 padding：板端 640x480 -> 640x480 的同形快速路径。
+  checkInputEquivalence(64, 48, 64, 48);
+  // 无缩放但需要上下 padding：填 124 后按行复制。
+  checkInputEquivalence(64, 48, 64, 56);
+  // 需要双线性缩放，无 padding：通用路径。
+  checkInputEquivalence(20, 10, 16, 8);
+  // 缩放并 padding。
+  checkInputEquivalence(20, 10, 16, 10);
 }
 
 void testDecodeConfidenceAndRestore() {
@@ -467,6 +564,7 @@ int main() {
   testLetterboxGeometry();
   testInputTensorLayout();
   testLetterboxPaddingFill();
+  testInputPathEquivalence();
   testDecodeConfidenceAndRestore();
   testArmorSizeFromClass();
   testCandidateFiltering();

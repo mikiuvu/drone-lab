@@ -102,6 +102,8 @@ ArmorLetterbox armorLetterbox(const ArmorImage &image, int input_width, int inpu
  * @param box armorLetterbox 的结果，须 valid。
  * @param out 输出缓冲；成功时长度 3*input_width*input_height，通道顺序 RGB。
  * @return 参数或变换非法时返回 false，且不保证 out 内容。
+ * @note resized 尺寸等于原图尺寸时跳过插值，直接按行做 HWC→NCHW；输出缓冲只在长度变化时
+ *       扩容，可跨帧复用。
  */
 bool writeArmorInputRgbU8(const ArmorImage &image, const ArmorLetterbox &box,
                           std::vector<uint8_t> *out);
@@ -112,6 +114,7 @@ bool writeArmorInputRgbU8(const ArmorImage &image, const ArmorLetterbox &box,
  * @param box armorLetterbox 的结果，须 valid。
  * @param out 输出缓冲；成功时长度 3*input_width*input_height，通道顺序 RGB。
  * @return 参数或变换非法时返回 false，且不保证 out 内容。
+ * @note 与 u8 版本同样在无缩放时跳过插值；取值 0..1 直接写入 float 缓冲，不产生 u8 中间缓冲。
  */
 bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
                              std::vector<float> *out);

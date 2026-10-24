@@ -46,25 +46,61 @@ void sampleBilinear(const ArmorImage &image, double x, double y, uint8_t *rgb) {
   }
 }
 
-// 生成 letterbox 后的行主序 RGB 缓冲，尺寸 input_width*input_height*3。
-bool renderLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
-                        std::vector<uint8_t> *rgb) {
-  if (image.rgb == nullptr || !box.valid)
-    return false;
-  const int width = box.input_width;
-  const int height = box.input_height;
-  rgb->assign(static_cast<size_t>(width) * height * 3, kArmorLetterboxFill);
+// 输出元素类型与取值映射：u8 直通，float 归一化到 0..1。
+struct U8Traits {
+  using Type = uint8_t;
+  static Type From(uint8_t _value) { return _value; }
+  static Type Fill() { return kArmorLetterboxFill; }
+};
 
+struct FloatTraits {
+  using Type = float;
+  static Type From(uint8_t _value) { return static_cast<float>(_value) / 255.0f; }
+  static Type Fill() { return static_cast<float>(kArmorLetterboxFill) / 255.0f; }
+};
+
+/**
+ * @brief letterbox 后按 RGB NCHW 写出，容量可跨帧复用。
+ * @note resized 尺寸等于原图尺寸时不需要插值，直接按行做 HWC→NCHW；需要 padding 时先整幅填
+ *       124 再复制，其余情况走双线性通用路径。
+ */
+template <typename Traits>
+bool writeLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
+                       std::vector<typename Traits::Type> *out) {
+  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
+  if (out->size() != plane * 3)
+    out->resize(plane * 3);
+
+  const bool unscaled =
+      box.resized_width == image.width && box.resized_height == image.height;
+  if (unscaled) {
+    if (box.pad_x != 0 || box.pad_y != 0)
+      std::fill(out->begin(), out->end(), Traits::Fill());
+    for (int y = 0; y < box.resized_height; ++y) {
+      const uint8_t *source_row = image.rgb + static_cast<size_t>(y) * image.width * 3;
+      const size_t target_row =
+          static_cast<size_t>(y + box.pad_y) * box.input_width + box.pad_x;
+      for (int x = 0; x < box.resized_width; ++x) {
+        (*out)[target_row + x] = Traits::From(source_row[x * 3]);
+        (*out)[plane + target_row + x] = Traits::From(source_row[x * 3 + 1]);
+        (*out)[2 * plane + target_row + x] = Traits::From(source_row[x * 3 + 2]);
+      }
+    }
+    return true;
+  }
+
+  std::fill(out->begin(), out->end(), Traits::Fill());
   const double scale_x = static_cast<double>(image.width) / box.resized_width;
   const double scale_y = static_cast<double>(image.height) / box.resized_height;
+  uint8_t rgb[3];
   for (int y = 0; y < box.resized_height; ++y) {
+    const size_t target_row =
+        static_cast<size_t>(y + box.pad_y) * box.input_width + box.pad_x;
     for (int x = 0; x < box.resized_width; ++x) {
-      const double source_x = (x + 0.5) * scale_x - 0.5;
-      const double source_y = (y + 0.5) * scale_y - 0.5;
-      const int target_x = x + box.pad_x;
-      const int target_y = y + box.pad_y;
-      sampleBilinear(image, source_x, source_y,
-                     &(*rgb)[(static_cast<size_t>(target_y) * width + target_x) * 3]);
+      sampleBilinear(image, (x + 0.5) * scale_x - 0.5, (y + 0.5) * scale_y - 0.5, rgb);
+      (*out)[target_row + x] = Traits::From(rgb[0]);
+      (*out)[plane + target_row + x] = Traits::From(rgb[1]);
+      (*out)[2 * plane + target_row + x] = Traits::From(rgb[2]);
     }
   }
   return true;
@@ -156,33 +192,16 @@ ArmorLetterbox armorLetterbox(const ArmorImage &image, int input_width, int inpu
 
 bool writeArmorInputRgbU8(const ArmorImage &image, const ArmorLetterbox &box,
                           std::vector<uint8_t> *out) {
-  if (out == nullptr)
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
     return false;
-  std::vector<uint8_t> interleaved;
-  if (!renderLetterboxRgb(image, box, &interleaved))
-    return false;
-  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
-  out->assign(plane * 3, 0);
-  for (size_t i = 0; i < plane; ++i)
-    for (int channel = 0; channel < 3; ++channel)
-      (*out)[static_cast<size_t>(channel) * plane + i] = interleaved[i * 3 + channel];
-  return true;
+  return writeLetterboxRgb<U8Traits>(image, box, out);
 }
 
 bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
                              std::vector<float> *out) {
-  if (out == nullptr)
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
     return false;
-  std::vector<uint8_t> interleaved;
-  if (!renderLetterboxRgb(image, box, &interleaved))
-    return false;
-  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
-  out->assign(plane * 3, 0.0f);
-  for (size_t i = 0; i < plane; ++i)
-    for (int channel = 0; channel < 3; ++channel)
-      (*out)[static_cast<size_t>(channel) * plane + i] =
-          static_cast<float>(interleaved[i * 3 + channel]) / 255.0f;
-  return true;
+  return writeLetterboxRgb<FloatTraits>(image, box, out);
 }
 
 float armorCandidateConfidence(const float *tensor, int candidates, int candidate_index,
