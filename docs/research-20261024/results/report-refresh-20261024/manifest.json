@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-10-24T16:09:43.455856+00:00",
+  "artifacts": [
+    {
+      "path": "scripts/build_research_20261023_report.py",
+      "bytes": 241077,
+      "sha256": "8e3b130fe80a9a2c662061ba936a04fbefb86198b4ead68299e0081d2c01510d"
+    },
+    {
+      "path": "docs/research-20261023/report.md",
+      "bytes": 71833,
+      "sha256": "6c1ca7502a87684f2e1f77530ae2f1b1aacc9caf28419237742a285fe3e60214"
+    },
+    {
+      "path": "docs/research-20261023/report.pdf",
+      "bytes": 1218186,
+      "sha256": "647c2899f74c033e07d66d9507c7fea08a3d584c3ca0f14cebc3a3e2bc09dd3f"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/research-20261024/npu-uint8-board-evidence.json",
+      "bytes": 12973,
+      "sha256": "5a9c5c3f724e55c250561f1d438858f8862e2742e95b5f4c424aca46b9948666"
+    },
+    {
+      "path": "docs/research-20261024/tof-bvh-sah-evidence.json",
+      "bytes": 6309,
+      "sha256": "1f6c0b0cf2111f77f771c59e1a88adf0cf9e50abbe440508d30efee910ba5d0d"
+    },
+    {
+      "path": "docs/research-20261024/results/tof-bvh-sah-20261024/raw/board-co-base/manifest.json",
+      "bytes": 42665,
+      "sha256": "e305238a4c48c562a9df34849d83ef7dd8994935f81b896e5f7c640fe765fac0"
+    },
+    {
+      "path": "docs/research-20261024/results/tof-bvh-sah-20261024/raw/board-co-cand/manifest.json",
+      "bytes": 42847,
+      "sha256": "13bf7bbf6df97d3f644992f14a8faeb5e3dd981da0793ac999c475db9729ffc4"
+    },
+    {
+      "path": "docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json",
+      "bytes": 42131,
+      "sha256": "bd5984400040145772d6a7e937bbb6b1b4a1ca5263ed5bbd203e850f82c2fec7"
+    }
+  ],
+  "validation": {
+    "commands": [
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py check",
+        "exit_code": 0,
+        "log": "work/report-refresh-20261024/check-delivery.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py markdown",
+        "exit_code": 0,
+        "log": "work/report-refresh-20261024/markdown-delivery.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py pdf",
+        "exit_code": 0,
+        "log": "work/report-refresh-20261024/pdf-delivery.log"
+      },
+      {
+        "command": "pdftoppm -r 110 -png docs/research-20261023/report.pdf work/report-refresh-20261024/render-delivery/page",
+        "exit_code": 0,
+        "log": "work/report-refresh-20261024/render-delivery.log"
+      },
+      {
+        "command": "git diff --check -- scripts/build_research_20261023_report.py docs/research-20261023/report.md",
+        "exit_code": 0
+      }
+    ],
+    "page_count": 24,
+    "rendered_page_count": 24,
+    "visual_review": "All pages reviewed; final page 14 input byte counts reviewed and approved.",
+    "key_page_pngs": [
+      "work/report-refresh-20261024/render-delivery/page-01.png",
+      "work/report-refresh-20261024/render-delivery/page-11.png",
+      "work/report-refresh-20261024/render-delivery/page-12.png",
+      "work/report-refresh-20261024/render-delivery/page-13.png",
+      "work/report-refresh-20261024/render-delivery/page-14.png",
+      "work/report-refresh-20261024/render-delivery/page-18.png",
+      "work/report-refresh-20261024/render-delivery/page-24.png"
+    ]
+  }
+}

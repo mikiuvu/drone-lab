@@ -249,6 +249,42 @@ COMPANION_RUNNER = Path("build") / "companion-tests" / "drone_companion_runner"
 # 避免用磁盘现时 binary 或别批日志冒充该次测试的构建标识。
 COMPANION_EVIDENCE_KEY = ("terrain_raycast_optimization", "companion_ctest")
 
+# 2026-10-24 追加的板端证据：NPU uint8 原始输入前向，以及离线 binned-SAH 重建 BVH。
+# 两份聚合证据 JSON 与板端并发清单均入库，清单作为并发读数与收尾状态的原始来源。
+RESEARCH_20261024_DIR = Path("docs") / "research-20261024"
+NPU_UINT8_EVIDENCE = RESEARCH_20261024_DIR / "npu-uint8-board-evidence.json"
+SAH_EVIDENCE = RESEARCH_20261024_DIR / "tof-bvh-sah-evidence.json"
+SAH_RAW_DIR = RESEARCH_20261024_DIR / "results" / "tof-bvh-sah-20261024" / "raw"
+SAH_MANIFESTS = {
+    "baseline": SAH_RAW_DIR / "board-co-base" / "manifest.json",
+    "candidate": SAH_RAW_DIR / "board-co-cand" / "manifest.json",
+}
+# 两组并发唯一差别是地图索引：地图 SHA-256 按组固定，其余输入两组必须相同。
+SAH_MAP_SHA = {
+    "baseline": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "candidate": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+}
+SAH_INPUT_EQUAL_KEYS = (
+    "board_localization_replay",
+    "npu_forward_runner",
+    "truth.jsonl",
+    "measurements.jsonl",
+    "model.cvimodel",
+    "timing_frame.bin",
+)
+# 并发清单必须含且仅含这四个 run，空表不得自动通过。
+SAH_RUN_KEYS = (
+    "solo_localization",
+    "solo_npu",
+    "concurrent_localization",
+    "concurrent_npu",
+)
+# 正文引用的本地产物：核对清单记录的 SHA-256 与磁盘副本一致，避免读到损坏副本仍生成。
+SAH_ARTIFACT_CHECKS = (
+    "concurrent_localization/co-loc.json",
+    "concurrent_npu/co-output.bin.json",
+)
+
 
 def read_json(path: Path):
     with path.open("r", encoding="utf-8") as stream:
@@ -1607,6 +1643,84 @@ def load_npu_optimization(root: Path) -> NpuOptimization:
     return optimization
 
 
+def load_json_source(root: Path, relative: Path, label: str) -> dict:
+    """读取入库的聚合证据 JSON；缺失即报错，不做静默回退。"""
+    path = root / relative
+    if not path.is_file():
+        raise MissingData(f"缺少{label}：{path}")
+    return read_json(path)
+
+
+def load_sah_manifests(root: Path) -> dict:
+    """读取两份 SAH 板端并发清单并做最小 fail-loud 核对，返回 {组名: 清单}。
+
+    核对项：cleanup_verified 为 true；checks 非空且全为 true（含 valid）；
+    四个 runs 的 exit_status 均为 0；除地图外全部输入的本地与远端 SHA-256 相同；
+    地图 SHA-256 按组等于预期；正文引用的 co-loc.json 与 co-output.bin.json
+    磁盘副本 SHA-256 与清单一致。任一不符即报错，不用损坏或错配的副本生成报告。
+    """
+    manifests = {}
+    equal_inputs = {}
+    for name, relative in SAH_MANIFESTS.items():
+        path = root / relative
+        if not path.is_file():
+            raise MissingData(f"缺少 SAH 板端并发清单：{path}")
+        manifest = read_json(path)
+        if manifest.get("cleanup_verified") is not True:
+            raise MissingData(f"{path} 的 cleanup_verified 不是 true")
+        checks = manifest.get("checks") or {}
+        if not checks or not all(value is True for value in checks.values()):
+            raise MissingData(f"{path} 的 checks 未全部通过：{checks}")
+        if checks.get("valid") is not True:
+            raise MissingData(f"{path} 的 checks.valid 不是 true")
+        runs = manifest.get("runs") or {}
+        if set(runs) != set(SAH_RUN_KEYS):
+            raise MissingData(
+                f"{path} 的 runs 键为 {sorted(runs)}，与预期四组 {sorted(SAH_RUN_KEYS)} 不一致"
+            )
+        for run_name in SAH_RUN_KEYS:
+            if as_float(runs[run_name].get("exit_status")) != 0:
+                raise MissingData(
+                    f"{path} 的 {run_name} 退出状态非 0：{runs[run_name].get('exit_status')}"
+                )
+        inputs = manifest.get("remote_inputs") or {}
+        map_entry = inputs.get("terrain.rmtmap") or {}
+        map_sha = map_entry.get("local_sha256")
+        if (
+            not map_sha
+            or map_sha != map_entry.get("remote_sha256")
+            or map_sha != SAH_MAP_SHA[name]
+        ):
+            raise MissingData(
+                f"{path} 的地图 SHA-256 本地 {map_sha}、远端 "
+                f"{map_entry.get('remote_sha256')} 与预期 {SAH_MAP_SHA[name]} 不一致"
+            )
+        equal_inputs[name] = {}
+        for key in SAH_INPUT_EQUAL_KEYS:
+            entry = inputs.get(key) or {}
+            local_sha = entry.get("local_sha256")
+            if not local_sha or local_sha != entry.get("remote_sha256"):
+                raise MissingData(f"{path} 的输入 {key} 本地与远端 SHA-256 不一致或缺失")
+            equal_inputs[name][key] = local_sha
+        for artifact_key in SAH_ARTIFACT_CHECKS:
+            entry = (manifest.get("artifacts") or {}).get(artifact_key) or {}
+            if entry.get("present") is not True or not entry.get("local_sha256"):
+                raise MissingData(f"{path} 缺少产物记录：{artifact_key}")
+            local = path.parent / str(entry.get("local") or "")
+            if not local.is_file():
+                raise MissingData(f"{path} 引用的本地产物不存在：{local}")
+            actual = sha256_file(local)
+            if actual != entry["local_sha256"] or actual != entry.get("remote_sha256"):
+                raise MissingData(
+                    f"{local} 的 SHA-256 {actual} 与清单本地 {entry['local_sha256']}、"
+                    f"远端 {entry.get('remote_sha256')} 不一致"
+                )
+        manifests[name] = manifest
+    if equal_inputs.get("baseline") != equal_inputs.get("candidate"):
+        raise MissingData("SAH 两组的非地图输入 SHA-256 不一致")
+    return manifests
+
+
 def _board_copy_keep(path: Path) -> bool:
     """板端最小入库白名单：汇总、清单、设备信息、各工况原始 JSON 与 OOM 证据。"""
     if path.name in BOARD_COPY_FIXED or path.name in BOARD_COPY_EXTRA:
@@ -1823,6 +1937,9 @@ class ReportData:
     companion_tests: CompanionTests
     npu: NpuEvidence
     npu_optimization: NpuOptimization
+    npu_uint8: dict
+    sah: dict
+    sah_manifests: dict
     sources: list = field(default_factory=list)
 
 
@@ -1839,6 +1956,9 @@ def collect(root: Path) -> ReportData:
     companion_tests = load_companion_tests(root, localization_realtime)
     npu = load_npu(root)
     npu_optimization = load_npu_optimization(root)
+    npu_uint8 = load_json_source(root, NPU_UINT8_EVIDENCE, "板端 NPU uint8 原始输入证据")
+    sah = load_json_source(root, SAH_EVIDENCE, "离线 SAH 重建 BVH 证据")
+    sah_manifests = load_sah_manifests(root)
     sources = [
         scenarios.path,
         *board.sources,
@@ -1849,6 +1969,10 @@ def collect(root: Path) -> ReportData:
         *npu.sources,
         *npu_optimization.sources,
         *paths,
+        root / NPU_UINT8_EVIDENCE,
+        root / SAH_EVIDENCE,
+        root / "docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json",
+        *(root / relative for relative in SAH_MANIFESTS.values()),
     ]
     for extra in (
         root / "docs" / "research-20261023" / "tof-sources.md",
@@ -1870,6 +1994,9 @@ def collect(root: Path) -> ReportData:
         companion_tests=companion_tests,
         npu=npu,
         npu_optimization=npu_optimization,
+        npu_uint8=npu_uint8,
+        sah=sah,
+        sah_manifests=sah_manifests,
         sources=sources,
     )
 
@@ -3087,6 +3214,255 @@ def _figure_source_rows(numbering: Numbering):
     return [[f"图 {row[0]}", row[1], row[2]] for row in rows]
 
 
+def dig(node, *keys):
+    """按嵌套键取值，遇到非字典返回 None。"""
+    for key in keys:
+        if not isinstance(node, dict):
+            return None
+        node = node.get(key)
+    return node
+
+
+def _sha16(entry):
+    """取记录里的 SHA-256 前 16 位；缺失返回占位符。"""
+    digest = entry.get("sha256") if isinstance(entry, dict) else None
+    return str(digest)[:16] if digest else "—"
+
+
+NPU_UINT8_ORDER_LABELS = {
+    "bf16_then_uint8": "bf16 → uint8",
+    "uint8_then_bf16": "uint8 → bf16",
+}
+
+
+def _npu_uint8_run(data: ReportData, order: str, model: str) -> dict:
+    for run in dig(data.npu_uint8, "solo_200_10", "runs") or []:
+        if run.get("order") == order and run.get("model") == model:
+            return run
+    return {}
+
+
+def _npu_uint8_solo_rows(data: ReportData, columns):
+    """solo 表按列组拆分，避免单表列宽超过纸宽。"""
+    rows = []
+    for run in dig(data.npu_uint8, "solo_200_10", "runs") or []:
+        rows.append(
+            [
+                NPU_UINT8_ORDER_LABELS.get(run.get("order"), str(run.get("order"))),
+                str(run.get("model")),
+                *[columns[key](run) for key in columns],
+            ]
+        )
+    return rows
+
+
+NPU_UINT8_STAGE_COLUMNS = {
+    "预处理 ms": lambda run: fmt(run.get("preprocess_ms_mean"), 4),
+    "推理 ms": lambda run: fmt(run.get("forward_ms_mean"), 4),
+    "解码 ms": lambda run: fmt(run.get("decode_ms_mean"), 4),
+    "输出拷贝 ms": lambda run: fmt(run.get("output_copy_ms_mean"), 4),
+}
+NPU_UINT8_TIMING_COLUMNS = {
+    "端到端 ms": lambda run: fmt(run.get("end_to_end_ms_mean"), 4),
+    "Hz": lambda run: fmt(run.get("hz"), 4),
+    "进程 CPU %": lambda run: fmt(run.get("process_cpu_percent_of_wall"), 4),
+    "峰值 RSS KiB": lambda run: fmt(run.get("peak_rss_kb"), 0),
+}
+
+
+def _npu_uint8_coexist_rows(data: ReportData):
+    rows = []
+    for run in dig(data.npu_uint8, "coexistence", "runs") or []:
+        rows.append(
+            [
+                str(run.get("model")),
+                fmt(dig(run, "npu", "hz"), 4),
+                fmt(dig(run, "npu", "process_cpu_percent_of_wall"), 4),
+                fmt(dig(run, "machine_cpu", "busy_percent_sampling_window"), 4),
+                fmt(dig(run, "localization", "ticks_per_second"), 4),
+                fmt(dig(run, "localization", "estimator_ms_p99"), 4),
+                "是" if dig(run, "window_ns", "strictly_inside") else "否",
+            ]
+        )
+    return rows
+
+
+def _npu_uint8_input_rows(data: ReportData):
+    entries = [
+        ("uint8 模型", dig(data.npu_uint8, "models", "uint8_candidate")),
+        ("BF16 对照模型", dig(data.npu_uint8, "models", "bf16_baseline")),
+        ("NPU runner", dig(data.npu_uint8, "runner")),
+        ("timing frame", dig(data.npu_uint8, "inputs", "timing_frame")),
+        ("定位二进制", dig(data.npu_uint8, "inputs", "localization_binary")),
+        ("地图", dig(data.npu_uint8, "inputs", "map")),
+    ]
+    return [
+        [label, fmt(entry.get("bytes"), 0), _sha16(entry)]
+        for label, entry in entries
+        if isinstance(entry, dict)
+    ]
+
+
+def _sah_map_rows(data: ReportData):
+    base = data.sah.get("input_map") or {}
+    cand = data.sah.get("candidate_map") or {}
+    return [
+        ["文件字节", fmt(base.get("bytes"), 0), fmt(cand.get("bytes"), 0)],
+        ["SHA-256 前 16 位", _sha16(base), _sha16(cand)],
+        ["三角形", fmt(base.get("triangles"), 0), fmt(cand.get("triangles"), 0)],
+        ["节点", fmt(base.get("nodes"), 0), fmt(cand.get("nodes"), 0)],
+        ["叶子", fmt(base.get("leaves"), 0), fmt(cand.get("leaves"), 0)],
+        [
+            "叶上限 / flags / version",
+            f"{fmt(base.get('leaf_limit'), 0)} / {fmt(base.get('flags'), 0)} / {fmt(base.get('version'), 0)}",
+            f"{fmt(cand.get('leaf_limit'), 0)} / {fmt(cand.get('flags'), 0)} / {fmt(cand.get('version'), 0)}",
+        ],
+    ]
+
+
+def _sah_host_rows(data: ReportData):
+    compare = data.sah.get("host_compare") or {}
+    timing = data.sah.get("host_timing") or {}
+    base = dig(data.sah, "probe_counts", "baseline") or {}
+    cand = dig(data.sah, "probe_counts", "candidate") or {}
+    mismatch = sum(
+        as_float(compare.get(key)) or 0
+        for key in (
+            "found_mismatch",
+            "depth_bit_mismatch",
+            "point_bit_mismatch",
+            "normal_bit_mismatch",
+        )
+    )
+    return [
+        [
+            "语料射线 / 命中数",
+            f"{fmt(compare.get('rays'), 0)} / {fmt(compare.get('baseline_found'), 0)}",
+            f"{fmt(compare.get('expected_rays'), 0)} / {fmt(compare.get('candidate_found'), 0)}",
+        ],
+        ["found/depth/point/normal 位差", fmt(mismatch, 0), fmt(mismatch, 0)],
+        [
+            "主机中位耗时 ms",
+            fmt(timing.get("baseline_median_ms"), 4),
+            fmt(timing.get("candidate_median_ms"), 4),
+        ],
+        [
+            "命中校验和",
+            fmt_exact(timing.get("baseline_checksum")),
+            fmt_exact(timing.get("candidate_checksum")),
+        ],
+        [
+            "box_calls 每射线均值",
+            fmt(base.get("box_calls_mean"), 3),
+            fmt(cand.get("box_calls_mean"), 3),
+        ],
+        [
+            "tri_tests 每射线均值",
+            fmt(base.get("tri_tests_mean"), 3),
+            fmt(cand.get("tri_tests_mean"), 3),
+        ],
+        ["pops_total", fmt(base.get("pops_total"), 0), fmt(cand.get("pops_total"), 0)],
+    ]
+
+
+def _sah_board_rows(data: ReportData):
+    coexist = data.sah.get("board_coexistence") or {}
+    base = coexist.get("baseline") or {}
+    cand = coexist.get("candidate") or {}
+    acc = coexist.get("accuracy") or {}
+    npu_cpu_base = dig(
+        data.sah_manifests, "baseline", "runs", "concurrent_npu", "view", "process_cpu", "percent_of_wall"
+    )
+    npu_cpu_cand = dig(
+        data.sah_manifests, "candidate", "runs", "concurrent_npu", "view", "process_cpu", "percent_of_wall"
+    )
+    return [
+        [
+            "定位主循环平均吞吐 Hz",
+            fmt(base.get("ticks_per_second"), 4),
+            fmt(cand.get("ticks_per_second"), 4),
+        ],
+        [
+            "定位主循环 elapsed s",
+            fmt(base.get("elapsed_s"), 4),
+            fmt(cand.get("elapsed_s"), 4),
+        ],
+        [
+            "定位进程 CPU %",
+            fmt_ratio(base.get("loc_process_cpu_fraction"), 4),
+            fmt_ratio(cand.get("loc_process_cpu_fraction"), 4),
+        ],
+        ["估计耗时 s", fmt(base.get("estimator_s"), 4), fmt(cand.get("estimator_s"), 4)],
+        [
+            "tick 计算 P99 ms",
+            fmt(base.get("tick_compute_p99_ms"), 4),
+            fmt(cand.get("tick_compute_p99_ms"), 4),
+        ],
+        [
+            "tick 计算最大 ms",
+            fmt(base.get("tick_compute_max_ms"), 4),
+            fmt(cand.get("tick_compute_max_ms"), 4),
+        ],
+        [
+            "计算超预算 tick",
+            fmt(base.get("over_budget_ticks"), 0),
+            fmt(cand.get("over_budget_ticks"), 0),
+        ],
+        [
+            "调度迟到",
+            fmt(base.get("deadline_misses"), 0),
+            fmt(cand.get("deadline_misses"), 0),
+        ],
+        [
+            "定位稳态 RSS KiB",
+            fmt(base.get("steady_rss_kib"), 0),
+            fmt(cand.get("steady_rss_kib"), 0),
+        ],
+        [
+            "整机 CPU %（/proc/stat 采样）",
+            fmt(base.get("machine_cpu_percent"), 4),
+            fmt(cand.get("machine_cpu_percent"), 4),
+        ],
+        ["NPU 端到端 FPS", fmt(base.get("npu_e2e_fps"), 4), fmt(cand.get("npu_e2e_fps"), 4)],
+        ["NPU 进程 CPU %", fmt(npu_cpu_base, 4), fmt(npu_cpu_cand, 4)],
+        [
+            "NPU 仅 forward 容量 Hz",
+            fmt(base.get("npu_forward_hz_mean"), 4),
+            fmt(cand.get("npu_forward_hz_mean"), 4),
+        ],
+        ["水平 RMSE m", fmt_exact(acc.get("xy_rmse_m")), fmt_exact(acc.get("xy_rmse_m"))],
+        [
+            "最大水平误差 m",
+            fmt_exact(acc.get("max_xy_error_m")),
+            fmt_exact(acc.get("max_xy_error_m")),
+        ],
+    ]
+
+
+def _sah_input_rows(data: ReportData):
+    inputs = data.sah_manifests["candidate"]["inputs"]
+    entries = [
+        ("baseline 地图", data.sah.get("input_map")),
+        ("SAH 地图", data.sah.get("candidate_map")),
+        ("定位二进制", inputs["board_localization_replay"]),
+        ("NPU runner", inputs["npu_forward_runner"]),
+        ("uint8 模型", inputs["model.cvimodel"]),
+        ("timing frame", inputs["timing_frame.bin"]),
+        ("主机 trace", data.sah.get("host_trace")),
+        ("板端 trace", data.sah.get("board_trace")),
+    ]
+    rows = [
+        [label, fmt(entry.get("bytes"), 0), _sha16(entry)]
+        for label, entry in entries
+        if isinstance(entry, dict)
+    ]
+    for name, relative in SAH_MANIFESTS.items():
+        path = data.root / relative
+        if path.is_file():
+            rows.append([f"{name} 并发清单", fmt(path.stat().st_size, 0), sha256_file(path)[:16]])
+    return rows
+
+
 def build_blocks(data: ReportData, figure_dir: Path) -> list:
     reference = data.board.reference()
     seeds = data.localization.seeds()
@@ -3811,13 +4187,252 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(
         paragraph(
             "限制：仍是离线固定帧回放，不是相机实时采集；PnP 未接入，训练用物理点与相机标定的对应关系"
-            "尚未核验；定位回放与 NPU 检测两路分别实测，未做并发实验，也不把两路的单独平均相加"
+            "尚未核验；第 8 节批次的定位回放与 NPU 检测两路分别实测，未做并发实验；后续并发见第 9 节，也不把两路的单独平均相加"
             "当作整机并发负载；进程 CPU 与既有检测链的读数不可直接比较，"
             "因为帧率、算法与工作内容不同，不构成等精度加速结论。"
         )
     )
 
-    blocks.append(h1("9 ToF 定位误差与有效率"))
+    blocks.append(h1("9 板端 NPU uint8 输入与 SAH 索引最新实测（2026-10-24）"))
+    blocks.append(
+        paragraph(
+            "本节为 2026-10-24 的两项板端测量：一是 NPU 前向改用 uint8 原始输入张量，"
+            "二是 ToF 定位所用完整地形 BVH 改用离线 binned-SAH 重建索引。"
+            "两项都在离线固定帧或历史回放记录上进行，不含真实相机采集、PnP 与飞控闭环。"
+        )
+    )
+    uint8 = data.npu_uint8
+    contract = uint8.get("board_observed_input_contract") or {}
+    solo_forward_bf16 = _npu_uint8_run(data, "bf16_then_uint8", "bf16")
+    solo_forward_uint8 = _npu_uint8_run(data, "bf16_then_uint8", "uint8")
+    coexist_runs = dig(uint8, "coexistence", "runs") or []
+    coexist_bf16 = next((run for run in coexist_runs if run.get("model") == "bf16"), {})
+    coexist_uint8 = next((run for run in coexist_runs if run.get("model") == "uint8"), {})
+
+    blocks.append(h2("9.1 NPU uint8 原始输入前向"))
+    blocks.append(
+        paragraph(
+            "在第 8 节输入路径优化的基础上，只把网络输入张量改为 uint8 原始像素（"
+            f"`{contract.get('name')}`，{contract.get('shape')}，qscale {contract.get('qscale')}、"
+            f"zero_point {contract.get('zero_point')}、pixel_format {contract.get('pixel_format')}），"
+            "模型权重仍为 BF16，未做 INT8 权重量化。测量为离线固定帧回放、单进程常驻、200 次循环与 10 次预热。"
+            "6 个固定验证帧与 timing frame 在 BF16 对照模型与 uint8 候选之间输出张量逐字节相同、检测结果相同；"
+            "反序轮次只复测 timing frame 与 frame_000006，与首轮一致。位模式一致只说明该输入路径未改变输出，"
+            "不覆盖标签级精度。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU uint8 原始输入 solo 阶段耗时（200/10，每行 1 组）"),
+            ["顺序", "模型", *NPU_UINT8_STAGE_COLUMNS.keys()],
+            _npu_uint8_solo_rows(data, NPU_UINT8_STAGE_COLUMNS),
+            ["l", "l", *["r"] * len(NPU_UINT8_STAGE_COLUMNS)],
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU uint8 原始输入 solo 吞吐与资源（200/10，每行 1 组）"),
+            ["顺序", "模型", *NPU_UINT8_TIMING_COLUMNS.keys()],
+            _npu_uint8_solo_rows(data, NPU_UINT8_TIMING_COLUMNS),
+            ["l", "l", *["r"] * len(NPU_UINT8_TIMING_COLUMNS)],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "单进程 200/10：bf16 → uint8 顺序端到端 "
+            f"{fmt(solo_forward_bf16.get('end_to_end_ms_mean'), 4)} → "
+            f"{fmt(solo_forward_uint8.get('end_to_end_ms_mean'), 4)} ms（"
+            f"{fmt(solo_forward_bf16.get('hz'), 4)} → {fmt(solo_forward_uint8.get('hz'), 4)} Hz），进程 CPU "
+            f"{fmt(solo_forward_bf16.get('process_cpu_percent_of_wall'), 4)}% → "
+            f"{fmt(solo_forward_uint8.get('process_cpu_percent_of_wall'), 4)}%，反序一致；"
+            "收益来自预处理 "
+            f"{fmt(solo_forward_bf16.get('preprocess_ms_mean'), 4)} → "
+            f"{fmt(solo_forward_uint8.get('preprocess_ms_mean'), 4)} ms，而推理 "
+            f"{fmt(solo_forward_bf16.get('forward_ms_mean'), 4)} → "
+            f"{fmt(solo_forward_uint8.get('forward_ms_mean'), 4)} ms 变慢，两者大部分抵消，"
+            "端到端收益约 1%。每组顺序只有 1 组数据，不作为统计显著性结论。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU uint8 原始输入与定位并发（40/5，各 1 组）"),
+            ["模型", "NPU Hz", "NPU 进程 CPU %", "整机 busy %", "定位 Hz", "估计器 P99 ms", "窗口严格包含"],
+            _npu_uint8_coexist_rows(data),
+            ["l", "r", "r", "r", "r", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "与定位并发：NPU "
+            f"{fmt(dig(coexist_bf16, 'npu', 'hz'), 4)} → {fmt(dig(coexist_uint8, 'npu', 'hz'), 4)} Hz、"
+            "NPU 进程 CPU "
+            f"{fmt(dig(coexist_bf16, 'npu', 'process_cpu_percent_of_wall'), 4)}% → "
+            f"{fmt(dig(coexist_uint8, 'npu', 'process_cpu_percent_of_wall'), 4)}%，定位 "
+            f"{fmt(dig(coexist_bf16, 'localization', 'ticks_per_second'), 4)} → "
+            f"{fmt(dig(coexist_uint8, 'localization', 'ticks_per_second'), 4)} Hz。"
+            "两组 NPU 稳态窗口都严格落在定位主循环内，valid 与 cleanup_verified 均为 true，"
+            "定位水平 RMSE 与输入、ToF 指纹不变。整机 busy % 为采样窗口内 /proc/stat 的平均整机负载，"
+            "不是 NPU 硬件利用率。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU uint8 原始输入与哈希"),
+            ["输入", "字节", "SHA-256 前 16 位"],
+            _npu_uint8_input_rows(data),
+            ["l", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "限制：离线固定帧回放，不是相机实时采集；PnP 与位姿解算、飞控与闭环控制、长时温漂与"
+            "多组重复统计、INT8 权重量化都尚未验证；所测 480×640 配置仍未达到 15 Hz，"
+            "候选不修改定位算法与 10 ms 预算。"
+        )
+    )
+
+    sah = data.sah
+    coexist = sah.get("board_coexistence") or {}
+    sah_base = coexist.get("baseline") or {}
+    sah_cand = coexist.get("candidate") or {}
+    sah_acc = coexist.get("accuracy") or {}
+    sah_timing = sah.get("host_timing") or {}
+    sah_speedup = fmt(sah_timing.get("speedup"), 2)
+    sah_samples = as_float(
+        dig(data.sah_manifests, "candidate", "runs", "concurrent_localization", "view", "samples")
+    )
+
+    blocks.append(h2("9.2 离线 binned-SAH 重建 BVH 索引"))
+    blocks.append(
+        paragraph(
+            "用 3 轴 16 bin 的 binned SAH 重建第 5 节紧凑地形 `terrain_rmuc2027.rmtmap` 的 BVH："
+            "三角形顶点位模式与每面平行判定阈值按记录对原样搬运、不重算，三角形与阈值成对置换，"
+            "只改变索引与存储次序；构建器为离线工具，主机侧构建、板端只读。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("SAH 地图结构（baseline vs SAH）"),
+            ["指标", "baseline", "SAH"],
+            _sah_map_rows(data),
+            ["l", "r", "r"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "结构校验：44 B 记录逐 original id 字节校验 0 处不一致、多重集相等，置换为双射，"
+            "无叶子超过 8，children 索引恒大于 parent，无空子树。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("SAH 主机正确性与计时（50299 条射线语料）"),
+            ["项目", "baseline", "SAH"],
+            _sah_host_rows(data),
+            ["l", "r", "r"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "主机正确性：同一份射线语料下 found 标志与命中后的 depth/point/normal double 位模式逐位一致，"
+            f"命中数同为 {fmt(dig(sah, 'host_compare', 'baseline_found'), 0)}；4 对无探针交替计时"
+            "（加载与解析在计时之外）中位 "
+            f"{fmt(sah_timing.get('baseline_median_ms'), 4)} → "
+            f"{fmt(sah_timing.get('candidate_median_ms'), 4)} ms（约 {sah_speedup}x），两侧命中校验和一致。"
+            "工作量计数仅用于解释瓶颈，不作为性能结论：每射线 box_calls 均值 "
+            f"{fmt(dig(sah, 'probe_counts', 'baseline', 'box_calls_mean'), 3)} → "
+            f"{fmt(dig(sah, 'probe_counts', 'candidate', 'box_calls_mean'), 3)}、tri_tests 均值 "
+            f"{fmt(dig(sah, 'probe_counts', 'baseline', 'tri_tests_mean'), 3)} → "
+            f"{fmt(dig(sah, 'probe_counts', 'candidate', 'tri_tests_mean'), 3)}。"
+            f"该 {sah_speedup}x 为主机 raycast 计时，不能替代板端定位的精确加速比。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "板端：同一生产定位二进制、同一 NPU runner、同一 uint8 模型与同一 timing frame，"
+            "定位参数为 start 7 s、seconds 10、eval-start 3、tof-hz 15、seed 2027、vehicles 1、paced 1，"
+            "并发 NPU 40 iters、5 warmup；唯一差别是地图索引。"
+            "trace 回放两次均 "
+            f"{fmt(dig(sah, 'board_trace', 'records'), 0)} 条、"
+            f"{fmt(dig(sah, 'board_trace', 'bytes'), 0)} B、SHA-256 同为 "
+            f"{_sha16(sah.get('board_trace'))}，逐字节一致；两组各 18 个产物板端与本地 SHA-256 全部一致，"
+            "NPU 稳态窗口严格包含于定位主循环窗口内。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("SAH 板端定位与 NPU 并发（单组）"),
+            ["指标", "baseline", "SAH"],
+            _sah_board_rows(data),
+            ["l", "r", "r"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "结论：SAH 索引把定位主循环平均吞吐 "
+            f"{fmt(sah_base.get('ticks_per_second'), 4)} → {fmt(sah_cand.get('ticks_per_second'), 4)} Hz"
+            f"（{fmt(sah_samples, 0)} 个 tick、窗口 {fmt(sah_base.get('elapsed_s'), 4)} → "
+            f"{fmt(sah_cand.get('elapsed_s'), 4)} s），定位进程 CPU "
+            f"{fmt_ratio(sah_base.get('loc_process_cpu_fraction'), 4)} → "
+            f"{fmt_ratio(sah_cand.get('loc_process_cpu_fraction'), 4)}、整机 busy（/proc/stat 采样）"
+            f"{fmt(sah_base.get('machine_cpu_percent'), 4)}% → {fmt(sah_cand.get('machine_cpu_percent'), 4)}%，"
+            "tick 计算 P99 "
+            f"{fmt(sah_base.get('tick_compute_p99_ms'), 3)} → {fmt(sah_cand.get('tick_compute_p99_ms'), 3)} ms、最大 "
+            f"{fmt(sah_base.get('tick_compute_max_ms'), 3)} → {fmt(sah_cand.get('tick_compute_max_ms'), 3)} ms，"
+            f"计算超预算 {fmt(sah_base.get('over_budget_ticks'), 0)} → "
+            f"{fmt(sah_cand.get('over_budget_ticks'), 0)}、调度迟到 "
+            f"{fmt(sah_base.get('deadline_misses'), 0)} → {fmt(sah_cand.get('deadline_misses'), 0)}。"
+            "平均吞吐已到 100 Hz 量级，但 10 ms 硬实时仍未满足：P99 "
+            f"{fmt(sah_cand.get('tick_compute_p99_ms'), 3)} ms 高于预算，仍有 "
+            f"{fmt(sah_cand.get('over_budget_ticks'), 0)} 个 tick 计算超预算、"
+            f"{fmt(sah_cand.get('deadline_misses'), 0)} 次调度迟到，不能只按平均频率判定达标。"
+            f"定位水平 RMSE {fmt_exact(sah_acc.get('xy_rmse_m'))} m、最大水平误差 "
+            f"{fmt_exact(sah_acc.get('max_xy_error_m'))} m 与输入、ToF 指纹逐位不变；NPU 端到端 "
+            f"{fmt(sah_base.get('npu_e2e_fps'), 4)} → {fmt(sah_cand.get('npu_e2e_fps'), 4)} FPS，"
+            "仅 forward 容量均值 "
+            f"{fmt(sah_base.get('npu_forward_hz_mean'), 4)} → {fmt(sah_cand.get('npu_forward_hz_mean'), 4)} Hz，"
+            "端到端与仅 forward 是两个口径，不混用，也不与定位进程 CPU 相加。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("SAH 输入与哈希"),
+            ["输入", "字节", "SHA-256 前 16 位"],
+            _sah_input_rows(data),
+            ["l", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "限制：单机、无通信、无光流的 ToF+IMU+高度辅助标称剖面，真值轨迹取自仿真回放记录，"
+            "不是实机飞行数据；每组并发只有 1 组数据，不做统计显著性结论；SAH 只改变索引与存储次序，"
+            "不修改定位算法与 10 ms 预算。"
+        )
+    )
+
+    smoke_manifest = Path("docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json")
+    smoke = load_json_source(data.root, smoke_manifest, "当前候选板端复测")
+    if smoke.get("checks", {}).get("valid") is not True or smoke.get("cleanup_verified") is not True:
+        raise MissingData("当前候选板端复测 checks.valid/cleanup_verified 未通过")
+    smoke_loc = smoke["runs"]["concurrent_localization"]["view"]
+    smoke_npu = smoke["runs"]["concurrent_npu"]["view"]
+    blocks.append(
+        paragraph(
+            "2026-10-24 相同输入、相同条件的候选复测（1001 ticks）：定位 "
+            f"{fmt(smoke_loc['loop']['ticks_per_second'], 5)} Hz、进程 CPU "
+            f"{fmt_ratio(smoke_loc['timing']['cpu_fraction_of_wall'], 5)}，整机 busy "
+            f"{fmt(smoke['derived']['concurrent_machine_cpu']['busy_percent'], 5)}%；NPU "
+            f"{fmt(smoke_npu['end_to_end']['hz'], 4)} FPS、进程 CPU "
+            f"{fmt(smoke_npu['process_cpu']['percent_of_wall'], 4)}%；tick 计算 P99 "
+            f"{fmt(smoke_loc['timing']['tick_compute_ms']['p99'], 5)} / 最大 "
+            f"{fmt(smoke_loc['timing']['tick_compute_ms']['max'], 5)} ms，"
+            f"{smoke_loc['loop']['compute_over_budget_ticks']} 个计算超预算、"
+            f"{smoke_loc['loop']['deadline_misses']} 次调度迟到，10 ms 硬实时仍未满足。"
+            "输入与 ToF 指纹、RMSE 与原候选相同。来源：" + smoke_manifest.as_posix() + "。"
+        )
+    )
+
+    blocks.append(h1("10 ToF 定位误差与有效率"))
     seed_text = f"（{', '.join(str(seed) for seed in seeds)}）" if seeds else ""
     blocks.append(
         paragraph(
@@ -3885,7 +4500,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         )
     blocks.append(paragraph(_occlusion_text(data)))
 
-    blocks.append(h1("10 多机通信对照"))
+    blocks.append(h1("11 多机通信对照"))
     blocks.append(
         paragraph(
             "通信对照在同一场景、同一模式与同一种子下配对比较，"
@@ -3910,7 +4525,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(paragraph(_communication_text(data)))
     blocks.append(paragraph(_pairing_text(data)))
 
-    blocks.append(h1("11 瓶颈与决策"))
+    blocks.append(h1("12 瓶颈与决策"))
     blocks.append(paragraph(_bottleneck_text(data, reference)))
     blocks.append(
         table(
@@ -3922,11 +4537,11 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     )
     blocks.append(paragraph(_decision_text(data, reference)))
 
-    blocks.append(h1("12 后续验证"))
+    blocks.append(h1("13 后续验证"))
     blocks.append(paragraph(_followup_text(data)))
 
-    blocks.append(h1("13 复现附录"))
-    blocks.append(h2("13.1 生成命令"))
+    blocks.append(h1("14 复现附录"))
+    blocks.append(h2("14.1 生成命令"))
     blocks.append(
         code(
             "$ErrorActionPreference = 'Stop'\n"
@@ -3951,7 +4566,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "$reportPython 与 $poppler 按该运行时在本机的实际路径填写。"
         )
     )
-    blocks.append(h2("13.2 输入数据清单"))
+    blocks.append(h2("14.2 输入数据清单"))
     blocks.append(
         table(
             numbering.table("输入文件与摘要"),
@@ -3960,7 +4575,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "r", "l"],
         )
     )
-    blocks.append(h2("13.3 图表口径"))
+    blocks.append(h2("14.3 图表口径"))
     blocks.append(
         table(
             numbering.table("图表输入与计算式"),
@@ -3969,7 +4584,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "l", "l"],
         )
     )
-    blocks.append(h2("13.4 数值核对"))
+    blocks.append(h2("14.4 数值核对"))
     blocks.append(paragraph(_validation_text(data)))
     extra_windows = [window for window in data.localization.windows() if window != data.localization.primary_window()]
     if extra_windows:
@@ -4004,7 +4619,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
                 ["l", "l", "l", "r", "r", "r", "r"],
             )
         )
-    blocks.append(h2("13.5 测试状态"))
+    blocks.append(h2("14.5 测试状态"))
     companion = data.companion_tests
     companion_runner = ""
     if companion.runner_sha256:
@@ -4030,7 +4645,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "的姿态时间对齐用例修复前航向断言给出期望 -0.03、实测 -1.03，本次运行记为通过。"
         )
     )
-    blocks.append(h2("13.6 来源"))
+    blocks.append(h2("14.6 来源"))
     blocks.append(
         paragraph(
             "场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、"
@@ -4048,7 +4663,10 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "NPU 输入路径优化见 docs/research-20261023/npu-optimization-findings.md，"
             "采用批次的汇总为 docs/research-20261023/npu-optimization-evidence.json，"
             f"其 SHA-256（LF 归一化）为 {NPU_OPT_EVIDENCE_SHA256}，字节数 {NPU_OPT_EVIDENCE_BYTES}。"
-            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 13.2 清单）；"
+            "uint8 输入与 SAH 索引见 docs/research-20261024/npu-uint8-board-findings.md、"
+            "docs/research-20261024/tof-bvh-sah-findings.md 及对应 evidence.json；"
+            "板端并发原始 manifest 见第 14.2 节清单。"
+            "场景与定位数字来自原始 JSON（见 14.2 清单）；"
             "板端数字取自板端测量 JSON 与 summary 的 device 字段。"
         )
     )
@@ -4112,7 +4730,7 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
 
     skipped = reference.skipped_fraction
     second = [
-        f"实机负载方面，参考配置 {reference.name} 完成 "
+        f"2026-10-23 板端负载参考配置 {reference.name} 完成 "
         f"{fmt(reference.elapsed_s, 0)} s 运行：实测视觉频率 "
         f"{fmt(reference.achieved_hz('vision_detect_pnp'), 2)} Hz、导航频率 "
         f"{fmt(reference.achieved_hz('navigation'), 2)} Hz，平均进程 CPU "
@@ -4125,53 +4743,26 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
         f"10 ms 截止期违例 {fmt(as_float(reference.data.get('deadline_misses')), 0)} 次"
         f"（{fmt(reference.elapsed_s, 0)} s 内累计）。"
     ]
-    paced_localization = data.board_localization.paced_run()
-    if paced_localization is not None:
-        second.append(
-            "整幅 RMUC2027 地形在 10/23 的加载阶段被内核 OOM 终止；2026-10-24 改用紧凑 BVH 后"
-            "已在板端载入并运行定位（定频 10 s 窗水平 RMSE "
-            f"{fmt(as_float(paced_localization.result.get('xy_rmse_m')), 4)} m、水平有效率 "
-            f"{fmt(as_float(paced_localization.result.get('xy_valid_fraction')), 3)}），"
-            "但 100 Hz 实时回放仍未达标（"
-            f"{fmt(paced_localization.loop('deadline_misses'), 0)} / "
-            f"{fmt(as_float(paced_localization.result.get('samples')), 0)}"
-            " 个 tick 超过 10 ms 截止期）。"
-        )
-    ab = data.localization_ab
-    if ab.paced_pairs():
-        synth_ab = ab.pair("synth", True)
-        file_ab = ab.pair("file", True)
-        second.append(
-            "板端回放的输入可靠性与 A/B（2026-10-24）：修复时间窗与选中车辆校验、"
-            "固定随机数抽样顺序后，定频合成量测模式循环墙钟 "
-            f"{fmt(synth_ab.loop('baseline', 'wall_s'), 2)} → {fmt(synth_ab.loop('new', 'wall_s'), 2)} s，"
-            "文件量测模式 "
-            f"{fmt(file_ab.loop('baseline', 'wall_s'), 2)} → {fmt(file_ab.loop('new', 'wall_s'), 2)} s、"
-            f"实测 {fmt(file_ab.loop('new', 'ticks_per_second'), 2)} tick/s；"
-            "同模式内输入指纹与水平 RMSE 逐位相同，但 100 Hz 实时回放仍未达标（文件量测模式仍有 "
-            f"{fmt(file_ab.loop('new', 'deadline_misses'), 0)} / "
-            f"{fmt(file_ab.accuracy('new', 'samples'), 0)} 个 tick 错过截止期）。"
-        )
-    evidence = data.npu
-    if evidence.bf16:
-        second.append(
-            "板端 NPU 侧：装甲 2D 检测已迁移到 TPU，BF16 模型 200 帧端到端 "
-            f"{fmt(NpuEvidence.end_to_end_hz(evidence.bf16), 2)} Hz、进程 CPU "
-            f"{fmt(NpuEvidence.process_cpu(evidence.bf16), 1)}%（不含 PnP、相机与定位），"
-            "所测 480×640 配置未达到 15 Hz；纯INT8 量化失败，只保留为失败证据。"
-        )
-    optimization = data.npu_optimization
-    adopted = optimization.adopted()
-    if adopted.report("bf16in"):
-        second.append(
-            "NPU 输入路径优化（2026-10-24）：保持 BF16 权重、输入分辨率与量化精度，"
-            "只改输入张量格式与写入路径后，端到端 "
-            f"{fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16')), 2)} → "
-            f"{fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16in')), 2)} Hz、进程 CPU "
-            f"{fmt(NpuEvidence.process_cpu(adopted.report('bf16')), 1)}% → "
-            f"{fmt(NpuEvidence.process_cpu(adopted.report('bf16in')), 1)}%，"
-            "6 个验证帧输出张量逐位相同，所测 480×640 配置仍未达到 15 Hz。"
-        )
+    solo_bf16 = _npu_uint8_run(data, "bf16_then_uint8", "bf16")
+    solo_uint8 = _npu_uint8_run(data, "bf16_then_uint8", "uint8")
+    current = data.sah["board_coexistence"]["candidate"]
+    second.append(
+        "2026-10-24 的 NPU 视觉与完整地图定位板端离线回放已验证可行（见第 9 节）。"
+        "NPU raw uint8 输入保持 BF16 权重，6 帧输出与 BF16 输入逐位相同；solo 200/10 端到端 "
+        f"{fmt(solo_bf16.get('hz'), 4)} → {fmt(solo_uint8.get('hz'), 4)} Hz、进程 CPU "
+        f"{fmt(solo_bf16.get('process_cpu_percent_of_wall'), 4)}% → "
+        f"{fmt(solo_uint8.get('process_cpu_percent_of_wall'), 4)}%。"
+        "SAH 索引与 NPU 并发时，定位平均 "
+        f"{fmt(current.get('ticks_per_second'), 4)} Hz、定位进程 CPU "
+        f"{fmt_ratio(current.get('loc_process_cpu_fraction'), 4)}，整机 busy "
+        f"{fmt(current.get('machine_cpu_percent'), 4)}%，NPU 端到端 "
+        f"{fmt(current.get('npu_e2e_fps'), 4)} FPS；平均吞吐达到 100 Hz 量级，"
+        f"但 tick 计算 P99 {fmt(current.get('tick_compute_p99_ms'), 3)} ms、"
+        f"{fmt(current.get('over_budget_ticks'), 0)} 个计算超预算、"
+        f"{fmt(current.get('deadline_misses'), 0)} 次调度迟到，10 ms 硬实时仍未满足。"
+        "该回放的 3.69 cm 水平 RMSE 来自仿真真值轨迹、合成 IMU 与 SIM_HEIGHT_ASSIST 高度辅助，"
+        "不能作为实机传感器精度；真实相机/ISP、PnP 与飞控闭环尚未接入验证。"
+    )
     diverged = divergence_records(data)
     if diverged:
         worst = diverged[0]
@@ -4537,15 +5128,22 @@ def _bottleneck_text(data: ReportData, reference) -> str:
 
 
 def _decision_text(data: ReportData, reference) -> str:
-    file_paced = data.localization_ab.pair("file", True)
+    coexist = data.sah.get("board_coexistence") or {}
+    sah_base = coexist.get("baseline") or {}
+    sah_cand = coexist.get("candidate") or {}
     return (
         "决策顺序为：第一，完整 RMUC2027 地图已在板端加载并运行定位（2026-10-24，见第 5 节），"
         "10/23 的全图加载 OOM 由紧凑 BVH 与单遍加载解决，内存前提不再是阻断项；"
-        "第二，100 Hz 实时回放尚未达标：定频合成量测模式的全部 tick 都错过 10 ms 排程截止期，"
-        f"文件量测模式实测 {fmt(file_paced.loop('new', 'ticks_per_second'), 2)} tick/s 后仍有 "
-        f"{fmt(file_paced.loop('new', 'deadline_misses'), 0)} 个 tick 错过截止期（见第 7 节）；"
-        "削减合成量测脚手架只降低累计成本，剩余瓶颈在估计器侧的 ToF 融合，"
-        "下一步按传感器错相削峰，并评估降低 ToF 频率的精度代价；"
+        "第二，定位主循环的地图匹配开销已通过离线 binned-SAH 重建 BVH 索引大幅降低（见第 9 节）："
+        f"与 NPU 并发时平均吞吐 {fmt(sah_base.get('ticks_per_second'), 4)} → "
+        f"{fmt(sah_cand.get('ticks_per_second'), 4)} Hz、定位进程 CPU "
+        f"{fmt_ratio(sah_base.get('loc_process_cpu_fraction'), 4)} → "
+        f"{fmt_ratio(sah_cand.get('loc_process_cpu_fraction'), 4)}，"
+        "但 10 ms 硬实时仍未满足（tick 计算 P99 "
+        f"{fmt(sah_cand.get('tick_compute_p99_ms'), 3)} ms、"
+        f"{fmt(sah_cand.get('over_budget_ticks'), 0)} 个 tick 计算超预算、"
+        f"{fmt(sah_cand.get('deadline_misses'), 0)} 次调度迟到），"
+        "不能只按平均 100 Hz 判定达标，下一步针对剩余长尾继续削峰；"
         "第三，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略，不补执行积压槽位；"
         "第四，视觉分支已按异步方式运行，应保持现有异步并核对导航截止期与每轮预算，"
         "而不是把它当作尚未实现的新方案；"
@@ -4560,7 +5158,9 @@ def _followup_text(data: ReportData) -> str:
         "替换本报告的假设取值；第二，在真实多机链路上重复通信对照，覆盖丢包、延迟与断链恢复；"
         "第三，把回放链路接入飞控闭环，验证定位误差对轨迹与接触结果的传递；"
         "第四，延长板端持续运行时间，观察温度与内存的长期趋势；"
-        "第五，在更多独立种子上重复遮挡与恶劣测距场景，确认误差分位数的稳定性。"
+        "第五，在更多独立种子上重复遮挡与恶劣测距场景，确认误差分位数的稳定性；"
+        "第六，把实机相机与 ISP 通路接入 NPU 前向并接上 PnP 与位姿解算，再测端到端；"
+        "第七，针对 SAH 后仍存在的 10 ms 尾延迟定位具体阶段并继续削峰，用多组重复确认。"
     )
 
 
@@ -4991,6 +5591,27 @@ def run_check(root: Path) -> int:
             f"逐帧检测数相同 {adopted.frames_match()}，"
             f"输出逐位一致 {optimization.frames_bitwise_identical()}，"
             f"同 runner 控制 {control.name if control else '—'}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        uint8 = load_json_source(root, NPU_UINT8_EVIDENCE, "板端 NPU uint8 原始输入证据")
+        print(
+            f"NPU uint8 原始输入：solo {len(uint8.get('solo_200_10', {}).get('runs') or [])} 组、"
+            f"并发 {len(uint8.get('coexistence', {}).get('runs') or [])} 组，"
+            f"输出逐位一致 {bool((uint8.get('equivalence') or {}).get('all_output_bins_equal'))}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        sah = load_json_source(root, SAH_EVIDENCE, "离线 SAH 重建 BVH 证据")
+        manifests = load_sah_manifests(root)
+        coexist = sah.get("board_coexistence") or {}
+        print(
+            f"离线 SAH：baseline 定位 "
+            f"{fmt((coexist.get('baseline') or {}).get('ticks_per_second'), 2)} Hz、"
+            f"SAH 定位 {fmt((coexist.get('candidate') or {}).get('ticks_per_second'), 2)} Hz，"
+            f"清单 {len(manifests)} 份，10 ms 达标 {bool(coexist.get('deadline_10ms_met'))}"
         )
     except MissingData as error:
         problems.append(str(error))
