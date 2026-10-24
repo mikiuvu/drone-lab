@@ -1,0 +1,3 @@
+# 归档的主机证据按原始字节入库：关闭 text 与 eol，避免根 * text=auto 与 core.autocrlf
+# 在检出时改写行尾、改变 manifest.json 记录的 SHA-256。
+results/** -text -eol

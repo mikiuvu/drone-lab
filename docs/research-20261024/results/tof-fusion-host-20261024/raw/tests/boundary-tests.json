@@ -1,0 +1,10 @@
+{
+  "note": "边界、无效传感器、陈旧与恢复用例各链接 baseline 与候选估计器；同一份用例源码，RelWithDebInfo",
+  "build_type": "RelWithDebInfo",
+  "cases": [
+    {"test": "test_tof_bounded_recovery", "baseline_exit": 0, "candidate_exit": 0},
+    {"test": "test_estimator_stability", "baseline_exit": 0, "candidate_exit": 0},
+    {"test": "test_flow_cooperation", "baseline_exit": 0, "candidate_exit": 0},
+    {"test": "test_companion", "baseline_exit": 0, "candidate_exit": 0}
+  ]
+}

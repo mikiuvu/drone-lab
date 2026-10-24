@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "topic": "tof-fusion-optimization",
+  "baseline_revision": "5810faa8a396fd8cb2f9492a913f2af09ac13c31",
+  "archive": "docs/research-20261024/results/tof-fusion-host-20261024",
+  "manifest": "docs/research-20261024/results/tof-fusion-host-20261024/manifest.json",
+  "host": {
+    "platform": "WSL2 Ubuntu-22.04 x86-64",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "kernel": "6.6.114.1-microsoft-standard-WSL2",
+    "cores": 24,
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "cmake": "3.22.1",
+    "ninja": "1.10.1",
+    "build_type": "Release",
+    "cxx_flags": ""
+  },
+  "inputs": {
+    "terrain_rmtmap": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "truth_jsonl": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements": {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "repo_sources": {
+    "estimator_cpp": {
+      "path": "simulation/companion/src/estimator.cpp",
+      "bytes": 42125,
+      "sha256": "b0c52039916afcc0ad7fcdbea186bb5b70d34c503016d8babda110e60a35d262"
+    },
+    "estimator_hpp": {
+      "path": "simulation/companion/include/companion/estimator.hpp",
+      "bytes": 9766,
+      "sha256": "649c7272a22cee52456083449f6e178c710b162137c11b4b1dccda796d796669"
+    },
+    "types_hpp": {
+      "path": "simulation/companion/include/companion/types.hpp",
+      "bytes": 14251,
+      "sha256": "ffc3ea8188a600fb6ff52bdf25d473764176ee7e92f2f339edca3edbf84a8c24"
+    },
+    "terrain_cpp": {
+      "path": "simulation/companion/src/terrain.cpp",
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    "board_localization_replay": {
+      "path": "simulation/research/board_localization_replay.cpp",
+      "bytes": 46321,
+      "sha256": "73f1e1cef54b34c690c341ba54b91c316c4dcf5adc94316082eadcd494ee33ad"
+    },
+    "tof_error_model": {
+      "path": "simulation/research/tof_error_model.hpp",
+      "bytes": 13636,
+      "sha256": "149f752c9c386c0f3eccdf6616584087aa32742e66b7d3407b6751c17b7cffca"
+    }
+  },
+  "replay_arguments": {
+    "start": 7.0,
+    "seconds": 10.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "mode": "file",
+    "note": "无光流、无 UWB；--paced 1 用于逐 tick 等价，--paced 0 与 --paced 1 各用于无探针性能对照"
+  },
+  "phase_decomposition": {
+    "note": "周期用 __rdtsc 采集，该指令未序列化也不绑定 CPU，两次读数相减不构成可靠的分阶段耗时；只用计数与计数之间的比例",
+    "driver": "docs/research-20261024/results/tof-fusion-host-20261024/sources/diag",
+    "counts": {
+      "terrain_observation_calls": 188672,
+      "raycast_calls": 50299,
+      "raycast_hits": 49724,
+      "leaf_triangle_tests": 6655957,
+      "best_updates": 67345
+    },
+    "cycles": {
+      "terrain_observation": 564698342,
+      "raycast": 554360193,
+      "terrain_observation_remainder": 10338149
+    },
+    "ratios": {
+      "raycast_share_of_terrain_observation": 0.9817,
+      "terrain_observation_calls_per_raycast": 0.267,
+      "triangle_tests_per_raycast": 132.3,
+      "best_updates_per_raycast": 1.339,
+      "hits_per_raycast": 0.989
+    }
+  },
+  "tof_workload": {
+    "frames": 453,
+    "fused_accepted": 271,
+    "cells": 28992,
+    "cells_valid": 7907,
+    "linearize_iterations_per_frame_mean": 2.17
+  },
+  "candidate_frame_offset_hoist": {
+    "change": "r*mount.translation_body_m 按传感器在一次线性化内计算一次后传入 terrainObservation；origin 仍按单元计算",
+    "source": "docs/research-20261024/results/tof-fusion-host-20261024/sources/candidate/estimator.cpp",
+    "header": "docs/research-20261024/results/tof-fusion-host-20261024/sources/candidate/companion/estimator.hpp",
+    "measured": true,
+    "trace": {
+      "archived_sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "lines": 1454,
+      "identical": true,
+      "coverage": "逐 tick pose（x/y/z/roll/pitch/yaw）、速度、7×7 协方差、全部有效性标志、localization_mode、参考字段，以及每条 FusionReport 全字段"
+    },
+    "host_ab": {
+      "paced0": {
+        "paced": 0,
+        "pairs": 30,
+        "order": "interleaved",
+        "estimator_s": {
+          "baseline": {
+            "n": 30,
+            "mean": 0.220748193,
+            "sd": 0.01949384,
+            "min": 0.208354335,
+            "max": 0.322644227
+          },
+          "candidate": {
+            "n": 30,
+            "mean": 0.221027534,
+            "sd": 0.003920751,
+            "min": 0.21009835,
+            "max": 0.227183225
+          }
+        },
+        "wall_s": {
+          "baseline": {
+            "n": 30,
+            "mean": 0.221999146,
+            "sd": 0.019489182,
+            "min": 0.209544085,
+            "max": 0.323859731
+          },
+          "candidate": {
+            "n": 30,
+            "mean": 0.222264004,
+            "sd": 0.00393376,
+            "min": 0.211265045,
+            "max": 0.228450663
+          }
+        },
+        "tof_fuse_ms_p95": {
+          "baseline_mean": 1.7622,
+          "candidate_mean": 1.7546
+        },
+        "tof_fuse_ms_max": {
+          "baseline_mean": 4.3336,
+          "candidate_mean": 4.8613
+        },
+        "paired_estimator_s": {
+          "mean": 0.00027934,
+          "sd": 0.019101852,
+          "t": 0.08,
+          "relative_to_baseline": 0.001265
+        },
+        "over_budget_ticks": {
+          "baseline": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paced1": {
+        "paced": 1,
+        "pairs": 5,
+        "order": "interleaved",
+        "estimator_s": {
+          "baseline": {
+            "n": 5,
+            "mean": 0.232829729,
+            "sd": 0.007273468,
+            "min": 0.226661773,
+            "max": 0.245221579
+          },
+          "candidate": {
+            "n": 5,
+            "mean": 0.23601793,
+            "sd": 0.009213942,
+            "min": 0.225777166,
+            "max": 0.24760236
+          }
+        },
+        "wall_s": {
+          "baseline": {
+            "n": 5,
+            "mean": 10.002090009,
+            "sd": 6.6729E-05,
+            "min": 10.002023634,
+            "max": 10.00219219
+          },
+          "candidate": {
+            "n": 5,
+            "mean": 10.002218564,
+            "sd": 9.1653E-05,
+            "min": 10.002085338,
+            "max": 10.002323418
+          }
+        },
+        "tof_fuse_ms_p95": {
+          "baseline_mean": 1.8338,
+          "candidate_mean": 1.8459
+        },
+        "tof_fuse_ms_max": {
+          "baseline_mean": 3.6342,
+          "candidate_mean": 4.1577
+        },
+        "paired_estimator_s": {
+          "mean": 0.003188201,
+          "sd": 0.005165981,
+          "t": 1.38,
+          "relative_to_baseline": 0.013693
+        },
+        "over_budget_ticks": {
+          "baseline": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "boundary_tests": {
+      "path": "docs/research-20261024/results/tof-fusion-host-20261024/raw/tests/boundary-tests.json",
+      "bytes": 514,
+      "sha256": "2c6c89530e1b430056784aa1e272fba1bc3d5a06e9a94248ac021453648299fe"
+    },
+    "verdict": "主机无探针配对差 +0.13%（--paced 0，30 组，t = 0.08），与运行间波动不可区分；不构成可测收益"
+  },
+  "candidate_deferred_hit": {
+    "location": "simulation/companion/src/terrain.cpp TerrainMap::raycast 的 best 更新分支",
+    "measured": false,
+    "best_updates": 67345,
+    "hits": 49724,
+    "net_recomputations_saved": 17621,
+    "share_of_triangle_tests": 0.0026,
+    "equivalence_note": "成功路径按同一三角形、同一顺序重算 e1/e2 与 origin+d*ray，交点与法向逐位相同；失败路径按既有契约不使用 hit 内容",
+    "verdict": "只有工作量估算，未编写源码、未做无探针 A/B，因此不给实测收益"
+  },
+  "archive_rebuild": {
+    "note": "按归档 sources/ 的配置重建，产物与 manifest.binaries 记录逐位一致",
+    "work_dir": "build/tof-fusion-optimization-20261024/reproduce",
+    "artifacts": [
+      {
+        "name": "baseline_replay",
+        "recorded": "d55678c8c1bbe0eafa24d027f7e72fb8ca3d1ca49ebeba4079cb59ae48d05ce3",
+        "reproduced": "d55678c8c1bbe0eafa24d027f7e72fb8ca3d1ca49ebeba4079cb59ae48d05ce3",
+        "match": true
+      },
+      {
+        "name": "candidate_replay",
+        "recorded": "e81c62d9a6720fa1afba9f38362f8d7476b6f754a5542cec99770bca2cc2a291",
+        "reproduced": "e81c62d9a6720fa1afba9f38362f8d7476b6f754a5542cec99770bca2cc2a291",
+        "match": true
+      },
+      {
+        "name": "baseline_trace",
+        "recorded": "16684d4c554f4b433d2d4fcbbbd8951ab54c30bce42864fddf7db1eb8b887c67",
+        "reproduced": "16684d4c554f4b433d2d4fcbbbd8951ab54c30bce42864fddf7db1eb8b887c67",
+        "match": true
+      },
+      {
+        "name": "diag_replay",
+        "recorded": "d3e7166411e821ac3f9db6c5a8244f64bd004342c8c4a39a201deb5937d7ec14",
+        "reproduced": "d3e7166411e821ac3f9db6c5a8244f64bd004342c8c4a39a201deb5937d7ec14",
+        "match": true
+      }
+    ]
+  },
+  "limitations": [
+    "阶段分解的周期用 __rdtsc 采集，未序列化也不绑定 CPU，只用于定位热点，不作分阶段耗时",
+    "无探针 A/B 结论只覆盖 x86-64 主机与固定输入窗口；目标板为有序核且无双精度 SIMD，算术与访存占比不同，不据此判定板端结论",
+    "预生成量测模式只把传感器合成移出计时，不改变估计器输入与曝光时刻",
+    "逐 tick 等价只覆盖该固定输入窗口",
+    "诊断与 trace driver 是仓库源码的副本，位于归档 sources/ 下，不是 production API"
+  ]
+}
