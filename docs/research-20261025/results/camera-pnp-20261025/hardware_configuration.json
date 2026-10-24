@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-25",
+  "camera_connected": false,
+  "tof_connected": false,
+  "source": "user-reported",
+  "note": "硬件配置事实。与 SSH 只读观察分开记录；SSH 观察见 board-inventory/，未经修改。"
+}

@@ -1,0 +1,5 @@
+$ dmesg 2>&1 | grep -i -E 'isp|camera|sensor|mipi|v4l|i2c|csi|vi_|cvi' | head -80
+[rc=0]
+
+--- stderr ---
+

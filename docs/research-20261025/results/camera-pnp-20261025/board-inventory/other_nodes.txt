@@ -1,0 +1,40 @@
+$ ls -l /dev/ | grep -i -E 'cvi|vi|isp|tpu|ion|camera|sensor' 2>&1
+[rc=0]
+crw-------    1 root     root       10,  57 Jan  1 00:00 cvi-base
+crw-------    1 root     root       10,  52 Jan  1 00:00 cvi-dwa
+crw-------    1 root     root       10,  55 Jan  1 00:00 cvi-fast-image
+crw-------    1 root     root      241,   0 Jan  1 00:00 cvi-ive
+crw-------    1 root     root       10,  54 Jan  1 00:00 cvi-mipi-rx
+crw-------    1 root     root      239,   0 Jan  1 00:00 cvi-mon0
+crw-------    1 root     root       10,  51 Jan  1 00:00 cvi-rgn
+crw-------    1 root     root       10,  56 Jan  1 00:00 cvi-rtos-cmdqu
+crw-------    1 root     root      240,   0 Jan  1 00:00 cvi-saradc0
+crw-------    1 root     root       10,  58 Jan  1 00:00 cvi-sys
+crw-------    1 root     root      246,   0 Jan  1 00:00 cvi-tpu0
+crw-------    1 root     root      248,   0 Jan  1 00:00 cvi-vi
+crw-------    1 root     root      247,   0 Jan  1 00:00 cvi-vo
+crw-------    1 root     root       10,  53 Jan  1 00:00 cvi-vpss
+crw-------    1 root     root      242,   0 Jan  1 00:00 cvi_vc_dec0
+crw-------    1 root     root      242,   1 Jan  1 00:00 cvi_vc_dec1
+crw-------    1 root     root      242,   2 Jan  1 00:00 cvi_vc_dec2
+crw-------    1 root     root      242,   3 Jan  1 00:00 cvi_vc_dec3
+crw-------    1 root     root      242,   4 Jan  1 00:00 cvi_vc_dec4
+crw-------    1 root     root      242,   5 Jan  1 00:00 cvi_vc_dec5
+crw-------    1 root     root      242,   6 Jan  1 00:00 cvi_vc_dec6
+crw-------    1 root     root      242,   7 Jan  1 00:00 cvi_vc_dec7
+crw-------    1 root     root      242,   8 Jan  1 00:00 cvi_vc_dec8
+crw-------    1 root     root      243,   0 Jan  1 00:00 cvi_vc_enc0
+crw-------    1 root     root      243,   1 Jan  1 00:00 cvi_vc_enc1
+crw-------    1 root     root      243,   2 Jan  1 00:00 cvi_vc_enc2
+crw-------    1 root     root      243,   3 Jan  1 00:00 cvi_vc_enc3
+crw-------    1 root     root      243,   4 Jan  1 00:00 cvi_vc_enc4
+crw-------    1 root     root      243,   5 Jan  1 00:00 cvi_vc_enc5
+crw-------    1 root     root      243,   6 Jan  1 00:00 cvi_vc_enc6
+crw-------    1 root     root      243,   7 Jan  1 00:00 cvi_vc_enc7
+crw-------    1 root     root      243,   8 Jan  1 00:00 cvi_vc_enc8
+crw-------    1 root     root       10,  61 Jan  1 00:00 cvitekaadc
+crw-------    1 root     root       10,  60 Jan  1 00:00 cvitekadac
+crw-------    1 root     root       10,  63 Jan  1 00:00 ion
+
+--- stderr ---
+

@@ -1,0 +1,32 @@
+$ lsmod 2>&1
+[rc=0]
+Module                  Size  Used by    Tainted: GF 
+8733bs               2735515  0 
+aic8800_fdrv          669532  0 
+aic8800_bsp           108559  1 aic8800_fdrv
+cfg80211              363147  2 8733bs,aic8800_fdrv
+soph_mon               17804  0 
+soph_rtc                4451  1 
+soph_clock_cooling      5918  0 
+soph_wdt                3873  0 
+soph_saradc            11454  0 
+soph_pwm                6937  1 
+soph_ive              205753  0 
+soph_vc_driver        715600  0 
+soph_jpeg              11827  1 soph_vc_driver
+soph_vcodec            31026  2 soph_vc_driver,soph_jpeg
+soph_tpu               31977  0 
+soph_rgn              101624  0 
+soph_vo               100694  0 
+soph_dwa               48605  0 
+soph_vpss             388495  1 soph_vo
+soph_vi               348929  0 
+soph_snsr_i2c           9341  0 
+soph_mipi_rx           60525  0 
+soph_fast_image        32955  0 
+soph_rtos_cmdqu        25701  1 soph_fast_image
+soph_base             106641 10 soph_ive,soph_vc_driver,soph_rgn,soph_vo,soph_dwa,soph_vpss,soph_vi,soph_snsr_i2c,soph_mipi_rx,soph_rtos_cmdqu
+soph_sys               61270  9 soph_ive,soph_vc_driver,soph_rgn,soph_vo,soph_dwa,soph_vpss,soph_vi,soph_fast_image,soph_base
+
+--- stderr ---
+

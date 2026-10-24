@@ -1,0 +1,6 @@
+$ for z in /sys/class/thermal/thermal_zone*; do echo "$z policy=$(cat $z/policy 2>&1)"; done 2>&1
+[rc=0]
+/sys/class/thermal/thermal_zone0 policy=step_wise
+
+--- stderr ---
+

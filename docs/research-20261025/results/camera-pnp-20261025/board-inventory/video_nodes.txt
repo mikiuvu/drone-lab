@@ -1,0 +1,9 @@
+$ ls -l /dev/video* /dev/media* /dev/v4l-subdev* /dev/vbi* 2>&1
+[rc=1]
+ls: /dev/video*: No such file or directory
+ls: /dev/media*: No such file or directory
+ls: /dev/v4l-subdev*: No such file or directory
+ls: /dev/vbi*: No such file or directory
+
+--- stderr ---
+

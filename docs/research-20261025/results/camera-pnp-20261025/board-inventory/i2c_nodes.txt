@@ -1,0 +1,9 @@
+$ ls -l /dev/i2c* 2>&1
+[rc=0]
+crw-------    1 root     root       89,   0 Jan  1 00:00 /dev/i2c-0
+crw-------    1 root     root       89,   1 Jan  1 00:00 /dev/i2c-1
+crw-------    1 root     root       89,   3 Jan  1 00:00 /dev/i2c-3
+crw-------    1 root     root       89,   4 Jan  1 00:00 /dev/i2c-4
+
+--- stderr ---
+

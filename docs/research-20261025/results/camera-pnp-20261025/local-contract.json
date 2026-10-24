@@ -1,0 +1,158 @@
+[
+  {
+    "name": "object_points",
+    "file": "simulation/companion/src/rm_auto_aim.cpp",
+    "line": 148,
+    "text": "const std::vector<cv::Point3d> model{{-lower, h, 0}, {-w, -h, 0}, {w, -h, 0}, {lower, h, 0}};"
+  },
+  {
+    "name": "pixel_order",
+    "file": "simulation/companion/src/rm_auto_aim.cpp",
+    "line": 144,
+    "text": "const std::vector<cv::Point2d> pixels{left.bottom, left.top, right.top, right.bottom};"
+  },
+  {
+    "name": "half_separation",
+    "file": "simulation/companion/src/rm_auto_aim.cpp",
+    "line": 145,
+    "text": "const double w = camera.strip_center_separation_m * 0.5, h = height * 0.5;"
+  },
+  {
+    "name": "reject_threshold",
+    "file": "simulation/companion/src/rm_auto_aim.cpp",
+    "line": 181,
+    "text": "result.reprojection_error_px <= 3.0;"
+  },
+  {
+    "name": "param_semantics",
+    "file": "simulation/companion/include/companion/rm_auto_aim.hpp",
+    "line": 24,
+    "text": "* @param camera strip_center_separation_m 为两条灯条的真实中心间距 m。"
+  },
+  {
+    "name": "param_semantics_2",
+    "file": "simulation/companion/include/companion/rm_auto_aim.hpp",
+    "line": 25,
+    "text": "* @param strip_height_m 灯条中心线的真实端点间距 m。"
+  },
+  {
+    "name": "corner_order_doc",
+    "file": "simulation/companion/include/companion/rm_auto_aim.hpp",
+    "line": 16,
+    "text": "// 灯条中心线端点，顺序为左下、左上、右上、右下，单位 px。"
+  },
+  {
+    "name": "camera_config",
+    "file": "simulation/companion/include/companion/types.hpp",
+    "line": 345,
+    "text": "double strip_center_separation_m{0.135};"
+  },
+  {
+    "name": "runner_camera_read",
+    "file": "simulation/companion/src/runner.cpp",
+    "line": 204,
+    "text": "if(std::filesystem::exists(o.config)){auto root=readJson(o.config);auto j=root.value(\"companion\",json::object());if(j.contains(\"tof_mounts\")){const auto& mounts=j.at(\"tof_mounts\");if(mounts.size()!=3)throw std::runtime_error(\"tof_mounts must have 3 entries\");for(int s=0;s<3;++s){auto&m=c.tof_mounts[s];const auto&v=mounts[s];m.yaw_rad=v.value(\"yaw_rad\",m.yaw_rad);m.roll_rad=v.value(\"roll_rad\",0.0);m.pitch_down_rad=v.value(\"pitch_down_rad\",m.pitch_down_rad);m.horizontal_fov_rad=v.value(\"horizontal_fov_rad\",m.horizontal_fov_rad);m.vertical_fov_rad=v.value(\"vertical_fov_rad\",m.vertical_fov_rad);m.min_range_m=v.value(\"min_range_m\",m.min_range_m);m.max_range_m=v.value(\"max_range_m\",m.max_range_m);if(v.contains(\"translation_body_m\"))for(int a=0;a<3;++a)m.translation_body_m(a)=v.at(\"translation_body_m\").at(a);}}auto cam=j.value(\"camera\",json::object());camera.fx_px=cam.value(\"fx_px\",camera.fx_px);camera.fy_px=cam.value(\"fy_px\",camera.fy_px);camera.cx_px=cam.value(\"cx_px\",camera.cx_px);camera.cy_px=cam.value(\"cy_px\",camera.cy_px);camera.strip_center_separation_m=cam.value(\"strip_center_separation_m\",0.135);}"
+  },
+  {
+    "name": "runner_team_settings",
+    "file": "simulation/companion/src/runner.cpp",
+    "line": 768,
+    "text": "request.strip_height_m=team_settings.value(\"visual_strip_height_m\",.055);"
+  },
+  {
+    "name": "body_mapping",
+    "file": "simulation/companion/src/runner.cpp",
+    "line": 843,
+    "text": "{vision_done->pnp.position_camera_m.z()+.052,-vision_done->pnp.position_camera_m.x(),-vision_done->pnp.position_camera_m.y()}};"
+  },
+  {
+    "name": "worker_defaults",
+    "file": "simulation/companion/include/companion/vision_worker.hpp",
+    "line": 18,
+    "text": "double strip_height_m{.055}, bottom_separation_m{0}, camera_forward_m{.052};"
+  },
+  {
+    "name": "order_mapping",
+    "file": "simulation/research/npu_armor_decode.hpp",
+    "line": 268,
+    "text": "constexpr std::array<int, kArmorPointCount> kArmorToProjectCornerOrder{1, 0, 3, 2};"
+  },
+  {
+    "name": "order_doc",
+    "file": "simulation/research/npu_armor_decode.hpp",
+    "line": 266,
+    "text": "// 既有视觉路径 companion::RmArmorDetection::corners 的顺序是左下、左上、右上、右下。"
+  },
+  {
+    "name": "sim_geometry",
+    "file": "simulation/maps/rmuc_2027.json",
+    "line": 370,
+    "text": "\"visual_strip_height_m\": 0.055,"
+  },
+  {
+    "name": "sim_geometry",
+    "file": "simulation/maps/rmuc_2027.json",
+    "line": 371,
+    "text": "\"visual_strip_separation_m\": 0.116,"
+  },
+  {
+    "name": "synthetic_test",
+    "file": "simulation/tests/test_rm_auto_aim.cpp",
+    "line": 13,
+    "text": "constexpr double kTargetSeparationM = 0.116;"
+  },
+  {
+    "name": "smoke_test",
+    "file": "simulation/tests/rmuc2027_armor_smoke.cpp",
+    "line": 20,
+    "text": "camera.strip_center_separation_m = mission.at(\"visual_strip_separation_m\");"
+  },
+  {
+    "name": "worker_pnp_call",
+    "file": "simulation/companion/src/vision_worker.cpp",
+    "line": 56,
+    "text": "out.pnp = masks?detectRmArmor(*image,request.camera,request.strip_height_m,request.bottom_separation_m,std::move(masks->pnp)):"
+  },
+  {
+    "name": "worker_pnp_call",
+    "file": "simulation/companion/src/vision_worker.cpp",
+    "line": 57,
+    "text": "detectRmArmor(*image,request.camera,request.strip_height_m,request.bottom_separation_m);"
+  },
+  {
+    "name": "decode_point_stride",
+    "file": "simulation/research/npu_armor_decode.cpp",
+    "line": 449,
+    "text": "const float x = tensor[static_cast<size_t>(13 + point * 2) * stride + index];"
+  },
+  {
+    "name": "decode_point_stride",
+    "file": "simulation/research/npu_armor_decode.cpp",
+    "line": 450,
+    "text": "const float y = tensor[static_cast<size_t>(13 + point * 2 + 1) * stride + index];"
+  },
+  {
+    "name": "decode_features",
+    "file": "simulation/research/npu_armor_decode.hpp",
+    "line": 31,
+    "text": "constexpr int kArmorFeatureCount = 21;"
+  },
+  {
+    "name": "corner_order_helper",
+    "file": "simulation/research/npu_armor_decode.cpp",
+    "line": 374,
+    "text": "std::array<ArmorPoint, kArmorPointCount> armorPlateCornersInProjectOrder("
+  },
+  {
+    "name": "camera_point_projection",
+    "file": "simulation/companion/src/vision.cpp",
+    "line": 188,
+    "text": "std::optional<WorldPointProjection> cameraPointProjection(const Eigen::Vector3d& point_camera,"
+  },
+  {
+    "name": "worker_projection_call",
+    "file": "simulation/companion/src/vision_worker.cpp",
+    "line": 59,
+    "text": "const auto projection=cameraPointProjection(out.pnp.position_camera_m,request.exposure_pose,request.camera_forward_m);"
+  }
+]

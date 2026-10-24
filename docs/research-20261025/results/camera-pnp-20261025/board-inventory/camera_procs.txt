@@ -1,0 +1,13 @@
+$ ps -ef 2>&1 | grep -i -E 'isp|camera|sensor|v4l|media|vi_|vi |cvi|sample' | grep -v grep
+[rc=0]
+   92 root     [irq/49-cviusb-o]
+  168 root     [cvitask_isp_pre]
+  169 root     [cvitask_isp_bla]
+  170 root     [cvitask_isp_err]
+  172 root     [cvitask_vpss_0]
+  173 root     [cvitask_vpss_1]
+  179 root     [cvitask_tpu_wor]
+  244 root     [cvi_mon_work]
+
+--- stderr ---
+

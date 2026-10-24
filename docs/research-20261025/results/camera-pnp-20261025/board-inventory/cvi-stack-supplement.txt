@@ -1,0 +1,278 @@
+板端第二阶段只读探测中支撑 CVI 栈、I2C 客户端与 SDK 相机资源三项的原始输出。
+来源：work/camera-pnp-20261025/board/run2-20261025-002012（同一主机 10.132.85.1，只读命令）。
+
+===== dt_vi_isp =====
+$ for d in /proc/device-tree/*vi* /proc/device-tree/*isp* /proc/device-tree/*csi* /proc/device-tree/*mipi* /proc/device-tree/*sensor* /proc/device-tree/*cam*; do [ -e "$d" ] || continue; echo "[$d]"; ls -1 $d 2>&1 | head -20; done 2>&1
+[rc=0]
+[/proc/device-tree/cvi-spif@10000000]
+bus-num
+compatible
+interrupt-parent
+interrupts
+name
+reg
+reg-names
+sck-div
+sck_mhz
+spi-max-frequency
+spiflash
+[/proc/device-tree/cvi_vc_drv]
+compatible
+name
+reg
+reg-names
+[/proc/device-tree/cviaudio_core]
+compatible
+name
+[/proc/device-tree/cvifb]
+compatible
+memory-region
+name
+reg
+reg-names
+status
+[/proc/device-tree/cvitek-ion]
+compatible
+heap_carveout@0
+name
+[/proc/device-tree/vi]
+clock-freq-vip-sys1
+clock-names
+clocks
+compatible
+interrupt-names
+interrupt-parent
+interrupts
+name
+reg
+[/proc/device-tree/mipi_tx]
+clock-names
+clocks
+compatible
+name
+pwm-gpio
+reset-gpio
+status
+
+--- stderr ---
+
+
+===== i2c_clients =====
+$ for d in /sys/bus/i2c/devices/*; do echo "$d name=$(cat $d/name 2>&1)"; done 2>&1
+[rc=0]
+/sys/bus/i2c/devices/0-003d name=sensor_i2c
+/sys/bus/i2c/devices/1-003d name=sensor_i2c
+/sys/bus/i2c/devices/3-003d name=sensor_i2c
+/sys/bus/i2c/devices/4-0014 name=gt9xx
+/sys/bus/i2c/devices/4-003d name=sensor_i2c
+/sys/bus/i2c/devices/4-005a name=hyn_ts
+/sys/bus/i2c/devices/i2c-0 name=Synopsys DesignWare I2C adapter
+/sys/bus/i2c/devices/i2c-1 name=Synopsys DesignWare I2C adapter
+/sys/bus/i2c/devices/i2c-3 name=Synopsys DesignWare I2C adapter
+/sys/bus/i2c/devices/i2c-4 name=Synopsys DesignWare I2C adapter
+
+--- stderr ---
+
+
+===== ko_list =====
+$ ls -1 /mnt/system/ko 2>&1
+[rc=0]
+3rd
+asix.ko
+ax88179_178a.ko
+backlight.ko
+cdc_ether.ko
+cdc_ncm.ko
+cdc_subset.ko
+cfg80211.ko
+cp210x.ko
+efivarfs.ko
+gspca_main.ko
+hynitron_touch.ko
+hynitron_touch_new.ko
+i2c-algo-bit.ko
+i2c-gpio.ko
+loadsystemko.sh
+net1080.ko
+pwm_bl.ko
+rndis_host.ko
+rndis_wlan.ko
+soph_base.ko
+soph_clock_cooling.ko
+soph_dwa.ko
+soph_fast_image.ko
+soph_fb.ko
+soph_ive.ko
+soph_jpeg.ko
+soph_mipi_rx.ko
+soph_mipi_tx.ko
+soph_mon.ko
+soph_pwm.ko
+soph_rgn.ko
+soph_rtc.ko
+soph_rtos_cmdqu.ko
+soph_saradc.ko
+soph_snsr_i2c.ko
+soph_sys.ko
+soph_tpu.ko
+soph_vc_driver.ko
+soph_vcodec.ko
+soph_vi.ko
+soph_vo.ko
+soph_vpss.ko
+soph_wdt.ko
+soph_wiegand.ko
+spi-bitbang.ko
+spi-gpio.ko
+tcp_bic.ko
+tcp_htcp.ko
+tcp_westwood.ko
+usbnet.ko
+zaurus.ko
+
+--- stderr ---
+
+
+===== system_usr =====
+$ ls -1R /mnt/system/usr 2>&1 | head -100
+[rc=0]
+/mnt/system/usr:
+bin
+lib
+
+/mnt/system/usr/bin:
+ive_stress
+sample_16bitto8bit
+sample_add
+sample_and
+sample_audio
+sample_bernsen
+sample_bgmodel
+sample_cannyedge
+sample_cannyhysedge
+sample_csc
+sample_dilate
+sample_dma
+sample_dsi
+sample_erode
+sample_filter
+sample_filterandcsc
+sample_fisheye
+sample_framediffmotion
+sample_gmm
+sample_gmm2
+sample_gradfg
+sample_hist
+sample_integ
+sample_lbp
+sample_magandang
+sample_map
+sample_ncc
+sample_normgrad
+sample_or
+sample_ordstatfilter
+sample_overlay
+sample_query
+sample_region
+sample_resize
+sample_sad
+sample_sobel
+sample_stcandicorner
+sample_sub
+sample_thresh
+sample_thresh_S16
+sample_thresh_U16
+sample_vcodec
+sample_vdec
+sample_vdecvo
+sample_venc
+sample_vio
+sample_xor
+sensor_test
+test_mmf
+
+/mnt/system/usr/lib:
+3rd
+libaaccomm2.so
+libaacdec2.so
+libaacenc2.so
+libaacsbrdec2.so
+libaacsbrenc2.so
+libae.so
+libaf.so
+libawb.so
+libcvi_RES1.so
+libcvi_VoiceEngine.so
+libcvi_audio.so
+libcvi_bin.so
+libcvi_bin_isp.so
+libcvi_ispd2.so
+libcvi_ive.so
+libcvi_ssp.so
+libcvi_vqe.so
+libdnvqe.so
+libisp.so
+libisp_algo.so
+libjson-c.so
+libjson-c.so.5
+libjson-c.so.5.1.0
+libmipi_tx.so
+libmisc.so
+libosdc.so
+libov_ov2685.so
+libraw_dump.so
+libraw_replay.so
+libsample.so
+libsns_full.so
+libsns_gc4653.so
+libsns_lt6911.so
+libsns_os04a10.so
+libsns_sc035gs.so
+libsys.so
+libtinyalsa.so
+libvdec.so
+libvenc.so
+libvpu.so
+
+/mnt/system/usr/lib/3rd:
+libcli.so
+
+--- stderr ---
+
+
+===== proc_vi =====
+$ ls -1 /proc/cvi* /proc/soph* /proc/vi* 2>&1 | head -40
+[rc=0]
+ls: /proc/soph*: No such file or directory
+ls: /proc/vi*: No such file or directory
+/proc/cvi:
+cvi_info
+
+/proc/cvitek:
+codec
+gdc
+h264e
+h265e
+isp
+jpege
+log
+mon
+power
+rc
+rgn
+sys
+vb
+vdec
+venc
+vi
+vi_dbg
+vo
+vo_disp
+vpss
+
+/proc/cviusb:
+chg_det
+otg_role
+
+--- stderr ---
+

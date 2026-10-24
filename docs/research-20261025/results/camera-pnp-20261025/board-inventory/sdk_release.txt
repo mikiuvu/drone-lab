@@ -1,0 +1,11 @@
+$ cat /mnt/system/sdk-release 2>&1; echo '---'; ls -1 /mnt/system 2>&1
+[rc=0]
+SDK_VERSION=musl_riscv64
+---
+auto.sh
+ko
+sdk-release
+usr
+
+--- stderr ---
+

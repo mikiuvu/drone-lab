@@ -1,0 +1,70 @@
+$ cat /proc/devices 2>&1
+[rc=0]
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 21 sg
+ 29 fb
+ 81 video4linux
+ 89 i2c
+ 90 mtd
+116 alsa
+128 ptm
+136 pts
+153 spi
+166 ttyACM
+180 usb
+188 ttyUSB
+189 usb_device
+212 DVB
+216 rfcomm
+239 cvi-mon
+240 cvi-saradc
+241 cvi-ive
+242 cvi_vc_dec
+243 cvi_vc_enc
+244 jpu
+245 vcodec
+246 cvi-tpu
+247 cvi-vo
+248 cvi-vi
+249 rpmb
+250 ttyGS
+251 watchdog
+252 media
+253 rtc
+254 gpiochip
+
+Block devices:
+  7 loop
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+254 ubiblock
+259 blkext
+
+--- stderr ---
+

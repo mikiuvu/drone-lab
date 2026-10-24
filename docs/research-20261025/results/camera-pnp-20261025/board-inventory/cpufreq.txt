@@ -1,0 +1,18 @@
+$ for d in /sys/devices/system/cpu/cpufreq/policy*; do echo "[$d]"; for f in scaling_driver scaling_available_governors scaling_governor scaling_min_freq scaling_max_freq scaling_cur_freq cpuinfo_min_freq cpuinfo_max_freq cpuinfo_transition_latency affected_cpus related_cpus scaling_available_frequencies; do if [ -r "$d/$f" ]; then echo "$f = $(cat $d/$f)"; else echo "$f = <unavailable>"; fi; done; done 2>&1
+[rc=0]
+[/sys/devices/system/cpu/cpufreq/policy*]
+scaling_driver = <unavailable>
+scaling_available_governors = <unavailable>
+scaling_governor = <unavailable>
+scaling_min_freq = <unavailable>
+scaling_max_freq = <unavailable>
+scaling_cur_freq = <unavailable>
+cpuinfo_min_freq = <unavailable>
+cpuinfo_max_freq = <unavailable>
+cpuinfo_transition_latency = <unavailable>
+affected_cpus = <unavailable>
+related_cpus = <unavailable>
+scaling_available_frequencies = <unavailable>
+
+--- stderr ---
+

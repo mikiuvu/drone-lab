@@ -1,0 +1,18 @@
+$ ls -1 /usr/bin 2>&1 | grep -i -E 'sample|isp|camera|sensor|vi|sns|cvi' | head -60
+[rc=0]
+avahi-publish-service
+bt-device
+dbus-update-activation-environment
+libevdev-tweak-device
+mobilenet_v2_rgb_224_int8.cvimodel
+resize_net_3_int8.cvimodel
+rview
+rvim
+vi
+view
+vim
+vimdiff
+yolov5s_224_int8.cvimodel
+
+--- stderr ---
+

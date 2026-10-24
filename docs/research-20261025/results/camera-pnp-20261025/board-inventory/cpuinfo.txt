@@ -1,0 +1,10 @@
+$ cat /proc/cpuinfo
+[rc=0]
+processor	: 0
+hart		: 0
+isa		: rv64imafdvcsu
+mmu		: sv39
+
+
+--- stderr ---
+

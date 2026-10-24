@@ -1,0 +1,5 @@
+$ find /proc/device-tree -maxdepth 2 -iname '*sensor*' -o -maxdepth 2 -iname '*camera*' -o -maxdepth 2 -iname '*gc*' -o -maxdepth 2 -iname '*sc*' -o -maxdepth 2 -iname '*ov*' 2>&1 | head -60
+[rc=0]
+
+--- stderr ---
+

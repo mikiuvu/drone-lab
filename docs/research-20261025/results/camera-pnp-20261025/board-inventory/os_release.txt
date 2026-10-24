@@ -1,0 +1,10 @@
+$ cat /etc/os-release 2>&1
+[rc=0]
+NAME=Buildroot
+VERSION=-gd4003f15b
+ID=buildroot
+VERSION_ID=2023.11.2
+PRETTY_NAME="Buildroot 2023.11.2"
+
+--- stderr ---
+

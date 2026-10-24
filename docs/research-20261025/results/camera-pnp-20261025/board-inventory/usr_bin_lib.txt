@@ -1,0 +1,17 @@
+$ ls -1 /usr/bin/lib 2>&1 | head -80
+[rc=0]
+libcnpy.a
+libcnpy.so
+libcvikernel-static.a
+libcvikernel.so
+libcvimath-static.a
+libcvimath.so
+libcviruntime-static.a
+libcviruntime.so
+libz.a
+libz.so
+libz.so.1
+libz.so.1.2.11
+
+--- stderr ---
+

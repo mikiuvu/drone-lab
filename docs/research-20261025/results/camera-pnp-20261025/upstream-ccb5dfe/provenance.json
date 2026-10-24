@@ -1,0 +1,71 @@
+{
+  "source_repo": "D:\\Robomaster code\\drone\\build\\downloads\\26_NNDeployment_Lib_and_Detection_Models",
+  "commit": "ccb5dfe09696edeea445ffb8f99adaa7c383ec3a",
+  "commit_subject": "\"已完成部署库的代码注释更新和命名统一\"",
+  "commit_date": "Mon Aug 31 05:33:38 2026 +0000",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob": "7b8228ad8bd6047940fee6805e2c8bda19b1f082",
+      "sha256": "c5838152e6eb8cfd06265c1b223506d02d17f65903762be0f36aa063d8dfd8a9",
+      "bytes": 36368,
+      "extracted_as": "README.md"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "cdcdd100f141f425be98bd2c32295b4367997ecc",
+      "sha256": "234745be4b9eb6f01f571eef58a3c7b6d6d7d052ab43d0fa17d71e03165479f2",
+      "bytes": 1068,
+      "extracted_as": "LICENSE"
+    },
+    {
+      "path": "src/core/algorithm/NNdeployment/README.md",
+      "git_blob": "c6c5e87386645ec0b1c0fbd8b355c162df366b0e",
+      "sha256": "1dd62a62cac89b57b5f108a4e3bd920b3edfc0627263e965a1640d39e7386b85",
+      "bytes": 2741,
+      "extracted_as": "src__core__algorithm__NNdeployment__README.md"
+    },
+    {
+      "path": "src/core/algorithm/NNdeployment/inc/postprocess/network_postprocess.hpp",
+      "git_blob": "7fef9741dfab7c5b0003a5ce7bcab28a42767bbd",
+      "sha256": "d689ff9884ebcae673e31807e56d47d3622689469593b825e9e7d0a05277d5df",
+      "bytes": 3938,
+      "extracted_as": "src__core__algorithm__NNdeployment__inc__postprocess__network_postprocess.hpp"
+    },
+    {
+      "path": "src/core/algorithm/NNdeployment/src/postprocess/network_postprocess.cpp",
+      "git_blob": "f9108d4c60d07486b40ccd94b1b99fbabaca5f49",
+      "sha256": "12023093bdc572153a46a60fa99ee1e145b4cdaf3b9058aca87d4a920c5efc57",
+      "bytes": 39707,
+      "extracted_as": "src__core__algorithm__NNdeployment__src__postprocess__network_postprocess.cpp"
+    },
+    {
+      "path": "src/core/algorithm/NNdeployment/src/preprocess/network_preprocess.cpp",
+      "git_blob": "ad77747d3bac3ac3f63123dd509945b7b9ba7a05",
+      "sha256": "55fbc6b11a6b657bf6186b016eb6bdf9e642703804c49a2ad6401f1b2399f499",
+      "bytes": 2715,
+      "extracted_as": "src__core__algorithm__NNdeployment__src__preprocess__network_preprocess.cpp"
+    },
+    {
+      "path": "src/app_plugin/detector/config/camera.json",
+      "git_blob": "248ba641d4a0352d26b97a7adfba51c6cb072746",
+      "sha256": "cf1fb2434173193fbe5657633e92d1146e5bb38c108546590030ec14f5b1a973",
+      "bytes": 158,
+      "extracted_as": "src__app_plugin__detector__config__camera.json"
+    },
+    {
+      "path": "src/app_plugin/detector/config/detect.json",
+      "git_blob": "ddf2baffe7a4449c3ea005e4f7c4025a54f31fb8",
+      "sha256": "d1e0415207261030565371152d99fb58cf01e96540881255ff48187e0f8dea02",
+      "bytes": 739,
+      "extracted_as": "src__app_plugin__detector__config__detect.json"
+    },
+    {
+      "path": "src/app_plugin/detector/examples/main.cpp",
+      "git_blob": "058404bda7829b362d7d29abd1e6442be9ba30cc",
+      "sha256": "272fdab8a4516db3f47e781feac71cdb74573c8a7d7a07ae17e2c81e67567a56",
+      "bytes": 9410,
+      "extracted_as": "src__app_plugin__detector__examples__main.cpp"
+    }
+  ]
+}

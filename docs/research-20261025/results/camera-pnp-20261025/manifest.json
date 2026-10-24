@@ -1,0 +1,239 @@
+{
+  "evidence_root": "docs/research-20261025/results/camera-pnp-20261025",
+  "upstream_commit": "ccb5dfe09696edeea445ffb8f99adaa7c383ec3a",
+  "upstream_remote": "https://github.com/SZURPVision/26_NNDeployment_Lib_and_Detection_Models.git",
+  "board_inventory_run": "work/camera-pnp-20261025/board/run-20261025-001844",
+  "board_inventory_probe_count": 28,
+  "file_count": 42,
+  "self_excluded": "manifest.json",
+  "files": [
+    {
+      "path": "board-inventory/all_procs.txt",
+      "bytes": 4090,
+      "sha256": "1bf4a35c3ca802e4fa6a0cedbfced2f2e60b84765b5c160f5d67e73a498bd1d6"
+    },
+    {
+      "path": "board-inventory/bin_top.txt",
+      "bytes": 1315,
+      "sha256": "225a0031042e3f5e27b11c18a2933c48405d13569acd572570644bbb2e980383"
+    },
+    {
+      "path": "board-inventory/boot_id.txt",
+      "bytes": 105,
+      "sha256": "baf3152a8fa88116c9cc1ec33e977a6d137ef62b42f73b0bed250beba4f091f7"
+    },
+    {
+      "path": "board-inventory/camera_procs.txt",
+      "bytes": 387,
+      "sha256": "77748241b1107601fc2c828c11e2f26642e3ef847c8dcc39723983c4251bc742"
+    },
+    {
+      "path": "board-inventory/cpu_online.txt",
+      "bytes": 247,
+      "sha256": "0886a031855f8e55759b659ec942608994041f75ce084d88ebc69e66420dafb6"
+    },
+    {
+      "path": "board-inventory/cpufreq.txt",
+      "bytes": 917,
+      "sha256": "818e365bc4f9890173babe83cd0b687f4d3afb0eaaeb53a5a4f83f8eb5748af5"
+    },
+    {
+      "path": "board-inventory/cpuinfo.txt",
+      "bytes": 112,
+      "sha256": "00add4da0719c194eef1e7f47842dbabd92ef12d77282ca05481f84b53fed369"
+    },
+    {
+      "path": "board-inventory/cvi-stack-supplement.txt",
+      "bytes": 4607,
+      "sha256": "cf2784038e0e595b463e2d79eed5a7d448ce66037746b3ade65d7efd25c6da89"
+    },
+    {
+      "path": "board-inventory/dmesg_camera.txt",
+      "bytes": 111,
+      "sha256": "e5a98e242769388208cfce64505745771e14d5dbc0d2ec9c78bed5a7134e8616"
+    },
+    {
+      "path": "board-inventory/dt_bus.txt",
+      "bytes": 220,
+      "sha256": "4895e4aab4a45e882ab10ee3b0304db21eeb819ccfbb56bb329c01b0ed54591a"
+    },
+    {
+      "path": "board-inventory/dt_sensor_search.txt",
+      "bytes": 220,
+      "sha256": "0c8cfe760892caece116655540d03316ace2187d44e6a4b07a1d03a0741c460c"
+    },
+    {
+      "path": "board-inventory/dt_top.txt",
+      "bytes": 1263,
+      "sha256": "5c5ce8fc58f22faa08c2365167c7b80801cc1c31e5c62578f4974ffde66ad1f5"
+    },
+    {
+      "path": "board-inventory/i2c_nodes.txt",
+      "bytes": 328,
+      "sha256": "c846f64fbda61a645e2aedd05ee70fbba7ee6f20c95d92aa19ead46b81543951"
+    },
+    {
+      "path": "board-inventory/identity.txt",
+      "bytes": 290,
+      "sha256": "986f4a35eff84d1030465215c41c36a0777a951f8bcac8884e3168cc81768655"
+    },
+    {
+      "path": "board-inventory/inventory.json",
+      "bytes": 19964,
+      "sha256": "433f40870541661c11fa6abf4a7cfe0d06058c233adf6057ca8be7820d400ede"
+    },
+    {
+      "path": "board-inventory/loadavg.txt",
+      "bytes": 170,
+      "sha256": "a249a36fa09e0c459b0be00525de9d956fda799b047a965330fb04e9afbb46ae"
+    },
+    {
+      "path": "board-inventory/meminfo.txt",
+      "bytes": 1151,
+      "sha256": "b065f831cd9b60cb1cb5877218d87b7beec5dc3ffbf0fee1919a9d3cec7791b9"
+    },
+    {
+      "path": "board-inventory/model.txt",
+      "bytes": 129,
+      "sha256": "44cf3a64d4c010f444aec2b5d406c10907cad978dd0e4f14eda523f798f581e3"
+    },
+    {
+      "path": "board-inventory/modules.txt",
+      "bytes": 1275,
+      "sha256": "8ea20d7db4767550e42eed758d32f5bca7cb263b93d8f6e47d1856f401a1db9c"
+    },
+    {
+      "path": "board-inventory/os_release.txt",
+      "bytes": 164,
+      "sha256": "f1807aa79ea991734377df1806ba3f2580b57bfe5950a5594402857c3aa8a972"
+    },
+    {
+      "path": "board-inventory/other_nodes.txt",
+      "bytes": 2504,
+      "sha256": "6e966c1f7d2596dc019682dab3d6455d5ddc4e63a34322bbb65d82ecc8aa5aab"
+    },
+    {
+      "path": "board-inventory/proc_devices.txt",
+      "bytes": 758,
+      "sha256": "1387ad81291e529c6d6b9efaa78f1f42ffea6033a3610b1bf140db18352e2f17"
+    },
+    {
+      "path": "board-inventory/root_dirs.txt",
+      "bytes": 187,
+      "sha256": "00a41f7c7280733964e016dc57c8ecf1735606bc0b20dd5500bdf8c7c88f6656"
+    },
+    {
+      "path": "board-inventory/sdk_release.txt",
+      "bytes": 162,
+      "sha256": "32eab5e6fae2c024b120e10971c892d9dbf9fe2c4662c42a77ef68f4ef9a9d71"
+    },
+    {
+      "path": "board-inventory/thermal.txt",
+      "bytes": 467,
+      "sha256": "f64f37797650f6622b53099f69596fc5751c225232b88fd087da2a720ea2448b"
+    },
+    {
+      "path": "board-inventory/thermal_governor.txt",
+      "bytes": 178,
+      "sha256": "6a0903aa1d788512ef5f2ce356cb5c5d9610967f3e8387f3d6781632ac8b5ae6"
+    },
+    {
+      "path": "board-inventory/usr_bin_camera.txt",
+      "bytes": 334,
+      "sha256": "d0082e3aa92f876d5a4d54b91a66c5224f7cf82106d5d09e942e5164d3ae7b4f"
+    },
+    {
+      "path": "board-inventory/usr_bin_lib.txt",
+      "bytes": 251,
+      "sha256": "6356babd7e4f5501748914c05152afeb7c4111c529315780bf368bc3b0ef69da"
+    },
+    {
+      "path": "board-inventory/v4l2_tool.txt",
+      "bytes": 169,
+      "sha256": "bfa46647aa5e96212ec7fa50bc0ad5a03eb82dbd889155305faa25c61ed84547"
+    },
+    {
+      "path": "board-inventory/video_nodes.txt",
+      "bytes": 272,
+      "sha256": "79509287dfda95246d9b3d5f7d2e808bb9ea8a317b00f42b8482918f69e1368f"
+    },
+    {
+      "path": "hardware_configuration.json",
+      "bytes": 236,
+      "sha256": "6dcd75e05652cc411a8ad67a998c94922fee8897e76760a9625179ec1b57ca32"
+    },
+    {
+      "path": "local-contract.json",
+      "bytes": 6586,
+      "sha256": "0c02f15bed9781697a6890f190bc31eb7f8c0145fde0b9f3cd9baf2e8a000021"
+    },
+    {
+      "path": "upstream-ccb5dfe/LICENSE",
+      "bytes": 1068,
+      "sha256": "234745be4b9eb6f01f571eef58a3c7b6d6d7d052ab43d0fa17d71e03165479f2",
+      "git_blob": "cdcdd100f141f425be98bd2c32295b4367997ecc",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/provenance.json",
+      "bytes": 3212,
+      "sha256": "cabeb6915562dd95186bd0f24a37984a4ffe518cefc98c39371d6617c579bef5"
+    },
+    {
+      "path": "upstream-ccb5dfe/README.md",
+      "bytes": 36368,
+      "sha256": "c5838152e6eb8cfd06265c1b223506d02d17f65903762be0f36aa063d8dfd8a9",
+      "git_blob": "7b8228ad8bd6047940fee6805e2c8bda19b1f082",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__app_plugin__detector__config__camera.json",
+      "bytes": 158,
+      "sha256": "cf1fb2434173193fbe5657633e92d1146e5bb38c108546590030ec14f5b1a973",
+      "git_blob": "248ba641d4a0352d26b97a7adfba51c6cb072746",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__app_plugin__detector__config__detect.json",
+      "bytes": 739,
+      "sha256": "d1e0415207261030565371152d99fb58cf01e96540881255ff48187e0f8dea02",
+      "git_blob": "ddf2baffe7a4449c3ea005e4f7c4025a54f31fb8",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__app_plugin__detector__examples__main.cpp",
+      "bytes": 9410,
+      "sha256": "272fdab8a4516db3f47e781feac71cdb74573c8a7d7a07ae17e2c81e67567a56",
+      "git_blob": "058404bda7829b362d7d29abd1e6442be9ba30cc",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__core__algorithm__NNdeployment__inc__postprocess__network_postprocess.hpp",
+      "bytes": 3938,
+      "sha256": "d689ff9884ebcae673e31807e56d47d3622689469593b825e9e7d0a05277d5df",
+      "git_blob": "7fef9741dfab7c5b0003a5ce7bcab28a42767bbd",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__core__algorithm__NNdeployment__README.md",
+      "bytes": 2741,
+      "sha256": "1dd62a62cac89b57b5f108a4e3bd920b3edfc0627263e965a1640d39e7386b85",
+      "git_blob": "c6c5e87386645ec0b1c0fbd8b355c162df366b0e",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__core__algorithm__NNdeployment__src__postprocess__network_postprocess.cpp",
+      "bytes": 39707,
+      "sha256": "12023093bdc572153a46a60fa99ee1e145b4cdaf3b9058aca87d4a920c5efc57",
+      "git_blob": "f9108d4c60d07486b40ccd94b1b99fbabaca5f49",
+      "git_blob_matches_commit": true
+    },
+    {
+      "path": "upstream-ccb5dfe/src__core__algorithm__NNdeployment__src__preprocess__network_preprocess.cpp",
+      "bytes": 2715,
+      "sha256": "55fbc6b11a6b657bf6186b016eb6bdf9e642703804c49a2ad6401f1b2399f499",
+      "git_blob": "ad77747d3bac3ac3f63123dd509945b7b9ba7a05",
+      "git_blob_matches_commit": true
+    }
+  ]
+}

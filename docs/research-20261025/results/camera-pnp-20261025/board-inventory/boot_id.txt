@@ -1,0 +1,6 @@
+$ cat /proc/sys/kernel/random/boot_id
+[rc=0]
+5af58a43-5084-457e-8468-82482594278f
+
+--- stderr ---
+

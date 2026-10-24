@@ -1,0 +1,13 @@
+$ ls -1 /root 2>&1
+[rc=0]
+algorithm-load
+board-coexistence
+board-localization
+npu-forward
+npu-validation
+research-nano
+test_color_guidance
+tof-ray-prefilter
+
+--- stderr ---
+

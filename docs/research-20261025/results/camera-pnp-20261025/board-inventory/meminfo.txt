@@ -1,0 +1,43 @@
+$ cat /proc/meminfo
+[rc=0]
+MemTotal:         130868 kB
+MemFree:           47168 kB
+MemAvailable:      84116 kB
+Buffers:             968 kB
+Cached:            37960 kB
+SwapCached:            0 kB
+Active:            19560 kB
+Inactive:          26336 kB
+Active(anon):        392 kB
+Inactive(anon):     7372 kB
+Active(file):      19168 kB
+Inactive(file):    18964 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:          6988 kB
+Mapped:             5488 kB
+Shmem:               796 kB
+KReclaimable:       4536 kB
+Slab:              20172 kB
+SReclaimable:       4536 kB
+SUnreclaim:        15636 kB
+KernelStack:        1296 kB
+PageTables:          568 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:       65432 kB
+Committed_AS:      11140 kB
+VmallocTotal:   67108863 kB
+VmallocUsed:        8260 kB
+VmallocChunk:          0 kB
+Percpu:               64 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+
+--- stderr ---
+

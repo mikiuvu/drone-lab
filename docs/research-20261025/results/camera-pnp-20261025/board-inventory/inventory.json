@@ -1,0 +1,173 @@
+{
+  "host": "10.132.85.1",
+  "probes": {
+    "identity": {
+      "command": "uname -a; echo '---'; uptime; echo '---'; date -u +%Y-%m-%dT%H:%M:%SZ",
+      "rc": 0,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n---\n 17:24:07 up 2 days, 17:24,  load average: 3.00, 3.00, 3.00\n---\n1970-01-03T17:24:07Z\n",
+      "stderr": ""
+    },
+    "os_release": {
+      "command": "cat /etc/os-release 2>&1",
+      "rc": 0,
+      "stdout": "NAME=Buildroot\nVERSION=-gd4003f15b\nID=buildroot\nVERSION_ID=2023.11.2\nPRETTY_NAME=\"Buildroot 2023.11.2\"\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "rc": 0,
+      "stdout": "5af58a43-5084-457e-8468-82482594278f\n",
+      "stderr": ""
+    },
+    "model": {
+      "command": "cat /proc/device-tree/model 2>&1; echo; cat /etc/hostname 2>&1",
+      "rc": 0,
+      "stdout": "LicheeRv Nano\u0000\nlicheervnano-8455\n",
+      "stderr": ""
+    },
+    "cpuinfo": {
+      "command": "cat /proc/cpuinfo",
+      "rc": 0,
+      "stdout": "processor\t: 0\nhart\t\t: 0\nisa\t\t: rv64imafdvcsu\nmmu\t\t: sv39\n\n",
+      "stderr": ""
+    },
+    "meminfo": {
+      "command": "cat /proc/meminfo",
+      "rc": 0,
+      "stdout": "MemTotal:         130868 kB\nMemFree:           47168 kB\nMemAvailable:      84116 kB\nBuffers:             968 kB\nCached:            37960 kB\nSwapCached:            0 kB\nActive:            19560 kB\nInactive:          26336 kB\nActive(anon):        392 kB\nInactive(anon):     7372 kB\nActive(file):      19168 kB\nInactive(file):    18964 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:                 0 kB\nWriteback:             0 kB\nAnonPages:          6988 kB\nMapped:             5488 kB\nShmem:               796 kB\nKReclaimable:       4536 kB\nSlab:              20172 kB\nSReclaimable:       4536 kB\nSUnreclaim:        15636 kB\nKernelStack:        1296 kB\nPageTables:          568 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:       65432 kB\nCommitted_AS:      11140 kB\nVmallocTotal:   67108863 kB\nVmallocUsed:        8260 kB\nVmallocChunk:          0 kB\nPercpu:               64 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\n",
+      "stderr": ""
+    },
+    "loadavg": {
+      "command": "cat /proc/loadavg; echo '---'; cat /proc/stat | head -1",
+      "rc": 0,
+      "stdout": "3.00 3.00 3.00 1/82 1886\n---\ncpu  136728 45520 31635 23263480 4261 0 7073 0 0 0\n",
+      "stderr": ""
+    },
+    "cpufreq": {
+      "command": "for d in /sys/devices/system/cpu/cpufreq/policy*; do echo \"[$d]\"; for f in scaling_driver scaling_available_governors scaling_governor scaling_min_freq scaling_max_freq scaling_cur_freq cpuinfo_min_freq cpuinfo_max_freq cpuinfo_transition_latency affected_cpus related_cpus scaling_available_frequencies; do if [ -r \"$d/$f\" ]; then echo \"$f = $(cat $d/$f)\"; else echo \"$f = <unavailable>\"; fi; done; done 2>&1",
+      "rc": 0,
+      "stdout": "[/sys/devices/system/cpu/cpufreq/policy*]\nscaling_driver = <unavailable>\nscaling_available_governors = <unavailable>\nscaling_governor = <unavailable>\nscaling_min_freq = <unavailable>\nscaling_max_freq = <unavailable>\nscaling_cur_freq = <unavailable>\ncpuinfo_min_freq = <unavailable>\ncpuinfo_max_freq = <unavailable>\ncpuinfo_transition_latency = <unavailable>\naffected_cpus = <unavailable>\nrelated_cpus = <unavailable>\nscaling_available_frequencies = <unavailable>\n",
+      "stderr": ""
+    },
+    "cpu_online": {
+      "command": "cat /sys/devices/system/cpu/online; echo '---'; cat /sys/devices/system/cpu/possible; echo '---'; ls -1 /sys/devices/system/cpu",
+      "rc": 0,
+      "stdout": "0\n---\n0\n---\ncpu0\nisolated\nkernel_max\noffline\nonline\npossible\npresent\nuevent\n",
+      "stderr": ""
+    },
+    "thermal": {
+      "command": "for z in /sys/class/thermal/thermal_zone*; do echo \"$z type=$(cat $z/type 2>&1) temp=$(cat $z/temp 2>&1)\"; done 2>&1; echo '--- cooling ---'; for c in /sys/class/thermal/cooling_device*; do echo \"$c type=$(cat $c/type 2>&1) cur=$(cat $c/cur_state 2>&1) max=$(cat $c/max_state 2>&1)\"; done 2>&1",
+      "rc": 0,
+      "stdout": "/sys/class/thermal/thermal_zone0 type=soc_thermal_0 temp=62974\n--- cooling ---\n/sys/class/thermal/cooling_device0 type=cooling cur=0 max=2\n",
+      "stderr": ""
+    },
+    "thermal_governor": {
+      "command": "for z in /sys/class/thermal/thermal_zone*; do echo \"$z policy=$(cat $z/policy 2>&1)\"; done 2>&1",
+      "rc": 0,
+      "stdout": "/sys/class/thermal/thermal_zone0 policy=step_wise\n",
+      "stderr": ""
+    },
+    "video_nodes": {
+      "command": "ls -l /dev/video* /dev/media* /dev/v4l-subdev* /dev/vbi* 2>&1",
+      "rc": 1,
+      "stdout": "ls: /dev/video*: No such file or directory\nls: /dev/media*: No such file or directory\nls: /dev/v4l-subdev*: No such file or directory\nls: /dev/vbi*: No such file or directory\n",
+      "stderr": ""
+    },
+    "i2c_nodes": {
+      "command": "ls -l /dev/i2c* 2>&1",
+      "rc": 0,
+      "stdout": "crw-------    1 root     root       89,   0 Jan  1 00:00 /dev/i2c-0\ncrw-------    1 root     root       89,   1 Jan  1 00:00 /dev/i2c-1\ncrw-------    1 root     root       89,   3 Jan  1 00:00 /dev/i2c-3\ncrw-------    1 root     root       89,   4 Jan  1 00:00 /dev/i2c-4\n",
+      "stderr": ""
+    },
+    "other_nodes": {
+      "command": "ls -l /dev/ | grep -i -E 'cvi|vi|isp|tpu|ion|camera|sensor' 2>&1",
+      "rc": 0,
+      "stdout": "crw-------    1 root     root       10,  57 Jan  1 00:00 cvi-base\ncrw-------    1 root     root       10,  52 Jan  1 00:00 cvi-dwa\ncrw-------    1 root     root       10,  55 Jan  1 00:00 cvi-fast-image\ncrw-------    1 root     root      241,   0 Jan  1 00:00 cvi-ive\ncrw-------    1 root     root       10,  54 Jan  1 00:00 cvi-mipi-rx\ncrw-------    1 root     root      239,   0 Jan  1 00:00 cvi-mon0\ncrw-------    1 root     root       10,  51 Jan  1 00:00 cvi-rgn\ncrw-------    1 root     root       10,  56 Jan  1 00:00 cvi-rtos-cmdqu\ncrw-------    1 root     root      240,   0 Jan  1 00:00 cvi-saradc0\ncrw-------    1 root     root       10,  58 Jan  1 00:00 cvi-sys\ncrw-------    1 root     root      246,   0 Jan  1 00:00 cvi-tpu0\ncrw-------    1 root     root      248,   0 Jan  1 00:00 cvi-vi\ncrw-------    1 root     root      247,   0 Jan  1 00:00 cvi-vo\ncrw-------    1 root     root       10,  53 Jan  1 00:00 cvi-vpss\ncrw-------    1 root     root      242,   0 Jan  1 00:00 cvi_vc_dec0\ncrw-------    1 root     root      242,   1 Jan  1 00:00 cvi_vc_dec1\ncrw-------    1 root     root      242,   2 Jan  1 00:00 cvi_vc_dec2\ncrw-------    1 root     root      242,   3 Jan  1 00:00 cvi_vc_dec3\ncrw-------    1 root     root      242,   4 Jan  1 00:00 cvi_vc_dec4\ncrw-------    1 root     root      242,   5 Jan  1 00:00 cvi_vc_dec5\ncrw-------    1 root     root      242,   6 Jan  1 00:00 cvi_vc_dec6\ncrw-------    1 root     root      242,   7 Jan  1 00:00 cvi_vc_dec7\ncrw-------    1 root     root      242,   8 Jan  1 00:00 cvi_vc_dec8\ncrw-------    1 root     root      243,   0 Jan  1 00:00 cvi_vc_enc0\ncrw-------    1 root     root      243,   1 Jan  1 00:00 cvi_vc_enc1\ncrw-------    1 root     root      243,   2 Jan  1 00:00 cvi_vc_enc2\ncrw-------    1 root     root      243,   3 Jan  1 00:00 cvi_vc_enc3\ncrw-------    1 root     root      243,   4 Jan  1 00:00 cvi_vc_enc4\ncrw-------    1 root     root      243,   5 Jan  1 00:00 cvi_vc_enc5\ncrw-------    1 root     root      243,   6 Jan  1 00:00 cvi_vc_enc6\ncrw-------    1 root     root      243,   7 Jan  1 00:00 cvi_vc_enc7\ncrw-------    1 root     root      243,   8 Jan  1 00:00 cvi_vc_enc8\ncrw-------    1 root     root       10,  61 Jan  1 00:00 cvitekaadc\ncrw-------    1 root     root       10,  60 Jan  1 00:00 cvitekadac\ncrw-------    1 root     root       10,  63 Jan  1 00:00 ion\n",
+      "stderr": ""
+    },
+    "proc_devices": {
+      "command": "cat /proc/devices 2>&1",
+      "rc": 0,
+      "stdout": "Character devices:\n  1 mem\n  4 /dev/vc/0\n  4 tty\n  4 ttyS\n  5 /dev/tty\n  5 /dev/console\n  5 /dev/ptmx\n  7 vcs\n 10 misc\n 13 input\n 21 sg\n 29 fb\n 81 video4linux\n 89 i2c\n 90 mtd\n116 alsa\n128 ptm\n136 pts\n153 spi\n166 ttyACM\n180 usb\n188 ttyUSB\n189 usb_device\n212 DVB\n216 rfcomm\n239 cvi-mon\n240 cvi-saradc\n241 cvi-ive\n242 cvi_vc_dec\n243 cvi_vc_enc\n244 jpu\n245 vcodec\n246 cvi-tpu\n247 cvi-vo\n248 cvi-vi\n249 rpmb\n250 ttyGS\n251 watchdog\n252 media\n253 rtc\n254 gpiochip\n\nBlock devices:\n  7 loop\n  8 sd\n 31 mtdblock\n 65 sd\n 66 sd\n 67 sd\n 68 sd\n 69 sd\n 70 sd\n 71 sd\n128 sd\n129 sd\n130 sd\n131 sd\n132 sd\n133 sd\n134 sd\n135 sd\n179 mmc\n254 ubiblock\n259 blkext\n",
+      "stderr": ""
+    },
+    "v4l2_tool": {
+      "command": "which v4l2-ctl media-ctl i2cget 2>&1; echo '---'; v4l2-ctl --list-devices 2>&1 | head -40",
+      "rc": 0,
+      "stdout": "/usr/sbin/i2cget\n---\nsh: v4l2-ctl: not found\n",
+      "stderr": ""
+    },
+    "modules": {
+      "command": "lsmod 2>&1",
+      "rc": 0,
+      "stdout": "Module                  Size  Used by    Tainted: GF \n8733bs               2735515  0 \naic8800_fdrv          669532  0 \naic8800_bsp           108559  1 aic8800_fdrv\ncfg80211              363147  2 8733bs,aic8800_fdrv\nsoph_mon               17804  0 \nsoph_rtc                4451  1 \nsoph_clock_cooling      5918  0 \nsoph_wdt                3873  0 \nsoph_saradc            11454  0 \nsoph_pwm                6937  1 \nsoph_ive              205753  0 \nsoph_vc_driver        715600  0 \nsoph_jpeg              11827  1 soph_vc_driver\nsoph_vcodec            31026  2 soph_vc_driver,soph_jpeg\nsoph_tpu               31977  0 \nsoph_rgn              101624  0 \nsoph_vo               100694  0 \nsoph_dwa               48605  0 \nsoph_vpss             388495  1 soph_vo\nsoph_vi               348929  0 \nsoph_snsr_i2c           9341  0 \nsoph_mipi_rx           60525  0 \nsoph_fast_image        32955  0 \nsoph_rtos_cmdqu        25701  1 soph_fast_image\nsoph_base             106641 10 soph_ive,soph_vc_driver,soph_rgn,soph_vo,soph_dwa,soph_vpss,soph_vi,soph_snsr_i2c,soph_mipi_rx,soph_rtos_cmdqu\nsoph_sys               61270  9 soph_ive,soph_vc_driver,soph_rgn,soph_vo,soph_dwa,soph_vpss,soph_vi,soph_fast_image,soph_base\n",
+      "stderr": ""
+    },
+    "camera_procs": {
+      "command": "ps -ef 2>&1 | grep -i -E 'isp|camera|sensor|v4l|media|vi_|vi |cvi|sample' | grep -v grep",
+      "rc": 0,
+      "stdout": "   92 root     [irq/49-cviusb-o]\n  168 root     [cvitask_isp_pre]\n  169 root     [cvitask_isp_bla]\n  170 root     [cvitask_isp_err]\n  172 root     [cvitask_vpss_0]\n  173 root     [cvitask_vpss_1]\n  179 root     [cvitask_tpu_wor]\n  244 root     [cvi_mon_work]\n",
+      "stderr": ""
+    },
+    "all_procs": {
+      "command": "ps -eo pid,ppid,comm,args 2>&1",
+      "rc": 0,
+      "stdout": "PID   PPID  COMMAND          COMMAND\n    1     0 init             init [3]\n    2     0 kthreadd         [kthreadd]\n    3     2 rcu_gp           [rcu_gp]\n    4     2 rcu_par_gp       [rcu_par_gp]\n    8     2 mm_percpu_wq     [mm_percpu_wq]\n    9     2 ksoftirqd/0      [ksoftirqd/0]\n   10     2 rcu_preempt      [rcu_preempt]\n   11     2 kdevtmpfs        [kdevtmpfs]\n   12     2 netns            [netns]\n   13     2 rcu_tasks_kthre  [rcu_tasks_kthre]\n   15     2 oom_reaper       [oom_reaper]\n   16     2 writeback        [writeback]\n   17     2 kcompactd0       [kcompactd0]\n   45     2 kblockd          [kblockd]\n   46     2 watchdogd        [watchdogd]\n   47     2 kworker/0:1H-mm  [kworker/0:1H-mm]\n   48     2 rpciod           [rpciod]\n   49     2 kworker/u3:0-hc  [kworker/u3:0-hc]\n   50     2 xprtiod          [xprtiod]\n   51     2 kswapd0          [kswapd0]\n   52     2 nfsiod           [nfsiod]\n   55     2 spi0             [spi0]\n   56     2 spi1             [spi1]\n   57     2 spi2             [spi2]\n   58     2 spi3             [spi3]\n   59     2 stmmac_wq        [stmmac_wq]\n   92     2 irq/49-cviusb-o  [irq/49-cviusb-o]\n   93     2 irq/50-cd-gpio-  [irq/50-cd-gpio-]\n   94     2 sdhci            [sdhci]\n   95     2 irq/26-mmc0      [irq/26-mmc0]\n   96     2 sdhci            [sdhci]\n   97     2 irq/27-mmc1      [irq/27-mmc1]\n   99     2 ion_system_heap  [ion_system_heap]\n  104     2 ipv6_addrconf    [ipv6_addrconf]\n  105     2 krfcommd         [krfcommd]\n  106     2 mmc_complete     [mmc_complete]\n  119     2 jbd2/mmcblk0p2-  [jbd2/mmcblk0p2-]\n  120     2 ext4-rsv-conver  [ext4-rsv-conver]\n  168     2 cvitask_isp_pre  [cvitask_isp_pre]\n  169     2 cvitask_isp_bla  [cvitask_isp_bla]\n  170     2 cvitask_isp_err  [cvitask_isp_err]\n  172     2 cvitask_vpss_0   [cvitask_vpss_0]\n  173     2 cvitask_vpss_1   [cvitask_vpss_1]\n  175     2 gdc_work         [gdc_work]\n  179     2 cvitask_tpu_wor  [cvitask_tpu_wor]\n  198     1 syslogd          /sbin/syslogd -n\n  220     1 klogd            /sbin/klogd -n\n  244     2 cvi_mon_work     [cvi_mon_work]\n  260     1 udevd            /sbin/udevd -d\n  311     1 haveged          /usr/sbin/haveged -w 1024 -r 0\n  313   311 haveged          /usr/sbin/haveged -w 1024 -r 0\n  319     2 cfg80211         [cfg80211]\n  322     2 aicwf_bustx_thr  [aicwf_bustx_thr]\n  323     2 aicwf_busrx_thr  [aicwf_busrx_thr]\n  324     2 aicwf_bustx_thr  [aicwf_bustx_thr]\n  325     2 aicwf_busrx_thr  [aicwf_busrx_thr]\n  326     2 cmd_wq           [cmd_wq]\n  327     2 apmStaloss_wq    [apmStaloss_wq]\n  329     2 kworker/u3:1-hc  [kworker/u3:1-hc]\n  337     1 dbus-daemon      dbus-daemon --system\n  390     1 udhcpd           udhcpd -S /etc/udhcpd.usb0.conf\n  429     1 udhcpd           udhcpd -S /etc/udhcpd.usb1.conf\n  438     1 wpa_supplicant   wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451     1 bluetoothd       /usr/libexec/bluetooth/bluetoothd -n\n  463     1 ntpd             /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470     1 avahi-daemon     avahi-daemon: running [licheervnano-8455.local]\n  475     1 ssdpd            ssdpd\n  480     1 sshd             sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485     1 vsftpd           /usr/sbin/vsftpd\n  517     1 getty            /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527     1 udhcpc           udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529     1 udhcpc           udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1199     2 kworker/u2:2-ex  [kworker/u2:2-ex]\n 1217     2 kworker/0:2H     [kworker/0:2H]\n 1693     2 kworker/0:3-eve  [kworker/0:3-eve]\n 1818     2 kworker/0:0-eve  [kworker/0:0-eve]\n 1850     2 kworker/0:1-eve  [kworker/0:1-eve]\n 1873     1 getty            /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 1874   480 sshd             sshd: root@notty\n 1916  1874 ps               ps -eo pid,ppid,comm,args\n 3716     2 kworker/u2:1-fl  [kworker/u2:1-fl]\n",
+      "stderr": ""
+    },
+    "dmesg_camera": {
+      "command": "dmesg 2>&1 | grep -i -E 'isp|camera|sensor|mipi|v4l|i2c|csi|vi_|cvi' | head -80",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "dt_top": {
+      "command": "ls -1 /proc/device-tree 2>&1",
+      "rc": 0,
+      "stdout": "#address-cells\n#size-cells\nadc@0300A100\naliases\naudio_clock\nbase\nbt_pin\nchosen\ncif\nclk-reset-controller\nclock-controller\ncompatible\ncooling\ncpus\ncv-sd@4310000\ncv-wd@0x3010000\ncvi-spif@10000000\ncvi_vc_drv\ncviaudio_core\ncvifb\ncvitek-ion\ndac@0300A000\ndma@0x4330000\ndwa\neth_csrclk\neth_ptpclk\nethernet@4070000\nfast_image\ngpio-keys\ngpio@03020000\ngpio@03021000\ngpio@03022000\ngpio@03023000\ngpio@05021000\ni2c5@gpio\ni2c@04000000\ni2c@04010000\ni2c@04020000\ni2c@04030000\ni2c@04040000\ni2s@04100000\ni2s@04130000\ni2s_mclk\ni2s_subsys\nive\njpu\nleds\nmemory@80000000\nmipi_tx\nmodel\nmon\nname\noscillator\npclk\npdm@0x041D0C00\npwm@3060000\npwm@3061000\npwm@3062000\npwm@3063000\nreserved-memory\nreset-controller\nrestart-controller\nrgn\nrtc\nrtos_cmdqu\nrx-queues-config\nsaradc\nserial@04140000\nserial@04150000\nserial@04160000\nserial@04170000\nserial@041C0000\nsoc\nsound_adc\nsound_dac\nspi0@04180000\nspi1@04190000\nspi2@041A0000\nspi3@041B0000\nspi4@gpio\nstmmac-axi-config\nsys\nsysdma_remap\nthermal-zones\nthermal@030E0000\ntop_misc_ctrl@3000000\ntpu\ntx-queues-config\nusb@04340000\nvcodec\nvi\nvo\nvpss\nwiegand0\nwiegand1\nwiegand2\nwifi-sd@4320000\nwifi_pin\n",
+      "stderr": ""
+    },
+    "dt_bus": {
+      "command": "find /proc/device-tree -maxdepth 1 -name '*i2c*' -o -maxdepth 1 -name '*csi*' -o -maxdepth 1 -name '*mipi*' -o -maxdepth 1 -name '*isp*' -o -maxdepth 1 -name '*vi*' 2>&1",
+      "rc": 0,
+      "stdout": "/proc/device-tree\n",
+      "stderr": ""
+    },
+    "dt_sensor_search": {
+      "command": "find /proc/device-tree -maxdepth 2 -iname '*sensor*' -o -maxdepth 2 -iname '*camera*' -o -maxdepth 2 -iname '*gc*' -o -maxdepth 2 -iname '*sc*' -o -maxdepth 2 -iname '*ov*' 2>&1 | head -60",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "sdk_release": {
+      "command": "cat /mnt/system/sdk-release 2>&1; echo '---'; ls -1 /mnt/system 2>&1",
+      "rc": 0,
+      "stdout": "SDK_VERSION=musl_riscv64\n---\nauto.sh\nko\nsdk-release\nusr\n",
+      "stderr": ""
+    },
+    "usr_bin_camera": {
+      "command": "ls -1 /usr/bin 2>&1 | grep -i -E 'sample|isp|camera|sensor|vi|sns|cvi' | head -60",
+      "rc": 0,
+      "stdout": "avahi-publish-service\nbt-device\ndbus-update-activation-environment\nlibevdev-tweak-device\nmobilenet_v2_rgb_224_int8.cvimodel\nresize_net_3_int8.cvimodel\nrview\nrvim\nvi\nview\nvim\nvimdiff\nyolov5s_224_int8.cvimodel\n",
+      "stderr": ""
+    },
+    "usr_bin_lib": {
+      "command": "ls -1 /usr/bin/lib 2>&1 | head -80",
+      "rc": 0,
+      "stdout": "libcnpy.a\nlibcnpy.so\nlibcvikernel-static.a\nlibcvikernel.so\nlibcvimath-static.a\nlibcvimath.so\nlibcviruntime-static.a\nlibcviruntime.so\nlibz.a\nlibz.so\nlibz.so.1\nlibz.so.1.2.11\n",
+      "stderr": ""
+    },
+    "root_dirs": {
+      "command": "ls -1 /root 2>&1",
+      "rc": 0,
+      "stdout": "algorithm-load\nboard-coexistence\nboard-localization\nnpu-forward\nnpu-validation\nresearch-nano\ntest_color_guidance\ntof-ray-prefilter\n",
+      "stderr": ""
+    },
+    "bin_top": {
+      "command": "ls -1 /bin 2>&1 | head -120",
+      "rc": 0,
+      "stdout": "2to3\n2to3-3.11\n7zr\n[\n[[\na2dpconf\nadbd\naircrack-ng\nairdecap-ng\nairdecloak-ng\nairolib-ng\nalsamixer\namixer\naplay\nar\narch\narecord\narpaname\nascii\nascii_invaders\naserver\nash\navahi-browse\navahi-browse-domains\navahi-publish\navahi-publish-address\navahi-publish-service\navahi-resolve\navahi-resolve-address\navahi-resolve-host-name\navahi-set-host-name\nawk\naxp2101\nbase32\nbase64\nbasename\nbash\nbc\nbesside-ng-crawler\nbin2hex.py\nbluealsa\nbluealsa-aplay\nbluealsa-rfcomm\nbluemoon\nbluetoothctl\nbrotli\nbsdiff4\nbsdunzip\nbspatch4\nbt-adapter\nbt-agent\nbt-device\nbt-network\nbt-obex\nbtattach\nbtmon\nbuddy-ng\nbunzip2\nbusybox\nbzcat\nbzcmp\nbzdiff\nbzegrep\nbzfgrep\nbzgrep\nbzip2\nbzip2recover\nbzless\nbzmore\ncache_calibrator\ncat\ncat_224.jpg\nchattr\nchgrp\nchmod\nchown\nchrt\nchvt\ncifsiostat\nciptool\ncksum\nclear\nclockdiff\ncmp\ncompile_et\nconvert-dtsv0\ncoremark\ncp\ncpio\ncrc32\ncrontab\ncurl\ncut\ndate\ndbus-binding-tool\ndbus-cleanup-sockets\ndbus-daemon\ndbus-launch\ndbus-monitor\ndbus-run-session\ndbus-send\ndbus-test-tool\ndbus-update-activation-environment\ndbus-uuidgen\ndc\ndd\ndeallocvt\ndelv\ndf\ndhrystone\ndiff\ndirname\ndjango-admin\ndl_lib\ndmesg\ndnsdomainname\ndos2unix\ndtc\ndtdiff\ndtplite\n",
+      "stderr": ""
+    }
+  }
+}

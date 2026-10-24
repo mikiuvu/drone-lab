@@ -1,0 +1,17 @@
+$ cat /sys/devices/system/cpu/online; echo '---'; cat /sys/devices/system/cpu/possible; echo '---'; ls -1 /sys/devices/system/cpu
+[rc=0]
+0
+---
+0
+---
+cpu0
+isolated
+kernel_max
+offline
+online
+possible
+present
+uevent
+
+--- stderr ---
+

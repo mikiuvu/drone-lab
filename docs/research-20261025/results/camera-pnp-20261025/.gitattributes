@@ -1,0 +1,2 @@
+# 入库证据保持原始字节：关闭 text 与 eol，避免根 *.json/*.txt 归一化改变 SHA-256 与 Git blob。
+* -text -eol

@@ -1,0 +1,6 @@
+$ find /proc/device-tree -maxdepth 1 -name '*i2c*' -o -maxdepth 1 -name '*csi*' -o -maxdepth 1 -name '*mipi*' -o -maxdepth 1 -name '*isp*' -o -maxdepth 1 -name '*vi*' 2>&1
+[rc=0]
+/proc/device-tree
+
+--- stderr ---
+

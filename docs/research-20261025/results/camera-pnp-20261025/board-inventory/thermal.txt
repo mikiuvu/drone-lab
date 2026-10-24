@@ -1,0 +1,8 @@
+$ for z in /sys/class/thermal/thermal_zone*; do echo "$z type=$(cat $z/type 2>&1) temp=$(cat $z/temp 2>&1)"; done 2>&1; echo '--- cooling ---'; for c in /sys/class/thermal/cooling_device*; do echo "$c type=$(cat $c/type 2>&1) cur=$(cat $c/cur_state 2>&1) max=$(cat $c/max_state 2>&1)"; done 2>&1
+[rc=0]
+/sys/class/thermal/thermal_zone0 type=soc_thermal_0 temp=62974
+--- cooling ---
+/sys/class/thermal/cooling_device0 type=cooling cur=0 max=2
+
+--- stderr ---
+

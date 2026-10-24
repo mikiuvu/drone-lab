@@ -1,0 +1,8 @@
+$ which v4l2-ctl media-ctl i2cget 2>&1; echo '---'; v4l2-ctl --list-devices 2>&1 | head -40
+[rc=0]
+/usr/sbin/i2cget
+---
+sh: v4l2-ctl: not found
+
+--- stderr ---
+
