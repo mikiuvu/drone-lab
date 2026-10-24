@@ -63,6 +63,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     output = args.output_dir / "npu_forward_runner"
     source = to_wsl(ROOT / "simulation/research/npu_forward_runner.cpp")
+    runtime = to_wsl(ROOT / "simulation/research/npu_runtime.cpp")
     decode = to_wsl(ROOT / "simulation/research/npu_armor_decode.cpp")
     include = to_wsl(args.include_dir)
     research = to_wsl(ROOT / "simulation/research")
@@ -70,7 +71,7 @@ def main():
 
     wsl(compiler, "-std=c++17", "-O2", "-Wall", "-Wextra",
         "-I" + include, "-I" + research,
-        source, decode, "-o", target, "-Wl,-rpath,/usr/bin/lib")
+        source, runtime, decode, "-o", target, "-Wl,-rpath,/usr/bin/lib")
     print(wsl("file", target).stdout.decode("utf-8").strip())
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     print(f"binary={output}")

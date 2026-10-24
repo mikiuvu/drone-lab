@@ -2,10 +2,9 @@
  * @file npu_forward_runner.cpp
  * @brief LicheeRV Nano 常驻 NPU 前向 runner：加载 cvimodel 一次，循环执行预处理、TPU 前向与解码并分阶段计时。
  *
- * 通过 dlopen 解析 libcviruntime.so 的 CVI_NN_* 接口，不依赖板端头文件与链接期符号。
- * 预处理与 v8-21 解码来自 simulation/research/npu_armor_decode，本程序负责模型注册、张量绑定、
- * 输入张量按格式写出（uint8 原始像素、fp32 归一化值、bf16 截断值）、前向调用、分阶段计时与
- * 原始张量导出。
+ * 库句柄、模型注册与张量绑定由 simulation/research/npu_runtime 的 RuntimeModel 持有；
+ * 预处理与 v8-21 解码来自 simulation/research/npu_armor_decode。本程序负责输入张量按格式写出
+ * （uint8 原始像素、fp32 归一化值、bf16 截断值）、前向调用、分阶段计时与原始张量导出。
  *
  * 输入为离线回放的固定测试帧，不是相机实时采集。
  *
@@ -37,19 +36,19 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
 #include <ctime>
-#include <dlfcn.h>
 #include <fstream>
 #include <numeric>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <sys/resource.h>
 #include <vector>
 
 #include "cviruntime.h"
 #include "npu_armor_decode.hpp"
+#include "npu_runtime.hpp"
 
 // 通用头中的 RGB_PLANAR 数值必须与真实 SDK 枚举一致：native 测试只覆盖通用常量，
 // 这里绑定到实际 SDK 头，避免 SDK 变更后两侧各自自证。
@@ -66,33 +65,18 @@ using drone_sim::research::ArmorDetection;
 using drone_sim::research::ArmorImage;
 using drone_sim::research::ArmorLetterbox;
 using drone_sim::research::ArmorSelfColor;
+using drone_sim::research::RuntimeModel;
+using drone_sim::research::RuntimeTensorInfo;
+using drone_sim::research::runtimeFormatName;
+using drone_sim::research::runtimePixelFormatName;
+using drone_sim::research::runtimeShapeString;
 
 constexpr const char *kRuntimeLibrary = "libcviruntime.so";
 constexpr float kLetterboxFill = 124.0f;
 
-struct RuntimeApi {
-  CVI_RC (*RegisterModel)(const char *, CVI_MODEL_HANDLE *) = nullptr;
-  CVI_RC (*CleanupModel)(CVI_MODEL_HANDLE) = nullptr;
-  CVI_RC (*GetInputOutputTensors)(CVI_MODEL_HANDLE, CVI_TENSOR **, int32_t *, CVI_TENSOR **, int32_t *) = nullptr;
-  CVI_RC (*Forward)(CVI_MODEL_HANDLE, CVI_TENSOR[], int32_t, CVI_TENSOR[], int32_t) = nullptr;
-  CVI_RC (*GetModelVersion)(CVI_MODEL_HANDLE, int32_t *, int32_t *) = nullptr;
-  const char *(*GetModelTarget)(CVI_MODEL_HANDLE) = nullptr;
-  void *(*TensorPtr)(CVI_TENSOR *) = nullptr;
-};
-
-void Fail(const std::string &message) {
-  std::fprintf(stderr, "error: %s\n", message.c_str());
-  std::exit(1);
-}
-
-template <typename T>
-T Resolve(void *handle, const char *symbol) {
-  void *address = dlsym(handle, symbol);
-  if (address == nullptr) {
-    Fail(std::string("missing symbol ") + symbol + ": " + dlerror());
-  }
-  return reinterpret_cast<T>(address);
-}
+// CLI、文件与契约错误统一以异常上报：main 捕获后打印同一条 error 行并返回 1，
+// 由 RuntimeModel 的析构在离开作用域时完成模型与库句柄清理。
+[[noreturn]] void Fail(const std::string &message) { throw std::runtime_error(message); }
 
 std::string ReadFile(const std::string &path) {
   std::ifstream stream(path, std::ios::binary);
@@ -183,88 +167,11 @@ uint16_t FloatToBf16Truncate(float value) {
   return static_cast<uint16_t>(bits >> 16);
 }
 
-std::string FormatShape(const CVI_SHAPE &shape) {
-  std::ostringstream stream;
-  for (size_t index = 0; index < shape.dim_size; ++index) {
-    if (index != 0) { stream << ","; }
-    stream << shape.dim[index];
-  }
-  return stream.str();
-}
-
-const char *FormatName(CVI_FMT fmt) {
-  switch (fmt) {
-    case CVI_FMT_FP32: return "fp32";
-    case CVI_FMT_INT32: return "int32";
-    case CVI_FMT_UINT32: return "uint32";
-    case CVI_FMT_BF16: return "bf16";
-    case CVI_FMT_INT16: return "int16";
-    case CVI_FMT_UINT16: return "uint16";
-    case CVI_FMT_INT8: return "int8";
-    case CVI_FMT_UINT8: return "uint8";
-    default: return "unknown";
-  }
-}
-
-const char *FormatPixelFormat(CVI_NN_PIXEL_FORMAT_E format) {
-  switch (format) {
-    case CVI_NN_PIXEL_RGB_PACKED: return "rgb-packed";
-    case CVI_NN_PIXEL_BGR_PACKED: return "bgr-packed";
-    case CVI_NN_PIXEL_RGB_PLANAR: return "rgb-planar";
-    case CVI_NN_PIXEL_BGR_PLANAR: return "bgr-planar";
-    case CVI_NN_PIXEL_YUV_NV12: return "yuv-nv12";
-    case CVI_NN_PIXEL_YUV_NV21: return "yuv-nv21";
-    case CVI_NN_PIXEL_YUV_420_PLANAR: return "yuv-420-planar";
-    case CVI_NN_PIXEL_GRAYSCALE: return "grayscale";
-    case CVI_NN_PIXEL_TENSOR: return "tensor";
-    case CVI_NN_PIXEL_RGBA_PLANAR: return "rgba-planar";
-    default: return "other";
-  }
-}
-
 std::string FormatPrecise(double value) {
   std::ostringstream stream;
   stream.precision(9);
   stream << value;
   return stream.str();
-}
-
-// 输入张量契约：图像模式必须是 1x3x480x640，且元素数与字节数与 dtype 一致。
-// 不满足时拒绝运行，避免按错误格式写出或覆盖越界。
-bool CheckArmorInputTensor(const CVI_TENSOR &tensor, std::string *error) {
-  const int64_t expected_width = drone_sim::research::kArmorInputWidth;
-  const int64_t expected_height = drone_sim::research::kArmorInputHeight;
-  const std::size_t expected_count =
-      static_cast<std::size_t>(expected_width) * expected_height * 3u;
-  if (tensor.shape.dim_size != 4 || tensor.shape.dim[0] != 1 || tensor.shape.dim[1] != 3 ||
-      tensor.shape.dim[2] != expected_height || tensor.shape.dim[3] != expected_width) {
-    *error = "input shape " + FormatShape(tensor.shape) + " != 1,3," +
-             std::to_string(expected_height) + "," + std::to_string(expected_width);
-    return false;
-  }
-  if (tensor.count != expected_count) {
-    *error = "input count " + std::to_string(tensor.count) + " != " +
-             std::to_string(expected_count);
-    return false;
-  }
-  std::size_t bytes_per_element = 0;
-  if (tensor.fmt == CVI_FMT_FP32) {
-    bytes_per_element = sizeof(float);
-  } else if (tensor.fmt == CVI_FMT_BF16) {
-    bytes_per_element = sizeof(uint16_t);
-  } else if (tensor.fmt == CVI_FMT_UINT8) {
-    bytes_per_element = sizeof(uint8_t);
-  } else {
-    *error = std::string("unsupported input fmt ") + FormatName(tensor.fmt);
-    return false;
-  }
-  const std::size_t expected_bytes = expected_count * bytes_per_element;
-  if (tensor.mem_size != expected_bytes) {
-    *error = "input mem_size " + std::to_string(tensor.mem_size) + " != " +
-             std::to_string(expected_bytes);
-    return false;
-  }
-  return true;
 }
 
 struct Options {
@@ -411,103 +318,53 @@ ArmorSelfColor ToSelfColor(int value) {
   }
 }
 
-}  // namespace
-
-int main(int argc, char **argv) {
+int RunRunner(int argc, char **argv) {
   const Options options = ParseOptions(argc, argv);
 
-  void *library = dlopen(kRuntimeLibrary, RTLD_NOW | RTLD_GLOBAL);
-  if (library == nullptr) {
-    Fail(std::string("dlopen ") + kRuntimeLibrary + " failed: " + dlerror());
-  }
+  RuntimeModel runtime(options.model, kRuntimeLibrary);
+  const double register_ms = runtime.registerMs();
+  const std::vector<RuntimeTensorInfo> &inputs = runtime.inputs();
+  const std::vector<RuntimeTensorInfo> &outputs = runtime.outputs();
+  const RuntimeTensorInfo &input = runtime.input();
+  const RuntimeTensorInfo &output = runtime.output();
 
-  RuntimeApi api;
-  api.RegisterModel = Resolve<decltype(api.RegisterModel)>(library, "CVI_NN_RegisterModel");
-  api.CleanupModel = Resolve<decltype(api.CleanupModel)>(library, "CVI_NN_CleanupModel");
-  api.GetInputOutputTensors = Resolve<decltype(api.GetInputOutputTensors)>(library, "CVI_NN_GetInputOutputTensors");
-  api.Forward = Resolve<decltype(api.Forward)>(library, "CVI_NN_Forward");
-  api.GetModelVersion = Resolve<decltype(api.GetModelVersion)>(library, "CVI_NN_GetModelVersion");
-  api.GetModelTarget = Resolve<decltype(api.GetModelTarget)>(library, "CVI_NN_GetModelTarget");
-  api.TensorPtr = Resolve<decltype(api.TensorPtr)>(library, "CVI_NN_TensorPtr");
-
-  const std::size_t rss_before_kb = ReadStatusKb("VmRSS:");
-
-  CVI_MODEL_HANDLE model = nullptr;
-  const auto register_begin = SteadyClock::now();
-  const CVI_RC register_status = api.RegisterModel(options.model.c_str(), &model);
-  const double register_ms =
-      std::chrono::duration<double, std::milli>(SteadyClock::now() - register_begin).count();
-  if (register_status != 0 || model == nullptr) {
-    Fail("CVI_NN_RegisterModel returned " + std::to_string(register_status));
-  }
-
-  int32_t major = 0;
-  int32_t minor = 0;
-  api.GetModelVersion(model, &major, &minor);
-  const char *target = api.GetModelTarget(model);
-
-  CVI_TENSOR *inputs = nullptr;
-  CVI_TENSOR *outputs = nullptr;
-  int32_t input_count = 0;
-  int32_t output_count = 0;
-  if (api.GetInputOutputTensors(model, &inputs, &input_count, &outputs, &output_count) != 0) {
-    Fail("CVI_NN_GetInputOutputTensors failed");
-  }
-  if (input_count < 1 || output_count < 1) {
-    Fail("model must expose at least one input and one output tensor");
-  }
+  // before 取 RuntimeModel 在符号解析之后、RegisterModel 之前的 VmRSS，与旧 runner 同一采样边界。
+  const std::size_t rss_before_kb = runtime.rssBeforeRegisterKb();
 
   std::printf("model_file=%s\n", options.model.c_str());
-  std::printf("model_target=%s\n", target == nullptr ? "(null)" : target);
-  std::printf("model_version=%d.%d\n", major, minor);
+  std::printf("model_target=%s\n",
+              runtime.hasModelTarget() ? runtime.modelTarget().c_str() : "(null)");
+  std::printf("model_version=%d.%d\n", runtime.modelVersionMajor(), runtime.modelVersionMinor());
   std::printf("register_ms=%.3f\n", register_ms);
-  for (int32_t index = 0; index < input_count; ++index) {
-    std::printf("input[%d] name=%s shape=%s fmt=%s count=%zu mem_size=%zu qscale=%s "
+  for (std::size_t index = 0; index < inputs.size(); ++index) {
+    std::printf("input[%zu] name=%s shape=%s fmt=%s count=%zu mem_size=%zu qscale=%s "
                 "zero_point=%d pixel_format=%s\n",
-                index,
-                inputs[index].name == nullptr ? "(null)" : inputs[index].name,
-                FormatShape(inputs[index].shape).c_str(), FormatName(inputs[index].fmt),
-                inputs[index].count, inputs[index].mem_size,
-                FormatPrecise(inputs[index].qscale).c_str(), inputs[index].zero_point,
-                FormatPixelFormat(inputs[index].pixel_format));
+                index, inputs[index].name_present ? inputs[index].name.c_str() : "(null)",
+                runtimeShapeString(inputs[index].shape).c_str(),
+                runtimeFormatName(inputs[index].format).c_str(), inputs[index].count,
+                inputs[index].mem_size, FormatPrecise(inputs[index].qscale).c_str(),
+                inputs[index].zero_point,
+                runtimePixelFormatName(inputs[index].pixel_format).c_str());
   }
-  for (int32_t index = 0; index < output_count; ++index) {
-    std::printf("output[%d] name=%s shape=%s fmt=%s count=%zu mem_size=%zu\n", index,
-                outputs[index].name == nullptr ? "(null)" : outputs[index].name,
-                FormatShape(outputs[index].shape).c_str(), FormatName(outputs[index].fmt),
-                outputs[index].count, outputs[index].mem_size);
-  }
-
-  CVI_TENSOR &input = inputs[0];
-  CVI_TENSOR &output = outputs[0];
-  if (output.fmt != CVI_FMT_FP32) {
-    Fail(std::string("expected fp32 output, got ") + FormatName(output.fmt));
-  }
-  std::string contract_error;
-  if (!CheckArmorInputTensor(input, &contract_error)) {
-    Fail("input tensor contract violated: " + contract_error);
+  for (std::size_t index = 0; index < outputs.size(); ++index) {
+    std::printf("output[%zu] name=%s shape=%s fmt=%s count=%zu mem_size=%zu\n", index,
+                outputs[index].name_present ? outputs[index].name.c_str() : "(null)",
+                runtimeShapeString(outputs[index].shape).c_str(),
+                runtimeFormatName(outputs[index].format).c_str(), outputs[index].count,
+                outputs[index].mem_size);
   }
 
   const bool decode_enabled = !options.image_rgb.empty();
   const bool direct_write =
       options.input_write == "direct" ||
       (options.input_write == "auto" &&
-       (input.fmt == CVI_FMT_BF16 || input.fmt == CVI_FMT_UINT8));
+       (input.format == CVI_FMT_BF16 || input.format == CVI_FMT_UINT8));
 
-  if (input.fmt == CVI_FMT_UINT8) {
-    // --input-f32 装载的是归一化 float 张量，与原始 0..255 像素不同，必须用 --image-rgb 走预处理。
-    if (!decode_enabled) {
-      Fail("uint8 input tensor requires --image-rgb; --input-f32 holds normalized floats, "
-           "not raw 0..255 pixels");
-    }
-    // 已知 uint8 契约是原始 RGB8 平面像素：名称、qscale/zero_point 与 pixel_format 由 SDK 元数据
-    // 逐项核对，任一项不符即拒绝，不按原始像素写入。
-    std::string contract_error;
-    if (!drone_sim::research::checkArmorUint8InputContract(
-            input.name, input.qscale, input.zero_point,
-            static_cast<int>(input.pixel_format), &contract_error)) {
-      Fail("input tensor contract violated: " + contract_error);
-    }
+  // uint8 输入契约（张量名、qscale/zero_point、像素格式）已由 RuntimeModel 构造期校验；
+  // --input-f32 装载的是归一化 float 张量，与原始 0..255 像素不同，必须用 --image-rgb 走预处理。
+  if (input.format == CVI_FMT_UINT8 && !decode_enabled) {
+    Fail("uint8 input tensor requires --image-rgb; --input-f32 holds normalized floats, "
+         "not raw 0..255 pixels");
   }
 
   // 离线回放输入：RGB8 原图与 I 的 letterbox 参数。
@@ -535,9 +392,9 @@ int main(int argc, char **argv) {
                                               drone_sim::research::kArmorInputHeight);
     if (!box.valid) { Fail("armorLetterbox returned invalid transform"); }
     if (!direct_write) {
-      if (input.fmt == CVI_FMT_BF16) {
+      if (input.format == CVI_FMT_BF16) {
         bf16_buffer.resize(armor_input_count);
-      } else if (input.fmt == CVI_FMT_UINT8) {
+      } else if (input.format == CVI_FMT_UINT8) {
         u8_buffer.resize(armor_input_count);
       } else {
         pre_buffer.resize(armor_input_count);
@@ -553,13 +410,12 @@ int main(int argc, char **argv) {
     std::memcpy(pre_buffer.data(), bytes.data(), bytes.size());
   }
 
-  void *input_pointer = api.TensorPtr(&input);
-  if (input_pointer == nullptr) { Fail("input tensor pointer is null"); }
+  void *input_pointer = runtime.inputData();
 
   auto prepare_input = [&]() {
     if (!decode_enabled) {
       // 原始 f32 张量输入：按模型输入格式转换；bf16 用与模型输入 cast 相同的截断规则。
-      if (input.fmt == CVI_FMT_FP32) {
+      if (input.format == CVI_FMT_FP32) {
         std::memcpy(input_pointer, pre_buffer.data(), pre_buffer.size() * sizeof(float));
       } else {
         auto *destination = static_cast<uint16_t *>(input_pointer);
@@ -569,7 +425,7 @@ int main(int argc, char **argv) {
       }
       return;
     }
-    if (input.fmt == CVI_FMT_FP32) {
+    if (input.format == CVI_FMT_FP32) {
       if (direct_write) {
         if (!drone_sim::research::writeArmorInputRgbFloatTo(
                 image, box, static_cast<float *>(input_pointer), input.count)) {
@@ -583,7 +439,7 @@ int main(int argc, char **argv) {
       }
       return;
     }
-    if (input.fmt == CVI_FMT_UINT8) {
+    if (input.format == CVI_FMT_UINT8) {
       if (direct_write) {
         if (!drone_sim::research::writeArmorInputRgbU8To(
                 image, box, static_cast<uint8_t *>(input_pointer), input.count)) {
@@ -639,9 +495,7 @@ int main(int argc, char **argv) {
         std::chrono::duration<double, std::milli>(SteadyClock::now() - pre_begin).count();
 
     const auto forward_begin = SteadyClock::now();
-    if (api.Forward(model, inputs, input_count, outputs, output_count) != 0) {
-      Fail("CVI_NN_Forward returned non-zero");
-    }
+    runtime.forward();
     const double forward_elapsed =
         std::chrono::duration<double, std::milli>(SteadyClock::now() - forward_begin).count();
 
@@ -649,7 +503,7 @@ int main(int argc, char **argv) {
     double output_copy_elapsed = 0.0;
     if (decode_enabled) {
       const auto copy_begin = SteadyClock::now();
-      std::memcpy(tensor.data(), api.TensorPtr(&output), tensor_length * sizeof(float));
+      std::memcpy(tensor.data(), runtime.outputData(), tensor_length * sizeof(float));
       output_copy_elapsed =
           std::chrono::duration<double, std::milli>(SteadyClock::now() - copy_begin).count();
       const auto decode_begin = SteadyClock::now();
@@ -724,8 +578,7 @@ int main(int argc, char **argv) {
   const std::size_t peak_rss_kb = ReadStatusKb("VmHWM:");
 
   if (!options.dump_output.empty()) {
-    void *output_pointer = api.TensorPtr(&output);
-    if (output_pointer == nullptr) { Fail("output tensor pointer is null"); }
+    void *output_pointer = runtime.outputData();
     std::ofstream stream(options.dump_output, std::ios::binary);
     stream.write(static_cast<const char *>(output_pointer),
                  static_cast<std::streamsize>(output.mem_size));
@@ -749,36 +602,36 @@ int main(int argc, char **argv) {
   report << "{\n";
   report << "  \"model\": \"" << EscapeJson(options.model) << "\",\n";
   report << "  \"runtime_library\": \"" << kRuntimeLibrary << "\",\n";
-  report << "  \"model_target\": \"" << (target == nullptr ? "" : target) << "\",\n";
-  report << "  \"model_version_major\": " << major << ",\n";
-  report << "  \"model_version_minor\": " << minor << ",\n";
+  report << "  \"model_target\": \"" << EscapeJson(runtime.modelTarget()) << "\",\n";
+  report << "  \"model_version_major\": " << runtime.modelVersionMajor() << ",\n";
+  report << "  \"model_version_minor\": " << runtime.modelVersionMinor() << ",\n";
   report << "  \"register_ms\": " << FormatDouble(register_ms) << ",\n";
   report << "  \"input_tensors\": [";
-  for (int32_t index = 0; index < input_count; ++index) {
+  for (std::size_t index = 0; index < inputs.size(); ++index) {
     report << (index == 0 ? "\n" : ",\n") << "    {\"name\": \""
-           << EscapeJson(inputs[index].name == nullptr ? "" : inputs[index].name)
-           << "\", \"shape\": \"" << FormatShape(inputs[index].shape) << "\", \"fmt\": \""
-           << FormatName(inputs[index].fmt) << "\", \"count\": " << inputs[index].count
+           << EscapeJson(inputs[index].name_present ? inputs[index].name : std::string())
+           << "\", \"shape\": \"" << runtimeShapeString(inputs[index].shape) << "\", \"fmt\": \""
+           << runtimeFormatName(inputs[index].format) << "\", \"count\": " << inputs[index].count
            << ", \"mem_size\": " << inputs[index].mem_size << "}";
   }
-  report << (input_count == 0 ? "" : "\n  ") << "],\n";
+  report << (inputs.empty() ? "" : "\n  ") << "],\n";
   report << "  \"output_tensors\": [";
-  for (int32_t index = 0; index < output_count; ++index) {
+  for (std::size_t index = 0; index < outputs.size(); ++index) {
     report << (index == 0 ? "\n" : ",\n") << "    {\"name\": \""
-           << EscapeJson(outputs[index].name == nullptr ? "" : outputs[index].name)
-           << "\", \"shape\": \"" << FormatShape(outputs[index].shape) << "\", \"fmt\": \""
-           << FormatName(outputs[index].fmt) << "\", \"count\": " << outputs[index].count
+           << EscapeJson(outputs[index].name_present ? outputs[index].name : std::string())
+           << "\", \"shape\": \"" << runtimeShapeString(outputs[index].shape) << "\", \"fmt\": \""
+           << runtimeFormatName(outputs[index].format) << "\", \"count\": " << outputs[index].count
            << ", \"mem_size\": " << outputs[index].mem_size << "}";
   }
-  report << (output_count == 0 ? "" : "\n  ") << "],\n";
+  report << (outputs.empty() ? "" : "\n  ") << "],\n";
   report << "  \"input_mode\": \"" << (decode_enabled ? "offline-frame-replay" : "raw-tensor") << "\",\n";
-  report << "  \"input_tensor_fmt\": \"" << FormatName(input.fmt) << "\",\n";
+  report << "  \"input_tensor_fmt\": \"" << runtimeFormatName(input.format) << "\",\n";
   report << "  \"input_tensor_count\": " << input.count << ",\n";
   report << "  \"input_tensor_mem_size\": " << input.mem_size << ",\n";
   report << "  \"input_tensor_quant\": {\"qscale\": " << FormatPrecise(input.qscale)
          << ", \"zero_point\": " << input.zero_point
-         << ", \"pixel_format\": \"" << FormatPixelFormat(input.pixel_format) << "\""
-         << ", \"pixel_format_id\": " << static_cast<int>(input.pixel_format)
+         << ", \"pixel_format\": \"" << runtimePixelFormatName(input.pixel_format) << "\""
+         << ", \"pixel_format_id\": " << input.pixel_format
          << ", \"identity\": " << (input.qscale == 1.0f && input.zero_point == 0 ? "true" : "false")
          << "},\n";
   report << "  \"input_write\": \"" << (decode_enabled ? (direct_write ? "direct" : "staged")
@@ -855,8 +708,18 @@ int main(int argc, char **argv) {
     stream << report.str();
   }
   std::printf("%s", report.str().c_str());
-
-  api.CleanupModel(model);
-  dlclose(library);
   return 0;
+}
+
+}  // namespace
+
+// 所有失败路径（含 RuntimeModel 构造与 forward）都以异常离开作用域，先完成模型与库句柄清理，
+// 再在此打印 error 行并返回 1。
+int main(int argc, char **argv) {
+  try {
+    return RunRunner(argc, argv);
+  } catch (const std::exception &error) {
+    std::fprintf(stderr, "error: %s\n", error.what());
+    return 1;
+  }
 }
