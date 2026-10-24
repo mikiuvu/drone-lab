@@ -1,0 +1,46 @@
+{
+  "model": "bf16.cvimodel",
+  "runtime_library": "libcviruntime.so",
+  "model_target": "cv181x",
+  "model_version_major": 1,
+  "model_version_minor": 4,
+  "register_ms": 38.0422,
+  "input_tensors": [
+    {"name": "images", "shape": "1,3,480,640", "fmt": "fp32", "count": 921600, "mem_size": 3686400}
+  ],
+  "output_tensors": [
+    {"name": "graph_output_cast_0_Concat_f32", "shape": "1,21,6300,1", "fmt": "fp32", "count": 132300, "mem_size": 529200}
+  ],
+  "input_mode": "offline-frame-replay",
+  "input_tensor_fmt": "fp32",
+  "input_tensor_count": 921600,
+  "input_tensor_mem_size": 3686400,
+  "input_write": "staged",
+  "letterbox": {"origin_width": 640, "origin_height": 480, "resized_width": 640, "resized_height": 480, "scale": 1.0000, "pad_x": 0, "pad_y": 0, "fill": 124},
+  "warmup": 1,
+  "iterations": 2,
+  "stage_ms": {
+    "input_prepare": {"mean": 37.0487, "median": 37.3058, "min": 36.7915, "max": 37.3058, "p95": 37.3058, "p99": 37.3058, "stdev": 0.2572},
+    "preprocess": {"mean": 37.0487, "median": 37.3058, "min": 36.7915, "max": 37.3058, "p95": 37.3058, "p99": 37.3058, "stdev": 0.2572},
+    "forward": {"mean": 113.4466, "median": 113.4499, "min": 113.4432, "max": 113.4499, "p95": 113.4499, "p99": 113.4499, "stdev": 0.0033},
+    "decode": {"mean": 1.5773, "median": 1.6012, "min": 1.5533, "max": 1.6012, "p95": 1.6012, "p99": 1.6012, "stdev": 0.0239},
+    "output_copy": {"mean": 0.5235, "median": 0.5243, "min": 0.5228, "max": 0.5243, "p95": 0.5243, "p99": 0.5243, "stdev": 0.0007}
+  },
+  "stage_sum_mean_ms": 152.5960,
+  "other_overhead_ms": 0.0110,
+  "forward_hz_mean": 8.8147,
+  "detection_count": 3,
+  "decode_ok": true,
+  "decode_error": "",
+  "detections": [
+    {"class_id": 3, "color_id": 0, "size": 0, "score": 0.9570, "points": [[211.0000, 320.0000], [212.0000, 342.0000], [268.0000, 340.0000], [268.0000, 318.0000]]},
+    {"class_id": 4, "color_id": 0, "size": 0, "score": 0.9219, "points": [[310.0000, 320.0000], [310.0000, 340.0000], [364.0000, 340.0000], [364.0000, 318.0000]]},
+    {"class_id": 1, "color_id": 0, "size": 1, "score": 0.8633, "points": [[466.0000, 314.0000], [472.0000, 334.0000], [488.0000, 330.0000], [484.0000, 312.0000]]}
+  ],
+  "pnp": {"ran": false, "reason": "模型训练物理点定义及其与既有模型的匹配关系尚未核实，未接入 PnP"},
+  "end_to_end": {"iterations": 2, "loop_wall_s": 0.3052, "hz": 6.5528, "mean_frame_ms": 152.6070},
+  "process_cpu": {"user_s": 0.0793, "sys_s": 0.0000, "total_s": 0.0793, "percent_of_wall": 25.9965},
+  "machine_cpu": {"busy_ticks": 9, "total_ticks": 32, "busy_percent": 28.1250},
+  "sampled_points_not_peaks": {"thermal_millideg_c": [64722, 64722], "loadavg": ["3.13 3.10 3.06 1/81 3171", "3.13 3.10 3.06 1/81 3171"], "ion_carveout_alloc_bytes_wm": [16650240, 16650240]},
+  "rss_kb": {"before": 2300, "after": 7952, "peak": 8340}
+}

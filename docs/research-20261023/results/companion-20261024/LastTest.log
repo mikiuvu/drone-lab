@@ -1,0 +1,341 @@
+Start testing: Oct 24 16:59 CST
+----------------------------------------------------------
+1/22 Testing: camera_metadata
+1/22 Test: camera_metadata
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_camera_metadata"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"camera_metadata" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"camera_metadata" end time: Oct 24 16:59 CST
+"camera_metadata" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/22 Testing: flight_feedback
+2/22 Test: flight_feedback
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_flight_feedback"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"flight_feedback" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"flight_feedback" end time: Oct 24 16:59 CST
+"flight_feedback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/22 Testing: imu_attitude
+3/22 Test: imu_attitude
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_imu_attitude"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"imu_attitude" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"imu_attitude" end time: Oct 24 16:59 CST
+"imu_attitude" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/22 Testing: imu_clock
+4/22 Test: imu_clock
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_imu_clock"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"imu_clock" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"imu_clock" end time: Oct 24 16:59 CST
+"imu_clock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/22 Testing: imu_yaw
+5/22 Test: imu_yaw
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_imu_yaw"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"imu_yaw" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"imu_yaw" end time: Oct 24 16:59 CST
+"imu_yaw" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/22 Testing: flight_feedback_io
+6/22 Test: flight_feedback_io
+Command: "/usr/bin/python3.10" "/mnt/d/Robomaster code/drone/simulation/companion/../tests/test_flight_feedback_io.py"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"flight_feedback_io" start time: Oct 24 16:59 CST
+Output:
+----------------------------------------------------------
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 77.972s
+
+OK
+<end of output>
+Test time =  78.31 sec
+----------------------------------------------------------
+Test Passed.
+"flight_feedback_io" end time: Oct 24 17:00 CST
+"flight_feedback_io" time elapsed: 00:01:18
+----------------------------------------------------------
+
+7/22 Testing: intercept
+7/22 Test: intercept
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_intercept"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"intercept" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"intercept" end time: Oct 24 17:00 CST
+"intercept" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/22 Testing: vision_delay
+8/22 Test: vision_delay
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_vision_delay"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"vision_delay" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"vision_delay" end time: Oct 24 17:00 CST
+"vision_delay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/22 Testing: periodic_motion
+9/22 Test: periodic_motion
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_periodic_motion"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"periodic_motion" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"periodic_motion" end time: Oct 24 17:00 CST
+"periodic_motion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/22 Testing: periodic_worker
+10/22 Test: periodic_worker
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_periodic_worker"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"periodic_worker" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"periodic_worker" end time: Oct 24 17:00 CST
+"periodic_worker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/22 Testing: vision_worker
+11/22 Test: vision_worker
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_vision_worker"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"vision_worker" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"vision_worker" end time: Oct 24 17:00 CST
+"vision_worker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/22 Testing: visual_guidance
+12/22 Test: visual_guidance
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_visual_guidance"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"visual_guidance" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+PASS visual guidance tests
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"visual_guidance" end time: Oct 24 17:00 CST
+"visual_guidance" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/22 Testing: companion_core
+13/22 Test: companion_core
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_companion"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"companion_core" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+PASS companion tests
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"companion_core" end time: Oct 24 17:00 CST
+"companion_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/22 Testing: team_mission
+14/22 Test: team_mission
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_team_mission"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"team_mission" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+队伍任务测试通过
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"team_mission" end time: Oct 24 17:00 CST
+"team_mission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/22 Testing: estimator_stability
+15/22 Test: estimator_stability
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_estimator_stability"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"estimator_stability" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"estimator_stability" end time: Oct 24 17:00 CST
+"estimator_stability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/22 Testing: flow_cooperation
+16/22 Test: flow_cooperation
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_flow_cooperation"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"flow_cooperation" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"flow_cooperation" end time: Oct 24 17:00 CST
+"flow_cooperation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/22 Testing: static_landmark
+17/22 Test: static_landmark
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_static_landmark"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"static_landmark" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"static_landmark" end time: Oct 24 17:00 CST
+"static_landmark" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/22 Testing: tof_bounded_recovery
+18/22 Test: tof_bounded_recovery
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_tof_bounded_recovery"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"tof_bounded_recovery" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"tof_bounded_recovery" end time: Oct 24 17:00 CST
+"tof_bounded_recovery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/22 Testing: armor_tracker
+19/22 Test: armor_tracker
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_armor_tracker"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"armor_tracker" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"armor_tracker" end time: Oct 24 17:00 CST
+"armor_tracker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/22 Testing: rm_auto_aim
+20/22 Test: rm_auto_aim
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_rm_auto_aim"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"rm_auto_aim" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"rm_auto_aim" end time: Oct 24 17:00 CST
+"rm_auto_aim" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/22 Testing: variable_team
+21/22 Test: variable_team
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_variable_team"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"variable_team" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"variable_team" end time: Oct 24 17:00 CST
+"variable_team" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/22 Testing: odometry_height
+22/22 Test: odometry_height
+Command: "/mnt/d/Robomaster code/drone/build/companion-tests/test_odometry_height"
+Directory: /mnt/d/Robomaster code/drone/build/companion-tests
+"odometry_height" start time: Oct 24 17:00 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"odometry_height" end time: Oct 24 17:00 CST
+"odometry_height" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 24 17:00 CST

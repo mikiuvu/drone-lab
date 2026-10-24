@@ -1,0 +1,18 @@
+{
+  "upstream_commit": "ccb5dfe09696edeea445ffb8f99adaa7c383ec3a",
+  "onnx": {
+    "path": "D:\\Robomaster code\\drone\\build\\downloads\\npu-models\\Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+    "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e"
+  },
+  "video": {
+    "path": "D:\\Robomaster code\\drone\\build\\downloads\\npu-models\\armor_plates.mp4",
+    "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d"
+  },
+  "variants": {
+    "bf16in": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-24T16:08:26.137743+08:00",
+  "host": "10.132.85.1",
+  "remote": "/root/npu-validation/20261024-160741",
+  "timing_iters": 200,
+  "timing_warmup": 10,
+  "my_color": 2,
+  "input_write": "direct",
+  "input_mode": "offline replay of fixed test frames",
+  "runner": {
+    "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\npu_forward_runner",
+    "bytes": 84600,
+    "sha256": "b747afacf61e44322db31ecedd6b3eeae0b1d6556096acbe39b1248141480cdd"
+  },
+  "models": {
+    "bf16": {
+      "path": "build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+      "bytes": 7675896,
+      "sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a"
+    }
+  },
+  "timing_frame": {
+    "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+    "bytes": 921600,
+    "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+  },
+  "validation_frames": [
+    {
+      "name": "frame_000006_rgb.bin",
+      "bytes": 921600,
+      "sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e"
+    },
+    {
+      "name": "frame_000300_rgb.bin",
+      "bytes": 921600,
+      "sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1"
+    },
+    {
+      "name": "frame_000700_rgb.bin",
+      "bytes": 921600,
+      "sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5"
+    },
+    {
+      "name": "frame_001100_rgb.bin",
+      "bytes": 921600,
+      "sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9"
+    },
+    {
+      "name": "frame_001400_rgb.bin",
+      "bytes": 921600,
+      "sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008"
+    },
+    {
+      "name": "frame_001600_rgb.bin",
+      "bytes": 921600,
+      "sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b"
+    }
+  ],
+  "remote_sha256_file": "remote-sha256.txt",
+  "remote_hashes_verified": true,
+  "preflight": {
+    "device": "device-before.txt",
+    "processes": "processes-before.txt",
+    "foreign_test_processes": [],
+    "leftover_runner_processes": []
+  },
+  "postflight": {
+    "device": "device-after.txt",
+    "processes": "processes-after.txt",
+    "foreign_test_processes": [],
+    "runner_processes_reclaimed": []
+  }
+}

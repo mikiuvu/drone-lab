@@ -1,0 +1,898 @@
+{
+  "stamp": "20261024-161802",
+  "remote": "/root/board-localization/20261024-161802",
+  "inputs": {
+    "replay_baseline": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-riscv64\\baseline\\board_localization_replay",
+      "bytes": 411512,
+      "sha256": "dc21fc8a9fb010d5a882db57934ba113d608af6dd4c6036fa99471161d325071"
+    },
+    "replay_new": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-riscv64\\board_localization_replay",
+      "bytes": 411512,
+      "sha256": "523f31c2b8009bf2963e1069c70a119597c650330690cf10476760bf0baf76cc"
+    },
+    "terrain.rmtmap": {
+      "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "truth.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "configurations": [
+    {
+      "binary": "baseline",
+      "mode": "synth",
+      "paced": "0",
+      "exit_status": 0,
+      "remote_wall_s": 15.603256225585938,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+        "kind": "synthesized",
+        "tof_fingerprint_fnv1a64": "1f8e9501c21a758b"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9959794696727876,
+        "cpu_user_plus_sys_s": 12.332127,
+        "estimator_ms": {
+          "max": 144.83068,
+          "mean": 9.102482517482521,
+          "p50": 0.008039999999999999,
+          "p95": 70.41212,
+          "p99": 109.67663999999999
+        },
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "sensor_synthesis_ms": {
+          "max": 38.43424,
+          "mean": 3.2430612987012992,
+          "p50": 0.00824,
+          "p95": 25.59888,
+          "p99": 32.92464
+        },
+        "tick_compute_ms": {
+          "max": 177.72451999999998,
+          "mean": 12.361977262737264,
+          "p50": 0.01976,
+          "p95": 93.23216,
+          "p99": 138.73124
+        },
+        "tof_fuse_ms": {
+          "max": 144.82548,
+          "mean": 9.094579220779222,
+          "p50": 0.0,
+          "p95": 70.40404,
+          "p99": 109.67175999999999
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 0,
+        "estimator_s": 9.111584999999996,
+        "estimator_ticks_per_second": 109.86013959152007,
+        "paced": false,
+        "seed": 2027,
+        "sensor_generation_hz": 139.54329285378532,
+        "sensor_generation_s": 3.2463043599999994,
+        "step_s": 0.01,
+        "ticks_per_second": 80.84375462095552,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 12.38190884
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41568,
+        "peak_rss_kib": 41900,
+        "rss_after_map_load_kib": 41568,
+        "steady_rss_kib": 41900
+      },
+      "map": {
+        "load_s": 0.987798,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521174,
+        "max_xy_error_m": 0.13725545609129022,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609129022,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521174,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "new",
+      "mode": "synth",
+      "paced": "0",
+      "exit_status": 0,
+      "remote_wall_s": 16.071553707122803,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+        "kind": "synthesized",
+        "tof_fingerprint_fnv1a64": "1f8e9501c21a758b"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9979019293481203,
+        "cpu_user_plus_sys_s": 11.645989,
+        "estimator_ms": {
+          "max": 135.11404,
+          "mean": 8.569253066933063,
+          "p50": 0.00792,
+          "p95": 67.08136,
+          "p99": 102.901
+        },
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "sensor_synthesis_ms": {
+          "max": 36.219480000000004,
+          "mean": 3.0649485714285722,
+          "p50": 0.008440000000000001,
+          "p95": 24.2622,
+          "p99": 31.256279999999997
+        },
+        "tick_compute_ms": {
+          "max": 165.46844,
+          "mean": 11.651024535464531,
+          "p50": 0.02012,
+          "p95": 87.89587999999999,
+          "p99": 130.03508
+        },
+        "tof_fuse_ms": {
+          "max": 135.10936,
+          "mean": 8.561537982017976,
+          "p50": 0.0,
+          "p95": 67.07344,
+          "p99": 102.89644000000001
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 0,
+        "estimator_s": 8.577822319999997,
+        "estimator_ticks_per_second": 116.6962852175283,
+        "paced": false,
+        "seed": 2027,
+        "sensor_generation_hz": 147.6525435911379,
+        "sensor_generation_s": 3.068013519999997,
+        "step_s": 0.01,
+        "ticks_per_second": 85.77200538979287,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 11.67047448
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41584,
+        "peak_rss_kib": 41916,
+        "rss_after_map_load_kib": 41584,
+        "steady_rss_kib": 41916
+      },
+      "map": {
+        "load_s": 2.20397728,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521174,
+        "max_xy_error_m": 0.13725545609129022,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609129022,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521174,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "baseline",
+      "mode": "synth",
+      "paced": "1",
+      "exit_status": 0,
+      "remote_wall_s": 16.38590097427368,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+        "kind": "synthesized",
+        "tof_fingerprint_fnv1a64": "1f8e9501c21a758b"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9967910607792672,
+        "cpu_user_plus_sys_s": 12.463944999999999,
+        "estimator_ms": {
+          "max": 145.15568000000002,
+          "mean": 9.191139500499505,
+          "p50": 0.00772,
+          "p95": 71.55344,
+          "p99": 110.39508000000001
+        },
+        "final_schedule_lag_ms": 2504.05128,
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "schedule_deadline_misses": 1001,
+        "schedule_lag_ms": {
+          "max": 3018.81748,
+          "mean": 2066.162196403597,
+          "p50": 2244.59456,
+          "p95": 2942.29796,
+          "p99": 2988.91888
+        },
+        "sensor_synthesis_ms": {
+          "max": 39.0186,
+          "mean": 3.276043116883117,
+          "p50": 0.0086,
+          "p95": 25.85632,
+          "p99": 33.09388
+        },
+        "tick_compute_ms": {
+          "max": 177.79444,
+          "mean": 12.482901538461542,
+          "p50": 0.01912,
+          "p95": 94.14044000000001,
+          "p99": 140.37368
+        },
+        "tof_fuse_ms": {
+          "max": 145.15127999999999,
+          "mean": 9.183642397602398,
+          "p50": 0.0,
+          "p95": 71.54903999999999,
+          "p99": 110.39048
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 1001,
+        "estimator_s": 9.20033063999999,
+        "estimator_ticks_per_second": 108.80043763296763,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 138.1384299294613,
+        "sensor_generation_s": 3.279319160000001,
+        "step_s": 0.01,
+        "ticks_per_second": 80.05393571939274,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 12.5040698
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41580,
+        "peak_rss_kib": 41916,
+        "rss_after_map_load_kib": 41580,
+        "steady_rss_kib": 41916
+      },
+      "map": {
+        "load_s": 1.8156328,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521174,
+        "max_xy_error_m": 0.13725545609129022,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609129022,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521174,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "new",
+      "mode": "synth",
+      "paced": "1",
+      "exit_status": 0,
+      "remote_wall_s": 17.584288120269775,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+        "kind": "synthesized",
+        "tof_fingerprint_fnv1a64": "1f8e9501c21a758b"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9967216775001412,
+        "cpu_user_plus_sys_s": 11.560226,
+        "estimator_ms": {
+          "max": 134.89212,
+          "mean": 8.514966873126873,
+          "p50": 0.007880000000000002,
+          "p95": 66.49996,
+          "p99": 103.15404000000001
+        },
+        "final_schedule_lag_ms": 1598.23008,
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "schedule_deadline_misses": 1001,
+        "schedule_lag_ms": {
+          "max": 2491.0152000000003,
+          "mean": 1565.8380181818181,
+          "p50": 1540.87024,
+          "p95": 2427.53564,
+          "p99": 2469.87212
+        },
+        "sensor_synthesis_ms": {
+          "max": 37.52188,
+          "mean": 3.0471657942057937,
+          "p50": 0.00848,
+          "p95": 24.036839999999998,
+          "p99": 30.98024
+        },
+        "tick_compute_ms": {
+          "max": 165.28196,
+          "mean": 11.577928791208793,
+          "p50": 0.0192,
+          "p95": 87.30596,
+          "p99": 129.47539999999998
+        },
+        "tof_fuse_ms": {
+          "max": 134.88764,
+          "mean": 8.507384695304696,
+          "p50": 0.0,
+          "p95": 66.49544,
+          "p99": 103.14948
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 1001,
+        "estimator_s": 8.52348183999999,
+        "estimator_ticks_per_second": 117.44026898753869,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 148.51422046282318,
+        "sensor_generation_s": 3.050212959999997,
+        "step_s": 0.01,
+        "ticks_per_second": 86.30613269823975,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 11.5982488
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41572,
+        "peak_rss_kib": 41916,
+        "rss_after_map_load_kib": 41572,
+        "steady_rss_kib": 41916
+      },
+      "map": {
+        "load_s": 3.92562524,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521174,
+        "max_xy_error_m": 0.13725545609129022,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609129022,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521174,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "baseline",
+      "mode": "file",
+      "paced": "0",
+      "exit_status": 0,
+      "remote_wall_s": 13.963842868804932,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "kind": "file",
+        "path": "/root/board-localization/20261024-161802/measurements.jsonl",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9960193846198783,
+        "cpu_user_plus_sys_s": 9.193339,
+        "estimator_ms": {
+          "max": 144.71024,
+          "mean": 9.188484035964036,
+          "p50": 0.00792,
+          "p95": 71.70448,
+          "p99": 110.04612
+        },
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "sensor_synthesis_ms": {
+          "max": 0.07852,
+          "mean": 0.011020139860139845,
+          "p50": 0.00852,
+          "p95": 0.017400000000000002,
+          "p99": 0.02264
+        },
+        "tick_compute_ms": {
+          "max": 144.79507999999998,
+          "mean": 9.213263216783215,
+          "p50": 0.0202,
+          "p95": 71.78848,
+          "p99": 110.13091999999999
+        },
+        "tof_fuse_ms": {
+          "max": 144.7054,
+          "mean": 9.180739300699301,
+          "p50": 0.0,
+          "p95": 71.6996,
+          "p99": 110.0412
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 0,
+        "estimator_s": 9.197672519999994,
+        "estimator_ticks_per_second": 108.83188087240147,
+        "paced": false,
+        "seed": 2027,
+        "sensor_generation_hz": 41065.490845930944,
+        "sensor_generation_s": 0.01103116000000001,
+        "step_s": 0.01,
+        "ticks_per_second": 108.44975954922343,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 9.2300804
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41580,
+        "peak_rss_kib": 42184,
+        "rss_after_map_load_kib": 41580,
+        "steady_rss_kib": 42184
+      },
+      "map": {
+        "load_s": 2.23821288,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "new",
+      "mode": "file",
+      "paced": "0",
+      "exit_status": 0,
+      "remote_wall_s": 11.979336023330688,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "kind": "file",
+        "path": "/root/board-localization/20261024-161802/measurements.jsonl",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9975920430281795,
+        "cpu_user_plus_sys_s": 8.534337,
+        "estimator_ms": {
+          "max": 134.827,
+          "mean": 8.513660299700296,
+          "p50": 0.008039999999999999,
+          "p95": 66.73524,
+          "p99": 102.29440000000001
+        },
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "sensor_synthesis_ms": {
+          "max": 0.09215999999999999,
+          "mean": 0.011296303696303703,
+          "p50": 0.00848,
+          "p95": 0.01804,
+          "p99": 0.02848
+        },
+        "tick_compute_ms": {
+          "max": 134.91091999999998,
+          "mean": 8.53850877122877,
+          "p50": 0.020319999999999998,
+          "p95": 66.82043999999999,
+          "p99": 102.37831999999999
+        },
+        "tof_fuse_ms": {
+          "max": 134.82191999999998,
+          "mean": 8.50594777222777,
+          "p50": 0.0,
+          "p95": 66.73031999999999,
+          "p99": 102.28967999999999
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 0,
+        "estimator_s": 8.522173959999975,
+        "estimator_ticks_per_second": 117.45829229705174,
+        "paced": false,
+        "seed": 2027,
+        "sensor_generation_hz": 40061.55152286956,
+        "sensor_generation_s": 0.011307600000000004,
+        "step_s": 0.01,
+        "ticks_per_second": 117.00846065385133,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 8.55493692
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41544,
+        "peak_rss_kib": 42156,
+        "rss_after_map_load_kib": 41544,
+        "steady_rss_kib": 42156
+      },
+      "map": {
+        "load_s": 0.93515136,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "baseline",
+      "mode": "file",
+      "paced": "1",
+      "exit_status": 0,
+      "remote_wall_s": 14.632694482803345,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "kind": "file",
+        "path": "/root/board-localization/20261024-161802/measurements.jsonl",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.9054321723517893,
+        "cpu_user_plus_sys_s": 9.250561000000001,
+        "estimator_ms": {
+          "max": 146.12956,
+          "mean": 9.244655144855146,
+          "p50": 0.00812,
+          "p95": 71.8254,
+          "p99": 110.30924
+        },
+        "final_schedule_lag_ms": 216.71644,
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "schedule_deadline_misses": 888,
+        "schedule_lag_ms": {
+          "max": 1091.4119600000001,
+          "mean": 408.455584095904,
+          "p50": 391.10279999999995,
+          "p95": 1020.04808,
+          "p99": 1071.74808
+        },
+        "sensor_synthesis_ms": {
+          "max": 0.06312000000000001,
+          "mean": 0.011488711288711288,
+          "p50": 0.00864,
+          "p95": 0.020360000000000003,
+          "p99": 0.02804
+        },
+        "tick_compute_ms": {
+          "max": 146.21452,
+          "mean": 9.269842997002996,
+          "p50": 0.020679999999999997,
+          "p95": 71.91839999999999,
+          "p99": 110.39276000000001
+        },
+        "tof_fuse_ms": {
+          "max": 146.12472,
+          "mean": 9.236307772227772,
+          "p50": 0.0,
+          "p95": 71.8102,
+          "p99": 110.3044
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 888,
+        "estimator_s": 9.253899799999978,
+        "estimator_ticks_per_second": 108.1706114864138,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 39390.6192935775,
+        "sensor_generation_s": 0.0115002,
+        "step_s": 0.01,
+        "ticks_per_second": 97.97650158991881,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 10.21673548
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41460,
+        "peak_rss_kib": 42140,
+        "rss_after_map_load_kib": 41460,
+        "steady_rss_kib": 42140
+      },
+      "map": {
+        "load_s": 1.92962008,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "binary": "new",
+      "mode": "file",
+      "paced": "1",
+      "exit_status": 0,
+      "remote_wall_s": 14.093820810317993,
+      "stdout_tail": "}",
+      "stderr": "",
+      "measurement": {
+        "carries": "tof_only",
+        "frames": 453,
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "kind": "file",
+        "path": "/root/board-localization/20261024-161802/measurements.jsonl",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+      },
+      "tof": {
+        "cells": 28992,
+        "cells_valid": 7907,
+        "consumer_order": "predict_then_due_exposures",
+        "frames": 453,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "timing": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.8455559117207886,
+        "cpu_user_plus_sys_s": 8.584689000000001,
+        "estimator_ms": {
+          "max": 134.81112000000002,
+          "mean": 8.565094185814186,
+          "p50": 0.00948,
+          "p95": 66.49072000000001,
+          "p99": 102.61967999999999
+        },
+        "final_schedule_lag_ms": 152.69776,
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "schedule_deadline_misses": 822,
+        "schedule_lag_ms": {
+          "max": 738.9270799999999,
+          "mean": 246.21933942057922,
+          "p50": 194.67676,
+          "p95": 670.13716,
+          "p99": 718.73168
+        },
+        "sensor_synthesis_ms": {
+          "max": 0.04936,
+          "mean": 0.012117442557442562,
+          "p50": 0.008919999999999999,
+          "p95": 0.022400000000000003,
+          "p99": 0.02892
+        },
+        "tick_compute_ms": {
+          "max": 134.89592,
+          "mean": 8.591206353646353,
+          "p50": 0.022840000000000003,
+          "p95": 66.57528,
+          "p99": 102.7038
+        },
+        "tof_fuse_ms": {
+          "max": 134.8064,
+          "mean": 8.556101978021978,
+          "p50": 0.0,
+          "p95": 66.48248,
+          "p99": 102.61512
+        }
+      },
+      "loop": {
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 822,
+        "estimator_s": 8.573659279999989,
+        "estimator_ticks_per_second": 116.75294845633303,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 37346.779273114604,
+        "sensor_generation_s": 0.012129560000000001,
+        "step_s": 0.01,
+        "ticks_per_second": 98.59430756693799,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 10.15271596
+      },
+      "memory": {
+        "peak_rss_after_map_load_kib": 41544,
+        "peak_rss_kib": 42168,
+        "rss_after_map_load_kib": 41544,
+        "steady_rss_kib": 42168
+      },
+      "map": {
+        "load_s": 1.44212836,
+        "path": "/root/board-localization/20261024-161802/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      },
+      "accuracy": {
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "device_before": "riscv64\n              total        used        free      shared  buff/cache   available\nMem:         130868       40452        5736         876       84680       83820",
+  "remote_sha256": {
+    "replay_baseline": "dc21fc8a9fb010d5a882db57934ba113d608af6dd4c6036fa99471161d325071",
+    "replay_new": "523f31c2b8009bf2963e1069c70a119597c650330690cf10476760bf0baf76cc",
+    "terrain.rmtmap": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "truth.jsonl": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+    "measurements.jsonl": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+  },
+  "device_after": "total        used        free      shared  buff/cache   available\nMem:         130868       40332       43956         880       46580       83936\n61576"
+}

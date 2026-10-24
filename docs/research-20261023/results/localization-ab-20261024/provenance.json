@@ -1,0 +1,49 @@
+{
+  "remote_dir": "/root/board-localization/20261024-161802",
+  "results": {
+    "result_baseline_file_0.json": {
+      "local_sha256": "d27eee146c62001c06d3370d4ed1ed8ae5346e9ccfc02eddb6a39ac5bea51f33",
+      "remote_sha256": "d27eee146c62001c06d3370d4ed1ed8ae5346e9ccfc02eddb6a39ac5bea51f33",
+      "match": true
+    },
+    "result_baseline_file_1.json": {
+      "local_sha256": "04b2a04c00c70c7d13227ae9cbc9dc3ec471fa4ea45419f59be9fc9d9c51c53e",
+      "remote_sha256": "04b2a04c00c70c7d13227ae9cbc9dc3ec471fa4ea45419f59be9fc9d9c51c53e",
+      "match": true
+    },
+    "result_baseline_synth_0.json": {
+      "local_sha256": "4ae45d796c1aa4d452fc117996f442aa67ec4020d8cc86fd3bfeccd5dd2d2ced",
+      "remote_sha256": "4ae45d796c1aa4d452fc117996f442aa67ec4020d8cc86fd3bfeccd5dd2d2ced",
+      "match": true
+    },
+    "result_baseline_synth_1.json": {
+      "local_sha256": "52b2cde61395ff23b0aedbf206755e46bab59e108b637baf93df372b9f9e4a42",
+      "remote_sha256": "52b2cde61395ff23b0aedbf206755e46bab59e108b637baf93df372b9f9e4a42",
+      "match": true
+    },
+    "result_new_file_0.json": {
+      "local_sha256": "99dd7e9ed07d38c1bcc1174fce7e400f902d0684b4f9b45ce718a575b3e79267",
+      "remote_sha256": "99dd7e9ed07d38c1bcc1174fce7e400f902d0684b4f9b45ce718a575b3e79267",
+      "match": true
+    },
+    "result_new_file_1.json": {
+      "local_sha256": "0b3d740e03d32f50cdf655ba7c2c661701e81e772f670729b6ebc17a9734fe78",
+      "remote_sha256": "0b3d740e03d32f50cdf655ba7c2c661701e81e772f670729b6ebc17a9734fe78",
+      "match": true
+    },
+    "result_new_synth_0.json": {
+      "local_sha256": "1e43b5bf727ada66925322e91906e8e492a74f09c977bb8ee83c1daa212753ee",
+      "remote_sha256": "1e43b5bf727ada66925322e91906e8e492a74f09c977bb8ee83c1daa212753ee",
+      "match": true
+    },
+    "result_new_synth_1.json": {
+      "local_sha256": "296b1a1022eb7c7a0bba3216207d3d7b1329467cbc06a7974ac96996b30e0792",
+      "remote_sha256": "296b1a1022eb7c7a0bba3216207d3d7b1329467cbc06a7974ac96996b30e0792",
+      "match": true
+    }
+  },
+  "remote_binaries": [
+    "dc21fc8a9fb010d5a882db57934ba113d608af6dd4c6036fa99471161d325071  /root/board-localization/20261024-161802/replay_baseline",
+    "523f31c2b8009bf2963e1069c70a119597c650330690cf10476760bf0baf76cc  /root/board-localization/20261024-161802/replay_new"
+  ]
+}

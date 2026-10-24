@@ -161,11 +161,11 @@ BOARD_EXPECTED_PROFILES = (
 BOARD_LOCALIZATION_COPY_DIR = Path("board-localization-20261024")
 BOARD_LOCALIZATION_FIXED = ("result.json", "manifest.json")
 
-# H 侧主机测量只记录在 H 的 findings 与 handoff 中，不在板端 JSON 里；
-# 它与板端 /proc 采样、内核 OOM 行属于不同口径，报告不据此声称一致。
+# 主机侧加载峰值 RSS 只记录在板端定位说明文档中，不在板端 JSON 里，
+# 与板端 /proc 采样、内核 OOM 行属于不同口径。
 BOARD_LOCALIZATION_HOST_PEAK_RSS_MIB = {"before": 98.4, "after": 42.2}
 
-# G 的 NPU 视觉推理实测（2026-10-24）：原始产物在 logs/ 与 build/npu-handoff/ 下，
+# NPU 视觉推理实测（2026-10-24）：原始产物在 logs/ 与 build/npu-handoff/ 下，
 # 报告优先读取入库副本。
 NPU_COPY_DIR = Path("npu-20261024")
 NPU_BATCH1_DIR = Path("logs") / "research-20261023" / "npu-forward" / "20261024-131125"
@@ -193,6 +193,62 @@ NPU_INT8_FIXED = (
 NPU_INT8_GLOBS = ("int8_frame_*.json",)
 NPU_HOST_COMPARE = Path("build") / "npu-handoff" / "tpumlir" / "tensor-compare.json"
 
+# NPU 输入路径优化（2026-10-24）：采用批次由 npu-optimization-evidence.json 固定为
+# 20261024-160555，报告只读该批次的入库副本；来源用显式常量而不做目录扫描，
+# 避免选到其他批次的日志。
+NPU_OPT_EVIDENCE = Path("docs") / "research-20261023" / "npu-optimization-evidence.json"
+NPU_OPT_FINDINGS = Path("docs") / "research-20261023" / "npu-optimization-findings.md"
+# canonical 根文档交付基线：汇总 writer 显式 LF，字节数与 LF 归一化 SHA-256 固定。
+NPU_OPT_EVIDENCE_BYTES = 25134
+NPU_OPT_EVIDENCE_SHA256 = "301c55bd980146422ea398f3dd9dede2b6d82e9029f5df6978b4606a1f2ffb27"
+NPU_OPT_FINDINGS_BYTES = 9891
+NPU_OPT_FINDINGS_SHA256 = "be83f201ebea1c865269b036794e401f8fc85c34b15fd293ca367a9f70c57c52"
+NPU_OPT_STAMP = "20261024-160555"
+NPU_OPT_SOURCE_ROOT = Path("logs") / "research-20261023" / "npu-optimization" / NPU_OPT_STAMP
+NPU_OPT_COPY_DIR = Path("npu-optimization-20261024")
+NPU_OPT_BATCHES = ("auto-both", "f32-direct")
+NPU_OPT_TEXT = (
+    "remote-sha256.txt",
+    "device-before.txt",
+    "device-after.txt",
+    "processes-before.txt",
+    "processes-after.txt",
+)
+NPU_OPT_FIXED = ("manifest.json", *NPU_OPT_TEXT)
+NPU_OPT_TIMINGS = ("bf16_timing.json", "bf16in_timing.json")
+NPU_OPT_FRAME_GLOBS = ("bf16_frame_*.json", "bf16in_frame_*.json")
+NPU_OPT_HOST_VERIFICATION = NPU_OPT_COPY_DIR / "host" / "bf16-input-verification.json"
+NPU_OPT_CONVERSION_REPORT = (
+    Path("build") / "npu-handoff" / "tpumlir-opt-20261024" / "conversion-report.json"
+)
+
+# 板端定位回放 A/B（2026-10-24）：同一批次内 baseline 与 new 二进制各跑 4 组配置，
+# 原始产物在 build/ 下，报告只读入库副本。定频两模式分开列，不做跨模式配对。
+LOCALIZATION_AB_SOURCE_DIR = (
+    Path("build") / "localization-realtime-host" / "board-ab-20261024"
+)
+LOCALIZATION_AB_COPY_DIR = Path("localization-ab-20261024")
+LOCALIZATION_AB_BATCH = "board-ab.json"
+LOCALIZATION_AB_PROVENANCE = "provenance.json"
+LOCALIZATION_AB_GLOBS = ("result_*.json",)
+LOCALIZATION_AB_MODES = ("synth", "file")
+LOCALIZATION_AB_BINARIES = ("baseline", "new")
+# 输入可靠性证据：固定的根目录 JSON，正文引用其中的主机基线数值。
+LOCALIZATION_REALTIME_EVIDENCE = (
+    Path("docs") / "research-20261023" / "localization-realtime-evidence.json"
+)
+
+# companion 全套测试的复现记录：固定路径的 CTest 日志与同目录 runner，逐字节入库。
+COMPANION_TEST_LOG_SOURCE = (
+    Path("build") / "companion-tests" / "Testing" / "Temporary" / "LastTest.log"
+)
+COMPANION_TEST_LOG_COPY_DIR = Path("companion-20261024")
+COMPANION_TEST_LOG_NAME = "LastTest.log"
+COMPANION_RUNNER = Path("build") / "companion-tests" / "drone_companion_runner"
+# 日志摘要与 runner 哈希取自 localization-realtime-evidence.json 的固定记录，
+# 避免用磁盘现时 binary 或别批日志冒充该次测试的构建标识。
+COMPANION_EVIDENCE_KEY = ("terrain_raycast_optimization", "companion_ctest")
+
 
 def read_json(path: Path):
     with path.open("r", encoding="utf-8") as stream:
@@ -205,6 +261,28 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def sha256_text_lf(path: Path) -> str:
+    """按 LF 归一化后计算文本来源的 SHA-256，与 Git blob（text eol=lf）一致。
+
+    根目录下的 findings 与 evidence 走 text eol=lf，工作区若是 CRLF，其原始字节哈希会与
+    入库 blob 不同；报告引用这类来源时用本函数取值。
+    """
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def verify_text_source(path: Path, label: str, expected_bytes: int, expected_sha256: str) -> None:
+    """核对根目录文本来源的字节数与 LF 归一化 SHA-256，与交付基线一致。"""
+    if not path.is_file():
+        raise MissingData(f"缺少{label}：{path}")
+    digest = sha256_text_lf(path)
+    size = path.stat().st_size
+    if size != expected_bytes or digest != expected_sha256:
+        raise MissingData(
+            f"{label} 与交付基线不一致：{path} 为 {size} B / {digest}，"
+            f"基线为 {expected_bytes} B / {expected_sha256}"
+        )
 
 
 def write_text_lf(path: Path, text: str) -> None:
@@ -245,6 +323,22 @@ def fmt_ratio(value, digits=1):
     if number is None:
         return "—"
     return f"{100 * number:.{digits}f}%"
+
+
+def fmt_sci(value, digits=2):
+    """科学计数法，用于量级很小的相对差。"""
+    number = as_float(value)
+    if number is None:
+        return "—"
+    return f"{number:.{digits}e}"
+
+
+def fmt_exact(value):
+    """浮点的最短往返表示，用于需要逐位引用的数值。"""
+    number = as_float(value)
+    if number is None:
+        return "—"
+    return repr(number)
 
 
 def _text_units(text):
@@ -1037,6 +1131,219 @@ def load_board_localization(root: Path) -> BoardLocalization:
     return BoardLocalization(directory=directory, origin=origin, runs=runs, sources=sources)
 
 
+def localization_ab_input_dir(root: Path) -> tuple:
+    """返回 (板端定位 A/B 目录, 来源标记)；优先入库副本，缺失时回退到 build 产物。"""
+    tracked = root / RESULTS_RELATIVE / LOCALIZATION_AB_COPY_DIR
+    if (tracked / LOCALIZATION_AB_BATCH).is_file():
+        return tracked, "tracked"
+    base = root / LOCALIZATION_AB_SOURCE_DIR
+    if (base / LOCALIZATION_AB_BATCH).is_file():
+        return base, "build"
+    raise MissingData(f"缺少板端定位 A/B 结果：{tracked} 与 {base} 均不存在")
+
+
+@dataclass
+class LocalizationAbPair:
+    """同一模式与定频设置下，baseline 与 new 两个二进制的一组结果。"""
+
+    mode: str
+    paced: bool
+    results: dict = field(default_factory=dict)
+    configs: dict = field(default_factory=dict)
+
+    @property
+    def label(self) -> str:
+        return f"{self.mode}-{'paced' if self.paced else 'throughput'}"
+
+    def raw(self, binary: str) -> dict:
+        return self.results.get(binary) or {}
+
+    def config(self, binary: str) -> dict:
+        return self.configs.get(binary) or {}
+
+    def loop(self, binary: str, key: str):
+        return as_float((self.raw(binary).get("loop") or {}).get(key))
+
+    def timing(self, binary: str, key: str):
+        return as_float((self.raw(binary).get("timing") or {}).get(key))
+
+    def timing_stat(self, binary: str, name: str, key: str):
+        """嵌套计时字段的统计量，例如 timing_stat('baseline', 'schedule_lag_ms', 'p95')。"""
+        return as_float(((self.raw(binary).get("timing") or {}).get(name) or {}).get(key))
+
+    def measurement(self, binary: str, key: str):
+        return (self.raw(binary).get("measurement") or {}).get(key)
+
+    def accuracy(self, binary: str, key: str):
+        return as_float(self.raw(binary).get(key))
+
+    def remote_wall(self, binary: str):
+        return as_float(self.config(binary).get("remote_wall_s"))
+
+    def map_load(self, binary: str):
+        return as_float((self.config(binary).get("map") or {}).get("load_s"))
+
+    def same_fingerprints(self) -> bool:
+        """同模式 baseline 与 new 的输入指纹与 ToF 指纹是否相同。"""
+        keys = ("input_fingerprint_fnv1a64", "tof_fingerprint_fnv1a64")
+        return all(
+            self.measurement("baseline", key) == self.measurement("new", key)
+            for key in keys
+        )
+
+
+@dataclass
+class LocalizationAb:
+    directory: Path
+    origin: str
+    batch: dict = field(default_factory=dict)
+    pairs: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+
+    def pair(self, mode: str, paced: bool):
+        return self.pairs.get((mode, paced))
+
+    def paced_pairs(self) -> list:
+        return [self.pair(mode, True) for mode in LOCALIZATION_AB_MODES]
+
+    def mode_fingerprints_differ(self) -> bool:
+        """synth 与 file 的输入指纹是否不同：不同输入，不做跨模式配对。"""
+        synth = self.pair("synth", True)
+        file = self.pair("file", True)
+        if synth is None or file is None:
+            return False
+        return synth.measurement("baseline", "input_fingerprint_fnv1a64") != file.measurement(
+            "baseline", "input_fingerprint_fnv1a64"
+        )
+
+
+def load_localization_ab(root: Path) -> LocalizationAb:
+    directory, origin = localization_ab_input_dir(root)
+    batch_path = directory / LOCALIZATION_AB_BATCH
+    batch = read_json(batch_path)
+    ab = LocalizationAb(directory=directory, origin=origin, batch=batch)
+    ab.sources.append(batch_path)
+    provenance_path = directory / LOCALIZATION_AB_PROVENANCE
+    if provenance_path.is_file():
+        ab.sources.append(provenance_path)
+    configs = {}
+    for config in batch.get("configurations") or []:
+        paced = str(config.get("paced")) in ("1", "true", "True")
+        configs[(str(config.get("mode")), paced, str(config.get("binary")))] = config
+    for pattern in LOCALIZATION_AB_GLOBS:
+        for path in sorted(directory.glob(pattern)):
+            parts = path.stem.split("_")
+            if len(parts) != 4 or parts[0] != "result":
+                continue
+            _, binary, mode, paced_flag = parts
+            paced = paced_flag == "1"
+            pair = ab.pairs.get((mode, paced))
+            if pair is None:
+                pair = LocalizationAbPair(mode=mode, paced=paced)
+                ab.pairs[(mode, paced)] = pair
+            pair.results[binary] = read_json(path)
+            pair.configs[binary] = configs.get((mode, paced, binary)) or {}
+            ab.sources.append(path)
+    for mode in LOCALIZATION_AB_MODES:
+        for paced in (False, True):
+            pair = ab.pairs.get((mode, paced))
+            if pair is None:
+                raise MissingData(f"{directory} 下缺少 {mode} 的定频/非定频结果")
+            for binary in LOCALIZATION_AB_BINARIES:
+                if binary not in pair.results:
+                    raise MissingData(f"{directory} 下缺少 {pair.label} 的 {binary} 结果")
+    return ab
+
+
+@dataclass
+class LocalizationRealtimeEvidence:
+    path: Path
+    data: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+
+    def value(self, *keys):
+        node = self.data
+        for key in keys:
+            if not isinstance(node, dict):
+                return None
+            node = node.get(key)
+        return node
+
+    def number(self, *keys):
+        return as_float(self.value(*keys))
+
+
+def load_localization_realtime_evidence(root: Path) -> LocalizationRealtimeEvidence:
+    path = root / LOCALIZATION_REALTIME_EVIDENCE
+    if not path.is_file():
+        raise MissingData(f"缺少板端定位实时性证据：{path}")
+    return LocalizationRealtimeEvidence(
+        path=path, data=read_json(path), sources=[path]
+    )
+
+
+@dataclass
+class CompanionTests:
+    path: Path
+    total: int
+    passed: int
+    failed: int
+    runner_sha256: str
+    runner_bytes: int = None
+    sources: list = field(default_factory=list)
+
+    def log_sha256(self) -> str:
+        return sha256_file(self.path)
+
+
+def load_companion_tests(root: Path, evidence: LocalizationRealtimeEvidence) -> CompanionTests:
+    """读取入库的 CTest 日志并统计用例数，同时核对证据中的日志摘要与 runner 哈希。
+
+    日志 SHA-256 与字节数必须与 localization-realtime-evidence.json 中该次测试的固定记录一致，
+    用例数需满足 total == passed + failed，避免误用其他批次的日志；runner 哈希同样取自证据，
+    本地 binary 只在哈希相等时才附字节数，不复制大文件，也不把后来的构建当作该次构建。
+    """
+    tracked = root / RESULTS_RELATIVE / COMPANION_TEST_LOG_COPY_DIR / COMPANION_TEST_LOG_NAME
+    source = root / COMPANION_TEST_LOG_SOURCE
+    path = tracked if tracked.is_file() else source
+    if not path.is_file():
+        raise MissingData(f"缺少 companion 测试日志：{tracked} 与 {source} 均不存在")
+    expected_sha = evidence.value(*COMPANION_EVIDENCE_KEY, "log_sha256")
+    expected_bytes = evidence.value(*COMPANION_EVIDENCE_KEY, "log_bytes")
+    actual_sha = sha256_file(path)
+    actual_bytes = path.stat().st_size
+    if expected_sha and actual_sha != expected_sha:
+        raise MissingData(f"{path} 的 SHA-256 {actual_sha} 与该次测试记录 {expected_sha} 不一致")
+    if expected_bytes is not None and actual_bytes != expected_bytes:
+        raise MissingData(f"{path} 的字节数 {actual_bytes} 与该次测试记录 {expected_bytes} 不一致")
+    total = passed = failed = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        head, separator, _tail = stripped.partition(" Testing: ")
+        if separator and "/" in head and head.rsplit("/", 1)[-1].isdigit():
+            total += 1
+        elif stripped == "Test Passed.":
+            passed += 1
+        elif stripped.startswith("Test Failed"):
+            failed += 1
+    if total != passed + failed:
+        raise MissingData(f"companion 日志用例计数不一致：{total} != {passed} + {failed}")
+    runner_sha256 = str(evidence.value(*COMPANION_EVIDENCE_KEY, "runner_sha256") or "")
+    runner = root / COMPANION_RUNNER
+    runner_bytes = None
+    if runner_sha256 and runner.is_file() and sha256_file(runner) == runner_sha256:
+        runner_bytes = runner.stat().st_size
+    return CompanionTests(
+        path=path,
+        total=total,
+        passed=passed,
+        failed=failed,
+        runner_sha256=runner_sha256,
+        runner_bytes=runner_bytes,
+        sources=[path],
+    )
+
+
 def npu_input_dir(root: Path) -> tuple:
     """返回 (NPU 推理结果目录, 来源标记)；优先入库副本，缺失时回退到 build 产物。"""
     tracked = root / RESULTS_RELATIVE / NPU_COPY_DIR
@@ -1177,6 +1484,129 @@ def load_npu(root: Path) -> NpuEvidence:
     return evidence
 
 
+def npu_optimization_input_dir(root: Path) -> tuple:
+    """返回 (采用批次目录, 来源标记)；优先入库副本，缺失时回退到 logs 下的固定批次。"""
+    tracked = root / RESULTS_RELATIVE / NPU_OPT_COPY_DIR / "board" / NPU_OPT_STAMP
+    if (tracked / NPU_OPT_BATCHES[0]).is_dir():
+        return tracked, "tracked"
+    base = root / NPU_OPT_SOURCE_ROOT
+    if (base / NPU_OPT_BATCHES[0]).is_dir():
+        return base, "logs"
+    raise MissingData(f"缺少 NPU 输入路径优化结果：{tracked} 与 {base} 均不存在")
+
+
+def npu_optimization_evidence(root: Path) -> dict:
+    """读取固定的优化证据文件，核对交付基线，并校验采用批次与报告固定批次一致。"""
+    path = root / NPU_OPT_EVIDENCE
+    if not path.is_file():
+        return {}
+    verify_text_source(
+        path, "NPU 优化证据", NPU_OPT_EVIDENCE_BYTES, NPU_OPT_EVIDENCE_SHA256
+    )
+    evidence = read_json(path)
+    adopted = str((evidence.get("adopted_batch") or {}).get("board_run_stamp") or "")
+    if adopted and adopted != NPU_OPT_STAMP:
+        raise MissingData(
+            f"{path} 的采用批次为 {adopted}，与固定批次 {NPU_OPT_STAMP} 不一致"
+        )
+    return evidence
+
+
+@dataclass
+class NpuOptimizationBatch:
+    name: str
+    directory: Path
+    manifest: dict = field(default_factory=dict)
+    reports: dict = field(default_factory=dict)
+    frames: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+
+    def report(self, tag: str) -> dict:
+        return self.reports.get(tag) or {}
+
+    def frame_counts(self, tag: str) -> list:
+        return [int(frame.get("detection_count") or 0) for frame in self.frames.get(tag, [])]
+
+    def frames_match(self) -> bool:
+        """同批基线与候选的逐帧检测数是否一致。"""
+        baseline = self.frame_counts("bf16")
+        candidate = self.frame_counts("bf16in")
+        return bool(baseline) and baseline == candidate
+
+
+@dataclass
+class NpuOptimization:
+    directory: Path
+    origin: str
+    stamp: str
+    batches: dict = field(default_factory=dict)
+    evidence: dict = field(default_factory=dict)
+    host_verification: dict = field(default_factory=dict)
+    conversion_report: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+
+    def batch(self, name: str):
+        return self.batches.get(name)
+
+    def adopted(self):
+        return self.batch(NPU_OPT_BATCHES[0])
+
+    def frames_bitwise_identical(self) -> bool:
+        """输出张量逐位一致，取自优化证据的板端帧核验。"""
+        verification = self.evidence.get("board_frame_verification") or {}
+        return bool(verification.get("all_bitwise_identical"))
+
+
+def load_npu_optimization(root: Path) -> NpuOptimization:
+    directory, origin = npu_optimization_input_dir(root)
+    optimization = NpuOptimization(
+        directory=directory,
+        origin=origin,
+        stamp=NPU_OPT_STAMP,
+        evidence=npu_optimization_evidence(root),
+    )
+    evidence_path = root / NPU_OPT_EVIDENCE
+    if evidence_path.is_file():
+        optimization.sources.append(evidence_path)
+    for name in NPU_OPT_BATCHES:
+        batch_dir = directory / name
+        if not batch_dir.is_dir():
+            raise MissingData(f"{directory} 下缺少批次 {name}")
+        entry = NpuOptimizationBatch(name=name, directory=batch_dir)
+        manifest_path = batch_dir / "manifest.json"
+        if manifest_path.is_file():
+            entry.manifest = read_json(manifest_path)
+            entry.sources.append(manifest_path)
+        for text_name in NPU_OPT_TEXT:
+            path = batch_dir / text_name
+            if path.is_file():
+                entry.sources.append(path)
+        for timing in NPU_OPT_TIMINGS:
+            path = batch_dir / timing
+            if path.is_file():
+                entry.reports[timing.split("_")[0]] = read_json(path)
+                entry.sources.append(path)
+        for pattern in NPU_OPT_FRAME_GLOBS:
+            tag = pattern.split("_")[0]
+            paths = sorted(batch_dir.glob(pattern))
+            entry.frames[tag] = [read_json(path) for path in paths]
+            entry.sources.extend(paths)
+        if not entry.reports.get("bf16"):
+            raise MissingData(f"{batch_dir} 下没有 BF16 计时结果")
+        optimization.batches[name] = entry
+    host_path = root / RESULTS_RELATIVE / NPU_OPT_HOST_VERIFICATION
+    if host_path.is_file():
+        optimization.host_verification = read_json(host_path)
+        optimization.sources.append(host_path)
+    conversion_path = (
+        root / RESULTS_RELATIVE / NPU_OPT_COPY_DIR / NPU_OPT_CONVERSION_REPORT.name
+    )
+    if conversion_path.is_file():
+        optimization.conversion_report = read_json(conversion_path)
+        optimization.sources.append(conversion_path)
+    return optimization
+
+
 def _board_copy_keep(path: Path) -> bool:
     """板端最小入库白名单：汇总、清单、设备信息、各工况原始 JSON 与 OOM 证据。"""
     if path.name in BOARD_COPY_FIXED or path.name in BOARD_COPY_EXTRA:
@@ -1270,6 +1700,76 @@ def sync_inputs(root: Path) -> int:
         )
         print(f"复制 NPU 主机比对：{root / NPU_HOST_COMPARE} -> {destination}")
 
+    # NPU 输入路径优化：采用批次由证据固定，只复制原始 JSON 与 remote/device 小文本。
+    optimization_source = root / NPU_OPT_SOURCE_ROOT
+    if not optimization_source.is_dir():
+        raise MissingData(f"缺少 NPU 输入路径优化批次：{optimization_source}")
+    npu_optimization_evidence(root)
+    for batch in NPU_OPT_BATCHES:
+        source_batch = optimization_source / batch
+        if not source_batch.is_dir():
+            raise MissingData(f"缺少 NPU 输入路径优化批次目录：{source_batch}")
+        destination_dir = target_dir / NPU_OPT_COPY_DIR / "board" / NPU_OPT_STAMP / batch
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        candidates = [source_batch / name for name in (*NPU_OPT_FIXED, *NPU_OPT_TIMINGS)]
+        for pattern in NPU_OPT_FRAME_GLOBS:
+            candidates.extend(sorted(source_batch.glob(pattern)))
+        for path in candidates:
+            if not path.is_file():
+                continue
+            destination = destination_dir / path.name
+            shutil.copy2(path, destination)
+            manifest[
+                f"{NPU_OPT_COPY_DIR.as_posix()}/board/{NPU_OPT_STAMP}/{batch}/{path.name}"
+            ] = sha256_file(destination)
+            print(f"复制 NPU 优化输入：{path} -> {destination}")
+    host_verification = target_dir / NPU_OPT_HOST_VERIFICATION
+    if host_verification.is_file():
+        manifest[NPU_OPT_HOST_VERIFICATION.as_posix()] = sha256_file(host_verification)
+        print(f"登记 NPU 优化主机核验：{host_verification}")
+    conversion_report = root / NPU_OPT_CONVERSION_REPORT
+    if conversion_report.is_file():
+        destination = target_dir / NPU_OPT_COPY_DIR / NPU_OPT_CONVERSION_REPORT.name
+        shutil.copy2(conversion_report, destination)
+        manifest[
+            f"{NPU_OPT_COPY_DIR.as_posix()}/{NPU_OPT_CONVERSION_REPORT.name}"
+        ] = sha256_file(destination)
+        print(f"复制 NPU 优化转换报告：{conversion_report} -> {destination}")
+
+    # 板端定位回放 A/B：同一批次的聚合 JSON 与 8 个原始结果。
+    ab_source = root / LOCALIZATION_AB_SOURCE_DIR
+    if not ab_source.is_dir():
+        raise MissingData(f"缺少板端定位 A/B 结果：{ab_source}")
+    ab_destination = target_dir / LOCALIZATION_AB_COPY_DIR
+    ab_destination.mkdir(parents=True, exist_ok=True)
+    ab_candidates = [
+        ab_source / LOCALIZATION_AB_BATCH,
+        ab_source / LOCALIZATION_AB_PROVENANCE,
+    ]
+    for pattern in LOCALIZATION_AB_GLOBS:
+        ab_candidates.extend(sorted(ab_source.glob(pattern)))
+    for path in ab_candidates:
+        if not path.is_file():
+            continue
+        destination = ab_destination / path.name
+        shutil.copy2(path, destination)
+        manifest[f"{LOCALIZATION_AB_COPY_DIR.as_posix()}/{path.name}"] = sha256_file(
+            destination
+        )
+        print(f"复制板端定位 A/B：{path} -> {destination}")
+
+    # companion 全套测试的 CTest 日志：固定路径逐字节入库。
+    companion_log = root / COMPANION_TEST_LOG_SOURCE
+    if not companion_log.is_file():
+        raise MissingData(f"缺少 companion 测试日志：{companion_log}")
+    companion_destination = target_dir / COMPANION_TEST_LOG_COPY_DIR / COMPANION_TEST_LOG_NAME
+    companion_destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(companion_log, companion_destination)
+    manifest[
+        f"{COMPANION_TEST_LOG_COPY_DIR.as_posix()}/{COMPANION_TEST_LOG_NAME}"
+    ] = sha256_file(companion_destination)
+    print(f"复制 companion 测试日志：{companion_log} -> {companion_destination}")
+
     # 溯源自检：入库目录里的每个文件都必须在清单中登记，防止来源被覆盖或漏登。
     unregistered = sorted(
         path.relative_to(target_dir).as_posix()
@@ -1293,6 +1793,9 @@ def sync_inputs(root: Path) -> int:
                     "board_localization_20261024": [str(path) for path in board_localization_runs],
                     "npu_20261024": [str(path) for path in npu_source_dirs],
                     "npu_host_compare": str(root / NPU_HOST_COMPARE),
+                    "npu_optimization_20261024": str(root / NPU_OPT_SOURCE_ROOT),
+                    "localization_ab_20261024": str(root / LOCALIZATION_AB_SOURCE_DIR),
+                    "companion_tests_20261024": str(root / COMPANION_TEST_LOG_SOURCE),
                 },
                 "files": manifest,
             },
@@ -1315,7 +1818,11 @@ class ReportData:
     board: BoardSet
     localization: Localization
     board_localization: BoardLocalization
+    localization_ab: LocalizationAb
+    localization_realtime: LocalizationRealtimeEvidence
+    companion_tests: CompanionTests
     npu: NpuEvidence
+    npu_optimization: NpuOptimization
     sources: list = field(default_factory=list)
 
 
@@ -1327,12 +1834,20 @@ def collect(root: Path) -> ReportData:
     paths, _origin = localization_paths(root)
     localization = normalize_localization(paths)
     board_localization = load_board_localization(root)
+    localization_ab = load_localization_ab(root)
+    localization_realtime = load_localization_realtime_evidence(root)
+    companion_tests = load_companion_tests(root, localization_realtime)
     npu = load_npu(root)
+    npu_optimization = load_npu_optimization(root)
     sources = [
         scenarios.path,
         *board.sources,
         *board_localization.sources,
+        *localization_ab.sources,
+        *localization_realtime.sources,
+        *companion_tests.sources,
         *npu.sources,
+        *npu_optimization.sources,
         *paths,
     ]
     for extra in (
@@ -1350,7 +1865,11 @@ def collect(root: Path) -> ReportData:
         board=board,
         localization=localization,
         board_localization=board_localization,
+        localization_ab=localization_ab,
+        localization_realtime=localization_realtime,
+        companion_tests=companion_tests,
         npu=npu,
+        npu_optimization=npu_optimization,
         sources=sources,
     )
 
@@ -2098,6 +2617,137 @@ def _npu_input_rows(data: ReportData):
                 "计时帧：" + Path(path_text).name,
                 fmt(as_float(frame.get("bytes")), 0),
                 digest,
+            ]
+        )
+    return rows
+
+
+def _localization_ab_rows(data: ReportData, paced: bool):
+    """板端定位 A/B：baseline 与 new 在两种量测来源下的实测指标。"""
+    pairs = [data.localization_ab.pair(mode, paced) for mode in LOCALIZATION_AB_MODES]
+    specs = (
+        ("循环墙钟 s", lambda pair, binary: pair.loop(binary, "wall_s"), 4),
+        ("实测 tick /s", lambda pair, binary: pair.loop(binary, "ticks_per_second"), 4),
+        ("估计器累计 s", lambda pair, binary: pair.loop(binary, "estimator_s"), 4),
+        ("单 tick 计算超预算", lambda pair, binary: pair.timing(binary, "over_budget_ticks"), 0),
+        ("水平 RMSE m", lambda pair, binary: pair.accuracy(binary, "xy_rmse_m"), 8),
+        ("评分样本", lambda pair, binary: pair.accuracy(binary, "samples"), 0),
+    )
+    if paced:
+        specs = specs[:4] + (
+            ("排程截止期错过", lambda pair, binary: pair.loop(binary, "deadline_misses"), 0),
+            ("末次排程迟到 ms", lambda pair, binary: pair.timing(binary, "final_schedule_lag_ms"), 2),
+            ("排程迟到 P95 ms", lambda pair, binary: pair.timing_stat(binary, "schedule_lag_ms", "p95"), 2),
+            ("排程迟到 P99 ms", lambda pair, binary: pair.timing_stat(binary, "schedule_lag_ms", "p99"), 2),
+        ) + specs[4:]
+    rows = []
+    for label, getter, digits in specs:
+        row = [label]
+        for pair in pairs:
+            row.append(fmt(getter(pair, "baseline"), digits))
+            row.append(fmt(getter(pair, "new"), digits))
+        rows.append(row)
+    return rows
+
+
+def _localization_ab_input_rows(data: ReportData):
+    """A/B 批次的板端二进制与输入，取自聚合 JSON 的 inputs。"""
+    rows = []
+    for name, entry in (data.localization_ab.batch.get("inputs") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        rows.append(
+            [
+                f"{name}：{Path(str(entry.get('path') or '')).name}",
+                fmt(as_float(entry.get("bytes")), 0),
+                str(entry.get("sha256") or "—")[:16],
+            ]
+        )
+    return rows
+
+
+def _npu_optimization_rows(data: ReportData):
+    """NPU 输入路径优化：采用批次与同 runner 控制的阶段耗时与资源。"""
+    optimization = data.npu_optimization
+    adopted = optimization.adopted()
+    specs = [
+        (f"基线 {adopted.name}", adopted.report("bf16")),
+        (f"候选 {adopted.name}", adopted.report("bf16in")),
+    ]
+    control = optimization.batch("f32-direct")
+    if control is not None:
+        specs.append((f"同 runner 控制 {control.name}", control.report("bf16")))
+    rows = []
+    for label, report in specs:
+        rows.append(
+            [
+                label,
+                fmt(NpuEvidence.stage(report, "preprocess"), 2),
+                fmt(NpuEvidence.stage(report, "forward"), 2),
+                fmt(NpuEvidence.stage(report, "decode"), 2),
+                fmt(NpuEvidence.end_to_end_hz(report), 4),
+                fmt(NpuEvidence.process_cpu(report), 4),
+                fmt(NpuEvidence.machine_cpu(report), 4),
+                fmt(NpuEvidence.peak_rss(report), 0),
+                fmt(as_float(report.get("detection_count")), 0),
+            ]
+        )
+    return rows
+
+
+def _npu_optimization_frame_rows(data: ReportData):
+    """逐帧核验：基线输出张量与候选输出张量是否逐位一致。"""
+    verification = data.npu_optimization.evidence.get("board_frame_verification") or {}
+    rows = []
+    for frame in verification.get("frames") or []:
+        differing = as_float(frame.get("bit_different_elements")) or 0.0
+        rows.append(
+            [
+                str(frame.get("frame") or ""),
+                fmt(as_float(frame.get("baseline_detection_count")), 0),
+                fmt(as_float(frame.get("candidate_detection_count")), 0),
+                "是" if frame.get("detections_equal") else "否",
+                fmt(differing, 0),
+                str(frame.get("baseline_sha256") or "—")[:16],
+            ]
+        )
+    return rows
+
+
+def _npu_optimization_input_rows(data: ReportData):
+    """候选与基线模型、runner、计时帧的字节与哈希，取自优化证据。"""
+    optimization = data.npu_optimization
+    artifacts = optimization.evidence.get("artifacts") or {}
+    models = artifacts.get("models") or {}
+    rows = []
+    for label, entry in (
+        ("基线模型", models.get("bf16")),
+        ("候选模型", models.get("bf16in")),
+        ("板端 runner", artifacts.get("runner")),
+        ("计时帧", artifacts.get("timing_frame")),
+    ):
+        if not isinstance(entry, dict):
+            continue
+        rows.append(
+            [
+                f"{label}：{Path(str(entry.get('path') or '')).name}",
+                fmt(as_float(entry.get("bytes")), 0),
+                str(entry.get("sha256") or "—")[:16],
+            ]
+        )
+    onnx = (optimization.conversion_report or {}).get("onnx") or {}
+    if onnx:
+        path_text = str(onnx.get("path") or "")
+        expected = str(onnx.get("sha256") or "")
+        local = Path(path_text) if path_text else None
+        size = "—"
+        if local is not None and local.is_file() and (not expected or sha256_file(local) == expected):
+            size = fmt(as_float(local.stat().st_size), 0)
+        rows.append(
+            [
+                "上游 ONNX：" + Path(path_text).name,
+                size,
+                expected[:16] or "—",
             ]
         )
     return rows
@@ -2920,7 +3570,254 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         )
     )
 
-    blocks.append(h1("7 ToF 定位误差与有效率"))
+    ab = data.localization_ab
+    realtime = data.localization_realtime
+    optimization = data.npu_optimization
+    synth_paced = ab.pair("synth", True)
+    file_paced = ab.pair("file", True)
+    synth_free = ab.pair("synth", False)
+    file_free = ab.pair("file", False)
+    map_loads = [
+        value
+        for mode in LOCALIZATION_AB_MODES
+        for paced in (False, True)
+        for binary in LOCALIZATION_AB_BINARIES
+        for value in [ab.pair(mode, paced).map_load(binary)]
+        if value is not None
+    ]
+
+    blocks.append(h1("7 板端定位回放的输入可靠性与 A/B（2026-10-24）"))
+    blocks.append(
+        paragraph(
+            "本节为 2026-10-24 的板端回放测量，使用与第 5 节相同的地图与真值轨迹，"
+            "范围仍是单机、无通信、无光流的 ToF+IMU+高度辅助标称剖面。"
+            "两种量测来源：synth 在板端合成 ToF 射线求交与噪声，file 读取主机预生成的量测文件；"
+            "两种二进制：baseline 与含输入可靠性修复的 new。"
+            "本节性能数字一律取循环墙钟，不用外层运行墙钟：外层墙钟包含地图加载，"
+            f"本批 8 次运行的地图加载在 {fmt(min(map_loads), 2)} 到 {fmt(max(map_loads), 2)} s 之间波动，"
+            "不适合作为性能口径。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "输入可靠性修复分三部分。第一，回放工具改为只解析并校验选中车辆，"
+            "窗口与中心差分覆盖必须落在该车自己的记录范围内，超出即拒绝，"
+            "不再把记录之外的部分当成常量段静默截断。第二，随机数抽样顺序改为具名局部变量的显式顺序；"
+            "同一份探针源码在 x86-64 与 riscv64-musl 上分别编译后给出相反的实参求值顺序，"
+            "这是同一份源码在两个目标上得到不同水平 RMSE 的来源。第三，新增预生成量测回放、"
+            "ToF 指纹与输入指纹，以及板端运行脚本的退出码与双向哈希校验。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "等价性与基线：把抽样顺序还原为改动前写法、只保留新校验，重跑同一有效窗口后与改动前主机基线"
+            "逐位一致（水平 RMSE "
+            f"{fmt_exact(realtime.number('trajectory_window_fix', 'old_host_baseline', 'xy_rmse_m'))} m、"
+            "最大水平误差 "
+            f"{fmt_exact(realtime.number('trajectory_window_fix', 'old_host_baseline', 'max_xy_error_m'))} m、"
+            "接受 ToF "
+            f"{fmt(realtime.number('trajectory_window_fix', 'old_host_baseline', 'tof_fused_accepted'), 0)} 帧），"
+            "说明校验不改变输入与结果。显式顺序后的主机基线水平 RMSE "
+            f"{fmt_exact(realtime.number('explicit_draw_order_baseline', 'new_host_baseline', 'xy_rmse_m'))} m、"
+            "接受 ToF "
+            f"{fmt(realtime.number('explicit_draw_order_baseline', 'new_host_baseline', 'tof_fused_accepted'), 0)} 帧，"
+            "与板端历史记录的 RMSE 相对差 "
+            f"{fmt_sci(realtime.number('explicit_draw_order_baseline', 'host_vs_board_rmse_relative_diff'))}；"
+            "输出 schema 升为 2 并记录抽样顺序，改动前的记录保留为另一种抽取序列，不与本节基线混用。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("板端定位 A/B（定频）"),
+            ["指标", "synth 基线", "synth 新", "file 基线", "file 新"],
+            _localization_ab_rows(data, paced=True),
+            ["l", "r", "r", "r", "r"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "同模式内 baseline 与 new 的输入指纹与 ToF 指纹完全相同（synth "
+            f"{synth_paced.measurement('baseline', 'input_fingerprint_fnv1a64')} / "
+            f"{synth_paced.measurement('baseline', 'tof_fingerprint_fnv1a64')}，file "
+            f"{file_paced.measurement('baseline', 'input_fingerprint_fnv1a64')} / "
+            f"{file_paced.measurement('baseline', 'tof_fingerprint_fnv1a64')}），水平 RMSE 也逐位相同（synth "
+            f"{fmt_exact(synth_paced.accuracy('baseline', 'xy_rmse_m'))} m、file "
+            f"{fmt_exact(file_paced.accuracy('baseline', 'xy_rmse_m'))} m）。"
+            "synth 与 file 的输入指纹不同，差异来自主机侧合成与库函数的末位差别，"
+            "因此两种模式只作各自的前后配对，不做跨模式比较。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "定频结果：synth 模式循环墙钟 "
+            f"{fmt(synth_paced.loop('baseline', 'wall_s'), 4)} → "
+            f"{fmt(synth_paced.loop('new', 'wall_s'), 4)} s，实测 "
+            f"{fmt(synth_paced.loop('baseline', 'ticks_per_second'), 4)} → "
+            f"{fmt(synth_paced.loop('new', 'ticks_per_second'), 4)} tick/s，"
+            f"两版都仍有 {fmt(synth_paced.loop('new', 'deadline_misses'), 0)} / "
+            f"{fmt(synth_paced.accuracy('new', 'samples'), 0)} 个 tick 错过 10 ms 排程截止期；"
+            "file 模式循环墙钟 "
+            f"{fmt(file_paced.loop('baseline', 'wall_s'), 4)} → "
+            f"{fmt(file_paced.loop('new', 'wall_s'), 4)} s，实测 "
+            f"{fmt(file_paced.loop('baseline', 'ticks_per_second'), 4)} → "
+            f"{fmt(file_paced.loop('new', 'ticks_per_second'), 4)} tick/s，排程错过 "
+            f"{fmt(file_paced.loop('baseline', 'deadline_misses'), 0)} → "
+            f"{fmt(file_paced.loop('new', 'deadline_misses'), 0)}，末次排程迟到 "
+            f"{fmt(file_paced.timing('baseline', 'final_schedule_lag_ms'), 2)} → "
+            f"{fmt(file_paced.timing('new', 'final_schedule_lag_ms'), 2)} ms。"
+            "两种模式的估计器累计耗时都从约 9.2 s 降到约 8.5 s。"
+            "该配置未满足 100 Hz 实时约束：合成量测模式的 "
+            f"{fmt(synth_paced.accuracy('new', 'samples'), 0)} 个 tick 全部错过截止期，"
+            "文件量测模式实测 "
+            f"{fmt(file_paced.loop('new', 'ticks_per_second'), 2)} tick/s 且仍有 "
+            f"{fmt(file_paced.loop('new', 'deadline_misses'), 0)} / "
+            f"{fmt(file_paced.accuracy('new', 'samples'), 0)} 个 tick 错过截止期。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("板端定位 A/B（非定频）"),
+            ["指标", "synth 基线", "synth 新", "file 基线", "file 新"],
+            _localization_ab_rows(data, paced=False),
+            ["l", "r", "r", "r", "r"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "非定频运行的吞吐是计算上限而不是截止期结论：synth "
+            f"{fmt(synth_free.loop('baseline', 'ticks_per_second'), 4)} → "
+            f"{fmt(synth_free.loop('new', 'ticks_per_second'), 4)} tick/s，file "
+            f"{fmt(file_free.loop('baseline', 'ticks_per_second'), 4)} → "
+            f"{fmt(file_free.loop('new', 'ticks_per_second'), 4)} tick/s；"
+            "单 tick 计算超预算的计数在两种模式下都不为零，说明削减的是累计成本而不是把每个 tick 压进预算。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("板端定位 A/B 输入与哈希"),
+            ["输入", "字节", "SHA-256 前 16 位"],
+            _localization_ab_input_rows(data),
+            ["l", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "限制：两种模式都是单机、无通信、无光流的标称剖面，真值轨迹取自仿真回放记录，"
+            "不是实机飞行数据；IMU 与高度辅助仍在本地合成，输入指纹只保证同一目标上的前后配对；"
+            "file 模式只把传感器侧合成移出计时，估计器自身对地图的匹配射线仍在，"
+            "不能用它宣称估计器被加速。"
+        )
+    )
+
+    blocks.append(h1("8 板端 NPU 输入路径优化（2026-10-24）"))
+    adopted = optimization.adopted()
+    baseline_report = adopted.report("bf16")
+    candidate_report = adopted.report("bf16in")
+    control = optimization.batch("f32-direct")
+    control_report = control.report("bf16") if control is not None else {}
+    frame_verification = optimization.evidence.get("board_frame_verification") or {}
+    host_verification = optimization.host_verification or {}
+    optimization_delta = (
+        (optimization.evidence.get("adopted_batch") or {}).get("delta_candidate_minus_baseline")
+        or {}
+    )
+    detection_counts = "、".join(
+        str(count) for count in frame_verification.get("detection_counts") or []
+    )
+    detections_text = "一致" if frame_verification.get("all_detections_equal") else "不一致"
+    blocks.append(
+        paragraph(
+            "本节在第 6 节的 BF16 检测链上只改输入路径：模型权重、输入分辨率 480×640 与量化精度保持 "
+            "BF16 不变，改动是把网络输入张量从 fp32 改为 bf16 并直写，转换按截断 f32 高 16 位实现。"
+            "测量仍是离线固定帧回放、单进程常驻、200 次循环与 10 次预热，"
+            "不含 PnP、相机链路、并发与定位。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            f"结论：端到端 {fmt(NpuEvidence.end_to_end_hz(baseline_report), 4)} → "
+            f"{fmt(NpuEvidence.end_to_end_hz(candidate_report), 4)} Hz（比值 "
+            f"{fmt(as_float(optimization_delta.get('end_to_end_hz_ratio')), 5)}），进程 CPU "
+            f"{fmt(NpuEvidence.process_cpu(baseline_report), 4)}% → "
+            f"{fmt(NpuEvidence.process_cpu(candidate_report), 4)}%，峰值 RSS "
+            f"{fmt(NpuEvidence.peak_rss(baseline_report), 0)} → "
+            f"{fmt(NpuEvidence.peak_rss(candidate_report), 0)} KiB；预处理 "
+            f"{fmt(NpuEvidence.stage(baseline_report, 'preprocess'), 2)} → "
+            f"{fmt(NpuEvidence.stage(candidate_report, 'preprocess'), 2)} ms，推理 "
+            f"{fmt(NpuEvidence.stage(baseline_report, 'forward'), 2)} → "
+            f"{fmt(NpuEvidence.stage(candidate_report, 'forward'), 2)} ms。"
+            "所测 480×640 配置仍未达到 15 Hz。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU 输入路径优化阶段与资源"),
+            [
+                "配置",
+                "预处理 ms",
+                "推理 ms",
+                "解码 ms",
+                "端到端 Hz",
+                "进程 CPU %",
+                "整机 CPU %",
+                "峰值 RSS KiB",
+                "检测数",
+            ],
+            _npu_optimization_rows(data),
+            ["l", *["r"] * 8],
+        )
+    )
+    if control_report:
+        blocks.append(
+            paragraph(
+                "三行配置只差输入张量格式与写入路径：基线为 fp32 输入与暂存写入，"
+                "候选为 bf16 输入与直写，同 runner 控制为 fp32 输入与直写。"
+                f"控制批 {control.name} 的端到端 "
+                f"{fmt(NpuEvidence.end_to_end_hz(control_report), 4)} Hz、进程 CPU "
+                f"{fmt(NpuEvidence.process_cpu(control_report), 4)}%、预处理 "
+                f"{fmt(NpuEvidence.stage(control_report, 'preprocess'), 2)} ms。"
+                "它相对基线的预处理降幅远小于候选，说明主要收益来自 bf16 输入把逐元素转换量减半，"
+                "而不是仅省掉一次暂存写入。"
+            )
+        )
+    blocks.append(
+        table(
+            numbering.table("NPU 输入路径优化逐帧核验"),
+            ["验证帧", "基线检测数", "候选检测数", "检测一致", "逐位不同元素", "基线输出 SHA-256 前 16 位"],
+            _npu_optimization_frame_rows(data),
+            ["l", "r", "r", "l", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            f"核验：板端 {len(frame_verification.get('frames') or [])} 个验证帧的基线与候选输出张量逐位相同，"
+            f"逐位不同元素全为 0，逐帧检测数 {detection_counts}，检测判定{detections_text}。"
+            "主机侧另有 "
+            f"{fmt(as_float(host_verification.get('bit_exact_checks')), 0)} 次逐位核验"
+            "（6 帧加 256 值输入扫描），"
+            f"不一致帧 {len(host_verification.get('mismatched_frames') or [])} 个。"
+            "位模式一致只说明该输入路径未改变输出，不覆盖标签级精度，"
+            "也不构成端到端检测精度认证。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU 输入路径优化输入与哈希"),
+            ["输入", "字节", "SHA-256 前 16 位"],
+            _npu_optimization_input_rows(data),
+            ["l", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "限制：仍是离线固定帧回放，不是相机实时采集；PnP 未接入，训练用物理点与相机标定的对应关系"
+            "尚未核验；定位回放与 NPU 检测两路分别实测，未做并发实验，也不把两路的单独平均相加"
+            "当作整机并发负载；进程 CPU 与既有检测链的读数不可直接比较，"
+            "因为帧率、算法与工作内容不同，不构成等精度加速结论。"
+        )
+    )
+
+    blocks.append(h1("9 ToF 定位误差与有效率"))
     seed_text = f"（{', '.join(str(seed) for seed in seeds)}）" if seeds else ""
     blocks.append(
         paragraph(
@@ -2988,7 +3885,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         )
     blocks.append(paragraph(_occlusion_text(data)))
 
-    blocks.append(h1("8 多机通信对照"))
+    blocks.append(h1("10 多机通信对照"))
     blocks.append(
         paragraph(
             "通信对照在同一场景、同一模式与同一种子下配对比较，"
@@ -3013,7 +3910,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(paragraph(_communication_text(data)))
     blocks.append(paragraph(_pairing_text(data)))
 
-    blocks.append(h1("9 瓶颈与决策"))
+    blocks.append(h1("11 瓶颈与决策"))
     blocks.append(paragraph(_bottleneck_text(data, reference)))
     blocks.append(
         table(
@@ -3025,11 +3922,11 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     )
     blocks.append(paragraph(_decision_text(data, reference)))
 
-    blocks.append(h1("10 后续验证"))
+    blocks.append(h1("12 后续验证"))
     blocks.append(paragraph(_followup_text(data)))
 
-    blocks.append(h1("11 复现附录"))
-    blocks.append(h2("11.1 生成命令"))
+    blocks.append(h1("13 复现附录"))
+    blocks.append(h2("13.1 生成命令"))
     blocks.append(
         code(
             "$ErrorActionPreference = 'Stop'\n"
@@ -3054,7 +3951,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "$reportPython 与 $poppler 按该运行时在本机的实际路径填写。"
         )
     )
-    blocks.append(h2("11.2 输入数据清单"))
+    blocks.append(h2("13.2 输入数据清单"))
     blocks.append(
         table(
             numbering.table("输入文件与摘要"),
@@ -3063,7 +3960,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "r", "l"],
         )
     )
-    blocks.append(h2("11.3 图表口径"))
+    blocks.append(h2("13.3 图表口径"))
     blocks.append(
         table(
             numbering.table("图表输入与计算式"),
@@ -3072,7 +3969,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "l", "l"],
         )
     )
-    blocks.append(h2("11.4 数值核对"))
+    blocks.append(h2("13.4 数值核对"))
     blocks.append(paragraph(_validation_text(data)))
     extra_windows = [window for window in data.localization.windows() if window != data.localization.primary_window()]
     if extra_windows:
@@ -3107,7 +4004,33 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
                 ["l", "l", "l", "r", "r", "r", "r"],
             )
         )
-    blocks.append(h2("11.5 来源"))
+    blocks.append(h2("13.5 测试状态"))
+    companion = data.companion_tests
+    companion_runner = ""
+    if companion.runner_sha256:
+        companion_runner = (
+            f"该次测试的 companion runner {COMPANION_RUNNER.name} SHA-256 为 "
+            f"{companion.runner_sha256}"
+            + (
+                f"（本地副本 {companion.runner_bytes} 字节，与该哈希一致）"
+                if companion.runner_bytes
+                else ""
+            )
+            + "。"
+        )
+    blocks.append(
+        paragraph(
+            f"完整 CTest 通过 {companion.passed} / {companion.total}，失败 {companion.failed}。"
+            "测试命令为 `ctest --test-dir '/mnt/d/Robomaster code/drone/build/companion-tests' "
+            "--output-on-failure`，逐用例日志逐字节入库为 "
+            f"results/companion-20261024/{COMPANION_TEST_LOG_NAME}"
+            f"（{companion.path.stat().st_size} 字节，SHA-256 {companion.log_sha256()}）。"
+            + companion_runner
+            + "`flight_feedback_io`（simulation/tests/test_flight_feedback_io.py）"
+            "的姿态时间对齐用例修复前航向断言给出期望 -0.03、实测 -1.03，本次运行记为通过。"
+        )
+    )
+    blocks.append(h2("13.6 来源"))
     blocks.append(
         paragraph(
             "场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、"
@@ -3119,7 +4042,13 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "Infantry-v8n-fp16-20260726-D1.8w-B16.onnx 的 SHA-256 为 "
             "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e，"
             "转换使用 TPU-MLIR 1.30.2。"
-            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 11.2 清单）；"
+            "板端定位回放的输入可靠性与 A/B 见 "
+            "docs/research-20261023/localization-realtime-findings.md 与 "
+            "docs/research-20261023/localization-realtime-evidence.json。"
+            "NPU 输入路径优化见 docs/research-20261023/npu-optimization-findings.md，"
+            "采用批次的汇总为 docs/research-20261023/npu-optimization-evidence.json，"
+            f"其 SHA-256（LF 归一化）为 {NPU_OPT_EVIDENCE_SHA256}，字节数 {NPU_OPT_EVIDENCE_BYTES}。"
+            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 13.2 清单）；"
             "板端数字取自板端测量 JSON 与 summary 的 device 字段。"
         )
     )
@@ -3208,6 +4137,21 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
             f"{fmt(as_float(paced_localization.result.get('samples')), 0)}"
             " 个 tick 超过 10 ms 截止期）。"
         )
+    ab = data.localization_ab
+    if ab.paced_pairs():
+        synth_ab = ab.pair("synth", True)
+        file_ab = ab.pair("file", True)
+        second.append(
+            "板端回放的输入可靠性与 A/B（2026-10-24）：修复时间窗与选中车辆校验、"
+            "固定随机数抽样顺序后，定频合成量测模式循环墙钟 "
+            f"{fmt(synth_ab.loop('baseline', 'wall_s'), 2)} → {fmt(synth_ab.loop('new', 'wall_s'), 2)} s，"
+            "文件量测模式 "
+            f"{fmt(file_ab.loop('baseline', 'wall_s'), 2)} → {fmt(file_ab.loop('new', 'wall_s'), 2)} s、"
+            f"实测 {fmt(file_ab.loop('new', 'ticks_per_second'), 2)} tick/s；"
+            "同模式内输入指纹与水平 RMSE 逐位相同，但 100 Hz 实时回放仍未达标（文件量测模式仍有 "
+            f"{fmt(file_ab.loop('new', 'deadline_misses'), 0)} / "
+            f"{fmt(file_ab.accuracy('new', 'samples'), 0)} 个 tick 错过截止期）。"
+        )
     evidence = data.npu
     if evidence.bf16:
         second.append(
@@ -3215,6 +4159,18 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
             f"{fmt(NpuEvidence.end_to_end_hz(evidence.bf16), 2)} Hz、进程 CPU "
             f"{fmt(NpuEvidence.process_cpu(evidence.bf16), 1)}%（不含 PnP、相机与定位），"
             "所测 480×640 配置未达到 15 Hz；纯INT8 量化失败，只保留为失败证据。"
+        )
+    optimization = data.npu_optimization
+    adopted = optimization.adopted()
+    if adopted.report("bf16in"):
+        second.append(
+            "NPU 输入路径优化（2026-10-24）：保持 BF16 权重、输入分辨率与量化精度，"
+            "只改输入张量格式与写入路径后，端到端 "
+            f"{fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16')), 2)} → "
+            f"{fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16in')), 2)} Hz、进程 CPU "
+            f"{fmt(NpuEvidence.process_cpu(adopted.report('bf16')), 1)}% → "
+            f"{fmt(NpuEvidence.process_cpu(adopted.report('bf16in')), 1)}%，"
+            "6 个验证帧输出张量逐位相同，所测 480×640 配置仍未达到 15 Hz。"
         )
     diverged = divergence_records(data)
     if diverged:
@@ -3581,11 +4537,15 @@ def _bottleneck_text(data: ReportData, reference) -> str:
 
 
 def _decision_text(data: ReportData, reference) -> str:
+    file_paced = data.localization_ab.pair("file", True)
     return (
         "决策顺序为：第一，完整 RMUC2027 地图已在板端加载并运行定位（2026-10-24，见第 5 节），"
         "10/23 的全图加载 OOM 由紧凑 BVH 与单遍加载解决，内存前提不再是阻断项；"
-        "第二，100 Hz 实时回放尚未达标，定频运行每个 tick 都超过 10 ms 截止期，"
-        "应先削减 tick 内成本：把合成量测移出计时、按传感器错相削峰，并评估降低 ToF 频率的精度代价；"
+        "第二，100 Hz 实时回放尚未达标：定频合成量测模式的全部 tick 都错过 10 ms 排程截止期，"
+        f"文件量测模式实测 {fmt(file_paced.loop('new', 'ticks_per_second'), 2)} tick/s 后仍有 "
+        f"{fmt(file_paced.loop('new', 'deadline_misses'), 0)} 个 tick 错过截止期（见第 7 节）；"
+        "削减合成量测脚手架只降低累计成本，剩余瓶颈在估计器侧的 ToF 融合，"
+        "下一步按传感器错相削峰，并评估降低 ToF 频率的精度代价；"
         "第三，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略，不补执行积压槽位；"
         "第四，视觉分支已按异步方式运行，应保持现有异步并核对导航截止期与每轮预算，"
         "而不是把它当作尚未实现的新方案；"
@@ -3990,21 +4950,59 @@ def run_check(root: Path) -> int:
     try:
         board_localization = load_board_localization(root)
         print(
-            f"H 板端完整图定位：{board_localization.directory.name}（来源 {board_localization.origin}），"
+            f"板端完整图定位：{board_localization.directory.name}（来源 {board_localization.origin}），"
             f"{len(board_localization.runs)} 组运行，"
             f"配置 {'、'.join(run.name for run in board_localization.runs)}"
         )
     except MissingData as error:
         problems.append(str(error))
     try:
+        ab = load_localization_ab(root)
+        paced = "、".join(
+            f"{pair.label} {fmt(pair.loop('baseline', 'wall_s'), 2)}→"
+            f"{fmt(pair.loop('new', 'wall_s'), 2)} s"
+            for pair in ab.paced_pairs()
+        )
+        print(
+            f"板端定位 A/B：{ab.directory.name}（来源 {ab.origin}），"
+            f"{len(ab.pairs)} 组配置；定频 {paced}；同模式指纹一致 "
+            f"{all(pair.same_fingerprints() for pair in ab.pairs.values())}；"
+            f"跨模式输入指纹不同 {ab.mode_fingerprints_differ()}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
         npu = load_npu(root)
         print(
-            f"G NPU 推理：{npu.directory.name}（来源 {npu.origin}），"
+            f"NPU 视觉推理：{npu.directory.name}（来源 {npu.origin}），"
             f"BF16 验证帧 {len(npu.bf16_frames)}，INT8 验证帧 {len(npu.int8_frames)}，"
             f"BF16 有检测帧 {npu.detected_frames('bf16')}，INT8 有检测帧 {npu.detected_frames('int8')}"
         )
     except MissingData as error:
         problems.append(str(error))
+    try:
+        optimization = load_npu_optimization(root)
+        adopted = optimization.adopted()
+        control = optimization.batch("f32-direct")
+        print(
+            f"NPU 输入路径优化：批次 {optimization.stamp}（来源 {optimization.origin}），"
+            f"基线 {fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16')), 2)} Hz、"
+            f"候选 {fmt(NpuEvidence.end_to_end_hz(adopted.report('bf16in')), 2)} Hz，"
+            f"逐帧检测数相同 {adopted.frames_match()}，"
+            f"输出逐位一致 {optimization.frames_bitwise_identical()}，"
+            f"同 runner 控制 {control.name if control else '—'}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    for label, relative, size, digest in (
+        ("NPU 优化证据", NPU_OPT_EVIDENCE, NPU_OPT_EVIDENCE_BYTES, NPU_OPT_EVIDENCE_SHA256),
+        ("NPU 优化说明", NPU_OPT_FINDINGS, NPU_OPT_FINDINGS_BYTES, NPU_OPT_FINDINGS_SHA256),
+    ):
+        try:
+            verify_text_source(root / relative, label, size, digest)
+            print(f"{label}：{size} B，LF 归一化 SHA-256 与交付基线一致")
+        except MissingData as error:
+            problems.append(str(error))
     if problems:
         print("缺少数据：")
         for problem in problems:
