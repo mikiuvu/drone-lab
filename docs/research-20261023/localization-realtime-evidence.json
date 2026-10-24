@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "topic": "board_localization_replay 时间窗校验、随机数求值顺序与阶段计时",
+  "host": "x86-64 Linux (WSL Ubuntu 22.04, g++ 11.4, -O3 -DNDEBUG)",
+  "board": "LicheeRV Nano (riscv64 musl, 单核)",
+  "inputs": {
+    "map": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "bytes": 40461668
+    },
+    "trajectory": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "bytes": 2722432
+    },
+    "host_binary_sha256": "21caf41175db05f71d0cda7f784f76d7a9e7a701c9ca95ca70e62c0b95407403",
+    "legacy_rng_variant_sha256": "edd5bac6f9743feac9da7c7e6f5149139576ea18ee9d7a2c3d500d117b2c0c55",
+    "board_binary_sha256": "a142d29f496dfa53193f528eb56b5cdc4d22f4f6a433458e840c738b6de9cc62",
+    "board_recorded_result": {
+      "path": "docs/research-20261023/results/board-localization-20261024/board-transit-v1/result.json",
+      "sha256": "f48a6577b3bb1c414f9d82fdf7b10af36ad0c4b18ec1872c0135d27c53570db1",
+      "bytes": 1766
+    }
+  },
+  "rng_argument_order_probe": {
+    "note": "同一份探针源码分别用 x86-64 与 riscv64-musl 编译后运行；TwoArg(unit(rng), unit(rng)) 的第一个实参取自哪次抽样因目标而异。",
+    "x86_64": {
+      "two_arg_order": 866.1090923527914,
+      "normal_two_arg": -1085.3892999291934
+    },
+    "riscv64": {
+      "two_arg_order": 995.2347311832674,
+      "normal_two_arg": -721.2290784089946
+    },
+    "interpretation": "x86-64 右到左求值，RISC-V 左到右求值，导致同一源码消耗不同的随机数序列"
+  },
+  "trajectory_window_fix": {
+    "note": "仅还原随机数求值顺序的变体（保留新的时间窗/选中车辆校验）与改动前主机基线逐位对比",
+    "old_host_baseline": {
+      "xy_rmse_m": 0.030236601527973594,
+      "max_xy_error_m": 0.1371453755617142,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_fused_accepted": 268,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": null
+    },
+    "traj_fix_only_legacy_rng": {
+      "xy_rmse_m": 0.030236601527973594,
+      "max_xy_error_m": 0.1371453755617142,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_fused_accepted": 268,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": 0
+    },
+    "shared_fields": [
+      "xy_rmse_m",
+      "max_xy_error_m",
+      "xy_valid_fraction",
+      "samples",
+      "tof_fused_accepted",
+      "tof_cells",
+      "tof_cells_valid"
+    ],
+    "identical_on_shared_fields": true
+  },
+  "explicit_draw_order_baseline": {
+    "note": "显式命名抽取顺序后的新基线；与板端既有记录对比说明差异只来自随机数顺序",
+    "new_host_baseline": {
+      "xy_rmse_m": 0.03692680576521179,
+      "max_xy_error_m": 0.13725545609129491,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_fused_accepted": 271,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": 0
+    },
+    "board_recorded": {
+      "xy_rmse_m": 0.036926805765212414,
+      "max_xy_error_m": 0.1372554560913054,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_fused_accepted": 271,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": null
+    },
+    "host_vs_board_rmse_relative_diff": 1.691184597233625e-14
+  },
+  "measurement_roundtrip": {
+    "note": "主机合成量测写文件，再以文件重放；两种模式结果与指纹必须一致",
+    "frames": 453,
+    "emit": {
+      "kind": "synthesized",
+      "metrics": {
+        "xy_rmse_m": 0.03692680576521179,
+        "max_xy_error_m": 0.13725545609129491,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "tof_fused_accepted": 271,
+        "tof_cells": 28992,
+        "tof_cells_valid": 7907,
+        "tof_order_violations": 0
+      },
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "input_fingerprint_fnv1a64": "de64c59c27a8162a"
+    },
+    "consume": {
+      "kind": "file",
+      "metrics": {
+        "xy_rmse_m": 0.03692680576521179,
+        "max_xy_error_m": 0.13725545609129491,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "tof_fused_accepted": 271,
+        "tof_cells": 28992,
+        "tof_cells_valid": 7907,
+        "tof_order_violations": 0
+      },
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "input_fingerprint_fnv1a64": "de64c59c27a8162a"
+    },
+    "same_metrics": true,
+    "same_tof_fingerprint": true,
+    "same_input_fingerprint": true
+  },
+  "host_stage_profile_paced": {
+    "note": "主机定频 100 Hz 运行；超预算按单 tick 计算，迟到按相对排程时刻，两者分开",
+    "timing": {
+      "budget_ms": 10.0,
+      "cpu_fraction_of_wall": 0.03526842193918233,
+      "cpu_user_plus_sys_s": 0.352784,
+      "estimator_ms": {
+        "max": 5.890301000000001,
+        "mean": 0.2389562487512486,
+        "p50": 0.002803,
+        "p95": 1.8584730000000003,
+        "p99": 3.078608
+      },
+      "final_schedule_lag_ms": 2.8279799999999997,
+      "over_budget_fraction": 0.0,
+      "over_budget_ticks": 0,
+      "schedule_deadline_misses": 0,
+      "schedule_lag_ms": {
+        "max": 6.775175,
+        "mean": 0.4578440579420579,
+        "p50": 0.118546,
+        "p95": 2.7249980000000003,
+        "p99": 4.156204
+      },
+      "sensor_synthesis_ms": {
+        "max": 1.61807,
+        "mean": 0.10075668431568434,
+        "p50": 0.004161,
+        "p95": 0.722716,
+        "p99": 1.031999
+      },
+      "tick_compute_ms": {
+        "max": 6.7751030000000005,
+        "mean": 0.34116326873126873,
+        "p50": 0.007192,
+        "p95": 2.5901409999999996,
+        "p99": 3.9713680000000005
+      },
+      "tof_fuse_ms": {
+        "max": 5.889347,
+        "mean": 0.23624429970029978,
+        "p50": 0.0,
+        "p95": 1.857305,
+        "p99": 3.07608
+      }
+    },
+    "loop": {
+      "compute_over_budget_ticks": 0,
+      "deadline_misses": 0,
+      "estimator_s": 0.239195205,
+      "estimator_ticks_per_second": 4184.866498473496,
+      "paced": true,
+      "seed": 2027,
+      "sensor_generation_hz": 4491.488139184497,
+      "sensor_generation_s": 0.10085744099999995,
+      "step_s": 0.01,
+      "ticks_per_second": 100.07168794821057,
+      "tof_hz": 15.0,
+      "vehicles": 1,
+      "wall_s": 10.002829177
+    },
+    "measurement": {
+      "carries": "tof_only",
+      "frames": 453,
+      "input_fingerprint_fnv1a64": "de64c59c27a8162a",
+      "kind": "synthesized",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+    }
+  }
+}

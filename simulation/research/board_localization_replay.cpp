@@ -11,9 +11,15 @@
  *   board_localization_replay --map <rmtmap> --trajectory <truth.jsonl> --output <json>
  *     [--start 7] [--seconds 24] [--eval-start 3] [--tof-hz 15] [--seed 2027]
  *     [--vehicles 1] [--paced 0]
+ *     [--measurements <frames.jsonl>] [--emit-measurements <frames.jsonl>]
  *
- * --paced 0（默认）以最快速度回放，输出的是吞吐上限，不是定频实录；
- * --paced 1 按 100 Hz 步长调度，输出完成 tick 与截止期错过次数。
+ * --paced 0（默认）以最快速度回放，输出的是吞吐上限，不是定频实录；--paced 1 按 100 Hz 步长
+ * 调度，并把「单 tick 计算是否超过预算」与「相对排程时刻是否迟到」分开统计。
+ *
+ * --emit-measurements 把本机合成的 ToF 帧写到文件；--measurements 读取该文件代替合成射线求交，
+ * 使板端不再承担传感器合成成本。两种模式都不改变帧的曝光时间、到达顺序与估计器输入，只把
+ * 合成射线求交与噪声施加移出计时。估计器自身对地图的匹配射线不受影响，因此该模式只用于区分
+ * 脚手架成本与估计器成本，不代表估计器本身被加速。
  */
 
 #include "companion/estimator.hpp"
@@ -27,6 +33,8 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -36,6 +44,8 @@
 #include <string>
 #include <thread>
 #include <vector>
+
+#include <sys/resource.h>
 
 #include <Eigen/Geometry>
 
@@ -47,7 +57,9 @@ namespace
 
 constexpr int kMaxVehicles = 4;
 constexpr int kTofCells = 64;
+constexpr int kSensorCount = 3;
 constexpr double kLoopStepS = 0.01;
+// 速度、加速度用 ±0.05 s 中心差分，因此窗口两端之外还需要这段覆盖。
 constexpr double kKinematicsHalfS = 0.05;
 constexpr double kImuAccelBiasMps2 = 0.008;
 constexpr double kImuAccelWhiteMps2 = 0.02;
@@ -58,6 +70,12 @@ constexpr double kInitOffsetX = 0.08;
 constexpr double kInitOffsetY = -0.06;
 constexpr double kInitYawOffset = 0.02;
 constexpr double kInitCovariance = 0.02;
+constexpr int kOutputSchema = 2;
+constexpr int kMeasurementSchema = 1;
+// 显式命名求值顺序：编译器的函数实参求值顺序未指定，x86-64 与 RISC-V 实测相反，
+// 直接写进构造参数会让同一份源码在不同目标上消耗不同的随机数序列。
+constexpr const char *kNoiseDrawOrder = "named_yaw_accel_x_accel_y_height";
+constexpr const char *kFrameConsumerOrder = "predict_then_due_exposures";
 
 long long PeakRssKiB()
 {
@@ -84,6 +102,103 @@ double Since(const std::chrono::steady_clock::time_point &_begin)
   return std::chrono::duration<double>(std::chrono::steady_clock::now() - _begin).count();
 }
 
+double ProcessCpuSeconds()
+{
+  rusage usage{};
+  if (getrusage(RUSAGE_SELF, &usage) != 0)
+    return -1.0;
+  return static_cast<double>(usage.ru_utime.tv_sec) + static_cast<double>(usage.ru_utime.tv_usec) * 1e-6 +
+         static_cast<double>(usage.ru_stime.tv_sec) + static_cast<double>(usage.ru_stime.tv_usec) * 1e-6;
+}
+
+struct Summary
+{
+  double p50{0}, p95{0}, p99{0}, max{0}, mean{0};
+};
+
+// 最近秩百分位：对 n 个样本取第 ceil(q*n) 个（1 基），小样本下不插值。
+Summary Summarize(std::vector<double> _values)
+{
+  Summary summary;
+  if (_values.empty())
+    return summary;
+  std::sort(_values.begin(), _values.end());
+  const auto at = [&](double _q)
+  {
+    size_t index = static_cast<size_t>(std::ceil(_q * static_cast<double>(_values.size())));
+    if (index == 0)
+      index = 1;
+    if (index > _values.size())
+      index = _values.size();
+    return _values[index - 1];
+  };
+  summary.p50 = at(0.50);
+  summary.p95 = at(0.95);
+  summary.p99 = at(0.99);
+  summary.max = _values.back();
+  double total = 0;
+  for (double value : _values)
+    total += value;
+  summary.mean = total / static_cast<double>(_values.size());
+  return summary;
+}
+
+json SummaryJson(const Summary &_summary, double _scale)
+{
+  return {{"p50", _summary.p50 * _scale},
+          {"p95", _summary.p95 * _scale},
+          {"p99", _summary.p99 * _scale},
+          {"max", _summary.max * _scale},
+          {"mean", _summary.mean * _scale}};
+}
+
+long long CountOver(const std::vector<double> &_values, double _limit)
+{
+  long long count = 0;
+  for (double value : _values)
+    if (value > _limit)
+      ++count;
+  return count;
+}
+
+// FNV-1a 64 位（offset basis 14695981039346656037、prime 1099511628211），
+// 把一次运行绑定到具体量测内容；用于配对比较，不是密码学摘要。
+// 每个 u64 按小端 8 字节依次喂入，因此外部实现可以按同一字节流复算。
+class Fingerprint
+{
+ public:
+  void AddByte(uint8_t _byte)
+  {
+    hash_ ^= _byte;
+    hash_ *= 1099511628211ull;
+  }
+  void AddU64(uint64_t _value)
+  {
+    for (int byte = 0; byte < 8; ++byte)
+      AddByte(static_cast<uint8_t>((_value >> (8 * byte)) & 0xffu));
+  }
+  void AddDouble(double _value)
+  {
+    uint64_t bits = 0;
+    std::memcpy(&bits, &_value, sizeof(bits));
+    AddU64(bits);
+  }
+  void AddString(const std::string &_value)
+  {
+    for (char character : _value)
+      AddByte(static_cast<uint8_t>(character));
+  }
+  std::string Hex() const
+  {
+    char buffer[17];
+    std::snprintf(buffer, sizeof(buffer), "%016llx", static_cast<unsigned long long>(hash_));
+    return std::string(buffer);
+  }
+
+ private:
+  uint64_t hash_{14695981039346656037ull};
+};
+
 struct Sample
 {
   double t_s{0};
@@ -94,12 +209,14 @@ struct Sample
 class Trajectory
 {
  public:
-  static Trajectory Load(const std::string &_path)
+  static Trajectory Load(const std::string &_path, int _vehicles)
   {
     std::ifstream file(_path);
     if (!file)
       throw std::runtime_error("cannot open trajectory: " + _path);
     Trajectory trajectory;
+    trajectory.vehicles_ = _vehicles;
+    std::array<std::vector<Sample>, kMaxVehicles> raw;
     std::string line;
     while (std::getline(file, line))
     {
@@ -117,30 +234,50 @@ class Trajectory
       if (!record.contains("vehicle"))
         continue;
       const int vehicle = record.at("vehicle").get<int>();
-      if (vehicle < 0 || vehicle >= kMaxVehicles)
+      if (vehicle < 0 || vehicle >= _vehicles)
         continue;
       Sample sample;
       sample.t_s = record.at("sim_time_us").get<double>() * 1e-6;
       sample.position = Eigen::Vector3d(record.at("x_m").get<double>(), record.at("y_m").get<double>(),
                                         record.at("z_m").get<double>());
       sample.yaw_rad = record.at("yaw_rad").get<double>();
-      trajectory.samples_[vehicle].push_back(sample);
+      raw[vehicle].push_back(sample);
     }
-    for (auto &samples : trajectory.samples_)
+    for (int vehicle = 0; vehicle < _vehicles; ++vehicle)
     {
+      auto &samples = raw[vehicle];
       if (samples.size() < 2)
-        throw std::runtime_error("trajectory has too few samples for a vehicle");
+        throw std::runtime_error("trajectory has too few samples for selected vehicle " +
+                                 std::to_string(vehicle));
       std::sort(samples.begin(), samples.end(),
                 [](const Sample &_a, const Sample &_b) { return _a.t_s < _b.t_s; });
       for (size_t i = 1; i < samples.size(); ++i)
         samples[i].yaw_rad = samples[i - 1].yaw_rad + wrapAngle(samples[i].yaw_rad - samples[i - 1].yaw_rad);
-      trajectory.t_min_ = trajectory.has_span_ ? std::min(trajectory.t_min_, samples.front().t_s)
-                                               : samples.front().t_s;
-      trajectory.t_max_ = trajectory.has_span_ ? std::max(trajectory.t_max_, samples.back().t_s)
-                                               : samples.back().t_s;
-      trajectory.has_span_ = true;
+      trajectory.samples_[vehicle] = std::move(samples);
+      trajectory.sample_count_[vehicle] = trajectory.samples_[vehicle].size();
+      trajectory.vehicle_min_[vehicle] = trajectory.samples_[vehicle].front().t_s;
+      trajectory.vehicle_max_[vehicle] = trajectory.samples_[vehicle].back().t_s;
     }
     return trajectory;
+  }
+
+  // 窗口与运动差分所需覆盖必须落在每架选中车辆各自的记录范围内；
+  // 超出即抛异常，不能靠 Position/Yaw 的端点截断把缺失段静默当成常量段。
+  // 上界按实际 tick 数计算：回放跑 tick=0.._steps，最后一拍在 start+_steps*0.01，
+  // 而不是 start+seconds，否则非 10 ms 整倍数的 seconds 会放行越界的最后一拍。
+  void ValidateWindow(double _start_s, int _steps) const
+  {
+    const double need_lo = _start_s - kKinematicsHalfS;
+    const double need_hi = _start_s + _steps * kLoopStepS + kKinematicsHalfS;
+    for (int vehicle = 0; vehicle < vehicles_; ++vehicle)
+    {
+      if (need_lo < vehicle_min_[vehicle] - 1e-9 || need_hi > vehicle_max_[vehicle] + 1e-9)
+        throw std::runtime_error(
+            "requested window [" + Format(_start_s) + ", " + Format(_start_s + _steps * kLoopStepS) +
+            "] s plus +/-" + Format(kKinematicsHalfS) + " s differencing margin is not covered by vehicle " +
+            std::to_string(vehicle) + " recorded span [" + Format(vehicle_min_[vehicle]) + ", " +
+            Format(vehicle_max_[vehicle]) + "] s");
+    }
   }
 
   Eigen::Vector3d Position(int _vehicle, double _t) const
@@ -188,15 +325,39 @@ class Trajectory
            (kKinematicsHalfS * kKinematicsHalfS);
   }
 
-  // 所有车辆记录时间范围的交集，用于校验窗口确实落在可用区间内。
-  double SpanMin() const { return t_min_; }
-  double SpanMax() const { return t_max_; }
+  // 选中车辆记录范围的并集，用于报告；校验仍按每架车单独进行。
+  double SpanMin() const
+  {
+    double value = vehicle_min_[0];
+    for (int vehicle = 1; vehicle < vehicles_; ++vehicle)
+      value = std::min(value, vehicle_min_[vehicle]);
+    return value;
+  }
+  double SpanMax() const
+  {
+    double value = vehicle_max_[0];
+    for (int vehicle = 1; vehicle < vehicles_; ++vehicle)
+      value = std::max(value, vehicle_max_[vehicle]);
+    return value;
+  }
+  double VehicleSpanMin(int _vehicle) const { return vehicle_min_[_vehicle]; }
+  double VehicleSpanMax(int _vehicle) const { return vehicle_max_[_vehicle]; }
+  long long SampleCount(int _vehicle) const { return static_cast<long long>(sample_count_[_vehicle]); }
+  int SelectedVehicles() const { return vehicles_; }
 
  private:
+  static std::string Format(double _value)
+  {
+    char buffer[64];
+    std::snprintf(buffer, sizeof(buffer), "%.9g", _value);
+    return std::string(buffer);
+  }
+
   std::array<std::vector<Sample>, kMaxVehicles> samples_;
-  double t_min_{0.0};
-  double t_max_{0.0};
-  bool has_span_{false};
+  std::array<size_t, kMaxVehicles> sample_count_{};
+  std::array<double, kMaxVehicles> vehicle_min_{};
+  std::array<double, kMaxVehicles> vehicle_max_{};
+  int vehicles_{1};
 };
 
 TofMount Mount(int _sensor)
@@ -240,7 +401,9 @@ DeviceConstants MakeDeviceConstants(int _seed)
   DeviceConstants constants;
   for (int vehicle = 0; vehicle < kMaxVehicles; ++vehicle)
   {
-    Eigen::Vector3d direction(unit(rng), unit(rng), 0.0);
+    const double direction_x = unit(rng);
+    const double direction_y = unit(rng);
+    Eigen::Vector3d direction(direction_x, direction_y, 0.0);
     if (direction.norm() < 1e-6)
       direction = Eigen::Vector3d(1.0, 0.0, 0.0);
     constants.accel_bias[vehicle] = direction.normalized() * kImuAccelBiasMps2;
@@ -257,6 +420,97 @@ double PositiveArgument(const char *_name, const std::string &_text)
   return value;
 }
 
+// 一帧预生成量测；顺序与板端合成时的产生顺序一致，用于逐条校验消费配对。
+struct MeasurementRecord
+{
+  int tof_index{-1};
+  int vehicle{-1};
+  int sensor{-1};
+  TofFrame frame;
+};
+
+json FrameToJson(const MeasurementRecord &_record)
+{
+  json valid = json::array();
+  json distance = json::array();
+  for (int cell = 0; cell < kTofCells; ++cell)
+  {
+    valid.push_back(_record.frame.valid[cell] ? 1 : 0);
+    distance.push_back(_record.frame.distance_m[cell]);
+  }
+  return {{"i", _record.tof_index},
+          {"vehicle", _record.vehicle},
+          {"sensor", _record.sensor},
+          {"sim_time_us", _record.frame.sim_time_us},
+          {"valid", valid},
+          {"distance_m", distance}};
+}
+
+MeasurementRecord FrameFromJson(const json &_record, const std::array<TofMount, kSensorCount> &_mounts)
+{
+  MeasurementRecord record;
+  record.tof_index = _record.at("i").get<int>();
+  record.vehicle = _record.at("vehicle").get<int>();
+  record.sensor = _record.at("sensor").get<int>();
+  if (record.tof_index < 0 || record.vehicle < 0 || record.sensor < 0 || record.sensor >= kSensorCount)
+    throw std::runtime_error("measurement frame carries an out-of-range index");
+  record.frame.sim_time_us = _record.at("sim_time_us").get<uint64_t>();
+  record.frame.sensor_index = record.sensor;
+  const auto &valid = _record.at("valid");
+  const auto &distance = _record.at("distance_m");
+  if (valid.size() != static_cast<size_t>(kTofCells) || distance.size() != static_cast<size_t>(kTofCells))
+    throw std::runtime_error("measurement frame does not carry " + std::to_string(kTofCells) + " cells");
+  const TofMount &mount = _mounts[record.sensor];
+  for (int cell = 0; cell < kTofCells; ++cell)
+  {
+    const int flag = valid.at(cell).get<int>();
+    if (flag != 0 && flag != 1)
+      throw std::runtime_error("measurement frame valid flag is not 0 or 1");
+    const double depth = distance.at(cell).get<double>();
+    if (flag == 1)
+    {
+      if (!std::isfinite(depth) || depth < mount.min_range_m - 1e-9 || depth > mount.max_range_m + 1e-9)
+        throw std::runtime_error("measurement frame carries an out-of-range valid depth");
+    }
+    record.frame.valid[cell] = static_cast<uint8_t>(flag);
+    record.frame.distance_m[cell] = depth;
+  }
+  return record;
+}
+
+// 仅 ToF 帧的指纹：可由量测文件独立复算，用于校验序列化与消费是否逐位一致。
+void AddFrameToFingerprint(Fingerprint &_fingerprint, const MeasurementRecord &_record)
+{
+  _fingerprint.AddU64(static_cast<uint64_t>(_record.tof_index));
+  _fingerprint.AddU64(static_cast<uint64_t>(_record.vehicle));
+  _fingerprint.AddU64(static_cast<uint64_t>(_record.sensor));
+  _fingerprint.AddU64(_record.frame.sim_time_us);
+  for (int cell = 0; cell < kTofCells; ++cell)
+  {
+    _fingerprint.AddU64(_record.frame.valid[cell] ? 1u : 0u);
+    _fingerprint.AddDouble(_record.frame.distance_m[cell]);
+  }
+}
+
+// 本次实际交付给估计器的全部输入指纹。量测文件只承载 ToF；IMU 与高度辅助仍在本地合成，
+// 因此该指纹只用于同一目标上的前后配对，不代表两台不同目标的输入逐位一致。
+void AddImuHeightToFingerprint(Fingerprint &_fingerprint, const ImuSample &_imu, const HeightAssistSample &_height)
+{
+  _fingerprint.AddU64(_imu.sim_time_us);
+  _fingerprint.AddU64(_imu.attitude_valid ? 1u : 0u);
+  _fingerprint.AddU64(_imu.acceleration_valid ? 1u : 0u);
+  _fingerprint.AddU64(_imu.pressure_valid ? 1u : 0u);
+  _fingerprint.AddDouble(_imu.roll_flu_rad);
+  _fingerprint.AddDouble(_imu.pitch_flu_rad);
+  _fingerprint.AddDouble(_imu.yaw_enu_rad);
+  _fingerprint.AddDouble(_imu.acceleration_enu_mps2.x());
+  _fingerprint.AddDouble(_imu.acceleration_enu_mps2.y());
+  _fingerprint.AddDouble(_imu.acceleration_enu_mps2.z());
+  _fingerprint.AddU64(_height.sim_time_us);
+  _fingerprint.AddDouble(_height.z_world_m);
+  _fingerprint.AddString(_height.source);
+}
+
 }  // namespace
 
 int main(int argc, char **argv)
@@ -266,6 +520,8 @@ int main(int argc, char **argv)
     std::string map_path;
     std::string trajectory_path;
     std::string output_path;
+    std::string measurements_in;
+    std::string measurements_out;
     double start_s = 7.0;
     double seconds = 24.0;
     double evaluation_start_s = 3.0;
@@ -288,6 +544,10 @@ int main(int argc, char **argv)
         trajectory_path = value();
       else if (key == "--output")
         output_path = value();
+      else if (key == "--measurements")
+        measurements_in = value();
+      else if (key == "--emit-measurements")
+        measurements_out = value();
       else if (key == "--start")
         start_s = std::stod(value());
       else if (key == "--seconds")
@@ -318,9 +578,11 @@ int main(int argc, char **argv)
       throw std::runtime_error(
           "usage: board_localization_replay --map PATH --trajectory PATH --output PATH "
           "[--start 7] [--seconds 24] [--eval-start 3] [--tof-hz 15] [--seed 2027] "
-          "[--vehicles 1] [--paced 0]");
+          "[--vehicles 1] [--paced 0] [--measurements PATH] [--emit-measurements PATH]");
     if (!std::isfinite(start_s))
       throw std::runtime_error("--start must be finite");
+    if (!measurements_in.empty() && !measurements_out.empty())
+      throw std::runtime_error("--measurements and --emit-measurements cannot be combined");
 
     const auto load_begin = std::chrono::steady_clock::now();
     const auto map = TerrainMap::loadCompact(map_path);
@@ -328,17 +590,88 @@ int main(int argc, char **argv)
     const long long rss_after_load = CurrentRssKiB();
     const long long peak_after_load = PeakRssKiB();
 
-    const Trajectory trajectory = Trajectory::Load(trajectory_path);
-    if (start_s < trajectory.SpanMin() - 1e-9 || start_s + seconds > trajectory.SpanMax() + 1e-9)
-      throw std::runtime_error("window lies outside the recorded trajectory span");
-
+    const Trajectory trajectory = Trajectory::Load(trajectory_path, vehicles);
     const int steps = static_cast<int>(std::lround(seconds / kLoopStepS));
-    const std::array<TofMount, 3> mounts{Mount(0), Mount(1), Mount(2)};
+    trajectory.ValidateWindow(start_s, steps);
+
+    const std::array<TofMount, kSensorCount> mounts{Mount(0), Mount(1), Mount(2)};
     const drone_sim::research::TofNoiseProfile profile = NominalProfile();
     const DeviceConstants device = MakeDeviceConstants(seed);
 
+    // 预生成量测的头部与全部帧；只在 --measurements 时填充。
+    // 该窗口在 100 Hz tick 调度下应产生的 ToF 帧数，用于给量测文件定界，避免读入无关内容。
+    const long long expected_tof_frames = [&]
+    {
+      const double period = 1.0 / tof_hz;
+      int index = 0;
+      for (int tick = 0; tick <= steps; ++tick)
+      {
+        while (static_cast<double>(index) * period <= tick * kLoopStepS + 1e-9)
+        {
+          if (start_s + static_cast<double>(index) * period > start_s + seconds + 1e-9)
+            break;
+          ++index;
+        }
+      }
+      return static_cast<long long>(index) * static_cast<long long>(vehicles) * kSensorCount;
+    }();
+    std::vector<MeasurementRecord> measurements;
+    if (!measurements_in.empty())
+    {
+      std::ifstream file(measurements_in);
+      if (!file)
+        throw std::runtime_error("cannot open measurements: " + measurements_in);
+      std::string line;
+      if (!std::getline(file, line))
+        throw std::runtime_error("measurements file is empty: " + measurements_in);
+      const json header = json::parse(line);
+      const auto expect = [&](const char *_key, const json &_value)
+      {
+        if (!header.contains(_key) || header.at(_key) != _value)
+          throw std::runtime_error(std::string("measurements header mismatch on ") + _key);
+      };
+      expect("kind", "board_measurements");
+      expect("schema", kMeasurementSchema);
+      expect("vehicles", vehicles);
+      expect("seed", seed);
+      expect("tof_hz", tof_hz);
+      expect("map_triangles", static_cast<long long>(map->triangleCount()));
+      if (std::abs(header.at("start_s").get<double>() - start_s) > 1e-9 ||
+          std::abs(header.at("seconds").get<double>() - seconds) > 1e-9)
+        throw std::runtime_error("measurements header window does not match this run");
+      while (std::getline(file, line))
+      {
+        if (line.empty())
+          continue;
+        if (static_cast<long long>(measurements.size()) >= expected_tof_frames)
+          throw std::runtime_error("measurements file carries more frames than this window needs");
+        measurements.push_back(FrameFromJson(json::parse(line), mounts));
+      }
+      if (static_cast<long long>(measurements.size()) != expected_tof_frames)
+        throw std::runtime_error("measurements file frame count does not match this window");
+    }
+
+    std::ofstream measurements_file;
+    if (!measurements_out.empty())
+    {
+      measurements_file.open(measurements_out);
+      if (!measurements_file)
+        throw std::runtime_error("cannot open measurement output: " + measurements_out);
+      measurements_file << json{{"kind", "board_measurements"},
+                                {"schema", kMeasurementSchema},
+                                {"vehicles", vehicles},
+                                {"seed", seed},
+                                {"tof_hz", tof_hz},
+                                {"start_s", start_s},
+                                {"seconds", seconds},
+                                {"map_triangles", static_cast<long long>(map->triangleCount())},
+                                {"profile", "nominal"}}
+                               .dump()
+                        << '\n';
+    }
+
     std::vector<std::unique_ptr<Estimator>> estimators;
-    std::array<std::array<drone_sim::research::TofNoiseDevice, 3>, kMaxVehicles> devices;
+    std::array<std::array<drone_sim::research::TofNoiseDevice, kSensorCount>, kMaxVehicles> devices;
     for (int vehicle = 0; vehicle < vehicles; ++vehicle)
     {
       const Eigen::Vector3d truth = trajectory.Position(vehicle, start_s);
@@ -351,10 +684,10 @@ int main(int argc, char **argv)
       config.initial_covariance = Eigen::Matrix<double, 7, 7>::Identity() * kInitCovariance;
       config.terrain = map;
       config.use_baro_fallback = false;
-      for (int sensor = 0; sensor < 3; ++sensor)
+      for (int sensor = 0; sensor < kSensorCount; ++sensor)
         config.tof_mounts[sensor] = mounts[sensor];
       estimators.push_back(std::make_unique<Estimator>(config));
-      for (int sensor = 0; sensor < 3; ++sensor)
+      for (int sensor = 0; sensor < kSensorCount; ++sensor)
         devices[vehicle][sensor] = drone_sim::research::MakeTofNoiseDevice(
             profile, static_cast<uint64_t>(seed), vehicle, sensor);
     }
@@ -370,12 +703,26 @@ int main(int argc, char **argv)
     long long tof_accepted = 0;
     long long tof_cells_valid = 0;
     long long tof_cells = 0;
-    long long misses = 0;
+    long long tof_order_violations = 0;
     double sensor_s = 0.0;
     double estimator_s = 0.0;
+    Fingerprint tof_fingerprint;
+    Fingerprint input_fingerprint;
+    size_t measurement_cursor = 0;
+    const bool from_file = !measurements_in.empty();
     const double tof_period = 1.0 / tof_hz;
     int tof_index = 0;
 
+    // 每 tick 的分布统计：估计器、传感器合成、ToF 融合、整 tick 计算与排程迟到分开记录。
+    std::vector<double> estimator_tick_s, sensor_tick_s, tof_fuse_s, tick_compute_s, schedule_lag_s;
+    estimator_tick_s.reserve(steps + 1);
+    sensor_tick_s.reserve(steps + 1);
+    tof_fuse_s.reserve(steps + 1);
+    tick_compute_s.reserve(steps + 1);
+    if (paced)
+      schedule_lag_s.reserve(steps + 1);
+
+    const double cpu_before = ProcessCpuSeconds();
     const auto run_begin = std::chrono::steady_clock::now();
     for (int tick = 0; tick <= steps; ++tick)
     {
@@ -383,8 +730,12 @@ int main(int argc, char **argv)
           run_begin + std::chrono::microseconds(static_cast<long long>(tick) * 10000);
       if (paced)
         std::this_thread::sleep_until(scheduled);
+      const auto compute_begin = std::chrono::steady_clock::now();
       const double t_s = start_s + tick * kLoopStepS;
       const uint64_t stamp = static_cast<uint64_t>(std::llround(t_s * 1e6));
+      double tick_estimator_s = 0.0;
+      double tick_sensor_s = 0.0;
+      double tick_tof_fuse_s = 0.0;
 
       // 合成 IMU 与高度辅助属于传感器侧开销，不计入估计器耗时。
       const auto sensor_begin = std::chrono::steady_clock::now();
@@ -393,20 +744,25 @@ int main(int argc, char **argv)
       for (int vehicle = 0; vehicle < vehicles; ++vehicle)
       {
         const Eigen::Vector3d truth = trajectory.Position(vehicle, t_s);
+        // 显式命名每个随机数抽取，固定跨目标的消耗顺序。
+        const double yaw_white = kImuYawWhiteRad * normal(noise);
+        const double accel_white_x = kImuAccelWhiteMps2 * normal(noise);
+        const double accel_white_y = kImuAccelWhiteMps2 * normal(noise);
+        const double height_white = kHeightWhiteM * normal(noise);
         imu[vehicle].sim_time_us = stamp;
         imu[vehicle].attitude_valid = true;
         imu[vehicle].acceleration_valid = true;
         imu[vehicle].pressure_valid = false;
         imu[vehicle].roll_flu_rad = 0.0;
         imu[vehicle].pitch_flu_rad = 0.0;
-        imu[vehicle].yaw_enu_rad =
-            trajectory.Yaw(vehicle, t_s) + device.yaw_bias[vehicle] + kImuYawWhiteRad * normal(noise);
+        imu[vehicle].yaw_enu_rad = trajectory.Yaw(vehicle, t_s) + device.yaw_bias[vehicle] + yaw_white;
         imu[vehicle].acceleration_enu_mps2 =
             trajectory.Acceleration(vehicle, t_s) + device.accel_bias[vehicle] +
-            Eigen::Vector3d(kImuAccelWhiteMps2 * normal(noise), kImuAccelWhiteMps2 * normal(noise), 0.0);
-        height[vehicle] = {stamp, truth.z() + kHeightWhiteM * normal(noise), "SIM_HEIGHT_ASSIST"};
+            Eigen::Vector3d(accel_white_x, accel_white_y, 0.0);
+        height[vehicle] = {stamp, truth.z() + height_white, "SIM_HEIGHT_ASSIST"};
+        AddImuHeightToFingerprint(input_fingerprint, imu[vehicle], height[vehicle]);
       }
-      sensor_s += Since(sensor_begin);
+      tick_sensor_s += Since(sensor_begin);
 
       const auto estimator_begin = std::chrono::steady_clock::now();
       for (int vehicle = 0; vehicle < vehicles; ++vehicle)
@@ -415,7 +771,7 @@ int main(int argc, char **argv)
         if (tick % 2 == 0)
           estimators[vehicle]->fuseHeightAssist(height[vehicle]);
       }
-      estimator_s += Since(estimator_begin);
+      tick_estimator_s += Since(estimator_begin);
 
       while (static_cast<double>(tof_index) * tof_period <= tick * kLoopStepS + 1e-9)
       {
@@ -429,53 +785,91 @@ int main(int argc, char **argv)
           const Eigen::Matrix3d rotation =
               Eigen::AngleAxisd(trajectory.Yaw(vehicle, tof_t), Eigen::Vector3d::UnitZ())
                   .toRotationMatrix();
-          for (int sensor = 0; sensor < 3; ++sensor)
+          for (int sensor = 0; sensor < kSensorCount; ++sensor)
           {
-            const TofMount &mount = mounts[sensor];
-            const Eigen::Vector3d origin = exposure_position + rotation * mount.translation_body_m;
-            const drone_sim::research::TofFrameError frame_error =
-                drone_sim::research::MakeTofFrameError(profile, static_cast<uint64_t>(seed),
-                                                       vehicle, sensor,
-                                                       static_cast<int64_t>(tof_stamp));
-            // 射线求交与噪声施加属于传感器侧开销；fuseTof 才计入估计器耗时。
-            const auto frame_begin = std::chrono::steady_clock::now();
-            TofFrame frame;
-            frame.sim_time_us = tof_stamp;
-            frame.sensor_index = sensor;
+            MeasurementRecord record;
+            record.tof_index = tof_index;
+            record.vehicle = vehicle;
+            record.sensor = sensor;
+            record.frame.sensor_index = sensor;
+            record.frame.sim_time_us = tof_stamp;
+            if (from_file)
+            {
+              const auto frame_begin = std::chrono::steady_clock::now();
+              if (measurement_cursor >= measurements.size())
+                throw std::runtime_error("measurements file ran out before the window ended");
+              const MeasurementRecord &stored = measurements[measurement_cursor];
+              if (stored.tof_index != tof_index || stored.vehicle != vehicle || stored.sensor != sensor ||
+                  stored.frame.sim_time_us != tof_stamp)
+                throw std::runtime_error("measurements file frame does not match the replay schedule");
+              record.frame = stored.frame;
+              ++measurement_cursor;
+              tick_sensor_s += Since(frame_begin);
+            }
+            else
+            {
+              const TofMount &mount = mounts[sensor];
+              const Eigen::Vector3d origin = exposure_position + rotation * mount.translation_body_m;
+              const drone_sim::research::TofFrameError frame_error =
+                  drone_sim::research::MakeTofFrameError(profile, static_cast<uint64_t>(seed),
+                                                         vehicle, sensor,
+                                                         static_cast<int64_t>(tof_stamp));
+              // 射线求交与噪声施加属于传感器侧开销；fuseTof 才计入估计器耗时。
+              const auto frame_begin = std::chrono::steady_clock::now();
+              for (int cell = 0; cell < kTofCells; ++cell)
+              {
+                const Eigen::Vector3d ray =
+                    rotation * Estimator::tofRayBody(mount, cell / 8, cell % 8);
+                TerrainMap::Hit hit;
+                if (!map->raycast(origin, ray, mount.max_range_m, hit))
+                  continue;
+                const drone_sim::research::TofPixelResult pixel =
+                    drone_sim::research::ApplyTofPixel(profile, devices[vehicle][sensor],
+                                                       frame_error, hit.depth_m, cell,
+                                                       mount.min_range_m, mount.max_range_m,
+                                                       drone_sim::research::TofRangePolicy::kMarkInvalid);
+                if (!pixel.valid)
+                  continue;
+                record.frame.distance_m[cell] = pixel.distance_m;
+                record.frame.valid[cell] = 1;
+              }
+              tick_sensor_s += Since(frame_begin);
+              if (measurements_file.is_open())
+                measurements_file << FrameToJson(record).dump() << '\n';
+            }
+            // 消费顺序：本 tick 的 predict 已先执行，这里只接收曝光时间不晚于本 tick 的帧。
+            if (record.frame.sim_time_us > stamp + 1)
+              ++tof_order_violations;
+            ++tof_frames;
+            // 两种模式都在消费点统计单元数与有效性，避免文件模式漏计。
             for (int cell = 0; cell < kTofCells; ++cell)
             {
               ++tof_cells;
-              const Eigen::Vector3d ray =
-                  rotation * Estimator::tofRayBody(mount, cell / 8, cell % 8);
-              TerrainMap::Hit hit;
-              if (!map->raycast(origin, ray, mount.max_range_m, hit))
-                continue;
-              const drone_sim::research::TofPixelResult pixel =
-                  drone_sim::research::ApplyTofPixel(profile, devices[vehicle][sensor],
-                                                     frame_error, hit.depth_m, cell,
-                                                     mount.min_range_m, mount.max_range_m,
-                                                     drone_sim::research::TofRangePolicy::kMarkInvalid);
-              if (!pixel.valid)
-                continue;
-              frame.distance_m[cell] = pixel.distance_m;
-              frame.valid[cell] = 1;
-              ++tof_cells_valid;
+              if (record.frame.valid[cell])
+                ++tof_cells_valid;
             }
-            sensor_s += Since(frame_begin);
+            AddFrameToFingerprint(tof_fingerprint, record);
+            AddFrameToFingerprint(input_fingerprint, record);
             const auto fuse_begin = std::chrono::steady_clock::now();
-            ++tof_frames;
-            if (estimators[vehicle]->fuseTof(frame).accepted)
+            if (estimators[vehicle]->fuseTof(record.frame).accepted)
               ++tof_accepted;
-            estimator_s += Since(fuse_begin);
+            const double fuse_s = Since(fuse_begin);
+            tick_estimator_s += fuse_s;
+            tick_tof_fuse_s += fuse_s;
           }
         }
         ++tof_index;
       }
 
-      if (paced &&
-          std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - scheduled).count() >
-              10.0)
-        ++misses;
+      const auto compute_end = std::chrono::steady_clock::now();
+      tick_compute_s.push_back(std::chrono::duration<double>(compute_end - compute_begin).count());
+      if (paced)
+        schedule_lag_s.push_back(std::chrono::duration<double>(compute_end - scheduled).count());
+      estimator_tick_s.push_back(tick_estimator_s);
+      sensor_tick_s.push_back(tick_sensor_s);
+      tof_fuse_s.push_back(tick_tof_fuse_s);
+      estimator_s += tick_estimator_s;
+      sensor_s += tick_sensor_s;
 
       if (t_s + 1e-9 < evaluation_start_s)
         continue;
@@ -493,8 +887,15 @@ int main(int argc, char **argv)
       }
     }
     const double wall_s = Since(run_begin);
+    const double cpu_after = ProcessCpuSeconds();
+    if (measurements_file.is_open())
+      measurements_file.close();
+    if (from_file && measurement_cursor != measurements.size())
+      throw std::runtime_error("measurements file carries frames beyond the replay window");
     if (tof_frames == 0)
       throw std::runtime_error("no ToF frames were produced");
+    if (tof_order_violations != 0)
+      throw std::runtime_error("ToF frame was consumed before its tick predict");
     long long all_samples = 0;
     for (int vehicle = 0; vehicle < vehicles; ++vehicle)
       all_samples += samples[vehicle];
@@ -502,6 +903,7 @@ int main(int argc, char **argv)
       throw std::runtime_error("no evaluation samples were produced");
 
     json vehicle_rows = json::array();
+    json trajectory_vehicle_rows = json::array();
     double all_squared = 0.0;
     long long all_valid = 0;
     double all_maximum = 0.0;
@@ -518,16 +920,47 @@ int main(int argc, char **argv)
                               {"xy_structural_fraction",
                                samples[vehicle] ? static_cast<double>(structural[vehicle]) / samples[vehicle]
                                                 : 0.0}});
+      trajectory_vehicle_rows.push_back({{"vehicle", vehicle},
+                                         {"samples", trajectory.SampleCount(vehicle)},
+                                         {"span_min_s", trajectory.VehicleSpanMin(vehicle)},
+                                         {"span_max_s", trajectory.VehicleSpanMax(vehicle)}});
       all_squared += sum_squared[vehicle];
       all_valid += valid[vehicle];
       all_maximum = std::max(all_maximum, maximum[vehicle]);
     }
 
+    const Summary estimator_summary = Summarize(estimator_tick_s);
+    const Summary sensor_summary = Summarize(sensor_tick_s);
+    const Summary fuse_summary = Summarize(tof_fuse_s);
+    const Summary compute_summary = Summarize(tick_compute_s);
+    const long long over_budget_ticks = CountOver(tick_compute_s, kLoopStepS);
+    const long long schedule_deadline_misses = paced ? CountOver(schedule_lag_s, kLoopStepS) : 0;
+
+    json timing;
+    timing["budget_ms"] = kLoopStepS * 1e3;
+    timing["estimator_ms"] = SummaryJson(estimator_summary, 1e3);
+    timing["sensor_synthesis_ms"] = SummaryJson(sensor_summary, 1e3);
+    timing["tof_fuse_ms"] = SummaryJson(fuse_summary, 1e3);
+    timing["tick_compute_ms"] = SummaryJson(compute_summary, 1e3);
+    timing["over_budget_ticks"] = over_budget_ticks;
+    timing["over_budget_fraction"] = static_cast<double>(over_budget_ticks) / static_cast<double>(steps + 1);
+    const double cpu_total_s = cpu_after - cpu_before;
+    timing["cpu_user_plus_sys_s"] = cpu_total_s;
+    timing["cpu_fraction_of_wall"] = wall_s > 0.0 ? cpu_total_s / wall_s : 0.0;
+    if (paced)
+    {
+      const Summary lag_summary = Summarize(schedule_lag_s);
+      timing["schedule_lag_ms"] = SummaryJson(lag_summary, 1e3);
+      timing["schedule_deadline_misses"] = schedule_deadline_misses;
+      timing["final_schedule_lag_ms"] = schedule_lag_s.empty() ? 0.0 : schedule_lag_s.back() * 1e3;
+    }
+
     json output;
-    output["schema"] = 1;
+    output["schema"] = kOutputSchema;
     output["generator"] = "simulation/research/board_localization_replay.cpp";
     output["input_model"] = {{"fusion", "ToF + IMU + 高度辅助，无光流、无 UWB"},
                              {"profile", "nominal"},
+                             {"noise_draw_order", kNoiseDrawOrder},
                              {"imu_bias", {{"accel_bias_mps2", kImuAccelBiasMps2},
                                            {"yaw_bias_rad", kImuYawBiasRad}}},
                              {"height_source", "SIM_HEIGHT_ASSIST"}};
@@ -537,7 +970,16 @@ int main(int argc, char **argv)
                      {"load_s", map_load_s}};
     output["trajectory"] = {{"path", trajectory_path},
                             {"span_min_s", trajectory.SpanMin()},
-                            {"span_max_s", trajectory.SpanMax()}};
+                            {"span_max_s", trajectory.SpanMax()},
+                            {"differencing_margin_s", kKinematicsHalfS},
+                            {"vehicles", trajectory_vehicle_rows}};
+    output["measurement"] = {{"kind", from_file ? "file" : "synthesized"},
+                             {"carries", "tof_only"},
+                             {"frames", tof_frames},
+                             {"tof_fingerprint_fnv1a64", tof_fingerprint.Hex()},
+                             {"input_fingerprint_fnv1a64", input_fingerprint.Hex()}};
+    if (from_file)
+      output["measurement"]["path"] = measurements_in;
     output["window"] = {{"start_s", start_s},
                         {"seconds", seconds},
                         {"evaluation_start_s", evaluation_start_s},
@@ -549,11 +991,13 @@ int main(int argc, char **argv)
                       {"seed", seed},
                       {"wall_s", wall_s},
                       {"ticks_per_second", (steps + 1) / wall_s},
-                      {"deadline_misses", misses},
+                      {"deadline_misses", schedule_deadline_misses},
+                      {"compute_over_budget_ticks", over_budget_ticks},
                       {"sensor_generation_s", sensor_s},
                       {"sensor_generation_hz", tof_frames / sensor_s},
                       {"estimator_s", estimator_s},
                       {"estimator_ticks_per_second", (steps + 1) / estimator_s}};
+    output["timing"] = timing;
     output["memory"] = {{"rss_after_map_load_kib", rss_after_load},
                         {"peak_rss_after_map_load_kib", peak_after_load},
                         {"peak_rss_kib", PeakRssKiB()},
@@ -561,7 +1005,9 @@ int main(int argc, char **argv)
     output["tof"] = {{"frames", tof_frames},
                      {"fused_accepted", tof_accepted},
                      {"cells", tof_cells},
-                     {"cells_valid", tof_cells_valid}};
+                     {"cells_valid", tof_cells_valid},
+                     {"consumer_order", kFrameConsumerOrder},
+                     {"order_violations", tof_order_violations}};
     output["vehicles"] = vehicle_rows;
     output["xy_rmse_m"] = std::sqrt(all_squared / static_cast<double>(all_samples));
     output["max_xy_error_m"] = all_maximum;
