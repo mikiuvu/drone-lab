@@ -35,6 +35,20 @@ class TerrainMap {
  */
   static std::shared_ptr<const TerrainMap> load(const std::filesystem::path& path);
 /**
+ * @brief 加载预构建 BVH 的紧凑地形文件。
+ * @param path 由 simulation/research/compact_terrain 写出的文件：头部、三角形、节点与平行判定阈值。
+ * @return 可共享的只读地图；magic、版本、计数或文件长度不符时抛异常。
+ * @note 单遍读取，直接接管预构建索引：不重建 BVH、不重新划分，也不保留第二份三角形数据。
+ *       查询仍走同一份 raycast，几何与 load() 载入的原始网格逐位一致。
+ */
+  static std::shared_ptr<const TerrainMap> loadCompact(const std::filesystem::path& path);
+/**
+ * @brief 把已构建的索引写成紧凑文件，供 loadCompact 在目标板上单遍加载。
+ * @param path 输出路径。
+ * @return 写入完整返回 true。
+ */
+  bool saveCompact(const std::filesystem::path& path) const;
+/**
  * @brief 查找给定射线上最近的可见三角形。
  * @param origin ENU 起点，单位 m。
  * @param ray 未归一化方向；ray 的尺度决定深度参数含义。
@@ -54,12 +68,18 @@ class TerrainMap {
   size_t storageBytes() const;
 
  private:
-  // AABB 节点：low/high 为 ENU 边界 m；count>0 为叶子，begin/count 指向连续三角形。
+  // AABB 节点，32 字节：low/high 为 ENU 边界 m；
+  // second>0 为叶子（first 为连续三角形起点、second 为个数），
+  // second<0 为内部节点（first 为左孩子、-second 为右孩子，右孩子索引恒 >= 1）。
   struct Node {
     Eigen::Vector3f low, high;
-    uint32_t begin{0}, count{0}, left{0}, right{0};
+    uint32_t first{0};
+    int32_t second{0};
   };
   uint32_t build(uint32_t begin, uint32_t end);
+  // 供 loadCompact 使用：接管预构建数组，跳过退化剔除、建树与重排。
+  TerrainMap(std::vector<Triangle> triangles, std::vector<Node> nodes,
+             std::vector<double> parallel_thresholds);
   std::vector<Triangle> triangles_;
   std::vector<double> parallel_thresholds_;  ///< 每面 1e-10*|e1|*|e2|，免去每次求交的重复开方。
   std::vector<uint32_t> order_;

@@ -82,9 +82,141 @@ std::shared_ptr<const TerrainMap> TerrainMap::load(const std::filesystem::path& 
   return std::make_shared<const TerrainMap>(std::move(triangles));
 }
 
+// 紧凑格式：头部 40 字节 + 三角形 36 B/面 + 节点 32 B/个 + 阈值 8 B/面。
+// 节点与阈值的内存布局即文件布局，加载时因此不需要第二次拷贝，也不重建索引。
+namespace {
+struct CompactHeader {
+  char magic[8];uint32_t version,triangles,nodes,leaf_limit,flags,reserved[3];
+};
+constexpr char kCompactMagic[8]={'R','M','T','M','A','P','1','\0'};
+constexpr uint32_t kCompactVersion=1;
+constexpr uint32_t kCompactFlagThresholdsFloat64=1u;
+constexpr size_t kCompactTriangleBytes=sizeof(float)*9;
+constexpr size_t kCompactNodeBytes=32;
+}  // namespace
+
+TerrainMap::TerrainMap(std::vector<Triangle> triangles,std::vector<Node> nodes,
+                       std::vector<double> parallel_thresholds)
+  : triangles_(std::move(triangles)),parallel_thresholds_(std::move(parallel_thresholds)),
+    nodes_(std::move(nodes)) {
+  if(triangles_.empty()||nodes_.empty()||parallel_thresholds_.size()!=triangles_.size())
+    throw std::invalid_argument("prebuilt terrain arrays are inconsistent");
+}
+
+bool TerrainMap::saveCompact(const std::filesystem::path& path) const {
+  static_assert(sizeof(Node)==kCompactNodeBytes,"terrain node must be 32 bytes");
+  static_assert(sizeof(CompactHeader)==40,"compact header must be 40 bytes");
+  static_assert(sizeof(Triangle)==36,"terrain triangle must be 36 bytes");
+  static_assert(sizeof(float)==4&&sizeof(double)==8&&std::numeric_limits<double>::is_iec559,
+                "compact terrain requires IEEE-754 float32/float64");
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && (__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)
+  throw std::runtime_error("compact terrain requires a little-endian host");
+#endif
+  CompactHeader header{};
+  std::memcpy(header.magic,kCompactMagic,sizeof(kCompactMagic));
+  header.version=kCompactVersion;
+  header.triangles=static_cast<uint32_t>(triangles_.size());
+  header.nodes=static_cast<uint32_t>(nodes_.size());
+  header.leaf_limit=kLeafTriangleLimit;
+  header.flags=kCompactFlagThresholdsFloat64;
+  std::ofstream file(path,std::ios::binary|std::ios::trunc);
+  if(!file)return false;
+  file.write(reinterpret_cast<const char*>(&header),sizeof(header));
+  file.write(reinterpret_cast<const char*>(triangles_.data()),
+             static_cast<std::streamsize>(triangles_.size()*kCompactTriangleBytes));
+  file.write(reinterpret_cast<const char*>(nodes_.data()),
+             static_cast<std::streamsize>(nodes_.size()*kCompactNodeBytes));
+  file.write(reinterpret_cast<const char*>(parallel_thresholds_.data()),
+             static_cast<std::streamsize>(parallel_thresholds_.size()*sizeof(double)));
+  return file.good();
+}
+
+std::shared_ptr<const TerrainMap> TerrainMap::loadCompact(const std::filesystem::path& path) {
+  static_assert(sizeof(Node)==kCompactNodeBytes,"terrain node must be 32 bytes");
+  static_assert(sizeof(CompactHeader)==40,"compact header must be 40 bytes");
+  static_assert(sizeof(Triangle)==36,"terrain triangle must be 36 bytes");
+  static_assert(sizeof(float)==4&&sizeof(double)==8&&std::numeric_limits<float>::is_iec559&&
+                std::numeric_limits<double>::is_iec559,
+                "compact terrain requires IEEE-754 float32/float64");
+  // 文件按主机字节序直接写结构体与数值块，因此只接受小端目标。
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && (__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)
+  throw std::runtime_error("compact terrain requires a little-endian host");
+#endif
+  std::ifstream file(path,std::ios::binary|std::ios::ate);
+  if(!file)throw std::runtime_error("cannot read compact terrain: "+path.string());
+  const auto bytes=file.tellg();
+  if(bytes<static_cast<std::streamoff>(sizeof(CompactHeader)))
+    throw std::runtime_error("compact terrain is truncated");
+  file.seekg(0);
+  CompactHeader header{};
+  if(!file.read(reinterpret_cast<char*>(&header),sizeof(header)))
+    throw std::runtime_error("compact terrain header unreadable");
+  if(std::memcmp(header.magic,kCompactMagic,sizeof(kCompactMagic))!=0||header.version!=kCompactVersion)
+    throw std::runtime_error("compact terrain magic or version mismatch");
+  if(header.flags!=kCompactFlagThresholdsFloat64)
+    throw std::runtime_error("compact terrain flags unsupported");
+  if(header.triangles==0||header.triangles>kMaxTriangles||header.nodes==0||
+     header.leaf_limit==0||header.leaf_limit>kLeafTriangleLimit)
+    throw std::runtime_error("compact terrain counts out of range");
+  // 节点数上界：中位数二分得到满二叉树，节点数不超过 2*叶子-1，而叶子数不超过三角形数。
+  if(header.nodes>2ull*header.triangles-1)
+    throw std::runtime_error("compact terrain node count exceeds tree bound");
+  const size_t expected=sizeof(CompactHeader)+static_cast<size_t>(header.triangles)*kCompactTriangleBytes+
+                        static_cast<size_t>(header.nodes)*kCompactNodeBytes+
+                        static_cast<size_t>(header.triangles)*sizeof(double);
+  if(static_cast<size_t>(bytes)!=expected)
+    throw std::runtime_error("compact terrain size mismatch");
+
+  // 单遍读取：三个数组各一次分配，直接读进最终缓冲，不构造中间副本。
+  std::vector<Triangle> triangles(header.triangles);
+  if(!file.read(reinterpret_cast<char*>(triangles.data()),
+                static_cast<std::streamsize>(triangles.size()*kCompactTriangleBytes)))
+    throw std::runtime_error("compact terrain triangles unreadable");
+  std::vector<Node> nodes(header.nodes);
+  if(!file.read(reinterpret_cast<char*>(nodes.data()),
+                static_cast<std::streamsize>(nodes.size()*kCompactNodeBytes)))
+    throw std::runtime_error("compact terrain nodes unreadable");
+  std::vector<double> thresholds(header.triangles);
+  if(!file.read(reinterpret_cast<char*>(thresholds.data()),
+                static_cast<std::streamsize>(thresholds.size()*sizeof(double))))
+    throw std::runtime_error("compact terrain thresholds unreadable");
+
+  // 用常量额外内存校验顶点、阈值、包围盒与索引：损坏产物不能进入 raycast。
+  for(const auto& triangle:triangles)for(const auto& point:triangle)
+    if(!point.allFinite()||point.cwiseAbs().maxCoeff()>100000)
+      throw std::runtime_error("compact terrain vertex invalid");
+  for(const auto threshold:thresholds)
+    if(!std::isfinite(threshold)||threshold<0.0)
+      throw std::runtime_error("compact terrain threshold invalid");
+  const size_t triangle_count=triangles.size();
+  for(size_t index=0;index<nodes.size();++index) {
+    const Node& node=nodes[index];
+    if(!node.low.allFinite()||!node.high.allFinite()||(node.low.array()>node.high.array()).any())
+      throw std::runtime_error("compact terrain node box invalid");
+    if(node.second>0) {
+      // 叶子：first/count 必须落在三角形数组内。
+      if(node.second>static_cast<int32_t>(kLeafTriangleLimit)||
+         static_cast<size_t>(node.first)+static_cast<size_t>(node.second)>triangle_count)
+        throw std::runtime_error("compact terrain leaf range invalid");
+      continue;
+    }
+    if(node.second==0)throw std::runtime_error("compact terrain node has no children");
+    // 取负前先排除 INT32_MIN：-INT32_MIN 是有符号溢出。
+    if(node.second==std::numeric_limits<int32_t>::min())
+      throw std::runtime_error("compact terrain child index invalid");
+    // 内部节点：两个孩子索引在数组内且严格大于父节点，预序编号即保证无环、遍历可终止。
+    const uint32_t left=node.first;
+    const uint32_t right=static_cast<uint32_t>(-static_cast<int64_t>(node.second));
+    if(left<=index||right<=index||left>=nodes.size()||right>=nodes.size())
+      throw std::runtime_error("compact terrain child index invalid");
+  }
+  return std::shared_ptr<const TerrainMap>(
+      new TerrainMap(std::move(triangles),std::move(nodes),std::move(thresholds)));
+}
+
 uint32_t TerrainMap::build(uint32_t begin,uint32_t end) {
   Node node;node.low=Eigen::Vector3f::Constant(std::numeric_limits<float>::infinity());
-  node.high=-node.low;node.begin=begin;node.count=end-begin;
+  node.high=-node.low;node.first=begin;node.second=static_cast<int32_t>(end-begin);
   for(uint32_t i=begin;i<end;++i)for(const auto& p:triangles_[order_[i]]) {
     node.low=node.low.cwiseMin(p);node.high=node.high.cwiseMax(p);
   }
@@ -97,14 +229,14 @@ uint32_t TerrainMap::build(uint32_t begin,uint32_t end) {
       [&](uint32_t a,uint32_t b){const auto& x=triangles_[a];const auto& y=triangles_[b];
         return x[0](axis)+x[1](axis)+x[2](axis)<y[0](axis)+y[1](axis)+y[2](axis);});
     const auto left=build(begin,mid),right=build(mid,end);
-    nodes_[id].left=left;nodes_[id].right=right;nodes_[id].count=0;
+    nodes_[id].first=left;nodes_[id].second=-static_cast<int32_t>(right);
   }
   return id;
 }
 
 bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ray,
                          double max_depth,Hit& hit) const {
-  if(!origin.allFinite()||!ray.allFinite()||!std::isfinite(max_depth)||max_depth<=0)return false;
+  if(nodes_.empty()||!origin.allFinite()||!ray.allFinite()||!std::isfinite(max_depth)||max_depth<=0)return false;
   const double ray_norm=ray.norm();
   if(ray_norm<1e-9)return false;
   Eigen::Vector3d inverse_ray=Eigen::Vector3d::Zero();
@@ -122,18 +254,20 @@ bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ra
     // 入栈时已验证包围盒；最近命中缩短后，只需比较缓存的进入深度。
     if(visit.near>best)continue;
     const auto& n=nodes_[visit.node];
-    if(!n.count) {
-      double a,b;const auto& l=nodes_[n.left];const auto& r=nodes_[n.right];
+    if(n.second<=0) {
+      const uint32_t left=n.first,right=static_cast<uint32_t>(-static_cast<int64_t>(n.second));
+      double a,b;const auto& l=nodes_[left];const auto& r=nodes_[right];
       const bool hl=boxHit(l.low,l.high,origin,ray,inverse_ray,best,a),hr=boxHit(r.low,r.high,origin,ray,inverse_ray,best,b);
       if(pending+2>stack.size())return false;
       // 栈后进先出，较近子树最后压入、最先处理；best 随命中缩短，可提前剪枝远处节点。
       if(hl&&hr){
-        if(a<b){stack[pending++]={n.right,b};stack[pending++]={n.left,a};}
-        else{stack[pending++]={n.left,a};stack[pending++]={n.right,b};}
-      }else if(hl)stack[pending++]={n.left,a};else if(hr)stack[pending++]={n.right,b};
+        if(a<b){stack[pending++]={right,b};stack[pending++]={left,a};}
+        else{stack[pending++]={left,a};stack[pending++]={right,b};}
+      }else if(hl)stack[pending++]={left,a};else if(hr)stack[pending++]={right,b};
       continue;
     }
-    for(uint32_t i=n.begin;i<n.begin+n.count;++i) {
+    const uint32_t leaf_begin=n.first,leaf_count=static_cast<uint32_t>(n.second);
+    for(uint32_t i=leaf_begin;i<leaf_begin+leaf_count;++i) {
       const auto& t=triangles_[i];const Eigen::Vector3d v=t[0].cast<double>();
       const Eigen::Vector3d e1=t[1].cast<double>()-v,e2=t[2].cast<double>()-v;
       // Möller–Trumbore 求解 origin+d*ray=v+u*e1+w*e2；u,w 是重心坐标，d 是射线参数。
