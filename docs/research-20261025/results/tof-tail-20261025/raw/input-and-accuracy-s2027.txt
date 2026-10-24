@@ -1,0 +1,12 @@
+ticks=1000 imu_height_bit_mismatch=0
+sync [full window]: ticks=1000 invalid=0 rmse=0.036942899 max=0.137255456@tick159(t=8.59s,valid=True,mode=STRUCTURAL)
+sync [full window]: longest_invalid_run=none runs=none
+sync [diagnostic t>=10.00s]: ticks=700 invalid=0 rmse=0.028181921 max=0.112965830@tick306(t=10.06s,valid=True,mode=STRUCTURAL)
+sync [diagnostic t>=10.00s]: longest_invalid_run=none runs=none
+phase [full window]: ticks=1000 invalid=11 rmse=0.036832393 max=0.174845345@tick437(t=11.37s,valid=True,mode=STRUCTURAL)
+phase [full window]: longest_invalid_run=ticks[588..593] (12.88..12.93s) len=6 runs=2
+    run ticks[0..4] (7.00..7.04s) len=5
+    run ticks[588..593] (12.88..12.93s) len=6
+phase [diagnostic t>=10.00s]: ticks=700 invalid=6 rmse=0.038815402 max=0.174845345@tick437(t=11.37s,valid=True,mode=STRUCTURAL)
+phase [diagnostic t>=10.00s]: longest_invalid_run=ticks[588..593] (12.88..12.93s) len=6 runs=1
+    run ticks[588..593] (12.88..12.93s) len=6

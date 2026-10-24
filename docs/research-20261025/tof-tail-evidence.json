@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "experiment_base_commit": "efbb24d",
+  "archive_head_observed": "f2be1313b0733dd5afb4d5a2f7eeffab1434bf70",
+  "results_root": "results/tof-tail-20261025",
+  "measurement_kind": "simulated_tof_fixed_replay",
+  "phase_default_adopted": false,
+  "board_phase_co": {
+    "executed": false,
+    "reason": "SSH banner EOF; connection not recovered"
+  },
+  "windows": {
+    "diagnostic_default_control": {
+      "seconds": 10,
+      "ticks": 1001,
+      "frames": 453
+    },
+    "phase_main": {
+      "seconds": 9.99,
+      "ticks": 1000,
+      "frames": 450,
+      "per_sensor_frames": 150
+    }
+  },
+  "evaluation_start_absolute_s": 3,
+  "run_start_s": 7,
+  "main_uses_full_window": true,
+  "probe_timing_is_performance_evidence": false,
+  "inputs": [
+    {
+      "path": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  ],
+  "shared_source_hashes": [
+    {
+      "path": "simulation/companion/include/companion/armor_tracker.hpp",
+      "sha256": "03002ec242021e3a1620368a8f5d7c097dd20bc67d5cb4671f6426d2e379d297"
+    },
+    {
+      "path": "simulation/companion/include/companion/camera_metadata_worker.hpp",
+      "sha256": "f43cec3b169f87734a58b53709293a5dc83a10954ec74e2f3c6fc308ec77167a"
+    },
+    {
+      "path": "simulation/companion/include/companion/color_threshold.hpp",
+      "sha256": "8882412228b52ef24742a1a01ce1b7b5cd74176a2c24a6b7d7f364eb9897a50f"
+    },
+    {
+      "path": "simulation/companion/include/companion/estimator.hpp",
+      "sha256": "649c7272a22cee52456083449f6e178c710b162137c11b4b1dccda796d796669"
+    },
+    {
+      "path": "simulation/companion/include/companion/flight_feedback.hpp",
+      "sha256": "89b231499df3ce33712c75806c443081a1ad8561ddd07c5a6bb0945adeaf0a42"
+    },
+    {
+      "path": "simulation/companion/include/companion/imu_attitude.hpp",
+      "sha256": "1bbf1f00508878bcbd814f1912906a73365fb26d1eba40f2be9c9e4a1ade8312"
+    },
+    {
+      "path": "simulation/companion/include/companion/imu_clock.hpp",
+      "sha256": "63b1973e92f6b762e536b820d5df3f64d04f4442150035366f953aacc14754f1"
+    },
+    {
+      "path": "simulation/companion/include/companion/intercept.hpp",
+      "sha256": "3e496fcecb359eba27db5eeff98cf727acaac6d0afcc780c8c6dd50a49777f35"
+    },
+    {
+      "path": "simulation/companion/include/companion/latest_tof.hpp",
+      "sha256": "2405c90ce6f6dcdbc854bacbb33315de1a81df85921bc1373ba6e2379108b91b"
+    },
+    {
+      "path": "simulation/companion/include/companion/periodic_motion.hpp",
+      "sha256": "6124cea700feef1ea9e1f2ca9da845cc7414f79d46fd8bc92f3525e0bfe0de15"
+    },
+    {
+      "path": "simulation/companion/include/companion/periodic_motion_worker.hpp",
+      "sha256": "6c3038f5d9e3d1991920b2acc0e983c48ecd676fc4ecf76ed3502d33e7448cd0"
+    },
+    {
+      "path": "simulation/companion/include/companion/protocol.hpp",
+      "sha256": "1759001b3b205df62c4bdd86577be23e5a4da572abbf4fa1738a1b703bbede9e"
+    },
+    {
+      "path": "simulation/companion/include/companion/rail_motion.hpp",
+      "sha256": "569134041a40d3c9598da82797064297c9d5ee97b7c791055c6bb9a26bcf10db"
+    },
+    {
+      "path": "simulation/companion/include/companion/rm_auto_aim.hpp",
+      "sha256": "6d1dcda6d74af4091eed24830934b32763ee294318a7d330f033468869d5a62e"
+    },
+    {
+      "path": "simulation/companion/include/companion/team_mission.hpp",
+      "sha256": "1757187e836b85eca46caff2121124f5c82a3d468becda4fcf076ee30332f601"
+    },
+    {
+      "path": "simulation/companion/include/companion/terrain.hpp",
+      "sha256": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b"
+    },
+    {
+      "path": "simulation/companion/include/companion/types.hpp",
+      "sha256": "ffc3ea8188a600fb6ff52bdf25d473764176ee7e92f2f339edca3edbf84a8c24"
+    },
+    {
+      "path": "simulation/companion/include/companion/vision.hpp",
+      "sha256": "6fa1383117860e8a40a0ff8fd7c1fc481c3a1b45d5b8cfb1a9bfbb16f0589236"
+    },
+    {
+      "path": "simulation/companion/include/companion/vision_delay.hpp",
+      "sha256": "5a5f421fee7660699d79b28dc640f18355f8b99bd3d36094bfd7fca5181bde08"
+    },
+    {
+      "path": "simulation/companion/include/companion/vision_worker.hpp",
+      "sha256": "cc57e0b9cfe3c187f22fa4048353e7ecd8288fd8946ef0a824a8748463092b21"
+    },
+    {
+      "path": "simulation/companion/src/algorithm_load_test.cpp",
+      "sha256": "3b860b716709df21369335060c285004f6388712413f5f339db36221d9a8f23b"
+    },
+    {
+      "path": "simulation/companion/src/benchmark.cpp",
+      "sha256": "f48da821f0b246222e2137dac50aef5cf2fe9bc30f0e647baeed2027d2f87da9"
+    },
+    {
+      "path": "simulation/companion/src/camera_metadata_worker.cpp",
+      "sha256": "1893f162e3ee4429dc8bfac0d6c6c92af39b3ce297041ee334e442851d0a01d2"
+    },
+    {
+      "path": "simulation/companion/src/estimator.cpp",
+      "sha256": "b0c52039916afcc0ad7fcdbea186bb5b70d34c503016d8babda110e60a35d262"
+    },
+    {
+      "path": "simulation/companion/src/periodic_motion_worker.cpp",
+      "sha256": "b12f2e086152ac344c7025e73e599113a87394bcaf0f60580eda6b0bdd1701f0"
+    },
+    {
+      "path": "simulation/companion/src/protocol.cpp",
+      "sha256": "3f44d87b1f0444b2548f64608f7647e727c7bd9c790960aa838db3894a007119"
+    },
+    {
+      "path": "simulation/companion/src/replay_prediction.cpp",
+      "sha256": "cef1509e919a2079c65d767ef6f5c4080c72890c42b0aa0bf20606d702767563"
+    },
+    {
+      "path": "simulation/companion/src/rm_auto_aim.cpp",
+      "sha256": "5d9c7684cd1b65c6e27af0212abe73bcd06248faaa10641ac5024129b3df5675"
+    },
+    {
+      "path": "simulation/companion/src/runner.cpp",
+      "sha256": "553c77efd0236ac9dbac82c52181bfa2feaea18656d81dac36e5dcf89f87dcf7"
+    },
+    {
+      "path": "simulation/companion/src/team_coordinator.cpp",
+      "sha256": "3b3ef1a7170ac20b527d9716dee2e615bb7933fb0f25cb5e8fdaccd13763e402"
+    },
+    {
+      "path": "simulation/companion/src/team_mission.cpp",
+      "sha256": "143e217890d6b933b2c3d5b044ad09ed18488d0c7f6fb4d810f1b364676b603f"
+    },
+    {
+      "path": "simulation/companion/src/terrain.cpp",
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    {
+      "path": "simulation/companion/src/vision.cpp",
+      "sha256": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee"
+    },
+    {
+      "path": "simulation/companion/src/vision_worker.cpp",
+      "sha256": "da2c2cf2b2398497784701228ff5f72f9ddc4972133e93a88b1aa64eb27d5ca1"
+    },
+    {
+      "path": "simulation/research/board_localization_replay.cpp",
+      "sha256": "73f1e1cef54b34c690c341ba54b91c316c4dcf5adc94316082eadcd494ee33ad"
+    },
+    {
+      "path": "simulation/research/tof_error_model.hpp",
+      "sha256": "149f752c9c386c0f3eccdf6616584087aa32742e66b7d3407b6751c17b7cffca"
+    }
+  ],
+  "controls": {
+    "records": 1454,
+    "ticks": 1001,
+    "tof_reports": 453,
+    "core_differences": 0,
+    "core_excludes_only": [
+      "height_z",
+      "imu_acc",
+      "imu_yaw"
+    ],
+    "cov_width": 49,
+    "matches_archived_host_core": true,
+    "phase0_emitted_measurements_equal_production_bytes": true,
+    "imu_height_input_mismatches_per_seed": {
+      "2027": 0,
+      "4099": 0,
+      "6151": 0
+    }
+  },
+  "main_results": [
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.03694289948441952,
+      "max_xy_error_m": 0.13725545609129491,
+      "xy_valid_fraction": 1.0,
+      "seed": 2027,
+      "mode": "sync",
+      "frames": 450,
+      "accepted": 268,
+      "cells": 28800,
+      "cells_valid": 7815,
+      "input_fingerprint": "58c9fcbc5397868f",
+      "tof_fingerprint": "f4565fb7f5888129",
+      "file_synth_equal": true
+    },
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.03683239325085115,
+      "max_xy_error_m": 0.17484534517341632,
+      "xy_valid_fraction": 0.989,
+      "seed": 2027,
+      "mode": "phase",
+      "frames": 450,
+      "accepted": 266,
+      "cells": 28800,
+      "cells_valid": 7822,
+      "input_fingerprint": "6f89ddbd8ad07a7c",
+      "tof_fingerprint": "8835483d3296dd56",
+      "file_synth_equal": true
+    },
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.08925219900357138,
+      "max_xy_error_m": 0.37411724333227253,
+      "xy_valid_fraction": 0.993,
+      "seed": 4099,
+      "mode": "sync",
+      "frames": 450,
+      "accepted": 267,
+      "cells": 28800,
+      "cells_valid": 7848,
+      "input_fingerprint": "3d2c45117ea5ddab",
+      "tof_fingerprint": "5fa2b24f7a59f86b",
+      "file_synth_equal": true
+    },
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.05807642526231688,
+      "max_xy_error_m": 0.22147383385426767,
+      "xy_valid_fraction": 0.995,
+      "seed": 4099,
+      "mode": "phase",
+      "frames": 450,
+      "accepted": 272,
+      "cells": 28800,
+      "cells_valid": 7860,
+      "input_fingerprint": "860432a6138d15ab",
+      "tof_fingerprint": "246cf4d3bcdb8b71",
+      "file_synth_equal": true
+    },
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.037697147266225896,
+      "max_xy_error_m": 0.10151115473667642,
+      "xy_valid_fraction": 0.993,
+      "seed": 6151,
+      "mode": "sync",
+      "frames": 450,
+      "accepted": 261,
+      "cells": 28800,
+      "cells_valid": 7838,
+      "input_fingerprint": "56136b7e6ef914f4",
+      "tof_fingerprint": "01dd731a68931f85",
+      "file_synth_equal": true
+    },
+    {
+      "samples": 1000,
+      "xy_rmse_m": 0.03629486837887087,
+      "max_xy_error_m": 0.110451776722594,
+      "xy_valid_fraction": 0.995,
+      "seed": 6151,
+      "mode": "phase",
+      "frames": 450,
+      "accepted": 270,
+      "cells": 28800,
+      "cells_valid": 7840,
+      "input_fingerprint": "fbd6532c3573cadf",
+      "tof_fingerprint": "0768bcfbc12c70dc",
+      "file_synth_equal": true
+    }
+  ],
+  "diagnostic_counts": {
+    "calls": 453,
+    "stamps": 151,
+    "raycasts": 50299,
+    "tri_tests": 957356,
+    "nodes": 2081324
+  },
+  "prepared_board": {
+    "binary_sha256": "ddf437284709e62c28274fdbaf1faf0c29426d75d4cb479520a47ef78d07f5a8",
+    "isa": "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_zfh1p0_xtheadc2p0",
+    "interpreter": "/lib/ld-musl-riscv64xthead.so.1",
+    "driver_sha256": "6a087e66a140a7cdf7488213cd0ddac48a7f2ef6657ac006f1d72233f1b8df69",
+    "npu_assets": {
+      "npu_forward_runner": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-uint8-board-20261024\\npu_forward_runner",
+        "sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02"
+      },
+      "model.cvimodel": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-normalization-isolation-20261024\\infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel",
+        "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"
+      },
+      "terrain.rmtmap": {
+        "path": "D:\\Robomaster code\\drone\\build\\tof-bvh-sah-20261024\\sah-map\\terrain_rmuc2027.sah.rmtmap",
+        "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+      },
+      "truth.jsonl": {
+        "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+        "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+      },
+      "timing_frame.bin": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+        "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+      }
+    },
+    "iters": 40,
+    "warmup": 5,
+    "my_color": 2,
+    "image_width": 640,
+    "image_height": 480,
+    "input_write": "direct"
+  }
+}

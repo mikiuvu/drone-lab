@@ -1,0 +1,19 @@
+{
+  "records": 1454,
+  "ticks": 1001,
+  "tof_reports": 453,
+  "core_differences": 0,
+  "core_excludes_only": [
+    "height_z",
+    "imu_acc",
+    "imu_yaw"
+  ],
+  "cov_width": 49,
+  "matches_archived_host_core": true,
+  "phase0_emitted_measurements_equal_production_bytes": true,
+  "imu_height_input_mismatches_per_seed": {
+    "2027": 0,
+    "4099": 0,
+    "6151": 0
+  }
+}

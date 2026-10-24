@@ -1,0 +1,39 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x2515a
+There are 8 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000010040 0x0000000000010040
+                 0x00000000000001c0 0x00000000000001c0  R      0x8
+  INTERP         0x0000000000000200 0x0000000000010200 0x0000000000010200
+                 0x0000000000000020 0x0000000000000020  R      0x1
+      [Requesting program interpreter: /lib/ld-musl-riscv64xthead.so.1]
+  LOAD           0x0000000000000000 0x0000000000010000 0x0000000000010000
+                 0x00000000000525d0 0x00000000000525d0  R E    0x1000
+  LOAD           0x0000000000052918 0x0000000000063918 0x0000000000063918
+                 0x0000000000000b48 0x0000000000000dc8  RW     0x1000
+  DYNAMIC        0x0000000000052e00 0x0000000000063e00 0x0000000000063e00
+                 0x0000000000000200 0x0000000000000200  RW     0x8
+  GNU_EH_FRAME   0x0000000000048cd4 0x0000000000058cd4 0x0000000000058cd4
+                 0x000000000000090c 0x000000000000090c  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x0000000000052918 0x0000000000063918 0x0000000000063918
+                 0x00000000000006e8 0x00000000000006e8  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .hash .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt .plt .text .rodata .eh_frame_hdr .eh_frame .gcc_except_table 
+   03     .init_array .fini_array .data.rel.ro .dynamic .data .got .bss 
+   04     .dynamic 
+   05     .eh_frame_hdr 
+   06     
+   07     .init_array .fini_array .data.rel.ro .dynamic 
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_zfh1p0_xtheadc2p0"

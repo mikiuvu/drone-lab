@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/tof-tail-20261025",
+  "experiment_base_commit": "efbb24d",
+  "board_phase_co_executed": false,
+  "phase_adopted_as_default": false,
+  "file_count": 85,
+  "total_bytes_excluding_manifest": 22626200,
+  "full_accuracy_trace_count": 6,
+  "measurement_file_count": 6,
+  "documents": [
+    {
+      "path": "docs/research-20261025/tof-tail-findings.md",
+      "sha256": "6d62b9158db8d3e5ee3147b3b13f6bc0360021302e1dfb7dc19e6439cf3b26c0",
+      "bytes": 9419
+    },
+    {
+      "path": "docs/research-20261025/tof-tail-evidence.json",
+      "sha256": "bb30b84cd2133be090839f0978dd500bc92871ffcb53551e9d296cebda5450ac",
+      "bytes": 12008
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "derived_from": "byte-preserving Git attributes"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4763,
+      "sha256": "333ebe575227685735e87c83f143b615b7e0f30cf0d4fd701a3a0b4537605752",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "board-prepared/build/CMakeCache.txt",
+      "bytes": 14207,
+      "sha256": "e32496cc4dfb3ea8c2681ac4c46619e0af71ddce992ccbc1fca7a3f63b5cdc88",
+      "copied_from": "work/tof-tail-20261025/phase/board/build-riscv64/CMakeCache.txt"
+    },
+    {
+      "path": "board-prepared/build/build.ninja",
+      "bytes": 12426,
+      "sha256": "018cd45f67575a88c492fb8d40ebfffb31d06abe99af0fd19978d874d5108cdd",
+      "copied_from": "work/tof-tail-20261025/phase/board/build-riscv64/build.ninja"
+    },
+    {
+      "path": "board-prepared/co-driver.diff",
+      "bytes": 5073,
+      "sha256": "c93b07bb84936c97986c5c24dc6ce44b2cd3a43264452e90a0439ec36a91a936",
+      "copied_from": "work/tof-tail-20261025/phase/board/co-driver.diff"
+    },
+    {
+      "path": "board-prepared/co-help.txt",
+      "bytes": 4586,
+      "sha256": "34b28cd861e911b760cd63e1c294c3c7fa1ee6bc57f6dafde6279fd52a3e721a",
+      "copied_from": "work/tof-tail-20261025/phase/board/co-help.txt"
+    },
+    {
+      "path": "board-prepared/local-ready.json",
+      "bytes": 13818,
+      "sha256": "bb904741cf986912483a6663a56e6260d709f499f6bffed75519c72faef0d390",
+      "copied_from": "work/tof-tail-20261025/phase/board/local-ready.json"
+    },
+    {
+      "path": "board-prepared/phase-readelf.txt",
+      "bytes": 2050,
+      "sha256": "0b9c266a350029b6a08b8c34915bbc267664bf6ab2d10d5090d12d5729e68bb9",
+      "copied_from": "work/tof-tail-20261025/phase/board/phase-readelf.txt"
+    },
+    {
+      "path": "board-prepared/phase_replay_riscv",
+      "bytes": 437664,
+      "sha256": "ddf437284709e62c28274fdbaf1faf0c29426d75d4cb479520a47ef78d07f5a8",
+      "copied_from": "work/tof-tail-20261025/phase/board/build-riscv64/phase_replay_riscv"
+    },
+    {
+      "path": "board-prepared/reference-readelf.txt",
+      "bytes": 2050,
+      "sha256": "68156935d07d1eaee2693b6c83f7aae32f778aa7fd6fa7926fbf217c2870ed30",
+      "copied_from": "work/tof-tail-20261025/phase/board/reference-readelf.txt"
+    },
+    {
+      "path": "copy-origins.json",
+      "bytes": 6987,
+      "sha256": "74b6773d8d3cd7ebbd204a4bf4cedfe94f6f6018c28fb590000da0bc0cf64359",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "inputs/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "copied_from": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl"
+    },
+    {
+      "path": "measurements/phase-s2027.jsonl",
+      "bytes": 322518,
+      "sha256": "31548437a0842f6eedf9c0c8a118bec789d16fe176ba00b29bc4156885d02335",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/phase-s2027.jsonl"
+    },
+    {
+      "path": "measurements/phase-s4099.jsonl",
+      "bytes": 323069,
+      "sha256": "a7344d659f24e09071cd574987138ac0e92182ca6b178a2e6632954b8774e9dc",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/phase-s4099.jsonl"
+    },
+    {
+      "path": "measurements/phase-s6151.jsonl",
+      "bytes": 322892,
+      "sha256": "b4e767e1ad7820efa8b4771916078b63542bc245e8eb1334883964fc81e2bd87",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/phase-s6151.jsonl"
+    },
+    {
+      "path": "measurements/sync-s2027.jsonl",
+      "bytes": 322482,
+      "sha256": "2cabacd6b8f84fc959818a195de3c183ae38ce2415ed337171e76b47270eee8d",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/sync-s2027.jsonl"
+    },
+    {
+      "path": "measurements/sync-s4099.jsonl",
+      "bytes": 322866,
+      "sha256": "d9e8eaf2baa6d1acd5ee2e16df9908ac5c21879fd6814356e4f67f6881912a86",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/sync-s4099.jsonl"
+    },
+    {
+      "path": "measurements/sync-s6151.jsonl",
+      "bytes": 322758,
+      "sha256": "22c588f7a2bbb9b1d0c7f5fcdad145695efd2ee65328a04558f80b59a73bc002",
+      "copied_from": "work/tof-tail-20261025/phase/measurements/sync-s6151.jsonl"
+    },
+    {
+      "path": "raw/control-checks.json",
+      "bytes": 393,
+      "sha256": "b504b2deecaf8e83d21ec17c7e718bbffb7766f6d35e2e7f4fbee7c68d82a2a8",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/core-comparison.txt",
+      "bytes": 202,
+      "sha256": "d127c9299c008c02dc0e5d9043a8a67ac2f84045123e7681eca35eeec5915b34",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/diag/tail-attribution.txt",
+      "bytes": 3923,
+      "sha256": "2355c120558f159eaa828b31f79c41739b9fe48bf929f9d61c1fbfd8cdfd8adb",
+      "copied_from": "work/tof-tail-20261025/raw/tail-attribution.txt"
+    },
+    {
+      "path": "raw/diag/tail-calls.json",
+      "bytes": 239644,
+      "sha256": "da88ece7ed0f9dd8d84fcba3472e25f254ae6e50b77b8a45d56775cc05b5aa08",
+      "copied_from": "work/tof-tail-20261025/raw/tail-calls.json"
+    },
+    {
+      "path": "raw/diag/tail-result.json",
+      "bytes": 3621,
+      "sha256": "8ed6d4b835f4aad1271c65af52c0c4716c497817693ecfb637fca8a53ef3ca32",
+      "copied_from": "work/tof-tail-20261025/raw/tail-result.json"
+    },
+    {
+      "path": "raw/input-and-accuracy-s2027.txt",
+      "bytes": 975,
+      "sha256": "6ee83a56f0fcd3454d84305b0b90eb6dce0829a0bd679ac70bb05a5b92952d2e",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/input-and-accuracy-s4099.txt",
+      "bytes": 909,
+      "sha256": "f005cd5358602ac0ffb4a97720e879c2ca8e2c467f25fbfaa2d5160590b94cd0",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/input-and-accuracy-s6151.txt",
+      "bytes": 907,
+      "sha256": "a93db58bdd7bc4dcce6663a7cda9d694181134999d2009348c2e2e644a2900a8",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/main-results.json",
+      "bytes": 2393,
+      "sha256": "9e54cdf8d0a1fd6fa33a7b14f73e5580af511fe213777d25d9e7c93f2f706d0e",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/phase/default-coretrace.jsonl",
+      "bytes": 1453172,
+      "sha256": "9a2111c4f1923262f06975f34087c63f5200d7378ec732fe3cf925f078a7f210",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "raw/phase/eq-emit.json",
+      "bytes": 3346,
+      "sha256": "7dcafcdc41c1d093ec98198dddbb8076418a179d195deeff0731cf79389f1cdf",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-emit.json"
+    },
+    {
+      "path": "raw/phase/eq-emit.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-emit.jsonl"
+    },
+    {
+      "path": "raw/phase/eq-phase0.json",
+      "bytes": 3357,
+      "sha256": "a5fd3c3cfc16e149b6c292efb3bca813004b52b9d658210771570b6de99ebdd9",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-phase0.json"
+    },
+    {
+      "path": "raw/phase/eq-phase0.trace.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-phase0.trace.jsonl"
+    },
+    {
+      "path": "raw/phase/eq-production.json",
+      "bytes": 3376,
+      "sha256": "e156863aa7325ef44a5d8de9c38a641ebed5d406744b4d282568e476fcb94902",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-production.json"
+    },
+    {
+      "path": "raw/phase/eq-production.trace.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "copied_from": "work/tof-tail-20261025/phase/raw/eq-production.trace.jsonl"
+    },
+    {
+      "path": "raw/phase/phase-analysis.txt",
+      "bytes": 2860,
+      "sha256": "525127f2ff54355ae524127b1027da5c2e32b30247cf97e834026acde5249753",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-analysis.txt"
+    },
+    {
+      "path": "raw/phase/phase-s2027-file.json",
+      "bytes": 3538,
+      "sha256": "61601b020612af22532dbaa694f3dab4ddc6a7ee0a9a215095e9da24c2b19464",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s2027-file.json"
+    },
+    {
+      "path": "raw/phase/phase-s2027-synth.json",
+      "bytes": 3429,
+      "sha256": "e868d2f70d2f66ab10e345ca6002957256f2fdac42c8eb627ba66f0caa0b9f3f",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s2027-synth.json"
+    },
+    {
+      "path": "raw/phase/phase-s4099-file.json",
+      "bytes": 3524,
+      "sha256": "a1cb885499d6de239163043276074b3b3598085683f27cf8c5173e9ea13a09f8",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s4099-file.json"
+    },
+    {
+      "path": "raw/phase/phase-s4099-synth.json",
+      "bytes": 3412,
+      "sha256": "5949d6582110d4d51229a5b63347380c8b3f0f7fd7b6c029dfc5f6906929127c",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s4099-synth.json"
+    },
+    {
+      "path": "raw/phase/phase-s6151-file.json",
+      "bytes": 3472,
+      "sha256": "e64fc256ed948792b353b5a14f43ea41117fd0410cd7d73a512af7aa5c33cc6b",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s6151-file.json"
+    },
+    {
+      "path": "raw/phase/phase-s6151-synth.json",
+      "bytes": 3432,
+      "sha256": "e00ccac216c4ad12da2a92eeb2a59169538e0afd937dea9432ca1311c346019f",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-s6151-synth.json"
+    },
+    {
+      "path": "raw/phase/phase-summary.txt",
+      "bytes": 958,
+      "sha256": "057dcc76f9bab289515e429d54a2fc742d4e27c4fc93e189e38f4689a81ff447",
+      "copied_from": "work/tof-tail-20261025/phase/raw/phase-summary.txt"
+    },
+    {
+      "path": "raw/phase/sync-s2027-file.json",
+      "bytes": 3514,
+      "sha256": "8a0181d2c58fca2fc182aab85bdcf40e79729e8f9949228c6056757e28d04b1f",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s2027-file.json"
+    },
+    {
+      "path": "raw/phase/sync-s2027-synth.json",
+      "bytes": 3360,
+      "sha256": "ebe387a1cbaaaee8c68088dbb7fde1bbf85755a9b26fddea52325cb03e56788b",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s2027-synth.json"
+    },
+    {
+      "path": "raw/phase/sync-s4099-file.json",
+      "bytes": 3464,
+      "sha256": "c2dd0fcf847ebf6cd820809c2928fd5638f73b17290a80e6ae9b73f588969da6",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s4099-file.json"
+    },
+    {
+      "path": "raw/phase/sync-s4099-synth.json",
+      "bytes": 3357,
+      "sha256": "17f0763477125cc526d47b66aaf88d6f998392a1adf8a36e7ad3d48ff0e688ee",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s4099-synth.json"
+    },
+    {
+      "path": "raw/phase/sync-s6151-file.json",
+      "bytes": 3485,
+      "sha256": "504df5370a68d4d21b1767c90ffe7608e3993a36d787c8b45cf28477f1cf5ac2",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s6151-file.json"
+    },
+    {
+      "path": "raw/phase/sync-s6151-synth.json",
+      "bytes": 3410,
+      "sha256": "976ae353e932c5e27064c1a8bd5bb55d1109d34f2d6d2592eda4293b43965ee6",
+      "copied_from": "work/tof-tail-20261025/phase/raw/sync-s6151-synth.json"
+    },
+    {
+      "path": "raw/phase/tail-phase-s2027-result.json",
+      "bytes": 3413,
+      "sha256": "fe1436d421a905042185f37a8fe0fd30abbf0efd8c32b2a261160a408b0e6a0c",
+      "copied_from": "work/tof-tail-20261025/phase/raw/tail-phase-s2027-result.json"
+    },
+    {
+      "path": "raw/phase/tail-phase-s2027.json",
+      "bytes": 237613,
+      "sha256": "aed58fd020d0517a05fc9388228959138e8dd2306d963b5c7934882b07c1f3d2",
+      "copied_from": "work/tof-tail-20261025/phase/raw/tail-phase-s2027.json"
+    },
+    {
+      "path": "raw/phase/tail-sync-s2027-result.json",
+      "bytes": 3401,
+      "sha256": "d2a25a48ffd14ecae727a388083e82f4a9718722f33d65873bd97a3c88b0b6ba",
+      "copied_from": "work/tof-tail-20261025/phase/raw/tail-sync-s2027-result.json"
+    },
+    {
+      "path": "raw/phase/tail-sync-s2027.json",
+      "bytes": 237512,
+      "sha256": "6605d1ae7b1f4ff68d2e46cf2992b081ee3637c5cb63697ac8adf1e4334d0a16",
+      "copied_from": "work/tof-tail-20261025/phase/raw/tail-sync-s2027.json"
+    },
+    {
+      "path": "raw/phase/trace-phase-s2027.json",
+      "bytes": 3458,
+      "sha256": "7b9d1673ed683eb9cb328ace02a38537dc5e8ea6825d0049487240eb48d2f9f8",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s2027.json"
+    },
+    {
+      "path": "raw/phase/trace-phase-s2027.jsonl",
+      "bytes": 1582232,
+      "sha256": "5dbf2849eed096d93ce0392a7c01a9b97ef55c0273cb148eb22b7bca2c9bffab",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s2027.jsonl"
+    },
+    {
+      "path": "raw/phase/trace-phase-s4099.json",
+      "bytes": 3422,
+      "sha256": "34ee04b346c492476a36b460d858ec8a52dffbdf235eab152b15f31e26293460",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s4099.json"
+    },
+    {
+      "path": "raw/phase/trace-phase-s4099.jsonl",
+      "bytes": 1581739,
+      "sha256": "dea11bf6d8411f52ce0ae580794c1ed12626d581c3b16292153644a1da089de8",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s4099.jsonl"
+    },
+    {
+      "path": "raw/phase/trace-phase-s6151.json",
+      "bytes": 3402,
+      "sha256": "8553eac955864af85f3c39ea128847a859afe5788490649f7cbe061a76ca1dc4",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s6151.json"
+    },
+    {
+      "path": "raw/phase/trace-phase-s6151.jsonl",
+      "bytes": 1580047,
+      "sha256": "d9e0fb3c10fe1169679aa5f91483abea4e0d0e988794612d209e5ec338ccb707",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-phase-s6151.jsonl"
+    },
+    {
+      "path": "raw/phase/trace-sync-s2027.json",
+      "bytes": 3345,
+      "sha256": "2470c326b743d8583bca089aa3281bdeee282109479cf67191c9f314bec32d1b",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s2027.json"
+    },
+    {
+      "path": "raw/phase/trace-sync-s2027.jsonl",
+      "bytes": 1580565,
+      "sha256": "b4ccdeeea6dfed93b339a7248973202e685275ef3a881e91878a920daa0e051d",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s2027.jsonl"
+    },
+    {
+      "path": "raw/phase/trace-sync-s4099.json",
+      "bytes": 3381,
+      "sha256": "a3cedf8a980317ee67502a7f1df6a81ec86cc9c0167b709ec8081c1576a221ce",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s4099.json"
+    },
+    {
+      "path": "raw/phase/trace-sync-s4099.jsonl",
+      "bytes": 1580367,
+      "sha256": "3c95f08065e840b04b6b0bf805f11d6b4746da1b0683ab16820592d1e561b39a",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s4099.jsonl"
+    },
+    {
+      "path": "raw/phase/trace-sync-s6151.json",
+      "bytes": 3324,
+      "sha256": "ffefa82e2ac5999b39b53d2217b2fdc0e3a3a287948764eac62144ae73cd4490",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s6151.json"
+    },
+    {
+      "path": "raw/phase/trace-sync-s6151.jsonl",
+      "bytes": 1580550,
+      "sha256": "7dd762a06a5c8ba98bb732bbef52e11a11faf233dd6e232dcdac5f40b33e8817",
+      "copied_from": "work/tof-tail-20261025/phase/raw/trace-sync-s6151.jsonl"
+    },
+    {
+      "path": "raw/reference/current-board-manifest.json",
+      "bytes": 42131,
+      "sha256": "bd5984400040145772d6a7e937bbb6b1b4a1ca5263ed5bbd203e850f82c2fec7",
+      "copied_from": "docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json"
+    },
+    {
+      "path": "raw/reference/host.trace.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "copied_from": "docs/research-20261024/results/tof-ray-prefilter-20261024/trace/host.trace.jsonl"
+    },
+    {
+      "path": "raw/reference/production-frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "copied_from": "build/localization-realtime-host/recompute/frames.jsonl"
+    },
+    {
+      "path": "sources/analyze-tail.ps1",
+      "bytes": 5681,
+      "sha256": "d34adaf9c7e7d7e63c3d040c59debe93f21b9893923c60ebf60976c9ef9c2dac",
+      "copied_from": "work/tof-tail-20261025/analyze-tail.ps1"
+    },
+    {
+      "path": "sources/diag/CMakeLists.txt",
+      "bytes": 959,
+      "sha256": "d4e8d1a75f28fce93b0567eb9124717c1935be65f7e4bde2841ecaa4f26dea7e",
+      "copied_from": "work/tof-tail-20261025/diag/CMakeLists.txt"
+    },
+    {
+      "path": "sources/diag/estimator-probe.diff",
+      "bytes": 11616,
+      "sha256": "3619f465ad657ca650d6349e2f858221c9a2e3ceed5d2ca3f5f4be8f41b32452",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "sources/diag/estimator_tail.cpp",
+      "bytes": 48574,
+      "sha256": "93c1b80552f4ff2bd946848fd95eea219d4317ce97506dde03e7289aa7010384",
+      "copied_from": "work/tof-tail-20261025/diag/estimator_tail.cpp"
+    },
+    {
+      "path": "sources/diag/tail_probe.hpp",
+      "bytes": 473,
+      "sha256": "f44d676e3b6d30c3fc5f99c2de7b51be692d4c006af8a8f0972df4dfd042b475",
+      "copied_from": "work/tof-tail-20261025/diag/tail_probe.hpp"
+    },
+    {
+      "path": "sources/diag/terrain-probe.diff",
+      "bytes": 1597,
+      "sha256": "b63cba0a682d951656d53762201f655d2d4f9ee7942e83f75f1d8478156f610e",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "sources/diag/terrain_tail.cpp",
+      "bytes": 17734,
+      "sha256": "229cf514b4306c167f8ec009868958ac1a0a41cfb6bb7e3c2eb07989ca095ad5",
+      "copied_from": "work/tof-tail-20261025/diag/terrain_tail.cpp"
+    },
+    {
+      "path": "sources/phase/CMakeLists.txt",
+      "bytes": 2238,
+      "sha256": "7def3bd1671fb390934dd1d996cfed5a45d9ea4623992d9ec845869f8690fd46",
+      "copied_from": "work/tof-tail-20261025/phase/CMakeLists.txt"
+    },
+    {
+      "path": "sources/phase/analyze-phase.py",
+      "bytes": 4670,
+      "sha256": "b39825e281f15beb5fe3694411541bda787ca6799c59cb0f81ad1b221352e5c1",
+      "copied_from": "work/tof-tail-20261025/phase/analyze-phase.py"
+    },
+    {
+      "path": "sources/phase/board/CMakeLists.txt",
+      "bytes": 1477,
+      "sha256": "8bc7adee5584c386beb622c0c429021ee69e1ac0f93547e012a9abaae271e4de",
+      "copied_from": "work/tof-tail-20261025/phase/board/CMakeLists.txt"
+    },
+    {
+      "path": "sources/phase/board/check_local_ready.py",
+      "bytes": 4971,
+      "sha256": "7553ba7fd9c7c337d9efeab6c6e24f66923e50d3551dcebed4618a881c2bf657",
+      "copied_from": "work/tof-tail-20261025/phase/board/check_local_ready.py"
+    },
+    {
+      "path": "sources/phase/board/run_board_coexistence_phase.py",
+      "bytes": 44987,
+      "sha256": "6a087e66a140a7cdf7488213cd0ddac48a7f2ef6657ac006f1d72233f1b8df69",
+      "copied_from": "work/tof-tail-20261025/phase/board/run_board_coexistence_phase.py"
+    },
+    {
+      "path": "sources/phase/board_localization_replay_phase.cpp",
+      "bytes": 53703,
+      "sha256": "ab42698118240d5f0e568ec3f46e2e2421522852c22a0f3a20a7586813b2d360",
+      "copied_from": "work/tof-tail-20261025/phase/board_localization_replay_phase.cpp"
+    },
+    {
+      "path": "sources/phase/compare-trace-core.py",
+      "bytes": 2493,
+      "sha256": "e027b4dff0bcb99583daead6953843f7358fb5bde6627339d27c0e67b90d5d07",
+      "copied_from": "work/tof-tail-20261025/phase/compare-trace-core.py"
+    },
+    {
+      "path": "sources/phase/focus-invalid-window.py",
+      "bytes": 1590,
+      "sha256": "0207c247dce1f825c6db205510311365d53abb2b261d101c59e48cff2dcd8297",
+      "copied_from": "work/tof-tail-20261025/phase/focus-invalid-window.py"
+    },
+    {
+      "path": "sources/phase/phase-vs-production.diff",
+      "bytes": 16415,
+      "sha256": "13e2f5b9e78edd0794ead40b6b9b0e223a74131411dfabeacf799d5b6425e336",
+      "derived_from": "existing source/raw; no new simulation or board run"
+    },
+    {
+      "path": "sources/phase/run-phase-ab.ps1",
+      "bytes": 2530,
+      "sha256": "ee2088a558e7a092b602c4342a355b2a43561c0109273efa48ea126c64a99e9f",
+      "copied_from": "work/tof-tail-20261025/phase/run-phase-ab.ps1"
+    },
+    {
+      "path": "sources/reference/replay_trace.cpp",
+      "bytes": 50732,
+      "sha256": "8aef4d2a3afccf80d847fcb79ee07c3ef0317392bc5db8765e1f743c49f0d441",
+      "copied_from": "docs/research-20261024/results/tof-ray-prefilter-20261024/sources/trace/replay_trace.cpp"
+    }
+  ]
+}

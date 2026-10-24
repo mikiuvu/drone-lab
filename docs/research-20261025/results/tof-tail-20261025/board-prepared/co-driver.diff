@@ -1,0 +1,63 @@
+diff --git a/scripts/run_board_coexistence.py b/work/tof-tail-20261025/phase/board/run_board_coexistence_phase.py
+index 9e3f996..ccbb2e7 100644
+--- a/scripts/run_board_coexistence.py
++++ b/work/tof-tail-20261025/phase/board/run_board_coexistence_phase.py
+@@ -6,7 +6,11 @@
+ 并发期间每 0.5 s 采样两进程与整机资源，结束依据是两份返回码文件，超时按总截止时间清理自身进程。
+ 
+ 用法（单行，可直接复制）：
+-  python scripts/run_board_coexistence.py --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner build/board-coexistence-riscv64/npu_forward_runner --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output docs/research-20261023/results/board-coexistence-20261024
++  python work/tof-tail-20261025/phase/board/run_board_coexistence_phase.py --localization-binary work/tof-tail-20261025/phase/board/build-riscv64/phase_replay_riscv --npu-runner build/npu-uint8-board-20261024/npu_forward_runner --map build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements work/tof-tail-20261025/phase/measurements/sync-s2027.jsonl --tof-phase-frac 0 --model build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --seconds 9.99 --start 7 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 1 --iters 40 --warmup 5 --my-color 2 --image-width 640 --image-height 480 --input-write direct --output work/tof-tail-20261025/phase/board/runs/sync-A1
++
++相位对照：同一份 phase 二进制配合 `--tof-phase-frac 0` 与 `--tof-phase-frac 0.3333333333333333`，
++分别读入同步与错相量测文件；默认窗口为 `--seconds 9.99`（1000 tick、每路 150 帧共 450 帧）。
++`--tof-phase-frac` 只作用于定位命令，NPU 前向不受影响。
+ 
+ 上传后逐个核对远端与本地 SHA-256；结果、事件、stdout 与返回码文件逐字节取回并核对两侧哈希，
+ 缺失或取回失败都记入 manifest，不静默吞掉。单个进程失败、主报告缺失、窗口不包含或 solo/并发
+@@ -26,7 +30,12 @@ from pathlib import Path
+ 
+ import paramiko
+ 
+-sys.path.insert(0, str(Path(__file__).resolve().parent))
++# 本副本位于 work/ 下，仍然复用仓库 scripts 里的板端 SSH 辅助函数。
++REPO_ROOT = Path(__file__).resolve().parents[4]
++SCRIPTS_DIR = REPO_ROOT / "scripts"
++if not (SCRIPTS_DIR / "run_board_localization.py").is_file():
++    raise SystemExit("cannot locate repo scripts dir: " + str(SCRIPTS_DIR))
++sys.path.insert(0, str(SCRIPTS_DIR))
+ from run_board_localization import (  # noqa: E402  (需要先加入 scripts 目录)
+     DEFAULT_KNOWN_HOSTS,
+     run,
+@@ -83,6 +92,7 @@ def build_localization_command(binary, map_path, trajectory, measurements, outpu
+         "--vehicles", str(args.vehicles),
+         "--paced", str(args.paced),
+         "--measurements", measurements,
++        "--tof-phase-frac", str(args.tof_phase_frac),
+     ]
+     if events is not None:
+         parts += ["--loop-events", events]
+@@ -462,12 +472,14 @@ def parse_args():
+     parser.add_argument("--iters", type=int, default=40)
+     parser.add_argument("--warmup", type=int, default=5)
+     parser.add_argument("--start", type=float, default=7.0)
+-    parser.add_argument("--seconds", type=float, default=10.0)
++    parser.add_argument("--seconds", type=float, default=9.99)
+     parser.add_argument("--eval-start", type=float, default=3.0)
+     parser.add_argument("--tof-hz", type=float, default=15.0)
+     parser.add_argument("--seed", type=int, default=2027)
+     parser.add_argument("--vehicles", type=int, default=1)
+     parser.add_argument("--paced", default="1")
++    parser.add_argument("--tof-phase-frac", type=float, default=0.0,
++                        help="三路 ToF 采集相位：传感器 k 的曝光相对标称帧时刻错开 k*F*T。")
+     parser.add_argument("--sample-interval", type=float, default=0.5)
+     parser.add_argument("--ready-timeout", type=float, default=90.0)
+     parser.add_argument("--co-timeout", type=float, default=240.0,
+@@ -514,6 +526,7 @@ def main():
+             "start": args.start, "seconds": args.seconds, "eval_start": args.eval_start,
+             "tof_hz": args.tof_hz, "seed": args.seed, "vehicles": args.vehicles,
+             "paced": args.paced, "iters": args.iters, "warmup": args.warmup,
++            "tof_phase_frac": args.tof_phase_frac,
+             "image_width": args.image_width, "image_height": args.image_height,
+             "my_color": args.my_color, "input_write": args.input_write,
+             "sample_interval_s": args.sample_interval,

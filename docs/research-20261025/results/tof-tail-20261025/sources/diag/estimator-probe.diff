@@ -1,0 +1,197 @@
+diff --git a/simulation/companion/src/estimator.cpp b/docs/research-20261025/results/tof-tail-20261025/sources/diag/estimator_tail.cpp
+index 8c6eec5..1282634 100644
+--- a/simulation/companion/src/estimator.cpp
++++ b/docs/research-20261025/results/tof-tail-20261025/sources/diag/estimator_tail.cpp
+@@ -11,6 +11,13 @@
+ #include <Eigen/Cholesky>
+ #include <Eigen/Eigenvalues>
+ #include <Eigen/Geometry>
++#include "tail_probe.hpp"
++#include <array>
++#include <chrono>
++#include <cstdlib>
++#include <fstream>
++#include <string>
++#include <vector>
+ 
+ namespace companion { namespace {
+ // R=Rz(y)Ry(p)Rx(r) 将 FLU 向量转到 ENU；Rᵀ 把世界速度或相对位移转回机体。
+@@ -21,6 +28,85 @@ Eigen::Matrix3d rotation(double r,double p,double y) {
+ double huber(double e,double s) { const double a=std::abs(e)/s; return a<=2.5?1.0:2.5/a; }
+ }
+ 
++namespace {
++// 长尾归因诊断：按每次 fuseTof 记录计数，进程退出时按环境变量 TAIL_PROBE_OUT 写 JSON。
++// 只累加计数与常量，不改变任何浮点表达式、遍历顺序或判定条件。
++struct TailProbeCall {
++  int sensor{-1}; unsigned long long stamp{0};
++  int cache_fresh{0},frames_used{0},rotated{0};
++  int linearize_calls{0},linearize_ok{0};
++  long long raycast_calls{0},raycast_hits{0},obs_calls{0},obs_valid{0};
++  long long tri_tests{0},nodes{0},tri_tests_max{0};
++  double depth_max{0.0};
++  int accepted{0},degenerate{0},gated{0},stale{0};
++  int inliers{0},fit_rank{0};
++  double fit_translation_m{0.0},fit_yaw_rad{0.0};
++  std::string reason,recovery_gate;
++  int broke_early{0};
++  double step_norm_max{0.0};
++  long long begin_ns{0},duration_ns{0};
++};
++TailProbeCall* g_tail_current=nullptr;
++std::vector<TailProbeCall> g_tail_calls;
++// 单次 raycast 的工作量按 2 的幂分桶，用于判断是否存在某类昂贵射线。
++constexpr std::size_t kTailBuckets=40;
++std::array<unsigned long long,kTailBuckets> g_tri_hist{},g_tri_hist_hit{},g_tri_hist_miss{};
++std::array<unsigned long long,kTailBuckets> g_nodes_hist{};
++unsigned long long g_ray_total{0},g_ray_hit{0},g_ray_calls{0};
++int TailBucket(unsigned long long value){int bucket=0;while(value>1){value>>=1;++bucket;}return bucket<static_cast<int>(kTailBuckets)?bucket:static_cast<int>(kTailBuckets)-1;}
++template <std::size_t N>
++void TailWriteArray(std::ostream& out,const std::array<unsigned long long,N>& values){
++  out<<"[";for(std::size_t i=0;i<N;++i){if(i)out<<",";out<<values[i];}out<<"]";
++}
++// 理由字段只含字母、数字与下划线，仍按 JSON 规则转义，避免出现非法文档。
++void TailWriteString(std::ostream& out,const std::string& value){
++  out<<'"';
++  for(const char raw:value){
++    const unsigned char ch=static_cast<unsigned char>(raw);
++    if(ch=='"'||ch=='\\')out<<'\\'<<raw;
++    else if(ch<0x20)out<<"\\u00"<<std::hex<<(ch<16?"0":"")<<static_cast<int>(ch)<<std::dec;
++    else out<<raw;
++  }
++  out<<'"';
++}
++void TailProbeWriteJson(const char* path){
++  std::ofstream out(path,std::ios::binary|std::ios::trunc);
++  if(!out){std::fprintf(stderr,"TAILPROBE cannot open %s\n",path);std::abort();}
++  out<<"{\"calls\":[";
++  for(std::size_t i=0;i<g_tail_calls.size();++i){
++    const auto& c=g_tail_calls[i];
++    if(i)out<<",";
++    out<<"{\"sensor\":"<<c.sensor<<",\"stamp\":"<<c.stamp
++       <<",\"cache_fresh\":"<<c.cache_fresh<<",\"frames_used\":"<<c.frames_used<<",\"rotated\":"<<c.rotated
++       <<",\"linearize_calls\":"<<c.linearize_calls<<",\"linearize_ok\":"<<c.linearize_ok
++       <<",\"raycast_calls\":"<<c.raycast_calls<<",\"raycast_hits\":"<<c.raycast_hits
++       <<",\"obs_calls\":"<<c.obs_calls<<",\"obs_valid\":"<<c.obs_valid
++       <<",\"tri_tests\":"<<c.tri_tests<<",\"nodes\":"<<c.nodes<<",\"tri_tests_max\":"<<c.tri_tests_max
++       <<",\"depth_max\":"<<c.depth_max
++       <<",\"accepted\":"<<c.accepted<<",\"degenerate\":"<<c.degenerate<<",\"gated\":"<<c.gated<<",\"stale\":"<<c.stale
++       <<",\"inliers\":"<<c.inliers<<",\"fit_rank\":"<<c.fit_rank
++       <<",\"fit_translation_m\":"<<c.fit_translation_m<<",\"fit_yaw_rad\":"<<c.fit_yaw_rad
++       <<",\"broke_early\":"<<c.broke_early<<",\"step_norm_max\":"<<c.step_norm_max
++       <<",\"begin_ns\":"<<c.begin_ns<<",\"duration_ns\":"<<c.duration_ns
++       <<",\"reason\":";TailWriteString(out,c.reason);
++    out<<",\"recovery_gate\":";TailWriteString(out,c.recovery_gate);
++    out<<"}";
++  }
++  out<<"],\"raycast_total\":"<<g_ray_total<<",\"raycast_hit\":"<<g_ray_hit<<",\"raycast_calls\":"<<g_ray_calls;
++  out<<",\"tri_hist\":";TailWriteArray(out,g_tri_hist);
++  out<<",\"tri_hist_hit\":";TailWriteArray(out,g_tri_hist_hit);
++  out<<",\"tri_hist_miss\":";TailWriteArray(out,g_tri_hist_miss);
++  out<<",\"nodes_hist\":";TailWriteArray(out,g_nodes_hist);
++  out<<"}\n";
++  out.flush();
++  // 计数单次运行；写失败必须让本次运行非零退出，不能留下可被当成成功的空日志。
++  if(!out.good()){std::fprintf(stderr,"TAILPROBE write failed: %s\n",path);std::abort();}
++}
++struct TailProbeReport {
++  ~TailProbeReport(){const char* path=std::getenv("TAIL_PROBE_OUT");if(path&&*path)TailProbeWriteJson(path);}
++} g_tail_probe_report;
++}
++
+ /**
+  * @brief 校验估计器配置并从初始位姿、协方差开始工作。
+  * @param c 将被保存的估计器配置。
+@@ -154,13 +240,28 @@ bool Estimator::terrainObservation(const TofFrame& f,int cell,const Pose3& pose,
+   const Eigen::Vector3d off=r*m.translation_body_m;
+   const Eigen::Vector3d ray=r*body_ray, origin=Eigen::Vector3d(pose.x_m,pose.y_m,pose.z_m)+off;
+   // 2. 地图射线找最近面，先筛轴向深度差，再用面法向得到点到面残差。
+-  TerrainMap::Hit hit; if(!config_.terrain->raycast(origin,ray,d+config_.terrain_range_gate_m,hit)) return false;
++  if(g_tail_current)++g_tail_current->obs_calls;
++  companion::g_raycast_counters={};
++  TerrainMap::Hit hit; const bool ray_hit=config_.terrain->raycast(origin,ray,d+config_.terrain_range_gate_m,hit);
++  if(g_tail_current){
++    ++g_ray_calls;++g_ray_total;
++    const auto tris=companion::g_raycast_counters.tri_tests,nodes=companion::g_raycast_counters.nodes;
++    g_tri_hist[TailBucket(tris)]++;g_nodes_hist[TailBucket(nodes)]++;
++    auto& c=*g_tail_current;
++    ++c.raycast_calls;c.tri_tests+=static_cast<long long>(tris);c.nodes+=static_cast<long long>(nodes);
++    if(static_cast<long long>(tris)>c.tri_tests_max)c.tri_tests_max=static_cast<long long>(tris);
++    if(ray_hit){++g_ray_hit;++g_tri_hist_hit[TailBucket(tris)];++c.raycast_hits;if(hit.depth_m>c.depth_max)c.depth_max=hit.depth_m;}
++    else ++g_tri_hist_miss[TailBucket(tris)];
++  }
++  if(!ray_hit) return false;
+   if(std::abs(d-hit.depth_m)>config_.terrain_range_gate_m) return false;
+   const Eigen::Vector3d endpoint=origin+d*ray; o.residual=hit.normal.dot(endpoint-hit.point);
+   // 3. 航向绕世界 Z 轴旋转，端点导数为 (-lever_y,lever_x,0)，与法向点乘得到 yaw 列。
+   const Eigen::Vector3d lever=off+d*ray, yaw_derivative(-lever.y(),lever.x(),0.0);
+   o.jacobian<<hit.normal.x(),hit.normal.y(),hit.normal.dot(yaw_derivative); o.normal=hit.normal;
+-  return std::isfinite(o.residual) && std::abs(o.residual)<=config_.terrain_plane_gate_m && o.jacobian.allFinite();
++  const bool observed=std::isfinite(o.residual) && std::abs(o.residual)<=config_.terrain_plane_gate_m && o.jacobian.allFinite();
++  if(observed&&g_tail_current)++g_tail_current->obs_valid;
++  return observed;
+ }
+ void Estimator::update(const Eigen::MatrixXd&h,const Eigen::VectorXd&r,const Eigen::MatrixXd&rc){
+   if (h.cols()!=7 || h.rows()==0 || r.size()!=h.rows() || rc.rows()!=h.rows() || rc.cols()!=h.rows() ||
+@@ -202,6 +303,21 @@ std::optional<Eigen::Matrix3d> Estimator::attitudeDelta(uint64_t stamp) const {
+ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+   FusionReport report;
+   report.bounded_recovery_requested=bounded_recovery;
++  TailProbeCall probe;probe.sensor=frame.sensor_index;probe.stamp=frame.sim_time_us;
++  g_tail_current=&probe;
++  struct TailProbeGuard {
++    TailProbeCall& call;const FusionReport& result;std::chrono::steady_clock::time_point begin;
++    ~TailProbeGuard(){
++      call.begin_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(begin.time_since_epoch()).count();
++      call.duration_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count();
++      call.accepted=result.accepted?1:0;call.degenerate=result.degenerate?1:0;
++      call.gated=result.gated?1:0;call.stale=result.stale?1:0;
++      call.inliers=result.inliers;call.fit_rank=result.fit_rank;
++      call.fit_translation_m=result.fit_translation_m;call.fit_yaw_rad=result.fit_yaw_rad;
++      call.reason=result.reason;call.recovery_gate=result.recovery_gate;
++      g_tail_calls.push_back(call);g_tail_current=nullptr;
++    }
++  } probe_guard{probe,report,std::chrono::steady_clock::now()};
+   if(!bounded_recovery)terrain_recovery_since_us_=terrain_recovery_last_us_=0;
+   if(frame.sensor_index<0 || frame.sensor_index>=3 || !frame.sim_time_us ||
+      frame.sim_time_us<=last_tof_us_[frame.sensor_index]) {
+@@ -221,10 +337,13 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+   for(const auto& cached:tof_cache_){
+     if(cached.sensor_index<0||!fresh(cached.sim_time_us,config_.tof_timeout_us)||
+         cached.sim_time_us<=assimilated_tof_us_[cached.sensor_index])continue;
++    ++probe.cache_fresh;
+     const auto index=cached.sensor_index;
+     attitude_deltas[index]=attitudeDelta(cached.sim_time_us);
+     if(!attitude_deltas[index]){missing_attitude=true;continue;}
++    ++probe.frames_used;
+     exposure_ready=true;rotated[index]=!attitude_deltas[index]->isIdentity(0);
++    if(rotated[index])++probe.rotated;
+   }
+   // 1. 缓存三个方向的新鲜帧，以预测位姿为起点做最多五轮鲁棒点到线/点到面匹配。
+   const Pose3 prior=state_.pose;
+@@ -234,6 +353,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+   int count=0,rank=0;
+   double sum_squared=0;
+   const auto linearize=[&](Eigen::Vector3d& step) {
++    ++probe.linearize_calls;
+     info.setZero(); Eigen::Vector3d gradient=Eigen::Vector3d::Zero();
+     count=0;sum_squared=0; int independent_normals=0; Eigen::Vector3d first_normal=Eigen::Vector3d::Zero();
+     const auto current_rotation=rotation(working.roll_rad,working.pitch_rad,working.yaw_rad);
+@@ -281,6 +401,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+     }
+     if(!rank){report.degenerate=true;report.reason="structure_unobservable";return false;}
+     if(config_.terrain && independent_normals<2){report.degenerate=true;report.gated=true;report.reason="terrain_normals_not_independent";return false;}
++    ++probe.linearize_ok;
+     return true;
+   };
+   for(int iteration=0;iteration<5;++iteration) {
+@@ -289,7 +410,8 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+     report.inliers=count;report.innovation_norm=std::sqrt(sum_squared/count);
+     step*=std::min(1.0,0.2/std::max(step.norm(),1e-9));
+     working.x_m+=step.x();working.y_m+=step.y();working.yaw_rad=wrapAngle(working.yaw_rad+step.z());
+-    if(step.norm()<1e-5)break;
++    if(step.norm()>probe.step_norm_max)probe.step_norm_max=step.norm();
++    if(step.norm()<1e-5){probe.broke_early=1;break;}
+   }
+   // 3. 残差 RMS 和位姿信任域共同检查匹配可信度，避免错误表面关联引起大幅跳变。
+   Eigen::Vector3d shift(working.x_m-prior.x_m,working.y_m-prior.y_m,wrapAngle(working.yaw_rad-prior.yaw_rad));

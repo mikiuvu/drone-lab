@@ -1,0 +1,32 @@
+diff --git a/simulation/companion/src/terrain.cpp b/docs/research-20261025/results/tof-tail-20261025/sources/diag/terrain_tail.cpp
+index 244e5ef..258adcf 100644
+--- a/simulation/companion/src/terrain.cpp
++++ b/docs/research-20261025/results/tof-tail-20261025/sources/diag/terrain_tail.cpp
+@@ -11,8 +11,11 @@
+ #include <numeric>
+ #include <limits>
+ #include <stdexcept>
++#include "tail_probe.hpp"
+ 
+ namespace companion {
++// 单次 raycast 计数槽定义；诊断构建专用，不参与 raycast 判定。
++RaycastCounters g_raycast_counters;
+ namespace {
+ constexpr size_t kMaxTriangles = 1000000;
+ constexpr uint32_t kLeafTriangleLimit = 8;
+@@ -272,6 +275,7 @@ bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ra
+   while(pending) {
+     // 超过资源上限时保守失败，未遍历完的结果不能证明是最近可见表面。
+     if(++visits>kNodeVisitLimit)return false;
++    ++g_raycast_counters.nodes;
+     const auto visit=stack[--pending];
+     // 入栈时已验证包围盒；最近命中缩短后，只需比较缓存的进入深度。
+     if(visit.near>best)continue;
+@@ -289,6 +293,7 @@ bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ra
+       continue;
+     }
+     const uint32_t leaf_begin=n.first,leaf_count=static_cast<uint32_t>(n.second);
++    g_raycast_counters.tri_tests+=leaf_count;
+     for(uint32_t i=leaf_begin;i<leaf_begin+leaf_count;++i) {
+       const auto& t=triangles_[i];const Eigen::Vector3d v=t[0].cast<double>();
+       const Eigen::Vector3d e1=t[1].cast<double>()-v,e2=t[2].cast<double>()-v;

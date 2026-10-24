@@ -1,0 +1,298 @@
+diff --git a/simulation/research/board_localization_replay.cpp b/docs/research-20261025/results/tof-tail-20261025/sources/phase/board_localization_replay_phase.cpp
+index 474d35e..a664c18 100644
+--- a/simulation/research/board_localization_replay.cpp
++++ b/docs/research-20261025/results/tof-tail-20261025/sources/phase/board_localization_replay_phase.cpp
+@@ -557,6 +557,7 @@ int main(int argc, char **argv)
+     std::string measurements_in;
+     std::string measurements_out;
+     std::string loop_events_path;
++    std::string trace_path;
+     double start_s = 7.0;
+     double seconds = 24.0;
+     double evaluation_start_s = 3.0;
+@@ -564,6 +565,9 @@ int main(int argc, char **argv)
+     int seed = 2027;
+     int vehicles = 1;
+     bool paced = false;
++    // 三路 ToF 的采集相位：传感器 k 的曝光相对标称帧时刻错开 k*tof_phase_frac*T。
++    // 0 表示三路同拍（与生产回放一致），1/3 表示 0、T/3、2T/3。
++    double tof_phase_frac = 0.0;
+     for (int index = 1; index < argc; ++index)
+     {
+       const std::string key = argv[index];
+@@ -585,6 +589,10 @@ int main(int argc, char **argv)
+         measurements_out = value();
+       else if (key == "--loop-events")
+         loop_events_path = value();
++      else if (key == "--trace")
++        trace_path = value();
++      else if (key == "--tof-phase-frac")
++        tof_phase_frac = std::stod(value());
+       else if (key == "--start")
+         start_s = std::stod(value());
+       else if (key == "--seconds")
+@@ -616,9 +624,12 @@ int main(int argc, char **argv)
+           "usage: board_localization_replay --map PATH --trajectory PATH --output PATH "
+           "[--start 7] [--seconds 24] [--eval-start 3] [--tof-hz 15] [--seed 2027] "
+           "[--vehicles 1] [--paced 0] [--measurements PATH] [--emit-measurements PATH] "
+-          "[--loop-events PATH]");
++          "[--loop-events PATH] [--trace PATH] [--tof-phase-frac 0]");
+     if (!std::isfinite(start_s))
+       throw std::runtime_error("--start must be finite");
++    // 相位上限 0.5：曝光时刻随 (index, sensor) 字典序单调不减，交付顺序即曝光顺序。
++    if (!std::isfinite(tof_phase_frac) || tof_phase_frac < 0.0 || tof_phase_frac > 0.5)
++      throw std::runtime_error("--tof-phase-frac must be finite and in [0,0.5]");
+     if (!measurements_in.empty() && !measurements_out.empty())
+       throw std::runtime_error("--measurements and --emit-measurements cannot be combined");
+ 
+@@ -641,6 +652,7 @@ int main(int argc, char **argv)
+     const long long expected_tof_frames = [&]
+     {
+       const double period = 1.0 / tof_hz;
++      long long count = 0;
+       int index = 0;
+       for (int tick = 0; tick <= steps; ++tick)
+       {
+@@ -648,10 +660,14 @@ int main(int argc, char **argv)
+         {
+           if (start_s + static_cast<double>(index) * period > start_s + seconds + 1e-9)
+             break;
++          // 三路各自按曝光时刻判断是否落在窗口内，不从 index 直接乘传感器数。
++          for (int sensor = 0; sensor < kSensorCount; ++sensor)
++            if ((static_cast<double>(index) + sensor * tof_phase_frac) * period <= seconds + 1e-9)
++              ++count;
+           ++index;
+         }
+       }
+-      return static_cast<long long>(index) * static_cast<long long>(vehicles) * kSensorCount;
++      return count * static_cast<long long>(vehicles);
+     }();
+     std::vector<MeasurementRecord> measurements;
+     if (!measurements_in.empty())
+@@ -685,6 +701,12 @@ int main(int argc, char **argv)
+           throw std::runtime_error("measurements file carries more frames than this window needs");
+         measurements.push_back(FrameFromJson(json::parse(line), mounts));
+       }
++      // 头部未记录相位时按 0 处理；本轮使用非零相位时头部必须显式记录同一相位。
++      const double header_phase = header.contains("tof_phase_frac")
++                                      ? header.at("tof_phase_frac").get<double>()
++                                      : 0.0;
++      if (std::abs(header_phase - tof_phase_frac) > 1e-12)
++        throw std::runtime_error("measurements header phase does not match this run");
+       if (static_cast<long long>(measurements.size()) != expected_tof_frames)
+         throw std::runtime_error("measurements file frame count does not match this window");
+     }
+@@ -695,17 +717,28 @@ int main(int argc, char **argv)
+       measurements_file.open(measurements_out);
+       if (!measurements_file)
+         throw std::runtime_error("cannot open measurement output: " + measurements_out);
+-      measurements_file << json{{"kind", "board_measurements"},
+-                                {"schema", kMeasurementSchema},
+-                                {"vehicles", vehicles},
+-                                {"seed", seed},
+-                                {"tof_hz", tof_hz},
+-                                {"start_s", start_s},
+-                                {"seconds", seconds},
+-                                {"map_triangles", static_cast<long long>(map->triangleCount())},
+-                                {"profile", "nominal"}}
+-                               .dump()
+-                        << '\n';
++      json header{{"kind", "board_measurements"},
++                  {"schema", kMeasurementSchema},
++                  {"vehicles", vehicles},
++                  {"seed", seed},
++                  {"tof_hz", tof_hz},
++                  {"start_s", start_s},
++                  {"seconds", seconds},
++                  {"map_triangles", static_cast<long long>(map->triangleCount())},
++                  {"profile", "nominal"}};
++      // 只在三路错相时写出该字段，使相位为 0 的量测文件与生产逐字节一致。
++      if (tof_phase_frac != 0.0)
++        header["tof_phase_frac"] = tof_phase_frac;
++      measurements_file << header.dump() << '\n';
++    }
++
++    // 逐 tick 估计与每次融合的报告只写进 --trace 文件；两种构建使用同一份输出格式。
++    std::ofstream trace_file;
++    if (!trace_path.empty())
++    {
++      trace_file.open(trace_path);
++      if (!trace_file)
++        throw std::runtime_error("cannot open trace output: " + trace_path);
+     }
+ 
+     std::vector<std::unique_ptr<Estimator>> estimators;
+@@ -750,6 +783,8 @@ int main(int argc, char **argv)
+     const bool from_file = !measurements_in.empty();
+     const double tof_period = 1.0 / tof_hz;
+     int tof_index = 0;
++    // 当前待交付帧的传感器序号；三路交付完后回到 0 并推进 tof_index。
++    int tof_sensor = 0;
+ 
+     // 每 tick 的分布统计：估计器、传感器合成、ToF 融合、整 tick 计算与排程迟到分开记录。
+     std::vector<double> estimator_tick_s, sensor_tick_s, tof_fuse_s, tick_compute_s, schedule_lag_s;
+@@ -823,20 +858,35 @@ int main(int argc, char **argv)
+       }
+       tick_estimator_s += Since(estimator_begin);
+ 
+-      while (static_cast<double>(tof_index) * tof_period <= tick * kLoopStepS + 1e-9)
++      // 三路 ToF 各自按自己的曝光时刻到期：相位为 0 时三路同拍、逐条与生产一致；
++      // 相位非 0 时同一 index 的传感器分落在相邻 tick 上，按曝光时刻顺序交付。
++      while (tof_sensor < kSensorCount)
+       {
+-        const double tof_t = start_s + static_cast<double>(tof_index) * tof_period;
+-        if (tof_t > start_s + seconds + 1e-9)
++        const double exposure_offset =
++            static_cast<double>(tof_index) + tof_sensor * tof_phase_frac;
++        const double nominal_t = start_s + static_cast<double>(tof_index) * tof_period;
++        if (start_s + exposure_offset * tof_period > start_s + seconds + 1e-9)
++        {
++          tof_sensor = kSensorCount;
++          break;
++        }
++        if (exposure_offset * tof_period > tick * kLoopStepS + 1e-9)
+           break;
+-        const uint64_t tof_stamp = static_cast<uint64_t>(std::llround(tof_t * 1e6));
++        // 误差模型键用标称帧时刻：相位为 0 时与生产逐位相同，非 0 时同一
++        // (传感器, 帧序号) 在同步与错相之间共用同一随机实现。
++        const uint64_t frame_key_stamp = static_cast<uint64_t>(std::llround(nominal_t * 1e6));
+         for (int vehicle = 0; vehicle < vehicles; ++vehicle)
+         {
+-          const Eigen::Vector3d exposure_position = trajectory.Position(vehicle, tof_t);
++          const double exposure_t = start_s + exposure_offset * tof_period;
++          const Eigen::Vector3d exposure_position = trajectory.Position(vehicle, exposure_t);
+           const Eigen::Matrix3d rotation =
+-              Eigen::AngleAxisd(trajectory.Yaw(vehicle, tof_t), Eigen::Vector3d::UnitZ())
++              Eigen::AngleAxisd(trajectory.Yaw(vehicle, exposure_t), Eigen::Vector3d::UnitZ())
+                   .toRotationMatrix();
+           for (int sensor = 0; sensor < kSensorCount; ++sensor)
+           {
++            if (sensor != tof_sensor)
++              continue;
++            const uint64_t tof_stamp = static_cast<uint64_t>(std::llround(exposure_t * 1e6));
+             MeasurementRecord record;
+             record.tof_index = tof_index;
+             record.vehicle = vehicle;
+@@ -863,7 +913,7 @@ int main(int argc, char **argv)
+               const drone_sim::research::TofFrameError frame_error =
+                   drone_sim::research::MakeTofFrameError(profile, static_cast<uint64_t>(seed),
+                                                          vehicle, sensor,
+-                                                         static_cast<int64_t>(tof_stamp));
++                                                         static_cast<int64_t>(frame_key_stamp));
+               // 射线求交与噪声施加属于传感器侧开销；fuseTof 才计入估计器耗时。
+               const auto frame_begin = std::chrono::steady_clock::now();
+               for (int cell = 0; cell < kTofCells; ++cell)
+@@ -901,14 +951,42 @@ int main(int argc, char **argv)
+             AddFrameToFingerprint(tof_fingerprint, record);
+             AddFrameToFingerprint(input_fingerprint, record);
+             const auto fuse_begin = std::chrono::steady_clock::now();
+-            if (estimators[vehicle]->fuseTof(record.frame).accepted)
++            const FusionReport fusion = estimators[vehicle]->fuseTof(record.frame);
++            if (fusion.accepted)
+               ++tof_accepted;
++            if (trace_file.is_open())
++              trace_file << json{{"kind", "tof"},
++                                 {"tick", tick},
++                                 {"i", tof_index},
++                                 {"v", vehicle},
++                                 {"s", sensor},
++                                 {"t_us", static_cast<long long>(record.frame.sim_time_us)},
++                                 {"accepted", fusion.accepted},
++                                 {"stale", fusion.stale},
++                                 {"gated", fusion.gated},
++                                 {"degenerate", fusion.degenerate},
++                                 {"inliers", fusion.inliers},
++                                 {"innovation_norm", fusion.innovation_norm},
++                                 {"fit_rank", fusion.fit_rank},
++                                 {"fit_translation_m", fusion.fit_translation_m},
++                                 {"fit_yaw_rad", fusion.fit_yaw_rad},
++                                 {"bounded_recovery_requested", fusion.bounded_recovery_requested},
++                                 {"recovery_gate", fusion.recovery_gate},
++                                 {"reason", fusion.reason}}
++                                .dump()
++                         << '\n';
+             const double fuse_s = Since(fuse_begin);
+             tick_estimator_s += fuse_s;
+             tick_tof_fuse_s += fuse_s;
+           }
+         }
+-        ++tof_index;
++        // 交付完本 index 的三路后推进到下一帧；相位非 0 时同一 index 会跨多个 tick。
++        ++tof_sensor;
++        if (tof_sensor == kSensorCount)
++        {
++          tof_sensor = 0;
++          ++tof_index;
++        }
+       }
+ 
+       const auto compute_end = std::chrono::steady_clock::now();
+@@ -921,6 +999,48 @@ int main(int argc, char **argv)
+       estimator_s += tick_estimator_s;
+       sensor_s += tick_sensor_s;
+ 
++      if (trace_file.is_open())
++      {
++        for (int vehicle = 0; vehicle < vehicles; ++vehicle)
++        {
++          const Estimate estimate = estimators[vehicle]->estimate();
++          trace_file << json{{"kind", "tick"},
++                             {"tick", tick},
++                             {"t_us", static_cast<long long>(stamp)},
++                             {"v", vehicle},
++                             {"pose", {estimate.pose.x_m, estimate.pose.y_m, estimate.pose.z_m,
++                                       estimate.pose.roll_rad, estimate.pose.pitch_rad,
++                                       estimate.pose.yaw_rad}},
++                             {"vel", {estimate.velocity_enu_mps.x(), estimate.velocity_enu_mps.y(),
++                                      estimate.velocity_enu_mps.z()}},
++                             {"cov", std::vector<double>(estimate.covariance.data(),
++                                                         estimate.covariance.data() + 49)},
++                             {"imu_yaw", imu[vehicle].yaw_enu_rad},
++                             {"imu_acc", {imu[vehicle].acceleration_enu_mps2.x(),
++                                          imu[vehicle].acceleration_enu_mps2.y(),
++                                          imu[vehicle].acceleration_enu_mps2.z()}},
++                             {"height_z", height[vehicle].z_world_m},
++                             {"initialized", estimate.initialized},
++                             {"xy_valid", estimate.xy_valid},
++                             {"xy_structural_valid", estimate.xy_structural_valid},
++                             {"xy_peer_valid", estimate.xy_peer_valid},
++                             {"spawn_prior_valid", estimate.spawn_prior_valid},
++                             {"z_valid", estimate.z_valid},
++                             {"height_assisted", estimate.height_assisted},
++                             {"flow_valid", estimate.flow_valid},
++                             {"stale_input", estimate.stale_input},
++                             {"degenerate_geometry", estimate.degenerate_geometry},
++                             {"mode", estimate.localization_mode},
++                             {"confidence", estimate.position_confidence},
++                             {"xy_uncertainty_m", estimate.xy_uncertainty_m},
++                             {"reference_origin", estimate.reference_origin},
++                             {"reference_seq", estimate.reference_seq},
++                             {"reference_time_us", static_cast<long long>(estimate.reference_time_us)}}
++                        .dump()
++                     << '\n';
++        }
++      }
++
+       if (t_s + 1e-9 < evaluation_start_s)
+         continue;
+       for (int vehicle = 0; vehicle < vehicles; ++vehicle)
+@@ -1010,7 +1130,8 @@ int main(int argc, char **argv)
+ 
+     json output;
+     output["schema"] = kOutputSchema;
+-    output["generator"] = "simulation/research/board_localization_replay.cpp";
++    // 结果标识指向本实验克隆本身，避免把带相位选项的驱动标成未改动的生产路径。
++    output["generator"] = "work/tof-tail-20261025/phase/board_localization_replay_phase.cpp";
+     output["input_model"] = {{"fusion", "ToF + IMU + 高度辅助，无光流、无 UWB"},
+                              {"profile", "nominal"},
+                              {"noise_draw_order", kNoiseDrawOrder},
+@@ -1054,6 +1175,9 @@ int main(int argc, char **argv)
+                       {"sensor_generation_hz", tof_frames / sensor_s},
+                       {"estimator_s", estimator_s},
+                       {"estimator_ticks_per_second", (steps + 1) / estimator_s}};
++    // 相位非 0 时在结果里标出，保持相位为 0 的结果与生产逐字段一致。
++    if (tof_phase_frac != 0.0)
++      output["loop"]["tof_phase_frac"] = tof_phase_frac;
+     output["timing"] = timing;
+     output["memory"] = {{"rss_after_map_load_kib", rss_after_load},
+                         {"peak_rss_after_map_load_kib", peak_after_load},

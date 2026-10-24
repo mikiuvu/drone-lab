@@ -1,0 +1,4 @@
+records=1454 kinds={'tof': 453, 'tick': 1001} cov_lengths=[49]
+missing_required=0 core_differing=0
+records=1454 kinds={'tof': 453, 'tick': 1001} cov_lengths=[49]
+missing_required=0 core_differing=0

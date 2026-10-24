@@ -1,0 +1,92 @@
+== 控制输出（主机，SAH map，--paced 1，file 量测）==
+map                      : build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap
+map triangles            : 728933
+tof.frames               : 453
+tof.fused_accepted       : 271
+tof.cells / cells_valid  : 28992 / 7907
+tof_fingerprint          : df613bc18183bcbf
+input_fingerprint (host) : de64c59c27a8162a
+xy_rmse_m / max_xy_error : 0.0369268057652118 / 0.137255456091295
+samples                  : 1001
+
+== 核对（对已归档 SAH 工作量）==
+probe records            : 453
+distinct stamps          : 151
+global raycast_total     : 50299
+global raycast_hit       : 49724
+sum per-call raycasts    : 50299
+sum per-call tri_tests   : 957356
+sum per-call nodes       : 2081324
+sum linearize_calls      : 1852
+sum frames_used          : 689
+
+== 每次 fuseTof 调用 ==
+frames_used 直方图:
+  frames_used=1 : 271 calls, raycasts=17458
+  frames_used=2 : 128 calls, raycasts=20060
+  frames_used=3 : 54 calls, raycasts=12781
+linearize_calls 直方图:
+  linearize_calls=1 : 40 calls, raycasts=690
+  linearize_calls=2 : 16 calls, raycasts=478
+  linearize_calls=3 : 67 calls, raycasts=4041
+  linearize_calls=4 : 71 calls, raycasts=6080
+  linearize_calls=5 : 259 calls, raycasts=39010
+frames_used x linearize_calls 交叉表:
+  1 x 1   ->  36 calls, raycasts=567
+  1 x 2   ->  16 calls, raycasts=478
+  1 x 3   ->  50 calls, raycasts=2304
+  1 x 4   ->  50 calls, raycasts=3124
+  1 x 5   -> 119 calls, raycasts=10985
+  2 x 1   ->   4 calls, raycasts=123
+  2 x 3   ->  12 calls, raycasts=1089
+  2 x 4   ->  18 calls, raycasts=2408
+  2 x 5   ->  94 calls, raycasts=16440
+  3 x 3   ->   5 calls, raycasts=648
+  3 x 4   ->   3 calls, raycasts=548
+  3 x 5   ->  46 calls, raycasts=11585
+raycasts/call: min=9 p50=85 p90=235 p99=305 max=375
+sum(frames_used*linearize_calls) = 2948; raycasts per (frame x linearize) = 17.062
+
+== 结果分布 ==
+  terrain_point_to_plane_rank_3_cumulative_3           156
+  terrain_update_trust_region                          127
+  terrain_point_to_plane_rank_2_cumulative_3           101
+  terrain_normals_not_independent                      55
+  terrain_point_to_plane_rank_1_cumulative_3           14
+accepted=271 gated=182
+
+== 每 tick（同一 stamp 的三次调用）==
+ticks with ToF: 151
+raycasts/tick: min=138 p50=311 p90=502 max=775
+最重 8 个 tick:
+  stamp=16333333 rc=775 tri=18464 probe_ns=679098  s0:fu1/lin5/rc140/GATE s1:fu2/lin5/rc260/GATE s2:fu3/lin5/rc375/ACC
+  stamp=8333333 rc=670 tri=10322 probe_ns=528883  s0:fu2/lin5/rc170/GATE s1:fu3/lin5/rc250/GATE s2:fu3/lin5/rc250/ACC
+  stamp=7066667 rc=660 tri=13763 probe_ns=642790  s0:fu1/lin5/rc120/GATE s1:fu2/lin5/rc220/GATE s2:fu3/lin5/rc320/GATE
+  stamp=15933333 rc=660 tri=11900 probe_ns=477267  s0:fu2/lin5/rc170/GATE s1:fu3/lin5/rc245/GATE s2:fu3/lin5/rc245/ACC
+  stamp=8533333 rc=660 tri=9740 probe_ns=508343  s0:fu2/lin5/rc170/GATE s1:fu3/lin5/rc240/GATE s2:fu3/lin5/rc250/GATE
+  stamp=9533333 rc=601 tri=15983 probe_ns=484051  s0:fu2/lin1/rc31/GATE s1:fu3/lin5/rc285/GATE s2:fu3/lin5/rc285/ACC
+  stamp=7000000 rc=584 tri=10775 probe_ns=945762  s0:fu1/lin1/rc24/GATE s1:fu2/lin5/rc230/GATE s2:fu3/lin5/rc330/ACC
+  stamp=16933333 rc=575 tri=9747 probe_ns=457156  s0:fu1/lin5/rc180/ACC s1:fu1/lin5/rc120/GATE s2:fu2/lin5/rc275/ACC
+
+== 单条射线的工作量分布 ==
+tri_tests 直方图（桶 b 表示 [2^b,2^(b+1))）:
+  2^0  : 136
+  2^1  : 445
+  2^2  : 8173
+  2^3  : 20415
+  2^4  : 14652
+  2^5  : 4958
+  2^6  : 1244
+  2^7  : 261
+  2^8  : 15
+nodes 直方图:
+  2^3  : 36
+  2^4  : 12741
+  2^5  : 34136
+  2^6  : 3087
+  2^7  : 298
+  2^8  : 1
+
+== 归因相关（带探针 duration_ns，仅归因）==
+per-tick pearson(raycasts, probe_ns) = 0.8263
+反事实上界：若每次调用只扫 1 帧，raycasts 约 33070（实际 50299），即多帧批处理约 34.3%

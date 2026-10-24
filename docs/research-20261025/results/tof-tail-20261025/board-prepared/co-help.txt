@@ -1,0 +1,81 @@
+usage: run_board_coexistence_phase.py [-h] [--host HOST]
+                                      [--known-hosts KNOWN_HOSTS]
+                                      --localization-binary
+                                      LOCALIZATION_BINARY --npu-runner
+                                      NPU_RUNNER --map MAP --trajectory
+                                      TRAJECTORY --measurements MEASUREMENTS
+                                      --model MODEL --timing-frame
+                                      TIMING_FRAME --output OUTPUT
+                                      [--image-width IMAGE_WIDTH]
+                                      [--image-height IMAGE_HEIGHT]
+                                      [--my-color MY_COLOR]
+                                      [--input-write INPUT_WRITE]
+                                      [--iters ITERS] [--warmup WARMUP]
+                                      [--start START] [--seconds SECONDS]
+                                      [--eval-start EVAL_START]
+                                      [--tof-hz TOF_HZ] [--seed SEED]
+                                      [--vehicles VEHICLES] [--paced PACED]
+                                      [--tof-phase-frac TOF_PHASE_FRAC]
+                                      [--sample-interval SAMPLE_INTERVAL]
+                                      [--ready-timeout READY_TIMEOUT]
+                                      [--co-timeout CO_TIMEOUT]
+                                      [--password-env PASSWORD_ENV]
+
+板端定位与 NPU 前向同板并发可用性测试。 流程：先用同一套最终二进制与同一份预生成 ToF file 输入分别跑定位、NPU 单独基线，再让两者在同一
+块板上重叠运行。定位进程先起，脚本轮询它的事件文件，读到主循环起点的 begin 事件后启动 NPU； 随后按两个报告里的 CLOCK_MONOTONIC
+绝对纳秒判定 NPU 稳态窗口是否严格包含在定位主循环窗口内。 并发期间每 0.5 s
+采样两进程与整机资源，结束依据是两份返回码文件，超时按总截止时间清理自身进程。 用法（单行，可直接复制）： python work/tof-
+tail-20261025/phase/board/run_board_coexistence_phase.py --localization-binary
+work/tof-tail-20261025/phase/board/build-riscv64/phase_replay_riscv --npu-
+runner build/npu-uint8-board-20261024/npu_forward_runner --map build/tof-bvh-
+sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap --trajectory
+simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl
+--measurements work/tof-tail-20261025/phase/measurements/sync-s2027.jsonl
+--tof-phase-frac 0 --model build/npu-normalization-
+isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel --timing-
+frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --seconds 9.99 --start 7
+--eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 1 --iters 40
+--warmup 5 --my-color 2 --image-width 640 --image-height 480 --input-write
+direct --output work/tof-tail-20261025/phase/board/runs/sync-A1 相位对照：同一份 phase
+二进制配合 `--tof-phase-frac 0` 与 `--tof-phase-frac 0.3333333333333333`，
+分别读入同步与错相量测文件；默认窗口为 `--seconds 9.99`（1000 tick、每路 150 帧共 450 帧）。 `--tof-phase-
+frac` 只作用于定位命令，NPU 前向不受影响。 上传后逐个核对远端与本地 SHA-256；结果、事件、stdout
+与返回码文件逐字节取回并核对两侧哈希， 缺失或取回失败都记入 manifest，不静默吞掉。单个进程失败、主报告缺失、窗口不包含或 solo/并发
+结果不一致时脚本以非零状态退出，并保留全部原始证据。 需要目标板可达、known_hosts 已记录其主机键，并可通过
+NANO_SSH_PASSWORD（默认 root）登录。 输出目录必须为空：已有 manifest.json
+或本次任一产物时直接拒绝，避免把上一轮结果当成本轮证据。
+
+options:
+  -h, --help            show this help message and exit
+  --host HOST
+  --known-hosts KNOWN_HOSTS
+  --localization-binary LOCALIZATION_BINARY
+  --npu-runner NPU_RUNNER
+  --map MAP
+  --trajectory TRAJECTORY
+  --measurements MEASUREMENTS
+                        H 的 file 模式 ToF 量测文件
+  --model MODEL
+  --timing-frame TIMING_FRAME
+  --output OUTPUT
+  --image-width IMAGE_WIDTH
+  --image-height IMAGE_HEIGHT
+  --my-color MY_COLOR
+  --input-write INPUT_WRITE
+                        固定 direct，与量化输入模型对齐
+  --iters ITERS
+  --warmup WARMUP
+  --start START
+  --seconds SECONDS
+  --eval-start EVAL_START
+  --tof-hz TOF_HZ
+  --seed SEED
+  --vehicles VEHICLES
+  --paced PACED
+  --tof-phase-frac TOF_PHASE_FRAC
+                        三路 ToF 采集相位：传感器 k 的曝光相对标称帧时刻错开 k*F*T。
+  --sample-interval SAMPLE_INTERVAL
+  --ready-timeout READY_TIMEOUT
+  --co-timeout CO_TIMEOUT
+                        并发阶段总截止时间；超时即清理本次启动的进程并以非零状态退出
+  --password-env PASSWORD_ENV
