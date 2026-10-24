@@ -63,3 +63,4 @@ Robomaster codedronedownloadssitl-git*/
 !/build/research-*/
 /build/research-*/*
 !/build/research-*/localization-transit.json
+/work/
