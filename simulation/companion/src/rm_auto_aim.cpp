@@ -37,6 +37,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <vector>
 
 namespace companion {
@@ -138,18 +139,77 @@ double pairScore(const std::vector<Light>& lights, size_t i, size_t j, bool trap
   return average * ratio * std::cos(angle);
 }
 
-RmArmorDetection solvePair(const Light& left, const Light& right,
-                          const CameraConfig& camera, double height, double bottom) {
+constexpr double kMaxReprojectionErrorPx = 3.0;
+// 对象点平面容差，m。
+constexpr double kObjectPlaneToleranceM = 1e-9;
+
+// 四点按给定顺序构成凸、非退化、非共线、非自交的简单四边形；凸性门限取坐标尺度平方的 1e-9。
+bool convexQuadrilateral(const std::array<Eigen::Vector2d, 4>& points) {
+  double scale = 0.0;
+  for (int i = 0; i < 4; ++i) {
+    scale = std::max(scale, (points[(i + 1) % 4] - points[i]).norm());
+  }
+  const double tolerance = 1e-9 * scale * scale;
+  bool positive = false;
+  for (int i = 0; i < 4; ++i) {
+    const Eigen::Vector2d first = points[(i + 1) % 4] - points[i];
+    const Eigen::Vector2d second = points[(i + 2) % 4] - points[(i + 1) % 4];
+    const double turn = first.x() * second.y() - first.y() * second.x();
+    if (!std::isfinite(turn) || std::abs(turn) <= tolerance) return false;
+    if (i == 0) {
+      positive = turn > 0.0;
+    } else if ((turn > 0.0) != positive) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// 内参有限且焦距为正，畸变系数有限。
+bool validCornerPnpConfig(const RmCornerPnpConfig& config) {
+  const CameraConfig& camera = config.camera;
+  if (!std::isfinite(camera.fx_px) || !std::isfinite(camera.fy_px) ||
+      !std::isfinite(camera.cx_px) || !std::isfinite(camera.cy_px) ||
+      !(camera.fx_px > 0.0) || !(camera.fy_px > 0.0)) {
+    return false;
+  }
+  for (double coefficient : config.distortion) {
+    if (!std::isfinite(coefficient)) return false;
+  }
+  return true;
+}
+
+// 对象点有限、位于 z=0 平面且构成凸非退化四边形；默认全零几何在此被拒绝。
+bool validCornerPnpObjectPoints(const std::array<Eigen::Vector3d, 4>& points) {
+  std::array<Eigen::Vector2d, 4> planar;
+  for (size_t i = 0; i < 4; ++i) {
+    if (!points[i].allFinite() || std::abs(points[i].z()) > kObjectPlaneToleranceM) return false;
+    planar[i] = points[i].head<2>();
+  }
+  return convexQuadrilateral(planar);
+}
+
+// 像素有限且按给定顺序构成凸非退化、非自交四边形。
+bool validCornerPnpPixels(const std::array<Eigen::Vector2d, 4>& pixels) {
+  for (const auto& pixel : pixels) {
+    if (!pixel.allFinite()) return false;
+  }
+  return convexQuadrilateral(pixels);
+}
+
+// IPPE 双解筛选：保留全部对象点正深度且重投影 RMS 最小的解。
+RmArmorDetection solveIppeMinimumRms(const std::array<Eigen::Vector3d, 4>& object_points_m,
+                                     const std::array<Eigen::Vector2d, 4>& pixels_px,
+                                     const cv::Matx33d& intrinsics, cv::InputArray distortion) {
   RmArmorDetection result;
-  const std::vector<cv::Point2d> pixels{left.bottom, left.top, right.top, right.bottom};
-  const double w = camera.strip_center_separation_m * 0.5, h = height * 0.5;
-  // 局部板坐标 x 向右、y 向下；原点在板中心，z=0 为板平面。
-  const double lower=bottom>0?bottom*.5:w;
-  const std::vector<cv::Point3d> model{{-lower, h, 0}, {-w, -h, 0}, {w, -h, 0}, {lower, h, 0}};
-  const cv::Matx33d intrinsics(camera.fx_px, 0, camera.cx_px, 0, camera.fy_px,
-                             camera.cy_px, 0, 0, 1);
+  std::vector<cv::Point3d> model;
+  std::vector<cv::Point2d> pixels;
+  for (size_t k = 0; k < 4; ++k) {
+    model.emplace_back(object_points_m[k].x(), object_points_m[k].y(), object_points_m[k].z());
+    pixels.emplace_back(pixels_px[k].x(), pixels_px[k].y());
+  }
   std::vector<cv::Mat> rotations, translations;
-  cv::solvePnPGeneric(model, pixels, intrinsics, cv::noArray(), rotations, translations,
+  cv::solvePnPGeneric(model, pixels, intrinsics, distortion, rotations, translations,
                       false, cv::SOLVEPNP_IPPE);
   for (size_t i = 0; i < translations.size(); ++i) {
     if (!cv::checkRange(translations[i]) || !cv::checkRange(rotations[i])) continue;
@@ -163,7 +223,7 @@ RmArmorDetection solvePair(const Light& left, const Light& right,
     }
     if (!in_front) continue;
     std::vector<cv::Point2d> projected;
-    cv::projectPoints(model, rotations[i], translations[i], intrinsics, cv::noArray(), projected);
+    cv::projectPoints(model, rotations[i], translations[i], intrinsics, distortion, projected);
     double squared_error = 0.0;
     for (size_t k = 0; k < pixels.size(); ++k) {
       const auto difference = projected[k] - pixels[k];
@@ -178,8 +238,25 @@ RmArmorDetection solvePair(const Light& left, const Light& right,
     }
   }
   result.valid = result.position_camera_m.allFinite() && result.position_camera_m.z() > 0 &&
-                 result.reprojection_error_px <= 3.0;
+                 result.reprojection_error_px <= kMaxReprojectionErrorPx;
   return result;
+}
+
+RmArmorDetection solvePair(const Light& left, const Light& right,
+                          const CameraConfig& camera, double height, double bottom) {
+  const double w = camera.strip_center_separation_m * 0.5, h = height * 0.5;
+  // 局部板坐标 x 向右、y 向下；原点在板中心，z=0 为板平面。
+  const double lower=bottom>0?bottom*.5:w;
+  const std::array<Eigen::Vector3d, 4> model{Eigen::Vector3d(-lower, h, 0),
+                                            Eigen::Vector3d(-w, -h, 0),
+                                            Eigen::Vector3d(w, -h, 0),
+                                            Eigen::Vector3d(lower, h, 0)};
+  const std::array<Eigen::Vector2d, 4> pixels{
+      Eigen::Vector2d(left.bottom.x, left.bottom.y), Eigen::Vector2d(left.top.x, left.top.y),
+      Eigen::Vector2d(right.top.x, right.top.y), Eigen::Vector2d(right.bottom.x, right.bottom.y)};
+  const cv::Matx33d intrinsics(camera.fx_px, 0, camera.cx_px, 0, camera.fy_px,
+                             camera.cy_px, 0, 0, 1);
+  return solveIppeMinimumRms(model, pixels, intrinsics, cv::noArray());
 }
 
 }  // namespace
@@ -215,6 +292,27 @@ RmArmorDetection detectRmArmor(const PpmImage& image,const CameraConfig& camera,
     }
   }
   return result;
+}
+
+RmArmorDetection solveRmArmorCorners(const std::array<Eigen::Vector2d, 4>& pixels_px,
+                                     const RmCornerPnpConfig& config) {
+  if (!validCornerPnpConfig(config) || !validCornerPnpObjectPoints(config.object_points_m) ||
+      !validCornerPnpPixels(pixels_px)) {
+    return {};
+  }
+  try {
+    const cv::Matx33d intrinsics(config.camera.fx_px, 0, config.camera.cx_px, 0, config.camera.fy_px,
+                                 config.camera.cy_px, 0, 0, 1);
+    const cv::Matx<double, 1, 5> distortion(config.distortion[0], config.distortion[1],
+                                            config.distortion[2], config.distortion[3],
+                                            config.distortion[4]);
+    return solveIppeMinimumRms(config.object_points_m, pixels_px, intrinsics, distortion);
+  } catch (const cv::Exception&) {
+    // 退化几何触发 OpenCV 断言时在入口内收敛为无效结果，不向调用方传播。
+    return {};
+  } catch (const std::exception&) {
+    return {};
+  }
 }
 
 }  // namespace companion
