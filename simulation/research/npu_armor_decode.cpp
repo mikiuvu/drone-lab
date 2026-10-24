@@ -1,0 +1,349 @@
+/**
+ * @file npu_armor_decode.cpp
+ * @brief npu_armor_decode.hpp 的实现：letterbox 预处理与 v8-21 输出解码。
+ */
+#include "npu_armor_decode.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+namespace drone_sim::research {
+
+const std::array<const char *, kArmorClassCount> kArmorClassNames{
+    "哨兵", "英雄", "工程", "3号步兵", "4号步兵", "5号步兵", "前哨站",
+    "基地（底部）", "基地（顶部）"};
+
+const std::array<const char *, kArmorColorCount> kArmorColorNames{
+    "蓝色", "红色", "白色", "紫色"};
+
+namespace {
+
+// 双线性采样；源坐标越界时钳制到边缘像素。
+void sampleBilinear(const ArmorImage &image, double x, double y, uint8_t *rgb) {
+  const int max_x = image.width - 1;
+  const int max_y = image.height - 1;
+  const double clamped_x = std::min(std::max(x, 0.0), static_cast<double>(max_x));
+  const double clamped_y = std::min(std::max(y, 0.0), static_cast<double>(max_y));
+  const int x0 = static_cast<int>(std::floor(clamped_x));
+  const int y0 = static_cast<int>(std::floor(clamped_y));
+  const int x1 = std::min(x0 + 1, max_x);
+  const int y1 = std::min(y0 + 1, max_y);
+  const double fx = clamped_x - x0;
+  const double fy = clamped_y - y0;
+  const double weights[4] = {(1.0 - fx) * (1.0 - fy), fx * (1.0 - fy),
+                             (1.0 - fx) * fy, fx * fy};
+  const size_t offsets[4] = {
+      (static_cast<size_t>(y0) * image.width + x0) * 3,
+      (static_cast<size_t>(y0) * image.width + x1) * 3,
+      (static_cast<size_t>(y1) * image.width + x0) * 3,
+      (static_cast<size_t>(y1) * image.width + x1) * 3};
+  for (int channel = 0; channel < 3; ++channel) {
+    double value = 0.0;
+    for (int corner = 0; corner < 4; ++corner)
+      value += weights[corner] * image.rgb[offsets[corner] + channel];
+    rgb[channel] = static_cast<uint8_t>(std::lround(std::min(std::max(value, 0.0), 255.0)));
+  }
+}
+
+// 生成 letterbox 后的行主序 RGB 缓冲，尺寸 input_width*input_height*3。
+bool renderLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
+                        std::vector<uint8_t> *rgb) {
+  if (image.rgb == nullptr || !box.valid)
+    return false;
+  const int width = box.input_width;
+  const int height = box.input_height;
+  rgb->assign(static_cast<size_t>(width) * height * 3, kArmorLetterboxFill);
+
+  const double scale_x = static_cast<double>(image.width) / box.resized_width;
+  const double scale_y = static_cast<double>(image.height) / box.resized_height;
+  for (int y = 0; y < box.resized_height; ++y) {
+    for (int x = 0; x < box.resized_width; ++x) {
+      const double source_x = (x + 0.5) * scale_x - 0.5;
+      const double source_y = (y + 0.5) * scale_y - 0.5;
+      const int target_x = x + box.pad_x;
+      const int target_y = y + box.pad_y;
+      sampleBilinear(image, source_x, source_y,
+                     &(*rgb)[(static_cast<size_t>(target_y) * width + target_x) * 3]);
+    }
+  }
+  return true;
+}
+
+// 以整数矩形计算交并比，供 NMS 使用。
+double armorIoU(const ArmorDetection &lhs, const ArmorDetection &rhs) {
+  const double left = std::max(lhs.left, rhs.left);
+  const double top = std::max(lhs.top, rhs.top);
+  const double right = std::min(lhs.left + lhs.width, rhs.left + rhs.width);
+  const double bottom = std::min(lhs.top + lhs.height, rhs.top + rhs.height);
+  const double intersection_width = right - left;
+  const double intersection_height = bottom - top;
+  if (intersection_width <= 0.0 || intersection_height <= 0.0)
+    return 0.0;
+  const double intersection = intersection_width * intersection_height;
+  const double area = static_cast<double>(lhs.width) * lhs.height;
+  const double other_area = static_cast<double>(rhs.width) * rhs.height;
+  const double total = area + other_area - intersection;
+  if (total <= 0.0)
+    return 0.0;
+  return intersection / total;
+}
+
+// 贪心 IoU 非极大值抑制：按分数降序，交并比严格大于阈值时抑制。
+std::vector<int> armorNms(const std::vector<ArmorDetection> &detections,
+                          float nms_threshold) {
+  std::vector<int> order(detections.size());
+  for (size_t i = 0; i < order.size(); ++i)
+    order[i] = static_cast<int>(i);
+  std::stable_sort(order.begin(), order.end(), [&detections](int lhs, int rhs) {
+    return detections[lhs].score > detections[rhs].score;
+  });
+  std::vector<char> suppressed(detections.size(), 0);
+  std::vector<int> keep;
+  for (size_t i = 0; i < order.size(); ++i) {
+    const int index = order[i];
+    if (suppressed[index])
+      continue;
+    keep.push_back(index);
+    for (size_t j = i + 1; j < order.size(); ++j) {
+      const int other = order[j];
+      if (suppressed[other])
+        continue;
+      if (armorIoU(detections[index], detections[other]) >
+          static_cast<double>(nms_threshold))
+        suppressed[other] = 1;
+    }
+  }
+  return keep;
+}
+
+}  // namespace
+
+void ArmorLetterbox::toOriginal(float x, float y, float *out_x, float *out_y) const {
+  if (out_x != nullptr)
+    *out_x = (x - static_cast<float>(pad_x)) / scale;
+  if (out_y != nullptr)
+    *out_y = (y - static_cast<float>(pad_y)) / scale;
+}
+
+ArmorLetterbox armorLetterbox(const ArmorImage &image, int input_width, int input_height) {
+  ArmorLetterbox box;
+  box.origin_width = image.width;
+  box.origin_height = image.height;
+  box.input_width = input_width;
+  box.input_height = input_height;
+  if (image.rgb == nullptr || image.width <= 0 || image.height <= 0 ||
+      input_width <= 0 || input_height <= 0)
+    return box;
+
+  const float scale = std::min(static_cast<float>(input_height) / image.height,
+                               static_cast<float>(input_width) / image.width);
+  const int resized_width =
+      std::min(input_width, static_cast<int>(std::round(image.width * scale)));
+  const int resized_height =
+      std::min(input_height, static_cast<int>(std::round(image.height * scale)));
+  if (resized_width == 0 || resized_height == 0)
+    return box;
+
+  box.scale = scale;
+  box.resized_width = resized_width;
+  box.resized_height = resized_height;
+  box.pad_x = std::max(0, (input_width - resized_width) / 2);
+  box.pad_y = std::max(0, (input_height - resized_height) / 2);
+  box.valid = true;
+  return box;
+}
+
+bool writeArmorInputRgbU8(const ArmorImage &image, const ArmorLetterbox &box,
+                          std::vector<uint8_t> *out) {
+  if (out == nullptr)
+    return false;
+  std::vector<uint8_t> interleaved;
+  if (!renderLetterboxRgb(image, box, &interleaved))
+    return false;
+  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
+  out->assign(plane * 3, 0);
+  for (size_t i = 0; i < plane; ++i)
+    for (int channel = 0; channel < 3; ++channel)
+      (*out)[static_cast<size_t>(channel) * plane + i] = interleaved[i * 3 + channel];
+  return true;
+}
+
+bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
+                             std::vector<float> *out) {
+  if (out == nullptr)
+    return false;
+  std::vector<uint8_t> interleaved;
+  if (!renderLetterboxRgb(image, box, &interleaved))
+    return false;
+  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
+  out->assign(plane * 3, 0.0f);
+  for (size_t i = 0; i < plane; ++i)
+    for (int channel = 0; channel < 3; ++channel)
+      (*out)[static_cast<size_t>(channel) * plane + i] =
+          static_cast<float>(interleaved[i * 3 + channel]) / 255.0f;
+  return true;
+}
+
+float armorCandidateConfidence(const float *tensor, int candidates, int candidate_index,
+                               int *class_id) {
+  if (tensor == nullptr || candidates <= 0 || candidate_index < 0 ||
+      candidate_index >= candidates) {
+    if (class_id != nullptr)
+      *class_id = -1;
+    return -std::numeric_limits<float>::infinity();
+  }
+  int best_class = 0;
+  float best_score = tensor[static_cast<size_t>(4) * candidates + candidate_index];
+  for (int index = 1; index < kArmorClassCount; ++index) {
+    const float score =
+        tensor[static_cast<size_t>(4 + index) * candidates + candidate_index];
+    if (score > best_score) {
+      best_score = score;
+      best_class = index;
+    }
+  }
+  if (class_id != nullptr)
+    *class_id = best_class;
+  return best_score;
+}
+
+void armorBoundingRect(const std::array<ArmorPoint, kArmorPointCount> &points, int *left,
+                       int *top, int *width, int *height) {
+  double min_x = points[0].x;
+  double max_x = points[0].x;
+  double min_y = points[0].y;
+  double max_y = points[0].y;
+  for (int index = 1; index < kArmorPointCount; ++index) {
+    min_x = std::min(min_x, static_cast<double>(points[index].x));
+    max_x = std::max(max_x, static_cast<double>(points[index].x));
+    min_y = std::min(min_y, static_cast<double>(points[index].y));
+    max_y = std::max(max_y, static_cast<double>(points[index].y));
+  }
+  const int origin_x = static_cast<int>(std::floor(min_x));
+  const int origin_y = static_cast<int>(std::floor(min_y));
+  const int far_x = static_cast<int>(std::floor(max_x));
+  const int far_y = static_cast<int>(std::floor(max_y));
+  if (left != nullptr)
+    *left = origin_x;
+  if (top != nullptr)
+    *top = origin_y;
+  if (width != nullptr)
+    *width = far_x - origin_x + 1;
+  if (height != nullptr)
+    *height = far_y - origin_y + 1;
+}
+
+std::array<ArmorPoint, kArmorPointCount> armorPlateCornersInProjectOrder(
+    const ArmorDetection &detection) {
+  std::array<ArmorPoint, kArmorPointCount> ordered{};
+  for (int index = 0; index < kArmorPointCount; ++index)
+    ordered[index] = detection.points[kArmorToProjectCornerOrder[index]];
+  return ordered;
+}
+
+ArmorDecodeResult decodeArmorV8(const float *tensor, const ArmorDecodeOptions &options,
+                                const ArmorLetterbox &box) {
+  ArmorDecodeResult result;
+  if (tensor == nullptr) {
+    result.error = "null tensor";
+    return result;
+  }
+  if (options.features != kArmorFeatureCount) {
+    result.error = "features must be exactly 21";
+    return result;
+  }
+  if (options.candidates <= 0) {
+    result.error = "candidate count must be positive";
+    return result;
+  }
+  if (!box.valid) {
+    result.error = "invalid letterbox transform";
+    return result;
+  }
+  if (!std::isfinite(options.score_threshold) || !std::isfinite(options.nms_threshold) ||
+      options.score_threshold < 0.0f || options.score_threshold > 1.0f ||
+      options.nms_threshold < 0.0f || options.nms_threshold > 1.0f) {
+    result.error = "threshold outside [0, 1] or non-finite";
+    return result;
+  }
+  const std::size_t required = static_cast<std::size_t>(options.features) *
+                               static_cast<std::size_t>(options.candidates);
+  if (options.tensor_length != 0 && options.tensor_length < required) {
+    result.error = "tensor shorter than features * candidates";
+    return result;
+  }
+
+  const int stride = options.candidates;
+  std::vector<ArmorDetection> candidates;
+  for (int index = 0; index < options.candidates; ++index) {
+    int class_id = -1;
+    const float score = armorCandidateConfidence(tensor, stride, index, &class_id);
+    if (!std::isfinite(score) || score < options.score_threshold)
+      continue;
+
+    int color_id = 0;
+    float best_color = tensor[index];
+    for (int color = 1; color < kArmorColorCount; ++color) {
+      const float value = tensor[static_cast<size_t>(color) * stride + index];
+      if (value > best_color) {
+        best_color = value;
+        color_id = color;
+      }
+    }
+    if (!std::isfinite(best_color))
+      continue;
+    if (color_id == static_cast<int>(ArmorColorId::kPurple))
+      continue;
+    if (color_id == static_cast<int>(ArmorColorId::kBlue) &&
+        options.my_color == ArmorSelfColor::kBlue)
+      continue;
+    if (color_id == static_cast<int>(ArmorColorId::kRed) &&
+        options.my_color == ArmorSelfColor::kRed)
+      continue;
+
+    ArmorDetection detection;
+    detection.class_id = class_id;
+    detection.color_id = color_id;
+    detection.score = score;
+    detection.size = (class_id == 1 || class_id == 7) ? 1 : 0;
+    bool finite = true;
+    for (int point = 0; point < kArmorPointCount; ++point) {
+      const float x = tensor[static_cast<size_t>(13 + point * 2) * stride + index];
+      const float y = tensor[static_cast<size_t>(13 + point * 2 + 1) * stride + index];
+      if (!std::isfinite(x) || !std::isfinite(y)) {
+        finite = false;
+        break;
+      }
+      box.toOriginal(x, y, &detection.points[point].x, &detection.points[point].y);
+    }
+    if (!finite)
+      continue;
+
+    // 与上游一致：任一关键点落在原图范围外即丢弃该检测。
+    bool outside = false;
+    for (const ArmorPoint &point : detection.points) {
+      if (point.x < 0.0f || point.y < 0.0f ||
+          point.x > static_cast<float>(box.origin_width) ||
+          point.y > static_cast<float>(box.origin_height)) {
+        outside = true;
+        break;
+      }
+    }
+    if (outside)
+      continue;
+
+    armorBoundingRect(detection.points, &detection.left, &detection.top,
+                      &detection.width, &detection.height);
+    candidates.push_back(detection);
+  }
+
+  result.ok = true;
+  const std::vector<int> keep = armorNms(candidates, options.nms_threshold);
+  result.detections.reserve(keep.size());
+  for (const int index : keep)
+    result.detections.push_back(candidates[static_cast<size_t>(index)]);
+  return result;
+}
+
+}  // namespace drone_sim::research
