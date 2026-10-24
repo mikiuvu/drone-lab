@@ -1,0 +1,36 @@
+{
+  "input_map": {
+    "flags": 1,
+    "leaf_limit": 8,
+    "nodes": 262143,
+    "path": "/mnt/d/Robomaster code/drone/build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "triangles": 728933,
+    "version": 1
+  },
+  "output_map": {
+    "bytes": 40881892,
+    "flags": 1,
+    "leaf_limit": 8,
+    "leaves": 137638,
+    "nodes": 275275,
+    "path": "/mnt/d/Robomaster code/drone/work/tof-sah-tool-integration-20261024/out/terrain_rmuc2027.sah.guarded.rmtmap",
+    "triangles": 728933,
+    "version": 1
+  },
+  "permutation": {
+    "bijection": true,
+    "count": 728933,
+    "record_mismatches": 0
+  },
+  "tree": {
+    "depth_cap": 48,
+    "depth_cap_hits": 0,
+    "internal_nodes": 137637,
+    "leaves": 137638,
+    "max_internal_depth": 35,
+    "max_leaf_depth": 36,
+    "max_leaf_size": 8,
+    "median_splits": 0,
+    "sah_splits": 137637
+  }
+}

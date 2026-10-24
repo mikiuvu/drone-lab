@@ -1,0 +1,54 @@
+{
+  "task": "tof-sah-tool-integration-20261024",
+  "date": "2026-10-24",
+  "tool_source": {
+    "path": "simulation/research/terrain_sah_tool.cpp",
+    "sha256": "e0d311518adaa2cf240e52348d152408b446eb134b5d61cfa6a9e21a474b4b68"
+  },
+  "test_source": {
+    "path": "simulation/research/test_terrain_sah.py",
+    "sha256": "78141b431292682aead67fd62c1f623ae38026fd898250a35292ef947e614ab4"
+  },
+  "usage_doc": {
+    "path": "simulation/research/terrain-sah.md",
+    "sha256": "c9ba7c365ad704612445d2538f53ff15899dde858d9a1b9ce54f2a396c952380"
+  },
+  "build": {
+    "runtime": "WSL Ubuntu-22.04",
+    "compiler": "g++ 11.4.0",
+    "cmake": "3.22.1",
+    "config": "Release (-O3 -DNDEBUG)",
+    "target": "terrain_sah_tool",
+    "configure": "cmake -S simulation/research -B work/tof-sah-tool-integration-20261024/build -G Ninja -DCMAKE_BUILD_TYPE=Release"
+  },
+  "input_map": {
+    "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "bytes": 40461668,
+    "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+  },
+  "rebuilt_map": {
+    "path": "work/tof-sah-tool-integration-20261024/out/terrain_rmuc2027.sah.guarded.rmtmap",
+    "bytes": 40881892,
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "triangles": 728933,
+    "nodes": 275275,
+    "leaves": 137638,
+    "max_internal_depth": 35,
+    "max_leaf_depth": 36
+  },
+  "summary": {
+    "file": "sah-summary.json",
+    "sha256": "713e192eecb65401f34822159c53558f21d543b784cb254b729d9b1cbe7de5c4"
+  },
+  "tests": {
+    "command": "wsl.exe -d Ubuntu-22.04 --cd <repo> --exec env TERRAIN_SAH_TOOL=<repo>/work/tof-sah-tool-integration-20261024/build/terrain_sah_tool python3 -m pytest simulation/research/test_terrain_sah.py -v -p no:cacheprovider",
+    "python": "3.10.12",
+    "pytest": "6.2.5",
+    "collected": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "log": "pytest-terrain-sah.log",
+    "log_sha256": "e004ca4aae98d534f1eb065077a16207c110d92f14f65f18e8772d29177c334c"
+  }
+}
