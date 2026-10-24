@@ -142,11 +142,15 @@ SHA-256 并独立记录远端哈希，下载结果后再核对两侧哈希；`--
 
 ## 伴随回归
 
-`build/companion-tests`（RelWithDebInfo，OpenCV 4.5.4）全量 ctest 22 项，21 项通过。
-唯一失败的 `flight_feedback_io::test_attitude_and_acceleration_share_imu_epoch` 断言
-`expect_yaw(-0.03)` 而实际 `yaw_rad` 为 -1.03；用旧 `terrain.cpp` 源码重建 runner 后同一用例
-以同一断言失败，该失败与本次地形改动无关，属于独立缺陷，待单独修复后统一复核。
-旧源码对照的完整输出保存在 `build/companion-tests/Testing/Temporary/LastTest.log`。
+`build/companion-tests`（RelWithDebInfo，OpenCV 4.5.4）全量 ctest 22 项全部通过。日志归档
+`docs/research-20261023/results/companion-20261024/LastTest.log`，12,813 B，SHA-256
+`f4b433cf9401bf19a727380f0236e837cc30823c240a2e0ab7ee6ca0f1cb38bf`；对应 runner SHA-256
+`b98b3d0562328f1f7ee2224abc02e30538e903d09982c96eb40b2d5edcdde695`。
+
+历史记录：修复前的一次运行里，`flight_feedback_io::test_attitude_and_acceleration_share_imu_epoch`
+断言 `expect_yaw(-0.03)` 而实际 `yaw_rad` 为 -1.03。该用例的夹具地图只有 spawns/walls、不加载
+terrain，与 TerrainMap 分支独立；当时用旧 `terrain.cpp` 源码重建 runner 复现了同一断言失败，
+该复现只作历史观察，不作为排除 terrain 影响的对照。
 
 ## 限制
 

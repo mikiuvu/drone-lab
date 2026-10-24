@@ -428,16 +428,16 @@
     "companion_ctest": {
       "note": "build/companion-tests（RelWithDebInfo，OpenCV 4.5.4）全量 ctest",
       "tests": 22,
-      "passed": 21,
-      "failed": [
-        "flight_feedback_io"
-      ],
-      "failure_pre_existing": true,
-      "failure_detail": "flight_feedback_io.py:286 expect_yaw(-0.03) 实际 yaw_rad -1.03；用旧 terrain 源码重建 runner 后同一用例同样失败",
-      "old_terrain_runner_source_sha256": "867b41299cd647dad22d022ac51aa2131031c5eaa5245abbab0fb928e00baaf3",
-      "old_terrain_failure_log": "build/companion-tests/Testing/Temporary/LastTest.log",
-      "last_test_log_sha256": "eab49805c8d25875f89f526d26fe865b6c4c91b9490c8618b75831b477aa7dab",
-      "new_terrain_runner_sha256": "f08df540d839b51dababebe9d5e9459de3866f323258af0f8d45ecf8896b1017"
+      "passed": 22,
+      "failed": [],
+      "log": "docs/research-20261023/results/companion-20261024/LastTest.log",
+      "log_bytes": 12813,
+      "log_sha256": "f4b433cf9401bf19a727380f0236e837cc30823c240a2e0ab7ee6ca0f1cb38bf",
+      "runner_sha256": "b98b3d0562328f1f7ee2224abc02e30538e903d09982c96eb40b2d5edcdde695",
+      "historical_failure": "修复前一次运行中 flight_feedback_io::test_attitude_and_acceleration_share_imu_epoch 断言 expect_yaw(-0.03) 实际 yaw_rad -1.03；该用例夹具地图只有 spawns/walls，不加载 terrain，与 TerrainMap 分支独立",
+      "historical_observation": "当时用旧 terrain 源码重建 runner 复现同一断言失败；该复现只作历史观察，不作为排除 terrain 影响的对照",
+      "historical_old_terrain_source_sha256": "867b41299cd647dad22d022ac51aa2131031c5eaa5245abbab0fb928e00baaf3",
+      "historical_log_note": "修复前日志 SHA-256 为 eab49805c8d25875f89f526d26fe865b6c4c91b9490c8618b75831b477aa7dab，该路径已被最终运行覆盖"
     }
   }
 }
