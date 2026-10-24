@@ -119,6 +119,45 @@ bool writeArmorInputRgbU8(const ArmorImage &image, const ArmorLetterbox &box,
 bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
                              std::vector<float> *out);
 
+/**
+ * @brief u8 归一化值到 bf16 的转换表：`float(v) / 255.0f` 取高 16 位（截断）。
+ * @note 对应 `model_deploy --quant_input` 生成的 native bf16 输入模型：该模型不再做
+ *       f32→bf16 输入 cast，要求调用方直接给出 bf16。基线模型内部的同一转换实测为截断，
+ *       不是四舍五入，因此这里的取值必须与基线模型逐位一致。
+ *       表覆盖 0..255 全部取值，转换不需要浮点运算。
+ */
+const std::array<uint16_t, 256> &armorBf16InputLut();
+
+/**
+ * @brief 按 letterbox 生成 RGB NCHW bf16 输入张量，取值由 armorBf16InputLut 给出。
+ * @param image 源 RGB8 图像。
+ * @param box armorLetterbox 的结果，须 valid。
+ * @param out 输出缓冲；成功时长度 3*input_width*input_height，通道顺序 RGB。
+ * @return 参数或变换非法时返回 false，且不保证 out 内容。
+ * @note 与 u8/float 版本共用同一 letterbox 语义（含无缩放快速路径、居中 padding、双线性
+ *       缩放与奇数 padding），只改变写出元素类型。
+ */
+bool writeArmorInputRgbBf16(const ArmorImage &image, const ArmorLetterbox &box,
+                            std::vector<uint16_t> *out);
+
+/**
+ * @brief 直接写入调用方缓冲的 float 版本，省去中间 std::vector 与后续拷贝。
+ * @param out 目标缓冲首地址，须可写 capacity 个元素。
+ * @param capacity out 的元素个数；小于 3*input_width*input_height 时返回 false 且不写入。
+ * @return 参数、变换非法或容量不足时返回 false。
+ */
+bool writeArmorInputRgbFloatTo(const ArmorImage &image, const ArmorLetterbox &box, float *out,
+                               std::size_t capacity);
+
+/**
+ * @brief 直接写入调用方缓冲的 bf16 版本，用于把预处理结果直接写进运行时输入张量。
+ * @param out 目标缓冲首地址，须可写 capacity 个元素。
+ * @param capacity out 的元素个数；小于 3*input_width*input_height 时返回 false 且不写入。
+ * @return 参数、变换非法或容量不足时返回 false。
+ */
+bool writeArmorInputRgbBf16To(const ArmorImage &image, const ArmorLetterbox &box,
+                              uint16_t *out, std::size_t capacity);
+
 /** @brief 原图像素坐标点。 */
 struct ArmorPoint {
   float x{0.0f};

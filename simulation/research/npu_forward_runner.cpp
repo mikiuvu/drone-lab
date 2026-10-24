@@ -12,6 +12,11 @@
  *   npu_forward_runner --model <cvimodel> (--image-rgb <bin> --image-width W --image-height H | --input-f32 <bin>)
  *                      [--iters N] [--warmup W] [--dump-output <bin>] [--report <json>]
  *                      [--my-color 0|1|2] [--score-threshold F] [--nms-threshold F]
+ *                      [--input-write auto|staged|direct]
+ *
+ * 输入写出方式由模型输入张量格式与 --input-write 共同决定：f32 张量默认 staged（先生成 float
+ * 缓冲再拷贝），bf16 张量默认 direct（预处理直接写进张量）；direct 也可显式用于 f32 作为
+ * 去除拷贝的对照路径。两种格式都按同一截断规则生成 bf16。
  */
 
 #include <algorithm>
@@ -128,11 +133,11 @@ double CpuSeconds(const struct rusage &usage) {
          static_cast<double>(usage.ru_stime.tv_sec) + static_cast<double>(usage.ru_stime.tv_usec) / 1e6;
 }
 
-// bf16 为 fp32 高 16 位，采用 round-to-nearest-even。
-uint16_t FloatToBf16(float value) {
+// bf16 为 fp32 高 16 位；取高位即截断，与基线 cvimodel 输入 cast 的实测行为一致。
+// 不能用 round-to-nearest-even：本模型输入域（k/255）下两者对 254/256 个取值不同。
+uint16_t FloatToBf16Truncate(float value) {
   uint32_t bits = 0;
   std::memcpy(&bits, &value, sizeof(bits));
-  bits += 0x7FFFu + ((bits >> 16) & 1u);
   return static_cast<uint16_t>(bits >> 16);
 }
 
@@ -159,12 +164,49 @@ const char *FormatName(CVI_FMT fmt) {
   }
 }
 
+// 输入张量契约：图像模式必须是 1x3x480x640，且元素数与字节数与 dtype 一致。
+// 不满足时拒绝运行，避免按错误格式写出或覆盖越界。
+bool CheckArmorInputTensor(const CVI_TENSOR &tensor, std::string *error) {
+  const int64_t expected_width = drone_sim::research::kArmorInputWidth;
+  const int64_t expected_height = drone_sim::research::kArmorInputHeight;
+  const std::size_t expected_count =
+      static_cast<std::size_t>(expected_width) * expected_height * 3u;
+  if (tensor.shape.dim_size != 4 || tensor.shape.dim[0] != 1 || tensor.shape.dim[1] != 3 ||
+      tensor.shape.dim[2] != expected_height || tensor.shape.dim[3] != expected_width) {
+    *error = "input shape " + FormatShape(tensor.shape) + " != 1,3," +
+             std::to_string(expected_height) + "," + std::to_string(expected_width);
+    return false;
+  }
+  if (tensor.count != expected_count) {
+    *error = "input count " + std::to_string(tensor.count) + " != " +
+             std::to_string(expected_count);
+    return false;
+  }
+  std::size_t bytes_per_element = 0;
+  if (tensor.fmt == CVI_FMT_FP32) {
+    bytes_per_element = sizeof(float);
+  } else if (tensor.fmt == CVI_FMT_BF16) {
+    bytes_per_element = sizeof(uint16_t);
+  } else {
+    *error = std::string("unsupported input fmt ") + FormatName(tensor.fmt);
+    return false;
+  }
+  const std::size_t expected_bytes = expected_count * bytes_per_element;
+  if (tensor.mem_size != expected_bytes) {
+    *error = "input mem_size " + std::to_string(tensor.mem_size) + " != " +
+             std::to_string(expected_bytes);
+    return false;
+  }
+  return true;
+}
+
 struct Options {
   std::string model;
   std::string image_rgb;
   std::string input_f32;
   std::string dump_output;
   std::string report;
+  std::string input_write = "auto";
   int image_width = 0;
   int image_height = 0;
   int iterations = 100;
@@ -203,6 +245,8 @@ Options ParseOptions(int argc, char **argv) {
       options.score_threshold = std::stof(argv[++index]);
     } else if (flag == "--nms-threshold" && has_value) {
       options.nms_threshold = std::stof(argv[++index]);
+    } else if (flag == "--input-write" && has_value) {
+      options.input_write = argv[++index];
     } else {
       Fail("unknown or incomplete argument: " + flag);
     }
@@ -210,6 +254,10 @@ Options ParseOptions(int argc, char **argv) {
   if (options.model.empty()) { Fail("--model is required"); }
   if (options.iterations <= 0) { Fail("--iters must be positive"); }
   if (options.warmup < 0) { Fail("--warmup must not be negative"); }
+  if (options.input_write != "auto" && options.input_write != "staged" &&
+      options.input_write != "direct") {
+    Fail("--input-write must be auto, staged or direct, got " + options.input_write);
+  }
   if (options.image_rgb.empty() == options.input_f32.empty()) {
     Fail("exactly one of --image-rgb or --input-f32 is required");
   }
@@ -361,12 +409,25 @@ int main(int argc, char **argv) {
   if (output.fmt != CVI_FMT_FP32) {
     Fail(std::string("expected fp32 output, got ") + FormatName(output.fmt));
   }
+  std::string contract_error;
+  if (!CheckArmorInputTensor(input, &contract_error)) {
+    Fail("input tensor contract violated: " + contract_error);
+  }
+
+  const bool decode_enabled = !options.image_rgb.empty();
+  const bool direct_write =
+      options.input_write == "direct" ||
+      (options.input_write == "auto" && input.fmt == CVI_FMT_BF16);
 
   // 离线回放输入：RGB8 原图与 I 的 letterbox 参数。
   std::vector<uint8_t> image_rgb;
   ArmorImage image;
   ArmorLetterbox box;
-  std::vector<float> pre_buffer;
+  std::vector<float> pre_buffer;      // staged 写出与 --input-f32 的 f32 暂存
+  std::vector<uint16_t> bf16_buffer;  // staged 写出的 bf16 暂存
+  const std::size_t armor_input_count =
+      static_cast<std::size_t>(drone_sim::research::kArmorInputWidth) *
+      drone_sim::research::kArmorInputHeight * 3u;
   if (!options.image_rgb.empty()) {
     const std::string bytes = ReadFile(options.image_rgb);
     const std::size_t expected =
@@ -381,8 +442,13 @@ int main(int argc, char **argv) {
     box = drone_sim::research::armorLetterbox(image, drone_sim::research::kArmorInputWidth,
                                               drone_sim::research::kArmorInputHeight);
     if (!box.valid) { Fail("armorLetterbox returned invalid transform"); }
-    pre_buffer.resize(static_cast<std::size_t>(drone_sim::research::kArmorInputWidth) *
-                      drone_sim::research::kArmorInputHeight * 3u);
+    if (!direct_write) {
+      if (input.fmt == CVI_FMT_BF16) {
+        bf16_buffer.resize(armor_input_count);
+      } else {
+        pre_buffer.resize(armor_input_count);
+      }
+    }
   } else {
     const std::string bytes = ReadFile(options.input_f32);
     if (bytes.size() != input.count * sizeof(float)) {
@@ -396,16 +462,44 @@ int main(int argc, char **argv) {
   void *input_pointer = api.TensorPtr(&input);
   if (input_pointer == nullptr) { Fail("input tensor pointer is null"); }
 
-  auto fill_input = [&]() {
-    if (input.fmt == CVI_FMT_BF16) {
-      auto *destination = static_cast<uint16_t *>(input_pointer);
-      for (std::size_t index = 0; index < pre_buffer.size(); ++index) {
-        destination[index] = FloatToBf16(pre_buffer[index]);
+  auto prepare_input = [&]() {
+    if (!decode_enabled) {
+      // 原始 f32 张量输入：按模型输入格式转换；bf16 用与模型输入 cast 相同的截断规则。
+      if (input.fmt == CVI_FMT_FP32) {
+        std::memcpy(input_pointer, pre_buffer.data(), pre_buffer.size() * sizeof(float));
+      } else {
+        auto *destination = static_cast<uint16_t *>(input_pointer);
+        for (std::size_t index = 0; index < pre_buffer.size(); ++index) {
+          destination[index] = FloatToBf16Truncate(pre_buffer[index]);
+        }
       }
-    } else if (input.fmt == CVI_FMT_FP32) {
-      std::memcpy(input_pointer, pre_buffer.data(), pre_buffer.size() * sizeof(float));
+      return;
+    }
+    if (input.fmt == CVI_FMT_FP32) {
+      if (direct_write) {
+        if (!drone_sim::research::writeArmorInputRgbFloatTo(
+                image, box, static_cast<float *>(input_pointer), input.count)) {
+          Fail("writeArmorInputRgbFloatTo failed");
+        }
+      } else {
+        if (!drone_sim::research::writeArmorInputRgbFloat(image, box, &pre_buffer)) {
+          Fail("writeArmorInputRgbFloat failed");
+        }
+        std::memcpy(input_pointer, pre_buffer.data(), pre_buffer.size() * sizeof(float));
+      }
+      return;
+    }
+    if (direct_write) {
+      if (!drone_sim::research::writeArmorInputRgbBf16To(
+              image, box, static_cast<uint16_t *>(input_pointer), input.count)) {
+        Fail("writeArmorInputRgbBf16To failed");
+      }
     } else {
-      Fail(std::string("unsupported input format ") + FormatName(input.fmt));
+      if (!drone_sim::research::writeArmorInputRgbBf16(image, box, &bf16_buffer)) {
+        Fail("writeArmorInputRgbBf16 failed");
+      }
+      std::memcpy(input_pointer, bf16_buffer.data(),
+                  bf16_buffer.size() * sizeof(uint16_t));
     }
   };
 
@@ -419,24 +513,20 @@ int main(int argc, char **argv) {
   decode_options.my_color = ToSelfColor(options.my_color);
   decode_options.tensor_length = tensor_length;
 
-  std::vector<double> pre_ms;
+  std::vector<double> prepare_ms;
   std::vector<double> forward_ms;
   std::vector<double> decode_ms;
-  pre_ms.reserve(static_cast<size_t>(options.iterations));
+  std::vector<double> output_copy_ms;
+  prepare_ms.reserve(static_cast<size_t>(options.iterations));
   forward_ms.reserve(static_cast<size_t>(options.iterations));
   decode_ms.reserve(static_cast<size_t>(options.iterations));
+  output_copy_ms.reserve(static_cast<size_t>(options.iterations));
 
   ArmorDecodeResult last_decode;
-  const bool decode_enabled = !options.image_rgb.empty();
 
   auto run_iteration = [&](bool measured) {
-    auto pre_begin = SteadyClock::now();
-    if (decode_enabled) {
-      if (!drone_sim::research::writeArmorInputRgbFloat(image, box, &pre_buffer)) {
-        Fail("writeArmorInputRgbFloat failed");
-      }
-    }
-    fill_input();
+    const auto pre_begin = SteadyClock::now();
+    prepare_input();
     const double pre_elapsed =
         std::chrono::duration<double, std::milli>(SteadyClock::now() - pre_begin).count();
 
@@ -448,8 +538,12 @@ int main(int argc, char **argv) {
         std::chrono::duration<double, std::milli>(SteadyClock::now() - forward_begin).count();
 
     double decode_elapsed = 0.0;
+    double output_copy_elapsed = 0.0;
     if (decode_enabled) {
+      const auto copy_begin = SteadyClock::now();
       std::memcpy(tensor.data(), api.TensorPtr(&output), tensor_length * sizeof(float));
+      output_copy_elapsed =
+          std::chrono::duration<double, std::milli>(SteadyClock::now() - copy_begin).count();
       const auto decode_begin = SteadyClock::now();
       last_decode = drone_sim::research::decodeArmorV8(tensor.data(), decode_options, box);
       decode_elapsed =
@@ -457,9 +551,13 @@ int main(int argc, char **argv) {
     }
 
     if (measured) {
-      if (decode_enabled) { pre_ms.push_back(pre_elapsed); }
+      // 输入准备在所有模式下都计入阶段和：图像模式为 letterbox 预处理，raw 模式为格式转换。
+      prepare_ms.push_back(pre_elapsed);
       forward_ms.push_back(forward_elapsed);
-      if (decode_enabled) { decode_ms.push_back(decode_elapsed); }
+      if (decode_enabled) {
+        decode_ms.push_back(decode_elapsed);
+        output_copy_ms.push_back(output_copy_elapsed);
+      }
     }
   };
 
@@ -516,8 +614,16 @@ int main(int argc, char **argv) {
   }
 
   const Stats forward_stats = Summarize(forward_ms);
-  const Stats pre_stats = Summarize(pre_ms);
+  const Stats prepare_stats = Summarize(prepare_ms);
   const Stats decode_stats = Summarize(decode_ms);
+  const Stats output_copy_stats = Summarize(output_copy_ms);
+  const double end_to_end_mean_frame_ms =
+      loop_wall_s <= 0.0 ? 0.0 : 1000.0 * loop_wall_s / options.iterations;
+  const double stage_sum_mean_ms =
+      prepare_stats.mean + forward_stats.mean +
+      (decode_enabled ? decode_stats.mean + output_copy_stats.mean : 0.0);
+  const double other_overhead_ms =
+      decode_enabled ? end_to_end_mean_frame_ms - stage_sum_mean_ms : 0.0;
 
   std::ostringstream report;
   report << "{\n";
@@ -546,6 +652,12 @@ int main(int argc, char **argv) {
   }
   report << (output_count == 0 ? "" : "\n  ") << "],\n";
   report << "  \"input_mode\": \"" << (decode_enabled ? "offline-frame-replay" : "raw-tensor") << "\",\n";
+  report << "  \"input_tensor_fmt\": \"" << FormatName(input.fmt) << "\",\n";
+  report << "  \"input_tensor_count\": " << input.count << ",\n";
+  report << "  \"input_tensor_mem_size\": " << input.mem_size << ",\n";
+  report << "  \"input_write\": \"" << (decode_enabled ? (direct_write ? "direct" : "staged")
+                                                       : "raw-tensor")
+         << "\",\n";
   if (decode_enabled) {
     report << "  \"letterbox\": {\"origin_width\": " << box.origin_width
            << ", \"origin_height\": " << box.origin_height
@@ -558,10 +670,16 @@ int main(int argc, char **argv) {
   report << "  \"warmup\": " << options.warmup << ",\n";
   report << "  \"iterations\": " << options.iterations << ",\n";
   report << "  \"stage_ms\": {\n";
-  report << "    \"preprocess\": " << (decode_enabled ? StatsJson(pre_stats) : std::string("null")) << ",\n";
+  report << "    \"input_prepare\": " << StatsJson(prepare_stats) << ",\n";
+  report << "    \"preprocess\": " << (decode_enabled ? StatsJson(prepare_stats) : std::string("null")) << ",\n";
   report << "    \"forward\": " << StatsJson(forward_stats) << ",\n";
-  report << "    \"decode\": " << (decode_enabled ? StatsJson(decode_stats) : std::string("null")) << "\n";
+  report << "    \"decode\": " << (decode_enabled ? StatsJson(decode_stats) : std::string("null")) << ",\n";
+  report << "    \"output_copy\": "
+         << (decode_enabled ? StatsJson(output_copy_stats) : std::string("null")) << "\n";
   report << "  },\n";
+  report << "  \"stage_sum_mean_ms\": " << FormatDouble(stage_sum_mean_ms) << ",\n";
+  report << "  \"other_overhead_ms\": "
+         << (decode_enabled ? FormatDouble(other_overhead_ms) : std::string("null")) << ",\n";
   report << "  \"forward_hz_mean\": " << FormatDouble(1000.0 / forward_stats.mean) << ",\n";
   report << "  \"detection_count\": " << last_decode.detections.size() << ",\n";
   report << "  \"decode_ok\": " << (last_decode.ok ? "true" : "false") << ",\n";
@@ -584,7 +702,7 @@ int main(int argc, char **argv) {
   report << "  \"end_to_end\": {\"iterations\": " << options.iterations
          << ", \"loop_wall_s\": " << FormatDouble(loop_wall_s)
          << ", \"hz\": " << FormatDouble(loop_wall_s <= 0.0 ? 0.0 : options.iterations / loop_wall_s)
-         << ", \"mean_frame_ms\": " << FormatDouble(loop_wall_s <= 0.0 ? 0.0 : 1000.0 * loop_wall_s / options.iterations)
+         << ", \"mean_frame_ms\": " << FormatDouble(end_to_end_mean_frame_ms)
          << "},\n";
   report << "  \"process_cpu\": {\"user_s\": " << FormatDouble(usage_after.ru_utime.tv_sec + usage_after.ru_utime.tv_usec / 1e6 -
                                                                (usage_before.ru_utime.tv_sec + usage_before.ru_utime.tv_usec / 1e6))

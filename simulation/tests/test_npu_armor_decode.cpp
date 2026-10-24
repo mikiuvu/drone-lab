@@ -72,6 +72,42 @@ std::vector<uint8_t> zeroImage(int width, int height) {
   return std::vector<uint8_t>(static_cast<size_t>(width) * height * 3, 0);
 }
 
+// 独立期望表：由参考实现（Python 3.10 / numpy 1.26，float32(k)/float32(255) 取高 16 位）生成，
+// 与 npu_armor_decode.cpp 的运行时转换表互不共享代码，用于核对 native bf16 输入契约。
+const std::array<uint16_t, 256> kBf16ExpectedLut{
+    {0x0000u, 0x3B80u, 0x3C00u, 0x3C40u, 0x3C80u, 0x3CA0u, 0x3CC0u, 0x3CE0u,
+     0x3D00u, 0x3D10u, 0x3D20u, 0x3D30u, 0x3D40u, 0x3D50u, 0x3D60u, 0x3D70u,
+     0x3D80u, 0x3D88u, 0x3D90u, 0x3D98u, 0x3DA0u, 0x3DA8u, 0x3DB0u, 0x3DB8u,
+     0x3DC0u, 0x3DC8u, 0x3DD0u, 0x3DD8u, 0x3DE0u, 0x3DE8u, 0x3DF0u, 0x3DF8u,
+     0x3E00u, 0x3E04u, 0x3E08u, 0x3E0Cu, 0x3E10u, 0x3E14u, 0x3E18u, 0x3E1Cu,
+     0x3E20u, 0x3E24u, 0x3E28u, 0x3E2Cu, 0x3E30u, 0x3E34u, 0x3E38u, 0x3E3Cu,
+     0x3E40u, 0x3E44u, 0x3E48u, 0x3E4Cu, 0x3E50u, 0x3E54u, 0x3E58u, 0x3E5Cu,
+     0x3E60u, 0x3E64u, 0x3E68u, 0x3E6Cu, 0x3E70u, 0x3E74u, 0x3E78u, 0x3E7Cu,
+     0x3E80u, 0x3E82u, 0x3E84u, 0x3E86u, 0x3E88u, 0x3E8Au, 0x3E8Cu, 0x3E8Eu,
+     0x3E90u, 0x3E92u, 0x3E94u, 0x3E96u, 0x3E98u, 0x3E9Au, 0x3E9Cu, 0x3E9Eu,
+     0x3EA0u, 0x3EA2u, 0x3EA4u, 0x3EA6u, 0x3EA8u, 0x3EAAu, 0x3EACu, 0x3EAEu,
+     0x3EB0u, 0x3EB2u, 0x3EB4u, 0x3EB6u, 0x3EB8u, 0x3EBAu, 0x3EBCu, 0x3EBEu,
+     0x3EC0u, 0x3EC2u, 0x3EC4u, 0x3EC6u, 0x3EC8u, 0x3ECAu, 0x3ECCu, 0x3ECEu,
+     0x3ED0u, 0x3ED2u, 0x3ED4u, 0x3ED6u, 0x3ED8u, 0x3EDAu, 0x3EDCu, 0x3EDEu,
+     0x3EE0u, 0x3EE2u, 0x3EE4u, 0x3EE6u, 0x3EE8u, 0x3EEAu, 0x3EECu, 0x3EEEu,
+     0x3EF0u, 0x3EF2u, 0x3EF4u, 0x3EF6u, 0x3EF8u, 0x3EFAu, 0x3EFCu, 0x3EFEu,
+     0x3F00u, 0x3F01u, 0x3F02u, 0x3F03u, 0x3F04u, 0x3F05u, 0x3F06u, 0x3F07u,
+     0x3F08u, 0x3F09u, 0x3F0Au, 0x3F0Bu, 0x3F0Cu, 0x3F0Du, 0x3F0Eu, 0x3F0Fu,
+     0x3F10u, 0x3F11u, 0x3F12u, 0x3F13u, 0x3F14u, 0x3F15u, 0x3F16u, 0x3F17u,
+     0x3F18u, 0x3F19u, 0x3F1Au, 0x3F1Bu, 0x3F1Cu, 0x3F1Du, 0x3F1Eu, 0x3F1Fu,
+     0x3F20u, 0x3F21u, 0x3F22u, 0x3F23u, 0x3F24u, 0x3F25u, 0x3F26u, 0x3F27u,
+     0x3F28u, 0x3F29u, 0x3F2Au, 0x3F2Bu, 0x3F2Cu, 0x3F2Du, 0x3F2Eu, 0x3F2Fu,
+     0x3F30u, 0x3F31u, 0x3F32u, 0x3F33u, 0x3F34u, 0x3F35u, 0x3F36u, 0x3F37u,
+     0x3F38u, 0x3F39u, 0x3F3Au, 0x3F3Bu, 0x3F3Cu, 0x3F3Du, 0x3F3Eu, 0x3F3Fu,
+     0x3F40u, 0x3F41u, 0x3F42u, 0x3F43u, 0x3F44u, 0x3F45u, 0x3F46u, 0x3F47u,
+     0x3F48u, 0x3F49u, 0x3F4Au, 0x3F4Bu, 0x3F4Cu, 0x3F4Du, 0x3F4Eu, 0x3F4Fu,
+     0x3F50u, 0x3F51u, 0x3F52u, 0x3F53u, 0x3F54u, 0x3F55u, 0x3F56u, 0x3F57u,
+     0x3F58u, 0x3F59u, 0x3F5Au, 0x3F5Bu, 0x3F5Cu, 0x3F5Du, 0x3F5Eu, 0x3F5Fu,
+     0x3F60u, 0x3F61u, 0x3F62u, 0x3F63u, 0x3F64u, 0x3F65u, 0x3F66u, 0x3F67u,
+     0x3F68u, 0x3F69u, 0x3F6Au, 0x3F6Bu, 0x3F6Cu, 0x3F6Du, 0x3F6Eu, 0x3F6Fu,
+     0x3F70u, 0x3F71u, 0x3F72u, 0x3F73u, 0x3F74u, 0x3F75u, 0x3F76u, 0x3F77u,
+     0x3F78u, 0x3F79u, 0x3F7Au, 0x3F7Bu, 0x3F7Cu, 0x3F7Du, 0x3F7Eu, 0x3F80u}};
+
 // 1280x720 -> 640x480：scale 0.5，左右无 padding，上下各 60。
 ArmorLetterbox letterbox1280x720(std::vector<uint8_t> *storage) {
   *storage = zeroImage(1280, 720);
@@ -162,6 +198,37 @@ void checkInputEquivalence(int source_width, int source_height, int net_width,
     if (!(std::fabs(actual_float[i] - static_cast<double>(expected[i]) / 255.0) <= 1e-6))
       ++float_mismatches;
   CHECK(float_mismatches == 0);
+
+  // bf16 路径：期望值来自独立转换表，逐元素核对 vector 与直写两种写出方式。
+  std::vector<uint16_t> expected_bf16(expected.size());
+  for (size_t i = 0; i < expected.size(); ++i)
+    expected_bf16[i] = kBf16ExpectedLut[expected[i]];
+  std::vector<uint16_t> actual_bf16;
+  CHECK(writeArmorInputRgbBf16(image, box, &actual_bf16));
+  CHECK(actual_bf16.size() == expected_bf16.size());
+  int bf16_mismatches = 0;
+  for (size_t i = 0; i < expected_bf16.size(); ++i)
+    if (actual_bf16[i] != expected_bf16[i])
+      ++bf16_mismatches;
+  CHECK(bf16_mismatches == 0);
+  if (bf16_mismatches != 0)
+    std::printf("  input %dx%d -> %dx%d: %d bf16 mismatches\n", source_width, source_height,
+                net_width, net_height, bf16_mismatches);
+
+  std::vector<uint16_t> direct_bf16(actual_bf16.size(), 0xFFFFu);
+  CHECK(writeArmorInputRgbBf16To(image, box, direct_bf16.data(), direct_bf16.size()));
+  CHECK(direct_bf16 == actual_bf16);
+
+  std::vector<float> direct_float(actual_float.size(), -1.0f);
+  CHECK(writeArmorInputRgbFloatTo(image, box, direct_float.data(), direct_float.size()));
+  CHECK(direct_float == actual_float);
+
+  // 容量不足时拒绝写入，不留下半帧结果。
+  std::vector<uint16_t> too_small(actual_bf16.size() - 1, 0xFFFFu);
+  CHECK(!writeArmorInputRgbBf16To(image, box, too_small.data(), too_small.size()));
+  CHECK(!writeArmorInputRgbFloatTo(image, box, direct_float.data(), direct_float.size() - 1));
+  for (const uint16_t value : too_small)
+    CHECK(value == 0xFFFFu);
 }
 
 // 网络输入坐标下的四角，还原后为 (200,280)(200,400)(320,400)(320,280)。
@@ -266,6 +333,33 @@ void testInputPathEquivalence() {
   // 居中取整后 pad 为 0，但仍有 1 像素右/下 padding：必须补 124 而不是保留旧内容。
   checkInputEquivalence(64, 48, 64, 49);
   checkInputEquivalence(48, 64, 49, 64);
+}
+
+// native bf16 输入：0..255 全部取值的转换必须与独立期望表逐位一致。
+void testBf16InputLut() {
+  std::vector<uint8_t> pixels(256 * 3);
+  for (int value = 0; value < 256; ++value) {
+    pixels[static_cast<size_t>(value) * 3] = static_cast<uint8_t>(value);
+    pixels[static_cast<size_t>(value) * 3 + 1] = static_cast<uint8_t>(value);
+    pixels[static_cast<size_t>(value) * 3 + 2] = static_cast<uint8_t>(value);
+  }
+  const ArmorImage image{pixels.data(), 256, 1};
+  const ArmorLetterbox box = armorLetterbox(image, 256, 1);
+  CHECK(box.valid);
+  CHECK(box.resized_width == 256 && box.resized_height == 1);
+  CHECK(box.pad_x == 0 && box.pad_y == 0);
+
+  std::vector<uint16_t> tensor;
+  CHECK(writeArmorInputRgbBf16(image, box, &tensor));
+  CHECK(tensor.size() == 256 * 3);
+  for (int channel = 0; channel < 3; ++channel)
+    for (int value = 0; value < 256; ++value)
+      CHECK(tensor[static_cast<size_t>(channel) * 256 + value] == kBf16ExpectedLut[value]);
+
+  const std::array<uint16_t, 256> &lut = armorBf16InputLut();
+  for (int value = 0; value < 256; ++value)
+    CHECK(lut[value] == kBf16ExpectedLut[value]);
+  CHECK(lut[kArmorLetterboxFill] == kBf16ExpectedLut[kArmorLetterboxFill]);
 }
 
 void testDecodeConfidenceAndRestore() {
@@ -568,6 +662,7 @@ int main() {
   testInputTensorLayout();
   testLetterboxPaddingFill();
   testInputPathEquivalence();
+  testBf16InputLut();
   testDecodeConfidenceAndRestore();
   testArmorSizeFromClass();
   testCandidateFiltering();

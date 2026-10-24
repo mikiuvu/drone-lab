@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <limits>
 
 namespace drone_sim::research {
@@ -46,51 +47,70 @@ void sampleBilinear(const ArmorImage &image, double x, double y, uint8_t *rgb) {
   }
 }
 
-// 输出元素类型与取值映射：u8 直通，float 归一化到 0..1。
+// 输出元素类型与取值映射：u8 直通，float 归一化到 0..1，bf16 走转换表。
+// 上下文在每次预处理开始时取一次：转换表访问带 function-local static 的线程安全 guard，
+// 放进逐元素循环会让每个分量的取表都带上 guard 检查与分支（板端 RISC-V 汇编中 guard 的慢路径
+// 调用点也在循环内）。
 struct U8Traits {
   using Type = uint8_t;
-  static Type From(uint8_t _value) { return _value; }
-  static Type Fill() { return kArmorLetterboxFill; }
+  struct Context {};
+  static Context Prepare() { return Context{}; }
+  static Type From(const Context &, uint8_t _value) { return _value; }
+  static Type Fill(const Context &) { return kArmorLetterboxFill; }
 };
 
 struct FloatTraits {
   using Type = float;
-  static Type From(uint8_t _value) { return static_cast<float>(_value) / 255.0f; }
-  static Type Fill() { return static_cast<float>(kArmorLetterboxFill) / 255.0f; }
+  struct Context {};
+  static Context Prepare() { return Context{}; }
+  static Type From(const Context &, uint8_t _value) {
+    return static_cast<float>(_value) / 255.0f;
+  }
+  static Type Fill(const Context &) {
+    return static_cast<float>(kArmorLetterboxFill) / 255.0f;
+  }
+};
+
+struct Bf16Traits {
+  using Type = uint16_t;
+  struct Context {
+    const uint16_t *table{nullptr};
+  };
+  static Context Prepare() { return Context{armorBf16InputLut().data()}; }
+  static Type From(const Context &context, uint8_t _value) { return context.table[_value]; }
+  static Type Fill(const Context &context) { return context.table[kArmorLetterboxFill]; }
 };
 
 /**
- * @brief letterbox 后按 RGB NCHW 写出，容量可跨帧复用。
+ * @brief letterbox 后按 RGB NCHW 写出到调用方缓冲。
  * @note resized 尺寸等于原图尺寸时不需要插值，直接按行做 HWC→NCHW；需要 padding 时先整幅填
- *       124 再复制，其余情况走双线性通用路径。
+ *       124 再复制，其余情况走双线性通用路径。三种元素类型共用同一几何语义。
  */
 template <typename Traits>
-bool writeLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
-                       std::vector<typename Traits::Type> *out) {
+void writeLetterboxRgbTo(const ArmorImage &image, const ArmorLetterbox &box,
+                         typename Traits::Type *out) {
   const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
-  if (out->size() != plane * 3)
-    out->resize(plane * 3);
-
+  const typename Traits::Context context = Traits::Prepare();
   const bool unscaled =
       box.resized_width == image.width && box.resized_height == image.height;
   if (unscaled) {
     // 复制区未覆盖整个输出时都要先填 124；居中取整后 pad 可能为 0，但右/下仍余 1 像素。
     if (box.resized_width != box.input_width || box.resized_height != box.input_height)
-      std::fill(out->begin(), out->end(), Traits::Fill());
+      std::fill(out, out + plane * 3, Traits::Fill(context));
     for (int y = 0; y < box.resized_height; ++y) {
       const uint8_t *source_row = image.rgb + static_cast<size_t>(y) * image.width * 3;
       const size_t target_row =
           static_cast<size_t>(y + box.pad_y) * box.input_width + box.pad_x;
       for (int x = 0; x < box.resized_width; ++x) {
-        (*out)[target_row + x] = Traits::From(source_row[x * 3]);
-        (*out)[plane + target_row + x] = Traits::From(source_row[x * 3 + 1]);
-        (*out)[2 * plane + target_row + x] = Traits::From(source_row[x * 3 + 2]);
+        out[target_row + x] = Traits::From(context, source_row[x * 3]);
+        out[plane + target_row + x] = Traits::From(context, source_row[x * 3 + 1]);
+        out[2 * plane + target_row + x] = Traits::From(context, source_row[x * 3 + 2]);
       }
     }
-    return true;
+    return;
   }
 
-  std::fill(out->begin(), out->end(), Traits::Fill());
+  std::fill(out, out + plane * 3, Traits::Fill(context));
   const double scale_x = static_cast<double>(image.width) / box.resized_width;
   const double scale_y = static_cast<double>(image.height) / box.resized_height;
   uint8_t rgb[3];
@@ -99,11 +119,24 @@ bool writeLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
         static_cast<size_t>(y + box.pad_y) * box.input_width + box.pad_x;
     for (int x = 0; x < box.resized_width; ++x) {
       sampleBilinear(image, (x + 0.5) * scale_x - 0.5, (y + 0.5) * scale_y - 0.5, rgb);
-      (*out)[target_row + x] = Traits::From(rgb[0]);
-      (*out)[plane + target_row + x] = Traits::From(rgb[1]);
-      (*out)[2 * plane + target_row + x] = Traits::From(rgb[2]);
+      out[target_row + x] = Traits::From(context, rgb[0]);
+      out[plane + target_row + x] = Traits::From(context, rgb[1]);
+      out[2 * plane + target_row + x] = Traits::From(context, rgb[2]);
     }
   }
+}
+
+/**
+ * @brief letterbox 后按 RGB NCHW 写出到可复用 vector。
+ * @note 只在长度变化时扩容，稳态下每帧不重新分配。
+ */
+template <typename Traits>
+bool writeLetterboxRgb(const ArmorImage &image, const ArmorLetterbox &box,
+                       std::vector<typename Traits::Type> *out) {
+  const size_t plane = static_cast<size_t>(box.input_width) * box.input_height;
+  if (out->size() != plane * 3)
+    out->resize(plane * 3);
+  writeLetterboxRgbTo<Traits>(image, box, out->data());
   return true;
 }
 
@@ -203,6 +236,52 @@ bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
   if (out == nullptr || image.rgb == nullptr || !box.valid)
     return false;
   return writeLetterboxRgb<FloatTraits>(image, box, out);
+}
+
+const std::array<uint16_t, 256> &armorBf16InputLut() {
+  // float(v)/255.0f 后取高 16 位：与基线 cvimodel 的输入 cast 实测一致（截断）。
+  static const std::array<uint16_t, 256> table = [] {
+    std::array<uint16_t, 256> values{};
+    for (int index = 0; index < 256; ++index) {
+      const float normalized = static_cast<float>(index) / 255.0f;
+      uint32_t bits = 0;
+      std::memcpy(&bits, &normalized, sizeof(bits));
+      values[static_cast<size_t>(index)] = static_cast<uint16_t>(bits >> 16);
+    }
+    return values;
+  }();
+  return table;
+}
+
+bool writeArmorInputRgbBf16(const ArmorImage &image, const ArmorLetterbox &box,
+                            std::vector<uint16_t> *out) {
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
+    return false;
+  return writeLetterboxRgb<Bf16Traits>(image, box, out);
+}
+
+bool writeArmorInputRgbFloatTo(const ArmorImage &image, const ArmorLetterbox &box, float *out,
+                               std::size_t capacity) {
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
+    return false;
+  const std::size_t required =
+      static_cast<std::size_t>(box.input_width) * box.input_height * 3;
+  if (capacity < required)
+    return false;
+  writeLetterboxRgbTo<FloatTraits>(image, box, out);
+  return true;
+}
+
+bool writeArmorInputRgbBf16To(const ArmorImage &image, const ArmorLetterbox &box,
+                              uint16_t *out, std::size_t capacity) {
+  if (out == nullptr || image.rgb == nullptr || !box.valid)
+    return false;
+  const std::size_t required =
+      static_cast<std::size_t>(box.input_width) * box.input_height * 3;
+  if (capacity < required)
+    return false;
+  writeLetterboxRgbTo<Bf16Traits>(image, box, out);
+  return true;
 }
 
 float armorCandidateConfidence(const float *tensor, int candidates, int candidate_index,

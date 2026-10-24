@@ -79,7 +79,8 @@ def main():
     parser.add_argument("--download-dir", type=Path, default=ROOT / "build/downloads/npu-models")
     parser.add_argument("--work-dir", type=Path, default=ROOT / "build/npu-handoff/tpumlir")
     parser.add_argument("--variants", default="bf16",
-                        help="默认只产出 BF16；INT8 与 int8q 为研究选项，需显式指定")
+                        help="默认只产出 BF16；bf16in 为 native bf16 输入候选，"
+                             "INT8 与 int8q 为研究选项，均需显式指定")
     args = parser.parse_args()
 
     onnx = args.download_dir / ONNX_NAME
@@ -119,12 +120,26 @@ def main():
 
     outputs = {}
     for variant in variants:
-        model = f"infantry_v8n_cv181x_{variant.upper()}.cvimodel"
         print(f"=== model_deploy {variant} ===")
+        variant_dir = args.work_dir
+        variant_work = work
         if variant == "bf16":
+            model = "infantry_v8n_cv181x_BF16.cvimodel"
             arguments = ["--mlir", mlir, "--chip", "cv181x",
                          "--quantize", "BF16", "--model", model]
+        elif variant == "bf16in":
+            # native bf16 输入：去掉图首 f32→bf16 cast，由调用方按截断规则直接给出 bf16。
+            # 单独目录构建，避免与 bf16 的中间文件、layer group 缓存互相影响。
+            variant_dir = args.work_dir / "quantinput"
+            variant_dir.mkdir(parents=True, exist_ok=True)
+            for name in (mlir, "infantry_v8n_top_f32_all_weight.npz"):
+                (variant_dir / name).write_bytes((args.work_dir / name).read_bytes())
+            variant_work = to_wsl(variant_dir)
+            model = "infantry_v8n_cv181x_BF16_quantinput.cvimodel"
+            arguments = ["--mlir", mlir, "--chip", "cv181x",
+                         "--quantize", "BF16", "--quant_input", "--model", model]
         elif variant == "int8":
+            model = "infantry_v8n_cv181x_INT8.cvimodel"
             arguments = ["--mlir", mlir, "--chip", "cv181x", "--quantize", "INT8",
                          "--calibration_table", cali_table, "--model", model]
         elif variant == "int8q":
@@ -134,9 +149,9 @@ def main():
                          "--quantize_table", "int8_head_bf16_qtable.txt", "--model", model]
         else:
             raise SystemExit(f"unknown variant {variant}")
-        run_tool(venv_python, f"{venv_bin}/model_deploy", work, arguments)
+        run_tool(venv_python, f"{venv_bin}/model_deploy", variant_work, arguments)
 
-        path = args.work_dir / model
+        path = variant_dir / model
         outputs[variant] = {
             "path": str(path),
             "bytes": path.stat().st_size,

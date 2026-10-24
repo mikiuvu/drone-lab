@@ -33,6 +33,32 @@ DEVICE_PROBE = (
     "cat /sys/kernel/debug/ion/carveout/num_of_buffers"
 )
 
+PROCESS_PROBE = "ps -eo pid,ppid,comm,args"
+# 其它研究线的测试二进制；出现即说明板卡被占用，本次测量不得开始。
+FOREIGN_TEST_PROCESSES = ("board_localization", "nn_yolov5", "terrain_compact_tool")
+
+
+def parse_processes(text):
+    entries = []
+    for line in text.splitlines():
+        parts = line.split(None, 3)
+        if len(parts) < 4 or not parts[0].isdigit():
+            continue
+        entries.append((int(parts[0]), parts[3]))
+    return entries
+
+
+def foreign_test_processes(text, runner_name):
+    """返回其它研究线的测试进程与残留的本 runner 进程行。"""
+    foreign = []
+    leftovers = []
+    for pid, args in parse_processes(text):
+        if any(marker in args for marker in FOREIGN_TEST_PROCESSES):
+            foreign.append((pid, args))
+        elif runner_name in args:
+            leftovers.append((pid, args))
+    return foreign, leftovers
+
 
 def sha256_of(path):
     digest = hashlib.sha256()
@@ -85,6 +111,11 @@ def main():
     parser.add_argument("--image-width", type=int, default=640)
     parser.add_argument("--image-height", type=int, default=480)
     parser.add_argument("--my-color", type=int, default=2)
+    parser.add_argument("--input-write", default="auto",
+                        choices=["auto", "staged", "direct"],
+                        help="auto：f32 张量 staged、bf16 张量 direct；staged/direct 强制指定")
+    parser.add_argument("--preflight-only", action="store_true",
+                        help="只做占用检查与设备基线采样，不测量")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
@@ -128,6 +159,22 @@ def main():
             raise RuntimeError(f"device probe failed: {err}")
         (output / "device-before.txt").write_text(before, encoding="utf-8")
 
+        status, processes, err = remote_command(client, PROCESS_PROBE, limit=120)
+        if status != 0:
+            raise RuntimeError(f"process probe failed: {err}")
+        (output / "processes-before.txt").write_text(processes, encoding="utf-8")
+        foreign, leftovers = foreign_test_processes(processes, args.runner.name)
+        if foreign:
+            raise RuntimeError("板卡存在其它研究线测试进程，未开始测量: "
+                               + "; ".join(f"{pid} {text}" for pid, text in foreign))
+        if leftovers:
+            raise RuntimeError("板卡存在残留的本 runner 进程，未开始测量: "
+                               + "; ".join(f"{pid} {text}" for pid, text in leftovers))
+        print("preflight: 无其它测试进程，设备基线见 device-before.txt", flush=True)
+        if args.preflight_only:
+            print(f"preflight_only=1 output_dir={output}")
+            return
+
         status, _, err = remote_command(client, "mkdir -p " + shlex.quote(remote), limit=60)
         if status != 0:
             raise RuntimeError(f"mkdir failed: {err}")
@@ -169,6 +216,7 @@ def main():
                 f"cd {shlex.quote(remote)} && ./npu_forward_runner --model {name}.cvimodel "
                 f"--image-rgb timing_frame.bin --image-width {args.image_width} "
                 f"--image-height {args.image_height} --my-color {args.my_color} "
+                f"--input-write {args.input_write} "
                 f"--iters {args.timing_iters} --warmup {args.timing_warmup} "
                 f"--dump-output {name}_timing_output.bin --report {name}_timing.json"
             )
@@ -185,6 +233,7 @@ def main():
                     f"cd {shlex.quote(remote)} && ./npu_forward_runner --model {name}.cvimodel "
                     f"--image-rgb {shlex.quote(frame.name)} --image-width {args.image_width} "
                     f"--image-height {args.image_height} --my-color {args.my_color} "
+                    f"--input-write {args.input_write} "
                     f"--iters 2 --warmup 1 "
                     f"--dump-output {name}_{tag}_output.bin --report {name}_{tag}.json"
                 )
@@ -199,6 +248,24 @@ def main():
             raise RuntimeError(f"device probe failed: {err}")
         (output / "device-after.txt").write_text(after, encoding="utf-8")
 
+        # 结束回收：确认本 runner 未残留，残留时按 PID 终止（PID 已由命令行匹配确认）。
+        status, processes_after, err = remote_command(client, PROCESS_PROBE, limit=120)
+        if status != 0:
+            raise RuntimeError(f"process probe failed: {err}")
+        (output / "processes-after.txt").write_text(processes_after, encoding="utf-8")
+        foreign_after, leftovers_after = foreign_test_processes(processes_after, args.runner.name)
+        reclaimed = []
+        for pid, text in leftovers_after:
+            kill_status, _, kill_err = remote_command(client, f"kill {pid}", limit=30)
+            reclaimed.append({"pid": pid, "command": text, "kill_status": kill_status,
+                              "kill_error": kill_err.strip()})
+        if reclaimed:
+            status, processes_final, _ = remote_command(client, PROCESS_PROBE, limit=120)
+            _, still_running = foreign_test_processes(processes_final, args.runner.name)
+            if still_running:
+                raise RuntimeError("板卡仍残留本 runner 进程: "
+                                   + "; ".join(f"{pid} {text}" for pid, text in still_running))
+
         with client.open_sftp() as sftp:
             remote_files = sftp.listdir(remote)
             for entry in remote_files:
@@ -212,6 +279,7 @@ def main():
             "timing_iters": args.timing_iters,
             "timing_warmup": args.timing_warmup,
             "my_color": args.my_color,
+            "input_write": args.input_write,
             "input_mode": "offline replay of fixed test frames",
             "runner": {"path": str(args.runner), "bytes": args.runner.stat().st_size,
                        "sha256": sha256_of(args.runner)},
@@ -224,6 +292,12 @@ def main():
                                    "sha256": sha256_of(f)} for f in validation_frames],
             "remote_sha256_file": "remote-sha256.txt",
             "remote_hashes_verified": True,
+            "preflight": {"device": "device-before.txt", "processes": "processes-before.txt",
+                          "foreign_test_processes": [], "leftover_runner_processes": []},
+            "postflight": {"device": "device-after.txt", "processes": "processes-after.txt",
+                           "foreign_test_processes": [f"{pid} {text}"
+                                                      for pid, text in foreign_after],
+                           "runner_processes_reclaimed": reclaimed},
         }
         (output / "manifest.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"

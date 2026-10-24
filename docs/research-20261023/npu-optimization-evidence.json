@@ -1,0 +1,855 @@
+{
+  "schema": "npu-optimization-evidence/1",
+  "generated_by": "scripts/summarize_npu_optimization.py",
+  "adopted_batch": {
+    "board_run_dir": "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both",
+    "board_run_stamp": "20261024-160555",
+    "measurement": "离线固定帧回放，单进程常驻，200 次循环、10 次预热",
+    "baseline_tag": "bf16",
+    "candidate_tag": "bf16in",
+    "baseline": {
+      "model": "bf16.cvimodel",
+      "input_tensor_fmt": "fp32",
+      "input_tensor_count": 921600,
+      "input_tensor_mem_size": 3686400,
+      "input_write": "staged",
+      "iterations": 200,
+      "warmup": 10,
+      "stage_ms": {
+        "preprocess": {
+          "mean": 36.5936,
+          "median": 36.4942,
+          "p95": 36.9435,
+          "p99": 37.4719,
+          "max": 42.6108,
+          "stdev": 0.4801
+        },
+        "forward": {
+          "mean": 113.451,
+          "median": 113.4424,
+          "p95": 113.4937,
+          "p99": 113.5665,
+          "max": 113.6228,
+          "stdev": 0.0275
+        },
+        "decode": {
+          "mean": 1.5742,
+          "median": 1.5545,
+          "p95": 1.6305,
+          "p99": 1.6664,
+          "max": 1.7787,
+          "stdev": 0.0311
+        },
+        "output_copy": {
+          "mean": 0.5393,
+          "median": 0.5281,
+          "p95": 0.5835,
+          "p99": 0.6047,
+          "max": 1.2165,
+          "stdev": 0.0516
+        }
+      },
+      "stage_sum_mean_ms": 152.1581,
+      "other_overhead_ms": 0.0096,
+      "end_to_end": {
+        "iterations": 200,
+        "loop_wall_s": 30.4335,
+        "hz": 6.5717,
+        "mean_frame_ms": 152.1676
+      },
+      "process_cpu": {
+        "user_s": 7.7264,
+        "sys_s": 0.07,
+        "total_s": 7.7964,
+        "percent_of_wall": 25.6177
+      },
+      "machine_cpu": {
+        "busy_ticks": 781,
+        "total_ticks": 3031,
+        "busy_percent": 25.7671
+      },
+      "rss_kb": {
+        "before": 2344,
+        "after": 8004,
+        "peak": 8384
+      },
+      "thermal_millideg_c": [
+        61576,
+        65072
+      ],
+      "detection_count": 3,
+      "detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "model": "bf16in.cvimodel",
+      "input_tensor_fmt": "bf16",
+      "input_tensor_count": 921600,
+      "input_tensor_mem_size": 1843200,
+      "input_write": "direct",
+      "iterations": 200,
+      "warmup": 10,
+      "stage_ms": {
+        "preprocess": {
+          "mean": 12.6977,
+          "median": 12.6863,
+          "p95": 12.8349,
+          "p99": 12.9568,
+          "max": 13.2206,
+          "stdev": 0.067
+        },
+        "forward": {
+          "mean": 111.813,
+          "median": 111.8042,
+          "p95": 111.8578,
+          "p99": 111.9524,
+          "max": 112.1184,
+          "stdev": 0.0341
+        },
+        "decode": {
+          "mean": 1.5724,
+          "median": 1.5546,
+          "p95": 1.618,
+          "p99": 1.6343,
+          "max": 1.6517,
+          "stdev": 0.0247
+        },
+        "output_copy": {
+          "mean": 0.5355,
+          "median": 0.5288,
+          "p95": 0.5724,
+          "p99": 0.5933,
+          "max": 0.6641,
+          "stdev": 0.0182
+        }
+      },
+      "stage_sum_mean_ms": 126.6186,
+      "other_overhead_ms": 0.0094,
+      "end_to_end": {
+        "iterations": 200,
+        "loop_wall_s": 25.3256,
+        "hz": 7.8971,
+        "mean_frame_ms": 126.628
+      },
+      "process_cpu": {
+        "user_s": 2.9795,
+        "sys_s": 0.0322,
+        "total_s": 3.0117,
+        "percent_of_wall": 11.8918
+      },
+      "machine_cpu": {
+        "busy_ticks": 304,
+        "total_ticks": 2523,
+        "busy_percent": 12.0491
+      },
+      "rss_kb": {
+        "before": 2372,
+        "after": 4368,
+        "peak": 4748
+      },
+      "thermal_millideg_c": [
+        65072,
+        66820
+      ],
+      "detection_count": 3,
+      "detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ]
+    },
+    "delta_candidate_minus_baseline": {
+      "end_to_end_mean_frame_ms": -25.539599999999993,
+      "end_to_end_hz": 1.3254000000000001,
+      "end_to_end_hz_ratio": 1.2016829739641188,
+      "preprocess_ms": -23.895900000000005,
+      "forward_ms": -1.637999999999991,
+      "decode_ms": -0.0018000000000000238,
+      "output_copy_ms": -0.0038000000000000256,
+      "process_cpu_percent_of_wall": -13.7259,
+      "rss_peak_kb": -3636,
+      "input_tensor_mem_size_bytes": -1843200
+    }
+  },
+  "controls_same_runner": {
+    "f32-direct": {
+      "model": "bf16.cvimodel",
+      "input_tensor_fmt": "fp32",
+      "input_tensor_count": 921600,
+      "input_tensor_mem_size": 3686400,
+      "input_write": "direct",
+      "iterations": 200,
+      "warmup": 10,
+      "stage_ms": {
+        "preprocess": {
+          "mean": 33.1567,
+          "median": 33.094,
+          "p95": 33.404,
+          "p99": 34.2119,
+          "max": 34.9932,
+          "stdev": 0.2057
+        },
+        "forward": {
+          "mean": 113.4679,
+          "median": 113.4536,
+          "p95": 113.5606,
+          "p99": 113.6606,
+          "max": 113.9761,
+          "stdev": 0.0538
+        },
+        "decode": {
+          "mean": 1.5814,
+          "median": 1.5558,
+          "p95": 1.6427,
+          "p99": 1.6652,
+          "max": 1.7113,
+          "stdev": 0.0351
+        },
+        "output_copy": {
+          "mean": 0.5322,
+          "median": 0.5219,
+          "p95": 0.5963,
+          "p99": 0.6052,
+          "max": 0.7465,
+          "stdev": 0.0268
+        }
+      },
+      "stage_sum_mean_ms": 148.7381,
+      "other_overhead_ms": 0.0096,
+      "end_to_end": {
+        "iterations": 200,
+        "loop_wall_s": 29.7496,
+        "hz": 6.7228,
+        "mean_frame_ms": 148.7478
+      },
+      "process_cpu": {
+        "user_s": 7.0378,
+        "sys_s": 0.0807,
+        "total_s": 7.1185,
+        "percent_of_wall": 23.9282
+      },
+      "machine_cpu": {
+        "busy_ticks": 716,
+        "total_ticks": 2965,
+        "busy_percent": 24.1484
+      },
+      "rss_kb": {
+        "before": 2344,
+        "after": 4460,
+        "peak": 4840
+      },
+      "thermal_millideg_c": [
+        64373,
+        66470
+      ],
+      "detection_count": 3,
+      "detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "board_frame_verification": {
+    "frames": [
+      {
+        "frame": "frame_000006",
+        "baseline_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "candidate_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "detections_equal": true
+      },
+      {
+        "frame": "frame_000300",
+        "baseline_sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3",
+        "candidate_sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "detections_equal": true
+      },
+      {
+        "frame": "frame_000700",
+        "baseline_sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c",
+        "candidate_sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "detections_equal": true
+      },
+      {
+        "frame": "frame_001100",
+        "baseline_sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff",
+        "candidate_sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "detections_equal": true
+      },
+      {
+        "frame": "frame_001400",
+        "baseline_sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6",
+        "candidate_sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "detections_equal": true
+      },
+      {
+        "frame": "frame_001600",
+        "baseline_sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982",
+        "candidate_sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982",
+        "bytes": 529200,
+        "bit_different_elements": 0,
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "detections_equal": true
+      }
+    ],
+    "all_bitwise_identical": true,
+    "all_detections_equal": true,
+    "detection_counts": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  "artifacts": {
+    "runner": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\npu_forward_runner",
+      "bytes": 84600,
+      "sha256": "b747afacf61e44322db31ecedd6b3eeae0b1d6556096acbe39b1248141480cdd"
+    },
+    "models": {
+      "bf16": {
+        "path": "build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+        "bytes": 7675896,
+        "sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a"
+      },
+      "bf16in": {
+        "path": "build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+        "bytes": 7664408,
+        "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+      }
+    },
+    "timing_frame": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+      "bytes": 921600,
+      "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    },
+    "validation_frames": [
+      {
+        "name": "frame_000006_rgb.bin",
+        "bytes": 921600,
+        "sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e"
+      },
+      {
+        "name": "frame_000300_rgb.bin",
+        "bytes": 921600,
+        "sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1"
+      },
+      {
+        "name": "frame_000700_rgb.bin",
+        "bytes": 921600,
+        "sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5"
+      },
+      {
+        "name": "frame_001100_rgb.bin",
+        "bytes": 921600,
+        "sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9"
+      },
+      {
+        "name": "frame_001400_rgb.bin",
+        "bytes": 921600,
+        "sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008"
+      },
+      {
+        "name": "frame_001600_rgb.bin",
+        "bytes": 921600,
+        "sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b"
+      }
+    ],
+    "remote_hashes_verified": true,
+    "input_write": "auto",
+    "preflight": {
+      "device": "device-before.txt",
+      "processes": "processes-before.txt",
+      "foreign_test_processes": [],
+      "leftover_runner_processes": []
+    },
+    "postflight": {
+      "device": "device-after.txt",
+      "processes": "processes-after.txt",
+      "foreign_test_processes": [],
+      "runner_processes_reclaimed": []
+    }
+  },
+  "candidate_conversion": {
+    "report": "build\\npu-handoff\\tpumlir-opt-20261024\\conversion-report.json",
+    "upstream_commit": "ccb5dfe09696edeea445ffb8f99adaa7c383ec3a",
+    "onnx": {
+      "path": "D:\\Robomaster code\\drone\\build\\downloads\\npu-models\\Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e"
+    },
+    "variant": "bf16in",
+    "model": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    }
+  },
+  "host_verification": {
+    "path": "docs\\research-20261023\\results\\npu-optimization-20261024\\host\\bf16-input-verification.json",
+    "baseline_model": {
+      "path": "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/infantry_v8n_cv181x_BF16.cvimodel",
+      "sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "tensor": {
+        "input_name": "images",
+        "input_dtype": "f32",
+        "input_count": 921600,
+        "input_mem_bytes": 3686400,
+        "output_name": "graph_output_cast_0_Concat_f32",
+        "output_dtype": "f32",
+        "output_count": 132300
+      }
+    },
+    "candidate_model": {
+      "path": "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "tensor": {
+        "input_name": "images",
+        "input_dtype": "bf16",
+        "input_count": 921600,
+        "input_mem_bytes": 1843200,
+        "output_name": "graph_output_cast_0_Concat_f32",
+        "output_dtype": "f32",
+        "output_count": 132300
+      }
+    },
+    "input_cast_rule": {
+      "rule": "truncate f32 high 16 bits",
+      "lut_sha256": "0c503302ca4077b636c14dabefd5ed9df03b269dcaf4c63baa703b510a956c35",
+      "lut_distinct_values": 256
+    },
+    "frames": [
+      {
+        "frame": "frame_000006",
+        "rgb_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5701,
+          "bit_different": 126599,
+          "numeric_exact": 5701,
+          "max_abs_diff": 11.0625,
+          "mean_abs_diff": 0.22576946639468878,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      },
+      {
+        "frame": "frame_000300",
+        "rgb_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5374,
+          "bit_different": 126926,
+          "numeric_exact": 5374,
+          "max_abs_diff": 15.5,
+          "mean_abs_diff": 0.25283590220398877,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      },
+      {
+        "frame": "frame_000700",
+        "rgb_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5588,
+          "bit_different": 126712,
+          "numeric_exact": 5588,
+          "max_abs_diff": 10.0,
+          "mean_abs_diff": 0.24026148736589178,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      },
+      {
+        "frame": "frame_001100",
+        "rgb_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5638,
+          "bit_different": 126662,
+          "numeric_exact": 5638,
+          "max_abs_diff": 15.75,
+          "mean_abs_diff": 0.2672244680168118,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      },
+      {
+        "frame": "frame_001400",
+        "rgb_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5990,
+          "bit_different": 126310,
+          "numeric_exact": 5990,
+          "max_abs_diff": 8.3125,
+          "mean_abs_diff": 0.21326533630929917,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      },
+      {
+        "frame": "frame_001600",
+        "rgb_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+        "candidate_vs_baseline": {
+          "elements": 132300,
+          "bit_equal": 132300,
+          "bit_different": 0,
+          "numeric_exact": 132300,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        },
+        "baseline_vs_onnx": {
+          "elements": 132300,
+          "bit_equal": 5740,
+          "bit_different": 126560,
+          "numeric_exact": 5740,
+          "max_abs_diff": 6.5625,
+          "mean_abs_diff": 0.22673280511381216,
+          "lhs_finite": true,
+          "rhs_finite": true,
+          "lhs_negative_zero": 0,
+          "rhs_negative_zero": 0
+        }
+      }
+    ],
+    "sweep": {
+      "frame": "synthetic_0_255_sweep",
+      "rgb_sha256": "b8b65037c18b381c62c4406214a548030c8e237a2e433e414535e861bfa303d7",
+      "candidate_vs_baseline": {
+        "elements": 132300,
+        "bit_equal": 132300,
+        "bit_different": 0,
+        "numeric_exact": 132300,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "lhs_finite": true,
+        "rhs_finite": true,
+        "lhs_negative_zero": 0,
+        "rhs_negative_zero": 0
+      },
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "unique_values": 256
+    },
+    "bit_exact_checks": 7,
+    "mismatched_frames": []
+  },
+  "device": {
+    "before": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nMemTotal:         130868 kB\nMemAvailable:      84028 kB\nCmaTotal:              0 kB\n58779\n3.00 3.06 3.05 1/81 3159\n16650240\n0\n",
+    "after": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nMemTotal:         130868 kB\nMemAvailable:      83868 kB\nCmaTotal:              0 kB\n66820\n3.08 3.09 3.06 1/82 3189\n16650240\n0\n"
+  },
+  "remote_sha256": "b747afacf61e44322db31ecedd6b3eeae0b1d6556096acbe39b1248141480cdd  npu_forward_runner\n62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f  timing_frame.bin\n75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a  bf16.cvimodel\ndab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88  bf16in.cvimodel\n6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e  frame_000006_rgb.bin\n1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1  frame_000300_rgb.bin\n139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5  frame_000700_rgb.bin\n27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9  frame_001100_rgb.bin\n9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008  frame_001400_rgb.bin\na867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b  frame_001600_rgb.bin\n",
+  "sources": [
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\manifest.json",
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\bf16_timing.json",
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\bf16in_timing.json",
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\device-before.txt",
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\device-after.txt",
+    "logs\\research-20261023\\npu-optimization\\20261024-160555\\auto-both\\remote-sha256.txt",
+    "docs\\research-20261023\\results\\npu-optimization-20261024\\host\\bf16-input-verification.json",
+    "build\\npu-handoff\\tpumlir-opt-20261024\\conversion-report.json"
+  ]
+}
