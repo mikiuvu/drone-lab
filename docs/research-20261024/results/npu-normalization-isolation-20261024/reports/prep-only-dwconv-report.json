@@ -1,0 +1,3879 @@
+{
+  "model": "/mnt/d/Robomaster code/drone/build/npu-normalization-isolation-20261024/prep_only_dwconv_cv181x_bf16.cvimodel",
+  "model_sha256": "bfa4788b324fb49aef68f184bf76b237760278eb41f486e38713bb18a2973507",
+  "tensors": {
+    "inputs": [
+      {
+        "name": "images_raw",
+        "dtype": "u8",
+        "size": 921600,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ],
+    "outputs": [
+      {
+        "name": "scaled_input_Conv_f32",
+        "dtype": "f32",
+        "size": 921600,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ]
+  },
+  "input_layout": "NCHW, k = flat_index % 256",
+  "target": "trunc_bf16(fp32(k/255)) widened to f32 (bits = fp32_bits & 0xFFFF0000)",
+  "overall": {
+    "elements": 921600,
+    "bit_diff": 0,
+    "numeric_equal": 921600,
+    "max_abs_diff": 0.0,
+    "nonfinite": 0,
+    "output_distinct_values": 256,
+    "target_distinct_values": 256,
+    "output_negative_zero": 0
+  },
+  "first_deviation_k": null,
+  "per_k": [
+    {
+      "k": 0,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x00000000",
+      "expected_f32": 0.0,
+      "observed": [
+        {
+          "bits": "0x00000000",
+          "f32": 0.0,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3B800000",
+      "expected_f32": 0.00390625,
+      "observed": [
+        {
+          "bits": "0x3B800000",
+          "f32": 0.00390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3C000000",
+      "expected_f32": 0.0078125,
+      "observed": [
+        {
+          "bits": "0x3C000000",
+          "f32": 0.0078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3C400000",
+      "expected_f32": 0.01171875,
+      "observed": [
+        {
+          "bits": "0x3C400000",
+          "f32": 0.01171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3C800000",
+      "expected_f32": 0.015625,
+      "observed": [
+        {
+          "bits": "0x3C800000",
+          "f32": 0.015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3CA00000",
+      "expected_f32": 0.01953125,
+      "observed": [
+        {
+          "bits": "0x3CA00000",
+          "f32": 0.01953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3CC00000",
+      "expected_f32": 0.0234375,
+      "observed": [
+        {
+          "bits": "0x3CC00000",
+          "f32": 0.0234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3CE00000",
+      "expected_f32": 0.02734375,
+      "observed": [
+        {
+          "bits": "0x3CE00000",
+          "f32": 0.02734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D000000",
+      "expected_f32": 0.03125,
+      "observed": [
+        {
+          "bits": "0x3D000000",
+          "f32": 0.03125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D100000",
+      "expected_f32": 0.03515625,
+      "observed": [
+        {
+          "bits": "0x3D100000",
+          "f32": 0.03515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D200000",
+      "expected_f32": 0.0390625,
+      "observed": [
+        {
+          "bits": "0x3D200000",
+          "f32": 0.0390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D300000",
+      "expected_f32": 0.04296875,
+      "observed": [
+        {
+          "bits": "0x3D300000",
+          "f32": 0.04296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D400000",
+      "expected_f32": 0.046875,
+      "observed": [
+        {
+          "bits": "0x3D400000",
+          "f32": 0.046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D500000",
+      "expected_f32": 0.05078125,
+      "observed": [
+        {
+          "bits": "0x3D500000",
+          "f32": 0.05078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D600000",
+      "expected_f32": 0.0546875,
+      "observed": [
+        {
+          "bits": "0x3D600000",
+          "f32": 0.0546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D700000",
+      "expected_f32": 0.05859375,
+      "observed": [
+        {
+          "bits": "0x3D700000",
+          "f32": 0.05859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D800000",
+      "expected_f32": 0.0625,
+      "observed": [
+        {
+          "bits": "0x3D800000",
+          "f32": 0.0625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 17,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D880000",
+      "expected_f32": 0.06640625,
+      "observed": [
+        {
+          "bits": "0x3D880000",
+          "f32": 0.06640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D900000",
+      "expected_f32": 0.0703125,
+      "observed": [
+        {
+          "bits": "0x3D900000",
+          "f32": 0.0703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 19,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3D980000",
+      "expected_f32": 0.07421875,
+      "observed": [
+        {
+          "bits": "0x3D980000",
+          "f32": 0.07421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 20,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DA00000",
+      "expected_f32": 0.078125,
+      "observed": [
+        {
+          "bits": "0x3DA00000",
+          "f32": 0.078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 21,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DA80000",
+      "expected_f32": 0.08203125,
+      "observed": [
+        {
+          "bits": "0x3DA80000",
+          "f32": 0.08203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 22,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DB00000",
+      "expected_f32": 0.0859375,
+      "observed": [
+        {
+          "bits": "0x3DB00000",
+          "f32": 0.0859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 23,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DB80000",
+      "expected_f32": 0.08984375,
+      "observed": [
+        {
+          "bits": "0x3DB80000",
+          "f32": 0.08984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 24,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DC00000",
+      "expected_f32": 0.09375,
+      "observed": [
+        {
+          "bits": "0x3DC00000",
+          "f32": 0.09375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 25,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DC80000",
+      "expected_f32": 0.09765625,
+      "observed": [
+        {
+          "bits": "0x3DC80000",
+          "f32": 0.09765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 26,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DD00000",
+      "expected_f32": 0.1015625,
+      "observed": [
+        {
+          "bits": "0x3DD00000",
+          "f32": 0.1015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 27,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DD80000",
+      "expected_f32": 0.10546875,
+      "observed": [
+        {
+          "bits": "0x3DD80000",
+          "f32": 0.10546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 28,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DE00000",
+      "expected_f32": 0.109375,
+      "observed": [
+        {
+          "bits": "0x3DE00000",
+          "f32": 0.109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 29,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DE80000",
+      "expected_f32": 0.11328125,
+      "observed": [
+        {
+          "bits": "0x3DE80000",
+          "f32": 0.11328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 30,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DF00000",
+      "expected_f32": 0.1171875,
+      "observed": [
+        {
+          "bits": "0x3DF00000",
+          "f32": 0.1171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 31,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3DF80000",
+      "expected_f32": 0.12109375,
+      "observed": [
+        {
+          "bits": "0x3DF80000",
+          "f32": 0.12109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 32,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E000000",
+      "expected_f32": 0.125,
+      "observed": [
+        {
+          "bits": "0x3E000000",
+          "f32": 0.125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 33,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E040000",
+      "expected_f32": 0.12890625,
+      "observed": [
+        {
+          "bits": "0x3E040000",
+          "f32": 0.12890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 34,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E080000",
+      "expected_f32": 0.1328125,
+      "observed": [
+        {
+          "bits": "0x3E080000",
+          "f32": 0.1328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 35,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E0C0000",
+      "expected_f32": 0.13671875,
+      "observed": [
+        {
+          "bits": "0x3E0C0000",
+          "f32": 0.13671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 36,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E100000",
+      "expected_f32": 0.140625,
+      "observed": [
+        {
+          "bits": "0x3E100000",
+          "f32": 0.140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 37,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E140000",
+      "expected_f32": 0.14453125,
+      "observed": [
+        {
+          "bits": "0x3E140000",
+          "f32": 0.14453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 38,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E180000",
+      "expected_f32": 0.1484375,
+      "observed": [
+        {
+          "bits": "0x3E180000",
+          "f32": 0.1484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 39,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E1C0000",
+      "expected_f32": 0.15234375,
+      "observed": [
+        {
+          "bits": "0x3E1C0000",
+          "f32": 0.15234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 40,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E200000",
+      "expected_f32": 0.15625,
+      "observed": [
+        {
+          "bits": "0x3E200000",
+          "f32": 0.15625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 41,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E240000",
+      "expected_f32": 0.16015625,
+      "observed": [
+        {
+          "bits": "0x3E240000",
+          "f32": 0.16015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 42,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E280000",
+      "expected_f32": 0.1640625,
+      "observed": [
+        {
+          "bits": "0x3E280000",
+          "f32": 0.1640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 43,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E2C0000",
+      "expected_f32": 0.16796875,
+      "observed": [
+        {
+          "bits": "0x3E2C0000",
+          "f32": 0.16796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 44,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E300000",
+      "expected_f32": 0.171875,
+      "observed": [
+        {
+          "bits": "0x3E300000",
+          "f32": 0.171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 45,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E340000",
+      "expected_f32": 0.17578125,
+      "observed": [
+        {
+          "bits": "0x3E340000",
+          "f32": 0.17578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 46,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E380000",
+      "expected_f32": 0.1796875,
+      "observed": [
+        {
+          "bits": "0x3E380000",
+          "f32": 0.1796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 47,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E3C0000",
+      "expected_f32": 0.18359375,
+      "observed": [
+        {
+          "bits": "0x3E3C0000",
+          "f32": 0.18359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 48,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E400000",
+      "expected_f32": 0.1875,
+      "observed": [
+        {
+          "bits": "0x3E400000",
+          "f32": 0.1875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 49,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E440000",
+      "expected_f32": 0.19140625,
+      "observed": [
+        {
+          "bits": "0x3E440000",
+          "f32": 0.19140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 50,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E480000",
+      "expected_f32": 0.1953125,
+      "observed": [
+        {
+          "bits": "0x3E480000",
+          "f32": 0.1953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 51,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E4C0000",
+      "expected_f32": 0.19921875,
+      "observed": [
+        {
+          "bits": "0x3E4C0000",
+          "f32": 0.19921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 52,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E500000",
+      "expected_f32": 0.203125,
+      "observed": [
+        {
+          "bits": "0x3E500000",
+          "f32": 0.203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 53,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E540000",
+      "expected_f32": 0.20703125,
+      "observed": [
+        {
+          "bits": "0x3E540000",
+          "f32": 0.20703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 54,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E580000",
+      "expected_f32": 0.2109375,
+      "observed": [
+        {
+          "bits": "0x3E580000",
+          "f32": 0.2109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 55,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E5C0000",
+      "expected_f32": 0.21484375,
+      "observed": [
+        {
+          "bits": "0x3E5C0000",
+          "f32": 0.21484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 56,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E600000",
+      "expected_f32": 0.21875,
+      "observed": [
+        {
+          "bits": "0x3E600000",
+          "f32": 0.21875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 57,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E640000",
+      "expected_f32": 0.22265625,
+      "observed": [
+        {
+          "bits": "0x3E640000",
+          "f32": 0.22265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 58,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E680000",
+      "expected_f32": 0.2265625,
+      "observed": [
+        {
+          "bits": "0x3E680000",
+          "f32": 0.2265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 59,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E6C0000",
+      "expected_f32": 0.23046875,
+      "observed": [
+        {
+          "bits": "0x3E6C0000",
+          "f32": 0.23046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 60,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E700000",
+      "expected_f32": 0.234375,
+      "observed": [
+        {
+          "bits": "0x3E700000",
+          "f32": 0.234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 61,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E740000",
+      "expected_f32": 0.23828125,
+      "observed": [
+        {
+          "bits": "0x3E740000",
+          "f32": 0.23828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 62,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E780000",
+      "expected_f32": 0.2421875,
+      "observed": [
+        {
+          "bits": "0x3E780000",
+          "f32": 0.2421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 63,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E7C0000",
+      "expected_f32": 0.24609375,
+      "observed": [
+        {
+          "bits": "0x3E7C0000",
+          "f32": 0.24609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 64,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E800000",
+      "expected_f32": 0.25,
+      "observed": [
+        {
+          "bits": "0x3E800000",
+          "f32": 0.25,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 65,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E820000",
+      "expected_f32": 0.25390625,
+      "observed": [
+        {
+          "bits": "0x3E820000",
+          "f32": 0.25390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 66,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E840000",
+      "expected_f32": 0.2578125,
+      "observed": [
+        {
+          "bits": "0x3E840000",
+          "f32": 0.2578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 67,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E860000",
+      "expected_f32": 0.26171875,
+      "observed": [
+        {
+          "bits": "0x3E860000",
+          "f32": 0.26171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 68,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E880000",
+      "expected_f32": 0.265625,
+      "observed": [
+        {
+          "bits": "0x3E880000",
+          "f32": 0.265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 69,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E8A0000",
+      "expected_f32": 0.26953125,
+      "observed": [
+        {
+          "bits": "0x3E8A0000",
+          "f32": 0.26953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 70,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E8C0000",
+      "expected_f32": 0.2734375,
+      "observed": [
+        {
+          "bits": "0x3E8C0000",
+          "f32": 0.2734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 71,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E8E0000",
+      "expected_f32": 0.27734375,
+      "observed": [
+        {
+          "bits": "0x3E8E0000",
+          "f32": 0.27734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 72,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E900000",
+      "expected_f32": 0.28125,
+      "observed": [
+        {
+          "bits": "0x3E900000",
+          "f32": 0.28125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 73,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E920000",
+      "expected_f32": 0.28515625,
+      "observed": [
+        {
+          "bits": "0x3E920000",
+          "f32": 0.28515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 74,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E940000",
+      "expected_f32": 0.2890625,
+      "observed": [
+        {
+          "bits": "0x3E940000",
+          "f32": 0.2890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 75,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E960000",
+      "expected_f32": 0.29296875,
+      "observed": [
+        {
+          "bits": "0x3E960000",
+          "f32": 0.29296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 76,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E980000",
+      "expected_f32": 0.296875,
+      "observed": [
+        {
+          "bits": "0x3E980000",
+          "f32": 0.296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 77,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E9A0000",
+      "expected_f32": 0.30078125,
+      "observed": [
+        {
+          "bits": "0x3E9A0000",
+          "f32": 0.30078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 78,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E9C0000",
+      "expected_f32": 0.3046875,
+      "observed": [
+        {
+          "bits": "0x3E9C0000",
+          "f32": 0.3046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 79,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3E9E0000",
+      "expected_f32": 0.30859375,
+      "observed": [
+        {
+          "bits": "0x3E9E0000",
+          "f32": 0.30859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 80,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EA00000",
+      "expected_f32": 0.3125,
+      "observed": [
+        {
+          "bits": "0x3EA00000",
+          "f32": 0.3125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 81,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EA20000",
+      "expected_f32": 0.31640625,
+      "observed": [
+        {
+          "bits": "0x3EA20000",
+          "f32": 0.31640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 82,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EA40000",
+      "expected_f32": 0.3203125,
+      "observed": [
+        {
+          "bits": "0x3EA40000",
+          "f32": 0.3203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 83,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EA60000",
+      "expected_f32": 0.32421875,
+      "observed": [
+        {
+          "bits": "0x3EA60000",
+          "f32": 0.32421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 84,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EA80000",
+      "expected_f32": 0.328125,
+      "observed": [
+        {
+          "bits": "0x3EA80000",
+          "f32": 0.328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 85,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EAA0000",
+      "expected_f32": 0.33203125,
+      "observed": [
+        {
+          "bits": "0x3EAA0000",
+          "f32": 0.33203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 86,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EAC0000",
+      "expected_f32": 0.3359375,
+      "observed": [
+        {
+          "bits": "0x3EAC0000",
+          "f32": 0.3359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 87,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EAE0000",
+      "expected_f32": 0.33984375,
+      "observed": [
+        {
+          "bits": "0x3EAE0000",
+          "f32": 0.33984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 88,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EB00000",
+      "expected_f32": 0.34375,
+      "observed": [
+        {
+          "bits": "0x3EB00000",
+          "f32": 0.34375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 89,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EB20000",
+      "expected_f32": 0.34765625,
+      "observed": [
+        {
+          "bits": "0x3EB20000",
+          "f32": 0.34765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 90,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EB40000",
+      "expected_f32": 0.3515625,
+      "observed": [
+        {
+          "bits": "0x3EB40000",
+          "f32": 0.3515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 91,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EB60000",
+      "expected_f32": 0.35546875,
+      "observed": [
+        {
+          "bits": "0x3EB60000",
+          "f32": 0.35546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 92,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EB80000",
+      "expected_f32": 0.359375,
+      "observed": [
+        {
+          "bits": "0x3EB80000",
+          "f32": 0.359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 93,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EBA0000",
+      "expected_f32": 0.36328125,
+      "observed": [
+        {
+          "bits": "0x3EBA0000",
+          "f32": 0.36328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 94,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EBC0000",
+      "expected_f32": 0.3671875,
+      "observed": [
+        {
+          "bits": "0x3EBC0000",
+          "f32": 0.3671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 95,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EBE0000",
+      "expected_f32": 0.37109375,
+      "observed": [
+        {
+          "bits": "0x3EBE0000",
+          "f32": 0.37109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 96,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EC00000",
+      "expected_f32": 0.375,
+      "observed": [
+        {
+          "bits": "0x3EC00000",
+          "f32": 0.375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 97,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EC20000",
+      "expected_f32": 0.37890625,
+      "observed": [
+        {
+          "bits": "0x3EC20000",
+          "f32": 0.37890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 98,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EC40000",
+      "expected_f32": 0.3828125,
+      "observed": [
+        {
+          "bits": "0x3EC40000",
+          "f32": 0.3828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 99,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EC60000",
+      "expected_f32": 0.38671875,
+      "observed": [
+        {
+          "bits": "0x3EC60000",
+          "f32": 0.38671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 100,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EC80000",
+      "expected_f32": 0.390625,
+      "observed": [
+        {
+          "bits": "0x3EC80000",
+          "f32": 0.390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 101,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ECA0000",
+      "expected_f32": 0.39453125,
+      "observed": [
+        {
+          "bits": "0x3ECA0000",
+          "f32": 0.39453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 102,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ECC0000",
+      "expected_f32": 0.3984375,
+      "observed": [
+        {
+          "bits": "0x3ECC0000",
+          "f32": 0.3984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 103,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ECE0000",
+      "expected_f32": 0.40234375,
+      "observed": [
+        {
+          "bits": "0x3ECE0000",
+          "f32": 0.40234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 104,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ED00000",
+      "expected_f32": 0.40625,
+      "observed": [
+        {
+          "bits": "0x3ED00000",
+          "f32": 0.40625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 105,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ED20000",
+      "expected_f32": 0.41015625,
+      "observed": [
+        {
+          "bits": "0x3ED20000",
+          "f32": 0.41015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 106,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ED40000",
+      "expected_f32": 0.4140625,
+      "observed": [
+        {
+          "bits": "0x3ED40000",
+          "f32": 0.4140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 107,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ED60000",
+      "expected_f32": 0.41796875,
+      "observed": [
+        {
+          "bits": "0x3ED60000",
+          "f32": 0.41796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 108,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3ED80000",
+      "expected_f32": 0.421875,
+      "observed": [
+        {
+          "bits": "0x3ED80000",
+          "f32": 0.421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 109,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EDA0000",
+      "expected_f32": 0.42578125,
+      "observed": [
+        {
+          "bits": "0x3EDA0000",
+          "f32": 0.42578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 110,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EDC0000",
+      "expected_f32": 0.4296875,
+      "observed": [
+        {
+          "bits": "0x3EDC0000",
+          "f32": 0.4296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 111,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EDE0000",
+      "expected_f32": 0.43359375,
+      "observed": [
+        {
+          "bits": "0x3EDE0000",
+          "f32": 0.43359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 112,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EE00000",
+      "expected_f32": 0.4375,
+      "observed": [
+        {
+          "bits": "0x3EE00000",
+          "f32": 0.4375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 113,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EE20000",
+      "expected_f32": 0.44140625,
+      "observed": [
+        {
+          "bits": "0x3EE20000",
+          "f32": 0.44140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 114,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EE40000",
+      "expected_f32": 0.4453125,
+      "observed": [
+        {
+          "bits": "0x3EE40000",
+          "f32": 0.4453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 115,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EE60000",
+      "expected_f32": 0.44921875,
+      "observed": [
+        {
+          "bits": "0x3EE60000",
+          "f32": 0.44921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 116,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EE80000",
+      "expected_f32": 0.453125,
+      "observed": [
+        {
+          "bits": "0x3EE80000",
+          "f32": 0.453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 117,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EEA0000",
+      "expected_f32": 0.45703125,
+      "observed": [
+        {
+          "bits": "0x3EEA0000",
+          "f32": 0.45703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 118,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EEC0000",
+      "expected_f32": 0.4609375,
+      "observed": [
+        {
+          "bits": "0x3EEC0000",
+          "f32": 0.4609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 119,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EEE0000",
+      "expected_f32": 0.46484375,
+      "observed": [
+        {
+          "bits": "0x3EEE0000",
+          "f32": 0.46484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 120,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EF00000",
+      "expected_f32": 0.46875,
+      "observed": [
+        {
+          "bits": "0x3EF00000",
+          "f32": 0.46875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 121,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EF20000",
+      "expected_f32": 0.47265625,
+      "observed": [
+        {
+          "bits": "0x3EF20000",
+          "f32": 0.47265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 122,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EF40000",
+      "expected_f32": 0.4765625,
+      "observed": [
+        {
+          "bits": "0x3EF40000",
+          "f32": 0.4765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 123,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EF60000",
+      "expected_f32": 0.48046875,
+      "observed": [
+        {
+          "bits": "0x3EF60000",
+          "f32": 0.48046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 124,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EF80000",
+      "expected_f32": 0.484375,
+      "observed": [
+        {
+          "bits": "0x3EF80000",
+          "f32": 0.484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 125,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EFA0000",
+      "expected_f32": 0.48828125,
+      "observed": [
+        {
+          "bits": "0x3EFA0000",
+          "f32": 0.48828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 126,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EFC0000",
+      "expected_f32": 0.4921875,
+      "observed": [
+        {
+          "bits": "0x3EFC0000",
+          "f32": 0.4921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 127,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3EFE0000",
+      "expected_f32": 0.49609375,
+      "observed": [
+        {
+          "bits": "0x3EFE0000",
+          "f32": 0.49609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 128,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F000000",
+      "expected_f32": 0.5,
+      "observed": [
+        {
+          "bits": "0x3F000000",
+          "f32": 0.5,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 129,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F010000",
+      "expected_f32": 0.50390625,
+      "observed": [
+        {
+          "bits": "0x3F010000",
+          "f32": 0.50390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 130,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F020000",
+      "expected_f32": 0.5078125,
+      "observed": [
+        {
+          "bits": "0x3F020000",
+          "f32": 0.5078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 131,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F030000",
+      "expected_f32": 0.51171875,
+      "observed": [
+        {
+          "bits": "0x3F030000",
+          "f32": 0.51171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 132,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F040000",
+      "expected_f32": 0.515625,
+      "observed": [
+        {
+          "bits": "0x3F040000",
+          "f32": 0.515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 133,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F050000",
+      "expected_f32": 0.51953125,
+      "observed": [
+        {
+          "bits": "0x3F050000",
+          "f32": 0.51953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 134,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F060000",
+      "expected_f32": 0.5234375,
+      "observed": [
+        {
+          "bits": "0x3F060000",
+          "f32": 0.5234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 135,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F070000",
+      "expected_f32": 0.52734375,
+      "observed": [
+        {
+          "bits": "0x3F070000",
+          "f32": 0.52734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 136,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F080000",
+      "expected_f32": 0.53125,
+      "observed": [
+        {
+          "bits": "0x3F080000",
+          "f32": 0.53125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 137,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F090000",
+      "expected_f32": 0.53515625,
+      "observed": [
+        {
+          "bits": "0x3F090000",
+          "f32": 0.53515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 138,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0A0000",
+      "expected_f32": 0.5390625,
+      "observed": [
+        {
+          "bits": "0x3F0A0000",
+          "f32": 0.5390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 139,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0B0000",
+      "expected_f32": 0.54296875,
+      "observed": [
+        {
+          "bits": "0x3F0B0000",
+          "f32": 0.54296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 140,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0C0000",
+      "expected_f32": 0.546875,
+      "observed": [
+        {
+          "bits": "0x3F0C0000",
+          "f32": 0.546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 141,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0D0000",
+      "expected_f32": 0.55078125,
+      "observed": [
+        {
+          "bits": "0x3F0D0000",
+          "f32": 0.55078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 142,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0E0000",
+      "expected_f32": 0.5546875,
+      "observed": [
+        {
+          "bits": "0x3F0E0000",
+          "f32": 0.5546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 143,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F0F0000",
+      "expected_f32": 0.55859375,
+      "observed": [
+        {
+          "bits": "0x3F0F0000",
+          "f32": 0.55859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 144,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F100000",
+      "expected_f32": 0.5625,
+      "observed": [
+        {
+          "bits": "0x3F100000",
+          "f32": 0.5625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 145,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F110000",
+      "expected_f32": 0.56640625,
+      "observed": [
+        {
+          "bits": "0x3F110000",
+          "f32": 0.56640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 146,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F120000",
+      "expected_f32": 0.5703125,
+      "observed": [
+        {
+          "bits": "0x3F120000",
+          "f32": 0.5703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 147,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F130000",
+      "expected_f32": 0.57421875,
+      "observed": [
+        {
+          "bits": "0x3F130000",
+          "f32": 0.57421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 148,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F140000",
+      "expected_f32": 0.578125,
+      "observed": [
+        {
+          "bits": "0x3F140000",
+          "f32": 0.578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 149,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F150000",
+      "expected_f32": 0.58203125,
+      "observed": [
+        {
+          "bits": "0x3F150000",
+          "f32": 0.58203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 150,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F160000",
+      "expected_f32": 0.5859375,
+      "observed": [
+        {
+          "bits": "0x3F160000",
+          "f32": 0.5859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 151,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F170000",
+      "expected_f32": 0.58984375,
+      "observed": [
+        {
+          "bits": "0x3F170000",
+          "f32": 0.58984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 152,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F180000",
+      "expected_f32": 0.59375,
+      "observed": [
+        {
+          "bits": "0x3F180000",
+          "f32": 0.59375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 153,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F190000",
+      "expected_f32": 0.59765625,
+      "observed": [
+        {
+          "bits": "0x3F190000",
+          "f32": 0.59765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 154,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1A0000",
+      "expected_f32": 0.6015625,
+      "observed": [
+        {
+          "bits": "0x3F1A0000",
+          "f32": 0.6015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 155,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1B0000",
+      "expected_f32": 0.60546875,
+      "observed": [
+        {
+          "bits": "0x3F1B0000",
+          "f32": 0.60546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 156,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1C0000",
+      "expected_f32": 0.609375,
+      "observed": [
+        {
+          "bits": "0x3F1C0000",
+          "f32": 0.609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 157,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1D0000",
+      "expected_f32": 0.61328125,
+      "observed": [
+        {
+          "bits": "0x3F1D0000",
+          "f32": 0.61328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 158,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1E0000",
+      "expected_f32": 0.6171875,
+      "observed": [
+        {
+          "bits": "0x3F1E0000",
+          "f32": 0.6171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 159,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F1F0000",
+      "expected_f32": 0.62109375,
+      "observed": [
+        {
+          "bits": "0x3F1F0000",
+          "f32": 0.62109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 160,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F200000",
+      "expected_f32": 0.625,
+      "observed": [
+        {
+          "bits": "0x3F200000",
+          "f32": 0.625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 161,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F210000",
+      "expected_f32": 0.62890625,
+      "observed": [
+        {
+          "bits": "0x3F210000",
+          "f32": 0.62890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 162,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F220000",
+      "expected_f32": 0.6328125,
+      "observed": [
+        {
+          "bits": "0x3F220000",
+          "f32": 0.6328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 163,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F230000",
+      "expected_f32": 0.63671875,
+      "observed": [
+        {
+          "bits": "0x3F230000",
+          "f32": 0.63671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 164,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F240000",
+      "expected_f32": 0.640625,
+      "observed": [
+        {
+          "bits": "0x3F240000",
+          "f32": 0.640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 165,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F250000",
+      "expected_f32": 0.64453125,
+      "observed": [
+        {
+          "bits": "0x3F250000",
+          "f32": 0.64453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 166,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F260000",
+      "expected_f32": 0.6484375,
+      "observed": [
+        {
+          "bits": "0x3F260000",
+          "f32": 0.6484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 167,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F270000",
+      "expected_f32": 0.65234375,
+      "observed": [
+        {
+          "bits": "0x3F270000",
+          "f32": 0.65234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 168,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F280000",
+      "expected_f32": 0.65625,
+      "observed": [
+        {
+          "bits": "0x3F280000",
+          "f32": 0.65625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 169,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F290000",
+      "expected_f32": 0.66015625,
+      "observed": [
+        {
+          "bits": "0x3F290000",
+          "f32": 0.66015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 170,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2A0000",
+      "expected_f32": 0.6640625,
+      "observed": [
+        {
+          "bits": "0x3F2A0000",
+          "f32": 0.6640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 171,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2B0000",
+      "expected_f32": 0.66796875,
+      "observed": [
+        {
+          "bits": "0x3F2B0000",
+          "f32": 0.66796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 172,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2C0000",
+      "expected_f32": 0.671875,
+      "observed": [
+        {
+          "bits": "0x3F2C0000",
+          "f32": 0.671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 173,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2D0000",
+      "expected_f32": 0.67578125,
+      "observed": [
+        {
+          "bits": "0x3F2D0000",
+          "f32": 0.67578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 174,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2E0000",
+      "expected_f32": 0.6796875,
+      "observed": [
+        {
+          "bits": "0x3F2E0000",
+          "f32": 0.6796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 175,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F2F0000",
+      "expected_f32": 0.68359375,
+      "observed": [
+        {
+          "bits": "0x3F2F0000",
+          "f32": 0.68359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 176,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F300000",
+      "expected_f32": 0.6875,
+      "observed": [
+        {
+          "bits": "0x3F300000",
+          "f32": 0.6875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 177,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F310000",
+      "expected_f32": 0.69140625,
+      "observed": [
+        {
+          "bits": "0x3F310000",
+          "f32": 0.69140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 178,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F320000",
+      "expected_f32": 0.6953125,
+      "observed": [
+        {
+          "bits": "0x3F320000",
+          "f32": 0.6953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 179,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F330000",
+      "expected_f32": 0.69921875,
+      "observed": [
+        {
+          "bits": "0x3F330000",
+          "f32": 0.69921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 180,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F340000",
+      "expected_f32": 0.703125,
+      "observed": [
+        {
+          "bits": "0x3F340000",
+          "f32": 0.703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 181,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F350000",
+      "expected_f32": 0.70703125,
+      "observed": [
+        {
+          "bits": "0x3F350000",
+          "f32": 0.70703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 182,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F360000",
+      "expected_f32": 0.7109375,
+      "observed": [
+        {
+          "bits": "0x3F360000",
+          "f32": 0.7109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 183,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F370000",
+      "expected_f32": 0.71484375,
+      "observed": [
+        {
+          "bits": "0x3F370000",
+          "f32": 0.71484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 184,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F380000",
+      "expected_f32": 0.71875,
+      "observed": [
+        {
+          "bits": "0x3F380000",
+          "f32": 0.71875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 185,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F390000",
+      "expected_f32": 0.72265625,
+      "observed": [
+        {
+          "bits": "0x3F390000",
+          "f32": 0.72265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 186,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3A0000",
+      "expected_f32": 0.7265625,
+      "observed": [
+        {
+          "bits": "0x3F3A0000",
+          "f32": 0.7265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 187,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3B0000",
+      "expected_f32": 0.73046875,
+      "observed": [
+        {
+          "bits": "0x3F3B0000",
+          "f32": 0.73046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 188,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3C0000",
+      "expected_f32": 0.734375,
+      "observed": [
+        {
+          "bits": "0x3F3C0000",
+          "f32": 0.734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 189,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3D0000",
+      "expected_f32": 0.73828125,
+      "observed": [
+        {
+          "bits": "0x3F3D0000",
+          "f32": 0.73828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 190,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3E0000",
+      "expected_f32": 0.7421875,
+      "observed": [
+        {
+          "bits": "0x3F3E0000",
+          "f32": 0.7421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 191,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F3F0000",
+      "expected_f32": 0.74609375,
+      "observed": [
+        {
+          "bits": "0x3F3F0000",
+          "f32": 0.74609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 192,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F400000",
+      "expected_f32": 0.75,
+      "observed": [
+        {
+          "bits": "0x3F400000",
+          "f32": 0.75,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 193,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F410000",
+      "expected_f32": 0.75390625,
+      "observed": [
+        {
+          "bits": "0x3F410000",
+          "f32": 0.75390625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 194,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F420000",
+      "expected_f32": 0.7578125,
+      "observed": [
+        {
+          "bits": "0x3F420000",
+          "f32": 0.7578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 195,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F430000",
+      "expected_f32": 0.76171875,
+      "observed": [
+        {
+          "bits": "0x3F430000",
+          "f32": 0.76171875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 196,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F440000",
+      "expected_f32": 0.765625,
+      "observed": [
+        {
+          "bits": "0x3F440000",
+          "f32": 0.765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 197,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F450000",
+      "expected_f32": 0.76953125,
+      "observed": [
+        {
+          "bits": "0x3F450000",
+          "f32": 0.76953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 198,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F460000",
+      "expected_f32": 0.7734375,
+      "observed": [
+        {
+          "bits": "0x3F460000",
+          "f32": 0.7734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 199,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F470000",
+      "expected_f32": 0.77734375,
+      "observed": [
+        {
+          "bits": "0x3F470000",
+          "f32": 0.77734375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 200,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F480000",
+      "expected_f32": 0.78125,
+      "observed": [
+        {
+          "bits": "0x3F480000",
+          "f32": 0.78125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 201,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F490000",
+      "expected_f32": 0.78515625,
+      "observed": [
+        {
+          "bits": "0x3F490000",
+          "f32": 0.78515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 202,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4A0000",
+      "expected_f32": 0.7890625,
+      "observed": [
+        {
+          "bits": "0x3F4A0000",
+          "f32": 0.7890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 203,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4B0000",
+      "expected_f32": 0.79296875,
+      "observed": [
+        {
+          "bits": "0x3F4B0000",
+          "f32": 0.79296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 204,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4C0000",
+      "expected_f32": 0.796875,
+      "observed": [
+        {
+          "bits": "0x3F4C0000",
+          "f32": 0.796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 205,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4D0000",
+      "expected_f32": 0.80078125,
+      "observed": [
+        {
+          "bits": "0x3F4D0000",
+          "f32": 0.80078125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 206,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4E0000",
+      "expected_f32": 0.8046875,
+      "observed": [
+        {
+          "bits": "0x3F4E0000",
+          "f32": 0.8046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 207,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F4F0000",
+      "expected_f32": 0.80859375,
+      "observed": [
+        {
+          "bits": "0x3F4F0000",
+          "f32": 0.80859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 208,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F500000",
+      "expected_f32": 0.8125,
+      "observed": [
+        {
+          "bits": "0x3F500000",
+          "f32": 0.8125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 209,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F510000",
+      "expected_f32": 0.81640625,
+      "observed": [
+        {
+          "bits": "0x3F510000",
+          "f32": 0.81640625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 210,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F520000",
+      "expected_f32": 0.8203125,
+      "observed": [
+        {
+          "bits": "0x3F520000",
+          "f32": 0.8203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 211,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F530000",
+      "expected_f32": 0.82421875,
+      "observed": [
+        {
+          "bits": "0x3F530000",
+          "f32": 0.82421875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 212,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F540000",
+      "expected_f32": 0.828125,
+      "observed": [
+        {
+          "bits": "0x3F540000",
+          "f32": 0.828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 213,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F550000",
+      "expected_f32": 0.83203125,
+      "observed": [
+        {
+          "bits": "0x3F550000",
+          "f32": 0.83203125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 214,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F560000",
+      "expected_f32": 0.8359375,
+      "observed": [
+        {
+          "bits": "0x3F560000",
+          "f32": 0.8359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 215,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F570000",
+      "expected_f32": 0.83984375,
+      "observed": [
+        {
+          "bits": "0x3F570000",
+          "f32": 0.83984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 216,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F580000",
+      "expected_f32": 0.84375,
+      "observed": [
+        {
+          "bits": "0x3F580000",
+          "f32": 0.84375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 217,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F590000",
+      "expected_f32": 0.84765625,
+      "observed": [
+        {
+          "bits": "0x3F590000",
+          "f32": 0.84765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 218,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5A0000",
+      "expected_f32": 0.8515625,
+      "observed": [
+        {
+          "bits": "0x3F5A0000",
+          "f32": 0.8515625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 219,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5B0000",
+      "expected_f32": 0.85546875,
+      "observed": [
+        {
+          "bits": "0x3F5B0000",
+          "f32": 0.85546875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 220,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5C0000",
+      "expected_f32": 0.859375,
+      "observed": [
+        {
+          "bits": "0x3F5C0000",
+          "f32": 0.859375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 221,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5D0000",
+      "expected_f32": 0.86328125,
+      "observed": [
+        {
+          "bits": "0x3F5D0000",
+          "f32": 0.86328125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 222,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5E0000",
+      "expected_f32": 0.8671875,
+      "observed": [
+        {
+          "bits": "0x3F5E0000",
+          "f32": 0.8671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 223,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F5F0000",
+      "expected_f32": 0.87109375,
+      "observed": [
+        {
+          "bits": "0x3F5F0000",
+          "f32": 0.87109375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 224,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F600000",
+      "expected_f32": 0.875,
+      "observed": [
+        {
+          "bits": "0x3F600000",
+          "f32": 0.875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 225,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F610000",
+      "expected_f32": 0.87890625,
+      "observed": [
+        {
+          "bits": "0x3F610000",
+          "f32": 0.87890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 226,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F620000",
+      "expected_f32": 0.8828125,
+      "observed": [
+        {
+          "bits": "0x3F620000",
+          "f32": 0.8828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 227,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F630000",
+      "expected_f32": 0.88671875,
+      "observed": [
+        {
+          "bits": "0x3F630000",
+          "f32": 0.88671875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 228,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F640000",
+      "expected_f32": 0.890625,
+      "observed": [
+        {
+          "bits": "0x3F640000",
+          "f32": 0.890625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 229,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F650000",
+      "expected_f32": 0.89453125,
+      "observed": [
+        {
+          "bits": "0x3F650000",
+          "f32": 0.89453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 230,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F660000",
+      "expected_f32": 0.8984375,
+      "observed": [
+        {
+          "bits": "0x3F660000",
+          "f32": 0.8984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 231,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F670000",
+      "expected_f32": 0.90234375,
+      "observed": [
+        {
+          "bits": "0x3F670000",
+          "f32": 0.90234375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 232,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F680000",
+      "expected_f32": 0.90625,
+      "observed": [
+        {
+          "bits": "0x3F680000",
+          "f32": 0.90625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 233,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F690000",
+      "expected_f32": 0.91015625,
+      "observed": [
+        {
+          "bits": "0x3F690000",
+          "f32": 0.91015625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 234,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6A0000",
+      "expected_f32": 0.9140625,
+      "observed": [
+        {
+          "bits": "0x3F6A0000",
+          "f32": 0.9140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 235,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6B0000",
+      "expected_f32": 0.91796875,
+      "observed": [
+        {
+          "bits": "0x3F6B0000",
+          "f32": 0.91796875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 236,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6C0000",
+      "expected_f32": 0.921875,
+      "observed": [
+        {
+          "bits": "0x3F6C0000",
+          "f32": 0.921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 237,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6D0000",
+      "expected_f32": 0.92578125,
+      "observed": [
+        {
+          "bits": "0x3F6D0000",
+          "f32": 0.92578125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 238,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6E0000",
+      "expected_f32": 0.9296875,
+      "observed": [
+        {
+          "bits": "0x3F6E0000",
+          "f32": 0.9296875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 239,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F6F0000",
+      "expected_f32": 0.93359375,
+      "observed": [
+        {
+          "bits": "0x3F6F0000",
+          "f32": 0.93359375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 240,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F700000",
+      "expected_f32": 0.9375,
+      "observed": [
+        {
+          "bits": "0x3F700000",
+          "f32": 0.9375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 241,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F710000",
+      "expected_f32": 0.94140625,
+      "observed": [
+        {
+          "bits": "0x3F710000",
+          "f32": 0.94140625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 242,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F720000",
+      "expected_f32": 0.9453125,
+      "observed": [
+        {
+          "bits": "0x3F720000",
+          "f32": 0.9453125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 243,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F730000",
+      "expected_f32": 0.94921875,
+      "observed": [
+        {
+          "bits": "0x3F730000",
+          "f32": 0.94921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 244,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F740000",
+      "expected_f32": 0.953125,
+      "observed": [
+        {
+          "bits": "0x3F740000",
+          "f32": 0.953125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 245,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F750000",
+      "expected_f32": 0.95703125,
+      "observed": [
+        {
+          "bits": "0x3F750000",
+          "f32": 0.95703125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 246,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F760000",
+      "expected_f32": 0.9609375,
+      "observed": [
+        {
+          "bits": "0x3F760000",
+          "f32": 0.9609375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 247,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F770000",
+      "expected_f32": 0.96484375,
+      "observed": [
+        {
+          "bits": "0x3F770000",
+          "f32": 0.96484375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 248,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F780000",
+      "expected_f32": 0.96875,
+      "observed": [
+        {
+          "bits": "0x3F780000",
+          "f32": 0.96875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 249,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F790000",
+      "expected_f32": 0.97265625,
+      "observed": [
+        {
+          "bits": "0x3F790000",
+          "f32": 0.97265625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 250,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F7A0000",
+      "expected_f32": 0.9765625,
+      "observed": [
+        {
+          "bits": "0x3F7A0000",
+          "f32": 0.9765625,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 251,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F7B0000",
+      "expected_f32": 0.98046875,
+      "observed": [
+        {
+          "bits": "0x3F7B0000",
+          "f32": 0.98046875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 252,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F7C0000",
+      "expected_f32": 0.984375,
+      "observed": [
+        {
+          "bits": "0x3F7C0000",
+          "f32": 0.984375,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 253,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F7D0000",
+      "expected_f32": 0.98828125,
+      "observed": [
+        {
+          "bits": "0x3F7D0000",
+          "f32": 0.98828125,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 254,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F7E0000",
+      "expected_f32": 0.9921875,
+      "observed": [
+        {
+          "bits": "0x3F7E0000",
+          "f32": 0.9921875,
+          "count": 3600
+        }
+      ]
+    },
+    {
+      "k": 255,
+      "count": 3600,
+      "matched": 3600,
+      "mismatched": 0,
+      "expected_bits": "0x3F800000",
+      "expected_f32": 1.0,
+      "observed": [
+        {
+          "bits": "0x3F800000",
+          "f32": 1.0,
+          "count": 3600
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# 源: prep_only_fusedid.mlir
+   1: #loc = loc(unknown)
+   2: module @prep_only_fusedid attributes {module.FLOPs = 3686400 : i64, module.chip = "ALL", module.platform = "ONNX", module.state = "TOP_F32", module.top_run_mode = "STATIC", module.weight_file = "prep_only_fusedid_top_f32_all_weight.npz"} {
+   3:   func.func @main(%arg0: tensor<1x3x480x640xf32> loc(unknown)) -> tensor<1x3x480x640xf32> {
+   4:     %0 = "top.Input"(%arg0) {channel_format = "nchw", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format = "rgb", resize_dims = [480, 640], scale = [1.000000e+00, 1.000000e+00, 1.000000e+00], yuv_type = ""} : (tensor<1x3x480x...
+   5:     %1 = "top.AddConst"(%0) {const_val = -2.540000e+02 : f64, do_relu = true, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc2)
+   6:     %2 = "top.Add"(%0, %1) {do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>, tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc3)
+   7:     %3 = "top.MulConst"(%2) {const_val = 3.906250e-03 : f64, do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xf32>) -> tensor<1x3x480x640xf32> loc(#loc4)
+   8:     return %3 : tensor<1x3x480x640xf32> loc(#loc)
+   9:   } loc(#loc)
+  10: } loc(#loc)
+  11: #loc1 = loc("images")
+  12: #loc2 = loc("mask_relu_Relu")
+  13: #loc3 = loc("sum_u8_mask_Add")
+  14: #loc4 = loc("scaled_input_Mul")
+  15: 
