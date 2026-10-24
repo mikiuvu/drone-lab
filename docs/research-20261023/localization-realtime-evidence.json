@@ -14,7 +14,7 @@
       "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
       "bytes": 2722432
     },
-    "host_binary_sha256": "21caf41175db05f71d0cda7f784f76d7a9e7a701c9ca95ca70e62c0b95407403",
+    "host_binary_sha256": "a0b17b02eccbe0938f32130f35b777ac4b4dab2d6aab63dab5a93810f70865aa",
     "legacy_rng_variant_sha256": "edd5bac6f9743feac9da7c7e6f5149139576ea18ee9d7a2c3d500d117b2c0c55",
     "board_binary_sha256": "a142d29f496dfa53193f528eb56b5cdc4d22f4f6a433458e840c738b6de9cc62",
     "board_recorded_result": {
@@ -196,6 +196,248 @@
       "input_fingerprint_fnv1a64": "de64c59c27a8162a",
       "kind": "synthesized",
       "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+    }
+  },
+  "terrain_raycast_optimization": {
+    "note": "boxHit 的逐轴平行判断改为每次射线预计算的 parallel_mask；几何阈值、遍历上限与最近命中策略不变",
+    "old_source_sha256": "867b41299cd647dad22d022ac51aa2131031c5eaa5245abbab0fb928e00baaf3",
+    "new_source_sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "baseline_binary_sha256": "dc21fc8a9fb010d5a882db57934ba113d608af6dd4c6036fa99471161d325071",
+    "new_binary_sha256": "523f31c2b8009bf2963e1069c70a119597c650330690cf10476760bf0baf76cc",
+    "host_before_binary_sha256": "21caf41175db05f71d0cda7f784f76d7a9e7a701c9ca95ca70e62c0b95407403",
+    "host_after_binary_sha256": "a0b17b02eccbe0938f32130f35b777ac4b4dab2d6aab63dab5a93810f70865aa",
+    "ray_sweep": {
+      "note": "指纹覆盖命中标志、depth、交点与法向；边界用例含完全平行、1e-12 阈值两侧与负方向",
+      "edge_rays": 2574,
+      "edge_hits": 314,
+      "edge_fingerprint_fnv1a64": "716782c8ee807f7a",
+      "random_rays": 2000000,
+      "random_hits": 216625,
+      "random_fingerprint_fnv1a64": "de0767b1a09bc0d3",
+      "old_new_identical": true
+    },
+    "host_ab_estimator_s": {
+      "before": {
+        "min": 0.23403773799999972,
+        "median": 0.23809882300000015,
+        "max": 0.24607927199999988
+      },
+      "after": {
+        "min": 0.20941435699999983,
+        "median": 0.21590435400000008,
+        "max": 0.21700830699999993
+      }
+    },
+    "board_ab": {
+      "remote": "/root/board-localization/20261024-161802",
+      "inputs": {
+        "replay_baseline": {
+          "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-riscv64\\baseline\\board_localization_replay",
+          "bytes": 411512,
+          "sha256": "dc21fc8a9fb010d5a882db57934ba113d608af6dd4c6036fa99471161d325071"
+        },
+        "replay_new": {
+          "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-riscv64\\board_localization_replay",
+          "bytes": 411512,
+          "sha256": "523f31c2b8009bf2963e1069c70a119597c650330690cf10476760bf0baf76cc"
+        },
+        "terrain.rmtmap": {
+          "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+          "bytes": 40461668,
+          "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+        },
+        "truth.jsonl": {
+          "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+          "bytes": 2722432,
+          "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+        },
+        "measurements.jsonl": {
+          "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+          "bytes": 325222,
+          "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+        }
+      },
+      "configurations": [
+        {
+          "binary": "baseline",
+          "mode": "synth",
+          "paced": "0",
+          "exit_status": 0,
+          "remote_wall_s": 15.603,
+          "loop_wall_s": 12.38190884,
+          "ticks_per_second": 80.84375462095552,
+          "estimator_s": 9.111584999999996,
+          "estimator_ms_p95": 70.41212,
+          "estimator_ms_max": 144.83068,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 12.332127,
+          "peak_rss_kib": 41900,
+          "xy_rmse_m": 0.03692680576521174,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "1f8e9501c21a758b",
+          "input_fingerprint_fnv1a64": "a4f9b022154c583a"
+        },
+        {
+          "binary": "new",
+          "mode": "synth",
+          "paced": "0",
+          "exit_status": 0,
+          "remote_wall_s": 16.072,
+          "loop_wall_s": 11.67047448,
+          "ticks_per_second": 85.77200538979287,
+          "estimator_s": 8.577822319999997,
+          "estimator_ms_p95": 67.08136,
+          "estimator_ms_max": 135.11404,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 11.645989,
+          "peak_rss_kib": 41916,
+          "xy_rmse_m": 0.03692680576521174,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "1f8e9501c21a758b",
+          "input_fingerprint_fnv1a64": "a4f9b022154c583a"
+        },
+        {
+          "binary": "baseline",
+          "mode": "synth",
+          "paced": "1",
+          "exit_status": 0,
+          "remote_wall_s": 16.386,
+          "loop_wall_s": 12.5040698,
+          "ticks_per_second": 80.05393571939274,
+          "estimator_s": 9.20033063999999,
+          "estimator_ms_p95": 71.55344,
+          "estimator_ms_max": 145.15568000000002,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 12.463944999999999,
+          "peak_rss_kib": 41916,
+          "xy_rmse_m": 0.03692680576521174,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "1f8e9501c21a758b",
+          "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+          "schedule_deadline_misses": 1001,
+          "final_schedule_lag_ms": 2504.05128,
+          "schedule_lag_ms_p95": 2942.29796
+        },
+        {
+          "binary": "new",
+          "mode": "synth",
+          "paced": "1",
+          "exit_status": 0,
+          "remote_wall_s": 17.584,
+          "loop_wall_s": 11.5982488,
+          "ticks_per_second": 86.30613269823975,
+          "estimator_s": 8.52348183999999,
+          "estimator_ms_p95": 66.49996,
+          "estimator_ms_max": 134.89212,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 11.560226,
+          "peak_rss_kib": 41916,
+          "xy_rmse_m": 0.03692680576521174,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "1f8e9501c21a758b",
+          "input_fingerprint_fnv1a64": "a4f9b022154c583a",
+          "schedule_deadline_misses": 1001,
+          "final_schedule_lag_ms": 1598.23008,
+          "schedule_lag_ms_p95": 2427.53564
+        },
+        {
+          "binary": "baseline",
+          "mode": "file",
+          "paced": "0",
+          "exit_status": 0,
+          "remote_wall_s": 13.964,
+          "loop_wall_s": 9.2300804,
+          "ticks_per_second": 108.44975954922343,
+          "estimator_s": 9.197672519999994,
+          "estimator_ms_p95": 71.70448,
+          "estimator_ms_max": 144.71024,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 9.193339,
+          "peak_rss_kib": 42184,
+          "xy_rmse_m": 0.03692680576521158,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+          "input_fingerprint_fnv1a64": "2042c5553cb39432"
+        },
+        {
+          "binary": "new",
+          "mode": "file",
+          "paced": "0",
+          "exit_status": 0,
+          "remote_wall_s": 11.979,
+          "loop_wall_s": 8.55493692,
+          "ticks_per_second": 117.00846065385133,
+          "estimator_s": 8.522173959999975,
+          "estimator_ms_p95": 66.73524,
+          "estimator_ms_max": 134.827,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 8.534337,
+          "peak_rss_kib": 42156,
+          "xy_rmse_m": 0.03692680576521158,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+          "input_fingerprint_fnv1a64": "2042c5553cb39432"
+        },
+        {
+          "binary": "baseline",
+          "mode": "file",
+          "paced": "1",
+          "exit_status": 0,
+          "remote_wall_s": 14.633,
+          "loop_wall_s": 10.21673548,
+          "ticks_per_second": 97.97650158991881,
+          "estimator_s": 9.253899799999978,
+          "estimator_ms_p95": 71.8254,
+          "estimator_ms_max": 146.12956,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 9.250561000000001,
+          "peak_rss_kib": 42140,
+          "xy_rmse_m": 0.03692680576521158,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+          "input_fingerprint_fnv1a64": "2042c5553cb39432",
+          "schedule_deadline_misses": 888,
+          "final_schedule_lag_ms": 216.71644,
+          "schedule_lag_ms_p95": 1020.04808
+        },
+        {
+          "binary": "new",
+          "mode": "file",
+          "paced": "1",
+          "exit_status": 0,
+          "remote_wall_s": 14.094,
+          "loop_wall_s": 10.15271596,
+          "ticks_per_second": 98.59430756693799,
+          "estimator_s": 8.573659279999989,
+          "estimator_ms_p95": 66.49072000000001,
+          "estimator_ms_max": 134.81112000000002,
+          "over_budget_ticks": 151,
+          "cpu_user_plus_sys_s": 8.584689000000001,
+          "peak_rss_kib": 42168,
+          "xy_rmse_m": 0.03692680576521158,
+          "tof_fused_accepted": 271,
+          "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+          "input_fingerprint_fnv1a64": "2042c5553cb39432",
+          "schedule_deadline_misses": 822,
+          "final_schedule_lag_ms": 152.69776,
+          "schedule_lag_ms_p95": 670.13716
+        }
+      ],
+      "results_remote_local_match": true
+    },
+    "companion_ctest": {
+      "note": "build/companion-tests（RelWithDebInfo，OpenCV 4.5.4）全量 ctest",
+      "tests": 22,
+      "passed": 21,
+      "failed": [
+        "flight_feedback_io"
+      ],
+      "failure_pre_existing": true,
+      "failure_detail": "flight_feedback_io.py:286 expect_yaw(-0.03) 实际 yaw_rad -1.03；用旧 terrain 源码重建 runner 后同一用例同样失败",
+      "old_terrain_runner_source_sha256": "867b41299cd647dad22d022ac51aa2131031c5eaa5245abbab0fb928e00baaf3",
+      "old_terrain_failure_log": "build/companion-tests/Testing/Temporary/LastTest.log",
+      "last_test_log_sha256": "eab49805c8d25875f89f526d26fe865b6c4c91b9490c8618b75831b477aa7dab",
+      "new_terrain_runner_sha256": "f08df540d839b51dababebe9d5e9459de3866f323258af0f8d45ecf8896b1017"
     }
   }
 }

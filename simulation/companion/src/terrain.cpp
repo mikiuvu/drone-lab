@@ -27,21 +27,34 @@ constexpr uint32_t kCompactVersion=1;
 constexpr uint32_t kCompactFlagThresholdsFloat64=1u;
 constexpr size_t kCompactTriangleBytes=sizeof(float)*9;
 constexpr size_t kCompactNodeBytes=32;
+// 单轴 slab 区间：进入/离开参数排序后并入 [near,far]。
+inline void slabAxis(double _low,double _high,double _origin,double _inverse,double& _near,double& _far) {
+  double lo=(_low-1e-6-_origin)*_inverse, hi=(_high+1e-6-_origin)*_inverse;
+  if(lo>hi)std::swap(lo,hi);
+  _near=std::max(_near,lo); _far=std::min(_far,hi);
+}
+// Slab 方法：分别计算射线在三个轴向区间的进入/离开参数，取交集 [near,far]。
+// parallel_mask 的第 a 位表示 |ray(a)|<1e-12：该轴不能除以近零方向分量，只检查起点是否在区间内。
+// 该掩码每次射线只算一遍，因此逐节点判断不再重复取方向分量与比较。
 bool boxHit(const Eigen::Vector3f& low, const Eigen::Vector3f& high,
-            const Eigen::Vector3d& origin, const Eigen::Vector3d& ray,const Eigen::Vector3d& inverse_ray,
+            const Eigen::Vector3d& origin,const Eigen::Vector3d& inverse_ray,int parallel_mask,
             double far, double& near) {
-  // Slab 方法：分别计算射线在三个轴向区间的进入/离开参数，取交集 [near,far]。
-  // 与某轴平行时不能除以近零方向分量，只检查起点是否位于该轴区间内。
   near = 0;
-  for (int a=0; a<3; ++a) {
-    if (std::abs(ray(a)) < 1e-12) {
-      if (origin(a)<low(a)-1e-6 || origin(a)>high(a)+1e-6) return false;
-    } else {
-      double lo=(low(a)-1e-6-origin(a))*inverse_ray(a), hi=(high(a)+1e-6-origin(a))*inverse_ray(a);
-      if(lo>hi)std::swap(lo,hi);
-      near=std::max(near,lo); far=std::min(far,hi);
+  if (parallel_mask==0) {
+    // 常见情形：三轴都不与射线平行，省掉逐轴平行判断。
+    for (int a=0; a<3; ++a) {
+      slabAxis(low(a),high(a),origin(a),inverse_ray(a),near,far);
       if(near>far)return false;
     }
+    return true;
+  }
+  for (int a=0; a<3; ++a) {
+    if (parallel_mask&(1<<a)) {
+      if (origin(a)<low(a)-1e-6 || origin(a)>high(a)+1e-6) return false;
+      continue;
+    }
+    slabAxis(low(a),high(a),origin(a),inverse_ray(a),near,far);
+    if(near>far)return false;
   }
   return true;
 }
@@ -245,9 +258,13 @@ bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ra
   const double ray_norm=ray.norm();
   if(ray_norm<1e-9)return false;
   Eigen::Vector3d inverse_ray=Eigen::Vector3d::Zero();
-  for(int axis=0;axis<3;++axis)if(std::abs(ray(axis))>=1e-12)inverse_ray(axis)=1/ray(axis);
+  int parallel_mask=0;
+  for(int axis=0;axis<3;++axis){
+    if(std::abs(ray(axis))<1e-12)parallel_mask|=1<<axis;
+    else inverse_ray(axis)=1/ray(axis);
+  }
   double root_near;
-  if(!boxHit(nodes_[0].low,nodes_[0].high,origin,ray,inverse_ray,max_depth,root_near))return false;
+  if(!boxHit(nodes_[0].low,nodes_[0].high,origin,inverse_ray,parallel_mask,max_depth,root_near))return false;
   struct Visit { uint32_t node; double near; };
   // 每个有效槽位在入栈时完整赋值，未使用槽位无需清零。
   std::array<Visit,64> stack;size_t pending=1;stack[0]={0,root_near};
@@ -262,7 +279,7 @@ bool TerrainMap::raycast(const Eigen::Vector3d& origin,const Eigen::Vector3d& ra
     if(n.second<=0) {
       const uint32_t left=n.first,right=static_cast<uint32_t>(-static_cast<int64_t>(n.second));
       double a,b;const auto& l=nodes_[left];const auto& r=nodes_[right];
-      const bool hl=boxHit(l.low,l.high,origin,ray,inverse_ray,best,a),hr=boxHit(r.low,r.high,origin,ray,inverse_ray,best,b);
+      const bool hl=boxHit(l.low,l.high,origin,inverse_ray,parallel_mask,best,a),hr=boxHit(r.low,r.high,origin,inverse_ray,parallel_mask,best,b);
       if(pending+2>stack.size())return false;
       // 栈后进先出，较近子树最后压入、最先处理；best 随命中缩短，可提前剪枝远处节点。
       if(hl&&hr){
