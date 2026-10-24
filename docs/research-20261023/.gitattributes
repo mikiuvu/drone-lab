@@ -1,0 +1,5 @@
+# 入库复现输入保持原始字节：同时关闭 text 与 eol，避免根 *.json text eol=lf 归一化改变 SHA-256。
+results/** -text -eol
+# 报告与图表按二进制存储，避免 EOL 转换破坏 PDF xref 与 PNG。
+report.pdf -text -eol -diff
+figures/*.png -text -eol -diff

@@ -2,43 +2,25 @@
   "schema": 1,
   "producer": "simulation/research/localization_study.cpp",
   "generator_command": "./simulation/research/build/localization_study --terrain simulation/models/terrain/rmuc_2027/terrain_triangles.f32 --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --scenarios simulation/research/scenarios.json --output build/research-20261023/localization-transit.json --trace build/research-20261023/localization-transit.trace.jsonl --start 7 --seconds 24 --eval-start 3 --landing-start 90 --landing-seconds 10 --seeds 2027,4099,6151 --jobs 8",
+  "revision_note": "含 2026-10-24 的 ToF 曝光几何与窗口内相对时间修正；修正前产物见 build/research-20261023/pre-fix-20261023/",
   "artifacts": [
     {
+      "path": "docs/research-20261023/results/localization-study.json",
+      "role": "结构化结果（入库副本）",
+      "bytes": 700704,
+      "sha256": "b179ab36fa37609f0126bedd1cdb6c6fcf6d5dd426b0d8d3980f8e8eddbb8fc0"
+    },
+    {
       "path": "build/research-20261023/localization-transit.json",
-      "role": "结构化结果",
-      "bytes": 693548,
-      "sha256": "e88319cd4cbe7d3374953bd877cce2d8915305f217443986b339ba44ab6329b4",
-      "top_level_keys": [
-        "communication_modes",
-        "fusion_modes",
-        "generator",
-        "initialization",
-        "limitations",
-        "paired_by_seed",
-        "profiles",
-        "rates_hz",
-        "runs",
-        "scenario_groups_available",
-        "scenario_groups_excluded",
-        "scenarios",
-        "scenarios_source",
-        "schema",
-        "sensor_model",
-        "sensor_noise",
-        "terrain",
-        "tof_error_model",
-        "tof_geometry",
-        "trajectory",
-        "vehicle0_tof_blackout_s",
-        "windows"
-      ]
+      "role": "结构化结果（原始产物，未入库）",
+      "bytes": 700704,
+      "sha256": "b179ab36fa37609f0126bedd1cdb6c6fcf6d5dd426b0d8d3980f8e8eddbb8fc0"
     },
     {
       "path": "build/research-20261023/localization-transit.trace.jsonl",
-      "role": "评分窗内每 0.1 s 的估计、真值、误差与标志",
-      "bytes": 31389460,
-      "sha256": "e5b89dca1d77ffdb32d0289a8f4c876cc5b891d4be980a3e3e11baf0e061d2c3",
-      "lines": 147744,
+      "role": "评分窗内每 0.1 s 的估计、真值、误差与标志（本地保留，不入库）",
+      "bytes": 31387692,
+      "sha256": "cb1eee0fd1cfd6f3cb46675d62e97b6e347067bebd9057a4269899835883c771",
       "fields": [
         "w",
         "s",
@@ -74,31 +56,54 @@
     {
       "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
       "role": "真值轨迹输入（只读输入）",
-      "bytes": 2722432
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
     },
     {
       "path": "simulation/models/terrain/rmuc_2027/terrain_triangles.f32",
       "role": "静态地形网格输入（只读输入）",
       "bytes": 27967968,
-      "triangles_raw": 776888,
+      "sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
       "triangles_loaded": 728933
+    },
+    {
+      "path": "docs/research-20261023/localization-findings.md",
+      "role": "结果说明文档",
+      "bytes": 26073,
+      "sha256": "3abc75a22010a971dfd97a9380d80ddec5ef8ea337bace2a79223453685dad8e"
     }
   ],
   "design": {
     "windows": [
       {
-        "name": "transit",
-        "start_s": 7.0,
-        "seconds": 24.0,
+        "clamped_to_record": false,
         "evaluation_start_s": 3.0,
-        "clamped_to_record": false
+        "intermittent_outage_effective_s": {
+          "end_s": 16.0,
+          "start_s": 8.0
+        },
+        "name": "transit",
+        "seconds": 24.0,
+        "start_s": 7.0,
+        "vehicle0_blackout_effective_s": {
+          "end_s": 16.0,
+          "start_s": 8.0
+        }
       },
       {
-        "name": "landing",
-        "start_s": 90.0,
-        "seconds": 10.0,
+        "clamped_to_record": false,
         "evaluation_start_s": 3.0,
-        "clamped_to_record": false
+        "intermittent_outage_effective_s": {
+          "end_s": 10.0,
+          "start_s": 8.0
+        },
+        "name": "landing",
+        "seconds": 10.0,
+        "start_s": 90.0,
+        "vehicle0_blackout_effective_s": {
+          "end_s": 10.0,
+          "start_s": 8.0
+        }
       }
     ],
     "scenarios": [
@@ -125,11 +130,31 @@
     ],
     "runs_per_window": 108,
     "runs_total": 216,
-    "samples_per_run_min": 4004,
-    "samples_per_run_max": 9604,
     "sensor_model_entries": 36,
     "paired_by_seed_entries": 72,
-    "fingerprint_unique_per_window_scenario_seed": true
+    "fingerprint_unique_per_window_scenario_seed": true,
+    "evaluation_start_is_absolute": true,
+    "input_diagnostics": [
+      {
+        "blackout_frames": 120,
+        "tof_frames": 361,
+        "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+        "uwb_outage_links": 960,
+        "window": "transit"
+      },
+      {
+        "blackout_frames": 31,
+        "tof_frames": 151,
+        "tof_geometry_time_offset_max_s": 3.333333467026023e-07,
+        "uwb_outage_links": 246,
+        "window": "landing"
+      }
+    ],
+    "tof_timing": {
+      "blackout_reference": "窗口内相对秒，超出窗口时截断",
+      "exposure_hz": 15.0,
+      "geometry_sampled_at": "帧曝光时刻的轨迹位置与 yaw"
+    }
   },
   "run_fields": {
     "xy_rmse_m": "评分窗内全部样本的世界 XY RMSE，单位 m",
@@ -159,6 +184,10 @@
     "dropped": "被丢弃概率判为无效的像素数",
     "out_of_range": "加噪后越出量程、判为无效的像素数",
     "vehicle0_blackout": "0 号机 ToF 黑障期间强制无效的像素数",
+    "blackout_frames": "窗口内 0 号机处于黑障的 ToF 帧数",
+    "tof_frames": "窗口内 ToF 帧总数",
+    "uwb_outage_links": "窗口内处于定时断链的队友链路次数",
+    "tof_geometry_time_offset_max_s": "ToF 帧时间戳与射线几何取样时刻的最大偏差",
     "valid_returns": "有效返回像素数",
     "terrain_error_*": "有效且未被遮挡的返回减真实几何深度的分布，单位 m"
   },

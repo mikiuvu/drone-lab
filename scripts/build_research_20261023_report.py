@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import statistics
 import sys
 from dataclasses import dataclass, field
@@ -103,7 +104,7 @@ COMM_ALIASES = {
 
 PROFILE_FIELDS = [
     ("noise_std_m", "白噪声标准差 m", 3),
-    ("range_sigma_per_m", "距离尺度噪声 1/m", 3),
+    ("range_sigma_per_m", "距离尺度系数 m/m", 3),
     ("bias_bound_m", "固定偏置上界 m", 3),
     ("scale_bound", "尺度偏差上界", 3),
     ("frame_bias_std_m", "逐帧公共误差 m", 3),
@@ -134,6 +135,23 @@ class MissingData(RuntimeError):
     """输入数据缺失或不满足报告要求。"""
 
 
+# 入库的复现输入：原始产物位于被忽略的 build/ 与 logs/，报告优先读取这里的副本。
+RESULTS_RELATIVE = Path("docs") / "research-20261023" / "results"
+LOCALIZATION_COPY_NAME = "localization-study.json"
+BOARD_COPY_DIR = "board"
+BOARD_COPY_FIXED = ("summary.json", "manifest.json", "device.txt")
+BOARD_COPY_PROFILES = (
+    "camera5",
+    "camera15",
+    "camera30",
+    "sustained15",
+    "allbranches15",
+    "uwbfallback15",
+    "rmuc2027_15",
+)
+BOARD_COPY_EXTRA = ("rmuc2027_15.kernel.log", "idle.summary.json")
+
+
 def read_json(path: Path):
     with path.open("r", encoding="utf-8") as stream:
         return json.load(stream)
@@ -145,6 +163,12 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def write_text_lf(path: Path, text: str) -> None:
+    """以 LF 行尾写入文本，使工作区字节与 git 索引一致，便于哈希复核。"""
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(text)
 
 
 def pick(mapping, *names):
@@ -455,7 +479,19 @@ class BoardProfile:
         return [stamp - origin for stamp in stamps]
 
     def cpu_series(self):
-        return [as_float(row.get("process_cpu_percent")) for row in self.resources]
+        """进程 CPU 曲线：由 process_cpu_seconds 与 elapsed_s 的相邻差分重算，首样本跳过。"""
+        series = []
+        previous = None
+        for row in self.resources:
+            elapsed = as_float(row.get("elapsed_s"))
+            seconds = as_float(row.get("process_cpu_seconds"))
+            if elapsed is None or seconds is None:
+                previous = None
+                continue
+            if previous is not None and elapsed > previous[1]:
+                series.append((elapsed, 100 * (seconds - previous[0]) / (elapsed - previous[1])))
+            previous = (seconds, elapsed)
+        return series
 
     def memory_series(self):
         return [as_float(row.get("available_memory_kib")) for row in self.resources]
@@ -508,13 +544,7 @@ class BoardSet:
 
 
 def load_board(root: Path) -> BoardSet:
-    base = root / "logs" / "research-20261023"
-    if not base.is_dir():
-        raise MissingData(f"缺少板端结果目录：{base}")
-    directories = sorted(path for path in base.iterdir() if path.is_dir())
-    if not directories:
-        raise MissingData(f"{base} 下没有运行目录")
-    directory = directories[-1]
+    directory, _origin = board_input_dir(root)
     summary_path = directory / "summary.json"
     if not summary_path.is_file():
         raise MissingData(f"缺少板端汇总文件：{summary_path}")
@@ -823,10 +853,14 @@ def normalize_localization(paths: list) -> Localization:
     )
 
 
-def localization_paths(root: Path) -> list:
+def localization_paths(root: Path) -> tuple:
+    """返回 (路径列表, 来源标记)；优先入库副本，缺失时回退到 build 下的原始产物。"""
+    tracked = root / RESULTS_RELATIVE / LOCALIZATION_COPY_NAME
+    if tracked.is_file():
+        return [tracked], "tracked"
     base = root / "build" / "research-20261023"
     if not base.is_dir():
-        raise MissingData(f"缺少定位结果目录：{base}")
+        raise MissingData(f"缺少定位结果：{tracked} 与 {base} 均不存在")
     paths = sorted(
         path
         for path in base.glob("localization-*.json")
@@ -834,7 +868,82 @@ def localization_paths(root: Path) -> list:
     )
     if not paths:
         raise MissingData(f"{base} 下没有 localization-*.json")
-    return paths
+    return paths, "build"
+
+
+def board_input_dir(root: Path) -> tuple:
+    """返回 (板端运行目录, 来源标记)；优先入库副本，缺失时回退到 logs 下的原始产物。"""
+    tracked = root / RESULTS_RELATIVE / BOARD_COPY_DIR
+    if tracked.is_dir():
+        runs = sorted(path for path in tracked.iterdir() if path.is_dir())
+        if runs:
+            return runs[-1], "tracked"
+    base = root / "logs" / "research-20261023"
+    if not base.is_dir():
+        raise MissingData(f"缺少板端结果：{tracked} 与 {base} 均不存在")
+    runs = sorted(path for path in base.iterdir() if path.is_dir())
+    if not runs:
+        raise MissingData(f"{base} 下没有运行目录")
+    return runs[-1], "logs"
+
+
+def _board_copy_keep(path: Path) -> bool:
+    """板端最小入库白名单：汇总、清单、设备信息、各工况原始 JSON 与 OOM 证据。"""
+    if path.name in BOARD_COPY_FIXED or path.name in BOARD_COPY_EXTRA:
+        return True
+    if path.suffix == ".json" and path.stem in BOARD_COPY_PROFILES:
+        return path.stat().st_size > 0
+    return False
+
+
+def sync_inputs(root: Path) -> int:
+    """把被 git 忽略的原始输入最小复制到入库目录，并打印哈希；不改动原始数据。"""
+    target_dir = root / RESULTS_RELATIVE
+    target_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+
+    paths, origin = localization_paths(root)
+    if origin == "tracked":
+        print(f"定位结果已在入库位置：{paths[0]}")
+        manifest[LOCALIZATION_COPY_NAME] = sha256_file(paths[0])
+    else:
+        destination = target_dir / LOCALIZATION_COPY_NAME
+        shutil.copy2(paths[0], destination)
+        manifest[LOCALIZATION_COPY_NAME] = sha256_file(destination)
+        print(f"复制定位结果：{paths[0]} -> {destination}")
+
+    logs_dir = root / "logs" / "research-20261023"
+    runs = sorted(path for path in logs_dir.iterdir() if path.is_dir()) if logs_dir.is_dir() else []
+    if not runs:
+        raise MissingData(f"{logs_dir} 下没有板端运行目录")
+    run = runs[-1]
+    destination_dir = target_dir / BOARD_COPY_DIR / run.name
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    for path in sorted(run.iterdir()):
+        if not path.is_file() or not _board_copy_keep(path):
+            continue
+        destination = destination_dir / path.name
+        shutil.copy2(path, destination)
+        manifest[f"{BOARD_COPY_DIR}/{run.name}/{path.name}"] = sha256_file(destination)
+        print(f"复制板端输入：{path} -> {destination}")
+
+    manifest_path = target_dir / "manifest.json"
+    write_text_lf(
+        manifest_path,
+        json.dumps(
+            {
+                "note": "由 scripts/build_research_20261023_report.py sync 复制的最小复现输入，未改动原始数据",
+                "localization_source": str(paths[0]),
+                "board_source": str(run),
+                "files": manifest,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+    )
+    print(f"写入清单：{manifest_path}")
+    return 0
 
 
 # ---------------------------------------------------------------- 数据集合
@@ -854,7 +963,7 @@ def collect(root: Path) -> ReportData:
     board = load_board(root)
     if not board.completed():
         raise MissingData("板端没有完成的测量配置")
-    paths = localization_paths(root)
+    paths, _origin = localization_paths(root)
     localization = normalize_localization(paths)
     sources = [scenarios.path, *board.sources, *paths]
     for extra in (
@@ -1169,7 +1278,14 @@ def figure_board_resources(data: ReportData, path: Path):
     profile = data.board.reference()
     times = profile.time_series()
     figure, axes = plt.subplots(1, 2, figsize=(7.2, 2.6))
-    axes[0].plot(times, profile.cpu_series(), color="#4C78A8", label="进程 CPU %（100% 为一个核）")
+    process_cpu = profile.cpu_series()
+    if process_cpu:
+        axes[0].plot(
+            [when for when, _value in process_cpu],
+            [value for _when, value in process_cpu],
+            color="#4C78A8",
+            label="进程 CPU %（100% 为一个核）",
+        )
     system_cpu = profile.system_cpu_series() or []
     if system_cpu:
         axes[0].plot(
@@ -1330,18 +1446,24 @@ def _incomplete_rows(data: ReportData):
 
 def _stage_rows(profile):
     rows = []
+    elapsed = profile.elapsed_s
     for stage, entry in profile.stages.items():
         if stage not in STAGE_LABELS:
             continue
-        if not as_float(entry.get("samples")):
+        samples = as_float(entry.get("samples"))
+        if not samples:
             continue
+        hz = as_float(entry.get("achieved_hz"))
+        if hz is None and elapsed:
+            hz = samples / elapsed
         p99 = as_float(entry.get("p99_ms")) or 0
         rows.append(
             (
                 p99,
                 [
                     STAGE_LABELS[stage],
-                    fmt(as_float(entry.get("samples")), 0),
+                    fmt(samples, 0),
+                    fmt(hz, 2),
                     fmt(as_float(entry.get("mean_ms"))),
                     fmt(as_float(entry.get("p95_ms"))),
                     fmt(as_float(entry.get("p99_ms"))),
@@ -1353,6 +1475,24 @@ def _stage_rows(profile):
         )
     rows.sort(key=lambda item: item[0], reverse=True)
     return [row for _key, row in rows]
+
+
+def _background_rows(profile):
+    """参考配置的后台周期工作线程：调用次数、频率与最长耗时，与主循环阶段分开。"""
+    background = profile.data.get("periodic_background")
+    if not isinstance(background, dict) or not background:
+        return []
+    return [
+        [
+            profile.name,
+            fmt(as_float(background.get("submitted")), 0),
+            fmt(as_float(background.get("completed")), 0),
+            fmt(as_float(background.get("failed")), 0),
+            fmt(as_float(background.get("max_ms")), 1),
+            fmt(as_float(background.get("last_ms")), 1),
+            fmt(as_float(background.get("nice")), 0),
+        ]
+    ]
 
 
 def _profile_rows(data: ReportData):
@@ -1391,8 +1531,12 @@ def _bottleneck_rows(data: ReportData, limit=8):
         for stage, entry in profile.stages.items():
             if stage not in STAGE_LABELS:
                 continue
-            if not as_float(entry.get("samples")):
+            samples = as_float(entry.get("samples"))
+            if not samples:
                 continue
+            hz = as_float(entry.get("achieved_hz"))
+            if hz is None and profile.elapsed_s:
+                hz = samples / profile.elapsed_s
             maximum = as_float(entry.get("max_ms")) or 0
             if stage not in worst or maximum > worst[stage][0]:
                 worst[stage] = (
@@ -1400,8 +1544,10 @@ def _bottleneck_rows(data: ReportData, limit=8):
                     [
                         STAGE_LABELS[stage],
                         profile.name,
-                        fmt(as_float(entry.get("samples")), 0),
+                        fmt(samples, 0),
+                        fmt(hz, 2),
                         fmt(as_float(entry.get("mean_ms"))),
+                        fmt(as_float(entry.get("p95_ms"))),
                         fmt(as_float(entry.get("p99_ms"))),
                         fmt(as_float(entry.get("max_ms"))),
                     ],
@@ -1531,6 +1677,7 @@ def occlusion_stats(data: ReportData):
             "occluded_rays": mean([as_float(row.get("robot_occluded_rays")) for row in rows]),
             "occluded_fraction": mean([as_float(row.get("robot_occluded_fraction")) for row in rows]),
             "robot_count": mean([as_float(row.get("robot_count")) for row in rows]),
+            "tof_frames": mean([as_float(row.get("tof_frames")) for row in rows]),
         }
     return stats
 
@@ -1667,12 +1814,12 @@ class Numbering:
 def _figure_source_rows(numbering: Numbering):
     specs = [
         ("未知机器人占位俯视投影", "simulation/research/scenarios.json", "占位体 center_m 与 size_m 投影到地图平面"),
-        ("各场景水平 RMSE（对数纵轴）", "localization-*.json", "每种子一个点，横条为组内 RMSE 中位数"),
-        ("水平有效率与大误差仍标为有效的比例", "localization-*.json", "xy_valid 与 false_valid 样本比例均值"),
-        ("通信受限相对完整共享的 RMSE 变化（纵轴对称对数）", "localization-*.json", "同种子配对差值：受限减完整共享"),
-        ("板端实际调用频率与跳过槽位比例", "logs/research-20261023/*/", "samples 除以 elapsed_s，跳过比例取 skipped 与 completed"),
-        ("板端阶段耗时", "logs/research-20261023/*/", "参考配置阶段 mean、p99 与 max，对数横轴"),
-        ("板端 CPU、温度与可用内存", "logs/research-20261023/*/", "逐秒资源采样与监控通道整机 CPU"),
+        ("各场景水平 RMSE（对数纵轴）", "results/localization-study.json", "每种子一个点，横条为组内 RMSE 中位数"),
+        ("水平有效率与大误差仍标为有效的比例", "results/localization-study.json", "xy_valid 与 false_valid 样本比例均值"),
+        ("通信受限相对完整共享的 RMSE 变化（纵轴对称对数）", "results/localization-study.json", "同种子配对差值：受限减完整共享"),
+        ("板端实际调用频率与跳过槽位比例", "results/board/*/", "samples 除以 elapsed_s，跳过比例取 skipped 与 completed"),
+        ("板端阶段耗时", "results/board/*/", "参考配置阶段 mean、p99 与 max，对数横轴"),
+        ("板端 CPU、温度与可用内存", "results/board/*/", "逐秒资源采样与监控通道整机 CPU"),
     ]
     rows = [
         [numbering.figure_number(caption), source, formula]
@@ -1692,12 +1839,13 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         paragraph(
             "对象为 RMUC2027 地图条件下的多机定位与 LicheeRV Nano 板端算力。"
             "数据来自仿真敏感性实验、当前实机板端测量与同输入配对通信对照，"
-            "全部数字由原始 JSON 重新计算。"
+            "场景与定位数字由原始 JSON 重新计算，板端数字取自板端测量 JSON。"
         )
     )
 
     blocks.append(h1("1 摘要与结论"))
-    blocks.append(paragraph(_summary_text(data, reference, seeds)))
+    for text in _summary_text(data, reference, seeds):
+        blocks.append(paragraph(text))
     blocks.append(paragraph(_conclusion_text(data, reference, seeds)))
 
     blocks.append(h1("2 研究范围与方案边界"))
@@ -1722,8 +1870,11 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(h2("2.3 传感器与占位的假设性质"))
     blocks.append(
         paragraph(
-            "测距误差按随机部分与设备固定偏差分开建模：逐帧白噪声、随距离增长的尺度噪声、"
+            "测距误差按随机部分与设备固定偏差分开建模：逐像素白噪声、随距离增长的尺度噪声、"
             "逐设备固定偏置与尺度偏差、逐帧公共误差以及丢弃概率。"
+            "尺度噪声按 σ(d)=a+b·d 随距离线性放大，系数 b 的单位为 m/m、本身无量纲；"
+            "逐设备固定偏置与尺度偏差在整次运行内保持恒定，"
+            "逐帧公共误差对同一帧的全部像素同时生效，用于表示整帧整体漂移。"
             "这些取值是研究假设，用于给出误差随条件变化的敏感性，不是厂家保证值，也不替代实机标定。"
             "未知机器人占位是带碰撞与可视体的工程包络长方体，只用于遮挡 ToF 视线，"
             "尺寸不取自官方 CAD，位置按量程重叠的压力条件放置，不构成合法站位声明。"
@@ -1862,7 +2013,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     profile_names = "、".join(profile.name for profile in completed_profiles)
     cpufreq_available = (reference.monitor or {}).get("cpufreq_available")
     cpufreq_note = (
-        "设备没有可用的 cpufreq 节点，CPU 频率不可用。"
+        "设备没有可用的 cpufreq 节点，CPU 频率不可用；"
+        "本次仅记录 cooling_device0 状态恒为 0，运行期间频率是否变化未测。"
         if cpufreq_available is False
         else ""
     )
@@ -1873,8 +2025,12 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             f"阶段耗时与资源曲线取参考配置 {reference.name}。"
             "进程 CPU 为进程 CPU 时间除以实际墙钟时间，100% 对应占满一个核心；"
             "整机 CPU、1 分钟负载、可用内存与温度由独立监控通道每秒采样，与该进程的进程级读数分开列出。"
+            "定频回放表中的整机 CPU 取监控通道对 /proc/stat 计数的逐间隔差分结果；"
+            "图 4 的逐秒曲线由同一通道的原始采样重算。"
             "频率为实测调用次数除以运行时长，不用理论帧率替代；"
             "单轮 P99 与最长耗时统计计算调用，不含等待下一周期的睡眠。"
+            "完成运行、平均频率达标与 10 ms 截止期违例是三件不同的事，需分别引用："
+            "参考配置的全部调度阶段均值达标，同时仍有随时长累积的截止期违例计数。"
             "计时范围不含相机取帧、ToF 硬件时序、MAVLink 传输、执行器与 UWB 射频。"
             + cpufreq_note
             + "本测量范围不含加速器，报告中不推断加速器使用情况。"
@@ -1920,9 +2076,17 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(
         table(
             numbering.table("阶段耗时"),
-            ["阶段", "调用数", "平均 ms", "P95 ms", "P99 ms", "最长 ms", "接受", "拒绝"],
+            ["阶段", "调用数", "实测 Hz", "平均 ms", "P95 ms", "P99 ms", "最长 ms", "接受", "拒绝"],
             _stage_rows(reference),
-            ["l", *["r"] * 7],
+            ["l", *["r"] * 8],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "实测 Hz 为阶段样本数除以运行时长，与理论频率不同。"
+            "UWB 融合与来源门控的一次调用对三个队友约束各计一次接受或拒绝，"
+            "因此接受与拒绝之和可以大于调用数，两者都不是帧数。"
+            "周期模型服务是主循环内的轻量调用，不代表后台学习或预测的实际耗时。"
         )
     )
     empty_rows = _empty_stage_rows(data, reference)
@@ -1932,6 +2096,22 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
                 "参考配置中没有调用的阶段在表中省略："
                 + "；".join(f"{row[0]}（在 {row[1]} 中有调用）" for row in empty_rows)
                 + "。"
+            )
+        )
+    background_rows = _background_rows(reference)
+    if background_rows:
+        blocks.append(
+            paragraph(
+                "后台周期工作线程与主循环分开统计，其单次最长耗时远大于主循环阶段，"
+                "因此不能与主循环阶段耗时直接比较。"
+            )
+        )
+        blocks.append(
+            table(
+                numbering.table("后台周期工作线程"),
+                ["配置", "提交", "完成", "失败", "最长 ms", "最近 ms", "nice"],
+                background_rows,
+                ["l", *["r"] * 6],
             )
         )
     blocks.append(figure(numbering.figure("板端阶段耗时"), figure_dir / "fig-board-stages.png"))
@@ -1990,8 +2170,17 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     if occlusion_rows:
         blocks.append(
             table(
-                numbering.table("传感器遮挡与射线结果"),
-                ["场景", "射线总数", "有效返回", "无返回", "超量程", "丢弃", "被占位遮挡", "遮挡比例 %"],
+                numbering.table("传感器遮挡与射线结果（transit 窗口累计）"),
+                [
+                    "场景",
+                    "窗口射线累计",
+                    "有效返回累计",
+                    "无返回累计",
+                    "超量程累计",
+                    "丢弃累计",
+                    "遮挡累计",
+                    "遮挡比例 %",
+                ],
                 occlusion_rows,
                 ["l", *["r"] * 7],
             )
@@ -2028,9 +2217,9 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(
         table(
             numbering.table("最长单次调用排序"),
-            ["阶段", "最差配置", "调用数", "平均 ms", "P99 ms", "最长 ms"],
+            ["阶段", "最差配置", "调用数", "实测 Hz", "平均 ms", "P95 ms", "P99 ms", "最长 ms"],
             _bottleneck_rows(data),
-            ["l", "l", "r", "r", "r", "r"],
+            ["l", "l", "r", "r", "r", "r", "r", "r"],
         )
     )
     blocks.append(paragraph(_decision_text(data, reference)))
@@ -2045,6 +2234,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "$ErrorActionPreference = 'Stop'\n"
             "$reportPython = '<workspace 依赖运行时>/python.exe'\n"
             "$poppler = '<workspace 依赖运行时>/native/poppler/Library/bin'\n"
+            "& '.venv/Scripts/python.exe' -X utf8 'scripts/build_research_20261023_report.py' sync\n"
+            "if ($LASTEXITCODE -ne 0) { throw '输入入库失败' }\n"
             "& '.venv/Scripts/python.exe' -X utf8 'scripts/build_research_20261023_report.py' figures\n"
             "if ($LASTEXITCODE -ne 0) { throw '图表生成失败' }\n"
             "& '.venv/Scripts/python.exe' -X utf8 'scripts/build_research_20261023_report.py' markdown\n"
@@ -2098,13 +2289,21 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         blocks.append(
             table(
                 numbering.table("其余窗口对照"),
-                ["场景", "模式", "种子数", "RMSE 中位数 m", "总有效率 %", "与主窗口差值 m"],
+                [
+                    "场景",
+                    "模式",
+                    "通信",
+                    "种子数",
+                    "RMSE 中位数 m",
+                    "总有效率 %",
+                    "与主窗口差值 m",
+                ],
                 [
                     row
                     for window in extra_windows
                     for row in _window_detail_rows(data, window)
                 ],
-                ["l", "l", "r", "r", "r", "r"],
+                ["l", "l", "l", "r", "r", "r", "r"],
             )
         )
     blocks.append(h2("9.5 来源"))
@@ -2113,7 +2312,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、"
             "通信消融三项实验，对应说明文档为 docs/research-20261023/tof-sources.md、"
             "docs/research-20261023/nano-findings.md 与 docs/research-20261023/localization-findings.md。"
-            "本报告的数字全部由上述原始 JSON 重新计算，未使用二手汇总值。"
+            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 9.2 清单）；"
+            "板端数字取自板端测量 JSON 与 summary 的 device 字段。"
         )
     )
     return blocks
@@ -2122,69 +2322,108 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
 # ---------------------------------------------------------------- 正文
 
 
-def _summary_text(data: ReportData, reference, seeds) -> str:
+def _fixed_metrics(localization, scenario, mode):
+    """固定模式与完整共享通信下的中位数指标。"""
+    records = localization.select(scenario=scenario, mode=mode, communication="full")
+    if not records:
+        return None
+    return {
+        "rmse": median([record.rmse_xy_m for record in records]),
+        "valid": median([record.xy_valid_fraction for record in records]),
+        "false": median([record.false_valid_fraction for record in records]),
+    }
+
+
+def _summary_text(data: ReportData, reference, seeds) -> list:
+    """摘要拆成两段：固定模式与通信的定位数值，以及实机负载的关键风险。"""
     localization = data.localization
-    ideal = localization.select(scenario="ideal")
-    combined = localization.select(scenario="combined")
-    adverse = localization.select(scenario="adverse")
-    parts = [
-        f"本报告汇总 {len(localization.records)} 条定位运行记录、"
+    window = localization.primary_window()
+    counts = {}
+    for record in localization.select(window="*"):
+        counts[record.window] = counts.get(record.window, 0) + 1
+    window_text = "、".join(f"{name} {counts[name]} 条" for name in sorted(counts))
+    seed_text = f"（{', '.join(str(seed) for seed in seeds)}）" if seeds else ""
+
+    scenarios = ("ideal", "noise", "occluders", "combined", "adverse")
+    imu = [_fixed_metrics(localization, scenario, "tof_imu_height") for scenario in scenarios]
+    flow = [_fixed_metrics(localization, scenario, "tof_flow_imu_height") for scenario in scenarios]
+
+    first = [
+        f"本报告汇总 {len(localization.records)} 条定位运行记录（{window_text}）、"
         f"{len(data.board.completed())} 组完成校验的板端测量"
-        + (f"与 {len(data.board.incomplete())} 组未完成配置。" if data.board.incomplete() else "。")
+        + (f"与 {len(data.board.incomplete())} 组未完成配置。" if data.board.incomplete() else "。"),
+        f"定位结论的重复单位是独立随机种子{seed_text}，同一条件下的连续帧不作为独立重复。",
     ]
-    if ideal:
-        parts.append(
-            f"理想静态场景的水平 RMSE 中位数为 {fmt(median([record.rmse_xy_m for record in ideal]))} m，"
-            f"总有效率中位数 {fmt_ratio(median([record.xy_valid_fraction for record in ideal]))}。"
+    if all(imu):
+        first.append(
+            f"固定 ToF+IMU+高度辅助模式、完整共享通信、{window} 窗口时，"
+            "水平 RMSE 中位数按理想静态、仅测距噪声、仅未知占位、噪声与占位、恶劣测距依次为 "
+            + "、".join(fmt(item["rmse"]) for item in imu)
+            + " m，对应总有效率中位数 "
+            + "、".join(fmt_ratio(item["valid"]) for item in imu)
+            + "；其中噪声与占位叠加的大误差仍标为有效比例中位数 "
+            + fmt_ratio(imu[3]["false"])
+            + "。"
         )
-    if combined:
-        parts.append(
-            f"噪声与占位叠加后 RMSE 中位数 {fmt(median([record.rmse_xy_m for record in combined]))} m，"
-            f"总有效率中位数 {fmt_ratio(median([record.xy_valid_fraction for record in combined]))}，"
-            f"大误差仍标为有效的比例中位数 "
-            f"{fmt_ratio(median([record.false_valid_fraction for record in combined]))}。"
+    if all(flow):
+        first.append(
+            "同一批输入下 ToF+光流+IMU+高度辅助模式的水平 RMSE 中位数依次为 "
+            + "、".join(fmt(item["rmse"]) for item in flow)
+            + " m，总有效率中位数均为 "
+            + fmt_ratio(median([item["valid"] for item in flow]))
+            + "。"
         )
-    if adverse:
-        parts.append(
-            f"恶劣测距条件下 RMSE 中位数 {fmt(median([record.rmse_xy_m for record in adverse]))} m，"
-            f"最长失连续时间中位数 {fmt(median([record.longest_invalid_s for record in adverse]))} s。"
-        )
+
+    skipped = reference.skipped_fraction
+    second = [
+        f"实机负载方面，参考配置 {reference.name} 完成 "
+        f"{fmt(reference.elapsed_s, 0)} s 运行：实测视觉频率 "
+        f"{fmt(reference.achieved_hz('vision_detect_pnp'), 2)} Hz、导航频率 "
+        f"{fmt(reference.achieved_hz('navigation'), 2)} Hz，平均进程 CPU "
+        f"{fmt(reference.process_cpu_percent, 1)}%、整机 CPU "
+        f"{fmt(reference.device_cpu_percent(), 1)}%，单轮 P99 "
+        f"{fmt(as_float(reference.data.get('tick_work', {}).get('p99_ms')), 1)} ms、最长 "
+        f"{fmt(as_float(reference.data.get('tick_work', {}).get('max_ms')), 1)} ms，"
+        f"跳过槽位 {fmt(as_float(reference.data.get('skipped_ticks')), 0)} 次"
+        f"（约 {fmt(100 * skipped if skipped is not None else None, 3)}%），"
+        f"10 ms 截止期违例 {fmt(as_float(reference.data.get('deadline_misses')), 0)} 次"
+        f"（{fmt(reference.elapsed_s, 0)} s 内累计）。"
+        "整幅 RMUC2027 地形在加载阶段被内核 OOM 终止，是板载部署前的内存前提。",
+    ]
     diverged = divergence_records(data)
     if diverged:
-        parts.append(
-            f"其中 {len(diverged)} 条运行的水平 RMSE 超过 1.0 m，"
-            f"最大 {fmt(diverged[0].rmse_xy_m)} m。"
+        worst = diverged[0]
+        second.append(
+            f"精度结论必须与发散样本同时引用：本批 {window} 窗口 "
+            f"{len(localization.select())} 条运行中有 {len(diverged)} 条水平 RMSE 超过 1.0 m"
+            f"（两个窗口合计 {divergence_total(data)} 条），"
+            f"最差一条为{SCENARIO_LABELS.get(worst.scenario)}、"
+            f"{MODE_LABELS.get(worst.mode)}、{COMM_LABELS.get(worst.communication)}、"
+            f"种子 {worst.seed}，RMSE {fmt(worst.rmse_xy_m)} m、单点最大误差 "
+            f"{fmt(worst.max_xy_m)} m、总有效率 {fmt_ratio(worst.xy_valid_fraction)}；"
+            "中位数不能代表这些样本。"
         )
-    skipped = reference.skipped_fraction
-    parts.append(
-        f"板端参考配置 {reference.name} 的实测视觉频率 "
-        f"{fmt(reference.achieved_hz('vision_detect_pnp'), 2)} Hz、"
-        f"实测导航频率 {fmt(reference.achieved_hz('navigation'), 2)} Hz、"
-        f"进程 CPU {fmt(reference.process_cpu_percent, 1)}%、"
-        f"最长单轮 {fmt(as_float(reference.data.get('tick_work', {}).get('max_ms')), 1)} ms、"
-        f"跳过槽位比例 {fmt(100 * skipped if skipped is not None else None, 1)}%。"
-    )
-    if seeds:
-        parts.append(f"定位结论的独立重复为 {len(seeds)} 个种子。")
-    return "".join(parts)
+    return ["".join(first), "".join(second)]
 
 
 def _conclusion_text(data: ReportData, reference, seeds) -> str:
     parts = []
-    for communication, label in (("off", "完全关闭"), ("intermittent", "间歇中断")):
-        sentence = _paired_sentence(data, communication, label)
-        if sentence:
-            parts.append(sentence)
+    for mode in MODE_ORDER:
+        for communication in ("off", "intermittent"):
+            sentence = _paired_sentence(
+                data, communication, COMM_LABELS[communication], mode=mode
+            )
+            if sentence:
+                parts.append(f"{MODE_LABELS[mode]}：{sentence}")
     if parts:
         parts.append(
             "配对差值只覆盖本批场景与种子，不构成协同融合普遍提升或普遍退化的结论。"
-            + _divergence_text(data)
         )
     bottleneck = _bottleneck_rows(data, limit=3)
     if bottleneck:
         parts.append(
             "最长单次调用依次为："
-            + "、".join(f"{row[0]}（{row[1]}，{row[5]} ms）" for row in bottleneck)
+            + "、".join(f"{row[0]}（{row[1]}，最长 {row[-1]} ms）" for row in bottleneck)
             + "，调度决策按该排序给出。"
         )
     if not parts:
@@ -2193,28 +2432,38 @@ def _conclusion_text(data: ReportData, reference, seeds) -> str:
 
 
 def _occlusion_text(data: ReportData) -> str:
-    occluders = data.localization.select(scenario="occluders")
-    ideal = data.localization.select(scenario="ideal")
+    occluders = data.localization.select(
+        scenario="occluders", mode="tof_imu_height", communication="full"
+    )
+    ideal = data.localization.select(
+        scenario="ideal", mode="tof_imu_height", communication="full"
+    )
     stats = occlusion_stats(data)
     parts = []
     occluded = stats.get("occluders") or {}
-    if occluded.get("occluded_rays") is not None:
+    if occluded.get("occluded_rays") is not None and occluded.get("tof_frames"):
+        per_frame = occluded.get("rays") / occluded["tof_frames"] if occluded.get("rays") else None
         parts.append(
-            "仅未知占位场景下，被占位体挡住的射线每帧平均 "
+            "表中射线与遮挡为单次运行窗口内的累计值，跨 3 个种子的平均；"
+            f"transit 窗口累计 {fmt(occluded.get('rays'), 0)} 条射线，"
+            f"对应 {fmt(occluded.get('tof_frames'), 0)} 个 ToF 帧、每帧 "
+            f"{fmt(per_frame, 0)} 像素（四机 × 三传感器 × 8×8）。"
+            "仅未知占位场景下，被占位体挡住的射线窗口累计 "
             f"{fmt(occluded.get('occluded_rays'), 0)} 条，"
-            f"占全部射线 {fmt_ratio(occluded.get('occluded_fraction'))}。"
+            f"占全部射线 {fmt_ratio(occluded.get('occluded_fraction'))}，"
+            f"折合每帧约 {fmt(occluded.get('occluded_rays') / occluded['tof_frames'], 1)} 条。"
         )
     ideal_stats = stats.get("ideal") or {}
     if ideal_stats.get("no_return") is not None:
         parts.append(
-            f"理想场景每帧射线 {fmt(ideal_stats.get('rays'), 0)} 条，"
+            f"理想场景窗口累计射线 {fmt(ideal_stats.get('rays'), 0)} 条，"
             f"有效返回 {fmt(ideal_stats.get('valid_returns'), 0)} 条，"
             f"无返回 {fmt(ideal_stats.get('no_return'), 0)} 条，"
             f"超量程 {fmt(ideal_stats.get('out_of_range'), 0)} 条。"
         )
     if occluders and ideal:
         parts.append(
-            "把每个场景的模式与通信条件合并后，仅未知占位的 RMSE 中位数为 "
+            "固定 ToF+IMU+高度辅助模式与完整共享通信时，仅未知占位的 RMSE 中位数为 "
             f"{fmt(median([record.rmse_xy_m for record in occluders]))} m，"
             f"理想静态为 {fmt(median([record.rmse_xy_m for record in ideal]))} m；"
             "两者之差是占位遮挡在本仿真条件下的敏感度量。"
@@ -2260,7 +2509,10 @@ def _incomplete_text(data: ReportData, reference) -> str:
         parts.append("未启动的配置：" + "、".join(data.board.missing) + "。")
     parts.append(
         "该配置不计入定频回放表，也不作为算力结论依据；"
-        "失败原因是当前板端在整幅地形输入下的可用内存上限，"
+        "内核记录显示进程在加载阶段被 OOM 终止，说明整幅地形加载所需内存超出当时可用额度。"
+        "失败发生在主循环开始之前，只能证明加载阶段内存分配失败，"
+        "不能由匿名 RSS 与 CommitLimit 的数值关系断定具体成因"
+        "（overcommit_memory=0 为启发式模式，硬提交约束对应 mode=2）。"
         "需要在降低地形规模或提高可用内存后重新测量。"
     )
     return "".join(parts)
@@ -2280,7 +2532,8 @@ def _validation_text(data: ReportData) -> str:
     checked, worst = verify_pairing(data)
     windows = data.localization.windows()
     parts = [
-        f"报告中的表格与图表均由输入 JSON 重新计算，未引用输入文件中的汇总值。"
+        "报告中的场景与定位表格由输入 JSON 重新计算；"
+        "板端阶段、tick 与资源字段取自板端测量 JSON（本身为原始派生数据）。"
         f"定位记录 {len(data.localization.records)} 条，"
         f"独立种子 {len(data.localization.seeds())} 个，"
         f"窗口 {'、'.join(windows) if windows else '—'}。"
@@ -2295,8 +2548,9 @@ def _validation_text(data: ReportData) -> str:
             f"输入指纹分组 {group_count} 组，其中 {consistent} 组在三种通信条件下一致。"
         )
     parts.append(
-        "板端表格取自测量 JSON 的 stages、tick_work 与 resources 字段；"
-        "整机 CPU 由独立监控通道的 /proc/stat 计数逐间隔重算。"
+        "定频回放表的整机 CPU 取自板端 summary 的 device 字段"
+        "（监控通道对 /proc/stat 的逐间隔差分结果）；"
+        "图 4 的逐秒曲线由同一通道的 device.samples 原始采样重算。"
     )
     return "".join(parts)
 
@@ -2345,6 +2599,15 @@ def divergence_records(data: ReportData, threshold=1.0):
     return records
 
 
+def divergence_total(data: ReportData, threshold=1.0) -> int:
+    """两个窗口合计的发散样本数。"""
+    return sum(
+        1
+        for record in data.localization.select(window="*")
+        if record.rmse_xy_m is not None and record.rmse_xy_m > threshold
+    )
+
+
 def fingerprint_consistency(data: ReportData):
     """按窗口、场景、模式、种子分组，检查三种通信条件是否使用同一输入指纹。"""
     groups = {}
@@ -2371,7 +2634,8 @@ def _divergence_text(data: ReportData, threshold=1.0) -> str:
         sorted({COMM_LABELS.get(record.communication, record.communication) for record in diverged})
     )
     return (
-        f"本批 {total} 条运行中有 {len(diverged)} 条水平 RMSE 超过 {threshold:.1f} m，"
+        f"本批主窗口 {total} 条运行中有 {len(diverged)} 条水平 RMSE 超过 {threshold:.1f} m，"
+        f"两个窗口合计 {divergence_total(data, threshold)} 条，"
         f"出现在{scenarios}场景、{modes}模式与{communications}通信条件下。"
         f"最差一条为{SCENARIO_LABELS.get(worst.scenario)}、{MODE_LABELS.get(worst.mode)}、"
         f"{COMM_LABELS.get(worst.communication)}、种子 {worst.seed}，"
@@ -2380,8 +2644,8 @@ def _divergence_text(data: ReportData, threshold=1.0) -> str:
     )
 
 
-def _paired_sentence(data: ReportData, communication: str, label: str) -> str:
-    deltas = paired_deltas(data, communication)
+def _paired_sentence(data: ReportData, communication: str, label: str, mode=None) -> str:
+    deltas = paired_deltas(data, communication, mode=mode)
     if not deltas:
         return ""
     large = [value for value in deltas if abs(value) > 0.5]
@@ -2398,28 +2662,37 @@ def _window_detail_rows(data: ReportData, window: str):
     rows = []
     for scenario in SCENARIO_ORDER:
         for mode in MODE_ORDER:
-            records = data.localization.select(scenario=scenario, mode=mode, window=window)
-            if not records:
-                continue
-            current = median([record.rmse_xy_m for record in records])
-            base = median(
-                [
-                    record.rmse_xy_m
-                    for record in data.localization.select(scenario=scenario, mode=mode, window=primary)
-                ]
-            )
-            delta = current - base if current is not None and base is not None else None
-            valid_mean = mean([record.xy_valid_fraction for record in records])
-            rows.append(
-                [
-                    SCENARIO_LABELS[scenario],
-                    MODE_LABELS[mode],
-                    str(len({record.seed for record in records if record.seed is not None})),
-                    fmt(current),
-                    fmt(100 * valid_mean if valid_mean is not None else None, 1),
-                    fmt(delta),
-                ]
-            )
+            for communication in COMM_ORDER:
+                records = data.localization.select(
+                    scenario=scenario, mode=mode, communication=communication, window=window
+                )
+                if not records:
+                    continue
+                current = median([record.rmse_xy_m for record in records])
+                base = median(
+                    [
+                        record.rmse_xy_m
+                        for record in data.localization.select(
+                            scenario=scenario,
+                            mode=mode,
+                            communication=communication,
+                            window=primary,
+                        )
+                    ]
+                )
+                delta = current - base if current is not None and base is not None else None
+                valid_mean = mean([record.xy_valid_fraction for record in records])
+                rows.append(
+                    [
+                        SCENARIO_LABELS[scenario],
+                        MODE_LABELS[mode],
+                        COMM_LABELS[communication],
+                        str(len({record.seed for record in records if record.seed is not None})),
+                        fmt(current),
+                        fmt(100 * valid_mean if valid_mean is not None else None, 1),
+                        fmt(delta),
+                    ]
+                )
     return rows
 
 
@@ -2481,9 +2754,11 @@ def _bottleneck_text(data: ReportData, reference) -> str:
 
 def _decision_text(data: ReportData, reference) -> str:
     return (
-        "决策顺序为：第一，把单次调用最长的阶段移出控制循环或限制每轮计算预算，"
-        "控制循环只读取已完成结果；第二，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略；"
-        "第三，在真实相机帧下复测视觉分支，再决定视觉频率配置；"
+        "决策顺序为：第一，整幅 RMUC2027 地图当前无法板载加载，"
+        "部署前必须先确定内存预算、分块局部地图与常驻 BVH 的上限，再谈视觉与控制的计算预算；"
+        "第二，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略，不补执行积压槽位；"
+        "第三，视觉分支已按异步方式运行，应保持现有异步并核对导航截止期与每轮预算，"
+        "而不是把它当作尚未实现的新方案；"
         "第四，定位精度结论按模式与通信条件分别引用，不把理想地图同源自洽结果当作实物定位指标。"
         f"当前 {reference.name} 的实测导航频率与请求值的差距是是否需要降载的直接判据。"
     )
@@ -2625,6 +2900,13 @@ def to_pdf(blocks, output: Path):
         parent=table_caption_style,
         keepWithNext=0,
     )
+    table_caption_cell = ParagraphStyle(
+        "tablecaptioncell",
+        parent=table_caption_style,
+        spaceBefore=0,
+        spaceAfter=2,
+        keepWithNext=0,
+    )
     code_style = ParagraphStyle(
         "code",
         parent=body,
@@ -2688,7 +2970,7 @@ def to_pdf(blocks, output: Path):
 
     available = page_width - 2 * margin_x
 
-    def make_table(headers, rows, aligns):
+    def make_table(headers, rows, aligns, caption=None):
         size = 7.2 if len(headers) >= 9 else 8
         leading = size + 3
         local_cells = {}
@@ -2712,12 +2994,19 @@ def to_pdf(blocks, output: Path):
                 spaceAfter=0,
                 textColor=colors.white,
             )
-        data = [
+        offset = 1 if caption is not None else 0
+        data = []
+        if caption is not None:
+            data.append(
+                [Paragraph(_pdf_text(caption), table_caption_cell)]
+                + [""] * (len(headers) - 1)
+            )
+        data.append(
             [
                 Paragraph(_pdf_text(header), local_headers[aligns[index]])
                 for index, header in enumerate(headers)
             ]
-        ]
+        )
         for row in rows:
             data.append(
                 [
@@ -2736,26 +3025,30 @@ def to_pdf(blocks, output: Path):
             weights[0] *= 1.3
         total = sum(weights)
         widths = [available * weight / total for weight in weights]
-        flow = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
-        flow.setStyle(
-            TableStyle(
-                [
-                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#404040")),
-                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#D9D9D9")),
-                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                    ("TOPPADDING", (0, 0), (-1, -1), 4),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                    (
-                        "ROWBACKGROUNDS",
-                        (0, 1),
-                        (-1, -1),
-                        [colors.white, colors.HexColor("#F2F2F2")],
-                    ),
-                ]
-            )
-        )
+        flow = Table(data, colWidths=widths, repeatRows=offset + 1, hAlign="LEFT")
+        rules = [
+            ("BACKGROUND", (0, offset), (-1, offset), colors.HexColor("#404040")),
+            ("GRID", (0, offset), (-1, -1), 0.4, colors.HexColor("#D9D9D9")),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            (
+                "ROWBACKGROUNDS",
+                (0, offset + 1),
+                (-1, -1),
+                [colors.white, colors.HexColor("#F2F2F2")],
+            ),
+        ]
+        if caption is not None:
+            rules += [
+                ("SPAN", (0, 0), (-1, 0)),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.white),
+                ("TOPPADDING", (0, 0), (-1, 0), 0),
+                ("LEFTPADDING", (0, 0), (-1, 0), 0),
+            ]
+        flow.setStyle(TableStyle(rules))
         return flow
 
     story = []
@@ -2783,8 +3076,7 @@ def to_pdf(blocks, output: Path):
                 )
             else:
                 story.append(Paragraph(_pdf_text(block[1]), heading2_plain))
-                story.append(Paragraph(_pdf_text(caption_text), table_caption_plain))
-                story.append(make_table(headers, rows, aligns))
+                story.append(make_table(headers, rows, aligns, caption=caption_text))
             index += 2
             continue
         if kind == "h1":
@@ -2826,8 +3118,7 @@ def to_pdf(blocks, output: Path):
             if len(rows) <= 14:
                 story.append(KeepTogether([caption_flow, table_flow]))
             else:
-                story.append(Paragraph(_pdf_text(caption_text), table_caption_plain))
-                story.append(table_flow)
+                story.append(make_table(headers, rows, aligns, caption=caption_text))
         index += 1
     document.build(story)
     return output
@@ -2858,9 +3149,9 @@ def run_check(root: Path) -> int:
     except MissingData as error:
         problems.append(str(error))
     try:
-        paths = localization_paths(root)
+        paths, origin = localization_paths(root)
         localization = normalize_localization(paths)
-        print(f"C 定位：{len(paths)} 个文件，{len(localization.records)} 条记录")
+        print(f"C 定位：{len(paths)} 个文件（来源 {origin}），{len(localization.records)} 条记录")
         if localization.key_map:
             print("字段映射：" + json.dumps(localization.key_map, ensure_ascii=False))
     except MissingData as error:
@@ -2876,7 +3167,7 @@ def run_check(root: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "figures", "markdown", "pdf", "all"])
+    parser.add_argument("command", choices=["check", "sync", "figures", "markdown", "pdf", "all"])
     parser.add_argument("--repo-root", type=Path, default=default_root())
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()
@@ -2885,6 +3176,8 @@ def main() -> int:
     figure_dir = out_dir / "figures"
     if args.command == "check":
         return run_check(root)
+    if args.command == "sync":
+        return sync_inputs(root)
     data = collect(root)
     if args.command in ("figures", "all"):
         for path in build_figures(data, figure_dir):
@@ -2892,7 +3185,7 @@ def main() -> int:
     blocks = build_blocks(data, figure_dir)
     if args.command in ("markdown", "all"):
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "report.md").write_text(to_markdown(blocks), encoding="utf-8")
+        write_text_lf(out_dir / "report.md", to_markdown(blocks))
         print(f"Markdown：{out_dir / 'report.md'}")
     if args.command in ("pdf", "all"):
         out_dir.mkdir(parents=True, exist_ok=True)

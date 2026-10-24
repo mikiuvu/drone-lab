@@ -1,10 +1,10 @@
 # Nano 板端算法负载测试结果
 
-测试对象：`build/nano-research-20261023/algorithm_load_test`（SHA256 `790c2d44...a8919`，C906FDV Release，riscv64）。结果数据：`logs/research-20261023/nano-20261023-133926/`。
+测试对象：本次实测板端二进制，其哈希以实测 `manifest.json` 为准：`build.binary_sha256` 与 `remote_checksums.algorithm_load_test` 均为 `0fa3b1d2…0d79da5`（generic Release，riscv64）。本机 `build/nano-research-20261023/algorithm_load_test` 是后续另一次构建（SHA256 `790c2d44…10a8919`），不能用来标识 10/23 的这次测量。结果数据：`logs/research-20261023/nano-20261023-133926/`。
 
 ## 结论
 
-在约 128 MiB 单核板卡上，历史地形（`original_base/terrain_fixed.f32`）的全部工况都在预算内完成：相机 5/15 Hz 时设备 CPU 占用 38.9%/65.3%，相机 30 Hz 时达到 96.8% 且视觉队列开始丢帧，是单核的实际上限。2027 全场地形（`models/terrain/rmuc_2027/terrain_triangles.f32`，776888 面）在加载阶段被内核 OOM 杀死，未进入主循环。
+在约 128 MiB 单核板卡上，历史地形的 6 组工况都完成了请求时长，各调度阶段的平均频率达标；完成运行不等于零违例，参考配置 sustained15 在 180 s 内累计 2581 次完成滞后超过 10 ms。相机 5/15 Hz 时设备 CPU 占用 38.9%/65.3%，相机 30 Hz 时达到 96.8% 且视觉队列开始丢帧，是单核的实际上限。2027 全场地形（`models/terrain/rmuc_2027/terrain_triangles.f32`，776888 面）在加载阶段被内核 OOM 杀死，未进入主循环。
 
 ## 设备与输入
 
@@ -12,7 +12,7 @@
 
 历史位姿来自 `simulation/runtime/run_20261010_201647/companion_{0..3}.jsonl` 中全部 `accepted` 的 `visual_pose`，共 2093 条（502/535/440/616），导出为 `poses.json`。图像 fixture：`benchmark-armor.ppm`、`camera/camera_0.ppm`（均 640x360）。
 
-内存预算（`manifest.json` 的 `memory_budget`）：`commit_limit_kib=65432`、`overcommit_memory=0`、`overcommit_ratio=50`、`swap_total_kib=0`。无 swap 时提交上限约为物理内存的 50%，是全图加载的硬约束。
+内存预算（`manifest.json` 的 `memory_budget`）：`commit_limit_kib=65432`、`overcommit_memory=0`、`overcommit_ratio=50`、`swap_total_kib=0`。内核处于启发式超额提交模式（overcommit_memory=0），硬提交约束对应 mode=2，因此 `commit_limit_kib` 只是当时 `/proc/meminfo` 的 CommitLimit 参考值，不是被强制执行的硬上限。
 
 ## 方法
 
@@ -43,11 +43,11 @@ CPU 口径：
 
 空闲基线设备 CPU 4.67%，温度 62.3 °C。“超时 tick”指完成滞后超过 10 ms 的 tick 计数（`deadline_misses`），随运行时长累积，不等同于丢帧。
 
-温度最高 64.4 °C，`cooling_device0` 状态始终为 0，未触发主动散热或降频。单秒窗口的设备 CPU 峰值在 87.7%–100% 之间，camera15、camera30 与 sustained15 的个别秒触及 100%。
+温度最高 64.4 °C，`cooling_device0` 状态采样始终为 0，说明未观察到主动散热档位被拉起。板端无 cpufreq 节点，运行期间频率是否变化未测，因此不能据此判定未降频。单秒窗口的设备 CPU 峰值在 87.7%–100% 之间，camera15、camera30 与 sustained15 的个别秒触及 100%。
 
 ## 阶段频率与计时
 
-调度频率全部达标：`imu_predict` 100 Hz、`flow_height` 50 Hz、`navigation` 50 Hz、`uwb_peers` 20 Hz、`team_impact_schedule` 10 Hz、`tof_frame` 45.0 Hz（3 路传感器 × 15 Hz）。导航间隔均值 20.0 ms、p95 约 20.5 ms、最大 28–33 ms。
+各调度阶段的平均频率达标：`imu_predict` 100 Hz、`flow_height` 50 Hz、`navigation` 50 Hz、`uwb_peers` 20 Hz、`team_impact_schedule` 10 Hz、`tof_frame` 45.0 Hz（3 路传感器 × 15 Hz）。平均频率达标与截止期违例是两件事：sustained15 在 180 s 内累计 2581 次完成滞后超过 10 ms。导航间隔均值 20.0 ms、p95 约 20.5 ms、最大 28–33 ms。
 
 视觉阶段（每帧毫秒，括号内为实测频率）：
 
@@ -81,7 +81,7 @@ oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=algorithm_load_,pid=172
 Out of memory: Killed process 1727 (algorithm_load_) total-vm:114440kB, anon-rss:84760kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:232kB
 ```
 
-启动阶段约 9 秒，进程匿名 RSS 峰值 84760 KiB、虚拟峰值 114440 KiB；外部 `/proc` 采样到的进程高水位 70556 KiB、RSS 峰值 64380 KiB，`MemAvailable` 最低 24748 KiB。峰值已超过 `CommitLimit` 65432 KiB，而 `MemAvailable` 仍有约 24 MiB，说明限制来自提交上限而非空闲内存。
+启动阶段约 9 秒，进程匿名 RSS 峰值 84760 KiB、虚拟峰值 114440 KiB；外部 `/proc` 采样到的进程高水位 70556 KiB、RSS 峰值 64380 KiB，`MemAvailable` 最低 24748 KiB。OOM 记录只证明加载阶段内存分配失败；不能由匿名 RSS 与 CommitLimit 的数值关系断定具体成因（overcommit_memory=0 为启发式模式，硬提交约束对应 mode=2），因此这里记录当时的用量与限额，不给出强制约束结论。
 
 全图 776888 面，`TerrainMap` 需要原始三角形数组、重排副本、BVH 节点与阈值数组，合计远超单核可用提交额度。历史地形 4.49 MB 对应稳态 RSS 约 15–17 MiB、峰值约 21 MiB，可作为放缩参考。该工况失败不影响其余 6 个历史地形工况。
 

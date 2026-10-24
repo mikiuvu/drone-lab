@@ -1,0 +1,19 @@
+{
+  "note": "由 scripts/build_research_20261023_report.py sync 复制的最小复现输入，未改动原始数据",
+  "localization_source": "D:\\Robomaster code\\drone\\docs\\research-20261023\\results\\localization-study.json",
+  "board_source": "D:\\Robomaster code\\drone\\logs\\research-20261023\\nano-20261023-133926",
+  "files": {
+    "localization-study.json": "b179ab36fa37609f0126bedd1cdb6c6fcf6d5dd426b0d8d3980f8e8eddbb8fc0",
+    "board/nano-20261023-133926/allbranches15.json": "786b566590f6f1e8ece3ac2109802fe5ca4976c745a0aff782df234120a1f695",
+    "board/nano-20261023-133926/camera15.json": "fb0131db27c2f620de1eba7abf292d5e61efcb5a5f31f79fe8ba2cc153db4560",
+    "board/nano-20261023-133926/camera30.json": "c571d37cc85af223fb723ed3e63431cc3bb909af377f293d8168c4f402539e01",
+    "board/nano-20261023-133926/camera5.json": "3f7edde9eb6ec9c73c59c3667e3a7da1ede01f3aa676cc93affbd25a54646d8a",
+    "board/nano-20261023-133926/device.txt": "64f318f6f769e75e467d2a3142cc244ae79ad8572497772de606ca4e04d24b17",
+    "board/nano-20261023-133926/idle.summary.json": "307549366ef57905e09e9e163da4835dfb298f20ca31c4cee12898fd3d5b477f",
+    "board/nano-20261023-133926/manifest.json": "1e952c16154203d5748774ff27375e822ae9afbaa209f4c169c57814643bc65e",
+    "board/nano-20261023-133926/rmuc2027_15.kernel.log": "54fa2d3016599f12b8ce94471741908588d72f38e5a8918e8f1ff2e7d647791c",
+    "board/nano-20261023-133926/summary.json": "b00c2cdc8dae68af115494bbd469aa6bcd35000b753eab6636c2b4548ad224d0",
+    "board/nano-20261023-133926/sustained15.json": "2b4044dbc8e335025140865af182f4afe1bf896e14b88bfa787fc39348e2af9f",
+    "board/nano-20261023-133926/uwbfallback15.json": "0a8c8328ffff49be9886d980f92f61c98252f64d0184c58e581525f5c65b1767"
+  }
+}

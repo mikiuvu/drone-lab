@@ -13,10 +13,12 @@
 | A：场地与测距干扰 | deepseek-v4.1-flash 原生子代理 | 兵种尺寸占位、场景生成器、可复现噪声配置 | 占位进入传感器视线，未加入定位先验；固定种子；参数注明来源与假设 |
 | B：板端负载 | deepseek-v4.1-flash 原生子代理 | 测试脚本、板卡信息、阶段频率与资源曲线 | 当前实机运行；程序与输入哈希；CPU、内存、温度、截止时间及丢帧统计 |
 | C：通信消融 | deepseek-v4.1-flash 原生子代理 | 同输入配对实验、逐机误差及统计 | 禁用时不调用队友融合；队友信息来自估计器；真值仅生成传感器与离线评分 |
-| D：报告与图表 | deepseek-v4.1-flash 原生子代理 | 图表生成器、数据清单、预研报告 Markdown 与可编辑 DOCX | 图表数值可从原始 JSON 复核；报告与代码、结果一致 |
+| D：报告与图表 | deepseek-v4.1-flash 原生子代理 | 图表生成器、入库数据清单、预研报告 Markdown 与 PDF（另出 HTML 预览） | 图表数值可从原始 JSON 复核；报告与代码、结果一致 |
+| G：视觉检测迁 NPU | deepseek-v4.1-flash 原生子代理（G Ramanujan） | 参考 SZURPVision/26_NNDeployment_Lib_and_Detection_Models 的 NPU 部署与检测模型迁移结果 | 待实机结果；结果到达后由 D 追加独立章节 |
+| E：2027 全图定位板端跑通 | deepseek-v4.1-flash 原生子代理（E Hubble） | 定位内存离线准备与板端跑通结果 | 待实机结果；结果到达后由 D 追加独立章节 |
 | 审查与集成 | 主代理 | 一致性检查结论、Git 提交 | 独立检查模型代码、结果与报告一致性 |
 
-四个工作包由 deepseek-v4.1-flash 原生子代理执行，主代理只做审查与集成。板卡测试独占设备，桌面实验独占 Gazebo，防止负载互相污染。
+各工作包由 deepseek-v4.1-flash 原生子代理执行，主代理只做审查与集成。板卡测试独占设备，桌面实验独占 Gazebo，防止负载互相污染。
 
 ## 实施状态
 
@@ -25,7 +27,9 @@
 | A | 已产出 | simulation/research/scenarios.json、scene.py、tof_error_model.hpp，说明见 docs/research-20261023/tof-sources.md |
 | B | 已产出，1 组配置未完成 | scripts/run_research_nano.py、logs/research-20261023/nano-20261023-133926/、docs/research-20261023/nano-findings.md；rmuc2027_15 因内核内存不足终止 |
 | C | 已产出 | simulation/research/localization_study.cpp、build/research-20261023/localization-transit.json、docs/research-20261023/localization-findings.md |
-| D | 已产出 | docs/research-20261023/report.md、report.pdf、figures/，生成器为 scripts/build_research_20261023_report.py |
+| D | 已产出（10/23 测量 + 10/24 时序修正结果） | docs/research-20261023/report.md、report.pdf、figures/、results/（入库复现输入），生成器为 scripts/build_research_20261023_report.py |
+| G | 进行中 | 视觉检测迁 NPU 实机结果待交接，未完成前报告不写 NPU 结论 |
+| E | 进行中 | 2027 全图定位板端跑通结果待交接，未完成前报告不写定位跑通结论 |
 
 ## 实验设计
 
