@@ -154,11 +154,13 @@ int Export(const std::string &_raw, const std::string &_out)
 int Load(const std::string &_file)
 {
   const auto begin = std::chrono::steady_clock::now();
-  const auto map = companion::TerrainMap::loadCompact(_file);
+  // 走既有 loader 的 magic 自动识别，验证 .rmtmap 可以直接作为 --terrain 传入。
+  const auto map = companion::TerrainMap::load(_file);
   const double seconds = Seconds(begin);
   json out;
   out["command"] = "load";
   out["file"] = _file;
+  out["loader"] = "TerrainMap::load (magic autodetect)";
   out["triangles"] = map->triangleCount();
   out["storage_bytes"] = map->storageBytes();
   out["storage_mib"] = map->storageBytes() / 1048576.0;
@@ -173,6 +175,8 @@ int Verify(const std::string &_raw, const std::string &_file, const std::string 
 {
   const auto reference = companion::TerrainMap::load(_raw);
   const auto compact = companion::TerrainMap::loadCompact(_file);
+  // 同一路径经既有 loader 的 magic 自动识别，必须落到与 loadCompact 一致的索引。
+  const auto autodetect = companion::TerrainMap::load(_file);
   const auto poses = LoadPoses(_poses);
   std::array<companion::TofMount, 3> mounts{Mount(0), Mount(1), Mount(2)};
   long long rays = 0;
@@ -182,6 +186,9 @@ int Verify(const std::string &_raw, const std::string &_file, const std::string 
   long long depth_mismatch = 0;
   double max_difference = 0.0;
   double sum_squared = 0.0;
+  long long autodetect_hit_disagree = 0;
+  long long autodetect_depth_mismatch = 0;
+  double autodetect_max_difference = 0.0;
   for (const auto &pose : poses)
   {
     const Eigen::Matrix3d rotation =
@@ -196,9 +203,20 @@ int Verify(const std::string &_raw, const std::string &_file, const std::string 
             rotation * companion::Estimator::tofRayBody(mount, cell / 8, cell % 8);
         companion::TerrainMap::Hit a;
         companion::TerrainMap::Hit b;
+        companion::TerrainMap::Hit c;
         const bool ha = reference->raycast(origin, ray, mount.max_range_m, a);
         const bool hb = compact->raycast(origin, ray, mount.max_range_m, b);
+        const bool hc = autodetect->raycast(origin, ray, mount.max_range_m, c);
         ++rays;
+        if (ha && hc)
+        {
+          const double difference = std::abs(a.depth_m - c.depth_m);
+          autodetect_max_difference = std::max(autodetect_max_difference, difference);
+          if (difference > 1e-9)
+            ++autodetect_depth_mismatch;
+        }
+        else if (ha != hc)
+          ++autodetect_hit_disagree;
         if (ha && hb)
         {
           ++both_hit;
@@ -231,8 +249,16 @@ int Verify(const std::string &_raw, const std::string &_file, const std::string 
   out["compact_triangles"] = compact->triangleCount();
   out["reference_storage_bytes"] = reference->storageBytes();
   out["compact_storage_bytes"] = compact->storageBytes();
+  out["autodetect_triangles"] = autodetect->triangleCount();
+  out["autodetect_storage_bytes"] = autodetect->storageBytes();
+  out["autodetect_hit_disagree"] = autodetect_hit_disagree;
+  out["autodetect_depth_mismatch"] = autodetect_depth_mismatch;
+  out["autodetect_max_abs_depth_diff_m"] = autodetect_max_difference;
   std::cout << out.dump(2) << std::endl;
-  return hit_disagree == 0 && depth_mismatch == 0 ? 0 : 2;
+  return hit_disagree == 0 && depth_mismatch == 0 && autodetect_hit_disagree == 0 &&
+                 autodetect_depth_mismatch == 0
+             ? 0
+             : 2;
 }
 
 }  // namespace

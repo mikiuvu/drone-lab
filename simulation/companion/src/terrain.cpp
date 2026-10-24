@@ -17,6 +17,16 @@ namespace {
 constexpr size_t kMaxTriangles = 1000000;
 constexpr uint32_t kLeafTriangleLimit = 8;
 constexpr int kNodeVisitLimit = 4096;
+// 紧凑格式：头部 40 字节 + 三角形 36 B/面 + 节点 32 B/个 + 阈值 8 B/面。
+// 节点与阈值的内存布局即文件布局，加载时因此不需要第二次拷贝，也不重建索引。
+struct CompactHeader {
+  char magic[8];uint32_t version,triangles,nodes,leaf_limit,flags,reserved[3];
+};
+constexpr char kCompactMagic[8]={'R','M','T','M','A','P','1','\0'};
+constexpr uint32_t kCompactVersion=1;
+constexpr uint32_t kCompactFlagThresholdsFloat64=1u;
+constexpr size_t kCompactTriangleBytes=sizeof(float)*9;
+constexpr size_t kCompactNodeBytes=32;
 bool boxHit(const Eigen::Vector3f& low, const Eigen::Vector3f& high,
             const Eigen::Vector3d& origin, const Eigen::Vector3d& ray,const Eigen::Vector3d& inverse_ray,
             double far, double& near) {
@@ -70,6 +80,14 @@ std::shared_ptr<const TerrainMap> TerrainMap::load(const std::filesystem::path& 
   std::ifstream file(path,std::ios::binary|std::ios::ate);
   if(!file)throw std::runtime_error("cannot read terrain: "+path.string());
   const auto bytes=file.tellg();
+  // 紧凑格式按 magic 识别，直接转到单遍预构建加载；其余仍按原始 float32 顶点数组解析。
+  // 两条路径的校验各自独立，识别到 magic 后不会退回原始解析。
+  if(bytes>=static_cast<std::streamoff>(sizeof(kCompactMagic))) {
+    char magic[sizeof(kCompactMagic)]{};
+    file.seekg(0);
+    if(file.read(magic,sizeof(magic)) && std::memcmp(magic,kCompactMagic,sizeof(kCompactMagic))==0)
+      return loadCompact(path);
+  }
   if(bytes<=0 || bytes%36!=0 || bytes/36>static_cast<std::streamoff>(kMaxTriangles))
     throw std::runtime_error("terrain must be raw little-endian float32 Nx3x3, 1..1000000 faces");
   file.seekg(0);std::vector<Triangle> triangles(static_cast<size_t>(bytes/36));
@@ -81,19 +99,6 @@ std::shared_ptr<const TerrainMap> TerrainMap::load(const std::filesystem::path& 
   }
   return std::make_shared<const TerrainMap>(std::move(triangles));
 }
-
-// 紧凑格式：头部 40 字节 + 三角形 36 B/面 + 节点 32 B/个 + 阈值 8 B/面。
-// 节点与阈值的内存布局即文件布局，加载时因此不需要第二次拷贝，也不重建索引。
-namespace {
-struct CompactHeader {
-  char magic[8];uint32_t version,triangles,nodes,leaf_limit,flags,reserved[3];
-};
-constexpr char kCompactMagic[8]={'R','M','T','M','A','P','1','\0'};
-constexpr uint32_t kCompactVersion=1;
-constexpr uint32_t kCompactFlagThresholdsFloat64=1u;
-constexpr size_t kCompactTriangleBytes=sizeof(float)*9;
-constexpr size_t kCompactNodeBytes=32;
-}  // namespace
 
 TerrainMap::TerrainMap(std::vector<Triangle> triangles,std::vector<Node> nodes,
                        std::vector<double> parallel_thresholds)

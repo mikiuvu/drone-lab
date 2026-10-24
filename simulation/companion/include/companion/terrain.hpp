@@ -29,9 +29,12 @@ class TerrainMap {
  */
   explicit TerrainMap(std::vector<Triangle> triangles);
 /**
- * @brief 加载原始小端 float32 三角形数组。
- * @param path 无文件头的 N×3×3 顶点文件，每面 36 字节，坐标单位 m。
+ * @brief 加载地形：按文件头自动区分原始顶点数组与预构建紧凑索引。
+ * @param path 无文件头的 N×3×3 float32 顶点文件（每面 36 字节，坐标单位 m），
+ *             或由 saveCompact 写出的紧凑文件。
  * @return 可共享的只读地图；读取、格式或几何校验失败时抛异常。
+ * @note 紧凑文件以 "RMTMAP1" 开头，命中时按 loadCompact 单遍加载；其余按原始顶点数组解析。
+ *       调用方无需区分格式，现有 --terrain 参数可直接指向 .rmtmap。
  */
   static std::shared_ptr<const TerrainMap> load(const std::filesystem::path& path);
 /**

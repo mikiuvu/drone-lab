@@ -38,6 +38,10 @@ if action == "truncate":
     data = data[:-int(value)]
 elif action == "magic":
     data[0] = ord("X")
+elif action == "version":
+    data[8:12] = struct.pack("<I", 99)
+elif action == "magiconly":
+    data = data[:8]
 else:
     _magic, _version, triangles, nodes, _leaf, _flags, _r0, _r1, _r2 = header.unpack(data[:40])
     base = 40 + triangles * 36
@@ -132,6 +136,12 @@ def test_raw_and_compact_rays_agree(compact_file):
     assert report["depth_mismatch"] == 0
     assert report["max_abs_depth_diff_m"] == 0.0
     assert report["compact_triangles"] == report["reference_triangles"]
+    # 既有 loader 的 magic 自动识别也必须落到同一份紧凑索引。
+    assert report["autodetect_triangles"] == report["compact_triangles"]
+    assert report["autodetect_storage_bytes"] == report["compact_storage_bytes"]
+    assert report["autodetect_hit_disagree"] == 0
+    assert report["autodetect_depth_mismatch"] == 0
+    assert report["autodetect_max_abs_depth_diff_m"] == 0.0
 
 
 def test_bad_child_index_is_rejected(compact_file):
@@ -165,6 +175,21 @@ def test_truncated_file_is_rejected(compact_file):
 
 
 def test_bad_magic_is_rejected(compact_file):
+    """magic 不符时按原始顶点数组解析；该文件不是合法原始网格，两条路径都必须拒绝它。"""
     code, out, err = run_tool(TOOL, "load", make_broken("magic"))
     assert code != 0
-    assert "magic" in (err + out)
+    assert "error:" in (err + out)
+
+
+def test_bad_version_is_not_accepted(compact_file):
+    """识别到 magic 后必须按紧凑格式校验版本，不能退回原始顶点解析。"""
+    code, out, err = run_tool(TOOL, "load", make_broken("version"))
+    assert code != 0
+    assert "version" in (err + out)
+
+
+def test_magic_only_file_is_rejected(compact_file):
+    """只有 magic 的文件不能被当成原始顶点数组接受。"""
+    code, out, err = run_tool(TOOL, "load", make_broken("magiconly"))
+    assert code != 0
+    assert "truncated" in (err + out)

@@ -36,6 +36,8 @@
 - 加载时用常量额外内存校验 magic、版本、计数、文件长度、顶点与阈值有限性、包围盒 `low<=high`、叶子 `first/count` 范围、内部子节点索引在界内且严格大于父节点（预序编号保证无环、遍历可终止），并拒绝 `second==INT32_MIN`（`-INT32_MIN` 是有符号溢出）；`raycast` 增加空图保护。
 - 文件按主机字节序直接写结构体与数值块，加载前静态校验 `sizeof(Header)==40`、`sizeof(Triangle)==36`、float32/float64 为 IEEE-754，非小端目标直接拒绝。
 
+`TerrainMap::load` 按文件头自动识别：以 `RMTMAP1` 开头时转到 `loadCompact`，其余仍按原始 float32 顶点数组解析。调用方不需要新增配置或改框架，现有 `--terrain` 参数可以直接指向 `.rmtmap`；识别到 magic 后不会退回原始解析。
+
 ## 内存预算
 
 | 项 | 数值 |
