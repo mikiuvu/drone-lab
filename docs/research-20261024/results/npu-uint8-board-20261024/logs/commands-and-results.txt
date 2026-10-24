@@ -1,0 +1,84 @@
+# 命令与退出状态（PowerShell 7）
+#
+# 第 1 节是本次实际执行的单行命令记录，每条命令后面的 "观测：" 行是当时得到的退出状态与输出，
+# 属于结果记录而非可执行语句。第 2 节是可直接重跑的安全版本：PowerShell 参数数组、
+# $ErrorActionPreference='Stop'、每条原生命令后显式检查 $LASTEXITCODE，输出写到新的
+# build\repro-<时间戳> 目录，不覆盖已归档实验。
+#
+# ── 1) 实际执行记录 ────────────────────────────────────────────────────────────
+# 1.1 主机 native 测试编译（WSL Ubuntu-22.04，/usr/bin/g++ 11.4.0）
+wsl -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec /usr/bin/g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -UNDEBUG -Isimulation/research simulation/tests/test_npu_armor_decode.cpp simulation/research/npu_armor_decode.cpp -o build/npu-uint8-board-20261024/test_npu_armor_decode
+# 观测：exit 0，编译器未输出诊断，WSL 启动提示保留于原始日志 native-test-build.log
+# 1.2 主机 native 测试运行
+wsl -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec ./build/npu-uint8-board-20261024/test_npu_armor_decode
+# 观测：exit 0，输出 "npu armor decode: OK"，二进制 SHA-256 5b20fee1…27fb01d
+# 1.3 板端 runner 交叉编译
+python scripts/build_npu_runner.py --output-dir build/npu-uint8-board-20261024
+# 观测：exit 0，bytes 98224，SHA-256 59b04f97…242d02
+# 1.4 solo A/B 200/10，顺序 bf16 -> uint8，6 固定帧校验
+python scripts/run_npu_forward.py --runner build/npu-uint8-board-20261024/npu_forward_runner --models bf16=build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel,uint8=build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel --timing-iters 200 --timing-warmup 10 --output docs/research-20261024/results/npu-uint8-board-20261024/ab-20261024-204144
+# 观测：exit 0
+# 1.5 反序 200/10，顺序 uint8 -> bf16；validation-dir 只含 frame_000006_rgb.bin，
+#     因此本次只复测 timing frame 与 frame_000006，未重跑其余 5 帧
+python scripts/run_npu_forward.py --runner build/npu-uint8-board-20261024/npu_forward_runner --models uint8=build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel,bf16=build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-iters 200 --timing-warmup 10 --validation-dir build/npu-uint8-board-20261024/validation-single --output docs/research-20261024/results/npu-uint8-board-20261024/ab-reversed-20261024-204444
+# 观测：exit 0
+# 1.6 共存测量，40 iters / 5 warmup，input_write direct，定位二进制与 file 量测固定
+python scripts/run_board_coexistence.py --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner build/npu-uint8-board-20261024/npu_forward_runner --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output docs/research-20261024/results/npu-uint8-board-20261024/co-bf16-20261024-204649
+# 观测：exit 0，checks.valid 与 cleanup_verified 均为 true
+# 1.7 同上，把 --model 换成 build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel、
+#     --output 换成 docs/research-20261024/results/npu-uint8-board-20261024/co-uint8-20261024-204828
+# 观测：exit 0，checks.valid 与 cleanup_verified 均为 true
+# 1.8 结束后只读占用核对（--preflight-only 只做设备采样与进程检查）
+python scripts/run_npu_forward.py --preflight-only --output docs/research-20261024/results/npu-uint8-board-20261024/postflight
+# 观测：exit 0，进程列表无 npu_forward_runner / board_localization 残留
+#
+# ── 2) 可直接重跑的安全版本（pwsh 7） ─────────────────────────────────────────
+$ErrorActionPreference = 'Stop'
+$repo = 'D:\Robomaster code\drone'
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$build = Join-Path $repo "build\repro-$stamp"
+$wslRepo = '/mnt/d/Robomaster code/drone'
+New-Item -ItemType Directory -Force -Path $build | Out-Null
+Set-Location -LiteralPath $repo
+
+# 2.1 主机 native 测试（WSL Ubuntu-22.04，g++ 11.4.0）
+$testBinary = "build/repro-$stamp/test_npu_armor_decode"
+$nativeBuild = @('-d', 'Ubuntu-22.04', '--cd', $wslRepo, '--exec', '/usr/bin/g++',
+                 '-std=c++17', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-UNDEBUG',
+                 '-Isimulation/research', 'simulation/tests/test_npu_armor_decode.cpp',
+                 'simulation/research/npu_armor_decode.cpp', '-o', $testBinary)
+& wsl @nativeBuild
+if ($LASTEXITCODE -ne 0) { throw "native build failed: $LASTEXITCODE" }
+& wsl -d Ubuntu-22.04 --cd $wslRepo --exec "./$testBinary"
+if ($LASTEXITCODE -ne 0) { throw "native test failed: $LASTEXITCODE" }
+
+# 2.2 板端 runner 交叉编译
+& python (Join-Path $repo 'scripts\build_npu_runner.py') --output-dir $build
+if ($LASTEXITCODE -ne 0) { throw "cross build failed: $LASTEXITCODE" }
+
+# 2.3 solo A/B 200/10（顺序 bf16 -> uint8，含 6 固定帧校验）
+& python (Join-Path $repo 'scripts\run_npu_forward.py') --runner (Join-Path $build 'npu_forward_runner') --models 'bf16=build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel,uint8=build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel' --timing-iters 200 --timing-warmup 10 --output (Join-Path $build 'ab-bf16-uint8')
+if ($LASTEXITCODE -ne 0) { throw "solo A/B failed: $LASTEXITCODE" }
+
+# 2.4 反序 200/10（顺序 uint8 -> bf16，只复测 timing frame 与 frame_000006）
+$single = Join-Path $build 'validation-single'
+New-Item -ItemType Directory -Force -Path $single | Out-Null
+Copy-Item -LiteralPath (Join-Path $repo 'build\npu-handoff\tpumlir\validation\frame_000006_rgb.bin') -Destination (Join-Path $single 'frame_000006_rgb.bin')
+& python (Join-Path $repo 'scripts\run_npu_forward.py') --runner (Join-Path $build 'npu_forward_runner') --models 'uint8=build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel,bf16=build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel' --timing-iters 200 --timing-warmup 10 --validation-dir $single --output (Join-Path $build 'ab-uint8-bf16')
+if ($LASTEXITCODE -ne 0) { throw "reversed solo failed: $LASTEXITCODE" }
+
+# 2.5 共存测量（两模型各一次，参数与原方案相同）
+& python (Join-Path $repo 'scripts\run_board_coexistence.py') --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner (Join-Path $build 'npu_forward_runner') --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output (Join-Path $build 'co-bf16')
+if ($LASTEXITCODE -ne 0) { throw "coexistence bf16 failed: $LASTEXITCODE" }
+& python (Join-Path $repo 'scripts\run_board_coexistence.py') --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner (Join-Path $build 'npu_forward_runner') --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output (Join-Path $build 'co-uint8')
+if ($LASTEXITCODE -ne 0) { throw "coexistence uint8 failed: $LASTEXITCODE" }
+
+# 2.6 结束后只读占用核对
+& python (Join-Path $repo 'scripts\run_npu_forward.py') --preflight-only --output (Join-Path $build 'postflight')
+if ($LASTEXITCODE -ne 0) { throw "postflight probe failed: $LASTEXITCODE" }
+
+# 2.7 归档与比较（写到 build\repro-<时间戳> 之外时需改 --output；两个脚本默认写自身所在目录）
+& python (Join-Path $repo 'docs\research-20261024\results\npu-uint8-board-20261024\scripts\compare_board_outputs.py')
+if ($LASTEXITCODE -ne 0) { throw "compare failed: $LASTEXITCODE" }
+& python (Join-Path $repo 'docs\research-20261024\results\npu-uint8-board-20261024\scripts\make_manifest.py')
+if ($LASTEXITCODE -ne 0) { throw "manifest failed: $LASTEXITCODE" }

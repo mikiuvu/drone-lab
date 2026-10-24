@@ -1,0 +1,13 @@
+# 汇总（非原始日志）：Windows MinGW 主机工具链探测
+# 本次探测未落盘保存原始输出，下面逐条记录实际执行的命令与观测结果。
+# D:\environment\mingw64\bin\g++.exe --version
+exit=0
+g++.exe (x86_64-posix-sjlj-rev0, Built by MinGW-W64 project) 8.1.0
+# D:\environment\mingw64\bin\g++.exe -std=c++17 <hello.cpp> -o <hello.exe>   （最小 C++ 文件）
+exit=1
+stdout+stderr=（无输出）
+# D:\environment\mingw64\libexec\gcc\x86_64-w64-mingw32\8.1.0\cc1plus.exe --version
+exit=-1073741515（0xC0000135 STATUS_DLL_NOT_FOUND）
+# 结论：本机 MinGW 8.1.0 的 cc1plus.exe 缺少运行期依赖，与源码无关。主机检查改用
+# WSL Ubuntu-22.04 的 /usr/bin/g++ 11.4.0（原始日志见 native-test-build.log、
+# native-test-run.log）；板端二进制由仓库固定 RISC-V 工具链交叉编译。

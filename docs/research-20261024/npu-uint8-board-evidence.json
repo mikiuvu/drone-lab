@@ -1,0 +1,196 @@
+{
+  "title": "CV181x uint8 原始输入前向：板端等价与资源实测",
+  "date": "2026-10-24",
+  "scope": "离线固定帧回放的 NPU 前向链路；不含真实相机采集、PnP、飞控与闭环",
+  "host": {
+    "board": "licheervnano-8455",
+    "kernel": "5.10.4-tag- riscv64",
+    "address": "10.132.85.1",
+    "boot_id": "5af58a43-5084-457e-8468-82482594278f",
+    "mem_total_kb": 130868,
+    "clock": "CLOCK_MONOTONIC",
+    "clock_ticks_per_s": "unavailable: raw ticks kept"
+  },
+  "source": {
+    "commit": "3c03bb9f2b2aedecfdf470236885702a084ee4e9",
+    "files": [
+      {
+        "path": "simulation/research/npu_forward_runner.cpp",
+        "bytes": 38154,
+        "sha256": "bf889b7e862e3c5e09b9dd3c8b375d5671dced46e2fe4758f26a1c7db59dcbbe",
+        "git_blob": "c246c09d78d1054f7540281983f71a19052df66f"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.hpp",
+        "bytes": 13160,
+        "sha256": "7408637ffa700fead9f8c71a589ff4ab76f0fd08eea36ca0a2de33eb3a32241d",
+        "git_blob": "891fb7bb256afe7db05f5ba6c4fefcdabe1c7a2c"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.cpp",
+        "bytes": 18964,
+        "sha256": "671b98572251295938d74c4e6a6aac732429660a60b2a7b163f089dbdc13ebb6",
+        "git_blob": "69ea5452eca8b8d6f5f836f37c08f434794e945f"
+      },
+      {
+        "path": "simulation/tests/test_npu_armor_decode.cpp",
+        "bytes": 34878,
+        "sha256": "2368c7f84f4672e797310997907a095c2f35c94084eed929c6e1b9c9ec9899ed",
+        "git_blob": "c9b987ebb11cc7d74cfa9e3161b93ce2405b0943"
+      }
+    ]
+  },
+  "runner": {
+    "path": "build/npu-uint8-board-20261024/npu_forward_runner",
+    "bytes": 98224,
+    "sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02",
+    "target": "ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, musl riscv64xthead",
+    "build_command": "python scripts/build_npu_runner.py --output-dir build/npu-uint8-board-20261024",
+    "build_exit": 0
+  },
+  "models": {
+    "uint8_candidate": {
+      "path": "build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel",
+      "bytes": 7730328,
+      "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"
+    },
+    "bf16_baseline": {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    }
+  },
+  "inputs": {
+    "timing_frame": {
+      "path": "build/npu-handoff/tpumlir/armor_frame_rgb.bin",
+      "bytes": 921600,
+      "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    },
+    "validation_frames": [
+      {"name": "frame_000006_rgb.bin", "bytes": 921600, "sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e"},
+      {"name": "frame_000300_rgb.bin", "bytes": 921600, "sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1"},
+      {"name": "frame_000700_rgb.bin", "bytes": 921600, "sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5"},
+      {"name": "frame_001100_rgb.bin", "bytes": 921600, "sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9"},
+      {"name": "frame_001400_rgb.bin", "bytes": 921600, "sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008"},
+      {"name": "frame_001600_rgb.bin", "bytes": 921600, "sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b"}
+    ],
+    "localization_binary": {
+      "path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+      "bytes": 416848,
+      "sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696"
+    },
+    "map": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "trajectory": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements": {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "board_observed_input_contract": {
+    "model": "uint8_candidate",
+    "name": "images_raw",
+    "shape": "1,3,480,640",
+    "fmt": "uint8",
+    "count": 921600,
+    "mem_size": 921600,
+    "qscale": 1,
+    "zero_point": 0,
+    "pixel_format": "rgb-planar",
+    "pixel_format_id": 2,
+    "identity": true,
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "shape": "1,21,6300,1",
+      "fmt": "fp32",
+      "count": 132300,
+      "mem_size": 529200
+    },
+    "evidence": "ab-20261024-204144/uint8_timing.stdout.txt 与 uint8_timing.json 的 input_tensor_quant"
+  },
+  "equivalence": {
+    "summary": "6 固定帧与 timing frame 的输出张量在两模型间逐字节相同，检测结果相同；反序轮次只复测 timing frame 与 frame_000006（validation 目录只含该帧），这两例与首轮跨运行重跑亦逐字节相同",
+    "detail": "compare-report.json",
+    "forward_order_run": "ab-20261024-204144",
+    "reversed_order_run": "ab-reversed-20261024-204444",
+    "output_bin_sha256": [
+      {"frame": "000006", "bytes": 529200, "sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2"},
+      {"frame": "000300", "bytes": 529200, "sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3"},
+      {"frame": "000700", "bytes": 529200, "sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c"},
+      {"frame": "001100", "bytes": 529200, "sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff"},
+      {"frame": "001400", "bytes": 529200, "sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6"},
+      {"frame": "001600", "bytes": 529200, "sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982"},
+      {"frame": "timing", "bytes": 529200, "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"}
+    ],
+    "output_bin_sha256_note": "上表为 bf16 与 uint8 两模型共有的输出张量哈希（逐帧相同）；每一份归档文件的哈希见 archive_manifest.json，反序轮次中 frame_000006 与 timing frame 的哈希与首轮一致",
+    "all_output_bins_equal": true,
+    "all_detections_equal": true
+  },
+  "solo_200_10": {
+    "note": "每行 1 组，不做统计显著性结论；耗时单位 ms，thermal 为窗口前后采样值（毫摄氏度）",
+    "runs": [
+      {"order": "bf16_then_uint8", "run": "ab-20261024-204144", "model": "bf16", "preprocess_ms_mean": 12.7218, "forward_ms_mean": 111.8173, "decode_ms_mean": 1.4907, "output_copy_ms_mean": 0.5321, "end_to_end_ms_mean": 126.5714, "hz": 7.9007, "process_cpu_percent_of_wall": 11.8420, "peak_rss_kb": 4792, "thermal_millideg_c": [62974, 67169]},
+      {"order": "bf16_then_uint8", "run": "ab-20261024-204144", "model": "uint8", "preprocess_ms_mean": 6.8784, "forward_ms_mean": 116.4564, "decode_ms_mean": 1.4921, "output_copy_ms_mean": 0.5260, "end_to_end_ms_mean": 125.3625, "hz": 7.9769, "process_cpu_percent_of_wall": 7.2556, "peak_rss_kb": 4856, "thermal_millideg_c": [66820, 68917]},
+      {"order": "uint8_then_bf16", "run": "ab-reversed-20261024-204444", "model": "bf16", "preprocess_ms_mean": 12.7110, "forward_ms_mean": 111.8147, "decode_ms_mean": 1.4885, "output_copy_ms_mean": 0.5395, "end_to_end_ms_mean": 126.5632, "hz": 7.9012, "process_cpu_percent_of_wall": 11.8375, "peak_rss_kb": 4740, "thermal_millideg_c": [67169, 68917]},
+      {"order": "uint8_then_bf16", "run": "ab-reversed-20261024-204444", "model": "uint8", "preprocess_ms_mean": 6.8951, "forward_ms_mean": 116.4592, "decode_ms_mean": 1.4930, "output_copy_ms_mean": 0.5358, "end_to_end_ms_mean": 125.3930, "hz": 7.9749, "process_cpu_percent_of_wall": 7.2523, "peak_rss_kb": 4844, "thermal_millideg_c": [64373, 67519]}
+    ]
+  },
+  "coexistence": {
+    "note": "定位二进制与 file 模式量测固定；40 iters / 5 warmup；input_write direct；每模型 1 组。整机 busy = Δbusy_ticks / Δtotal_ticks（/proc/stat），/proc/uptime 只记录采样窗口跨度；该值不是 NPU 硬件利用率。每份输出张量均为 529200 B 全有限 fp32，solo 与并发输出哈希一致",
+    "runs": [
+      {
+        "run": "co-bf16-20261024-204649",
+        "model": "bf16",
+        "npu": {"input_tensor_fmt": "bf16", "input_write": "direct", "forward_ms_mean": 113.5324, "end_to_end_ms_mean": 142.768, "hz": 7.0044, "process_cpu_percent_of_wall": 10.6156, "peak_rss_kb": 4768, "detection_count": 3, "detections": "compare-report.json"},
+        "machine_cpu": {"busy_percent_sampling_window": 97.90337283500456, "busy_ticks": 1074, "total_ticks": 1097, "window_s": 10.889999999984866},
+        "localization": {"ticks_per_second": 89.7164, "wall_s": 11.1574, "estimator_ms_p99": 149.52916, "estimator_ms_mean": 11.103855904, "budget_ms": 10.0, "over_budget_ticks": 151, "xy_rmse_m": 0.03692680576521158, "samples": 1001, "tof_frames": 453, "tof_fused_accepted": 271, "tof_fingerprint_fnv1a64": "df613bc18183bcbf", "input_fingerprint_fnv1a64": "2042c5553cb39432", "peak_rss_kib": 42328},
+        "window_ns": {"localization_begin": 222785932483960, "npu_begin": 222787807367520, "npu_end": 222793518086080, "localization_end": 222797089866800, "strictly_inside": true},
+        "checks": {"clockid_match": true, "localization_window_closes": true, "npu_clock_fields_close": true, "npu_window_strictly_inside_localization": true, "events_match_report_fields": true, "localization_matches_solo": true, "npu_detections_match_solo": true, "npu_output_bin_matches_solo": true, "npu_model_and_write_mode_fixed": true, "artifacts_complete": true, "valid": true},
+        "cleanup_verified": true
+      },
+      {
+        "run": "co-uint8-20261024-204828",
+        "model": "uint8",
+        "npu": {"input_tensor_fmt": "uint8", "input_write": "direct", "forward_ms_mean": 118.2732, "end_to_end_ms_mean": 134.365, "hz": 7.4424, "process_cpu_percent_of_wall": 6.8402, "peak_rss_kb": 4784, "detection_count": 3, "detections": "compare-report.json"},
+        "machine_cpu": {"busy_percent_sampling_window": 95.96700274977086, "busy_ticks": 1047, "total_ticks": 1091, "window_s": 10.900000000023283},
+        "localization": {"ticks_per_second": 91.7964, "wall_s": 10.9046, "estimator_ms_p99": 143.03344, "estimator_ms_mean": 10.848039281, "budget_ms": 10.0, "over_budget_ticks": 151, "xy_rmse_m": 0.03692680576521158, "samples": 1001, "tof_frames": 453, "tof_fused_accepted": 271, "tof_fingerprint_fnv1a64": "df613bc18183bcbf", "input_fingerprint_fnv1a64": "2042c5553cb39432", "peak_rss_kib": 42244},
+        "window_ns": {"localization_begin": 222882809088920, "npu_begin": 222884771291800, "npu_end": 222890145887200, "localization_end": 222893713655760, "strictly_inside": true},
+        "checks": {"clockid_match": true, "localization_window_closes": true, "npu_clock_fields_close": true, "npu_window_strictly_inside_localization": true, "events_match_report_fields": true, "localization_matches_solo": true, "npu_detections_match_solo": true, "npu_output_bin_matches_solo": true, "npu_model_and_write_mode_fixed": true, "artifacts_complete": true, "valid": true},
+        "cleanup_verified": true
+      }
+    ]
+  },
+  "local_verification": {
+    "native_test": {"toolchain": "WSL Ubuntu-22.04 /usr/bin/g++ 11.4.0", "build_exit": 0, "run_exit": 0, "output": "npu armor decode: OK", "binary_sha256": "5b20fee1f1afb2866364feb166606943d84bbc6fcb0639e7916ad5c7327fb01d"},
+    "windows_toolchain_probe": {"result": "MinGW 8.1.0 cc1plus.exe exit -1073741515 (0xC0000135 STATUS_DLL_NOT_FOUND)", "summary_file": "results/npu-uint8-board-20261024/logs/native-toolchain-windows-probe-summary.txt"},
+    "commands_log": "results/npu-uint8-board-20261024/logs/commands-and-results.txt",
+    "raw_logs": ["native-test-build.log", "native-test-run.log", "build-cross.log"]
+  },
+  "postflight": {
+    "run": "postflight",
+    "exit": 0,
+    "note": "只读占用核对：进程列表中无 npu_forward_runner / board_localization 残留"
+  },
+  "not_verified": [
+    "真实相机采集与 ISP 通路",
+    "PnP 与位姿解算",
+    "飞控与闭环控制",
+    "长时温漂与多组重复统计",
+    "INT8 量化输入路径"
+  ],
+  "archive": {
+    "directory": "docs/research-20261024/results/npu-uint8-board-20261024",
+    "manifest": "archive_manifest.json",
+    "compare_report": "compare-report.json",
+    "output_bins": {"count": 22, "bytes_each": 529200, "note": "全部保留提交，逐文件哈希见 archive_manifest.json"},
+    "findings": "docs/research-20261024/npu-uint8-board-findings.md"
+  }
+}

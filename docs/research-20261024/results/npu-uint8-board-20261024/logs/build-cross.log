@@ -1,0 +1,5 @@
+/mnt/d/Robomaster code/drone/build/npu-uint8-board-20261024/npu_forward_runner: ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64xthead.so.1, with debug_info, not stripped
+binary=D:\Robomaster code\drone\build\npu-uint8-board-20261024\npu_forward_runner
+bytes=98224
+sha256=59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02
+

@@ -1,0 +1,47 @@
+{
+  "model": "uint8.cvimodel",
+  "runtime_library": "libcviruntime.so",
+  "model_target": "cv181x",
+  "model_version_major": 1,
+  "model_version_minor": 4,
+  "register_ms": 39.1010,
+  "input_tensors": [
+    {"name": "images_raw", "shape": "1,3,480,640", "fmt": "uint8", "count": 921600, "mem_size": 921600}
+  ],
+  "output_tensors": [
+    {"name": "graph_output_cast_0_Concat_f32", "shape": "1,21,6300,1", "fmt": "fp32", "count": 132300, "mem_size": 529200}
+  ],
+  "input_mode": "offline-frame-replay",
+  "input_tensor_fmt": "uint8",
+  "input_tensor_count": 921600,
+  "input_tensor_mem_size": 921600,
+  "input_tensor_quant": {"qscale": 1, "zero_point": 0, "pixel_format": "rgb-planar", "pixel_format_id": 2, "identity": true},
+  "input_write": "direct",
+  "letterbox": {"origin_width": 640, "origin_height": 480, "resized_width": 640, "resized_height": 480, "scale": 1.0000, "pad_x": 0, "pad_y": 0, "fill": 124},
+  "warmup": 1,
+  "iterations": 2,
+  "stage_ms": {
+    "input_prepare": {"mean": 6.8861, "median": 6.9214, "min": 6.8509, "max": 6.9214, "p95": 6.9214, "p99": 6.9214, "stdev": 0.0352},
+    "preprocess": {"mean": 6.8861, "median": 6.9214, "min": 6.8509, "max": 6.9214, "p95": 6.9214, "p99": 6.9214, "stdev": 0.0352},
+    "forward": {"mean": 116.4434, "median": 116.4510, "min": 116.4357, "max": 116.4510, "p95": 116.4510, "p99": 116.4510, "stdev": 0.0077},
+    "decode": {"mean": 1.4933, "median": 1.5126, "min": 1.4739, "max": 1.5126, "p95": 1.5126, "p99": 1.5126, "stdev": 0.0194},
+    "output_copy": {"mean": 0.5212, "median": 0.5212, "min": 0.5211, "max": 0.5212, "p95": 0.5212, "p99": 0.5212, "stdev": 0.0000}
+  },
+  "stage_sum_mean_ms": 125.3439,
+  "other_overhead_ms": 0.0121,
+  "forward_hz_mean": 8.5879,
+  "detection_count": 3,
+  "decode_ok": true,
+  "decode_error": "",
+  "detections": [
+    {"class_id": 3, "color_id": 0, "size": 0, "score": 0.9531, "points": [[314.0000, 316.0000], [314.0000, 338.0000], [372.0000, 336.0000], [370.0000, 314.0000]]},
+    {"class_id": 4, "color_id": 0, "size": 0, "score": 0.9336, "points": [[412.0000, 316.0000], [412.0000, 336.0000], [468.0000, 336.0000], [468.0000, 314.0000]]},
+    {"class_id": 1, "color_id": 0, "size": 1, "score": 0.8867, "points": [[572.0000, 310.0000], [576.0000, 330.0000], [596.0000, 326.0000], [588.0000, 308.0000]]}
+  ],
+  "pnp": {"ran": false, "reason": "模型训练物理点定义及其与既有模型的匹配关系尚未核实，未接入 PnP"},
+  "end_to_end": {"iterations": 2, "loop_wall_s": 0.2507, "hz": 7.9773, "mean_frame_ms": 125.3560, "clockid": "CLOCK_MONOTONIC", "begin_ns": 222493999489280, "end_ns": 222494250198320, "elapsed_s": 0.2507},
+  "process_cpu": {"user_s": 0.0178, "sys_s": 0.0010, "total_s": 0.0188, "percent_of_wall": 7.4919},
+  "machine_cpu": {"busy_ticks": 2, "total_ticks": 25, "busy_percent": 8.0000},
+  "sampled_points_not_peaks": {"thermal_millideg_c": [68917, 68568], "loadavg": ["3.22 3.07 3.02 1/81 1985", "3.22 3.07 3.02 1/81 1985"], "ion_carveout_alloc_bytes_wm": [16650240, 16650240]},
+  "rss_kb": {"before": 2240, "after": 4400, "peak": 4788}
+}

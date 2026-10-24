@@ -1,0 +1,81 @@
+PID   PPID  COMMAND          COMMAND
+    1     0 init             init [3]
+    2     0 kthreadd         [kthreadd]
+    3     2 rcu_gp           [rcu_gp]
+    4     2 rcu_par_gp       [rcu_par_gp]
+    8     2 mm_percpu_wq     [mm_percpu_wq]
+    9     2 ksoftirqd/0      [ksoftirqd/0]
+   10     2 rcu_preempt      [rcu_preempt]
+   11     2 kdevtmpfs        [kdevtmpfs]
+   12     2 netns            [netns]
+   13     2 rcu_tasks_kthre  [rcu_tasks_kthre]
+   15     2 oom_reaper       [oom_reaper]
+   16     2 writeback        [writeback]
+   17     2 kcompactd0       [kcompactd0]
+   45     2 kblockd          [kblockd]
+   46     2 watchdogd        [watchdogd]
+   47     2 kworker/0:1H-kb  [kworker/0:1H-kb]
+   48     2 rpciod           [rpciod]
+   49     2 kworker/u3:0-hc  [kworker/u3:0-hc]
+   50     2 xprtiod          [xprtiod]
+   51     2 kswapd0          [kswapd0]
+   52     2 nfsiod           [nfsiod]
+   55     2 spi0             [spi0]
+   56     2 spi1             [spi1]
+   57     2 spi2             [spi2]
+   58     2 spi3             [spi3]
+   59     2 stmmac_wq        [stmmac_wq]
+   92     2 irq/49-cviusb-o  [irq/49-cviusb-o]
+   93     2 irq/50-cd-gpio-  [irq/50-cd-gpio-]
+   94     2 sdhci            [sdhci]
+   95     2 irq/26-mmc0      [irq/26-mmc0]
+   96     2 sdhci            [sdhci]
+   97     2 irq/27-mmc1      [irq/27-mmc1]
+   99     2 ion_system_heap  [ion_system_heap]
+  104     2 ipv6_addrconf    [ipv6_addrconf]
+  105     2 krfcommd         [krfcommd]
+  106     2 mmc_complete     [mmc_complete]
+  119     2 jbd2/mmcblk0p2-  [jbd2/mmcblk0p2-]
+  120     2 ext4-rsv-conver  [ext4-rsv-conver]
+  168     2 cvitask_isp_pre  [cvitask_isp_pre]
+  169     2 cvitask_isp_bla  [cvitask_isp_bla]
+  170     2 cvitask_isp_err  [cvitask_isp_err]
+  172     2 cvitask_vpss_0   [cvitask_vpss_0]
+  173     2 cvitask_vpss_1   [cvitask_vpss_1]
+  175     2 gdc_work         [gdc_work]
+  179     2 cvitask_tpu_wor  [cvitask_tpu_wor]
+  198     1 syslogd          /sbin/syslogd -n
+  220     1 klogd            /sbin/klogd -n
+  244     2 cvi_mon_work     [cvi_mon_work]
+  260     1 udevd            /sbin/udevd -d
+  273     2 kworker/u2:2-ex  [kworker/u2:2-ex]
+  311     1 haveged          /usr/sbin/haveged -w 1024 -r 0
+  313   311 haveged          /usr/sbin/haveged -w 1024 -r 0
+  319     2 cfg80211         [cfg80211]
+  322     2 aicwf_bustx_thr  [aicwf_bustx_thr]
+  323     2 aicwf_busrx_thr  [aicwf_busrx_thr]
+  324     2 aicwf_bustx_thr  [aicwf_bustx_thr]
+  325     2 aicwf_busrx_thr  [aicwf_busrx_thr]
+  326     2 cmd_wq           [cmd_wq]
+  327     2 apmStaloss_wq    [apmStaloss_wq]
+  329     2 kworker/u3:1-hc  [kworker/u3:1-hc]
+  337     1 dbus-daemon      dbus-daemon --system
+  390     1 udhcpd           udhcpd -S /etc/udhcpd.usb0.conf
+  429     1 udhcpd           udhcpd -S /etc/udhcpd.usb1.conf
+  438     1 wpa_supplicant   wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf
+  451     1 bluetoothd       /usr/libexec/bluetooth/bluetoothd -n
+  463     1 ntpd             /usr/sbin/ntpd -g -p /var/run/ntpd.pid
+  470     1 avahi-daemon     avahi-daemon: running [licheervnano-8455.local]
+  475     1 ssdpd            ssdpd
+  480     1 sshd             sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups
+  485     1 vsftpd           /usr/sbin/vsftpd
+  517     1 getty            /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh
+  527     1 udhcpc           udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid
+  529     1 udhcpc           udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid
+ 1763     2 kworker/0:2-eve  [kworker/0:2-eve]
+ 1826     2 kworker/0:1-eve  [kworker/0:1-eve]
+ 1866     2 kworker/0:0-eve  [kworker/0:0-eve]
+ 1881   480 sshd             sshd: root@notty
+ 1889  1881 ps               ps -eo pid,ppid,comm,args
+ 3979     2 kworker/u2:0-fl  [kworker/u2:0-fl]
+ 3982     2 kworker/0:0H     [kworker/0:0H]

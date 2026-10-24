@@ -1,0 +1,2065 @@
+{
+  "frames": [
+    "000006",
+    "000300",
+    "000700",
+    "001100",
+    "001400",
+    "001600"
+  ],
+  "equivalence_forward_order": {
+    "run": "ab-20261024-204144",
+    "frames": {
+      "000006": {
+        "bf16_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                314.0,
+                316.0
+              ],
+              [
+                314.0,
+                338.0
+              ],
+              [
+                372.0,
+                336.0
+              ],
+              [
+                370.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9336,
+            "points": [
+              [
+                412.0,
+                316.0
+              ],
+              [
+                412.0,
+                336.0
+              ],
+              [
+                468.0,
+                336.0
+              ],
+              [
+                468.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8867,
+            "points": [
+              [
+                572.0,
+                310.0
+              ],
+              [
+                576.0,
+                330.0
+              ],
+              [
+                596.0,
+                326.0
+              ],
+              [
+                588.0,
+                308.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                314.0,
+                316.0
+              ],
+              [
+                314.0,
+                338.0
+              ],
+              [
+                372.0,
+                336.0
+              ],
+              [
+                370.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9336,
+            "points": [
+              [
+                412.0,
+                316.0
+              ],
+              [
+                412.0,
+                336.0
+              ],
+              [
+                468.0,
+                336.0
+              ],
+              [
+                468.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8867,
+            "points": [
+              [
+                572.0,
+                310.0
+              ],
+              [
+                576.0,
+                330.0
+              ],
+              [
+                596.0,
+                326.0
+              ],
+              [
+                588.0,
+                308.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      },
+      "000300": {
+        "bf16_sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.957,
+            "points": [
+              [
+                211.0,
+                320.0
+              ],
+              [
+                212.0,
+                342.0
+              ],
+              [
+                268.0,
+                340.0
+              ],
+              [
+                268.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9219,
+            "points": [
+              [
+                310.0,
+                320.0
+              ],
+              [
+                310.0,
+                340.0
+              ],
+              [
+                364.0,
+                340.0
+              ],
+              [
+                364.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8633,
+            "points": [
+              [
+                466.0,
+                314.0
+              ],
+              [
+                472.0,
+                334.0
+              ],
+              [
+                488.0,
+                330.0
+              ],
+              [
+                484.0,
+                312.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.957,
+            "points": [
+              [
+                211.0,
+                320.0
+              ],
+              [
+                212.0,
+                342.0
+              ],
+              [
+                268.0,
+                340.0
+              ],
+              [
+                268.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9219,
+            "points": [
+              [
+                310.0,
+                320.0
+              ],
+              [
+                310.0,
+                340.0
+              ],
+              [
+                364.0,
+                340.0
+              ],
+              [
+                364.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8633,
+            "points": [
+              [
+                466.0,
+                314.0
+              ],
+              [
+                472.0,
+                334.0
+              ],
+              [
+                488.0,
+                330.0
+              ],
+              [
+                484.0,
+                312.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      },
+      "000700": {
+        "bf16_sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9609,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                312.0,
+                342.0
+              ],
+              [
+                368.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8828,
+            "points": [
+              [
+                568.0,
+                314.0
+              ],
+              [
+                576.0,
+                334.0
+              ],
+              [
+                592.0,
+                328.0
+              ],
+              [
+                588.0,
+                310.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9609,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                312.0,
+                342.0
+              ],
+              [
+                368.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8828,
+            "points": [
+              [
+                568.0,
+                314.0
+              ],
+              [
+                576.0,
+                334.0
+              ],
+              [
+                592.0,
+                328.0
+              ],
+              [
+                588.0,
+                310.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      },
+      "001100": {
+        "bf16_sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9609,
+            "points": [
+              [
+                314.0,
+                322.0
+              ],
+              [
+                314.0,
+                344.0
+              ],
+              [
+                372.0,
+                340.0
+              ],
+              [
+                370.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                412.0,
+                320.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                468.0,
+                340.0
+              ],
+              [
+                468.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9336,
+            "points": [
+              [
+                520.0,
+                312.0
+              ],
+              [
+                516.0,
+                332.0
+              ],
+              [
+                604.0,
+                348.0
+              ],
+              [
+                608.0,
+                328.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9609,
+            "points": [
+              [
+                314.0,
+                322.0
+              ],
+              [
+                314.0,
+                344.0
+              ],
+              [
+                372.0,
+                340.0
+              ],
+              [
+                370.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                412.0,
+                320.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                468.0,
+                340.0
+              ],
+              [
+                468.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9336,
+            "points": [
+              [
+                520.0,
+                312.0
+              ],
+              [
+                516.0,
+                332.0
+              ],
+              [
+                604.0,
+                348.0
+              ],
+              [
+                608.0,
+                328.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      },
+      "001400": {
+        "bf16_sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.957,
+            "points": [
+              [
+                249.0,
+                320.0
+              ],
+              [
+                250.0,
+                342.0
+              ],
+              [
+                306.0,
+                342.0
+              ],
+              [
+                304.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9414,
+            "points": [
+              [
+                150.0,
+                324.0
+              ],
+              [
+                151.0,
+                346.0
+              ],
+              [
+                208.0,
+                344.0
+              ],
+              [
+                207.0,
+                322.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8516,
+            "points": [
+              [
+                316.0,
+                320.0
+              ],
+              [
+                320.0,
+                338.0
+              ],
+              [
+                356.0,
+                334.0
+              ],
+              [
+                352.0,
+                318.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.957,
+            "points": [
+              [
+                249.0,
+                320.0
+              ],
+              [
+                250.0,
+                342.0
+              ],
+              [
+                306.0,
+                342.0
+              ],
+              [
+                304.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9414,
+            "points": [
+              [
+                150.0,
+                324.0
+              ],
+              [
+                151.0,
+                346.0
+              ],
+              [
+                208.0,
+                344.0
+              ],
+              [
+                207.0,
+                322.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8516,
+            "points": [
+              [
+                316.0,
+                320.0
+              ],
+              [
+                320.0,
+                338.0
+              ],
+              [
+                356.0,
+                334.0
+              ],
+              [
+                352.0,
+                318.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      },
+      "001600": {
+        "bf16_sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9492,
+            "points": [
+              [
+                155.0,
+                324.0
+              ],
+              [
+                155.0,
+                346.0
+              ],
+              [
+                212.0,
+                344.0
+              ],
+              [
+                212.0,
+                322.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9375,
+            "points": [
+              [
+                254.0,
+                320.0
+              ],
+              [
+                255.0,
+                342.0
+              ],
+              [
+                310.0,
+                342.0
+              ],
+              [
+                310.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.875,
+            "points": [
+              [
+                320.0,
+                320.0
+              ],
+              [
+                326.0,
+                338.0
+              ],
+              [
+                360.0,
+                334.0
+              ],
+              [
+                356.0,
+                318.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9492,
+            "points": [
+              [
+                155.0,
+                324.0
+              ],
+              [
+                155.0,
+                346.0
+              ],
+              [
+                212.0,
+                344.0
+              ],
+              [
+                212.0,
+                322.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9375,
+            "points": [
+              [
+                254.0,
+                320.0
+              ],
+              [
+                255.0,
+                342.0
+              ],
+              [
+                310.0,
+                342.0
+              ],
+              [
+                310.0,
+                320.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.875,
+            "points": [
+              [
+                320.0,
+                320.0
+              ],
+              [
+                326.0,
+                338.0
+              ],
+              [
+                360.0,
+                334.0
+              ],
+              [
+                356.0,
+                318.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      }
+    },
+    "timing_frame": {
+      "bf16_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "bf16_bytes": 529200,
+      "bf16_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "bf16_decode_ok": true,
+      "bf16_output": {
+        "bytes": 529200,
+        "bytes_ok": true,
+        "floats": 132300,
+        "floats_ok": true,
+        "all_finite": true
+      },
+      "uint8_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "uint8_bytes": 529200,
+      "uint8_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "uint8_decode_ok": true,
+      "uint8_output": {
+        "bytes": 529200,
+        "bytes_ok": true,
+        "floats": 132300,
+        "floats_ok": true,
+        "all_finite": true
+      },
+      "output_bin_equal": true,
+      "detections_equal": true,
+      "decode_ok_equal": true
+    },
+    "all_output_bins_equal": true,
+    "all_detections_equal": true
+  },
+  "equivalence_reversed_order": {
+    "run": "ab-reversed-20261024-204444",
+    "frames": {
+      "000006": {
+        "bf16_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "bf16_bytes": 529200,
+        "bf16_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                314.0,
+                316.0
+              ],
+              [
+                314.0,
+                338.0
+              ],
+              [
+                372.0,
+                336.0
+              ],
+              [
+                370.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9336,
+            "points": [
+              [
+                412.0,
+                316.0
+              ],
+              [
+                412.0,
+                336.0
+              ],
+              [
+                468.0,
+                336.0
+              ],
+              [
+                468.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8867,
+            "points": [
+              [
+                572.0,
+                310.0
+              ],
+              [
+                576.0,
+                330.0
+              ],
+              [
+                596.0,
+                326.0
+              ],
+              [
+                588.0,
+                308.0
+              ]
+            ]
+          }
+        ],
+        "bf16_decode_ok": true,
+        "bf16_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "uint8_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+        "uint8_bytes": 529200,
+        "uint8_detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                314.0,
+                316.0
+              ],
+              [
+                314.0,
+                338.0
+              ],
+              [
+                372.0,
+                336.0
+              ],
+              [
+                370.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9336,
+            "points": [
+              [
+                412.0,
+                316.0
+              ],
+              [
+                412.0,
+                336.0
+              ],
+              [
+                468.0,
+                336.0
+              ],
+              [
+                468.0,
+                314.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.8867,
+            "points": [
+              [
+                572.0,
+                310.0
+              ],
+              [
+                576.0,
+                330.0
+              ],
+              [
+                596.0,
+                326.0
+              ],
+              [
+                588.0,
+                308.0
+              ]
+            ]
+          }
+        ],
+        "uint8_decode_ok": true,
+        "uint8_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true
+        },
+        "output_bin_equal": true,
+        "detections_equal": true,
+        "decode_ok_equal": true
+      }
+    },
+    "timing_frame": {
+      "bf16_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "bf16_bytes": 529200,
+      "bf16_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "bf16_decode_ok": true,
+      "bf16_output": {
+        "bytes": 529200,
+        "bytes_ok": true,
+        "floats": 132300,
+        "floats_ok": true,
+        "all_finite": true
+      },
+      "uint8_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "uint8_bytes": 529200,
+      "uint8_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "uint8_decode_ok": true,
+      "uint8_output": {
+        "bytes": 529200,
+        "bytes_ok": true,
+        "floats": 132300,
+        "floats_ok": true,
+        "all_finite": true
+      },
+      "output_bin_equal": true,
+      "detections_equal": true,
+      "decode_ok_equal": true
+    },
+    "all_output_bins_equal": true,
+    "all_detections_equal": true
+  },
+  "solo_200_10_forward_order": {
+    "bf16": {
+      "input_prepare_ms_mean": 12.7218,
+      "preprocess_ms_mean": 12.7218,
+      "forward_ms_mean": 111.8173,
+      "decode_ms_mean": 1.4907,
+      "output_copy_ms_mean": 0.5321,
+      "end_to_end_ms_mean": 126.5714,
+      "hz": 7.9007,
+      "process_cpu_percent_of_wall": 11.842,
+      "process_cpu_total_s": 2.9977,
+      "peak_rss_kb": 4792,
+      "thermal_millideg_c": [
+        62974,
+        67169
+      ],
+      "detection_count": 3,
+      "decode_ok": true
+    },
+    "uint8": {
+      "input_prepare_ms_mean": 6.8784,
+      "preprocess_ms_mean": 6.8784,
+      "forward_ms_mean": 116.4564,
+      "decode_ms_mean": 1.4921,
+      "output_copy_ms_mean": 0.526,
+      "end_to_end_ms_mean": 125.3625,
+      "hz": 7.9769,
+      "process_cpu_percent_of_wall": 7.2556,
+      "process_cpu_total_s": 1.8192,
+      "peak_rss_kb": 4856,
+      "thermal_millideg_c": [
+        66820,
+        68917
+      ],
+      "detection_count": 3,
+      "decode_ok": true
+    }
+  },
+  "solo_200_10_reversed_order": {
+    "bf16": {
+      "input_prepare_ms_mean": 12.711,
+      "preprocess_ms_mean": 12.711,
+      "forward_ms_mean": 111.8147,
+      "decode_ms_mean": 1.4885,
+      "output_copy_ms_mean": 0.5395,
+      "end_to_end_ms_mean": 126.5632,
+      "hz": 7.9012,
+      "process_cpu_percent_of_wall": 11.8375,
+      "process_cpu_total_s": 2.9964,
+      "peak_rss_kb": 4740,
+      "thermal_millideg_c": [
+        67169,
+        68917
+      ],
+      "detection_count": 3,
+      "decode_ok": true
+    },
+    "uint8": {
+      "input_prepare_ms_mean": 6.8951,
+      "preprocess_ms_mean": 6.8951,
+      "forward_ms_mean": 116.4592,
+      "decode_ms_mean": 1.493,
+      "output_copy_ms_mean": 0.5358,
+      "end_to_end_ms_mean": 125.393,
+      "hz": 7.9749,
+      "process_cpu_percent_of_wall": 7.2523,
+      "process_cpu_total_s": 1.8188,
+      "peak_rss_kb": 4844,
+      "thermal_millideg_c": [
+        64373,
+        67519
+      ],
+      "detection_count": 3,
+      "decode_ok": true
+    }
+  },
+  "coexistence": {
+    "bf16": {
+      "run": "co-bf16-20261024-204649",
+      "npu_input_tensor_fmt": "bf16",
+      "npu_input_write": "direct",
+      "npu_forward_ms_mean": 113.5324,
+      "npu_end_to_end_ms_mean": 142.768,
+      "npu_hz": 7.0044,
+      "npu_process_cpu_percent_of_wall": 10.6156,
+      "npu_peak_rss_kb": 4768,
+      "npu_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "machine_cpu_busy_percent_sampling_window": 97.90337283500456,
+      "machine_cpu_busy_ticks": 1074,
+      "machine_cpu_total_ticks": 1097,
+      "machine_cpu_window_s": 10.889999999984866,
+      "outputs": {
+        "solo_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true,
+          "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+        },
+        "co_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true,
+          "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+        },
+        "solo_co_sha256_equal": true
+      },
+      "solo_npu": {
+        "input_tensor_fmt": "bf16",
+        "input_write": "direct",
+        "forward_ms_mean": 111.9132,
+        "detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9648,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                314.0,
+                342.0
+              ],
+              [
+                370.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                410.0,
+                318.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                466.0,
+                338.0
+              ],
+              [
+                466.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9219,
+            "points": [
+              [
+                520.0,
+                310.0
+              ],
+              [
+                516.0,
+                330.0
+              ],
+              [
+                600.0,
+                346.0
+              ],
+              [
+                604.0,
+                326.0
+              ]
+            ]
+          }
+        ]
+      },
+      "localization": {
+        "ticks_per_second": 89.71638011840417,
+        "wall_s": 11.15738284,
+        "over_budget_ticks": 151,
+        "estimator_ms_p99": 149.52916,
+        "estimator_ms_mean": 11.103855904095903,
+        "budget_ms": 10.0,
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "samples": 1001,
+        "tof_frames": 453,
+        "tof_fused_accepted": 271,
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "peak_rss_kib": 42328
+      },
+      "solo_localization": {
+        "ticks_per_second": 98.36717331807739,
+        "estimator_ms_p99": 110.41387999999999
+      },
+      "window": {
+        "outer_begin_ns": 222785932483960,
+        "outer_end_ns": 222797089866800,
+        "inner_begin_ns": 222787807367520,
+        "inner_end_ns": 222793518086080,
+        "strictly_inside": true
+      },
+      "checks": {
+        "clockid_match": true,
+        "localization_window_closes": true,
+        "npu_clock_fields_close": true,
+        "npu_window_strictly_inside_localization": true,
+        "events_match_report_fields": true,
+        "localization_matches_solo": true,
+        "npu_detections_match_solo": true,
+        "npu_output_bin_matches_solo": true,
+        "npu_model_and_write_mode_fixed": true,
+        "artifacts_complete": true,
+        "valid": true
+      },
+      "cleanup_verified": true
+    },
+    "uint8": {
+      "run": "co-uint8-20261024-204828",
+      "npu_input_tensor_fmt": "uint8",
+      "npu_input_write": "direct",
+      "npu_forward_ms_mean": 118.2732,
+      "npu_end_to_end_ms_mean": 134.365,
+      "npu_hz": 7.4424,
+      "npu_process_cpu_percent_of_wall": 6.8402,
+      "npu_peak_rss_kb": 4784,
+      "npu_detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ],
+      "machine_cpu_busy_percent_sampling_window": 95.96700274977086,
+      "machine_cpu_busy_ticks": 1047,
+      "machine_cpu_total_ticks": 1091,
+      "machine_cpu_window_s": 10.900000000023283,
+      "outputs": {
+        "solo_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true,
+          "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+        },
+        "co_output": {
+          "bytes": 529200,
+          "bytes_ok": true,
+          "floats": 132300,
+          "floats_ok": true,
+          "all_finite": true,
+          "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+        },
+        "solo_co_sha256_equal": true
+      },
+      "solo_npu": {
+        "input_tensor_fmt": "uint8",
+        "input_write": "direct",
+        "forward_ms_mean": 116.5943,
+        "detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9648,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                314.0,
+                342.0
+              ],
+              [
+                370.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                410.0,
+                318.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                466.0,
+                338.0
+              ],
+              [
+                466.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9219,
+            "points": [
+              [
+                520.0,
+                310.0
+              ],
+              [
+                516.0,
+                330.0
+              ],
+              [
+                600.0,
+                346.0
+              ],
+              [
+                604.0,
+                326.0
+              ]
+            ]
+          }
+        ]
+      },
+      "localization": {
+        "ticks_per_second": 91.79640188257123,
+        "wall_s": 10.904566840000001,
+        "over_budget_ticks": 151,
+        "estimator_ms_p99": 143.03344,
+        "estimator_ms_mean": 10.848039280719284,
+        "budget_ms": 10.0,
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "samples": 1001,
+        "tof_frames": 453,
+        "tof_fused_accepted": 271,
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "peak_rss_kib": 42244
+      },
+      "solo_localization": {
+        "ticks_per_second": 98.3421753133561,
+        "estimator_ms_p99": 103.1918
+      },
+      "window": {
+        "outer_begin_ns": 222882809088920,
+        "outer_end_ns": 222893713655760,
+        "inner_begin_ns": 222884771291800,
+        "inner_end_ns": 222890145887200,
+        "strictly_inside": true
+      },
+      "checks": {
+        "clockid_match": true,
+        "localization_window_closes": true,
+        "npu_clock_fields_close": true,
+        "npu_window_strictly_inside_localization": true,
+        "events_match_report_fields": true,
+        "localization_matches_solo": true,
+        "npu_detections_match_solo": true,
+        "npu_output_bin_matches_solo": true,
+        "npu_model_and_write_mode_fixed": true,
+        "artifacts_complete": true,
+        "valid": true
+      },
+      "cleanup_verified": true
+    }
+  }
+}

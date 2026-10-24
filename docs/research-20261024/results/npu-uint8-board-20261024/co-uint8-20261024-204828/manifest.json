@@ -1,0 +1,1281 @@
+{
+  "stamp": "20261024-204828",
+  "host": "10.132.85.1",
+  "remote": "/root/board-coexistence/20261024-204828",
+  "inputs": {
+    "board_localization_replay": {
+      "path": "build\\board-coexistence-riscv64\\loc\\board_localization_replay",
+      "bytes": 416848,
+      "sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696"
+    },
+    "npu_forward_runner": {
+      "path": "build\\npu-uint8-board-20261024\\npu_forward_runner",
+      "bytes": 98224,
+      "sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02"
+    },
+    "terrain.rmtmap": {
+      "path": "build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "truth.jsonl": {
+      "path": "simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "path": "build\\localization-realtime-host\\recompute\\frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    "model.cvimodel": {
+      "path": "build\\npu-normalization-isolation-20261024\\infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel",
+      "bytes": 7730328,
+      "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"
+    },
+    "timing_frame.bin": {
+      "path": "build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+      "bytes": 921600,
+      "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    }
+  },
+  "arguments": {
+    "start": 7.0,
+    "seconds": 10.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "paced": "1",
+    "iters": 40,
+    "warmup": 5,
+    "image_width": 640,
+    "image_height": 480,
+    "my_color": 2,
+    "input_write": "direct",
+    "sample_interval_s": 0.5
+  },
+  "runs": {
+    "solo_localization": {
+      "command": "/root/board-coexistence/20261024-204828/board_localization_replay --map /root/board-coexistence/20261024-204828/terrain.rmtmap --trajectory /root/board-coexistence/20261024-204828/truth.jsonl --output /root/board-coexistence/20261024-204828/solo-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261024-204828/measurements.jsonl --loop-events /root/board-coexistence/20261024-204828/solo-loc-events.jsonl",
+      "wrapper_pid": 2506,
+      "pid": 2508,
+      "identity": {
+        "pid": 2508,
+        "alive": true,
+        "starttime_ticks": 22285148,
+        "cmdline": "/root/board-coexistence/20261024-204828/board_localization_replay --map /root/board-coexistence/20261024-204828/terrain.rmtmap --trajectory /root/board-coexistence/20261024-204828/truth.jsonl --output /root/board-coexistence/20261024-204828/solo-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261024-204828/measurements.jsonl --loop-events /root/board-coexistence/20261024-204828/solo-loc-events.jsonl"
+      },
+      "wrapper_identity": {
+        "pid": 2506,
+        "alive": true,
+        "starttime_ticks": 22285147,
+        "cmdline": "sh -c /root/board-coexistence/20261024-204828/board_localization_replay --map /root/board-coexistence/20261024-204828/terrain.rmtmap --trajectory /root/board-coexistence/20261024-204828/truth.jsonl --output /root/board-coexistence/20261024-204828/solo-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261024-204828/measurements.jsonl --loop-events /root/board-coexistence/20261024-204828/solo-loc-events.jsonl & child=$!; echo $child > /root/board-coexistence/20261024-204828/solo-loc.pid; wait \"$child\"; echo $? > /root/board-coexistence/20261024-204828/solo-loc.rc"
+      },
+      "exit_status": 0,
+      "events": [
+        {
+          "clockid": "CLOCK_MONOTONIC",
+          "event": "begin",
+          "ns": 222858020890400
+        },
+        {
+          "clockid": "CLOCK_MONOTONIC",
+          "event": "end",
+          "ns": 222868199636160
+        }
+      ],
+      "view": {
+        "measurement_kind": "file",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "tof_fused_accepted": 271,
+        "tof_frames": 453,
+        "loop": {
+          "begin_ns": 222858020890400,
+          "clockid": "CLOCK_MONOTONIC",
+          "compute_over_budget_ticks": 151,
+          "deadline_misses": 840,
+          "elapsed_s": 10.17874576,
+          "end_ns": 222868199636160,
+          "estimator_s": 8.783394000000007,
+          "estimator_ticks_per_second": 113.9650572432478,
+          "paced": true,
+          "seed": 2027,
+          "sensor_generation_hz": 34560.735342586144,
+          "sensor_generation_s": 0.013107360000000002,
+          "step_s": 0.01,
+          "ticks_per_second": 98.3421753133561,
+          "tof_hz": 15.0,
+          "vehicles": 1,
+          "wall_s": 10.17874576
+        },
+        "timing": {
+          "budget_ms": 10.0,
+          "cpu_fraction_of_wall": 0.8442093164138524,
+          "cpu_user_plus_sys_s": 8.592991999999999,
+          "estimator_ms": {
+            "max": 135.24596,
+            "mean": 8.77461938061938,
+            "p50": 0.00948,
+            "p95": 67.14104,
+            "p99": 103.1918
+          },
+          "final_schedule_lag_ms": 178.72896,
+          "over_budget_fraction": 0.15084915084915085,
+          "over_budget_ticks": 151,
+          "schedule_deadline_misses": 840,
+          "schedule_lag_ms": {
+            "max": 861.5186,
+            "mean": 294.4142234565437,
+            "p50": 232.61383999999998,
+            "p95": 780.87064,
+            "p99": 836.71956
+          },
+          "sensor_synthesis_ms": {
+            "max": 0.0698,
+            "mean": 0.013094265734265724,
+            "p50": 0.0106,
+            "p95": 0.02224,
+            "p99": 0.027800000000000002
+          },
+          "tick_compute_ms": {
+            "max": 135.33144,
+            "mean": 8.800841718281719,
+            "p50": 0.02432,
+            "p95": 67.22364,
+            "p99": 103.27604
+          },
+          "tof_fuse_ms": {
+            "max": 135.24032,
+            "mean": 8.765161798201799,
+            "p50": 0.0,
+            "p95": 67.13108,
+            "p99": 103.18216
+          }
+        },
+        "memory": {
+          "peak_rss_after_map_load_kib": 41572,
+          "peak_rss_kib": 42256,
+          "rss_after_map_load_kib": 41572,
+          "steady_rss_kib": 42256
+        },
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    "solo_npu": {
+      "command": "/root/board-coexistence/20261024-204828/npu_forward_runner --model /root/board-coexistence/20261024-204828/model.cvimodel --image-rgb /root/board-coexistence/20261024-204828/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/board-coexistence/20261024-204828/solo-output.bin --report /root/board-coexistence/20261024-204828/solo-output.bin.json --loop-events /root/board-coexistence/20261024-204828/solo-npu-events.jsonl",
+      "wrapper_pid": 2576,
+      "pid": 2578,
+      "identity": {
+        "pid": 2578,
+        "alive": true,
+        "starttime_ticks": 22286947,
+        "cmdline": "/root/board-coexistence/20261024-204828/npu_forward_runner --model /root/board-coexistence/20261024-204828/model.cvimodel --image-rgb /root/board-coexistence/20261024-204828/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/board-coexistence/20261024-204828/solo-output.bin --report /root/board-coexistence/20261024-204828/solo-output.bin.json --loop-events /root/board-coexistence/20261024-204828/solo-npu-events.jsonl"
+      },
+      "wrapper_identity": {
+        "pid": 2576,
+        "alive": true,
+        "starttime_ticks": 22286945,
+        "cmdline": "sh -c /root/board-coexistence/20261024-204828/npu_forward_runner --model /root/board-coexistence/20261024-204828/model.cvimodel --image-rgb /root/board-coexistence/20261024-204828/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/board-coexistence/20261024-204828/solo-output.bin --report /root/board-coexistence/20261024-204828/solo-output.bin.json --loop-events /root/board-coexistence/20261024-204828/solo-npu-events.jsonl & child=$!; echo $child > /root/board-coexistence/20261024-204828/solo-npu.pid; wait \"$child\"; echo $? > /root/board-coexistence/20261024-204828/solo-npu.rc"
+      },
+      "exit_status": 0,
+      "events": [
+        {
+          "event": "begin",
+          "clockid": "CLOCK_MONOTONIC",
+          "ns": 222871023536280
+        },
+        {
+          "event": "end",
+          "clockid": "CLOCK_MONOTONIC",
+          "ns": 222876051057360
+        }
+      ],
+      "view": {
+        "model": "/root/board-coexistence/20261024-204828/model.cvimodel",
+        "model_target": "cv181x",
+        "input_tensor_fmt": "uint8",
+        "input_write": "direct",
+        "iterations": 40,
+        "warmup": 5,
+        "detection_count": 3,
+        "decode_ok": true,
+        "decode_error": "",
+        "detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9648,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                314.0,
+                342.0
+              ],
+              [
+                370.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                410.0,
+                318.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                466.0,
+                338.0
+              ],
+              [
+                466.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9219,
+            "points": [
+              [
+                520.0,
+                310.0
+              ],
+              [
+                516.0,
+                330.0
+              ],
+              [
+                600.0,
+                346.0
+              ],
+              [
+                604.0,
+                326.0
+              ]
+            ]
+          }
+        ],
+        "forward_ms_mean": 116.5943,
+        "end_to_end": {
+          "iterations": 40,
+          "loop_wall_s": 5.0275,
+          "hz": 7.9562,
+          "mean_frame_ms": 125.6881,
+          "clockid": "CLOCK_MONOTONIC",
+          "begin_ns": 222871023536280,
+          "end_ns": 222876051057360,
+          "elapsed_s": 5.0275
+        },
+        "process_cpu": {
+          "user_s": 0.3597,
+          "sys_s": 0.0052,
+          "total_s": 0.3649,
+          "percent_of_wall": 7.258
+        },
+        "machine_cpu": {
+          "busy_ticks": 54,
+          "total_ticks": 502,
+          "busy_percent": 10.757
+        },
+        "rss_kb": {
+          "before": 2292,
+          "after": 4356,
+          "peak": 4740
+        }
+      }
+    },
+    "concurrent_localization": {
+      "wrapper_pid": 2623,
+      "pid": 2625,
+      "identity": {
+        "pid": 2625,
+        "alive": true,
+        "starttime_ticks": 22287749,
+        "cmdline": "/root/board-coexistence/20261024-204828/board_localization_replay --map /root/board-coexistence/20261024-204828/terrain.rmtmap --trajectory /root/board-coexistence/20261024-204828/truth.jsonl --output /root/board-coexistence/20261024-204828/co-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261024-204828/measurements.jsonl --loop-events /root/board-coexistence/20261024-204828/co-loc-events.jsonl"
+      },
+      "wrapper_identity": {
+        "pid": 2623,
+        "alive": true,
+        "starttime_ticks": 22287748,
+        "cmdline": "sh -c /root/board-coexistence/20261024-204828/board_localization_replay --map /root/board-coexistence/20261024-204828/terrain.rmtmap --trajectory /root/board-coexistence/20261024-204828/truth.jsonl --output /root/board-coexistence/20261024-204828/co-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261024-204828/measurements.jsonl --loop-events /root/board-coexistence/20261024-204828/co-loc-events.jsonl & child=$!; echo $child > /root/board-coexistence/20261024-204828/co-loc.pid; wait \"$child\"; echo $? > /root/board-coexistence/20261024-204828/co-loc.rc"
+      },
+      "ready_events": [
+        {
+          "clockid": "CLOCK_MONOTONIC",
+          "event": "begin",
+          "ns": 222882809088920
+        }
+      ],
+      "exit_status": 0,
+      "events": [
+        {
+          "clockid": "CLOCK_MONOTONIC",
+          "event": "begin",
+          "ns": 222882809088920
+        },
+        {
+          "clockid": "CLOCK_MONOTONIC",
+          "event": "end",
+          "ns": 222893713655760
+        }
+      ],
+      "view": {
+        "measurement_kind": "file",
+        "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+        "input_fingerprint_fnv1a64": "2042c5553cb39432",
+        "xy_rmse_m": 0.03692680576521158,
+        "max_xy_error_m": 0.13725545609128872,
+        "xy_valid_fraction": 1.0,
+        "samples": 1001,
+        "tof_fused_accepted": 271,
+        "tof_frames": 453,
+        "loop": {
+          "begin_ns": 222882809088920,
+          "clockid": "CLOCK_MONOTONIC",
+          "compute_over_budget_ticks": 151,
+          "deadline_misses": 1001,
+          "elapsed_s": 10.904566840000001,
+          "end_ns": 222893713655760,
+          "estimator_s": 10.858887320000026,
+          "estimator_ticks_per_second": 92.18255706147227,
+          "paced": true,
+          "seed": 2027,
+          "sensor_generation_hz": 33568.48563891278,
+          "sensor_generation_s": 0.013494799999999993,
+          "step_s": 0.01,
+          "ticks_per_second": 91.79640188257123,
+          "tof_hz": 15.0,
+          "vehicles": 1,
+          "wall_s": 10.904566840000001
+        },
+        "timing": {
+          "budget_ms": 10.0,
+          "cpu_fraction_of_wall": 0.8185446639896059,
+          "cpu_user_plus_sys_s": 8.925875,
+          "estimator_ms": {
+            "max": 187.88616000000002,
+            "mean": 10.848039280719284,
+            "p50": 0.01044,
+            "p95": 85.57588,
+            "p99": 143.03344
+          },
+          "final_schedule_lag_ms": 904.54924,
+          "over_budget_fraction": 0.15084915084915085,
+          "over_budget_ticks": 151,
+          "schedule_deadline_misses": 1001,
+          "schedule_lag_ms": {
+            "max": 2421.4478000000004,
+            "mean": 1362.6417181218774,
+            "p50": 1283.7541999999999,
+            "p95": 2324.98248,
+            "p99": 2393.7059600000002
+          },
+          "sensor_synthesis_ms": {
+            "max": 0.09152,
+            "mean": 0.013481318681318676,
+            "p50": 0.010920000000000001,
+            "p95": 0.02192,
+            "p99": 0.0338
+          },
+          "tick_compute_ms": {
+            "max": 187.99652,
+            "mean": 10.878991368631368,
+            "p50": 0.02584,
+            "p95": 85.66404,
+            "p99": 143.12807999999998
+          },
+          "tof_fuse_ms": {
+            "max": 187.8796,
+            "mean": 10.837844755244756,
+            "p50": 0.0,
+            "p95": 85.56907999999999,
+            "p99": 143.01503999999997
+          }
+        },
+        "memory": {
+          "peak_rss_after_map_load_kib": 41624,
+          "peak_rss_kib": 42244,
+          "rss_after_map_load_kib": 41624,
+          "steady_rss_kib": 42244
+        },
+        "vehicles": [
+          {
+            "max_xy_error_m": 0.13725545609128872,
+            "samples": 1001,
+            "vehicle": 0,
+            "xy_rmse_m": 0.03692680576521158,
+            "xy_structural_fraction": 1.0,
+            "xy_valid_fraction": 1.0
+          }
+        ]
+      }
+    },
+    "concurrent_npu": {
+      "wrapper_pid": 2672,
+      "pid": 2674,
+      "identity": {
+        "pid": 2674,
+        "alive": true,
+        "starttime_ticks": 22288309,
+        "cmdline": "/root/board-coexistence/20261024-204828/npu_forward_runner --model /root/board-coexistence/20261024-204828/model.cvimodel --image-rgb /root/board-coexistence/20261024-204828/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/board-coexistence/20261024-204828/co-output.bin --report /root/board-coexistence/20261024-204828/co-output.bin.json --loop-events /root/board-coexistence/20261024-204828/co-npu-events.jsonl"
+      },
+      "wrapper_identity": {
+        "pid": 2672,
+        "alive": true,
+        "starttime_ticks": 22288307,
+        "cmdline": "sh -c /root/board-coexistence/20261024-204828/npu_forward_runner --model /root/board-coexistence/20261024-204828/model.cvimodel --image-rgb /root/board-coexistence/20261024-204828/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/board-coexistence/20261024-204828/co-output.bin --report /root/board-coexistence/20261024-204828/co-output.bin.json --loop-events /root/board-coexistence/20261024-204828/co-npu-events.jsonl & child=$!; echo $child > /root/board-coexistence/20261024-204828/co-npu.pid; wait \"$child\"; echo $? > /root/board-coexistence/20261024-204828/co-npu.rc"
+      },
+      "exit_status": 0,
+      "events": [
+        {
+          "event": "begin",
+          "clockid": "CLOCK_MONOTONIC",
+          "ns": 222884771291800
+        },
+        {
+          "event": "end",
+          "clockid": "CLOCK_MONOTONIC",
+          "ns": 222890145887200
+        }
+      ],
+      "view": {
+        "model": "/root/board-coexistence/20261024-204828/model.cvimodel",
+        "model_target": "cv181x",
+        "input_tensor_fmt": "uint8",
+        "input_write": "direct",
+        "iterations": 40,
+        "warmup": 5,
+        "detection_count": 3,
+        "decode_ok": true,
+        "decode_error": "",
+        "detections": [
+          {
+            "class_id": 3,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9648,
+            "points": [
+              [
+                312.0,
+                320.0
+              ],
+              [
+                314.0,
+                342.0
+              ],
+              [
+                370.0,
+                340.0
+              ],
+              [
+                368.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 4,
+            "color_id": 0,
+            "size": 0,
+            "score": 0.9531,
+            "points": [
+              [
+                410.0,
+                318.0
+              ],
+              [
+                412.0,
+                340.0
+              ],
+              [
+                466.0,
+                338.0
+              ],
+              [
+                466.0,
+                318.0
+              ]
+            ]
+          },
+          {
+            "class_id": 1,
+            "color_id": 0,
+            "size": 1,
+            "score": 0.9219,
+            "points": [
+              [
+                520.0,
+                310.0
+              ],
+              [
+                516.0,
+                330.0
+              ],
+              [
+                600.0,
+                346.0
+              ],
+              [
+                604.0,
+                326.0
+              ]
+            ]
+          }
+        ],
+        "forward_ms_mean": 118.2732,
+        "end_to_end": {
+          "iterations": 40,
+          "loop_wall_s": 5.3746,
+          "hz": 7.4424,
+          "mean_frame_ms": 134.365,
+          "clockid": "CLOCK_MONOTONIC",
+          "begin_ns": 222884771291800,
+          "end_ns": 222890145887200,
+          "elapsed_s": 5.3746
+        },
+        "process_cpu": {
+          "user_s": 0.3574,
+          "sys_s": 0.0102,
+          "total_s": 0.3676,
+          "percent_of_wall": 6.8402
+        },
+        "machine_cpu": {
+          "busy_ticks": 537,
+          "total_ticks": 537,
+          "busy_percent": 100.0
+        },
+        "rss_kb": {
+          "before": 2292,
+          "after": 4400,
+          "peak": 4784
+        }
+      }
+    }
+  },
+  "checks": {
+    "clockid_match": true,
+    "localization_window_closes": true,
+    "npu_clock_fields_close": true,
+    "npu_window_strictly_inside_localization": true,
+    "events_match_report_fields": true,
+    "localization_matches_solo": true,
+    "npu_detections_match_solo": true,
+    "npu_output_bin_matches_solo": true,
+    "npu_model_and_write_mode_fixed": true,
+    "artifacts_complete": true,
+    "valid": true
+  },
+  "samples": [
+    {
+      "local_monotonic_s": 599146.765,
+      "procstat": {
+        "total_ticks": 22235360,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182279
+      },
+      "memavailable_kib": 43112,
+      "uptime_s": 222883.3,
+      "thermal_millideg_c": 63673,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 281,
+          "stime_ticks": 32,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "D",
+          "utime_ticks": 0,
+          "stime_ticks": 2,
+          "starttime_ticks": 22288309,
+          "rss_pages": 624
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 2496
+      }
+    },
+    {
+      "local_monotonic_s": 599147.484,
+      "procstat": {
+        "total_ticks": 22235437,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182356
+      },
+      "memavailable_kib": 41572,
+      "uptime_s": 222884.09,
+      "thermal_millideg_c": 63673,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 338,
+          "stime_ticks": 33,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 7,
+          "stime_ticks": 5,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599148.281,
+      "procstat": {
+        "total_ticks": 22235512,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182431
+      },
+      "memavailable_kib": 41180,
+      "uptime_s": 222884.83,
+      "thermal_millideg_c": 63673,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 397,
+          "stime_ticks": 34,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 11,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599149.031,
+      "procstat": {
+        "total_ticks": 22235586,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182505
+      },
+      "memavailable_kib": 41212,
+      "uptime_s": 222885.57,
+      "thermal_millideg_c": 66121,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 456,
+          "stime_ticks": 34,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 17,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599149.765,
+      "procstat": {
+        "total_ticks": 22235660,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182579
+      },
+      "memavailable_kib": 41212,
+      "uptime_s": 222886.31,
+      "thermal_millideg_c": 66470,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 515,
+          "stime_ticks": 35,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 21,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599150.5,
+      "procstat": {
+        "total_ticks": 22235733,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182652
+      },
+      "memavailable_kib": 41184,
+      "uptime_s": 222887.04,
+      "thermal_millideg_c": 66470,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 574,
+          "stime_ticks": 35,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 27,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599151.25,
+      "procstat": {
+        "total_ticks": 22235809,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182728
+      },
+      "memavailable_kib": 41184,
+      "uptime_s": 222887.79,
+      "thermal_millideg_c": 66820,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 634,
+          "stime_ticks": 35,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 31,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599151.984,
+      "procstat": {
+        "total_ticks": 22235881,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182800
+      },
+      "memavailable_kib": 41192,
+      "uptime_s": 222888.53,
+      "thermal_millideg_c": 67169,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 693,
+          "stime_ticks": 36,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 37,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599152.734,
+      "procstat": {
+        "total_ticks": 22235957,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182876
+      },
+      "memavailable_kib": 41192,
+      "uptime_s": 222889.28,
+      "thermal_millideg_c": 67169,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 752,
+          "stime_ticks": 36,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 41,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599153.468,
+      "procstat": {
+        "total_ticks": 22236030,
+        "idle_ticks": 22053081,
+        "busy_ticks": 182949
+      },
+      "memavailable_kib": 41192,
+      "uptime_s": 222890.01,
+      "thermal_millideg_c": 67169,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 811,
+          "stime_ticks": 37,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": {
+          "state": "S",
+          "utime_ticks": 46,
+          "stime_ticks": 6,
+          "starttime_ticks": 22288309,
+          "rss_pages": 1099
+        }
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": 4396
+      }
+    },
+    {
+      "local_monotonic_s": 599154.218,
+      "procstat": {
+        "total_ticks": 22236106,
+        "idle_ticks": 22053081,
+        "busy_ticks": 183025
+      },
+      "memavailable_kib": 43464,
+      "uptime_s": 222890.75,
+      "thermal_millideg_c": 66121,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 873,
+          "stime_ticks": 37,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": null
+      }
+    },
+    {
+      "local_monotonic_s": 599154.921,
+      "procstat": {
+        "total_ticks": 22236175,
+        "idle_ticks": 22053081,
+        "busy_ticks": 183094
+      },
+      "memavailable_kib": 43492,
+      "uptime_s": 222891.46,
+      "thermal_millideg_c": 66121,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 935,
+          "stime_ticks": 38,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": null
+      }
+    },
+    {
+      "local_monotonic_s": 599155.625,
+      "procstat": {
+        "total_ticks": 22236246,
+        "idle_ticks": 22053081,
+        "busy_ticks": 183165
+      },
+      "memavailable_kib": 43500,
+      "uptime_s": 222892.16,
+      "thermal_millideg_c": 65421,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 997,
+          "stime_ticks": 39,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": null
+      }
+    },
+    {
+      "local_monotonic_s": 599156.328,
+      "procstat": {
+        "total_ticks": 22236316,
+        "idle_ticks": 22053081,
+        "busy_ticks": 183235
+      },
+      "memavailable_kib": 43452,
+      "uptime_s": 222892.86,
+      "thermal_millideg_c": 65072,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 1058,
+          "stime_ticks": 40,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": null
+      }
+    },
+    {
+      "local_monotonic_s": 599157.031,
+      "procstat": {
+        "total_ticks": 22236386,
+        "idle_ticks": 22053081,
+        "busy_ticks": 183305
+      },
+      "memavailable_kib": 43480,
+      "uptime_s": 222893.57,
+      "thermal_millideg_c": 64722,
+      "processes": {
+        "2625": {
+          "state": "R",
+          "utime_ticks": 1120,
+          "stime_ticks": 41,
+          "starttime_ticks": 22287749,
+          "rss_pages": 10556
+        },
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": 42224,
+        "2674": null
+      }
+    },
+    {
+      "local_monotonic_s": 599157.687,
+      "procstat": {
+        "total_ticks": 22236451,
+        "idle_ticks": 22053125,
+        "busy_ticks": 183326
+      },
+      "memavailable_kib": 83816,
+      "uptime_s": 222894.2,
+      "thermal_millideg_c": 64722,
+      "processes": {
+        "2625": null,
+        "2674": null
+      },
+      "rss_kib": {
+        "2625": null,
+        "2674": null
+      }
+    }
+  ],
+  "cleanup": [],
+  "artifacts": {
+    "solo_localization/solo-loc.json": {
+      "remote": "solo-loc.json",
+      "local": "solo-loc.json",
+      "present": true,
+      "local_sha256": "2610a85df63f2f5257ed54e5dbca2ce6197bc97c4839a93bcd0b97dbd06410ce",
+      "remote_sha256": "2610a85df63f2f5257ed54e5dbca2ce6197bc97c4839a93bcd0b97dbd06410ce"
+    },
+    "solo_localization/solo-loc-events.jsonl": {
+      "remote": "solo-loc-events.jsonl",
+      "local": "solo-loc-events.jsonl",
+      "present": true,
+      "local_sha256": "fc51ad4b99a8af5dbc061e8f49b965b86702ce5188f1d5a5b3ee74cdcb615b66",
+      "remote_sha256": "fc51ad4b99a8af5dbc061e8f49b965b86702ce5188f1d5a5b3ee74cdcb615b66"
+    },
+    "solo_localization/solo-loc.stdout.txt": {
+      "remote": "solo-loc.stdout.txt",
+      "local": "solo-loc.stdout.txt",
+      "present": true,
+      "local_sha256": "2610a85df63f2f5257ed54e5dbca2ce6197bc97c4839a93bcd0b97dbd06410ce",
+      "remote_sha256": "2610a85df63f2f5257ed54e5dbca2ce6197bc97c4839a93bcd0b97dbd06410ce"
+    },
+    "solo_localization/solo-loc.rc": {
+      "remote": "solo-loc.rc",
+      "local": "solo-loc.rc",
+      "present": true,
+      "local_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "remote_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "solo_npu/solo-output.bin.json": {
+      "remote": "solo-output.bin.json",
+      "local": "solo-output.bin.json",
+      "present": true,
+      "local_sha256": "3c3ff75881d07ad43eb3cc027bffab30ea5a6ce78576b2b1949a237f73f211bc",
+      "remote_sha256": "3c3ff75881d07ad43eb3cc027bffab30ea5a6ce78576b2b1949a237f73f211bc"
+    },
+    "solo_npu/solo-output.bin": {
+      "remote": "solo-output.bin",
+      "local": "solo-output.bin",
+      "present": true,
+      "local_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "remote_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    "solo_npu/solo-npu-events.jsonl": {
+      "remote": "solo-npu-events.jsonl",
+      "local": "solo-npu-events.jsonl",
+      "present": true,
+      "local_sha256": "1b3934e755617b04809be8ce7ca4f6786f46626461023a45c8f6dafdcddeefaa",
+      "remote_sha256": "1b3934e755617b04809be8ce7ca4f6786f46626461023a45c8f6dafdcddeefaa"
+    },
+    "solo_npu/solo-npu.stdout.txt": {
+      "remote": "solo-npu.stdout.txt",
+      "local": "solo-npu.stdout.txt",
+      "present": true,
+      "local_sha256": "8fef2a71592cb1f14d8c0a85dba48562653b895f8554181e6b132ad6aa0e65e0",
+      "remote_sha256": "8fef2a71592cb1f14d8c0a85dba48562653b895f8554181e6b132ad6aa0e65e0"
+    },
+    "solo_npu/solo-npu.rc": {
+      "remote": "solo-npu.rc",
+      "local": "solo-npu.rc",
+      "present": true,
+      "local_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "remote_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "concurrent_localization/co-loc.json": {
+      "remote": "co-loc.json",
+      "local": "co-loc.json",
+      "present": true,
+      "local_sha256": "73037f6dbfcf78c059c9a798e8a629ad2837376f8c9bd4736f267de039b9d598",
+      "remote_sha256": "73037f6dbfcf78c059c9a798e8a629ad2837376f8c9bd4736f267de039b9d598"
+    },
+    "concurrent_localization/co-loc-events.jsonl": {
+      "remote": "co-loc-events.jsonl",
+      "local": "co-loc-events.jsonl",
+      "present": true,
+      "local_sha256": "513ea8ae7b30b1040ad25169b1c17a89689a50c258f16888312e7678fc26b71d",
+      "remote_sha256": "513ea8ae7b30b1040ad25169b1c17a89689a50c258f16888312e7678fc26b71d"
+    },
+    "concurrent_localization/co-loc.stdout.txt": {
+      "remote": "co-loc.stdout.txt",
+      "local": "co-loc.stdout.txt",
+      "present": true,
+      "local_sha256": "73037f6dbfcf78c059c9a798e8a629ad2837376f8c9bd4736f267de039b9d598",
+      "remote_sha256": "73037f6dbfcf78c059c9a798e8a629ad2837376f8c9bd4736f267de039b9d598"
+    },
+    "concurrent_localization/co-loc.rc": {
+      "remote": "co-loc.rc",
+      "local": "co-loc.rc",
+      "present": true,
+      "local_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "remote_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "concurrent_npu/co-output.bin.json": {
+      "remote": "co-output.bin.json",
+      "local": "co-output.bin.json",
+      "present": true,
+      "local_sha256": "ae678a0008be8d535837a4ab259932e372a2e8faa8b29db8cbc2cc78d36db330",
+      "remote_sha256": "ae678a0008be8d535837a4ab259932e372a2e8faa8b29db8cbc2cc78d36db330"
+    },
+    "concurrent_npu/co-output.bin": {
+      "remote": "co-output.bin",
+      "local": "co-output.bin",
+      "present": true,
+      "local_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "remote_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    "concurrent_npu/co-npu-events.jsonl": {
+      "remote": "co-npu-events.jsonl",
+      "local": "co-npu-events.jsonl",
+      "present": true,
+      "local_sha256": "fa792f0357a4086575983b83864025d060995c59be9db4b2f3195b2d5bff2379",
+      "remote_sha256": "fa792f0357a4086575983b83864025d060995c59be9db4b2f3195b2d5bff2379"
+    },
+    "concurrent_npu/co-npu.stdout.txt": {
+      "remote": "co-npu.stdout.txt",
+      "local": "co-npu.stdout.txt",
+      "present": true,
+      "local_sha256": "e0f702d7acfe6487cb73e5150fdce5ae483bc12151c17184e2b0225c4d696987",
+      "remote_sha256": "e0f702d7acfe6487cb73e5150fdce5ae483bc12151c17184e2b0225c4d696987"
+    },
+    "concurrent_npu/co-npu.rc": {
+      "remote": "co-npu.rc",
+      "local": "co-npu.rc",
+      "present": true,
+      "local_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "remote_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "arch": "riscv64",
+  "boot_id": "5af58a43-5084-457e-8468-82482594278f",
+  "clock_ticks_per_s": null,
+  "page_size_bytes": null,
+  "page_size_source": null,
+  "device_before": "arch=riscv64\nboot_id=5af58a43-5084-457e-8468-82482594278f\nclk_tck=\npage_size_getconf=\npage_size_smaps=\nMemTotal:         130868 kB\nMemFree:           43612 kB\nMemAvailable:      84084 kB",
+  "clock_ticks_source": "unavailable: raw ticks kept",
+  "remote_inputs": {
+    "board_localization_replay": {
+      "local_sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696",
+      "remote_sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696"
+    },
+    "npu_forward_runner": {
+      "local_sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02",
+      "remote_sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02"
+    },
+    "terrain.rmtmap": {
+      "local_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "remote_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "truth.jsonl": {
+      "local_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "remote_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "local_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "remote_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    "model.cvimodel": {
+      "local_sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda",
+      "remote_sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"
+    },
+    "timing_frame.bin": {
+      "local_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "remote_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    }
+  },
+  "artifact_problems": [],
+  "sampling": {
+    "sleep_interval_s": 0.5,
+    "resolution_note": "资源窗口由板端 /proc/uptime 的相邻采样点界定，实际间隔见 derived.sampling_interval_s：每次采样包含多次远端往返，明显大于睡眠请求；只反映采样点之间的平均负载，不覆盖间隔内的峰值。",
+    "cpu_separation_note": "进程 CPU 与整机 CPU 分开统计，不相加；整机 CPU 覆盖全部采样点窗口，NPU 稳态窗口取自其报告字段。",
+    "clock_note": "CLK_TCK 与页大小按板端实际读数记录；取不到时保留原始 tick 差、派生秒数与 RSS 记 null，不按默认值换算；两个工具报告自身的 rusage 仍可用。"
+  },
+  "derived": {
+    "localization_loop_window_s": 10.904566840000001,
+    "npu_steady_window_s": 5.3746,
+    "npu_steady_hz": 7.4424,
+    "sample_count": 16,
+    "sampling_interval_s": {
+      "count": 15,
+      "min_s": 0.6300000000046566,
+      "median_s": 0.7399999999906868,
+      "max_s": 0.7900000000081491,
+      "span_s": 10.900000000023283
+    },
+    "concurrent_localization_process_cpu": {
+      "cpu_ticks_delta": 848,
+      "utime_ticks_delta": 839,
+      "stime_ticks_delta": 9,
+      "clock_ticks_per_s": null,
+      "window_s": null,
+      "first_s": null,
+      "last_s": null,
+      "board_uptime_span_s": 10.270000000018626,
+      "host_monotonic_span_s": 10.265999999945052,
+      "rss_kib_max": 42224,
+      "rss_pages_max": 10556,
+      "rss_source": "/proc/<pid>/status VmRSS"
+    },
+    "concurrent_npu_process_cpu": {
+      "cpu_ticks_delta": 50,
+      "utime_ticks_delta": 46,
+      "stime_ticks_delta": 4,
+      "clock_ticks_per_s": null,
+      "window_s": null,
+      "first_s": null,
+      "last_s": null,
+      "board_uptime_span_s": 6.710000000020955,
+      "host_monotonic_span_s": 6.702999999979511,
+      "rss_kib_max": 4396,
+      "rss_pages_max": 1099,
+      "rss_source": "/proc/<pid>/status VmRSS"
+    },
+    "concurrent_machine_cpu": {
+      "busy_ticks": 1047,
+      "total_ticks": 1091,
+      "busy_percent": 95.96700274977086,
+      "board_uptime_span_s": 10.900000000023283,
+      "clock_ticks_per_s": null
+    }
+  },
+  "device_after": "total        used        free      shared  buff/cache   available\nMem:         130868       40560       45120         752       45188       83836\n64373\n4.03 3.46 3.18 3/82 2881",
+  "cleanup_verified": true
+}
