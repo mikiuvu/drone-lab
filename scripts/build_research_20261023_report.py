@@ -150,6 +150,48 @@ BOARD_COPY_PROFILES = (
     "rmuc2027_15",
 )
 BOARD_COPY_EXTRA = ("rmuc2027_15.kernel.log", "idle.summary.json")
+BOARD_EXPECTED_PROFILES = (
+    "camera5",
+    "camera15",
+    "camera30",
+    "sustained15",
+    "allbranches15",
+    "uwbfallback15",
+)
+BOARD_LOCALIZATION_COPY_DIR = Path("board-localization-20261024")
+BOARD_LOCALIZATION_FIXED = ("result.json", "manifest.json")
+
+# H 侧主机测量只记录在 H 的 findings 与 handoff 中，不在板端 JSON 里；
+# 它与板端 /proc 采样、内核 OOM 行属于不同口径，报告不据此声称一致。
+BOARD_LOCALIZATION_HOST_PEAK_RSS_MIB = {"before": 98.4, "after": 42.2}
+
+# G 的 NPU 视觉推理实测（2026-10-24）：原始产物在 logs/ 与 build/npu-handoff/ 下，
+# 报告优先读取入库副本。
+NPU_COPY_DIR = Path("npu-20261024")
+NPU_BATCH1_DIR = Path("logs") / "research-20261023" / "npu-forward" / "20261024-131125"
+NPU_BF16_DIR = Path("logs") / "research-20261023" / "npu-validation" / "20261024-133108"
+NPU_INT8_DIR = Path("logs") / "research-20261023" / "npu-validation" / "20261024-132537"
+NPU_BATCH1_FIXED = ("armor_report.json", "manifest.json", "provenance.json")
+NPU_BF16_FIXED = (
+    "manifest.json",
+    "bf16_timing.json",
+    "int8q_timing.json",
+    "tensor-comparison.json",
+    "provenance.json",
+    "device-before.txt",
+    "device-after.txt",
+)
+NPU_BF16_GLOBS = ("bf16_frame_*.json", "int8q_frame_*.json")
+NPU_INT8_FIXED = (
+    "manifest.json",
+    "int8_timing.json",
+    "tensor-comparison.json",
+    "provenance.json",
+    "device-before.txt",
+    "device-after.txt",
+)
+NPU_INT8_GLOBS = ("int8_frame_*.json",)
+NPU_HOST_COMPARE = Path("build") / "npu-handoff" / "tpumlir" / "tensor-compare.json"
 
 
 def read_json(path: Path):
@@ -875,16 +917,264 @@ def board_input_dir(root: Path) -> tuple:
     """返回 (板端运行目录, 来源标记)；优先入库副本，缺失时回退到 logs 下的原始产物。"""
     tracked = root / RESULTS_RELATIVE / BOARD_COPY_DIR
     if tracked.is_dir():
-        runs = sorted(path for path in tracked.iterdir() if path.is_dir())
+        runs = sorted(path for path in tracked.iterdir() if _is_board_batch(path))
         if runs:
             return runs[-1], "tracked"
     base = root / "logs" / "research-20261023"
     if not base.is_dir():
         raise MissingData(f"缺少板端结果：{tracked} 与 {base} 均不存在")
-    runs = sorted(path for path in base.iterdir() if path.is_dir())
+    runs = sorted(path for path in base.iterdir() if _is_board_batch(path))
     if not runs:
         raise MissingData(f"{base} 下没有运行目录")
     return runs[-1], "logs"
+
+
+def _is_board_batch(path: Path) -> bool:
+    """CPU 板端负载批次：nano-* 前缀，含 summary.json 与 6 组完成配置的原始 JSON。"""
+    if not path.is_dir() or not path.name.startswith("nano-"):
+        return False
+    if not (path / "summary.json").is_file():
+        return False
+    return all(
+        (path / f"{name}.json").is_file() and (path / f"{name}.json").stat().st_size > 0
+        for name in BOARD_EXPECTED_PROFILES
+    )
+
+
+def board_localization_input_dir(root: Path) -> tuple:
+    """返回 (板端完整图定位目录, 来源标记)；优先入库副本，缺失时回退到 build 产物。"""
+    tracked = root / RESULTS_RELATIVE / BOARD_LOCALIZATION_COPY_DIR
+    if tracked.is_dir() and any(path.is_dir() for path in tracked.iterdir()):
+        return tracked, "tracked"
+    base = root / "build" / BOARD_LOCALIZATION_COPY_DIR
+    if not base.is_dir():
+        raise MissingData(f"缺少板端完整图定位结果：{tracked} 与 {base} 均不存在")
+    return base, "build"
+
+
+@dataclass
+class BoardLocalizationRun:
+    name: str
+    result: dict
+    manifest: dict
+    result_path: Path
+    manifest_path: Path
+
+    @property
+    def paced(self):
+        return bool((self.result.get("loop") or {}).get("paced"))
+
+    def loop(self, key):
+        return as_float((self.result.get("loop") or {}).get(key))
+
+    def memory(self, key):
+        return as_float((self.result.get("memory") or {}).get(key))
+
+    def map_value(self, key):
+        return as_float((self.result.get("map") or {}).get(key))
+
+    def tof(self, key):
+        return as_float((self.result.get("tof") or {}).get(key))
+
+    def vehicle(self, key):
+        vehicles = self.result.get("vehicles") or [{}]
+        return as_float(vehicles[0].get(key))
+
+    def input_entry(self, name):
+        entry = ((self.manifest.get("inputs") or {}).get(name)) or {}
+        return entry
+
+
+@dataclass
+class BoardLocalization:
+    directory: Path
+    origin: str
+    runs: list = field(default_factory=list)
+    sources: list = field(default_factory=list)
+
+    def by_name(self, name: str):
+        for run in self.runs:
+            if run.name == name:
+                return run
+        return None
+
+    def paced_run(self):
+        for run in self.runs:
+            if run.paced:
+                return run
+        return self.runs[-1] if self.runs else None
+
+    def throughput_run(self):
+        for run in self.runs:
+            if not run.paced:
+                return run
+        return self.runs[0] if self.runs else None
+
+
+def load_board_localization(root: Path) -> BoardLocalization:
+    directory, origin = board_localization_input_dir(root)
+    runs = []
+    sources = []
+    for run_dir in sorted(path for path in directory.iterdir() if path.is_dir()):
+        result_path = run_dir / "result.json"
+        if not result_path.is_file():
+            continue
+        manifest_path = run_dir / "manifest.json"
+        runs.append(
+            BoardLocalizationRun(
+                name=run_dir.name,
+                result=read_json(result_path),
+                manifest=read_json(manifest_path) if manifest_path.is_file() else {},
+                result_path=result_path,
+                manifest_path=manifest_path,
+            )
+        )
+        sources.append(result_path)
+        if manifest_path.is_file():
+            sources.append(manifest_path)
+    if not runs:
+        raise MissingData(f"{directory} 下没有完整图定位结果")
+    return BoardLocalization(directory=directory, origin=origin, runs=runs, sources=sources)
+
+
+def npu_input_dir(root: Path) -> tuple:
+    """返回 (NPU 推理结果目录, 来源标记)；优先入库副本，缺失时回退到 build 产物。"""
+    tracked = root / RESULTS_RELATIVE / NPU_COPY_DIR
+    if (tracked / "board").is_dir():
+        return tracked, "tracked"
+    base = root / "build" / NPU_COPY_DIR
+    if (base / "board").is_dir():
+        return base, "build"
+    raise MissingData(f"缺少 NPU 推理结果：{tracked} 与 {base} 均不存在")
+
+
+@dataclass
+class NpuEvidence:
+    directory: Path
+    origin: str
+    batch1: dict = field(default_factory=dict)
+    batch1_stamp: str = ""
+    bf16_stamp: str = ""
+    int8_stamp: str = ""
+    batch1_manifest: dict = field(default_factory=dict)
+    batch2_manifest: dict = field(default_factory=dict)
+    bf16: dict = field(default_factory=dict)
+    int8: dict = field(default_factory=dict)
+    bf16_frames: list = field(default_factory=list)
+    int8_frames: list = field(default_factory=list)
+    mixed: dict = field(default_factory=dict)
+    mixed_frames: list = field(default_factory=list)
+    provenance: dict = field(default_factory=dict)
+    host_compare: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+
+    def frames(self, name: str):
+        if name == "bf16":
+            return self.bf16_frames
+        if name == "mixed":
+            return self.mixed_frames
+        return self.int8_frames
+
+    def detected_frames(self, name: str) -> int:
+        return sum(1 for frame in self.frames(name) if (frame.get("detection_count") or 0) > 0)
+
+    def score_range(self, name: str):
+        """验证帧中检测置信度的最小与最大值；无检测时返回 None。"""
+        scores = [
+            as_float(detection.get("score"))
+            for frame in self.frames(name)
+            for detection in (frame.get("detections") or [])
+        ]
+        scores = [score for score in scores if score is not None]
+        return (min(scores), max(scores)) if scores else None
+
+    def measured_runner_sha(self) -> str:
+        """实测 runner 的远端 SHA-256，取自 provenance 而不是本地后续改动。"""
+        entry = (self.provenance.get("files") or {}).get("npu_forward_runner") or {}
+        return str(entry.get("remote_sha256") or "")
+
+    @staticmethod
+    def stage(report: dict, key: str):
+        return as_float(((report.get("stage_ms") or {}).get(key) or {}).get("mean"))
+
+    @staticmethod
+    def peak_rss(report: dict):
+        return as_float((report.get("rss_kb") or {}).get("peak"))
+
+    @staticmethod
+    def end_to_end_hz(report: dict):
+        return as_float((report.get("end_to_end") or {}).get("hz"))
+
+    @staticmethod
+    def process_cpu(report: dict):
+        return as_float((report.get("process_cpu") or {}).get("percent_of_wall"))
+
+    @staticmethod
+    def machine_cpu(report: dict):
+        return as_float((report.get("machine_cpu") or {}).get("busy_percent"))
+
+
+def load_npu(root: Path) -> NpuEvidence:
+    directory, origin = npu_input_dir(root)
+    board = directory / "board"
+    evidence = NpuEvidence(directory=directory, origin=origin)
+    for run in sorted(path for path in board.iterdir() if path.is_dir()):
+        manifest = run / "manifest.json"
+        if (run / "armor_report.json").is_file():
+            evidence.batch1 = read_json(run / "armor_report.json")
+            evidence.batch1_stamp = run.name
+            evidence.sources.append(run / "armor_report.json")
+            if (run / "provenance.json").is_file():
+                evidence.sources.append(run / "provenance.json")
+            if manifest.is_file():
+                evidence.batch1_manifest = read_json(manifest)
+                evidence.sources.append(manifest)
+        if (run / "bf16_timing.json").is_file():
+            evidence.bf16 = read_json(run / "bf16_timing.json")
+            evidence.bf16_stamp = run.name
+            evidence.sources.append(run / "bf16_timing.json")
+            if manifest.is_file():
+                evidence.batch2_manifest = read_json(manifest)
+                evidence.sources.append(manifest)
+            for name in (
+                "tensor-comparison.json",
+                "provenance.json",
+                "device-before.txt",
+                "device-after.txt",
+            ):
+                if (run / name).is_file():
+                    evidence.sources.append(run / name)
+            if (run / "provenance.json").is_file():
+                evidence.provenance = read_json(run / "provenance.json")
+            evidence.bf16_frames = [
+                read_json(path) for path in sorted(run.glob("bf16_frame_*.json"))
+            ]
+            evidence.sources.extend(sorted(run.glob("bf16_frame_*.json")))
+            if (run / "int8q_timing.json").is_file():
+                evidence.mixed = read_json(run / "int8q_timing.json")
+                evidence.sources.append(run / "int8q_timing.json")
+                evidence.mixed_frames = [
+                    read_json(path) for path in sorted(run.glob("int8q_frame_*.json"))
+                ]
+                evidence.sources.extend(sorted(run.glob("int8q_frame_*.json")))
+        if (run / "int8_timing.json").is_file():
+            evidence.int8 = read_json(run / "int8_timing.json")
+            evidence.int8_stamp = run.name
+            evidence.sources.append(run / "int8_timing.json")
+            for name in ("tensor-comparison.json", "provenance.json", "device-before.txt", "device-after.txt"):
+                if (run / name).is_file():
+                    evidence.sources.append(run / name)
+            evidence.int8_frames = [
+                read_json(path) for path in sorted(run.glob("int8_frame_*.json"))
+            ]
+            evidence.sources.extend(sorted(run.glob("int8_frame_*.json")))
+    host = directory / "host" / "tensor-compare.json"
+    if host.is_file():
+        evidence.host_compare = read_json(host)
+        evidence.sources.append(host)
+    if not evidence.bf16:
+        raise MissingData(f"{directory} 下没有 NPU BF16 计时结果")
+    return evidence
 
 
 def _board_copy_keep(path: Path) -> bool:
@@ -912,20 +1202,84 @@ def sync_inputs(root: Path) -> int:
         manifest[LOCALIZATION_COPY_NAME] = sha256_file(destination)
         print(f"复制定位结果：{paths[0]} -> {destination}")
 
+    # 10/23 板端负载批次：只认带 summary.json 的运行目录，避免被新增的 NPU 目录遮蔽。
     logs_dir = root / "logs" / "research-20261023"
-    runs = sorted(path for path in logs_dir.iterdir() if path.is_dir()) if logs_dir.is_dir() else []
-    if not runs:
-        raise MissingData(f"{logs_dir} 下没有板端运行目录")
-    run = runs[-1]
-    destination_dir = target_dir / BOARD_COPY_DIR / run.name
-    destination_dir.mkdir(parents=True, exist_ok=True)
-    for path in sorted(run.iterdir()):
+    board_runs = sorted(path for path in logs_dir.iterdir() if _is_board_batch(path)) if logs_dir.is_dir() else []
+    if not board_runs:
+        raise MissingData(f"{logs_dir} 下没有 nano-* 板端负载批次目录")
+    board_run = board_runs[-1]
+    board_destination = target_dir / BOARD_COPY_DIR / board_run.name
+    board_destination.mkdir(parents=True, exist_ok=True)
+    for path in sorted(board_run.iterdir()):
         if not path.is_file() or not _board_copy_keep(path):
             continue
-        destination = destination_dir / path.name
+        destination = board_destination / path.name
         shutil.copy2(path, destination)
-        manifest[f"{BOARD_COPY_DIR}/{run.name}/{path.name}"] = sha256_file(destination)
+        manifest[f"{BOARD_COPY_DIR}/{board_run.name}/{path.name}"] = sha256_file(destination)
         print(f"复制板端输入：{path} -> {destination}")
+
+    localization_dir = root / "build" / BOARD_LOCALIZATION_COPY_DIR
+    board_localization_runs = []
+    if localization_dir.is_dir():
+        for localization_run in sorted(
+            path for path in localization_dir.iterdir() if path.is_dir()
+        ):
+            board_localization_runs.append(localization_run)
+            destination_run = target_dir / BOARD_LOCALIZATION_COPY_DIR / localization_run.name
+            destination_run.mkdir(parents=True, exist_ok=True)
+            for name in BOARD_LOCALIZATION_FIXED:
+                path = localization_run / name
+                if not path.is_file():
+                    continue
+                destination = destination_run / name
+                shutil.copy2(path, destination)
+                manifest[
+                    f"{BOARD_LOCALIZATION_COPY_DIR.as_posix()}/{localization_run.name}/{name}"
+                ] = sha256_file(destination)
+                print(f"复制完整图定位：{path} -> {destination}")
+
+    npu_source_dirs = []
+    for npu_source, npu_fixed, npu_globs in (
+        (root / NPU_BATCH1_DIR, NPU_BATCH1_FIXED, ()),
+        (root / NPU_BF16_DIR, NPU_BF16_FIXED, NPU_BF16_GLOBS),
+        (root / NPU_INT8_DIR, NPU_INT8_FIXED, NPU_INT8_GLOBS),
+    ):
+        if not npu_source.is_dir():
+            continue
+        npu_source_dirs.append(npu_source)
+        destination_dir = target_dir / NPU_COPY_DIR / "board" / npu_source.name
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        candidates = [npu_source / name for name in npu_fixed]
+        for pattern in npu_globs:
+            candidates.extend(sorted(npu_source.glob(pattern)))
+        for path in candidates:
+            if not path.is_file():
+                continue
+            destination = destination_dir / path.name
+            shutil.copy2(path, destination)
+            manifest[f"{NPU_COPY_DIR.as_posix()}/board/{npu_source.name}/{path.name}"] = (
+                sha256_file(destination)
+            )
+            print(f"复制 NPU 输入：{path} -> {destination}")
+    if (root / NPU_HOST_COMPARE).is_file():
+        destination = target_dir / NPU_COPY_DIR / "host" / NPU_HOST_COMPARE.name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / NPU_HOST_COMPARE, destination)
+        manifest[f"{NPU_COPY_DIR.as_posix()}/host/{NPU_HOST_COMPARE.name}"] = sha256_file(
+            destination
+        )
+        print(f"复制 NPU 主机比对：{root / NPU_HOST_COMPARE} -> {destination}")
+
+    # 溯源自检：入库目录里的每个文件都必须在清单中登记，防止来源被覆盖或漏登。
+    unregistered = sorted(
+        path.relative_to(target_dir).as_posix()
+        for path in target_dir.rglob("*")
+        if path.is_file()
+        and path.name != "manifest.json"
+        and path.relative_to(target_dir).as_posix() not in manifest
+    )
+    if unregistered:
+        raise MissingData("入库清单缺少文件：" + "、".join(unregistered))
 
     manifest_path = target_dir / "manifest.json"
     write_text_lf(
@@ -933,8 +1287,13 @@ def sync_inputs(root: Path) -> int:
         json.dumps(
             {
                 "note": "由 scripts/build_research_20261023_report.py sync 复制的最小复现输入，未改动原始数据",
-                "localization_source": str(paths[0]),
-                "board_source": str(run),
+                "sources": {
+                    "localization": str(paths[0]),
+                    "board_20261023": str(board_run),
+                    "board_localization_20261024": [str(path) for path in board_localization_runs],
+                    "npu_20261024": [str(path) for path in npu_source_dirs],
+                    "npu_host_compare": str(root / NPU_HOST_COMPARE),
+                },
                 "files": manifest,
             },
             ensure_ascii=False,
@@ -955,6 +1314,8 @@ class ReportData:
     scenarios: Scenarios
     board: BoardSet
     localization: Localization
+    board_localization: BoardLocalization
+    npu: NpuEvidence
     sources: list = field(default_factory=list)
 
 
@@ -965,7 +1326,15 @@ def collect(root: Path) -> ReportData:
         raise MissingData("板端没有完成的测量配置")
     paths, _origin = localization_paths(root)
     localization = normalize_localization(paths)
-    sources = [scenarios.path, *board.sources, *paths]
+    board_localization = load_board_localization(root)
+    npu = load_npu(root)
+    sources = [
+        scenarios.path,
+        *board.sources,
+        *board_localization.sources,
+        *npu.sources,
+        *paths,
+    ]
     for extra in (
         root / "docs" / "research-20261023" / "tof-sources.md",
         root / "docs" / "research-20261023" / "nano-findings.md",
@@ -980,6 +1349,8 @@ def collect(root: Path) -> ReportData:
         scenarios=scenarios,
         board=board,
         localization=localization,
+        board_localization=board_localization,
+        npu=npu,
         sources=sources,
     )
 
@@ -1495,6 +1866,243 @@ def _background_rows(profile):
     ]
 
 
+def _board_localization_rows(data: ReportData):
+    """完整图板端定位：非定频吞吐与定频回放两列对照。"""
+    throughput = data.board_localization.throughput_run()
+    paced = data.board_localization.paced_run()
+    if throughput is None or paced is None:
+        return []
+    paced_misses = paced.loop("deadline_misses")
+    paced_samples = as_float(paced.result.get("samples"))
+    return [
+        ["地图加载 s", fmt(throughput.map_value("load_s"), 2), fmt(paced.map_value("load_s"), 2)],
+        [
+            "加载后 RSS KiB",
+            fmt(throughput.memory("rss_after_map_load_kib"), 0),
+            fmt(paced.memory("rss_after_map_load_kib"), 0),
+        ],
+        [
+            "峰值 RSS KiB",
+            fmt(throughput.memory("peak_rss_kib"), 0),
+            fmt(paced.memory("peak_rss_kib"), 0),
+        ],
+        [
+            "tick 吞吐 /s",
+            fmt(throughput.loop("ticks_per_second"), 2),
+            fmt(paced.loop("ticks_per_second"), 2),
+        ],
+        [
+            "估计器累计 s",
+            fmt(throughput.loop("estimator_s"), 2),
+            fmt(paced.loop("estimator_s"), 2),
+        ],
+        [
+            "估计器容量 tick/s",
+            fmt(throughput.loop("estimator_ticks_per_second"), 1),
+            fmt(paced.loop("estimator_ticks_per_second"), 1),
+        ],
+        [
+            "传感器合成累计 s",
+            fmt(throughput.loop("sensor_generation_s"), 2),
+            fmt(paced.loop("sensor_generation_s"), 2),
+        ],
+        [
+            "10 ms 截止期错过",
+            "未定频，不统计",
+            f"{fmt(paced_misses, 0)} / {fmt(paced_samples, 0)}",
+        ],
+        [
+            "水平 RMSE m",
+            fmt(as_float(throughput.result.get("xy_rmse_m")), 4),
+            fmt(as_float(paced.result.get("xy_rmse_m")), 4),
+        ],
+        [
+            "最大水平误差 m",
+            fmt(as_float(throughput.result.get("max_xy_error_m"))),
+            fmt(as_float(paced.result.get("max_xy_error_m"))),
+        ],
+        [
+            "水平有效率",
+            fmt(as_float(throughput.result.get("xy_valid_fraction")), 3),
+            fmt(as_float(paced.result.get("xy_valid_fraction")), 3),
+        ],
+        [
+            "ToF 帧 / 接受",
+            f"{fmt(throughput.tof('frames'), 0)} / {fmt(throughput.tof('fused_accepted'), 0)}",
+            f"{fmt(paced.tof('frames'), 0)} / {fmt(paced.tof('fused_accepted'), 0)}",
+        ],
+    ]
+
+
+def _board_localization_memory_rows(data: ReportData):
+    """完整图加载内存与 10/23 全图 OOM 对照，逐项标注口径。"""
+    before = data.board.by_name("rmuc2027_15")
+    cold = ((before.entry or {}).get("cold_start") if before else None) or {}
+    device = (before.monitor if before else None) or {}
+    after = data.board_localization.paced_run()
+    after_peak = fmt(after.memory("peak_rss_kib"), 0) if after is not None else "—"
+    return [
+        [
+            "内核 OOM 匿名 RSS KiB",
+            fmt(as_float(cold.get("kernel_peak_anon_rss_kib")), 0),
+            "—",
+            "内核 Out of memory 行（与下列各项不同指标）",
+        ],
+        [
+            "内核 total-vm KiB",
+            fmt(as_float(cold.get("kernel_total_vm_kib")), 0),
+            "—",
+            "内核 Out of memory 行",
+        ],
+        [
+            "进程 HWM KiB（读取方式见右）",
+            fmt(as_float(cold.get("external_hwm_kib_max")), 0),
+            after_peak,
+            "旧：板端外部逐秒采样（被 OOM 截断）；新：进程读取 /proc/self/status",
+        ],
+        [
+            "外部 /proc 采样进程 VMPeak KiB",
+            fmt(as_float(device.get("proc_vmpeak_kib_max")), 0),
+            "—",
+            "板端外部逐秒采样",
+        ],
+        [
+            "主机侧加载峰值 RSS MiB",
+            f"{BOARD_LOCALIZATION_HOST_PEAK_RSS_MIB['before']:.1f}",
+            f"{BOARD_LOCALIZATION_HOST_PEAK_RSS_MIB['after']:.1f}",
+            "主机采样，与板端指标不同口径",
+        ],
+    ]
+
+
+def _board_localization_input_rows(data: ReportData):
+    """完整图定位的输入文件与哈希，取自运行 manifest。"""
+    run = data.board_localization.paced_run()
+    if run is None:
+        return []
+    rows = []
+    for name, label in (
+        ("binary", "板端二进制 board_localization_replay"),
+        ("map", "紧凑地形 terrain_rmuc2027.rmtmap"),
+        ("trajectory", "真值轨迹 truth_evaluation_only.jsonl"),
+    ):
+        entry = run.input_entry(name)
+        if not entry:
+            continue
+        rows.append(
+            [
+                label,
+                fmt(as_float(entry.get("bytes")), 0),
+                str(entry.get("sha256") or "—")[:16],
+            ]
+        )
+    return rows
+
+
+def _npu_timing_rows(data: ReportData):
+    """NPU 视觉推理的板端阶段耗时与吞吐：首轮 BF16、200 帧 BF16、200 帧 INT8。"""
+    evidence = data.npu
+    rows = []
+    for label, report in (
+        (f"BF16 首轮 {evidence.batch1_stamp}（100 帧）", evidence.batch1),
+        (f"BF16 最终 {evidence.bf16_stamp}（200 帧）", evidence.bf16),
+        (f"纯INT8 {evidence.int8_stamp}（200 帧，失败）", evidence.int8),
+        (f"混合输出头 {evidence.bf16_stamp}（200 帧，未采纳）", evidence.mixed),
+    ):
+        if not report:
+            continue
+        rows.append(
+            [
+                label,
+                fmt(NpuEvidence.stage(report, "preprocess"), 2),
+                fmt(NpuEvidence.stage(report, "forward"), 2),
+                fmt(NpuEvidence.stage(report, "decode"), 2),
+                fmt(NpuEvidence.end_to_end_hz(report), 2),
+                fmt(NpuEvidence.process_cpu(report), 2),
+                fmt(NpuEvidence.machine_cpu(report), 2),
+                fmt(NpuEvidence.peak_rss(report), 0),
+                fmt(as_float(report.get("detection_count")), 0),
+            ]
+        )
+    return rows
+
+
+def _npu_validation_rows(data: ReportData):
+    """6 个独立验证帧的检测存在性与置信度。"""
+    evidence = data.npu
+    rows = []
+    for label, name, note in (
+        (f"BF16（{evidence.bf16_stamp}）", "bf16", None),
+        (f"纯INT8（{evidence.int8_stamp}）", "int8", "无检测"),
+        (f"混合输出头（{evidence.bf16_stamp}）", "mixed", "恒为 0.5"),
+    ):
+        frames = evidence.frames(name)
+        if not frames:
+            continue
+        counts = [frame.get("detection_count") for frame in frames]
+        if note is None:
+            span = evidence.score_range(name)
+            note = f"{fmt(span[0], 4)}–{fmt(span[1], 4)}" if span else "—"
+        rows.append(
+            [
+                label,
+                str(len(frames)),
+                f"{evidence.detected_frames(name)} / {len(frames)}",
+                "、".join(str(count) for count in counts),
+                note,
+            ]
+        )
+    return rows
+
+
+def _npu_thermal_text(data: ReportData) -> str:
+    """采样温度点与 ION 高水位（均为采样值，不是峰值）。"""
+    parts = []
+    for label, report in (("BF16", data.npu.bf16), ("纯INT8", data.npu.int8)):
+        sampled = (report.get("sampled_points_not_peaks") or {}).get("thermal_millideg_c") or []
+        if len(sampled) == 2:
+            parts.append(f"{label} {sampled[0] / 1000:.1f} → {sampled[1] / 1000:.1f} °C")
+    if not parts:
+        return ""
+    ion = (data.npu.bf16.get("sampled_points_not_peaks") or {}).get(
+        "ion_carveout_alloc_bytes_wm"
+    ) or []
+    ion_text = f"，ION carveout 高水位 {int(ion[-1])} 字节" if ion else ""
+    return "温度采样点（" + "；".join(parts) + f"）{ion_text}，均不是峰值。"
+
+
+def _npu_input_rows(data: ReportData):
+    """NPU 推理的模型与计时帧，取自板端 manifest。"""
+    evidence = data.npu
+    manifest = evidence.batch2_manifest or evidence.batch1_manifest or {}
+    rows = []
+    models = manifest.get("models") or manifest.get("artifacts") or {}
+    for name, entry in sorted(models.items()):
+        if not isinstance(entry, dict):
+            continue
+        path_text = str(entry.get("path") or "")
+        local = Path(path_text) if path_text else None
+        digest = sha256_file(local)[:16] if local is not None and local.is_file() else "—"
+        label = Path(path_text).name if path_text else name
+        rows.append([f"{name}：{label}", fmt(as_float(entry.get("bytes")), 0), digest])
+    runner_sha = evidence.measured_runner_sha()
+    if runner_sha:
+        rows.append(["板端 runner：npu_forward_runner（实测远端值）", "—", runner_sha[:16]])
+    frame = manifest.get("timing_frame") or {}
+    if frame:
+        path_text = str(frame.get("path") or "")
+        local = Path(path_text) if path_text else None
+        digest = sha256_file(local)[:16] if local is not None and local.is_file() else "—"
+        rows.append(
+            [
+                "计时帧：" + Path(path_text).name,
+                fmt(as_float(frame.get("bytes")), 0),
+                digest,
+            ]
+        )
+    return rows
+
+
 def _profile_rows(data: ReportData):
     rows = []
     for name, profile in data.scenarios.profiles.items():
@@ -1838,7 +2446,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(
         paragraph(
             "对象为 RMUC2027 地图条件下的多机定位与 LicheeRV Nano 板端算力。"
-            "数据来自仿真敏感性实验、当前实机板端测量与同输入配对通信对照，"
+            "数据来自仿真敏感性实验、当前实机板端测量、同输入配对通信对照，"
+            "以及 2026-10-24 的完整地图板端定位回放与 NPU 视觉推理实测，"
             "场景与定位数字由原始 JSON 重新计算，板端数字取自板端测量 JSON。"
         )
     )
@@ -2033,7 +2642,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "参考配置的全部调度阶段均值达标，同时仍有随时长累积的截止期违例计数。"
             "计时范围不含相机取帧、ToF 硬件时序、MAVLink 传输、执行器与 UWB 射频。"
             + cpufreq_note
-            + "本测量范围不含加速器，报告中不推断加速器使用情况。"
+            + "本节为 10/23 的 CPU 批次测量，范围不含加速器，不推断加速器使用情况"
+            "（板端 NPU 见第 6 节）。"
         )
     )
     blocks.append(
@@ -2119,7 +2729,198 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         figure(numbering.figure("板端 CPU、温度与可用内存"), figure_dir / "fig-board-resources.png")
     )
 
-    blocks.append(h1("5 ToF 定位误差与有效率"))
+    throughput_run = data.board_localization.throughput_run()
+    paced_run = data.board_localization.paced_run()
+    blocks.append(h1("5 板端完整地图定位（2026-10-24）"))
+    blocks.append(
+        paragraph(
+            "本节为 2026-10-24 的独立测量：完整 RMUC2027 地形（728933 个有效面，"
+            "紧凑文件 40461668 B，为完整几何而非裁图）在 LicheeRV Nano 上载入并运行定位，"
+            "两次运行分别为非定频吞吐与定频回放，使用同一紧凑地形与同一真值轨迹。"
+            "本次为单机、无通信、无光流的 ToF+IMU+高度辅助标称剖面，"
+            "其误差不作为 216 组多场景实验或实机传感器定位精度的认证。"
+        )
+    )
+    if throughput_run is not None and paced_run is not None:
+        blocks.append(
+            paragraph(
+                f"结论：完整几何功能跑通。定频 10 s 窗水平 RMSE "
+                f"{fmt(as_float(paced_run.result.get('xy_rmse_m')), 4)} m、最大水平误差 "
+                f"{fmt(as_float(paced_run.result.get('max_xy_error_m')))} m、水平有效率 "
+                f"{fmt(as_float(paced_run.result.get('xy_valid_fraction')), 3)}；"
+                f"但 100 Hz 实时回放未达标：墙钟 {fmt(paced_run.loop('wall_s'), 2)} s、实测 "
+                f"{fmt(paced_run.loop('ticks_per_second'), 2)} tick/s，"
+                f"{fmt(paced_run.loop('deadline_misses'), 0)} / "
+                f"{fmt(as_float(paced_run.result.get('samples')), 0)} 个 tick 超过 10 ms 截止期。"
+                f"`estimator_ticks_per_second`（定频 "
+                f"{fmt(paced_run.loop('estimator_ticks_per_second'), 1)}、非定频 "
+                f"{fmt(throughput_run.loop('estimator_ticks_per_second'), 1)}）是估计计算容量指标，"
+                f"不是实时频率；一个 tick 还要叠加传感器侧合成开销（定频 "
+                f"{fmt(paced_run.loop('sensor_generation_s'), 2)} s），"
+                "两者合计约 12.5 ms/tick，是实测吞吐的来源。"
+            )
+        )
+        blocks.append(
+            table(
+                numbering.table("板端完整图定位运行"),
+                ["指标", f"非定频 {throughput_run.name}", f"定频 {paced_run.name}"],
+                _board_localization_rows(data),
+                ["l", "r", "r"],
+            )
+        )
+    blocks.append(
+        paragraph(
+            "10/23 的同一地图运行被内核 OOM 终止。修正为「主机预构建 BVH、板端单遍加载」："
+            "节点改为 32 B 布局，内存布局即文件布局；新增 `TerrainMap::saveCompact` 与 "
+            "`TerrainMap::loadCompact`，加载时以常量额外内存校验 magic、版本、计数、文件长度、"
+            "顶点与阈值有限性、包围盒、叶子范围与内部子节点索引，并拒绝 `second==INT32_MIN`；"
+            "`raycast` 增加空图保护；非小端或非 IEEE-754 目标直接拒绝。"
+            "生产侧 `TerrainMap::load` 已可按 RMTMAP1 magic 自动识别 `.rmtmap`，`--terrain` "
+            "直接可用。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("完整图加载内存与 10/23 OOM 对照"),
+            ["指标", "10-23 全图加载（OOM）", "10-24 紧凑加载", "口径"],
+            _board_localization_memory_rows(data),
+            ["l", "r", "r", "l"],
+        )
+    )
+    blocks.append(
+        paragraph(
+            "上表把内核 OOM 行、进程 HWM 与主机侧测量分开列出：70556 KiB 是 10/23 板端外部逐秒采样"
+            "得到的驻留峰值（被 OOM 截断），42092 KiB 是 10/24 由进程自己读取 `/proc/self/status` "
+            "的 VmHWM；内核匿名 RSS 与 total-vm 来自 OOM 行，主机 RSS 与板端 VMPeak 属于不同口径的"
+            "指标，报告不据此声称一致。10/23 的 OOM 记录保留为修正前对照。"
+        )
+    )
+    input_rows = _board_localization_input_rows(data)
+    if input_rows:
+        blocks.append(
+            table(
+                numbering.table("完整图定位输入与哈希"),
+                ["输入", "字节", "SHA-256 前 16 位"],
+                input_rows,
+                ["l", "r", "l"],
+            )
+        )
+    blocks.append(
+        paragraph(
+            "限制：本次为单机、无通信、无光流的 ToF+IMU+高度辅助，roll/pitch 恒为 0，"
+            "高度为合成带噪真值；真值轨迹取自仿真回放记录，不是实机飞行数据；"
+            "四机形态与实机传感器精度未在板端实测；紧凑地形由主机写出、板端只读，"
+            "跨字节序目标会被拒绝。"
+        )
+    )
+
+    blocks.append(h1("6 板端 NPU 视觉推理（2026-10-24）"))
+    blocks.append(
+        paragraph(
+            "本节为 2026-10-24 的独立测量：装甲 2D 检测模型已迁移到板端 TPU。"
+            f"结论：BF16 模型 200 帧端到端实测 "
+            f"{fmt(NpuEvidence.end_to_end_hz(data.npu.bf16), 2)} Hz、进程 CPU "
+            f"{fmt(NpuEvidence.process_cpu(data.npu.bf16), 2)}%（不含 PnP、相机与定位），"
+            "所测 480×640 配置未达到 15 Hz；预处理耗时由首轮的 "
+            f"{fmt(NpuEvidence.stage(data.npu.batch1, 'preprocess'), 2)} ms 降到 "
+            f"{fmt(NpuEvidence.stage(data.npu.bf16, 'preprocess'), 2)} ms，"
+            f"推理 {fmt(NpuEvidence.stage(data.npu.bf16, 'forward'), 2)} ms 是主要瓶颈。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "本节只覆盖 2D 检测链：预处理（letterbox 与输入张量转换）、TPU 推理与解码，"
+            "输入为 640×480 离线帧回放。PnP 未运行：训练用物理点与相机标定同既有模型的对应关系"
+            "尚未核验，未接入；因此不给出 PnP 帧率，也不声称自瞄全链已替换。"
+            "多任务并发未实测。"
+        )
+    )
+    blocks.append(
+        table(
+            numbering.table("NPU 视觉推理板端阶段耗时"),
+            [
+                "配置",
+                "预处理 ms",
+                "推理 ms",
+                "解码 ms",
+                "端到端 Hz",
+                "进程 CPU %",
+                "整机 CPU %",
+                "峰值 RSS KiB",
+                "检测数",
+            ],
+            _npu_timing_rows(data),
+            ["l", *["r"] * 8],
+        )
+    )
+    blocks.append(
+        paragraph(
+            f"首轮与最终批的推理耗时一致（{fmt(NpuEvidence.stage(data.npu.batch1, 'forward'), 2)}"
+            f" / {fmt(NpuEvidence.stage(data.npu.bf16, 'forward'), 2)} ms），差异集中在预处理："
+            "首轮每帧做无用的双线性缩放，首轮 "
+            f"{fmt(NpuEvidence.stage(data.npu.batch1, 'preprocess'), 2)} ms 与最终批 "
+            f"{fmt(NpuEvidence.stage(data.npu.bf16, 'preprocess'), 2)} ms 是同分辨率下的预处理"
+            "改进前后对照，作为优化证据保留。表中各批读数按各自目录列出，不跨批混用；"
+            "进程 CPU 与整机 CPU 为各批 200 帧窗口内的读数，峰值 RSS 为进程读取值；整链均值 "
+            + "、".join(
+                f"{fmt(as_float((report.get('end_to_end') or {}).get('mean_frame_ms')), 2)} ms（{label}）"
+                for label, report in (
+                    ("BF16", data.npu.bf16),
+                    ("纯INT8", data.npu.int8),
+                    ("混合输出头", data.npu.mixed),
+                )
+                if report
+            )
+            + "。"
+            + _npu_thermal_text(data)
+        )
+    )
+    validation_rows = _npu_validation_rows(data)
+    if validation_rows:
+        blocks.append(
+            table(
+                numbering.table("NPU 验证帧检测"),
+                ["模型", "验证帧数", "有检测帧数", "逐帧检测数", "置信度"],
+                validation_rows,
+                ["l", "r", "r", "l", "l"],
+            )
+        )
+    blocks.append(
+        paragraph(
+            "纯INT8 量化失败：推理降到 "
+            f"{fmt(NpuEvidence.stage(data.npu.int8, 'forward'), 2)} ms，但 6 个独立验证帧的 "
+            "class 与 color 概率全部为 0、全部 0 检测，因此不采纳；该归零与 concat 概率输出 "
+            "4.94 的 scale 有关（有张量证据）。INT8 的进程 CPU 升到 "
+            f"{fmt(NpuEvidence.process_cpu(data.npu.int8), 2)}%，原因尚未定位。"
+            "混合输出头方案在 6 帧上观察到置信度被压缩到恒定 0.5，未采纳；"
+            "未逐层 dump 中间 logits，因此不断言是否在激活前饱和，原因待查。"
+            "二者都只作为失败证据保留，不能靠 argmax 仍能给出类别就称精度无损。进程 CPU "
+            f"{fmt(NpuEvidence.process_cpu(data.npu.bf16), 2)}% 与既有检测链的 60% 量级不能直接"
+            "比较：两者帧率、算法与工作内容不同，不构成等精度加速结论。"
+        )
+    )
+    npu_input_rows = _npu_input_rows(data)
+    if npu_input_rows:
+        blocks.append(
+            table(
+                numbering.table("NPU 推理输入与哈希"),
+                ["输入", "字节", "SHA-256 前 16 位"],
+                npu_input_rows,
+                ["l", "r", "l"],
+            )
+        )
+    blocks.append(
+        paragraph(
+            "限制：本次为离线固定帧回放，不是相机实时采集；只验证 2D 检测存在性与阶段耗时，"
+            "未做端到端检测精度认证，也未覆盖 PnP、弹道与火控；模型与计时帧位于 "
+            "build/npu-handoff/tpumlir/（体积较大，未入库），其字节数与本地 SHA-256 见上表；"
+            "runner 的实测哈希取自板端 provenance 的远端校验值，本地副本在测量后被改动，"
+            "不用其哈希。三个实测目录各含 provenance.json，逐项记录远端与本地 SHA-256 比对，"
+            "全部 match。逐帧分组比对指标与量化失败数据已随原始 JSON 入库。"
+        )
+    )
+
+    blocks.append(h1("7 ToF 定位误差与有效率"))
     seed_text = f"（{', '.join(str(seed) for seed in seeds)}）" if seeds else ""
     blocks.append(
         paragraph(
@@ -2187,7 +2988,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         )
     blocks.append(paragraph(_occlusion_text(data)))
 
-    blocks.append(h1("6 多机通信对照"))
+    blocks.append(h1("8 多机通信对照"))
     blocks.append(
         paragraph(
             "通信对照在同一场景、同一模式与同一种子下配对比较，"
@@ -2212,7 +3013,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(paragraph(_communication_text(data)))
     blocks.append(paragraph(_pairing_text(data)))
 
-    blocks.append(h1("7 瓶颈与决策"))
+    blocks.append(h1("9 瓶颈与决策"))
     blocks.append(paragraph(_bottleneck_text(data, reference)))
     blocks.append(
         table(
@@ -2224,11 +3025,11 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     )
     blocks.append(paragraph(_decision_text(data, reference)))
 
-    blocks.append(h1("8 后续验证"))
+    blocks.append(h1("10 后续验证"))
     blocks.append(paragraph(_followup_text(data)))
 
-    blocks.append(h1("9 复现附录"))
-    blocks.append(h2("9.1 生成命令"))
+    blocks.append(h1("11 复现附录"))
+    blocks.append(h2("11.1 生成命令"))
     blocks.append(
         code(
             "$ErrorActionPreference = 'Stop'\n"
@@ -2253,7 +3054,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "$reportPython 与 $poppler 按该运行时在本机的实际路径填写。"
         )
     )
-    blocks.append(h2("9.2 输入数据清单"))
+    blocks.append(h2("11.2 输入数据清单"))
     blocks.append(
         table(
             numbering.table("输入文件与摘要"),
@@ -2262,7 +3063,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "r", "l"],
         )
     )
-    blocks.append(h2("9.3 图表口径"))
+    blocks.append(h2("11.3 图表口径"))
     blocks.append(
         table(
             numbering.table("图表输入与计算式"),
@@ -2271,7 +3072,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             ["l", "l", "l"],
         )
     )
-    blocks.append(h2("9.4 数值核对"))
+    blocks.append(h2("11.4 数值核对"))
     blocks.append(paragraph(_validation_text(data)))
     extra_windows = [window for window in data.localization.windows() if window != data.localization.primary_window()]
     if extra_windows:
@@ -2306,13 +3107,19 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
                 ["l", "l", "l", "r", "r", "r", "r"],
             )
         )
-    blocks.append(h2("9.5 来源"))
+    blocks.append(h2("11.5 来源"))
     blocks.append(
         paragraph(
             "场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、"
             "通信消融三项实验，对应说明文档为 docs/research-20261023/tof-sources.md、"
             "docs/research-20261023/nano-findings.md 与 docs/research-20261023/localization-findings.md。"
-            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 9.2 清单）；"
+            "完整图板端定位见 docs/research-20261023/board-localization-findings.md。"
+            "NPU 迁移见 docs/research-20261023/npu-findings.md，其上游为 SZURPVision 固定提交 "
+            "ccb5dfe09696edeea445ffb8f99adaa7c383ec3a（MIT），装甲模型 "
+            "Infantry-v8n-fp16-20260726-D1.8w-B16.onnx 的 SHA-256 为 "
+            "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e，"
+            "转换使用 TPU-MLIR 1.30.2。"
+            "场景与定位数字由跟踪入库的原始 JSON 重新计算（见 11.2 清单）；"
             "板端数字取自板端测量 JSON 与 summary 的 device 字段。"
         )
     )
@@ -2350,7 +3157,7 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
 
     first = [
         f"本报告汇总 {len(localization.records)} 条定位运行记录（{window_text}）、"
-        f"{len(data.board.completed())} 组完成校验的板端测量"
+        f"10/23 板端负载的 {len(data.board.completed())} 组完成校验测量"
         + (f"与 {len(data.board.incomplete())} 组未完成配置。" if data.board.incomplete() else "。"),
         f"定位结论的重复单位是独立随机种子{seed_text}，同一条件下的连续帧不作为独立重复。",
     ]
@@ -2388,8 +3195,27 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
         f"（约 {fmt(100 * skipped if skipped is not None else None, 3)}%），"
         f"10 ms 截止期违例 {fmt(as_float(reference.data.get('deadline_misses')), 0)} 次"
         f"（{fmt(reference.elapsed_s, 0)} s 内累计）。"
-        "整幅 RMUC2027 地形在加载阶段被内核 OOM 终止，是板载部署前的内存前提。",
     ]
+    paced_localization = data.board_localization.paced_run()
+    if paced_localization is not None:
+        second.append(
+            "整幅 RMUC2027 地形在 10/23 的加载阶段被内核 OOM 终止；2026-10-24 改用紧凑 BVH 后"
+            "已在板端载入并运行定位（定频 10 s 窗水平 RMSE "
+            f"{fmt(as_float(paced_localization.result.get('xy_rmse_m')), 4)} m、水平有效率 "
+            f"{fmt(as_float(paced_localization.result.get('xy_valid_fraction')), 3)}），"
+            "但 100 Hz 实时回放仍未达标（"
+            f"{fmt(paced_localization.loop('deadline_misses'), 0)} / "
+            f"{fmt(as_float(paced_localization.result.get('samples')), 0)}"
+            " 个 tick 超过 10 ms 截止期）。"
+        )
+    evidence = data.npu
+    if evidence.bf16:
+        second.append(
+            "板端 NPU 侧：装甲 2D 检测已迁移到 TPU，BF16 模型 200 帧端到端 "
+            f"{fmt(NpuEvidence.end_to_end_hz(evidence.bf16), 2)} Hz、进程 CPU "
+            f"{fmt(NpuEvidence.process_cpu(evidence.bf16), 1)}%（不含 PnP、相机与定位），"
+            "所测 480×640 配置未达到 15 Hz；纯INT8 量化失败，只保留为失败证据。"
+        )
     diverged = divergence_records(data)
     if diverged:
         worst = diverged[0]
@@ -2513,7 +3339,7 @@ def _incomplete_text(data: ReportData, reference) -> str:
         "失败发生在主循环开始之前，只能证明加载阶段内存分配失败，"
         "不能由匿名 RSS 与 CommitLimit 的数值关系断定具体成因"
         "（overcommit_memory=0 为启发式模式，硬提交约束对应 mode=2）。"
-        "需要在降低地形规模或提高可用内存后重新测量。"
+        "该内存前提已由紧凑 BVH 与单遍加载解决，见第 5 节。"
     )
     return "".join(parts)
 
@@ -2551,6 +3377,8 @@ def _validation_text(data: ReportData) -> str:
         "定频回放表的整机 CPU 取自板端 summary 的 device 字段"
         "（监控通道对 /proc/stat 的逐间隔差分结果）；"
         "图 4 的逐秒曲线由同一通道的 device.samples 原始采样重算。"
+        "完整图板端定位数字取自 docs/research-20261023/results/board-localization-20261024/ "
+        "下两次运行的 result.json 与 manifest.json。"
     )
     return "".join(parts)
 
@@ -2754,12 +3582,14 @@ def _bottleneck_text(data: ReportData, reference) -> str:
 
 def _decision_text(data: ReportData, reference) -> str:
     return (
-        "决策顺序为：第一，整幅 RMUC2027 地图当前无法板载加载，"
-        "部署前必须先确定内存预算、分块局部地图与常驻 BVH 的上限，再谈视觉与控制的计算预算；"
-        "第二，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略，不补执行积压槽位；"
-        "第三，视觉分支已按异步方式运行，应保持现有异步并核对导航截止期与每轮预算，"
+        "决策顺序为：第一，完整 RMUC2027 地图已在板端加载并运行定位（2026-10-24，见第 5 节），"
+        "10/23 的全图加载 OOM 由紧凑 BVH 与单遍加载解决，内存前提不再是阻断项；"
+        "第二，100 Hz 实时回放尚未达标，定频运行每个 tick 都超过 10 ms 截止期，"
+        "应先削减 tick 内成本：把合成量测移出计时、按传感器错相削峰，并评估降低 ToF 频率的精度代价；"
+        "第三，为 ToF、视觉与控制分别设定调度预算，保留时间戳与最新帧策略，不补执行积压槽位；"
+        "第四，视觉分支已按异步方式运行，应保持现有异步并核对导航截止期与每轮预算，"
         "而不是把它当作尚未实现的新方案；"
-        "第四，定位精度结论按模式与通信条件分别引用，不把理想地图同源自洽结果当作实物定位指标。"
+        "第五，定位精度结论按模式与通信条件分别引用，不把理想地图同源自洽结果当作实物定位指标。"
         f"当前 {reference.name} 的实测导航频率与请求值的差距是是否需要降载的直接判据。"
     )
 
@@ -3021,19 +3851,20 @@ def to_pdf(blocks, output: Path):
             )
             floor = 6.5 if aligns[index] == "r" else 4.0
             weights.append(max(floor, min(units[int(len(units) * 0.9)], 40)))
-        if len(headers) >= 9 and weights[0] >= 10:
-            weights[0] *= 1.3
+        if len(headers) >= 9:
+            weights[0] = min(weights[0], 26)
         total = sum(weights)
         widths = [available * weight / total for weight in weights]
         flow = Table(data, colWidths=widths, repeatRows=offset + 1, hAlign="LEFT")
+        padding = 2 if len(headers) >= 9 else 4
         rules = [
             ("BACKGROUND", (0, offset), (-1, offset), colors.HexColor("#404040")),
             ("GRID", (0, offset), (-1, -1), 0.4, colors.HexColor("#D9D9D9")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ("LEFTPADDING", (0, 0), (-1, -1), 4),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("LEFTPADDING", (0, 0), (-1, -1), padding),
+            ("RIGHTPADDING", (0, 0), (-1, -1), padding),
             (
                 "ROWBACKGROUNDS",
                 (0, offset + 1),
@@ -3154,6 +3985,24 @@ def run_check(root: Path) -> int:
         print(f"C 定位：{len(paths)} 个文件（来源 {origin}），{len(localization.records)} 条记录")
         if localization.key_map:
             print("字段映射：" + json.dumps(localization.key_map, ensure_ascii=False))
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        board_localization = load_board_localization(root)
+        print(
+            f"H 板端完整图定位：{board_localization.directory.name}（来源 {board_localization.origin}），"
+            f"{len(board_localization.runs)} 组运行，"
+            f"配置 {'、'.join(run.name for run in board_localization.runs)}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        npu = load_npu(root)
+        print(
+            f"G NPU 推理：{npu.directory.name}（来源 {npu.origin}），"
+            f"BF16 验证帧 {len(npu.bf16_frames)}，INT8 验证帧 {len(npu.int8_frames)}，"
+            f"BF16 有检测帧 {npu.detected_frames('bf16')}，INT8 有检测帧 {npu.detected_frames('int8')}"
+        )
     except MissingData as error:
         problems.append(str(error))
     if problems:

@@ -1,0 +1,235 @@
+{
+  "run": "20261024-132537",
+  "kind": "npu-validation",
+  "remote_dir": "/root/npu-validation/20261024-132537",
+  "remote_sha256_command": "cd /root/npu-validation/20261024-132537 && sha256sum *",
+  "files": {
+    "bf16.cvimodel": {
+      "remote_sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "local_sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+      "match": true
+    },
+    "bf16_frame_000006.json": {
+      "remote_sha256": "f000b3a936cd23f9bc85145ee41a112c52ae7a3accea05bf88e6184e7c54f579",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_000006_output.bin": {
+      "remote_sha256": "9fc96b45bc17f7e48e44bd0cd8a263b816c7eb1dae98daff492a6d161ed458d2",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_000300.json": {
+      "remote_sha256": "2291850c21ca85ad836ba49a71f89010853e04033e28bd1818fbaf67208936c1",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_000300_output.bin": {
+      "remote_sha256": "4c7b4d919b58986fac142ec61540a3ce7c1c70c02752a797c3d6ba7507d132d3",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_000700.json": {
+      "remote_sha256": "eb09b03f7059a5567ea5242d6c64afec884da8217ca9967bd4d9b32161820598",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_000700_output.bin": {
+      "remote_sha256": "997ca34c8a6f3d830da712eb91e8cdc769e851e5ef44d97ec95059276198e03c",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001100.json": {
+      "remote_sha256": "c5c040607e729fdd43d09ea78f9e5be2a5d14052f0b9ca1e4ccd3b6c58056d8d",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001100_output.bin": {
+      "remote_sha256": "37abdce1f84375aae0aa83da94eb949756cdeab830ce79de2ba85ef8d64650ff",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001400.json": {
+      "remote_sha256": "a9b5f906d23e4c352faa928b0257c8c99052ed66954f1e28bddb679505637ebd",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001400_output.bin": {
+      "remote_sha256": "7fb744eb5951751ec7739852d6db4645a12a672708f8e780060ddff68edb8bd6",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001600.json": {
+      "remote_sha256": "0ed4b4867ec9216262a5f327a3ac39815ff21f3fc122d40621f98ec94af330fc",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_frame_001600_output.bin": {
+      "remote_sha256": "96476fca07e9735f25841a32abfeafb7b0cd082ce20ca76e5c1a26ecdb472982",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_timing.json": {
+      "remote_sha256": "3c048c8d2b22aa4af476545d606338ca42ed1b5a9d42f6c1b5d187b0176ebdd1",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "bf16_timing_output.bin": {
+      "remote_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "frame_000006_rgb.bin": {
+      "remote_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+      "local_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_000006_rgb.bin",
+      "match": true
+    },
+    "frame_000300_rgb.bin": {
+      "remote_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+      "local_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_000300_rgb.bin",
+      "match": true
+    },
+    "frame_000700_rgb.bin": {
+      "remote_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+      "local_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_000700_rgb.bin",
+      "match": true
+    },
+    "frame_001100_rgb.bin": {
+      "remote_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+      "local_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_001100_rgb.bin",
+      "match": true
+    },
+    "frame_001400_rgb.bin": {
+      "remote_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+      "local_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_001400_rgb.bin",
+      "match": true
+    },
+    "frame_001600_rgb.bin": {
+      "remote_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+      "local_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\validation\\frame_001600_rgb.bin",
+      "match": true
+    },
+    "int8.cvimodel": {
+      "remote_sha256": "b6c497fe1342880d3ef271b777bcbb0dd6eb352014fb5b3c1e8c7d0d541c0ca2",
+      "local_sha256": "b6c497fe1342880d3ef271b777bcbb0dd6eb352014fb5b3c1e8c7d0d541c0ca2",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_INT8.cvimodel",
+      "match": true
+    },
+    "int8_frame_000006.json": {
+      "remote_sha256": "62cf4b3199bcdba0849c4e923b1ba91eee1cb72940fd63e23c2d45b5a75702ba",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_000006_output.bin": {
+      "remote_sha256": "3358e134d72df4ec8ec9606050c4cb442b4b1c5f1266b6584e4aa498919c71ec",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_000300.json": {
+      "remote_sha256": "f1adbe24bd7a4e184f9f8de0d8d1eb4c6ee51a0f343c44d76bdfa6fc2668bb53",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_000300_output.bin": {
+      "remote_sha256": "0cfdd14c5a4377127dbfe330f77386d4ed6b369ae322163c8e5de1e735f8c4b9",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_000700.json": {
+      "remote_sha256": "a05a9cad37f56376fe8d28f051dde409668397ba5d96f8b10fadf0bfa5a541cc",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_000700_output.bin": {
+      "remote_sha256": "0e56187bb105e016fa6cc591159b6f1cacaf8f475c13bd20ff17ebc0ef8f328b",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001100.json": {
+      "remote_sha256": "6420ab3c343d9b9040e828ff895d29b2cb47aacae0ba47d89d592e7e2a724806",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001100_output.bin": {
+      "remote_sha256": "8745cc1dbf5022d0d306fabb7801eed9b48545103659109f260918b1c4de2e96",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001400.json": {
+      "remote_sha256": "16e9911e7aa02b7525623decbd9afcd6d107c714a1cec03564d713cdd15afc08",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001400_output.bin": {
+      "remote_sha256": "ff59e36def3bc4cc829f75961f11bfef1b0c740e2737c296ac2739a8931fd5e2",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001600.json": {
+      "remote_sha256": "bad58ebcc35730bba12a4849d2f591033797302d1cdcdd42a0679e3b5f69d29b",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_frame_001600_output.bin": {
+      "remote_sha256": "6141cf5d4f204e4f8f6e98b4f89229188b529c8d0346b4396ddbde446b1442a1",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_timing.json": {
+      "remote_sha256": "4ed34affe5b3ee40b99d0d2fcf694a56e7c3a9c035fb3340dc772a03631e98c8",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "int8_timing_output.bin": {
+      "remote_sha256": "11b2c24ccde833399223c6c9dd5040b7caf3ca327bc10f7a8451acbda051c6f1",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "npu_forward_runner": {
+      "remote_sha256": "7f80fc08b812334308b0ceb377aa9e40260ca5d2214b7d2a6c66c388322c9486",
+      "expected_sha256": "7f80fc08b812334308b0ceb377aa9e40260ca5d2214b7d2a6c66c388322c9486",
+      "match": true
+    },
+    "timing_frame.bin": {
+      "remote_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "local_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+      "match": true
+    }
+  }
+}

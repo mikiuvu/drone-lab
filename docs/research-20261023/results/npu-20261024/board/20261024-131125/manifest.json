@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-24T13:12:11.414306+08:00",
+  "host": "10.132.85.1",
+  "remote": "/root/npu-forward/20261024-131125",
+  "iters": 100,
+  "warmup": 10,
+  "my_color": 2,
+  "image_width": 640,
+  "image_height": 480,
+  "input_mode": "offline replay of a fixed test frame tensor",
+  "artifacts": {
+    "npu_forward_runner": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\npu_forward_runner",
+      "bytes": 70584
+    },
+    "armor.cvimodel": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+      "bytes": 7675896
+    },
+    "armor_frame_rgb.bin": {
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+      "bytes": 921600
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "bf16.cvimodel",
+  "runtime_library": "libcviruntime.so",
+  "model_target": "cv181x",
+  "model_version_major": 1,
+  "model_version_minor": 4,
+  "register_ms": 38.7451,
+  "input_tensors": [
+    {"name": "images", "shape": "1,3,480,640", "fmt": "fp32", "count": 921600, "mem_size": 3686400}
+  ],
+  "output_tensors": [
+    {"name": "graph_output_cast_0_Concat_f32", "shape": "1,21,6300,1", "fmt": "fp32", "count": 132300, "mem_size": 529200}
+  ],
+  "input_mode": "offline-frame-replay",
+  "letterbox": {"origin_width": 640, "origin_height": 480, "resized_width": 640, "resized_height": 480, "scale": 1.0000, "pad_x": 0, "pad_y": 0, "fill": 124},
+  "warmup": 1,
+  "iterations": 2,
+  "stage_ms": {
+    "preprocess": {"mean": 37.4486, "median": 37.5091, "min": 37.3881, "max": 37.5091, "p95": 37.5091, "p99": 37.5091, "stdev": 0.0605},
+    "forward": {"mean": 113.4768, "median": 113.5024, "min": 113.4513, "max": 113.5024, "p95": 113.5024, "p99": 113.5024, "stdev": 0.0255},
+    "decode": {"mean": 1.5930, "median": 1.6286, "min": 1.5574, "max": 1.6286, "p95": 1.6286, "p99": 1.6286, "stdev": 0.0356}
+  },
+  "forward_hz_mean": 8.8124,
+  "detection_count": 3,
+  "decode_ok": true,
+  "decode_error": "",
+  "detections": [
+    {"class_id": 3, "color_id": 0, "size": 0, "score": 0.9531, "points": [[314.0000, 316.0000], [314.0000, 338.0000], [372.0000, 336.0000], [370.0000, 314.0000]]},
+    {"class_id": 4, "color_id": 0, "size": 0, "score": 0.9336, "points": [[412.0000, 316.0000], [412.0000, 336.0000], [468.0000, 336.0000], [468.0000, 314.0000]]},
+    {"class_id": 1, "color_id": 0, "size": 1, "score": 0.8867, "points": [[572.0000, 310.0000], [576.0000, 330.0000], [596.0000, 326.0000], [588.0000, 308.0000]]}
+  ],
+  "pnp": {"ran": false, "reason": "模型四角与既有灯条中心端点不是同一组物理点，未确认匹配几何前不接入 PnP"},
+  "end_to_end": {"iterations": 2, "loop_wall_s": 0.3062, "hz": 6.5318, "mean_frame_ms": 153.0960},
+  "process_cpu": {"user_s": 0.0765, "sys_s": 0.0042, "total_s": 0.0806, "percent_of_wall": 26.3364},
+  "machine_cpu": {"busy_ticks": 8, "total_ticks": 30, "busy_percent": 26.6667},
+  "sampled_points_not_peaks": {"thermal_millideg_c": [65771, 65771], "loadavg": ["3.20 3.11 3.07 1/81 2018", "3.20 3.11 3.07 1/81 2018"], "ion_carveout_alloc_bytes_wm": [16650240, 16650240]},
+  "rss_kb": {"before": 2324, "after": 8040, "peak": 8428}
+}

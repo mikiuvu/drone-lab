@@ -1,7 +1,19 @@
 {
   "note": "由 scripts/build_research_20261023_report.py sync 复制的最小复现输入，未改动原始数据",
-  "localization_source": "D:\\Robomaster code\\drone\\docs\\research-20261023\\results\\localization-study.json",
-  "board_source": "D:\\Robomaster code\\drone\\logs\\research-20261023\\nano-20261023-133926",
+  "sources": {
+    "localization": "D:\\Robomaster code\\drone\\docs\\research-20261023\\results\\localization-study.json",
+    "board_20261023": "D:\\Robomaster code\\drone\\logs\\research-20261023\\nano-20261023-133926",
+    "board_localization_20261024": [
+      "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\board-transit-v1",
+      "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\board-transit-v1-paced"
+    ],
+    "npu_20261024": [
+      "D:\\Robomaster code\\drone\\logs\\research-20261023\\npu-forward\\20261024-131125",
+      "D:\\Robomaster code\\drone\\logs\\research-20261023\\npu-validation\\20261024-133108",
+      "D:\\Robomaster code\\drone\\logs\\research-20261023\\npu-validation\\20261024-132537"
+    ],
+    "npu_host_compare": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\tensor-compare.json"
+  },
   "files": {
     "localization-study.json": "b179ab36fa37609f0126bedd1cdb6c6fcf6d5dd426b0d8d3980f8e8eddbb8fc0",
     "board/nano-20261023-133926/allbranches15.json": "786b566590f6f1e8ece3ac2109802fe5ca4976c745a0aff782df234120a1f695",
@@ -14,6 +26,45 @@
     "board/nano-20261023-133926/rmuc2027_15.kernel.log": "54fa2d3016599f12b8ce94471741908588d72f38e5a8918e8f1ff2e7d647791c",
     "board/nano-20261023-133926/summary.json": "b00c2cdc8dae68af115494bbd469aa6bcd35000b753eab6636c2b4548ad224d0",
     "board/nano-20261023-133926/sustained15.json": "2b4044dbc8e335025140865af182f4afe1bf896e14b88bfa787fc39348e2af9f",
-    "board/nano-20261023-133926/uwbfallback15.json": "0a8c8328ffff49be9886d980f92f61c98252f64d0184c58e581525f5c65b1767"
+    "board/nano-20261023-133926/uwbfallback15.json": "0a8c8328ffff49be9886d980f92f61c98252f64d0184c58e581525f5c65b1767",
+    "board-localization-20261024/board-transit-v1/result.json": "f48a6577b3bb1c414f9d82fdf7b10af36ad0c4b18ec1872c0135d27c53570db1",
+    "board-localization-20261024/board-transit-v1/manifest.json": "84613d7e587bfe25b604cb063462ad30d3cc960c099206c0d984b88e20e4b647",
+    "board-localization-20261024/board-transit-v1-paced/result.json": "0773b23a919e6131e36f9f327cc8e01331e52c30a5c0e567eb9568074145ef8e",
+    "board-localization-20261024/board-transit-v1-paced/manifest.json": "c6dee7b15182c3fb72acf4266893c233848e9a6266ff4e09d655b607430161ea",
+    "npu-20261024/board/20261024-131125/armor_report.json": "6e44583b96d6fe392cbd7f277e908640bf09a70b5181ec862c6e8e66fa15004f",
+    "npu-20261024/board/20261024-131125/manifest.json": "b6098240118587e2027bcd101d78c52e5ab5deaaba1d2e5945f68432a3c98f5e",
+    "npu-20261024/board/20261024-131125/provenance.json": "79f1876efd1a2428f7e4676247d44e1c105bde19a3cddc4fdcf654a2e0d6ea39",
+    "npu-20261024/board/20261024-133108/manifest.json": "c8fa3a533676bec8e024a0d54fac29b853bb4803a6215e0c00fcf109eeb284be",
+    "npu-20261024/board/20261024-133108/bf16_timing.json": "326ce59e8a16321fec210318c9365a8a5211f90545f5f226243ea1cd38cb5afb",
+    "npu-20261024/board/20261024-133108/int8q_timing.json": "3ef11040639aadb2402f61eda8c1d0b51469bcbc205133aa0241d24c5cfa88f5",
+    "npu-20261024/board/20261024-133108/tensor-comparison.json": "4916f76df42cbcb6b0f0f3a37f9e86154b430eae4b07cdae522c4000f84b03e8",
+    "npu-20261024/board/20261024-133108/provenance.json": "a06395fb2408d6420f9e63759606e0db7a1b34f996c750ed69e1b006d4bc6ff7",
+    "npu-20261024/board/20261024-133108/device-before.txt": "26f34efeb9e5601d82004675def00898fdfd8dc4800c0435c3b4cbe98f032748",
+    "npu-20261024/board/20261024-133108/device-after.txt": "8924dc4f3411a6619a7c693be52a2bfb3b0fdb6b37c6200165ff45556200b602",
+    "npu-20261024/board/20261024-133108/bf16_frame_000006.json": "e9dc3de9c6d2d149bbf08cac62df7e04535ac7fc654c755335a8c8d6da6ed08a",
+    "npu-20261024/board/20261024-133108/bf16_frame_000300.json": "6f7e55ef3dfd79b5e82e9b54f70c998ee09b6fe5ff28e7e42bf9750e1651c60b",
+    "npu-20261024/board/20261024-133108/bf16_frame_000700.json": "f731030558b70a7cc6ebe7aad5fb9279d3d3a87881feebbb76c7ca84873c78a2",
+    "npu-20261024/board/20261024-133108/bf16_frame_001100.json": "8fb7ef12a102d2c6b95c5fe65f18ea31944908d47da56e0d2e7d12dd46b9b5e7",
+    "npu-20261024/board/20261024-133108/bf16_frame_001400.json": "25dc1b2dd520058521f7262c1cdcd5d61a2b98f86793ab5e2c8bbc5c8afd29be",
+    "npu-20261024/board/20261024-133108/bf16_frame_001600.json": "127f6b50df7f56f2e96641b5cdaee669629c85be7fe467a0f36f12b63eb7f53d",
+    "npu-20261024/board/20261024-133108/int8q_frame_000006.json": "7a9633f3502a1fddf4246380e6c604ca1577600ab8386226ed6f34e58092511a",
+    "npu-20261024/board/20261024-133108/int8q_frame_000300.json": "3f262ee4762b954255ebfc43da2f437a079c6462755d3b493894528db23c0693",
+    "npu-20261024/board/20261024-133108/int8q_frame_000700.json": "273eb3c6fbe63af113915fdcb2420f47cbdc196ca9fee73987247f14874e1917",
+    "npu-20261024/board/20261024-133108/int8q_frame_001100.json": "a52c28bae41400a185509777bdcbc7498b137b306cb3375bc1f68122d8dc83bb",
+    "npu-20261024/board/20261024-133108/int8q_frame_001400.json": "a2296cece199d737d86bda584750a96e8174fd8f0768e215329e09361fa3d13c",
+    "npu-20261024/board/20261024-133108/int8q_frame_001600.json": "24db2d0966c56208a579836cdab3f273c3c5c87f30ff4a4a6a665551940d3ed1",
+    "npu-20261024/board/20261024-132537/manifest.json": "ca09582b3378d34eb10254fc4f6eba5531773d578d0e48f9829c1d9920ac7697",
+    "npu-20261024/board/20261024-132537/int8_timing.json": "4ed34affe5b3ee40b99d0d2fcf694a56e7c3a9c035fb3340dc772a03631e98c8",
+    "npu-20261024/board/20261024-132537/tensor-comparison.json": "b22e16a835feb606573a68fea2d40ef6d43b133e29ce5ae283d19e2fd388de08",
+    "npu-20261024/board/20261024-132537/provenance.json": "f32b2f336fa602afca18dd5760440cb7ae6ead0b3e033b628f51e0e2208bb4c7",
+    "npu-20261024/board/20261024-132537/device-before.txt": "4d223f636a889cb866705714e6c6bc8520a2b0b851b2238793d79b6f3d31af91",
+    "npu-20261024/board/20261024-132537/device-after.txt": "30630be5d73f2fa50854546c45a26b81ca1f8f78cc9ba849ad5b115bdee126c5",
+    "npu-20261024/board/20261024-132537/int8_frame_000006.json": "62cf4b3199bcdba0849c4e923b1ba91eee1cb72940fd63e23c2d45b5a75702ba",
+    "npu-20261024/board/20261024-132537/int8_frame_000300.json": "f1adbe24bd7a4e184f9f8de0d8d1eb4c6ee51a0f343c44d76bdfa6fc2668bb53",
+    "npu-20261024/board/20261024-132537/int8_frame_000700.json": "a05a9cad37f56376fe8d28f051dde409668397ba5d96f8b10fadf0bfa5a541cc",
+    "npu-20261024/board/20261024-132537/int8_frame_001100.json": "6420ab3c343d9b9040e828ff895d29b2cb47aacae0ba47d89d592e7e2a724806",
+    "npu-20261024/board/20261024-132537/int8_frame_001400.json": "16e9911e7aa02b7525623decbd9afcd6d107c714a1cec03564d713cdd15afc08",
+    "npu-20261024/board/20261024-132537/int8_frame_001600.json": "bad58ebcc35730bba12a4849d2f591033797302d1cdcdd42a0679e3b5f69d29b",
+    "npu-20261024/host/tensor-compare.json": "99fc8cf732aada064c2f306d598b7237948fae942392b8876c7c826032eb5807"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "board_bin": "/mnt/d/Robomaster code/drone/logs/research-20261023/npu-forward/20261024-131125/armor_output.bin",
+  "onnx_ref": "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/armor_ref.npz",
+  "ref_key": "output0",
+  "elements": 132300,
+  "onnx_min": -52.0,
+  "onnx_max": 678.0,
+  "board_min": -52.0,
+  "board_max": 676.0,
+  "max_abs_diff": 11.5,
+  "mean_abs_diff": 0.23837165474348568,
+  "p99_abs_diff": 2.5,
+  "max_rel_diff_on_large": 3.292682926829268,
+  "cosine_similarity": 0.9999957636750433,
+  "rmse": 0.589276237956214
+}

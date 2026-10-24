@@ -1,0 +1,73 @@
+{
+  "stamp": "20261024-130126",
+  "host": "10.132.85.1",
+  "remote": "/root/board-localization/20261024-130126",
+  "inputs": {
+    "binary": {
+      "path": "D:\\Robomaster code\\drone\\build\\research-riscv64\\board_localization_replay",
+      "bytes": 357792,
+      "sha256": "a142d29f496dfa53193f528eb56b5cdc4d22f4f6a433458e840c738b6de9cc62"
+    },
+    "map": {
+      "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "trajectory": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    }
+  },
+  "arguments": {
+    "seconds": 10.0,
+    "start": 7.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "vehicles": 1,
+    "paced": "0"
+  },
+  "device": "riscv64\nMemTotal:         130868 kB\nMemFree:           25564 kB\nMemAvailable:      84440 kB",
+  "wall_s": 18.88559317588806,
+  "stdout": "{\n  \"generator\": \"simulation/research/board_localization_replay.cpp\",\n  \"input_model\": {\n    \"fusion\": \"ToF + IMU + 高度辅助，无光流、无 UWB\",\n    \"height_source\": \"SIM_HEIGHT_ASSIST\",\n    \"imu_bias\": {\n      \"accel_bias_mps2\": 0.008,\n      \"yaw_bias_rad\": 0.01\n    },\n    \"profile\": \"nominal\"\n  },\n  \"loop\": {\n    \"deadline_misses\": 0,\n    \"estimator_s\": 9.100838840000025,\n    \"estimator_ticks_per_second\": 109.98986111042895,\n    \"paced\": false,\n    \"seed\": 2027,\n    \"sensor_generation_hz\": 138.07148840589002,\n    \"sensor_generation_s\": 3.280909080000005,\n    \"step_s\": 0.01,\n    \"ticks_per_second\": 80.76362362758479,\n    \"tof_hz\": 15.0,\n    \"vehicles\": 1,\n    \"wall_s\": 12.39419376\n  },\n  \"map\": {\n    \"load_s\": 4.20847772,\n    \"path\": \"/root/board-localization/20261024-130126/terrain.rmtmap\",\n    \"storage_bytes\": 40461628,\n    \"triangles\": 728933\n  },\n  \"max_xy_error_m\": 0.1372554560913054,\n  \"memory\": {\n    \"peak_rss_after_map_load_kib\": 41716,\n    \"peak_rss_kib\": 42160,\n    \"rss_after_map_load_kib\": 41712,\n    \"steady_rss_kib\": 41680\n  },\n  \"samples\": 1001,\n  \"schema\": 1,\n  \"tof\": {\n    \"cells\": 28992,\n    \"cells_valid\": 7907,\n    \"frames\": 453,\n    \"fused_accepted\": 271\n  },\n  \"trajectory\": {\n    \"path\": \"/root/board-localization/20261024-130126/truth.jsonl\",\n    \"span_max_s\": 104.002,\n    \"span_min_s\": 0.020999999999999998\n  },\n  \"vehicles\": [\n    {\n      \"max_xy_error_m\": 0.1372554560913054,\n      \"samples\": 1001,\n      \"vehicle\": 0,\n      \"xy_rmse_m\": 0.036926805765212414,\n      \"xy_structural_fraction\": 1.0,\n      \"xy_valid_fraction\": 1.0\n    }\n  ],\n  \"window\": {\n    \"evaluation_start_s\": 3.0,\n    \"seconds\": 10.0,\n    \"start_s\": 7.0,\n    \"steps\": 1001\n  },\n  \"xy_rmse_m\": 0.036926805765212414,\n  \"xy_valid_fraction\": 1.0\n}\n",
+  "stderr": "",
+  "device_after": "total        used        free      shared  buff/cache   available\nMem:         130868       40304       39468         520       51096       84324",
+  "result": {
+    "map": {
+      "load_s": 4.20847772,
+      "path": "/root/board-localization/20261024-130126/terrain.rmtmap",
+      "storage_bytes": 40461628,
+      "triangles": 728933
+    },
+    "memory": {
+      "peak_rss_after_map_load_kib": 41716,
+      "peak_rss_kib": 42160,
+      "rss_after_map_load_kib": 41712,
+      "steady_rss_kib": 41680
+    },
+    "loop": {
+      "deadline_misses": 0,
+      "estimator_s": 9.100838840000025,
+      "estimator_ticks_per_second": 109.98986111042895,
+      "paced": false,
+      "seed": 2027,
+      "sensor_generation_hz": 138.07148840589002,
+      "sensor_generation_s": 3.280909080000005,
+      "step_s": 0.01,
+      "ticks_per_second": 80.76362362758479,
+      "tof_hz": 15.0,
+      "vehicles": 1,
+      "wall_s": 12.39419376
+    },
+    "tof": {
+      "cells": 28992,
+      "cells_valid": 7907,
+      "frames": 453,
+      "fused_accepted": 271
+    },
+    "xy_rmse_m": 0.036926805765212414,
+    "max_xy_error_m": 0.1372554560913054,
+    "xy_valid_fraction": 1.0,
+    "samples": 1001
+  }
+}

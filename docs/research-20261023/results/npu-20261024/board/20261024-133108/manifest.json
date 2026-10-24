@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-24T13:33:01.825831+08:00",
+  "host": "10.132.85.1",
+  "remote": "/root/npu-validation/20261024-133108",
+  "timing_iters": 200,
+  "timing_warmup": 10,
+  "my_color": 2,
+  "input_mode": "offline replay of fixed test frames",
+  "models": {
+    "bf16": {
+      "path": "build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+      "bytes": 7675896
+    },
+    "int8": {
+      "path": "build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_INT8.cvimodel",
+      "bytes": 3501512
+    },
+    "int8q": {
+      "path": "build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_INT8_qtable.cvimodel",
+      "bytes": 3514544
+    }
+  },
+  "timing_frame": {
+    "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+    "bytes": 921600
+  },
+  "validation_frames": [
+    "frame_000006_rgb.bin",
+    "frame_000300_rgb.bin",
+    "frame_000700_rgb.bin",
+    "frame_001100_rgb.bin",
+    "frame_001400_rgb.bin",
+    "frame_001600_rgb.bin"
+  ]
+}

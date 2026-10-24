@@ -1,0 +1,8 @@
+Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux
+MemTotal:         130868 kB
+MemAvailable:      84332 kB
+CmaTotal:              0 kB
+59828
+3.00 3.06 3.05 1/82 2008
+16650240
+0

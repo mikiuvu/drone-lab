@@ -1,0 +1,34 @@
+{
+  "model": "armor.cvimodel",
+  "runtime_library": "libcviruntime.so",
+  "model_target": "cv181x",
+  "model_version_major": 1,
+  "model_version_minor": 4,
+  "register_ms": 37.9114,
+  "input_tensors": [
+    {"name": "images", "shape": "1,3,480,640", "fmt": "fp32", "count": 921600, "mem_size": 3686400}
+  ],
+  "output_tensors": [
+    {"name": "graph_output_cast_0_Concat_f32", "shape": "1,21,6300,1", "fmt": "fp32", "count": 132300, "mem_size": 529200}
+  ],
+  "input_mode": "offline-frame-replay",
+  "letterbox": {"origin_width": 640, "origin_height": 480, "resized_width": 640, "resized_height": 480, "scale": 1.0000, "pad_x": 0, "pad_y": 0, "fill": 124},
+  "warmup": 10,
+  "iterations": 100,
+  "stage_ms": {
+    "preprocess": {"mean": 258.6922, "median": 258.3777, "min": 257.9370, "max": 265.3456, "p95": 259.9518, "p99": 264.4644, "stdev": 1.0495},
+    "forward": {"mean": 113.4592, "median": 113.4526, "min": 113.4298, "max": 113.5334, "p95": 113.5112, "p99": 113.5268, "stdev": 0.0229},
+    "decode": {"mean": 1.4913, "median": 1.4698, "min": 1.4671, "max": 2.0169, "p95": 1.5423, "p99": 1.5491, "stdev": 0.0580}
+  },
+  "forward_hz_mean": 8.8137,
+  "detection_count": 3,
+  "decode_ok": true,
+  "decode_error": "",
+  "detections": [
+    {"class_id": 3, "color_id": 0, "size": 0, "score": 0.9648, "points": [[312.0000, 320.0000], [314.0000, 342.0000], [370.0000, 340.0000], [368.0000, 318.0000]]},
+    {"class_id": 4, "color_id": 0, "size": 0, "score": 0.9531, "points": [[410.0000, 318.0000], [412.0000, 340.0000], [466.0000, 338.0000], [466.0000, 318.0000]]},
+    {"class_id": 1, "color_id": 0, "size": 1, "score": 0.9219, "points": [[520.0000, 310.0000], [516.0000, 330.0000], [600.0000, 346.0000], [604.0000, 326.0000]]}
+  ],
+  "pnp": {"ran": false, "reason": "模型四角与既有灯条中心端点不是同一组物理点，未确认匹配几何前不接入 PnP"},
+  "rss_kb": {"before": 2188, "after": 7912, "peak": 8816}
+}

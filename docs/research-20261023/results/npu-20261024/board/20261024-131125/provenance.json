@@ -1,0 +1,37 @@
+{
+  "run": "20261024-131125",
+  "kind": "npu-forward",
+  "remote_dir": "/root/npu-forward/20261024-131125",
+  "remote_sha256_command": "cd /root/npu-forward/20261024-131125 && sha256sum *",
+  "files": {
+    "armor.cvimodel": {
+      "remote_sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "local_sha256": "75ad536cfd395481061023f900dc902e57f19f019901c221cdaca4bc8ae46e1a",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\infantry_v8n_cv181x_BF16.cvimodel",
+      "match": true
+    },
+    "armor_frame_rgb.bin": {
+      "remote_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "local_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "local_file": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+      "match": true
+    },
+    "armor_output.bin": {
+      "remote_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "armor_report.json": {
+      "remote_sha256": "6e44583b96d6fe392cbd7f277e908640bf09a70b5181ec862c6e8e66fa15004f",
+      "local_sha256": null,
+      "local_file": null,
+      "match": null
+    },
+    "npu_forward_runner": {
+      "remote_sha256": "dd8ede1c56a175931791e2925c16fef61d4e315d9d9bb1a8a1a8cda950685a95",
+      "expected_sha256": "dd8ede1c56a175931791e2925c16fef61d4e315d9d9bb1a8a1a8cda950685a95",
+      "match": true
+    }
+  }
+}
