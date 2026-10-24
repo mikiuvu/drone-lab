@@ -13,9 +13,11 @@
 | A：场地与测距干扰 | deepseek-v4.1-flash 原生子代理 | 兵种尺寸占位、场景生成器、可复现噪声配置 | 占位进入传感器视线，未加入定位先验；固定种子；参数注明来源与假设 |
 | B：板端负载 | deepseek-v4.1-flash 原生子代理 | 测试脚本、板卡信息、阶段频率与资源曲线 | 当前实机运行；程序与输入哈希；CPU、内存、温度、截止时间及丢帧统计 |
 | C：通信消融 | deepseek-v4.1-flash 原生子代理 | 同输入配对实验、逐机误差及统计 | 禁用时不调用队友融合；队友信息来自估计器；真值仅生成传感器与离线评分 |
-| D：报告与图表 | deepseek-v4.1-flash 原生子代理 | 图表生成器、入库数据清单、预研报告 Markdown 与 PDF（另出 HTML 预览） | 图表数值可从原始 JSON 复核；报告与代码、结果一致 |
-| G：视觉检测迁 NPU | deepseek-v4.1-flash 原生子代理（G Ramanujan） | 参考 SZURPVision/26_NNDeployment_Lib_and_Detection_Models 的 NPU 部署与检测模型迁移结果 | 待实机结果；结果到达后由 D 追加独立章节 |
-| E：2027 全图定位板端跑通 | deepseek-v4.1-flash 原生子代理（E Hubble） | 定位内存离线准备与板端跑通结果 | 待实机结果；结果到达后由 D 追加独立章节 |
+| D：报告与图表 | deepseek-v4.1-flash 原生子代理 | 图表生成器、入库数据清单、预研报告 Markdown 与 PDF（17 页，另出 HTML 预览） | 图表数值可从原始 JSON 复核；报告与代码、结果一致 |
+| G：视觉检测迁 NPU | deepseek-v4.1-flash 原生子代理（G Ramanujan） | 参考 SZURPVision/26_NNDeployment_Lib_and_Detection_Models 的 NPU 部署与检测模型迁移结果、板端实测记录 | BF16 检测链在板端跑通；INT8 量化失败保留为证据；功能跑通与实时性分开报告，实时性由 I 承接 |
+| E：2027 全图定位板端跑通 | deepseek-v4.1-flash 原生子代理（E Hubble） | 定位内存离线准备与板端跑通结果、板端实测记录 | 完整地图在板端载入并运行定位；功能跑通与实时性分开报告，实时性与输入可靠性由 H 承接 |
+| H：定位时间窗与调度成本 | deepseek-v4.1-flash 原生子代理 | 有效时间范围校验与多输入条件的板端定位结果、tick 成本拆分与调度方案 | 见「下一阶段验收」H |
+| I：NPU 输入路径与配对验证 | deepseek-v4.1-flash 原生子代理 | 预处理与输入拷贝路径优化、阶段计时与配对比较 | 见「下一阶段验收」I |
 | 审查与集成 | 主代理 | 一致性检查结论、Git 提交 | 独立检查模型代码、结果与报告一致性 |
 
 各工作包由 deepseek-v4.1-flash 原生子代理执行，主代理只做审查与集成。板卡测试独占设备，桌面实验独占 Gazebo，防止负载互相污染。
@@ -27,9 +29,33 @@
 | A | 已产出 | simulation/research/scenarios.json、scene.py、tof_error_model.hpp，说明见 docs/research-20261023/tof-sources.md |
 | B | 已产出，1 组配置未完成 | scripts/run_research_nano.py、logs/research-20261023/nano-20261023-133926/、docs/research-20261023/nano-findings.md；rmuc2027_15 因内核内存不足终止 |
 | C | 已产出 | simulation/research/localization_study.cpp、build/research-20261023/localization-transit.json、docs/research-20261023/localization-findings.md |
-| D | 已产出（10/23 测量 + 10/24 时序修正结果） | docs/research-20261023/report.md、report.pdf、figures/、results/（入库复现输入），生成器为 scripts/build_research_20261023_report.py |
-| G | 进行中 | 视觉检测迁 NPU 实机结果待交接，未完成前报告不写 NPU 结论 |
-| E | 进行中 | 2027 全图定位板端跑通结果待交接，未完成前报告不写定位跑通结论 |
+| D | 已产出（10/23 测量 + 10/24 全图定位与 NPU 结果，17 页 PDF） | docs/research-20261023/report.md、report.pdf、figures/、results/（入库复现输入），生成器为 scripts/build_research_20261023_report.py |
+| E | 功能跑通，实时性未达标 | docs/research-20261023/board-localization-findings.md、report.md 第 5 节：完整 RMUC2027 地形在板端载入并运行定位，定频 10 s 窗水平 RMSE 0.0369 m、有效率 1.000；79.76 tick/s，1001/1001 个 tick 超过 10 ms 截止期 |
+| G | 功能跑通，实时性未达标 | docs/research-20261023/npu-findings.md、report.md 第 6 节：BF16 检测链在板端跑通，6 个验证帧检测数与类别与 ONNX 参考一致；端到端 6.57 Hz，未达 15 Hz；纯 INT8 量化失败仅作证据 |
+| H | 进行中 | 见「下一阶段验收」 |
+| I | 进行中 | 见「下一阶段验收」 |
+
+## 下一阶段验收
+
+### H：定位时间窗与调度成本
+
+输出：不同输入条件下的板端定位结果、tick 内成本拆分与调度方案、语义一致性核对记录。
+
+1. 时间窗与输入可靠性：校验选中车辆的共同有效时间范围，并覆盖 IMU 差分；单车文件与多车异步范围、非法窗口分别测试并说明各自结果。
+2. 配对比较：在固定的有效旧窗口、同一输入上做改动前后配对，给出水平 RMSE、最大误差、有效率及评分样本数、真值来源与输入哈希；功能跑通与实时性分开报告。
+3. 计算与调度成本：给出每个 tick 的成本拆分（估计计算、传感器合成、其余开销）与优化后的实测值；实时性以截止期统计判定，不用吞吐指标替代。若仍未达 100 Hz，给出剩余差距与瓶颈归属。
+4. 语义一致性：说明优化前后定位输出、评分窗口与报告口径是否改变；若有改变，逐项列出差异。
+
+### I：NPU 输入路径与配对验证
+
+约束：模型权重、输入分辨率（480×640）与量化精度（BF16 基线）保持不变；PnP 物理点与相机标定未核实前保持不接。
+
+输出：预处理与输入拷贝路径的优化实现、阶段计时与配对比较记录。
+
+1. 在相同 BF16 基线与相同验证帧上做改动前后配对：检测数与类别判定与基线一致。
+2. 关键点与输出张量误差给出明确量化值，并有证据支持不劣于基线；不要求复制 ONNX 的固有偏差。
+3. 给出预处理、输入拷贝、推理与解码的阶段耗时及端到端频率的优化前后对照，明确是否达到 15 Hz；未达到时给出剩余差距。
+4. 结论只写实测支持的部分。
 
 ## 实验设计
 
