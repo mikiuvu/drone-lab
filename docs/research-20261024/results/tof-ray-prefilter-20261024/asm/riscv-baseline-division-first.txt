@@ -1,0 +1,25 @@
+# RISC-V 反汇编片段（工具链 riscv64-unknown-linux-musl-g++ 10.2.0，Release -O3 -DNDEBUG）
+# 完整 dump 未归档；命令：riscv64-unknown-linux-musl-objdump -d --demangle <terrain.cpp.o>
+# 目标对象：build/tof-ray-prefilter-20261024/riscv64/build/CMakeFiles/<variant>_core.dir/.../terrain.cpp.o
+
+# baseline：叶子三角形循环中 det 门通过后立即计算 1/det（1d52 fdiv.d），随后才做 u 乘与 u<-1e-7 判断。
+
+    1d2c:	13047853          	fmul.d	fa6,fs0,fa6
+    1d30:	7a1777c3          	fmadd.d	fa5,fa4,ft1,fa5
+    1d34:	22f7a8d3          	fabs.d	fa7,fa5
+    1d38:	a30897d3          	flt.d	a5,fa7,fa6
+    1d3c:	ebe5                	bnez	a5,1e2c <.L646>
+    1d3e:	0105b887          	fld	fa7,16(a1)
+    1d42:	0085b807          	fld	fa6,8(a1)
+    1d46:	0005be07          	fld	ft8,0(a1)
+    1d4a:	0a68f353          	fsub.d	ft6,fa7,ft6
+    1d4e:	0a5872d3          	fsub.d	ft5,fa6,ft5
+    1d52:	1af9f7d3          	fdiv.d	fa5,fs3,fa5
+    1d56:	1261f1d3          	fmul.d	ft3,ft3,ft6
+    1d5a:	0a4e7253          	fsub.d	ft4,ft8,ft4
+    1d5e:	1a517143          	fmadd.d	ft2,ft2,ft5,ft3
+    1d62:	12477743          	fmadd.d	fa4,fa4,ft4,ft2
+    1d66:	12e7f753          	fmul.d	fa4,fa5,fa4
+    1d6a:	a32717d3          	flt.d	a5,fa4,fs2
+    1d6e:	efdd                	bnez	a5,1e2c <.L646>
+    1d70:	1250fe53          	fmul.d	ft8,ft1,ft5

@@ -1,0 +1,71 @@
+# RISC-V 反汇编片段（工具链 riscv64-unknown-linux-musl-g++ 10.2.0，Release -O3 -DNDEBUG）
+# 完整 dump 未归档；命令：riscv64-unknown-linux-musl-objdump -d --demangle <terrain.cpp.o>
+# 目标对象：build/tof-ray-prefilter-20261024/riscv64/build/CMakeFiles/candidate_core.dir/.../terrain.cpp.o
+
+# candidate：先算 u_numerator 与前置条件；1db8 的 bnez 跳到 .L779，1dc2 才是 1/det。
+# 前置拒绝分支在 fdiv.d 之前，除法没有被提前。
+
+    1d42:	13047853          	fmul.d	fa6,fs0,fa6
+    1d46:	7a1777c3          	fmadd.d	fa5,fa4,ft1,fa5
+    1d4a:	22f7afd3          	fabs.d	ft11,fa5
+    1d4e:	a30f97d3          	flt.d	a5,ft11,fa6
+    1d52:	12079f63          	bnez	a5,1e90 <.L649>
+    1d56:	0105b887          	fld	fa7,16(a1)
+    1d5a:	0085b807          	fld	fa6,8(a1)
+    1d5e:	0005be07          	fld	ft8,0(a1)
+    1d62:	0a68f353          	fsub.d	ft6,fa7,ft6
+    1d66:	0a5872d3          	fsub.d	ft5,fa6,ft5
+    1d6a:	0a4e7253          	fsub.d	ft4,ft8,ft4
+    1d6e:	1261f1d3          	fmul.d	ft3,ft3,ft6
+    1d72:	e20f97d3          	fclass.d	a5,ft11
+    1d76:	1007a793          	slti	a5,a5,256
+    1d7a:	c399                	beqz	a5,1d80 <.L^B5>
+    1d7c:	a32f87d3          	fle.d	a5,ft11,fs2
+
+0000000000001d80 <.L^B5>:
+    1d80:	1a517143          	fmadd.d	ft2,ft2,ft5,ft3
+    1d84:	12477743          	fmadd.d	fa4,fa4,ft4,ft2
+    1d88:	cf8d                	beqz	a5,1dc2 <.L641>
+    1d8a:	22e72153          	fabs.d	ft2,fa4
+    1d8e:	e20117d3          	fclass.d	a5,ft2
+    1d92:	1007a793          	slti	a5,a5,256
+    1d96:	c399                	beqz	a5,1d9c <.L^B6>
+    1d98:	a32107d3          	fle.d	a5,ft2,fs2
+
+0000000000001d9c <.L^B6>:
+    1d9c:	c39d                	beqz	a5,1dc2 <.L641>
+    1d9e:	a3ffa7d3          	feq.d	a5,ft11,ft11
+    1da2:	c385                	beqz	a5,1dc2 <.L641>
+    1da4:	e20f97d3          	fclass.d	a5,ft11
+    1da8:	1007a793          	slti	a5,a5,256
+    1dac:	c399                	beqz	a5,1db2 <.L^B7>
+    1dae:	a3f917d3          	flt.d	a5,fs2,ft11
+
+0000000000001db2 <.L^B7>:
+    1db2:	eb81                	bnez	a5,1dc2 <.L641>
+    1db4:	a3fb87d3          	fle.d	a5,fs7,ft11
+    1db8:	58079563          	bnez	a5,2342 <.L779>
+    1dbc:	0001                	nop
+    1dbe:	00000013          	nop
+
+0000000000001dc2 <.L641>:
+    1dc2:	1afa77d3          	fdiv.d	fa5,fs4,fa5
+    1dc6:	12e7f753          	fmul.d	fa4,fa5,fa4
+    1dca:	a33717d3          	flt.d	a5,fa4,fs3
+    1dce:	e3e9                	bnez	a5,1e90 <.L649>
+    1dd0:	1250fe53          	fmul.d	ft8,ft1,ft5
+
+# .L779：前置条件不成立时回到 1dc2 的原式路径（fdiv.d -> fmul -> flt）。
+
+0000000000002342 <.L779>:
+    2342:	f20001d3          	fmv.d.x	ft3,zero
+    2346:	a2371753          	flt.d	a4,fa4,ft3
+    234a:	a23797d3          	flt.d	a5,fa5,ft3
+    234e:	a6f70ae3          	beq	a4,a5,1dc2 <.L641>
+    2352:	136fffd3          	fmul.d	ft11,ft11,fs6
+    2356:	a22f87d3          	fle.d	a5,ft11,ft2
+    235a:	a60784e3          	beqz	a5,1dc2 <.L641>
+    235e:	be0d                	j	1e90 <.L649>
+    2360:	0001                	nop
+
+0000000000002362 <.L772>:

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "topic": "tof-ray-prefilter",
+  "date": "2026-10-24",
+  "repo_head": "eefbbc4896d3534c8a371590a1801d69bb1d97b4",
+  "verdict": "候选与 baseline 等价；主机 +6.14%、板端 +4.76% 变慢，未采纳",
+  "report": "docs/research-20261024/tof-ray-prefilter-findings.md",
+  "manifest": "docs/research-20261024/results/tof-ray-prefilter-20261024/manifest.json",
+  "verify": "docs/research-20261024/results/tof-ray-prefilter-20261024/verify_manifest.ps1",
+  "production_terrain": {
+    "path": "simulation/companion/src/terrain.cpp",
+    "bytes": 17509,
+    "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "changed": false
+  },
+  "equivalence": {
+    "host": {
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "baseline_candidate_diag_identical": true
+    },
+    "board": {
+      "bytes": 1582872,
+      "sha256": "84f96075db16631869c20bfa0836cc5fa5a60037db75d6fbec458d3fc1a54cb6",
+      "baseline_candidate_identical": true
+    }
+  },
+  "host_ab": {
+    "pairs": 8,
+    "mean_baseline_s": 0.22138340537499987,
+    "mean_candidate_s": 0.23497232474999974,
+    "paired_diff_percent": 6.138183371053348
+  },
+  "board_ab": {
+    "pairs": 2,
+    "mean_baseline_s": 8.545505299999995,
+    "mean_candidate_s": 8.952388979999998,
+    "mean_diff_percent": 4.764170172295746
+  },
+  "board_process_check": "raw/board-process-check/：板卡无其它研究线测试进程、无残留 runner，只做只读占用检查",
+  "note": "完整证据（输入、仓库源码、二进制与归档文件 bytes/SHA-256、命令、原始结果、复现说明）见 manifest；本文件只是入口摘要。"
+}

@@ -1,0 +1,139 @@
+{
+  "generator": "simulation/research/board_localization_replay.cpp",
+  "input_model": {
+    "fusion": "ToF + IMU + 高度辅助，无光流、无 UWB",
+    "height_source": "SIM_HEIGHT_ASSIST",
+    "imu_bias": {
+      "accel_bias_mps2": 0.008,
+      "yaw_bias_rad": 0.01
+    },
+    "noise_draw_order": "named_yaw_accel_x_accel_y_height",
+    "profile": "nominal"
+  },
+  "loop": {
+    "begin_ns": 94740756626,
+    "clockid": "CLOCK_MONOTONIC",
+    "compute_over_budget_ticks": 0,
+    "deadline_misses": 30,
+    "elapsed_s": 10.003082461,
+    "end_ns": 104743839087,
+    "estimator_s": 0.243893813,
+    "estimator_ticks_per_second": 4104.245153607074,
+    "paced": true,
+    "seed": 2027,
+    "sensor_generation_hz": 97093.33005259321,
+    "sensor_generation_s": 0.004665614000000004,
+    "step_s": 0.01,
+    "ticks_per_second": 100.06915407352653,
+    "tof_hz": 15.0,
+    "vehicles": 1,
+    "wall_s": 10.003082461
+  },
+  "map": {
+    "load_s": 0.250530886,
+    "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "storage_bytes": 40461628,
+    "triangles": 728933
+  },
+  "max_xy_error_m": 0.13725545609129491,
+  "measurement": {
+    "carries": "tof_only",
+    "frames": 453,
+    "input_fingerprint_fnv1a64": "de64c59c27a8162a",
+    "kind": "file",
+    "path": "build/localization-realtime-host/recompute/frames.jsonl",
+    "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+  },
+  "memory": {
+    "peak_rss_after_map_load_kib": 43244,
+    "peak_rss_kib": 44552,
+    "rss_after_map_load_kib": 43244,
+    "steady_rss_kib": 44552
+  },
+  "samples": 1001,
+  "schema": 2,
+  "timing": {
+    "budget_ms": 10.0,
+    "cpu_fraction_of_wall": 0.03227345183433853,
+    "cpu_user_plus_sys_s": 0.322834,
+    "estimator_ms": {
+      "max": 3.8065470000000006,
+      "mean": 0.2436501628371628,
+      "p50": 0.002883,
+      "p95": 1.9072390000000001,
+      "p99": 2.830622
+    },
+    "final_schedule_lag_ms": 2.137782,
+    "over_budget_fraction": 0.0,
+    "over_budget_ticks": 0,
+    "schedule_deadline_misses": 30,
+    "schedule_lag_ms": {
+      "max": 28.69428,
+      "mean": 1.0685341268731272,
+      "p50": 0.12873600000000002,
+      "p95": 5.630036,
+      "p99": 15.368716
+    },
+    "sensor_synthesis_ms": {
+      "max": 0.032326,
+      "mean": 0.004660953046953047,
+      "p50": 0.004597,
+      "p95": 0.009009,
+      "p99": 0.013398
+    },
+    "tick_compute_ms": {
+      "max": 3.816199,
+      "mean": 0.24963018181818186,
+      "p50": 0.008197,
+      "p95": 1.917252,
+      "p99": 2.839507
+    },
+    "tof_fuse_ms": {
+      "max": 3.803344,
+      "mean": 0.24051675624375624,
+      "p50": 0.0,
+      "p95": 1.905426,
+      "p99": 2.8292289999999998
+    }
+  },
+  "tof": {
+    "cells": 28992,
+    "cells_valid": 7907,
+    "consumer_order": "predict_then_due_exposures",
+    "frames": 453,
+    "fused_accepted": 271,
+    "order_violations": 0
+  },
+  "trajectory": {
+    "differencing_margin_s": 0.05,
+    "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+    "span_max_s": 104.002,
+    "span_min_s": 0.020999999999999998,
+    "vehicles": [
+      {
+        "samples": 3332,
+        "span_max_s": 104.002,
+        "span_min_s": 0.020999999999999998,
+        "vehicle": 0
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "max_xy_error_m": 0.13725545609129491,
+      "samples": 1001,
+      "vehicle": 0,
+      "xy_rmse_m": 0.03692680576521179,
+      "xy_structural_fraction": 1.0,
+      "xy_valid_fraction": 1.0
+    }
+  ],
+  "window": {
+    "evaluation_start_s": 3.0,
+    "seconds": 10.0,
+    "start_s": 7.0,
+    "steps": 1001
+  },
+  "xy_rmse_m": 0.03692680576521179,
+  "xy_valid_fraction": 1.0
+}

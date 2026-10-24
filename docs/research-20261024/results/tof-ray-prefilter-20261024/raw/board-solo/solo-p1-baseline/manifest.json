@@ -1,0 +1,160 @@
+{
+  "stamp": "20261024-214315",
+  "host": "10.132.85.1",
+  "remote": "/root/board-localization/20261024-214315",
+  "inputs": {
+    "binary": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-ray-prefilter-20261024\\riscv64\\build\\baseline_replay",
+      "bytes": 416848,
+      "sha256": "a9011712e72391f4ae2b0752e13be9b9a02a314bb2a8891902b95fc1906cc136"
+    },
+    "map": {
+      "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "trajectory": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "arguments": {
+    "seconds": 10.0,
+    "start": 7.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "vehicles": 1,
+    "paced": "1"
+  },
+  "device": "riscv64\nMemTotal:         130868 kB\nMemFree:           71780 kB\nMemAvailable:      84192 kB",
+  "remote_inputs": {
+    "board_localization_replay": {
+      "local_sha256": "a9011712e72391f4ae2b0752e13be9b9a02a314bb2a8891902b95fc1906cc136",
+      "remote_sha256": "a9011712e72391f4ae2b0752e13be9b9a02a314bb2a8891902b95fc1906cc136"
+    },
+    "terrain.rmtmap": {
+      "local_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "remote_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "truth.jsonl": {
+      "local_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "remote_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "local_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "remote_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "wall_s": 14.864109992980957,
+  "exit_status": 0,
+  "stdout": "{\n  \"generator\": \"simulation/research/board_localization_replay.cpp\",\n  \"input_model\": {\n    \"fusion\": \"ToF + IMU + 高度辅助，无光流、无 UWB\",\n    \"height_source\": \"SIM_HEIGHT_ASSIST\",\n    \"imu_bias\": {\n      \"accel_bias_mps2\": 0.008,\n      \"yaw_bias_rad\": 0.01\n    },\n    \"noise_draw_order\": \"named_yaw_accel_x_accel_y_height\",\n    \"profile\": \"nominal\"\n  },\n  \"loop\": {\n    \"begin_ns\": 226140599665760,\n    \"clockid\": \"CLOCK_MONOTONIC\",\n    \"compute_over_budget_ticks\": 151,\n    \"deadline_misses\": 821,\n    \"elapsed_s\": 10.154563000000001,\n    \"end_ns\": 226150754228760,\n    \"estimator_s\": 8.579793519999999,\n    \"estimator_ticks_per_second\": 116.66947434884192,\n    \"paced\": true,\n    \"seed\": 2027,\n    \"sensor_generation_hz\": 35159.88823346792,\n    \"sensor_generation_s\": 0.01288399999999998,\n    \"step_s\": 0.01,\n    \"ticks_per_second\": 98.57637399068771,\n    \"tof_hz\": 15.0,\n    \"vehicles\": 1,\n    \"wall_s\": 10.154563000000001\n  },\n  \"map\": {\n    \"load_s\": 2.35183012,\n    \"path\": \"/root/board-localization/20261024-214315/terrain.rmtmap\",\n    \"storage_bytes\": 40461628,\n    \"triangles\": 728933\n  },\n  \"max_xy_error_m\": 0.13725545609128872,\n  \"measurement\": {\n    \"carries\": \"tof_only\",\n    \"frames\": 453,\n    \"input_fingerprint_fnv1a64\": \"2042c5553cb39432\",\n    \"kind\": \"file\",\n    \"path\": \"/root/board-localization/20261024-214315/measurements.jsonl\",\n    \"tof_fingerprint_fnv1a64\": \"df613bc18183bcbf\"\n  },\n  \"memory\": {\n    \"peak_rss_after_map_load_kib\": 41332,\n    \"peak_rss_kib\": 42068,\n    \"rss_after_map_load_kib\": 41332,\n    \"steady_rss_kib\": 42068\n  },\n  \"samples\": 1001,\n  \"schema\": 2,\n  \"timing\": {\n    \"budget_ms\": 10.0,\n    \"cpu_fraction_of_wall\": 0.8474084015235316,\n    \"cpu_user_plus_sys_s\": 8.605061999999998,\n    \"estimator_ms\": {\n      \"max\": 135.4092,\n      \"mean\": 8.571222297702292,\n      \"p50\": 0.01132,\n      \"p95\": 66.64963999999999,\n      \"p99\": 102.79412\n    },\n    \"final_schedule_lag_ms\": 154.54624,\n    \"over_budget_fraction\": 0.15084915084915085,\n    \"over_budget_ticks\": 151,\n    \"schedule_deadline_misses\": 821,\n    \"schedule_lag_ms\": {\n      \"max\": 739.0842,\n      \"mean\": 245.84985530469544,\n      \"p50\": 193.3644,\n      \"p95\": 669.61052,\n      \"p99\": 718.895\n    },\n    \"sensor_synthesis_ms\": {\n      \"max\": 0.07452,\n      \"mean\": 0.012871128871128864,\n      \"p50\": 0.01064,\n      \"p95\": 0.02112,\n      \"p99\": 0.028079999999999997\n    },\n    \"tick_compute_ms\": {\n      \"max\": 135.49591999999998,\n      \"mean\": 8.597723156843156,\n      \"p50\": 0.0264,\n      \"p95\": 66.73452,\n      \"p99\": 102.87828\n    },\n    \"tof_fuse_ms\": {\n      \"max\": 135.40256,\n      \"mean\": 8.560194245754245,\n      \"p50\": 0.0,\n      \"p95\": 66.63828,\n      \"p99\": 102.78748\n    }\n  },\n  \"tof\": {\n    \"cells\": 28992,\n    \"cells_valid\": 7907,\n    \"consumer_order\": \"predict_then_due_exposures\",\n    \"frames\": 453,\n    \"fused_accepted\": 271,\n    \"order_violations\": 0\n  },\n  \"trajectory\": {\n    \"differencing_margin_s\": 0.05,\n    \"path\": \"/root/board-localization/20261024-214315/truth.jsonl\",\n    \"span_max_s\": 104.002,\n    \"span_min_s\": 0.020999999999999998,\n    \"vehicles\": [\n      {\n        \"samples\": 3332,\n        \"span_max_s\": 104.002,\n        \"span_min_s\": 0.020999999999999998,\n        \"vehicle\": 0\n      }\n    ]\n  },\n  \"vehicles\": [\n    {\n      \"max_xy_error_m\": 0.13725545609128872,\n      \"samples\": 1001,\n      \"vehicle\": 0,\n      \"xy_rmse_m\": 0.03692680576521158,\n      \"xy_structural_fraction\": 1.0,\n      \"xy_valid_fraction\": 1.0\n    }\n  ],\n  \"window\": {\n    \"evaluation_start_s\": 3.0,\n    \"seconds\": 10.0,\n    \"start_s\": 7.0,\n    \"steps\": 1001\n  },\n  \"xy_rmse_m\": 0.03692680576521158,\n  \"xy_valid_fraction\": 1.0\n}\n",
+  "stderr": "",
+  "result_sha256": {
+    "local_sha256": "529b8c7ab51cb393a6d13328c46427ab9366a98142bf8da9f7bb3810b7987420",
+    "remote_sha256": "529b8c7ab51cb393a6d13328c46427ab9366a98142bf8da9f7bb3810b7987420"
+  },
+  "device_after": "total        used        free      shared  buff/cache   available\nMem:         130868       40448       44992         764       45428       83936",
+  "result": {
+    "map": {
+      "load_s": 2.35183012,
+      "path": "/root/board-localization/20261024-214315/terrain.rmtmap",
+      "storage_bytes": 40461628,
+      "triangles": 728933
+    },
+    "memory": {
+      "peak_rss_after_map_load_kib": 41332,
+      "peak_rss_kib": 42068,
+      "rss_after_map_load_kib": 41332,
+      "steady_rss_kib": 42068
+    },
+    "loop": {
+      "begin_ns": 226140599665760,
+      "clockid": "CLOCK_MONOTONIC",
+      "compute_over_budget_ticks": 151,
+      "deadline_misses": 821,
+      "elapsed_s": 10.154563000000001,
+      "end_ns": 226150754228760,
+      "estimator_s": 8.579793519999999,
+      "estimator_ticks_per_second": 116.66947434884192,
+      "paced": true,
+      "seed": 2027,
+      "sensor_generation_hz": 35159.88823346792,
+      "sensor_generation_s": 0.01288399999999998,
+      "step_s": 0.01,
+      "ticks_per_second": 98.57637399068771,
+      "tof_hz": 15.0,
+      "vehicles": 1,
+      "wall_s": 10.154563000000001
+    },
+    "timing": {
+      "budget_ms": 10.0,
+      "cpu_fraction_of_wall": 0.8474084015235316,
+      "cpu_user_plus_sys_s": 8.605061999999998,
+      "estimator_ms": {
+        "max": 135.4092,
+        "mean": 8.571222297702292,
+        "p50": 0.01132,
+        "p95": 66.64963999999999,
+        "p99": 102.79412
+      },
+      "final_schedule_lag_ms": 154.54624,
+      "over_budget_fraction": 0.15084915084915085,
+      "over_budget_ticks": 151,
+      "schedule_deadline_misses": 821,
+      "schedule_lag_ms": {
+        "max": 739.0842,
+        "mean": 245.84985530469544,
+        "p50": 193.3644,
+        "p95": 669.61052,
+        "p99": 718.895
+      },
+      "sensor_synthesis_ms": {
+        "max": 0.07452,
+        "mean": 0.012871128871128864,
+        "p50": 0.01064,
+        "p95": 0.02112,
+        "p99": 0.028079999999999997
+      },
+      "tick_compute_ms": {
+        "max": 135.49591999999998,
+        "mean": 8.597723156843156,
+        "p50": 0.0264,
+        "p95": 66.73452,
+        "p99": 102.87828
+      },
+      "tof_fuse_ms": {
+        "max": 135.40256,
+        "mean": 8.560194245754245,
+        "p50": 0.0,
+        "p95": 66.63828,
+        "p99": 102.78748
+      }
+    },
+    "measurement": {
+      "carries": "tof_only",
+      "frames": 453,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "kind": "file",
+      "path": "/root/board-localization/20261024-214315/measurements.jsonl",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+    },
+    "tof": {
+      "cells": 28992,
+      "cells_valid": 7907,
+      "consumer_order": "predict_then_due_exposures",
+      "frames": 453,
+      "fused_accepted": 271,
+      "order_violations": 0
+    },
+    "xy_rmse_m": 0.03692680576521158,
+    "max_xy_error_m": 0.13725545609128872,
+    "xy_valid_fraction": 1.0,
+    "samples": 1001
+  }
+}
