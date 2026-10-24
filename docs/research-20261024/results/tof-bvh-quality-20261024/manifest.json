@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "stage": "tof-bvh-quality-20261024",
+  "date": "2026-10-24",
+  "repo_head": "eefbbc4896d3534c8a371590a1801d69bb1d97b4",
+  "scope": "中位数二分地形 BVH 的只读遍历质量诊断：固定窗口逐射线计数、树/包围盒静态统计与一致性校验；不改 production，不连板端，不做性能结论",
+  "verdict": "计数与静态重叠统计完整复核通过；兄弟盒 97.75% 非空相交，最终命中深度标尺下 13.07% 叶子/13.04% 三角形测试超过最终 best",
+  "report": "docs/research-20261024/tof-bvh-quality.md",
+  "evidence": "docs/research-20261024/tof-bvh-quality-evidence.json",
+  "inputs": {
+    "map": {
+      "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "trajectory": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    "corpus": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-bvh-quality-20261024\\raw-corrected-20261024-215440\\bvh-rays.jsonl",
+      "bytes": 16296408,
+      "sha256": "bcc48a029a854a64fa96a9682fbe01ecf75efe31476118926e57059f124491da",
+      "note": "15 MB 逐射线语料只留在 build，不入库"
+    },
+    "kernel_aggregate_reference": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\new-baseline\\result.json",
+      "bytes": 3231,
+      "sha256": "550f8460b27a294dda85f7408ae8f58ac925ccfc238e723c51404ebbd6bd8369",
+      "note": "同一固定输入的 production 回放，用于核对核聚合结果与指纹"
+    }
+  },
+  "repo_sources": {
+    "terrain_cpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\src\\terrain.cpp",
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    "terrain_hpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\include\\companion\\terrain.hpp",
+      "bytes": 4215,
+      "sha256": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b"
+    },
+    "estimator_cpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\src\\estimator.cpp",
+      "bytes": 42125,
+      "sha256": "b0c52039916afcc0ad7fcdbea186bb5b70d34c503016d8babda110e60a35d262"
+    },
+    "estimator_hpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\include\\companion\\estimator.hpp",
+      "bytes": 9766,
+      "sha256": "649c7272a22cee52456083449f6e178c710b162137c11b4b1dccda796d796669"
+    },
+    "types_hpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\include\\companion\\types.hpp",
+      "bytes": 14251,
+      "sha256": "ffc3ea8188a600fb6ff52bdf25d473764176ee7e92f2f339edca3edbf84a8c24"
+    },
+    "vision_cpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\companion\\src\\vision.cpp",
+      "bytes": 31309,
+      "sha256": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee"
+    },
+    "board_localization_replay_cpp": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\research\\board_localization_replay.cpp",
+      "bytes": 46321,
+      "sha256": "73f1e1cef54b34c690c341ba54b91c316c4dcf5adc94316082eadcd494ee33ad"
+    }
+  },
+  "variant_sources": {
+    "terrain_bvhprobe_cpp": {
+      "file": "sources/terrain_bvhprobe.cpp",
+      "bytes": 30286,
+      "sha256": "fd775ee1df3a52dfc70d11e59d0a610656e23b12fa9d0722efca7faeae12dde5"
+    },
+    "analyze_tree_py": {
+      "file": "sources/analyze_tree.py",
+      "bytes": 10786,
+      "sha256": "cc582deb999e4cd6afce1ef017e2bf0bdae00ce6608ac0316fe86497913b65d9"
+    },
+    "cmakelists_txt": {
+      "file": "sources/CMakeLists.txt",
+      "bytes": 972,
+      "sha256": "669d1055f19dbe9590b025d58e15204da8c6f92f15ed2e6e244c6fafa6d2594a"
+    }
+  },
+  "toolchain": {
+    "host": "WSL Ubuntu-22.04 g++ 11.4.0 (Release: -O3 -DNDEBUG)",
+    "analyzer": "python3 纯标准库",
+    "note": "Windows MinGW 缺运行库 DLL，未使用；CMake -S 直接指向归档 sources"
+  },
+  "commands": {
+    "configure": "wsl.exe -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec cmake -S docs/research-20261024/results/tof-bvh-quality-20261024/sources -B build/tof-bvh-quality-repro-<stamp>/wsl-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++",
+    "build": "wsl.exe -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec cmake --build build/tof-bvh-quality-repro-<stamp>/wsl-build -j 8",
+    "probe_replay": "wsl.exe -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec env BVH_RAYS_OUT=build/tof-bvh-quality-repro-<stamp>/bvh-rays.jsonl BVH_COUNTS_OUT=build/tof-bvh-quality-repro-<stamp>/bvh-counts.json build/tof-bvh-quality-repro-<stamp>/wsl-build/bvh_replay --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --output build/tof-bvh-quality-repro-<stamp>/bvh-replay.json --start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 1",
+    "analyzer_selftest": "wsl.exe -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec python3 docs/research-20261024/results/tof-bvh-quality-20261024/sources/analyze_tree.py --selftest",
+    "analyzer_tree": "wsl.exe -d Ubuntu-22.04 --cd '/mnt/d/Robomaster code/drone' --exec python3 docs/research-20261024/results/tof-bvh-quality-20261024/sources/analyze_tree.py build/board-localization-20261024/terrain_rmuc2027.rmtmap build/tof-bvh-quality-repro-<stamp>/bvh-tree-signed.json",
+    "note": "<stamp> 为运行时生成的新目录 build/tof-bvh-quality-repro-<yyyyMMdd-HHmmss>，不覆盖归档或旧 raw 结果"
+  },
+  "binaries": {
+    "note": "构建产物未归档；哈希对应本次 build/tof-bvh-quality-20261024 的产物",
+    "bvh_replay": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-bvh-quality-20261024\\wsl-build\\bvh_replay",
+      "bytes": 557488,
+      "sha256": "f3d36d65ab7597c1c1b178ff8892af8056085985f652df77fcc11a2db68af97f"
+    },
+    "libbvh_core_a": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-bvh-quality-20261024\\wsl-build\\libbvh_core.a",
+      "bytes": 483854,
+      "sha256": "ff04ec66de3dee079b98c7fafd7a0d96cc00ec08d328143f1eddc68a8cd22aea"
+    }
+  },
+  "window": {
+    "start_s": 7.0,
+    "seconds": 10.0,
+    "eval_start_s": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "paced": 1
+  },
+  "counts": {
+    "raycast_calls": 50299,
+    "found": 49724,
+    "tri_hits": 67345,
+    "best_updates": 67345,
+    "box_calls": 24877893,
+    "box_true": 13650280,
+    "pops_total": 13650280,
+    "internal_pops": 12413797,
+    "leaf_pops": 1201918,
+    "pruned_pops": 34565,
+    "pruned_internal_pops": 31093,
+    "pruned_leaf_pops": 3472,
+    "tri_tests": 6655957,
+    "failures": {"root_miss": 0, "node_visit_limit": 0, "stack_limit": 0},
+    "final_hit_depth_caliber": {
+      "leaf_entry_le_final_best": 1044794,
+      "leaf_entry_gt_final_best": 157124,
+      "tri_tests_entry_le_final_best": 5787870,
+      "tri_tests_entry_gt_final_best": 868087,
+      "leaf_share": 0.130726,
+      "tri_test_share": 0.130420
+    },
+    "per_ray": {
+      "box_calls": {"mean": 494.600151, "p99": 1001.0, "max": 1681.0},
+      "pops_total": {"mean": 271.382731, "p99": 557.0, "max": 967.0},
+      "internal_pops": {"mean": 246.800076, "p99": 500.0, "max": 840.0},
+      "leaf_pops": {"mean": 23.895465, "p99": 70.0, "max": 160.0},
+      "tri_tests": {"mean": 132.327820, "p99": 392.0, "max": 891.0},
+      "pruned_pops": {"mean": 0.687191, "max": 9.0},
+      "stack_max": {"mean": 9.132846, "max": 16.0}
+    }
+  },
+  "tree": {
+    "internal_nodes": 131071,
+    "leaves": 131072,
+    "nodes": 262143,
+    "leaf_limit": 8,
+    "node_visit_limit": 4096,
+    "stack_slots": 64,
+    "root_depth": 0,
+    "max_internal_depth": 16,
+    "max_leaf_depth": 17,
+    "leaf_size_mean": 5.561317443847656,
+    "root_extent_m": [28.00000286102295, 16.003129959106445, 3.79899999499321],
+    "zero_volume_nodes": 2590,
+    "zero_area_nodes": 0
+  },
+  "sibling_overlap": {
+    "internal_nodes": 131071,
+    "disjoint": 2950,
+    "touch": 6138,
+    "positive_overlap": 121983,
+    "nonempty_fraction": 0.977493,
+    "positive_overlap_fraction": 0.930661
+  },
+  "kernel_aggregate": {
+    "xy_rmse_m": 0.0369268057652118,
+    "tof_frames": 453,
+    "tof_fused_accepted": 271,
+    "tof_cells_valid": 7907,
+    "input_fingerprint_fnv1a64": "de64c59c27a8162a",
+    "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+    "note": "计数副本回放与 production 回放一致（见 inputs.kernel_aggregate_reference）"
+  },
+  "memory": {
+    "compact_layout_bytes": {"header": 40, "triangles": 26241588, "nodes": 8388576, "thresholds": 5831464, "total": 40461668},
+    "in_memory_storage_bytes": 40461628,
+    "node_bytes": 32,
+    "replay_rss_kib": {"after_map_load": 43228, "steady": 51032, "peak": 52888, "note": "含进程基线与逐射线诊断记录开销，不是 production 内存指标"}
+  },
+  "validation": {
+    "rows": 50299,
+    "per_ray_pops_identity_violations": 0,
+    "checks_all_match": true,
+    "file": "raw/validation.json"
+  },
+  "analyzer_selftest": {
+    "command": "python3 analyze_tree.py --selftest",
+    "result": "passed"
+  },
+  "raw_kept_in_build": {
+    "note": "旧计数命名（necessary/wasted、node_pops、visits）与旧 bvh-tree.json 只留在 build，不作为最终结论",
+    "old_counts": "build/tof-bvh-quality-20261024/raw/bvh-counts.json",
+    "old_tree": "build/tof-bvh-quality-20261024/raw-corrected-20261024-214515/bvh-tree.json",
+    "tree_signed": "build/tof-bvh-quality-20261024/raw-corrected-20261024-214515/bvh-tree-signed-20261024-215129.json"
+  },
+  "archived_files": [
+    {"file": "raw/bvh-counts.json", "bytes": 3296, "sha256": "90d1d8fa6300c1c307acf00bd453688c67b48480238831f1fe0339a97f9433e4"},
+    {"file": "raw/bvh-replay.json", "bytes": 3678, "sha256": "9fe454e928300743dd3abe4038e692ca774fa867d9130fba16c948f314064f59"},
+    {"file": "raw/bvh-tree-signed.json", "bytes": 3834, "sha256": "1482e18011b9b78f8ec8ea26f4768bebcc24d731eaf9187384a07fc08ffaebff"},
+    {"file": "raw/validation.json", "bytes": 1580, "sha256": "c5c5792ade1c2ab8979ddd5532154a7cfcd1f1c1a4b002e8d7b0a94753fb03e6"},
+    {"file": "raw/worst-rays.json", "bytes": 8959, "sha256": "485d1bcd396fc5856b1a04f6365c230c2af382576eaac3719eb69d7cac866d43"},
+    {"file": "sources/analyze_tree.py", "bytes": 10786, "sha256": "cc582deb999e4cd6afce1ef017e2bf0bdae00ce6608ac0316fe86497913b65d9"},
+    {"file": "sources/CMakeLists.txt", "bytes": 972, "sha256": "669d1055f19dbe9590b025d58e15204da8c6f92f15ed2e6e244c6fafa6d2594a"},
+    {"file": "sources/terrain_bvhprobe.cpp", "bytes": 30286, "sha256": "fd775ee1df3a52dfc70d11e59d0a610656e23b12fa9d0722efca7faeae12dde5"}
+  ]
+}

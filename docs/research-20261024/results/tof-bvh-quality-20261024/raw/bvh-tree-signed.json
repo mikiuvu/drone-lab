@@ -1,0 +1,148 @@
+{
+  "source": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+  "header": {
+    "magic": "RMTMAP1",
+    "version": 1,
+    "triangles": 728933,
+    "nodes": 262143,
+    "leaf_limit": 8,
+    "flags": 1
+  },
+  "tree": {
+    "internal_nodes": 131071,
+    "leaves": 131072,
+    "root_depth": 0,
+    "max_internal_depth": 16,
+    "max_leaf_depth": 17,
+    "leaf_depth_histogram": [
+      {
+        "lower_exclusive": null,
+        "upper_inclusive": 16,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 16,
+        "upper_inclusive": 17,
+        "count": 131072
+      },
+      {
+        "lower_exclusive": 17,
+        "upper_inclusive": 18,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 18,
+        "upper_inclusive": 19,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 19,
+        "upper_inclusive": 20,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 20,
+        "upper_inclusive": null,
+        "count": 0
+      }
+    ],
+    "leaf_size_histogram": [
+      {
+        "lower_exclusive": null,
+        "upper_inclusive": 1,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 1,
+        "upper_inclusive": 2,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 2,
+        "upper_inclusive": 4,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 4,
+        "upper_inclusive": 6,
+        "count": 131072
+      },
+      {
+        "lower_exclusive": 6,
+        "upper_inclusive": 8,
+        "count": 0
+      },
+      {
+        "lower_exclusive": 8,
+        "upper_inclusive": null,
+        "count": 0
+      }
+    ],
+    "leaf_size_mean": 5.561317443847656,
+    "histogram_note": "桶为非累积区间 (lower_exclusive, upper_inclusive]；upper_inclusive 为 null 表示上溢。"
+  },
+  "degenerate_boxes": {
+    "note": "体积为 0 的节点包围盒（薄面/平面几何）；体积重叠比在这些节点上无定义",
+    "zero_volume_nodes": 2590,
+    "zero_volume_leaves": 2189,
+    "zero_area_nodes": 0,
+    "root_extent_m": [
+      28.00000286102295,
+      16.003129959106445,
+      3.79899999499321
+    ]
+  },
+  "leaf_box": {
+    "surface_area_m2": {
+      "count": 131072,
+      "mean": 0.22731091546569412,
+      "p50": 0.002644173692374352,
+      "p95": 0.17824610264324292,
+      "p99": 2.1746176142235116,
+      "max": 1086.353499691543
+    },
+    "box_area_over_triangle_area": {
+      "count": 131072,
+      "mean": 75.21914423419486,
+      "p50": 13.05716770001512,
+      "p95": 200.33486009326342,
+      "p99": 836.2602647526973,
+      "max": 386491.80887979886
+    }
+  },
+  "sibling_overlap": {
+    "classification_note": "按各轴有符号交集长度判定；disjoint 的 any<0，touch 的 any==0，positive_overlap 的 all>0。",
+    "internal_nodes": 131071,
+    "sibling_boxes_disjoint": 2950,
+    "sibling_boxes_touch": 6138,
+    "sibling_boxes_positive_overlap": 121983,
+    "disjoint_fraction": 0.02250688558109727,
+    "intersection_area_note": "交集 AABB 面积 2*(ix*iy+iy*iz+iz*ix)，仅对非空交集计算；touch 时即接触面/棱面积。",
+    "area_overlap_ratio_intersect_min_child": {
+      "count": 128121,
+      "mean": 0.7365064793405895,
+      "p50": 0.8494522850738969,
+      "p95": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "area_overlap_ratio_excluded_min_child_zero_area": 0,
+    "volume_overlap_ratio_positive_overlap_min_child": {
+      "count": 121983,
+      "mean": 0.6741771899085837,
+      "p50": 0.789042229387514,
+      "p95": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "volume_overlap_ratio_excluded_min_child_zero_volume": 0,
+    "child_area_sum_over_parent_area": {
+      "count": 131071,
+      "mean": 1.1933228860161285,
+      "p50": 1.1078018772922158,
+      "p95": 1.8465742307673707,
+      "p99": 1.9704812004088437,
+      "max": 2.0
+    }
+  }
+}

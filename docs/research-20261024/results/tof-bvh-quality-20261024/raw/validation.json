@@ -1,0 +1,74 @@
+{
+  "corpus": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+  "counts": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-counts.json",
+  "rows": 50299,
+  "per_ray_pops_identity_violations": 0,
+  "checks": {
+    "rays": {
+      "corpus": 50299,
+      "aggregate": 50299,
+      "match": true
+    },
+    "found": {
+      "corpus": 49724,
+      "aggregate": 49724,
+      "match": true
+    },
+    "pops_total": {
+      "corpus": 13650280,
+      "aggregate": 13650280,
+      "match": true
+    },
+    "internal_pops": {
+      "corpus": 12413797,
+      "aggregate": 12413797,
+      "match": true
+    },
+    "leaf_pops": {
+      "corpus": 1201918,
+      "aggregate": 1201918,
+      "match": true
+    },
+    "pruned_pops": {
+      "corpus": 34565,
+      "aggregate": 34565,
+      "match": true
+    },
+    "tri_tests": {
+      "corpus": 6655957,
+      "aggregate": 6655957,
+      "match": true
+    },
+    "box_calls": {
+      "corpus": 24877893,
+      "aggregate": 24877893,
+      "match": true
+    },
+    "box_true": {
+      "corpus": 13650280,
+      "aggregate": 13650280,
+      "match": true
+    },
+    "leaf_entry_le_final": {
+      "corpus": 1044794,
+      "aggregate": 1044794,
+      "match": true
+    },
+    "leaf_entry_gt_final": {
+      "corpus": 157124,
+      "aggregate": 157124,
+      "match": true
+    },
+    "tri_front": {
+      "corpus": 5787870,
+      "aggregate": 5787870,
+      "match": true
+    },
+    "tri_behind": {
+      "corpus": 868087,
+      "aggregate": 868087,
+      "match": true
+    }
+  },
+  "all_match": true
+}

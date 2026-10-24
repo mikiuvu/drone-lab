@@ -1,0 +1,198 @@
+{
+  "stage": "tof-bvh-quality-20261024",
+  "date": "2026-10-24",
+  "repo_head": "eefbbc4896d3534c8a371590a1801d69bb1d97b4",
+  "scope": "中位数二分地形 BVH 的只读遍历质量诊断：固定窗口逐射线计数、树/包围盒静态统计与一致性校验；不改 production，不连板端，不做性能结论",
+  "verdict": "计数与静态重叠统计完整复核通过；兄弟盒 97.75% 非空相交，最终命中深度标尺下 13.07% 叶子/13.04% 三角形测试超过最终 best",
+  "inputs": {
+    "map": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "trajectory": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements": {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    "corpus": {
+      "path": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+      "bytes": 16296408,
+      "sha256": "bcc48a029a854a64fa96a9682fbe01ecf75efe31476118926e57059f124491da",
+      "note": "15 MB 逐射线语料只留在 build，不入库"
+    }
+  },
+  "probe": {
+    "kernel_reference": "simulation/companion/src/terrain.cpp",
+    "kernel_reference_sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "counting_copy": "results/tof-bvh-quality-20261024/sources/terrain_bvhprobe.cpp",
+    "counting_copy_sha256": "fd775ee1df3a52dfc70d11e59d0a610656e23b12fa9d0722efca7faeae12dde5",
+    "equivalence": "保留同一几何、平行阈值、中位数二分建树与遍历顺序，仅增加计数；固定输入下核聚合结果与指纹相同",
+    "kernel_aggregate": {
+      "note": "同一固定输入下计数副本回放与 production 回放一致",
+      "xy_rmse_m": 0.0369268057652118,
+      "tof_frames": 453,
+      "tof_fused_accepted": 271,
+      "tof_cells_valid": 7907,
+      "input_fingerprint_fnv1a64": "de64c59c27a8162a",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "reference": {
+        "path": "build/localization-realtime-host/new-baseline/result.json",
+        "bytes": 3231,
+        "sha256": "550f8460b27a294dda85f7408ae8f58ac925ccfc238e723c51404ebbd6bd8369"
+      },
+      "probe_result": "results/tof-bvh-quality-20261024/raw/bvh-replay.json"
+    },
+    "binary": {
+      "path": "build/tof-bvh-quality-20261024/wsl-build/bvh_replay",
+      "bytes": 557488,
+      "sha256": "f3d36d65ab7597c1c1b178ff8892af8056085985f652df77fcc11a2db68af97f"
+    },
+    "toolchain": "WSL Ubuntu-22.04 g++ 11.4.0, Release -O3 -DNDEBUG (Windows MinGW 缺运行库 DLL，未使用)"
+  },
+  "window": {
+    "start_s": 7.0,
+    "seconds": 10.0,
+    "eval_start_s": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "raycast_calls": 50299,
+    "found": 49724,
+    "tri_hits": 67345,
+    "best_updates": 67345
+  },
+  "counts": {
+    "box_calls": 24877893,
+    "box_true": 13650280,
+    "pops_total": 13650280,
+    "internal_pops": 12413797,
+    "leaf_pops": 1201918,
+    "pruned_pops": 34565,
+    "pruned_internal_pops": 31093,
+    "pruned_leaf_pops": 3472,
+    "tri_tests": 6655957,
+    "tri_test_outcomes": {
+      "det_parallel_reject": 1,
+      "barycentric_reject": 6507238,
+      "depth_before_origin_reject": 29,
+      "depth_behind_best_reject": 81344,
+      "hits": 67345
+    },
+    "final_hit_depth_caliber": {
+      "leaf_entry_le_final_best": 1044794,
+      "leaf_entry_gt_final_best": 157124,
+      "tri_tests_entry_le_final_best": 5787870,
+      "tri_tests_entry_gt_final_best": 868087,
+      "gt_final_best_before_first_hit_leaves": 125740,
+      "gt_final_best_after_first_hit_leaves": 31384,
+      "gt_final_best_before_first_hit_tri_tests": 694577,
+      "gt_final_best_after_first_hit_tri_tests": 173510,
+      "leaf_share": 0.130726,
+      "tri_test_share": 0.130420,
+      "note": "仅按本树已知最终命中深度分类，不表示其他加速结构的理论下界"
+    },
+    "failures": {
+      "root_miss": 0,
+      "node_visit_limit": 0,
+      "stack_limit": 0
+    },
+    "per_ray": {
+      "pops_total": {"mean": 271.382731, "p50": 253.0, "p95": 394.0, "p99": 557.0, "max": 967.0},
+      "internal_pops": {"mean": 246.800076, "p50": 229.0, "p95": 358.0, "p99": 500.0, "max": 840.0},
+      "leaf_pops": {"mean": 23.895465, "p50": 21.0, "p95": 41.0, "p99": 70.0, "max": 160.0},
+      "tri_tests": {"mean": 132.327820, "p50": 118.0, "p95": 228.0, "p99": 392.0, "max": 891.0},
+      "box_calls": {"mean": 494.600151, "p50": 459.0, "p95": 717.0, "p99": 1001.0, "max": 1681.0},
+      "box_true": {"mean": 271.382731, "p50": 253.0, "p95": 394.0, "p99": 557.0, "max": 967.0},
+      "pruned_pops": {"mean": 0.687191, "p50": 0.0, "p95": 3.0, "p99": 4.0, "max": 9.0},
+      "stack_max": {"mean": 9.132846, "p50": 9.0, "p95": 13.0, "p99": 14.0, "max": 16.0}
+    },
+    "histogram_note": "桶为非累积区间 (lower_exclusive, upper_inclusive]，最后一桶为溢出桶；le=128 表示 (64,128]"
+  },
+  "tree": {
+    "leaf_limit": 8,
+    "node_visit_limit": 4096,
+    "stack_slots": 64,
+    "internal_nodes": 131071,
+    "leaves": 131072,
+    "nodes": 262143,
+    "root_depth": 0,
+    "max_internal_depth": 16,
+    "max_leaf_depth": 17,
+    "leaf_depth_histogram": {"(16,17]": 131072},
+    "leaf_size_histogram": {"(4,6]": 131072},
+    "leaf_size_mean": 5.561317443847656,
+    "root_extent_m": [28.00000286102295, 16.003129959106445, 3.79899999499321],
+    "degenerate_boxes": {"zero_volume_nodes": 2590, "zero_volume_leaves": 2189, "zero_area_nodes": 0}
+  },
+  "sibling_overlap": {
+    "classification": "按各轴有符号交集长度：any(signed<0)=disjoint，any(signed==0)=touch，all(signed>0)=positive_overlap",
+    "internal_nodes": 131071,
+    "disjoint": 2950,
+    "touch": 6138,
+    "positive_overlap": 121983,
+    "nonempty_fraction": 0.977493,
+    "disjoint_fraction": 0.022507,
+    "positive_overlap_fraction": 0.930661,
+    "area_overlap_ratio_intersect_min_child": {"count": 128121, "mean": 0.736506, "p50": 0.849452, "p95": 1.0, "max": 1.0},
+    "volume_overlap_ratio_positive_overlap_min_child": {"count": 121983, "mean": 0.674177, "p50": 0.789042, "p95": 1.0, "max": 1.0},
+    "child_area_sum_over_parent_area": {"count": 131071, "mean": 1.193323, "p50": 1.107802, "p95": 1.846574, "max": 2.0},
+    "excluded_min_child_zero_area": 0,
+    "excluded_min_child_zero_volume": 0
+  },
+  "leaf_box": {
+    "surface_area_m2": {"count": 131072, "mean": 0.227311, "p50": 0.002644, "p95": 0.178246, "p99": 2.174618, "max": 1086.353500},
+    "box_area_over_triangle_area": {"count": 131072, "mean": 75.219144, "p50": 13.057168, "p95": 200.334860, "p99": 836.260265, "max": 386491.808880}
+  },
+  "memory": {
+    "compact_layout_bytes": {
+      "header": 40,
+      "triangles": 26241588,
+      "nodes": 8388576,
+      "thresholds": 5831464,
+      "total": 40461668
+    },
+    "in_memory_storage_bytes": 40461628,
+    "node_bytes": 32,
+    "node_layout": "6x float32 包围盒 + uint32 first + int32 second",
+    "replay_rss_kib": {"after_map_load": 43228, "steady": 51032, "peak": 52888, "note": "含进程基线与逐射线诊断记录开销，不是 production 内存指标"}
+  },
+  "validation": {
+    "corpus": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+    "counts": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-counts.json",
+    "rows": 50299,
+    "per_ray_pops_identity_violations": 0,
+    "checks_all_match": true,
+    "checked_fields": ["rays", "found", "pops_total", "internal_pops", "leaf_pops", "pruned_pops", "tri_tests", "box_calls", "box_true", "leaf_entry_le_final", "leaf_entry_gt_final", "tri_front", "tri_behind"],
+    "file": "results/tof-bvh-quality-20261024/raw/validation.json"
+  },
+  "analyzer_selftest": {
+    "script": "results/tof-bvh-quality-20261024/sources/analyze_tree.py",
+    "command": "python3 analyze_tree.py --selftest",
+    "result": "passed",
+    "cases": [
+      {"name": "x_separated_yz_overlap", "signed": [-1.0, 2.0, 2.0], "kind": "disjoint"},
+      {"name": "y_separated_xz_overlap", "signed": [2.0, -1.0, 2.0], "kind": "disjoint"},
+      {"name": "touch_face_x", "signed": [0.0, 2.0, 2.0], "kind": "touch"},
+      {"name": "positive_overlap", "signed": [1.0, 1.0, 1.0], "kind": "positive_overlap"}
+    ],
+    "note": "分离判定先看 any(signed<0)，不以 clamp 后的面积>0 反推相交"
+  },
+  "raw_kept_in_build": {
+    "note": "旧计数命名（necessary/wasted、node_pops、visits）与旧 bvh-tree.json 只留在 build，不作为最终结论",
+    "old_counts": "build/tof-bvh-quality-20261024/raw/bvh-counts.json",
+    "old_tree": "build/tof-bvh-quality-20261024/raw-corrected-20261024-214515/bvh-tree.json",
+    "tree_signed": "build/tof-bvh-quality-20261024/raw-corrected-20261024-214515/bvh-tree-signed-20261024-215129.json"
+  },
+  "limits": [
+    "计数构建用于工作量统计，不用于性能比较",
+    "遍历进入深度升序、较近子树后压先出；命中更新用 d > best 拒绝、d == best 不拒绝，等距时后测试到的三角形覆盖先测试到的，重排三角形或子树顺序会改变等距命中最终选中面与法向，不能假设逐位等价",
+    "静态重叠基于有符号交集长度，薄面/平面节点体积比为 0 分母，已单独计数排除"
+  ],
+  "next_step": "离线 binned SAH 构建器：保持三角形几何、平行阈值、求交 kernel 与叶子上限 8 不变，仅替换内部节点划分；先在 baseline 语料记录命中三角形编号/深度/交点/法向，再与新 map 同精度语料逐条对比 found/depth/point/normal 与失败计数，并明确等距 tie 语义"
+}
