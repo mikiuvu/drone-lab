@@ -31,6 +31,12 @@ python scripts/run_board_coexistence.py --localization-binary build/board-coexis
 # 1.8 结束后只读占用核对（--preflight-only 只做设备采样与进程检查）
 python scripts/run_npu_forward.py --preflight-only --output docs/research-20261024/results/npu-uint8-board-20261024/postflight
 # 观测：exit 0，进程列表无 npu_forward_runner / board_localization 残留
+# 1.9 归档汇总（两个脚本只用于生成本归档目录内的 compare-report.json 与 archive_manifest.json，
+#     重跑会覆盖归档产物，故不列入第 2 节的安全重跑段）
+python docs/research-20261024/results/npu-uint8-board-20261024/scripts/compare_board_outputs.py
+# 观测：exit 0，写 compare-report.json
+python docs/research-20261024/results/npu-uint8-board-20261024/scripts/make_manifest.py
+# 观测：exit 0，写 archive_manifest.json
 #
 # ── 2) 可直接重跑的安全版本（pwsh 7） ─────────────────────────────────────────
 $ErrorActionPreference = 'Stop'
@@ -76,9 +82,3 @@ if ($LASTEXITCODE -ne 0) { throw "coexistence uint8 failed: $LASTEXITCODE" }
 # 2.6 结束后只读占用核对
 & python (Join-Path $repo 'scripts\run_npu_forward.py') --preflight-only --output (Join-Path $build 'postflight')
 if ($LASTEXITCODE -ne 0) { throw "postflight probe failed: $LASTEXITCODE" }
-
-# 2.7 归档与比较（写到 build\repro-<时间戳> 之外时需改 --output；两个脚本默认写自身所在目录）
-& python (Join-Path $repo 'docs\research-20261024\results\npu-uint8-board-20261024\scripts\compare_board_outputs.py')
-if ($LASTEXITCODE -ne 0) { throw "compare failed: $LASTEXITCODE" }
-& python (Join-Path $repo 'docs\research-20261024\results\npu-uint8-board-20261024\scripts\make_manifest.py')
-if ($LASTEXITCODE -ne 0) { throw "manifest failed: $LASTEXITCODE" }

@@ -1,7 +1,7 @@
 {
   "root": "npu-uint8-board-20261024",
   "file_count": 120,
-  "total_bytes": 12007260,
+  "total_bytes": 12007243,
   "note": "archive_manifest.json 自身不在清单内",
   "files": [
     {
@@ -556,8 +556,8 @@
     },
     {
       "path": "logs/commands-and-results.txt",
-      "bytes": 9055,
-      "sha256": "425c38e86729acb94ea9dd54b2fd4ab6fbafab8d8abf9d20ad2b5343cc42c299"
+      "bytes": 9038,
+      "sha256": "778f18f3651af0a26cc6ba4924110df1dd3700337f2a263eecde950de108cf96"
     },
     {
       "path": "logs/native-test-build.log",
