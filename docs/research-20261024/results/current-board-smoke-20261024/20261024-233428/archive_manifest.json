@@ -1,0 +1,100 @@
+{
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": "solo-loc.json",
+      "bytes": 3626,
+      "sha256": "0b41785b78505a6668c2b8b2ed51f4071c711f896a94a3ae05c1c34da29f50a3"
+    },
+    {
+      "path": "solo-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "84f6b923c32d7f557f99dd8cd9f0a56168ee9aecf178be652d3d61c2daff739b"
+    },
+    {
+      "path": "solo-loc.stdout.txt",
+      "bytes": 3626,
+      "sha256": "0b41785b78505a6668c2b8b2ed51f4071c711f896a94a3ae05c1c34da29f50a3"
+    },
+    {
+      "path": "solo-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "solo-output.bin.json",
+      "bytes": 3117,
+      "sha256": "963cdc77d4b11e3cae1fcf4e6ad793f3d2b271469b80d331343ac1e54368c6a8"
+    },
+    {
+      "path": "solo-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "solo-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "88d51e6ffd10e352ea7e4b22062c4e008b77aec7c29231730d01a3aed8cfb8dd"
+    },
+    {
+      "path": "solo-npu.stdout.txt",
+      "bytes": 3671,
+      "sha256": "55f238ec4d0e1ce2a838088a61e911048d5dbbabaf99812615bdf8efbeaff9f8"
+    },
+    {
+      "path": "solo-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "co-loc.json",
+      "bytes": 3662,
+      "sha256": "fb861a7d8c65407d4edcef30581e09caee9121cd3e1131de57cc5761a2abe994"
+    },
+    {
+      "path": "co-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "8fa54785ec33e6f7984449619a5a8c3ae6ef3a8f712af649cf9c5e8008ab75f1"
+    },
+    {
+      "path": "co-loc.stdout.txt",
+      "bytes": 3662,
+      "sha256": "fb861a7d8c65407d4edcef30581e09caee9121cd3e1131de57cc5761a2abe994"
+    },
+    {
+      "path": "co-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "co-output.bin.json",
+      "bytes": 3128,
+      "sha256": "d0666f136b2c11f0685d07e31246389df42f1f63b5a0b49f72c8f701b14deaed"
+    },
+    {
+      "path": "co-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "co-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "5c86e78ac78ef67a25167860f4a0633f5c238acbe791f23d07a2bbd1138a7269"
+    },
+    {
+      "path": "co-npu.stdout.txt",
+      "bytes": 3680,
+      "sha256": "5bbcc67b736d0547f2074d1ebe9760c5c19cfaad4c22c2c797dccb3af6a5217d"
+    },
+    {
+      "path": "co-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 42131,
+      "sha256": "bd5984400040145772d6a7e937bbb6b1b4a1ca5263ed5bbd203e850f82c2fec7"
+    }
+  ]
+}
