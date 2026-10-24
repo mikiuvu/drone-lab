@@ -12,6 +12,7 @@
  *     [--start 7] [--seconds 24] [--eval-start 3] [--tof-hz 15] [--seed 2027]
  *     [--vehicles 1] [--paced 0]
  *     [--measurements <frames.jsonl>] [--emit-measurements <frames.jsonl>]
+ *     [--loop-events <events.jsonl>]
  *
  * --paced 0（默认）以最快速度回放，输出的是吞吐上限，不是定频实录；--paced 1 按 100 Hz 步长
  * 调度，并把「单 tick 计算是否超过预算」与「相对排程时刻是否迟到」分开统计。
@@ -20,7 +21,17 @@
  * 使板端不再承担传感器合成成本。两种模式都不改变帧的曝光时间、到达顺序与估计器输入，只把
  * 合成射线求交与噪声施加移出计时。估计器自身对地图的匹配射线不受影响，因此该模式只用于区分
  * 脚手架成本与估计器成本，不代表估计器本身被加速。
+ *
+ * --loop-events 给出路径时，在每次运行自己的事件文件里写两行 JSON（主循环起点与终点的
+ * event=begin/end 与 CLOCK_MONOTONIC 绝对纳秒），写完立即 flush，供外部编排做窗口包含判定；
+ * 不给路径则不创建文件、不做任何事件 IO。最终 JSON 的 loop 段始终带
+ * clockid/begin_ns/end_ns/elapsed_s。
  */
+
+// clock_gettime(CLOCK_MONOTONIC) 是 POSIX 接口；严格 -std=c++17 下需显式声明特性宏。
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 
 #include "companion/estimator.hpp"
 #include "companion/terrain.hpp"
@@ -30,11 +41,13 @@
 
 #include <algorithm>
 #include <array>
+#include <cerrno>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -100,6 +113,27 @@ long long CurrentRssKiB()
 double Since(const std::chrono::steady_clock::time_point &_begin)
 {
   return std::chrono::duration<double>(std::chrono::steady_clock::now() - _begin).count();
+}
+
+// 统一时间基准：CLOCK_MONOTONIC 的绝对纳秒。Linux 上 steady_clock 与它同源，这里仍显式取
+// 时钟 ID 并写进 JSON 与事件文件，便于跨进程窗口闭合和同板比对，不使用墙钟。
+constexpr const char *kClockId = "CLOCK_MONOTONIC";
+
+long long MonotonicNs()
+{
+  timespec now{};
+  if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
+    throw std::runtime_error(std::string("clock_gettime(CLOCK_MONOTONIC) failed: ") + std::strerror(errno));
+  return static_cast<long long>(now.tv_sec) * 1000000000ll + static_cast<long long>(now.tv_nsec);
+}
+
+// 事件文件每条一行 JSON，写完立即 flush 并检查；写失败直接抛错，不静默降级。
+void WriteLoopEvent(std::ofstream &_stream, const char *_event, long long _ns)
+{
+  _stream << json{{"event", _event}, {"clockid", kClockId}, {"ns", _ns}}.dump() << '\n';
+  _stream.flush();
+  if (!_stream.good())
+    throw std::runtime_error(std::string("failed to write loop event: ") + _event);
 }
 
 double ProcessCpuSeconds()
@@ -522,6 +556,7 @@ int main(int argc, char **argv)
     std::string output_path;
     std::string measurements_in;
     std::string measurements_out;
+    std::string loop_events_path;
     double start_s = 7.0;
     double seconds = 24.0;
     double evaluation_start_s = 3.0;
@@ -548,6 +583,8 @@ int main(int argc, char **argv)
         measurements_in = value();
       else if (key == "--emit-measurements")
         measurements_out = value();
+      else if (key == "--loop-events")
+        loop_events_path = value();
       else if (key == "--start")
         start_s = std::stod(value());
       else if (key == "--seconds")
@@ -578,7 +615,8 @@ int main(int argc, char **argv)
       throw std::runtime_error(
           "usage: board_localization_replay --map PATH --trajectory PATH --output PATH "
           "[--start 7] [--seconds 24] [--eval-start 3] [--tof-hz 15] [--seed 2027] "
-          "[--vehicles 1] [--paced 0] [--measurements PATH] [--emit-measurements PATH]");
+          "[--vehicles 1] [--paced 0] [--measurements PATH] [--emit-measurements PATH] "
+          "[--loop-events PATH]");
     if (!std::isfinite(start_s))
       throw std::runtime_error("--start must be finite");
     if (!measurements_in.empty() && !measurements_out.empty())
@@ -722,8 +760,20 @@ int main(int argc, char **argv)
     if (paced)
       schedule_lag_s.reserve(steps + 1);
 
+    // 事件文件默认不创建：只在显式给出 --loop-events 时打开并写入起点/终点两条记录。
+    std::ofstream loop_events;
+    if (!loop_events_path.empty())
+    {
+      loop_events.open(loop_events_path);
+      if (!loop_events)
+        throw std::runtime_error("cannot open loop events: " + loop_events_path);
+    }
+
     const double cpu_before = ProcessCpuSeconds();
     const auto run_begin = std::chrono::steady_clock::now();
+    const long long loop_begin_ns = MonotonicNs();
+    if (loop_events.is_open())
+      WriteLoopEvent(loop_events, "begin", loop_begin_ns);
     for (int tick = 0; tick <= steps; ++tick)
     {
       const auto scheduled =
@@ -886,7 +936,10 @@ int main(int argc, char **argv)
         structural[vehicle] += estimate.xy_structural_valid ? 1 : 0;
       }
     }
-    const double wall_s = Since(run_begin);
+    const long long loop_end_ns = MonotonicNs();
+    const double wall_s = static_cast<double>(loop_end_ns - loop_begin_ns) * 1e-9;
+    if (loop_events.is_open())
+      WriteLoopEvent(loop_events, "end", loop_end_ns);
     const double cpu_after = ProcessCpuSeconds();
     if (measurements_file.is_open())
       measurements_file.close();
@@ -989,6 +1042,10 @@ int main(int argc, char **argv)
                       {"tof_hz", tof_hz},
                       {"vehicles", vehicles},
                       {"seed", seed},
+                      {"clockid", kClockId},
+                      {"begin_ns", loop_begin_ns},
+                      {"end_ns", loop_end_ns},
+                      {"elapsed_s", wall_s},
                       {"wall_s", wall_s},
                       {"ticks_per_second", (steps + 1) / wall_s},
                       {"deadline_misses", schedule_deadline_misses},

@@ -12,20 +12,32 @@
  *   npu_forward_runner --model <cvimodel> (--image-rgb <bin> --image-width W --image-height H | --input-f32 <bin>)
  *                      [--iters N] [--warmup W] [--dump-output <bin>] [--report <json>]
  *                      [--my-color 0|1|2] [--score-threshold F] [--nms-threshold F]
- *                      [--input-write auto|staged|direct]
+ *                      [--input-write auto|staged|direct] [--loop-events <events.jsonl>]
  *
  * 输入写出方式由模型输入张量格式与 --input-write 共同决定：f32 张量默认 staged（先生成 float
  * 缓冲再拷贝），bf16 张量默认 direct（预处理直接写进张量）；direct 也可显式用于 f32 作为
  * 去除拷贝的对照路径。两种格式都按同一截断规则生成 bf16。
+ *
+ * --loop-events 给出路径时，在每次运行自己的事件文件里写两行 JSON（稳态测量循环起点与终点的
+ * event=begin/end 与 CLOCK_MONOTONIC 绝对纳秒），写完立即 flush；不给路径则不创建文件、不做
+ * 事件 IO。报告 end_to_end 段始终带 clockid/begin_ns/end_ns/elapsed_s，供外部编排判定窗口
+ * 包含关系；Hz 始终由 loop_wall_s 定义，elapsed_s 是同一窗口的显式 CLOCK_MONOTONIC 读数。
  */
 
+// clock_gettime(CLOCK_MONOTONIC) 是 POSIX 接口；严格 -std=c++17 下需显式声明特性宏。
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include <algorithm>
+#include <cerrno>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <dlfcn.h>
 #include <fstream>
 #include <numeric>
@@ -133,6 +145,28 @@ double CpuSeconds(const struct rusage &usage) {
          static_cast<double>(usage.ru_stime.tv_sec) + static_cast<double>(usage.ru_stime.tv_usec) / 1e6;
 }
 
+// 统一时间基准：CLOCK_MONOTONIC 的绝对纳秒。Linux 上 steady_clock 与它同源，这里仍显式取
+// 时钟 ID 并写进报告与事件文件，便于跨进程窗口闭合和同板比对，不使用墙钟。
+constexpr const char *kClockId = "CLOCK_MONOTONIC";
+
+long long MonotonicNs() {
+  timespec now{};
+  if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
+    Fail(std::string("clock_gettime(CLOCK_MONOTONIC) failed: ") + std::strerror(errno));
+  }
+  return static_cast<long long>(now.tv_sec) * 1000000000ll + static_cast<long long>(now.tv_nsec);
+}
+
+// 事件文件每条一行 JSON，写完立即 flush 并检查；写失败直接退出，不静默降级。
+void WriteLoopEvent(std::ofstream &_stream, const char *_event, long long _ns) {
+  _stream << "{\"event\": \"" << _event << "\", \"clockid\": \"" << kClockId << "\", \"ns\": "
+          << _ns << "}\n";
+  _stream.flush();
+  if (!_stream) {
+    Fail(std::string("failed to write loop event: ") + _event);
+  }
+}
+
 // bf16 为 fp32 高 16 位；取高位即截断，与基线 cvimodel 输入 cast 的实测行为一致。
 // 不能用 round-to-nearest-even：本模型输入域（k/255）下两者对 254/256 个取值不同。
 uint16_t FloatToBf16Truncate(float value) {
@@ -206,6 +240,7 @@ struct Options {
   std::string input_f32;
   std::string dump_output;
   std::string report;
+  std::string loop_events;
   std::string input_write = "auto";
   int image_width = 0;
   int image_height = 0;
@@ -235,6 +270,8 @@ Options ParseOptions(int argc, char **argv) {
       options.dump_output = argv[++index];
     } else if (flag == "--report" && has_value) {
       options.report = argv[++index];
+    } else if (flag == "--loop-events" && has_value) {
+      options.loop_events = argv[++index];
     } else if (flag == "--iters" && has_value) {
       options.iterations = std::stoi(argv[++index]);
     } else if (flag == "--warmup" && has_value) {
@@ -565,6 +602,13 @@ int main(int argc, char **argv) {
     run_iteration(false);
   }
 
+  // 事件文件默认不创建：只在显式给出 --loop-events 时打开并写入起点/终点两条记录。
+  std::ofstream loop_events;
+  if (!options.loop_events.empty()) {
+    loop_events.open(options.loop_events);
+    if (!loop_events) { Fail("cannot open loop events: " + options.loop_events); }
+  }
+
   // 稳态测量窗口：进程 CPU、整机 busy、温度、loadavg 与 ION 高水位在窗口前后各采一次。
   struct rusage usage_before {};
   struct rusage usage_after {};
@@ -577,10 +621,14 @@ int main(int argc, char **argv) {
   const std::size_t ion_before = ReadSizeFromFile("/sys/kernel/debug/ion/carveout/alloc_bytes_wm");
 
   const auto loop_begin = SteadyClock::now();
+  const long long loop_begin_ns = MonotonicNs();
+  if (loop_events.is_open()) { WriteLoopEvent(loop_events, "begin", loop_begin_ns); }
   for (int iteration = 0; iteration < options.iterations; ++iteration) {
     run_iteration(true);
   }
+  const long long loop_end_ns = MonotonicNs();
   const auto loop_end = SteadyClock::now();
+  if (loop_events.is_open()) { WriteLoopEvent(loop_events, "end", loop_end_ns); }
 
   getrusage(RUSAGE_SELF, &usage_after);
   unsigned long long machine_busy_after = 0;
@@ -591,6 +639,7 @@ int main(int argc, char **argv) {
   const std::size_t ion_after = ReadSizeFromFile("/sys/kernel/debug/ion/carveout/alloc_bytes_wm");
 
   const double loop_wall_s = std::chrono::duration<double>(loop_end - loop_begin).count();
+  const double loop_elapsed_s = static_cast<double>(loop_end_ns - loop_begin_ns) * 1e-9;
   const double process_cpu_s = CpuSeconds(usage_after) - CpuSeconds(usage_before);
   const unsigned long long machine_busy_delta = machine_busy_after - machine_busy_before;
   const unsigned long long machine_total_delta = machine_total_after - machine_total_before;
@@ -703,6 +752,9 @@ int main(int argc, char **argv) {
          << ", \"loop_wall_s\": " << FormatDouble(loop_wall_s)
          << ", \"hz\": " << FormatDouble(loop_wall_s <= 0.0 ? 0.0 : options.iterations / loop_wall_s)
          << ", \"mean_frame_ms\": " << FormatDouble(end_to_end_mean_frame_ms)
+         << ", \"clockid\": \"" << kClockId << "\", \"begin_ns\": " << loop_begin_ns
+         << ", \"end_ns\": " << loop_end_ns
+         << ", \"elapsed_s\": " << FormatDouble(loop_elapsed_s)
          << "},\n";
   report << "  \"process_cpu\": {\"user_s\": " << FormatDouble(usage_after.ru_utime.tv_sec + usage_after.ru_utime.tv_usec / 1e6 -
                                                                (usage_before.ru_utime.tv_sec + usage_before.ru_utime.tv_usec / 1e6))
