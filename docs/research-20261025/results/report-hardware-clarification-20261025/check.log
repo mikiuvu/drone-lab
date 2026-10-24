@@ -1,0 +1,13 @@
+A 场景：3 个配置，9 个占位体
+B 板端：nano-20261023-133926，7 组测量，配置 camera5、camera15、camera30、sustained15、allbranches15、uwbfallback15、rmuc2027_15
+C 定位：1 个文件（来源 tracked），216 条记录
+字段映射：{"rmse_xy_m": "xy_rmse_m", "p50_xy_m": "xy_p50_m", "p95_xy_m": "xy_p95_m", "max_xy_m": "max_xy_error_m", "xy_valid_fraction": "xy_valid_fraction", "structural_valid_fraction": "xy_structural_fraction", "false_valid_fraction": "false_valid_fraction", "uwb_accept_rate": "uwb_accept_fraction", "input_fingerprint": "input_checksum"}
+板端完整图定位：board-localization-20261024（来源 tracked），2 组运行，配置 board-transit-v1、board-transit-v1-paced
+板端定位 A/B：localization-ab-20261024（来源 tracked），4 组配置；定频 synth-paced 12.50→11.60 s、file-paced 10.22→10.15 s；同模式指纹一致 True；跨模式输入指纹不同 True
+NPU 视觉推理：npu-20261024（来源 tracked），BF16 验证帧 6，INT8 验证帧 6，BF16 有检测帧 6，INT8 有检测帧 0
+NPU 输入路径优化：批次 20261024-160555（来源 tracked），基线 6.57 Hz、候选 7.90 Hz，逐帧检测数相同 True，输出逐位一致 True，同 runner 控制 f32-direct
+NPU uint8 原始输入：solo 4 组、并发 2 组，输出逐位一致 True
+离线 SAH：baseline 定位 91.84 Hz、SAH 定位 100.00 Hz，清单 2 份，10 ms 达标 False
+NPU 优化证据：25134 B，LF 归一化 SHA-256 与交付基线一致
+NPU 优化说明：9891 B，LF 归一化 SHA-256 与交付基线一致
+数据齐备

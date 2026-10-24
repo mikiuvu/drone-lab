@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-25",
+  "created_utc": "2026-10-24T17:30:45.167939+00:00",
+  "artifacts": [
+    {
+      "path": "scripts/build_research_20261023_report.py",
+      "bytes": 241729,
+      "sha256": "536122f57ee1c4f9eb71d1bb871554b6587b13296d2e2aa884f54cc2a68f218f"
+    },
+    {
+      "path": "docs/research-20261023/report.md",
+      "bytes": 72440,
+      "sha256": "8a8dabf891e9b8f49b13ad0822ef72eb32e7653544b60fe19df00768ca947526"
+    },
+    {
+      "path": "docs/research-20261023/report.pdf",
+      "bytes": 1219735,
+      "sha256": "ea8b66afad0848ab0eba2c69f19dff3e4e9256879b84529f43108567eec01ffc"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/research-20261025/results/camera-pnp-20261025/hardware_configuration.json",
+      "bytes": 236,
+      "sha256": "6dcd75e05652cc411a8ad67a998c94922fee8897e76760a9625179ec1b57ca32"
+    },
+    {
+      "path": "docs/research-20261025/camera-pnp-readiness.md",
+      "bytes": 9198,
+      "sha256": "fb7387381291f08c90311fc379d0ae17572a1c4f59092039da6c350b5786e831"
+    }
+  ],
+  "validation": {
+    "commands": [
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py check",
+        "exit_code": 0,
+        "log": "work/report-hardware-clarification-20261025/check.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py markdown",
+        "exit_code": 0,
+        "log": "work/report-hardware-clarification-20261025/markdown-final.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py pdf",
+        "exit_code": 0,
+        "log": "work/report-hardware-clarification-20261025/pdf-final.log"
+      },
+      {
+        "command": "pdftoppm -r 110 -png docs/research-20261023/report.pdf work/report-hardware-clarification-20261025/render-final/page",
+        "exit_code": 0,
+        "log": "work/report-hardware-clarification-20261025/render-final.log"
+      },
+      {
+        "command": "git diff --check -- scripts/build_research_20261023_report.py docs/research-20261023/report.md",
+        "exit_code": 0
+      }
+    ],
+    "page_count": 24,
+    "key_pages": [
+      1,
+      2,
+      8
+    ],
+    "outside_media_box": [],
+    "original_table_rows_preserved": true,
+    "rendered_pages": 24,
+    "visual_review": "All 24 pages reviewed; final wording on page 2 reviewed. No clipping, overlapping text, missing Chinese glyphs or orphaned table captions observed.",
+    "key_page_pngs": [
+      "D:\\Robomaster code\\drone\\work\\report-hardware-clarification-20261025\\render-final\\page-01.png",
+      "D:\\Robomaster code\\drone\\work\\report-hardware-clarification-20261025\\render-final\\page-02.png",
+      "D:\\Robomaster code\\drone\\work\\report-hardware-clarification-20261025\\render-final\\page-08.png",
+      "D:\\Robomaster code\\drone\\work\\report-hardware-clarification-20261025\\render-final\\page-21.png",
+      "D:\\Robomaster code\\drone\\work\\report-hardware-clarification-20261025\\render-final\\page-22.png"
+    ]
+  }
+}

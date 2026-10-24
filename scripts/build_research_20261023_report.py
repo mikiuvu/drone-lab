@@ -1969,6 +1969,8 @@ def collect(root: Path) -> ReportData:
         *npu.sources,
         *npu_optimization.sources,
         *paths,
+        root / "docs/research-20261025/results/camera-pnp-20261025/hardware_configuration.json",
+        root / "docs/research-20261025/camera-pnp-readiness.md",
         root / NPU_UINT8_EVIDENCE,
         root / SAH_EVIDENCE,
         root / "docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json",
@@ -3496,6 +3498,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(h2("2.2 回放与闭环的差别"))
     blocks.append(
         paragraph(
+            "当前开发板未连接相机与 ToF（硬件配置记录：2026-10-25）；"
+            "板端性能测量使用固定图像和仿真量测回放。"
             "实验输入是历史仿真运行记录的轨迹与按模型生成的测量，估计器在固定时间步上回放。"
             "回放不等同真实传感器采集与飞控闭环：相机曝光与取帧、ToF 硬件时序、传感器总线、"
             "MAVLink 传输、飞控执行与碰撞物理都不在数据链路内。"
@@ -3843,7 +3847,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(h1("6 板端 NPU 视觉推理（2026-10-24）"))
     blocks.append(
         paragraph(
-            "本节为 2026-10-24 的独立测量：装甲 2D 检测模型已迁移到板端 TPU。"
+            "本节为 2026-10-24 的独立测量：装甲 2D 检测模型已在板端 TPU 的独立 runner 中运行。"
+            "主任务 VisionWorker 仍走 CPU 检测路径，NPU 尚未集成到该主路径。"
             f"结论：BF16 模型 200 帧端到端实测 "
             f"{fmt(NpuEvidence.end_to_end_hz(data.npu.bf16), 2)} Hz、进程 CPU "
             f"{fmt(NpuEvidence.process_cpu(data.npu.bf16), 2)}%（不含 PnP、相机与定位），"
@@ -4703,6 +4708,8 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
     flow = [_fixed_metrics(localization, scenario, "tof_flow_imu_height") for scenario in scenarios]
 
     first = [
+        "截至 2026-10-25，当前开发板未连接相机与 ToF；板端性能由固定图像和仿真量测回放测得，"
+        "CPU 与耗时为真板实测，定位误差来自仿真输入。",
         f"本报告汇总 {len(localization.records)} 条定位运行记录（{window_text}）、"
         f"10/23 板端负载的 {len(data.board.completed())} 组完成校验测量"
         + (f"与 {len(data.board.incomplete())} 组未完成配置。" if data.board.incomplete() else "。"),
