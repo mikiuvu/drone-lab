@@ -1,0 +1,38 @@
+{
+  "map": {"triangles": 728933, "nodes": 262143, "leaves": 131072, "leaf_limit": 8, "node_visit_limit": 4096, "stack_slots": 64},
+  "tree_depth": {"root_depth": 0, "max_internal_depth": 16, "max_leaf_depth": 17},
+  "totals": {
+    "raycast_calls": 50299, "found": 49724, "tri_hits": 67345, "best_updates": 67345,
+    "box_calls": 24877893, "box_true": 13650280, "pops_total": 13650280,
+    "internal_pops": 12413797, "leaf_pops": 1201918, "pruned_pops": 34565,
+    "pruned_internal_pops": 31093, "pruned_leaf_pops": 3472,
+    "tri_tests": 6655957
+  },
+  "tri_test_outcomes": {
+    "det_parallel_reject": 1, "barycentric_reject": 6507238,
+    "depth_before_origin_reject": 29, "depth_behind_best_reject": 81344, "hits": 67345
+  },
+  "final_hit_depth_caliber": {
+    "leaf_entry_le_final_best": 1044794, "leaf_entry_gt_final_best": 157124,
+    "tri_tests_entry_le_final_best": 5787870, "tri_tests_entry_gt_final_best": 868087,
+    "gt_final_best_before_first_hit_leaves": 125740, "gt_final_best_after_first_hit_leaves": 31384,
+    "gt_final_best_before_first_hit_tri_tests": 694577, "gt_final_best_after_first_hit_tri_tests": 173510
+  },
+  "failures": {"root_miss": 0, "node_visit_limit": 0, "stack_limit": 0},
+  "per_ray": {
+    "pops_total": {"mean": 271.382731, "p50": 253.0, "p95": 394.0, "p99": 557.0, "max": 967.0},
+    "internal_pops": {"mean": 246.800076, "p50": 229.0, "p95": 358.0, "p99": 500.0, "max": 840.0},
+    "leaf_pops": {"mean": 23.895465, "p50": 21.0, "p95": 41.0, "p99": 70.0, "max": 160.0},
+    "tri_tests": {"mean": 132.327820, "p50": 118.0, "p95": 228.0, "p99": 392.0, "max": 891.0},
+    "box_calls": {"mean": 494.600151, "p50": 459.0, "p95": 717.0, "p99": 1001.0, "max": 1681.0},
+    "box_true": {"mean": 271.382731, "p50": 253.0, "p95": 394.0, "p99": 557.0, "max": 967.0},
+    "pruned_pops": {"mean": 0.687191, "p50": 0.0, "p95": 3.0, "p99": 4.0, "max": 9.0},
+    "stack_max": {"mean": 9.132846, "p50": 9.0, "p95": 13.0, "p99": 14.0, "max": 16.0},
+    "max_leaf_depth": {"mean": 17.000000, "p50": 17.0, "p95": 17.0, "p99": 17.0, "max": 17.0}
+  },
+  "histograms": {
+    "pops_total": [{"le": 0, "count": 0}, {"le": 1, "count": 0}, {"le": 2, "count": 0}, {"le": 4, "count": 0}, {"le": 8, "count": 0}, {"le": 16, "count": 0}, {"le": 32, "count": 0}, {"le": 64, "count": 0}, {"le": 128, "count": 39}, {"le": 256, "count": 26205}, {"le": 512, "count": 23253}, {"le": 1024, "count": 802}, {"le": 2048, "count": 0}, {"le": 4096, "count": 0}, {"gt": 4096, "count": 0}],
+    "leaf_pops": [{"le": 0, "count": 0}, {"le": 1, "count": 0}, {"le": 2, "count": 10}, {"le": 4, "count": 7}, {"le": 8, "count": 384}, {"le": 16, "count": 10859}, {"le": 32, "count": 32233}, {"le": 64, "count": 6158}, {"le": 128, "count": 605}, {"le": 256, "count": 43}, {"le": 512, "count": 0}, {"le": 1024, "count": 0}, {"le": 2048, "count": 0}, {"le": 4096, "count": 0}, {"gt": 4096, "count": 0}],
+    "tri_tests": [{"le": 0, "count": 0}, {"le": 1, "count": 0}, {"le": 2, "count": 0}, {"le": 4, "count": 0}, {"le": 8, "count": 0}, {"le": 16, "count": 10}, {"le": 32, "count": 67}, {"le": 64, "count": 1570}, {"le": 128, "count": 27191}, {"le": 256, "count": 19913}, {"le": 512, "count": 1358}, {"le": 1024, "count": 190}, {"le": 2048, "count": 0}, {"le": 4096, "count": 0}, {"gt": 4096, "count": 0}]
+  }
+}

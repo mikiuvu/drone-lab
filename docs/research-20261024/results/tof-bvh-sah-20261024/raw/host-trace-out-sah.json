@@ -1,0 +1,139 @@
+{
+  "generator": "simulation/research/board_localization_replay.cpp",
+  "input_model": {
+    "fusion": "ToF + IMU + 高度辅助，无光流、无 UWB",
+    "height_source": "SIM_HEIGHT_ASSIST",
+    "imu_bias": {
+      "accel_bias_mps2": 0.008,
+      "yaw_bias_rad": 0.01
+    },
+    "noise_draw_order": "named_yaw_accel_x_accel_y_height",
+    "profile": "nominal"
+  },
+  "loop": {
+    "begin_ns": 57177015134,
+    "clockid": "CLOCK_MONOTONIC",
+    "compute_over_budget_ticks": 0,
+    "deadline_misses": 71,
+    "elapsed_s": 10.001189101000001,
+    "end_ns": 67178204235,
+    "estimator_s": 0.04777016400000007,
+    "estimator_ticks_per_second": 20954.502061160987,
+    "paced": true,
+    "seed": 2027,
+    "sensor_generation_hz": 118391.41351245894,
+    "sensor_generation_s": 0.003826291,
+    "step_s": 0.01,
+    "ticks_per_second": 100.08809851419686,
+    "tof_hz": 15.0,
+    "vehicles": 1,
+    "wall_s": 10.001189101000001
+  },
+  "map": {
+    "load_s": 0.211988536,
+    "path": "/mnt/d/Robomaster code/drone/build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+    "storage_bytes": 40881852,
+    "triangles": 728933
+  },
+  "max_xy_error_m": 0.13725545609129491,
+  "measurement": {
+    "carries": "tof_only",
+    "frames": 453,
+    "input_fingerprint_fnv1a64": "de64c59c27a8162a",
+    "kind": "file",
+    "path": "/mnt/d/Robomaster code/drone/build/localization-realtime-host/recompute/frames.jsonl",
+    "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+  },
+  "memory": {
+    "peak_rss_after_map_load_kib": 43680,
+    "peak_rss_kib": 45000,
+    "rss_after_map_load_kib": 43680,
+    "steady_rss_kib": 45000
+  },
+  "samples": 1001,
+  "schema": 2,
+  "timing": {
+    "budget_ms": 10.0,
+    "cpu_fraction_of_wall": 0.011489333802168647,
+    "cpu_user_plus_sys_s": 0.11490699999999998,
+    "estimator_ms": {
+      "max": 0.7521720000000001,
+      "mean": 0.04772244155844153,
+      "p50": 0.002137,
+      "p95": 0.34696200000000005,
+      "p99": 0.48524
+    },
+    "final_schedule_lag_ms": 0.451788,
+    "over_budget_fraction": 0.0,
+    "over_budget_ticks": 0,
+    "schedule_deadline_misses": 71,
+    "schedule_lag_ms": {
+      "max": 112.456818,
+      "mean": 3.0660150379620386,
+      "p50": 0.133697,
+      "p95": 16.531832,
+      "p99": 71.7785
+    },
+    "sensor_synthesis_ms": {
+      "max": 0.060681,
+      "mean": 0.00382246853146853,
+      "p50": 0.003145,
+      "p95": 0.008926,
+      "p99": 0.011614
+    },
+    "tick_compute_ms": {
+      "max": 0.763487,
+      "mean": 0.052680062937062934,
+      "p50": 0.006640999999999999,
+      "p95": 0.356543,
+      "p99": 0.494697
+    },
+    "tof_fuse_ms": {
+      "max": 0.723756,
+      "mean": 0.044929583416583416,
+      "p50": 0.0,
+      "p95": 0.34083299999999994,
+      "p99": 0.48161600000000004
+    }
+  },
+  "tof": {
+    "cells": 28992,
+    "cells_valid": 7907,
+    "consumer_order": "predict_then_due_exposures",
+    "frames": 453,
+    "fused_accepted": 271,
+    "order_violations": 0
+  },
+  "trajectory": {
+    "differencing_margin_s": 0.05,
+    "path": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+    "span_max_s": 104.002,
+    "span_min_s": 0.020999999999999998,
+    "vehicles": [
+      {
+        "samples": 3332,
+        "span_max_s": 104.002,
+        "span_min_s": 0.020999999999999998,
+        "vehicle": 0
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "max_xy_error_m": 0.13725545609129491,
+      "samples": 1001,
+      "vehicle": 0,
+      "xy_rmse_m": 0.03692680576521179,
+      "xy_structural_fraction": 1.0,
+      "xy_valid_fraction": 1.0
+    }
+  ],
+  "window": {
+    "evaluation_start_s": 3.0,
+    "seconds": 10.0,
+    "start_s": 7.0,
+    "steps": 1001
+  },
+  "xy_rmse_m": 0.03692680576521179,
+  "xy_valid_fraction": 1.0
+}

@@ -1,0 +1,302 @@
+{
+  "dir": "docs/research-20261024/results/tof-bvh-sah-20261024",
+  "note": "所有归档文件的字节数与 SHA-256；不含本清单自身。",
+  "file_count": 59,
+  "files": [
+    {
+      "path": "raw/board-co-base-manifest.json",
+      "bytes": 42665,
+      "sha256": "e305238a4c48c562a9df34849d83ef7dd8994935f81b896e5f7c640fe765fac0"
+    },
+    {
+      "path": "raw/board-co-base/co-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "401ffc9553298cb92007e539c601d953d06304967fd9230ea37295ff52c41492"
+    },
+    {
+      "path": "raw/board-co-base/co-loc.json",
+      "bytes": 3692,
+      "sha256": "10bbf6ce41a162b7ff71107d2530d5753264a56591e584ac3970dfc0f45ba2aa"
+    },
+    {
+      "path": "raw/board-co-base/co-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-base/co-loc.stdout.txt",
+      "bytes": 3692,
+      "sha256": "10bbf6ce41a162b7ff71107d2530d5753264a56591e584ac3970dfc0f45ba2aa"
+    },
+    {
+      "path": "raw/board-co-base/co-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "9ad89c1919e95e01b2a14ba69274aac5f631e2a251c2289d7de18d72c7e28192"
+    },
+    {
+      "path": "raw/board-co-base/co-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-base/co-npu.stdout.txt",
+      "bytes": 3683,
+      "sha256": "e942fe53aaa25a81f8990b54e1ed8e8365c4d2a6e96d775ae2b8008f83792cec"
+    },
+    {
+      "path": "raw/board-co-base/co-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "raw/board-co-base/co-output.bin.json",
+      "bytes": 3131,
+      "sha256": "c5351a609c2183568236cb383a1eff18bc96fce548ea5590725855ac995bf3e0"
+    },
+    {
+      "path": "raw/board-co-base/manifest.json",
+      "bytes": 42665,
+      "sha256": "e305238a4c48c562a9df34849d83ef7dd8994935f81b896e5f7c640fe765fac0"
+    },
+    {
+      "path": "raw/board-co-base/solo-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "8054633cea88a0c334910a82c5bd5ca049c784249b5245cc5a425e5eb3b72614"
+    },
+    {
+      "path": "raw/board-co-base/solo-loc.json",
+      "bytes": 3626,
+      "sha256": "28022b5d4f8937e84900ed351aa07cbbf4a8e289790b722fed5a1d389e1c2385"
+    },
+    {
+      "path": "raw/board-co-base/solo-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-base/solo-loc.stdout.txt",
+      "bytes": 3626,
+      "sha256": "28022b5d4f8937e84900ed351aa07cbbf4a8e289790b722fed5a1d389e1c2385"
+    },
+    {
+      "path": "raw/board-co-base/solo-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "b5fa8511d8209b27d8b5c4669bdfa1221c27fefdfbb8362c7529ad81cb47f336"
+    },
+    {
+      "path": "raw/board-co-base/solo-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-base/solo-npu.stdout.txt",
+      "bytes": 3675,
+      "sha256": "e168d9661268402c73011ea45f299088f89b2af3f4c9d2723ecace21c32cbe87"
+    },
+    {
+      "path": "raw/board-co-base/solo-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "raw/board-co-base/solo-output.bin.json",
+      "bytes": 3121,
+      "sha256": "3070ac19086ca50d32c2aa003b26ef0e58ada92fa771f8f2a22af10fe491fc62"
+    },
+    {
+      "path": "raw/board-co-cand-manifest.json",
+      "bytes": 42847,
+      "sha256": "13bf7bbf6df97d3f644992f14a8faeb5e3dd981da0793ac999c475db9729ffc4"
+    },
+    {
+      "path": "raw/board-co-cand/co-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "6b8e30e6c032f1e2221a68293849725b55a3f708be352ab548f13597e2e30d2b"
+    },
+    {
+      "path": "raw/board-co-cand/co-loc.json",
+      "bytes": 3696,
+      "sha256": "32e33f3f681f6cd873a93e925569a56c879b0d3eb347780e687b2e2f6de4acb0"
+    },
+    {
+      "path": "raw/board-co-cand/co-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-cand/co-loc.stdout.txt",
+      "bytes": 3696,
+      "sha256": "32e33f3f681f6cd873a93e925569a56c879b0d3eb347780e687b2e2f6de4acb0"
+    },
+    {
+      "path": "raw/board-co-cand/co-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "7993bbec8cc37b744b5031f99252bde7cdf8856d04845f02b328d095eff6970a"
+    },
+    {
+      "path": "raw/board-co-cand/co-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-cand/co-npu.stdout.txt",
+      "bytes": 3678,
+      "sha256": "ff1434a8b7f86292a2f942bb43537db40718f13a3bb18fef48334ab169b76c03"
+    },
+    {
+      "path": "raw/board-co-cand/co-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "raw/board-co-cand/co-output.bin.json",
+      "bytes": 3126,
+      "sha256": "761139ea62afa413d9dd5a6ab679277a3d17af52c17b2bc8242e98266912c51d"
+    },
+    {
+      "path": "raw/board-co-cand/manifest.json",
+      "bytes": 42847,
+      "sha256": "13bf7bbf6df97d3f644992f14a8faeb5e3dd981da0793ac999c475db9729ffc4"
+    },
+    {
+      "path": "raw/board-co-cand/solo-loc-events.jsonl",
+      "bytes": 132,
+      "sha256": "84114a9855b071aa2bea0e267041f5f9cffea1e22a62c40a536cb128e957fde8"
+    },
+    {
+      "path": "raw/board-co-cand/solo-loc.json",
+      "bytes": 3686,
+      "sha256": "0c522af4f162fd5d7f0583085f4fceefa43a49a622a3d79254a746e6f4cc508a"
+    },
+    {
+      "path": "raw/board-co-cand/solo-loc.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-cand/solo-loc.stdout.txt",
+      "bytes": 3686,
+      "sha256": "0c522af4f162fd5d7f0583085f4fceefa43a49a622a3d79254a746e6f4cc508a"
+    },
+    {
+      "path": "raw/board-co-cand/solo-npu-events.jsonl",
+      "bytes": 142,
+      "sha256": "c86fd3ad995305c5791833311e37c53936e7fc53f815dcca9ebdfd3b73f9bdc6"
+    },
+    {
+      "path": "raw/board-co-cand/solo-npu.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "raw/board-co-cand/solo-npu.stdout.txt",
+      "bytes": 3673,
+      "sha256": "40a18700e725078f709deae1e465406dc22b9211395960b8c42b338931c49db8"
+    },
+    {
+      "path": "raw/board-co-cand/solo-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    {
+      "path": "raw/board-co-cand/solo-output.bin.json",
+      "bytes": 3119,
+      "sha256": "aa77198d085bdf3beafaa79c8f5260cc97bc2b6af3039c64ccb93b9ade20d185"
+    },
+    {
+      "path": "raw/board-trace-sah-base-manifest.json",
+      "bytes": 7651,
+      "sha256": "9e3f0316339ed0d9f2fd7d7f069a161bcd3e040f01c8ccf905c946870ea20d15"
+    },
+    {
+      "path": "raw/board-trace-sah-cand-manifest.json",
+      "bytes": 7665,
+      "sha256": "722fd0482e7233d804a3d04f3cf2f81f6b59ca7594124aef2ded2baac8d0ba1a"
+    },
+    {
+      "path": "raw/board-trace.jsonl",
+      "bytes": 1582872,
+      "sha256": "84f96075db16631869c20bfa0836cc5fa5a60037db75d6fbec458d3fc1a54cb6"
+    },
+    {
+      "path": "raw/bvh-counts-baseline.json",
+      "bytes": 3296,
+      "sha256": "90d1d8fa6300c1c307acf00bd453688c67b48480238831f1fe0339a97f9433e4"
+    },
+    {
+      "path": "raw/bvh-counts-sah.json",
+      "bytes": 3279,
+      "sha256": "9ef6d8157d4ed0a21c16ad3585d47978aae7ce1f10b418ccd71cd68dff163b27"
+    },
+    {
+      "path": "raw/compare-checked.json",
+      "bytes": 851,
+      "sha256": "7c2ee189e7a72a135b53d5efb5279e34cdccc820f471d59244b9c5b1e5f10ee8"
+    },
+    {
+      "path": "raw/host-trace-out-baseline.json",
+      "bytes": 3726,
+      "sha256": "e841b68f632ff1bc574a383a2ced39dc9e55693967385b503f5ed3f6c2094e46"
+    },
+    {
+      "path": "raw/host-trace-out-sah.json",
+      "bytes": 3756,
+      "sha256": "50a14b60486215ef0272d047eaf31dddf1f71b363fbda1326b23208acdccdea2"
+    },
+    {
+      "path": "raw/host-trace.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0"
+    },
+    {
+      "path": "raw/postflight_check.py",
+      "bytes": 1339,
+      "sha256": "426887f8a6993a82387d2f66f59f39c5d25a01271b5938009a13c95a51e1a6f3"
+    },
+    {
+      "path": "raw/sah-build-summary-v2.json",
+      "bytes": 1032,
+      "sha256": "845b9603178d990d1b6f98b0c8c9c973d2cf342e4987f837b19628a8169e67ac"
+    },
+    {
+      "path": "raw/timing-checked.json",
+      "bytes": 938,
+      "sha256": "a420fecaa4b1ecdde52030ce423d9d2daa3746ebdd75dbc505c9291218e48d21"
+    },
+    {
+      "path": "raw/trace-sah.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0"
+    },
+    {
+      "path": "sources/bvhprobe_count.cpp",
+      "bytes": 30286,
+      "sha256": "fd775ee1df3a52dfc70d11e59d0a610656e23b12fa9d0722efca7faeae12dde5"
+    },
+    {
+      "path": "sources/CMakeLists.txt",
+      "bytes": 2236,
+      "sha256": "c3c3f64c92f6ee4c135e537c9f7fcc18c0215149348eaac926c589add36d6f85"
+    },
+    {
+      "path": "sources/corpus_compare.cpp",
+      "bytes": 8191,
+      "sha256": "80761f7496a18ce81f391aec418e6aeefa607fe89dd53a6f7f5f12f556a3f198"
+    },
+    {
+      "path": "sources/corpus_timing.cpp",
+      "bytes": 5970,
+      "sha256": "0a9bcad6882ca21511157d8bdb0db1813149171b6887f3d41437319d6ce4a208"
+    },
+    {
+      "path": "sources/probe_count_main.cpp",
+      "bytes": 1997,
+      "sha256": "15904c26b43269454961ee4e099f99334d3df83692cd0e95a524febc3effbc8d"
+    },
+    {
+      "path": "sources/sah_builder.cpp",
+      "bytes": 22641,
+      "sha256": "9a25d394ed5a69372e923dd4b6293fe1a44f52edf98bc304aaf0643927d4350b"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "stamp": "20261024-224143",
+  "label": "sah-cand",
+  "host": "10.132.85.1",
+  "remote": "/root/tof-ray-prefilter/20261024-224143-sah-cand",
+  "inputs": {
+    "board_localization_trace": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-ray-prefilter-20261024\\riscv64\\build\\baseline_trace",
+      "bytes": 438032,
+      "sha256": "35736ce11cfdae6a4ceff60feabcb34293a4ea75e60c2637474fdc6d22936d0c"
+    },
+    "terrain.rmtmap": {
+      "path": "D:\\Robomaster code\\drone\\build\\tof-bvh-sah-20261024\\sah-map\\terrain_rmuc2027.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "truth.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "arguments": {
+    "start": 7.0,
+    "seconds": 10.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "paced": "1"
+  },
+  "artifacts": {
+    "result.json": {
+      "bytes": 3685,
+      "local_sha256": "8e1556b09b62a22edf3cbf0b0cd930b35060eae9c4b1f8701c5f438cb852479c",
+      "remote_sha256": "8e1556b09b62a22edf3cbf0b0cd930b35060eae9c4b1f8701c5f438cb852479c"
+    },
+    "trace.jsonl": {
+      "bytes": 1582872,
+      "local_sha256": "84f96075db16631869c20bfa0836cc5fa5a60037db75d6fbec458d3fc1a54cb6",
+      "remote_sha256": "84f96075db16631869c20bfa0836cc5fa5a60037db75d6fbec458d3fc1a54cb6"
+    }
+  },
+  "device": "riscv64\n5af58a43-5084-457e-8468-82482594278f",
+  "remote_inputs": {
+    "board_localization_trace": {
+      "local_sha256": "35736ce11cfdae6a4ceff60feabcb34293a4ea75e60c2637474fdc6d22936d0c",
+      "remote_sha256": "35736ce11cfdae6a4ceff60feabcb34293a4ea75e60c2637474fdc6d22936d0c"
+    },
+    "terrain.rmtmap": {
+      "local_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "remote_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "truth.jsonl": {
+      "local_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "remote_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "measurements.jsonl": {
+      "local_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "remote_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  },
+  "command": "/root/tof-ray-prefilter/20261024-224143-sah-cand/board_localization_trace --map /root/tof-ray-prefilter/20261024-224143-sah-cand/terrain.rmtmap --trajectory /root/tof-ray-prefilter/20261024-224143-sah-cand/truth.jsonl --output /root/tof-ray-prefilter/20261024-224143-sah-cand/result.json --trace /root/tof-ray-prefilter/20261024-224143-sah-cand/trace.jsonl --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/tof-ray-prefilter/20261024-224143-sah-cand/measurements.jsonl",
+  "wall_s": 16.927940368652344,
+  "exit_status": 0,
+  "stdout": "{\n  \"generator\": \"simulation/research/board_localization_replay.cpp\",\n  \"input_model\": {\n    \"fusion\": \"ToF + IMU + 高度辅助，无光流、无 UWB\",\n    \"height_source\": \"SIM_HEIGHT_ASSIST\",\n    \"imu_bias\": {\n      \"accel_bias_mps2\": 0.008,\n      \"yaw_bias_rad\": 0.01\n    },\n    \"noise_draw_order\": \"named_yaw_accel_x_accel_y_height\",\n    \"profile\": \"nominal\"\n  },\n  \"loop\": {\n    \"begin_ns\": 229651248530480,\n    \"clockid\": \"CLOCK_MONOTONIC\",\n    \"compute_over_budget_ticks\": 42,\n    \"deadline_misses\": 45,\n    \"elapsed_s\": 10.014452200000001,\n    \"end_ns\": 229661262982680,\n    \"estimator_s\": 1.23206588,\n    \"estimator_ticks_per_second\": 812.4565546770924,\n    \"paced\": true,\n    \"seed\": 2027,\n    \"sensor_generation_hz\": 23678.59831061302,\n    \"sensor_generation_s\": 0.019131200000000008,\n    \"step_s\": 0.01,\n    \"ticks_per_second\": 99.95554225122767,\n    \"tof_hz\": 15.0,\n    \"vehicles\": 1,\n    \"wall_s\": 10.014452200000001\n  },\n  \"map\": {\n    \"load_s\": 4.39715692,\n    \"path\": \"/root/tof-ray-prefilter/20261024-224143-sah-cand/terrain.rmtmap\",\n    \"storage_bytes\": 40881852,\n    \"triangles\": 728933\n  },\n  \"max_xy_error_m\": 0.13725545609128872,\n  \"measurement\": {\n    \"carries\": \"tof_only\",\n    \"frames\": 453,\n    \"input_fingerprint_fnv1a64\": \"2042c5553cb39432\",\n    \"kind\": \"file\",\n    \"path\": \"/root/tof-ray-prefilter/20261024-224143-sah-cand/measurements.jsonl\",\n    \"tof_fingerprint_fnv1a64\": \"df613bc18183bcbf\"\n  },\n  \"memory\": {\n    \"peak_rss_after_map_load_kib\": 42044,\n    \"peak_rss_kib\": 42236,\n    \"rss_after_map_load_kib\": 41972,\n    \"steady_rss_kib\": 42236\n  },\n  \"samples\": 1001,\n  \"schema\": 2,\n  \"timing\": {\n    \"budget_ms\": 10.0,\n    \"cpu_fraction_of_wall\": 0.18885935668053813,\n    \"cpu_user_plus_sys_s\": 1.8913229999999999,\n    \"estimator_ms\": {\n      \"max\": 20.857319999999998,\n      \"mean\": 1.2308350449550458,\n      \"p50\": 0.0188,\n      \"p95\": 9.20372,\n      \"p99\": 13.030520000000001\n    },\n    \"final_schedule_lag_ms\": 13.867600000000001,\n    \"over_budget_fraction\": 0.04195804195804196,\n    \"over_budget_ticks\": 42,\n    \"schedule_deadline_misses\": 45,\n    \"schedule_lag_ms\": {\n      \"max\": 20.980240000000002,\n      \"mean\": 1.4958906293706289,\n      \"p50\": 0.13527999999999998,\n      \"p95\": 9.45004,\n      \"p99\": 13.52584\n    },\n    \"sensor_synthesis_ms\": {\n      \"max\": 0.045,\n      \"mean\": 0.019112087912087936,\n      \"p50\": 0.017839999999999998,\n      \"p95\": 0.02616,\n      \"p99\": 0.03172\n    },\n    \"tick_compute_ms\": {\n      \"max\": 20.97604,\n      \"mean\": 1.2651296703296702,\n      \"p50\": 0.04148,\n      \"p95\": 9.29512,\n      \"p99\": 13.13484\n    },\n    \"tof_fuse_ms\": {\n      \"max\": 20.843,\n      \"mean\": 1.2154229370629375,\n      \"p50\": 0.0,\n      \"p95\": 9.18356,\n      \"p99\": 13.01768\n    }\n  },\n  \"tof\": {\n    \"cells\": 28992,\n    \"cells_valid\": 7907,\n    \"consumer_order\": \"predict_then_due_exposures\",\n    \"frames\": 453,\n    \"fused_accepted\": 271,\n    \"order_violations\": 0\n  },\n  \"trajectory\": {\n    \"differencing_margin_s\": 0.05,\n    \"path\": \"/root/tof-ray-prefilter/20261024-224143-sah-cand/truth.jsonl\",\n    \"span_max_s\": 104.002,\n    \"span_min_s\": 0.020999999999999998,\n    \"vehicles\": [\n      {\n        \"samples\": 3332,\n        \"span_max_s\": 104.002,\n        \"span_min_s\": 0.020999999999999998,\n        \"vehicle\": 0\n      }\n    ]\n  },\n  \"vehicles\": [\n    {\n      \"max_xy_error_m\": 0.13725545609128872,\n      \"samples\": 1001,\n      \"vehicle\": 0,\n      \"xy_rmse_m\": 0.03692680576521158,\n      \"xy_structural_fraction\": 1.0,\n      \"xy_valid_fraction\": 1.0\n    }\n  ],\n  \"window\": {\n    \"evaluation_start_s\": 3.0,\n    \"seconds\": 10.0,\n    \"start_s\": 7.0,\n    \"steps\": 1001\n  },\n  \"xy_rmse_m\": 0.03692680576521158,\n  \"xy_valid_fraction\": 1.0\n}\n",
+  "stderr": "",
+  "device_after": "total        used        free      shared  buff/cache   available\nMem:         130868       40588       41684         776       48596       83784\n64373\n3.78 3.26 3.09 2/81 3755"
+}

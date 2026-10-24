@@ -1,0 +1,7 @@
+{
+  "input_map": {"path": "/mnt/d/Robomaster code/drone/build/board-localization-20261024/terrain_rmuc2027.rmtmap", "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb", "bytes": 40461668, "triangles": 728933, "nodes": 262143, "leaves": 131072, "leaf_limit": 8, "flags": 1, "version": 1},
+  "output_map": {"path": "/mnt/d/Robomaster code/drone/build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap", "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6", "bytes": 40881892, "triangles": 728933, "nodes": 275275, "leaves": 137638, "leaf_limit": 8, "flags": 1, "version": 1},
+  "tree": {"internal_nodes": 137637, "leaves": 137638, "max_internal_depth": 35, "max_leaf_depth": 36, "depth_cap": 48, "depth_cap_hits": 0, "max_leaf_size": 8},
+  "checks": {"permutation_bijection": true, "per_id_byte_mismatch": 0, "multiset_44b_equal": true, "leaf_over_limit": 0, "leaf_range_bad": 0, "preorder_children_gt_parent_bad": 0, "child_range_bad": 0, "empty_child": 0},
+  "all_ok": true
+}

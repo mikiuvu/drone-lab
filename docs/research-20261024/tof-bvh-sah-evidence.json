@@ -1,0 +1,128 @@
+{
+  "experiment": "tof-bvh-sah-20261024",
+  "repo_head": "eefbbc4896d3534c8a371590a1801d69bb1d97b4",
+  "algorithm": {
+    "type": "binned_sah_bvh_rebuild",
+    "axes": 3,
+    "bins": 16,
+    "leaf_limit": 8,
+    "fallback": "stable_median_by_original_id",
+    "depth_cap": 48,
+    "data_movement": "36B triangle bits and 8B per-face threshold moved as paired records, no recompute"
+  },
+  "input_map": {
+    "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "bytes": 40461668,
+    "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "triangles": 728933, "nodes": 262143, "leaves": 131072,
+    "leaf_limit": 8, "flags": 1, "version": 1
+  },
+  "candidate_map": {
+    "path": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+    "bytes": 40881892,
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "triangles": 728933, "nodes": 275275, "leaves": 137638,
+    "max_internal_depth": 35, "max_leaf_depth": 36,
+    "leaf_limit": 8, "flags": 1, "version": 1,
+    "size_delta_bytes": 420224
+  },
+  "builder_checks": {
+    "permutation_bijection": true,
+    "per_id_byte_mismatch": 0,
+    "multiset_44b_equal": true,
+    "leaf_over_limit": 0,
+    "leaf_range_bad": 0,
+    "preorder_children_gt_parent_bad": 0,
+    "child_range_bad": 0,
+    "empty_child": 0,
+    "depth_cap_hits": 0
+  },
+  "corpus": {
+    "path": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+    "bytes": 16296408, "rays": 50299, "found": 49724
+  },
+  "host_compare": {
+    "record": "docs/research-20261024/results/tof-bvh-sah-20261024/raw/compare-checked.json",
+    "rays": 50299, "expected_rays": 50299,
+    "baseline_found": 49724, "candidate_found": 49724,
+    "found_mismatch": 0, "depth_bit_mismatch": 0, "point_bit_mismatch": 0, "normal_bit_mismatch": 0,
+    "nonfinite": 0, "normal_norm_bad": 0,
+    "corpus_parse_errors": 0, "corpus_shape_errors": 0, "corpus_nonfinite_input": 0,
+    "all_bits_identical": true, "pass": true
+  },
+  "host_timing": {
+    "record": "docs/research-20261024/results/tof-bvh-sah-20261024/raw/timing-checked.json",
+    "pairs": 4,
+    "baseline_median_ms": 215.4013685, "candidate_median_ms": 31.0490975,
+    "speedup": 6.937443785604397,
+    "baseline_checksum": 201377.5225886896, "candidate_checksum": 201377.5225886896,
+    "internal_stable": true, "cross_consistent": true, "checksum_stable": true
+  },
+  "probe_counts": {
+    "baseline": {"box_calls": 24877893, "tri_tests": 6655957, "pops_total": 13650280,
+                 "box_calls_mean": 494.600151, "tri_tests_mean": 132.32782, "failures": 0},
+    "candidate": {"box_calls": 3757379, "tri_tests": 957356, "pops_total": 2081324,
+                  "box_calls_mean": 74.700869, "tri_tests_mean": 19.033301, "failures": 0}
+  },
+  "host_trace": {
+    "records": 1454, "bytes": 1583109,
+    "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+    "baseline_equals_candidate": true
+  },
+  "board_trace": {
+    "records": 1454, "bytes": 1582872,
+    "sha256": "84f96075db16631869c20bfa0836cc5fa5a60037db75d6fbec458d3fc1a54cb6",
+    "baseline_equals_candidate": true
+  },
+  "board_coexistence": {
+    "parameters": {"start": 7, "seconds": 10, "eval_start": 3, "tof_hz": 15, "seed": 2027,
+                   "vehicles": 1, "paced": 1, "iters": 40, "warmup": 5},
+    "baseline": {
+      "ticks_per_second": 91.8435657849514, "loc_process_cpu_fraction": 0.818143126275045,
+      "elapsed_s": 10.89896708, "estimator_s": 10.85583444,
+      "tick_compute_p99_ms": 157.35828, "tick_compute_max_ms": 235.08756,
+      "over_budget_ticks": 151, "deadline_misses": 1001,
+      "steady_rss_kib": 42236, "machine_cpu_percent": 98.49765258215963,
+      "npu_e2e_fps": 7.4634, "npu_forward_hz_mean": 8.4558
+    },
+    "candidate": {
+      "ticks_per_second": 99.9993890147221, "loc_process_cpu_fraction": 0.122213938600951,
+      "elapsed_s": 10.01006116, "estimator_s": 1.39895116,
+      "tick_compute_p99_ms": 20.445, "tick_compute_max_ms": 38.42012,
+      "over_budget_ticks": 52, "deadline_misses": 70,
+      "steady_rss_kib": 42732, "machine_cpu_percent": 31.53061224489796,
+      "npu_e2e_fps": 7.6858, "npu_forward_hz_mean": 8.5334
+    },
+    "accuracy": {"xy_rmse_m": 0.0369268057652116, "max_xy_error_m": 0.137255456091289, "identical": true},
+    "checks": {"artifacts_complete_18": true, "npu_window_strictly_inside_localization": true,
+               "detections_identical": true, "valid": true},
+    "deadline_10ms_met": false
+  },
+  "board_artifacts": {
+    "localization_binary": {"path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+                            "sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696"},
+    "trace_binary": {"path": "build/tof-ray-prefilter-20261024/riscv64/build/baseline_trace",
+                     "sha256": "35736ce11cfdae6a4ceff60feabcb34293a4ea75e60c2637474fdc6d22936d0c"},
+    "npu_model": {"path": "build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel",
+                  "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"},
+    "npu_runner": {"path": "build/npu-uint8-board-20261024/npu_forward_runner",
+                   "sha256": "59b04f9755c3d3c3553b15bba9eef402c40e5935db67f4c6533b921d40242d02"},
+    "timing_frame": {"path": "build/npu-handoff/tpumlir/armor_frame_rgb.bin",
+                     "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"}
+  },
+  "postflight": {"leftover_processes": 0, "root_disk_used_percent": 16},
+  "work_paths": {
+    "root": "work/tof-bvh-sah-20261024",
+    "raw": "work/tof-bvh-sah-20261024/raw",
+    "board_co_base": "work/tof-bvh-sah-20261024/board-co-base",
+    "board_co_cand": "work/tof-bvh-sah-20261024/board-co-cand",
+    "board_trace_sah_base": "work/tof-bvh-sah-20261024/board-trace-sah-base",
+    "board_trace_sah_cand": "work/tof-bvh-sah-20261024/board-trace-sah-cand"
+  },
+  "archived": {
+    "dir": "docs/research-20261024/results/tof-bvh-sah-20261024",
+    "manifest": "docs/research-20261024/results/tof-bvh-sah-20261024/archive_manifest.json",
+    "manifest_lists": "归档目录内全部文件的 bytes 与 SHA-256（不含清单自身）",
+    "file_count": 59
+  }
+}
