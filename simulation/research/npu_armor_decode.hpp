@@ -192,10 +192,10 @@ void armorBoundingRect(const std::array<ArmorPoint, kArmorPointCount> &points, i
                        int *top, int *width, int *height);
 
 // 关键点顺序按上游 README 的声明：左上、左下、右下、右上，坐标为原图像素。
-// 该顺序只描述模型输出的点序，不指定四点各自对应装甲板的哪条物理边；物理对应关系需由
-// 训练标注或实测标定确定，固定上游与本仓库都不含该标注。
-// 既有视觉路径 companion::RmArmorDetection::corners 的顺序是左下、左上、右上、右下，
-// 其几何含义是灯条中心线端点，与本模型四点是不同特征，不能直接互换。
+// 该顺序只描述模型输出的点序，不指定四点各自对应装甲板的哪条物理边。
+// 模型训练点的物理定义尚未核验；接 PnP 前必须先确认它与既有灯条中心线端点、既有模型点
+// 是否一致，不能凭点序直接互换。
+// 既有视觉路径 companion::RmArmorDetection::corners 的顺序是左下、左上、右上、右下。
 // 若要把本模块四点按项目顺序排列，用下面的索引重排，并自行提供匹配的 PnP 模型点。
 constexpr std::array<int, kArmorPointCount> kArmorToProjectCornerOrder{1, 0, 3, 2};
 
