@@ -1,0 +1,45 @@
+{
+  "attempts": [
+    {
+      "index": 0,
+      "timestamp": "2026-10-25T01:24:42+0800",
+      "raw_bytes": 0,
+      "tcp_connected_ms": 15.000000013969839,
+      "local": [
+        "10.132.85.100",
+        52192
+      ],
+      "peer": [
+        "10.132.85.1",
+        22
+      ],
+      "raw_hex": "",
+      "raw_text": "",
+      "eof": true,
+      "banner_elapsed_ms": 15.000000013969839,
+      "total_elapsed_ms": 15.000000013969839
+    },
+    {
+      "index": 1,
+      "timestamp": "2026-10-25T01:24:57+0800",
+      "raw_bytes": 0,
+      "tcp_connected_ms": 16.00000006146729,
+      "local": [
+        "10.132.85.100",
+        52227
+      ],
+      "peer": [
+        "10.132.85.1",
+        22
+      ],
+      "raw_hex": "",
+      "raw_text": "",
+      "eof": true,
+      "banner_elapsed_ms": 16.00000006146729,
+      "total_elapsed_ms": 16.00000006146729
+    }
+  ],
+  "remote_directories": [],
+  "device": {},
+  "ssh_authenticated": false
+}

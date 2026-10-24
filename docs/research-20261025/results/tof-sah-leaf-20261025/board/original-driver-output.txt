@@ -1,0 +1,17 @@
+uploaded board_localization_replay 416848
+uploaded terrain_baseline.rmtmap 40881892
+uploaded terrain_candidate.rmtmap 48277412
+uploaded truth.jsonl 2722432
+uploaded measurements.jsonl 325222
+verified remote hashes
+Traceback (most recent call last):
+  File "D:\Robomaster code\drone\work\tof-sah-leaf-20261025\board\run_map_ab.py", line 208, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\Robomaster code\drone\work\tof-sah-leaf-20261025\board\run_map_ab.py", line 159, in main
+    device_after = probe_device(client)
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Robomaster code\drone\work\tof-sah-leaf-20261025\board\run_map_ab.py", line 41, in probe_device
+    raise RuntimeError("device probe failed: " + err.strip())
+RuntimeError: device probe failed: 
+SAH4_RC=1

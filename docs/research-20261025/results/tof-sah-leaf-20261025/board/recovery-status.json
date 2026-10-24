@@ -1,0 +1,62 @@
+{
+  "measurement_source": "fixed-image/simulation replay",
+  "candidate": "cap4",
+  "status": "stopped_evidence_unavailable",
+  "original_session": 83665,
+  "original_session_available": false,
+  "remote_directory": "unknown",
+  "actual_loc_exit_status": null,
+  "result_recovered": false,
+  "events_recovered": false,
+  "stdout_recovered": false,
+  "boot_id": null,
+  "memory_status": null,
+  "ssh_error": "SSHException: Error reading SSH protocol banner (EOF)",
+  "tcp_diagnostic": "recovery-network-state.json",
+  "new_replay_runs": 0,
+  "remaining_abba_runs_started": false,
+  "cap2_new_runs_started": false,
+  "cause": "Undetermined; no OOM or reboot conclusion is supported.",
+  "driver_sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534",
+  "offline_manifest_check": "passed",
+  "remote_directory_pattern": "/root/board-map-ab/sah4-<stamp>",
+  "remote_directory_reason": "Original driver generated the timestamp internally but did not persist or print the real run directory; remote listing is unavailable.",
+  "original_driver_error": "RuntimeError: device probe failed: ",
+  "original_driver_failure_site": "run_map_ab.py:159 device_after = probe_device(client); probe_device line 41",
+  "original_driver_exit_status": 1,
+  "original_driver_sha256": null,
+  "original_output_provenance": {
+    "file": "original-driver-output.txt",
+    "source": "tool-captured command output, text snapshot with LF newlines",
+    "thread": "01a16ec9-27dd-7063-9387-e7ac402d8845",
+    "turn": "01a16ee5-3745-7c81-946b-152bda20f681"
+  },
+  "original_manifest_failure": "After-probe raised before the run record was appended; manifest write was after finally.",
+  "bounded_probe_evidence": "readonly-20261025-012442/manifest.json",
+  "network_usb_evidence": "readonly-network-usb.json",
+  "additional_attempts": 2,
+  "attempt_spacing_s": 15,
+  "observed_banner_bytes": [
+    0,
+    0
+  ],
+  "observed_eof_elapsed_ms": [
+    15,
+    16
+  ],
+  "usb_network_interface": {
+    "index": 17,
+    "address": "10.132.85.100/24",
+    "status": "Up",
+    "device": "UsbNcm Host Device #2",
+    "pnp_problem": 0
+  },
+  "neighbor_mac": "48-DA-35-6E-84-55",
+  "ping": "Success, 0 ms",
+  "identity_change": "unknown: no pre-failure MAC comparison and no SSH host-key handshake after recovery failure",
+  "root_mount": null,
+  "root_disk_space": null,
+  "remote_instance_processes": null,
+  "own_local_driver_processes": [],
+  "board_performance_verdict": "unknown; incomplete A/B, no recovered replay result or actual exit"
+}

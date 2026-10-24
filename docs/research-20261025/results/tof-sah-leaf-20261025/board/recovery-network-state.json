@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-10-25T01:21:53.8472898+08:00",
+  "hostAddress": "10.132.85.1",
+  "tcp22": true,
+  "banner": "",
+  "error": null,
+  "bannerBytes": 0,
+  "ownDriverProcesses": []
+}

@@ -1,0 +1,26 @@
+{
+  "measurement_source": "fixed-image/simulation replay",
+  "baseline": "current SAH8",
+  "host_verdict": "cap4 and cap2 slower; do not adopt on host",
+  "board_verdict": "unknown; stopped with missing replay evidence",
+  "candidates": {
+    "4": {
+      "baseline_mean_ms": 31.216376500000003,
+      "candidate_mean_ms": 31.71584875,
+      "baseline_median_ms": 31.0876125,
+      "candidate_median_ms": 31.513334,
+      "median_elapsed_increase_percent": 1.369424879443537,
+      "checksum": 201377.5225886896,
+      "found": 49724
+    },
+    "2": {
+      "baseline_mean_ms": 31.39730175,
+      "candidate_mean_ms": 32.510047,
+      "baseline_median_ms": 31.15787,
+      "candidate_median_ms": 32.454214,
+      "median_elapsed_increase_percent": 4.1605668166662335,
+      "checksum": 201377.5225886896,
+      "found": 49724
+    }
+  }
+}

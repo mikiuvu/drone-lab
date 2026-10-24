@@ -1,0 +1,126 @@
+{
+  "Timestamp": "2026-10-25T01:23:50.7831459+08:00",
+  "Addresses": [
+    {
+      "InterfaceIndex": 17,
+      "InterfaceAlias": "以太网 7",
+      "IPAddress": "10.132.85.100",
+      "PrefixLength": 24
+    }
+  ],
+  "Neighbors": [
+    {
+      "InterfaceIndex": 17,
+      "IPAddress": "10.132.85.1",
+      "LinkLayerAddress": "48-DA-35-6E-84-55",
+      "State": 4
+    }
+  ],
+  "Adapters": [
+    {
+      "Name": "以太网 7",
+      "InterfaceDescription": "UsbNcm Host Device #2",
+      "InterfaceIndex": 17,
+      "Status": "Up",
+      "MacAddress": "AE-0C-4E-B9-44-48",
+      "LinkSpeed": "426.0 Mbps",
+      "PnPDeviceID": "USB\\VID_359F&PID_2120&MI_02\\6&1c632343&0&0002"
+    },
+    {
+      "Name": "以太网 8",
+      "InterfaceDescription": "Remote NDIS based Internet Sharing Device #5",
+      "InterfaceIndex": 6,
+      "Status": "Up",
+      "MacAddress": "F2-B0-77-4B-B0-D1",
+      "LinkSpeed": "0 bps",
+      "PnPDeviceID": "USB\\VID_359F&PID_2120&MI_00\\6&1c632343&0&0000"
+    }
+  ],
+  "UsbNetworkDevices": [
+    {
+      "Status": "Unknown",
+      "Class": null,
+      "FriendlyName": "RNDIS",
+      "InstanceId": "USB\\VID_359F&PID_2200&MI_00\\7&12484376&0&0000",
+      "Problem": 45
+    },
+    {
+      "Status": "Unknown",
+      "Class": "Net",
+      "FriendlyName": "Remote NDIS based Internet Sharing Device #3",
+      "InstanceId": "USB\\VID_19D2&PID_1557&MI_00\\7&23391696&0&0000",
+      "Problem": 45
+    },
+    {
+      "Status": "OK",
+      "Class": "Net",
+      "FriendlyName": "UsbNcm Host Device #2",
+      "InstanceId": "USB\\VID_359F&PID_2120&MI_02\\6&1C632343&0&0002",
+      "Problem": 0
+    },
+    {
+      "Status": "Unknown",
+      "Class": "Net",
+      "FriendlyName": "Remote NDIS based Internet Sharing Device #4",
+      "InstanceId": "USB\\VID_2CA3&PID_001F&MI_00\\7&3A7FE9B5&0&0000",
+      "Problem": 45
+    },
+    {
+      "Status": "Unknown",
+      "Class": "Net",
+      "FriendlyName": "UsbNcm Host Device",
+      "InstanceId": "USB\\VID_359F&PID_2200&MI_02\\7&12484376&0&0002",
+      "Problem": 45
+    },
+    {
+      "Status": "Unknown",
+      "Class": "Net",
+      "FriendlyName": "Remote NDIS based Internet Sharing Device",
+      "InstanceId": "USB\\VID_22D9&PID_2766&MI_00\\6&1DCB85D1&0&0000",
+      "Problem": 45
+    },
+    {
+      "Status": "Unknown",
+      "Class": "Net",
+      "FriendlyName": "Remote NDIS based Internet Sharing Device #2",
+      "InstanceId": "USB\\VID_2CA3&PID_0020&MI_00\\7&3958C552&0&0000",
+      "Problem": 45
+    },
+    {
+      "Status": "OK",
+      "Class": "Net",
+      "FriendlyName": "Remote NDIS based Internet Sharing Device #5",
+      "InstanceId": "USB\\VID_359F&PID_2120&MI_00\\6&1C632343&0&0000",
+      "Problem": 0
+    }
+  ],
+  "Routes": [
+    {
+      "DestinationPrefix": "10.132.85.255/32",
+      "NextHop": "0.0.0.0",
+      "InterfaceIndex": 17,
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "DestinationPrefix": "10.132.85.100/32",
+      "NextHop": "0.0.0.0",
+      "InterfaceIndex": 17,
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "DestinationPrefix": "10.132.85.0/24",
+      "NextHop": "0.0.0.0",
+      "InterfaceIndex": 17,
+      "RouteMetric": 256,
+      "State": 0
+    }
+  ],
+  "Ping": {
+    "Status": "Success",
+    "Address": "10.132.85.1",
+    "RoundtripTimeMs": 0
+  },
+  "OwnProcesses": []
+}

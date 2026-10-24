@@ -1,0 +1,8 @@
+{
+  "measurement_source": "fixed-image/simulation replay",
+  "failed": true,
+  "recovery_driver_sha256": "b8eaaf67e0e452ff62b49aae198c68c71ab50c039aa55881ab841579842c4b99",
+  "probes": {},
+  "directories": [],
+  "error": "SSHException: Error reading SSH protocol banner"
+}

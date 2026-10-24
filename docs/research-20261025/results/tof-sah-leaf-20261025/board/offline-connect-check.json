@@ -1,0 +1,54 @@
+{
+  "stamp": "20261025-012225",
+  "host": "10.132.85.1",
+  "label": "offline-check",
+  "remote": "/root/board-map-ab/offline-check-20261025-012225",
+  "inputs": {
+    "board_localization_replay": {
+      "path": "D:\\Robomaster code\\drone\\work\\tof-sah-leaf-20261025\\board\\run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    },
+    "terrain_baseline.rmtmap": {
+      "path": "D:\\Robomaster code\\drone\\work\\tof-sah-leaf-20261025\\board\\run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    },
+    "terrain_candidate.rmtmap": {
+      "path": "D:\\Robomaster code\\drone\\work\\tof-sah-leaf-20261025\\board\\run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    },
+    "truth.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\work\\tof-sah-leaf-20261025\\board\\run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    },
+    "measurements.jsonl": {
+      "path": "D:\\Robomaster code\\drone\\work\\tof-sah-leaf-20261025\\board\\run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    }
+  },
+  "arguments": {
+    "start": 7.0,
+    "seconds": 10.0,
+    "eval_start": 3.0,
+    "tof_hz": 15.0,
+    "seed": 2027,
+    "vehicles": 1,
+    "paced": "1",
+    "pairs": 2
+  },
+  "runs": [],
+  "schedule": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "driver_sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534",
+  "measurement_source": "fixed-image/simulation replay",
+  "failed": true,
+  "error": "RuntimeError: offline fault injection: connect"
+}

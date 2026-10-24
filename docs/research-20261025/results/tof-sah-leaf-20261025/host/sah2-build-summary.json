@@ -1,0 +1,44 @@
+{
+  "input_map": {
+    "flags": 1,
+    "leaf_limit": 8,
+    "nodes": 262143,
+    "path": "/mnt/d/Robomaster code/drone/build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "triangles": 728933,
+    "version": 1
+  },
+  "output_map": {
+    "actual_max_leaf_size": 2,
+    "build_leaf_cap": 2,
+    "bytes": 60382628,
+    "flags": 1,
+    "leaf_limit": 8,
+    "leaves": 442337,
+    "nodes": 884673,
+    "nominal_leaf_limit": 8,
+    "path": "/mnt/d/Robomaster code/drone/work/tof-sah-leaf-20261025/maps/terrain_rmuc2027.sah2.rmtmap",
+    "triangles": 728933,
+    "version": 1
+  },
+  "permutation": {
+    "bijection": true,
+    "count": 728933,
+    "record_mismatches": 0
+  },
+  "structure": {
+    "connected": true,
+    "coverage_complete": true,
+    "parent_bounds_ok": true
+  },
+  "tree": {
+    "depth_cap": 48,
+    "depth_cap_hits": 0,
+    "internal_nodes": 442336,
+    "leaves": 442337,
+    "max_internal_depth": 37,
+    "max_leaf_depth": 38,
+    "max_leaf_size": 2,
+    "median_splits": 675,
+    "sah_splits": 441661
+  }
+}

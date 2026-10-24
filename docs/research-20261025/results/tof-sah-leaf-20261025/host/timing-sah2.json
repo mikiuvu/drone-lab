@@ -1,0 +1,31 @@
+{
+  "baseline_checksum": 201377.5225886896,
+  "baseline_found": 49724,
+  "baseline_map": "/mnt/d/Robomaster code/drone/build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+  "baseline_median_ms": 31.15787,
+  "baseline_runs_ms": [
+    31.204883,
+    30.828763,
+    32.444704,
+    31.110857
+  ],
+  "candidate_checksum": 201377.5225886896,
+  "candidate_found": 49724,
+  "candidate_map": "/mnt/d/Robomaster code/drone/work/tof-sah-leaf-20261025/maps/terrain_rmuc2027.sah2.rmtmap",
+  "candidate_median_ms": 32.454214,
+  "candidate_runs_ms": [
+    32.411225,
+    32.497203,
+    32.350742,
+    32.781018
+  ],
+  "checksum_stable": true,
+  "corpus": "/mnt/d/Robomaster code/drone/build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+  "cross_consistent": true,
+  "expected_found": 49724,
+  "expected_rays": 50299,
+  "internal_stable": true,
+  "pairs": 4,
+  "rays": 50299,
+  "speedup": 0.9600562195097376
+}

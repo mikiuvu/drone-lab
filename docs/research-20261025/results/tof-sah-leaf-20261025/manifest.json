@@ -1,0 +1,348 @@
+{
+  "experiment": "tof-sah-leaf-20261025",
+  "measurement_source": "fixed-image/simulation replay",
+  "inputs": {
+    "input_map": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    "baseline_sah8": {
+      "path": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "control_leaf8": {
+      "path": "work/tof-sah-leaf-20261025/maps/terrain_rmuc2027.sah8.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "candidate_cap4": {
+      "path": "work/tof-sah-leaf-20261025/maps/terrain_rmuc2027.sah4.rmtmap",
+      "bytes": 48277412,
+      "sha256": "47ff611b1c51a2dda2c5fd3bc1350623f529aa44a4573ad742c4959dc120e628"
+    },
+    "candidate_cap2": {
+      "path": "work/tof-sah-leaf-20261025/maps/terrain_rmuc2027.sah2.rmtmap",
+      "bytes": 60382628,
+      "sha256": "5e440a266c2968696401f978a45334484fce0351950a5a7242a5a256b2318683"
+    },
+    "corpus": {
+      "path": "build/tof-bvh-quality-20261024/raw-corrected-20261024-215440/bvh-rays.jsonl",
+      "bytes": 16296408,
+      "sha256": "bcc48a029a854a64fa96a9682fbe01ecf75efe31476118926e57059f124491da"
+    },
+    "loc_binary": {
+      "path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+      "bytes": 416848,
+      "sha256": "d51d6133b498d66eaeb41100e9e249e82fadc32abb45c9fab92e5d121fff0696"
+    },
+    "fixed_measurements": {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    "truth": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    "build/tof-bvh-sah-20261024/wsl-build/corpus_compare": {
+      "path": "build/tof-bvh-sah-20261024/wsl-build/corpus_compare",
+      "bytes": 230032,
+      "sha256": "2d6ce21132fc41511ebf971d72f3a4f6e191ba4fe32fe5998b511a858b62c3d5"
+    },
+    "build/tof-bvh-sah-20261024/wsl-build/corpus_timing": {
+      "path": "build/tof-bvh-sah-20261024/wsl-build/corpus_timing",
+      "bytes": 217208,
+      "sha256": "de8103c8def2e2c7ea66f12b3d44404abe8107b366fc185823ebe88ac7120da6"
+    },
+    "build/tof-bvh-sah-20261024/wsl-build/probe_count": {
+      "path": "build/tof-bvh-sah-20261024/wsl-build/probe_count",
+      "bytes": 189480,
+      "sha256": "d24da1db6095f9d631ba37ba3d1a93a5235af82dfbb8e7ce966ef156ce01354c"
+    },
+    "simulation/research/terrain_sah_tool.cpp": {
+      "path": "simulation/research/terrain_sah_tool.cpp",
+      "bytes": 21043,
+      "sha256": "e0d311518adaa2cf240e52348d152408b446eb134b5d61cfa6a9e21a474b4b68"
+    },
+    "simulation/companion/src/terrain.cpp": {
+      "path": "simulation/companion/src/terrain.cpp",
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    "simulation/companion/include/companion/terrain.hpp": {
+      "path": "simulation/companion/include/companion/terrain.hpp",
+      "bytes": 4215,
+      "sha256": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/corpus-compare-sah2.json",
+      "source": "work/tof-sah-leaf-20261025/raw/corpus-compare-sah2.json",
+      "bytes": 854,
+      "sha256": "d542de72c0c40c172726bbb37fd891be4138f545b581a851aba7dc3db0d419c6"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/corpus-compare-sah4.json",
+      "source": "work/tof-sah-leaf-20261025/raw/corpus-compare-sah4.json",
+      "bytes": 854,
+      "sha256": "44fca7dd97789ba9f5740564e73744d5ef2b8add266752196b350b0c9611018e"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/host-window-preflight.json",
+      "source": "work/tof-sah-leaf-20261025/raw/host-window-preflight.json",
+      "bytes": 1873,
+      "sha256": "aacd9e1f1bbade1dd4c32f9ce4a3be8c8997dc49c223dc40dbc0c19a774f5a5d"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/probe-baseline-sah8.json",
+      "source": "work/tof-sah-leaf-20261025/raw/probe-baseline-sah8.json",
+      "bytes": 3279,
+      "sha256": "9ef6d8157d4ed0a21c16ad3585d47978aae7ce1f10b418ccd71cd68dff163b27"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/probe-sah2.json",
+      "source": "work/tof-sah-leaf-20261025/raw/probe-sah2.json",
+      "bytes": 3281,
+      "sha256": "bf89ebeb5353a9c236aabb4cb005c4f41d18782967d2f5f032c59cfaf85558cc"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/probe-sah4.json",
+      "source": "work/tof-sah-leaf-20261025/raw/probe-sah4.json",
+      "bytes": 3282,
+      "sha256": "82eafe06a6e07b7d786527a1988c844a94e020847a3ee305b8dcc07a53c9ac74"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/sah2-build-summary.json",
+      "source": "work/tof-sah-leaf-20261025/raw/sah2-build-summary.json",
+      "bytes": 1031,
+      "sha256": "64c5b2e7043ba3ff3b78dc944ceeeb0767da08551efc886b155a826b45e7ceff"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/sah4-build-summary.json",
+      "source": "work/tof-sah-leaf-20261025/raw/sah4-build-summary.json",
+      "bytes": 1030,
+      "sha256": "e3d3caaf404ec492f695e1d1d6b2cfdd643ec85e0a6308ae9abd374d68ed063d"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/sah8-build-summary.json",
+      "source": "work/tof-sah-leaf-20261025/raw/sah8-build-summary.json",
+      "bytes": 1029,
+      "sha256": "f8adcfc66a06927f1f871a7bd35a56c1fe283454ebd613cfd9b9be68112fc4c8"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/timing-sah2.json",
+      "source": "work/tof-sah-leaf-20261025/raw/timing-sah2.json",
+      "bytes": 934,
+      "sha256": "339cbe08de31ee62bd8ff77d7c5a1b3cfb33ccd709cdb959e8ea07f280588a5a"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/host/timing-sah4.json",
+      "source": "work/tof-sah-leaf-20261025/raw/timing-sah4.json",
+      "bytes": 936,
+      "sha256": "96b461c5fbbd95a766c2cd7e847563e990751f0121b64862e44b855834f910f2"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/terrain_sah_tool_leaf.cpp",
+      "source": "work/tof-sah-leaf-20261025/src/terrain_sah_tool_leaf.cpp",
+      "bytes": 23957,
+      "sha256": "bd4078d1143835987a52425a0f694fc688825c7b500e92e4fb4a260ab10a0b1e"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/verify_rmtmap_structure.py",
+      "source": "work/tof-sah-leaf-20261025/src/verify_rmtmap_structure.py",
+      "bytes": 5811,
+      "sha256": "502206bec2dd115c4188b32c8a6b86b3020b5f7d7a303bfa795a1143d7c18747"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/host_window.py",
+      "source": "work/tof-sah-leaf-20261025/src/host_window.py",
+      "bytes": 5745,
+      "sha256": "b904d88c6a3c171afaa5d0d0a1af4cc284365993b26a3744280cd1dc4ba491ad"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/CMakeLists.txt",
+      "source": "work/tof-sah-leaf-20261025/CMakeLists.txt",
+      "bytes": 999,
+      "sha256": "96db21a6fbadddff658ae2f2e871cafed187dc00c41bf7f0f5cd675a2cf5acae"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/board/run_map_ab.py",
+      "source": "work/tof-sah-leaf-20261025/board/run_map_ab.py",
+      "bytes": 10981,
+      "sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/board/recover_existing.py",
+      "source": "work/tof-sah-leaf-20261025/board/recover_existing.py",
+      "bytes": 3594,
+      "sha256": "b8eaaf67e0e452ff62b49aae198c68c71ab50c039aa55881ab841579842c4b99"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/board/readonly_probe.py",
+      "source": "work/tof-sah-leaf-20261025/board/readonly_probe.py",
+      "bytes": 4193,
+      "sha256": "cbca6e4137ac0d4096c1cc7ba2994c8de665bd1b2cdc24f6421fa337ac2bca7e"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/original-driver-output.txt",
+      "source": "work/tof-sah-leaf-20261025/board/original-driver-output.txt",
+      "bytes": 789,
+      "sha256": "7bbc5c514ce23b70398b1d46c9d673e3d8def27688f4403b40e834d4684a3296"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/recovery-status.json",
+      "source": "work/tof-sah-leaf-20261025/board/recovery-status.json",
+      "bytes": 2588,
+      "sha256": "076846c5470f3546fbee8398c2069ced912691684901eda0befa827b444b8716"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/recovery-network-state.json",
+      "source": "work/tof-sah-leaf-20261025/board/recovery-network-state.json",
+      "bytes": 194,
+      "sha256": "81ad1899d4991fe58e1f0bb41fe14ac1106c76f936c7ce8310bad802088dfa3b"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/readonly-network-usb.json",
+      "source": "work/tof-sah-leaf-20261025/board/readonly-network-usb.json",
+      "bytes": 3445,
+      "sha256": "aad51e83a68783b329836cc116103f0ba564c67ffb78c5484e93dd3aa08d8ceb"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/initial-recovery.json",
+      "source": "work/tof-sah-leaf-20261025/board/recovery-20261025-012131/manifest.json",
+      "bytes": 281,
+      "sha256": "8457d2246fe0f3cfd3301c213a4c15549660824cdfb03560cb25f126ead98e50"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/bounded-readonly.json",
+      "source": "work/tof-sah-leaf-20261025/board/readonly-20261025-012442/manifest.json",
+      "bytes": 987,
+      "sha256": "bc608e14d138c15469d412fe5e1ee36371339632bd1dc62ddbbd67c0d1d17102"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/board/offline-connect-check.json",
+      "source": "work/tof-sah-leaf-20261025/board/offline-connect-check/board-map-ab-offline-check.json",
+      "bytes": 1851,
+      "sha256": "49a5aee13de946aab000dc2dca4cb3c7d8d327f909c1e7b65e726a31fdcc907e"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/reused/corpus_compare.cpp",
+      "source": "build/tof-bvh-sah-20261024/sources/corpus_compare.cpp",
+      "bytes": 8191,
+      "sha256": "80761f7496a18ce81f391aec418e6aeefa607fe89dd53a6f7f5f12f556a3f198"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/reused/corpus_timing.cpp",
+      "source": "build/tof-bvh-sah-20261024/sources/corpus_timing.cpp",
+      "bytes": 5970,
+      "sha256": "0a9bcad6882ca21511157d8bdb0db1813149171b6887f3d41437319d6ce4a208"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/reused/probe_count_main.cpp",
+      "source": "build/tof-bvh-sah-20261024/sources/probe_count_main.cpp",
+      "bytes": 1997,
+      "sha256": "15904c26b43269454961ee4e099f99334d3df83692cd0e95a524febc3effbc8d"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/reused/bvhprobe_count.cpp",
+      "source": "build/tof-bvh-sah-20261024/sources/bvhprobe_count.cpp",
+      "bytes": 30286,
+      "sha256": "fd775ee1df3a52dfc70d11e59d0a610656e23b12fa9d0722efca7faeae12dde5"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/sources/reused/CMakeLists.txt",
+      "source": "build/tof-bvh-sah-20261024/sources/CMakeLists.txt",
+      "bytes": 2236,
+      "sha256": "c3c3f64c92f6ee4c135e537c9f7fcc18c0215149348eaac926c589add36d6f85"
+    },
+    {
+      "path": "docs/research-20261025/tof-sah-leaf-findings.md",
+      "bytes": 4113,
+      "sha256": "9cf073b25f73d6a49748a011a783139076c132ed4df1e3870e52f191a996fb24"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/summary.json",
+      "bytes": 864,
+      "sha256": "1d7419b1f89a4407050ef9b12cff3b3aa43c224311ab8111bbcc6dc82e9ad96f"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-sah-leaf-20261025/.gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    }
+  ],
+  "raw_files_copied_byte_identically": true,
+  "board_status": {
+    "measurement_source": "fixed-image/simulation replay",
+    "candidate": "cap4",
+    "status": "stopped_evidence_unavailable",
+    "original_session": 83665,
+    "original_session_available": false,
+    "remote_directory": "unknown",
+    "actual_loc_exit_status": null,
+    "result_recovered": false,
+    "events_recovered": false,
+    "stdout_recovered": false,
+    "boot_id": null,
+    "memory_status": null,
+    "ssh_error": "SSHException: Error reading SSH protocol banner (EOF)",
+    "tcp_diagnostic": "recovery-network-state.json",
+    "new_replay_runs": 0,
+    "remaining_abba_runs_started": false,
+    "cap2_new_runs_started": false,
+    "cause": "Undetermined; no OOM or reboot conclusion is supported.",
+    "driver_sha256": "9ac5e0f3fe4c20b1d8e5c31ec33c43f87e4f0afc43f5b4b04678e965e38d0534",
+    "offline_manifest_check": "passed",
+    "remote_directory_pattern": "/root/board-map-ab/sah4-<stamp>",
+    "remote_directory_reason": "Original driver generated the timestamp internally but did not persist or print the real run directory; remote listing is unavailable.",
+    "original_driver_error": "RuntimeError: device probe failed: ",
+    "original_driver_failure_site": "run_map_ab.py:159 device_after = probe_device(client); probe_device line 41",
+    "original_driver_exit_status": 1,
+    "original_driver_sha256": null,
+    "original_output_provenance": {
+      "file": "original-driver-output.txt",
+      "source": "tool-captured command output, text snapshot with LF newlines",
+      "thread": "01a16ec9-27dd-7063-9387-e7ac402d8845",
+      "turn": "01a16ee5-3745-7c81-946b-152bda20f681"
+    },
+    "original_manifest_failure": "After-probe raised before the run record was appended; manifest write was after finally.",
+    "bounded_probe_evidence": "readonly-20261025-012442/manifest.json",
+    "network_usb_evidence": "readonly-network-usb.json",
+    "additional_attempts": 2,
+    "attempt_spacing_s": 15,
+    "observed_banner_bytes": [
+      0,
+      0
+    ],
+    "observed_eof_elapsed_ms": [
+      15,
+      16
+    ],
+    "usb_network_interface": {
+      "index": 17,
+      "address": "10.132.85.100/24",
+      "status": "Up",
+      "device": "UsbNcm Host Device #2",
+      "pnp_problem": 0
+    },
+    "neighbor_mac": "48-DA-35-6E-84-55",
+    "ping": "Success, 0 ms",
+    "identity_change": "unknown: no pre-failure MAC comparison and no SSH host-key handshake after recovery failure",
+    "root_mount": null,
+    "root_disk_space": null,
+    "remote_instance_processes": null,
+    "own_local_driver_processes": [],
+    "board_performance_verdict": "unknown; incomplete A/B, no recovered replay result or actual exit"
+  },
+  "notes": {
+    "probe_tree_depth": "Probe depth is the maximum visited by the corpus; whole-tree depth comes from build summary.",
+    "original_output": "Tool-captured text snapshot with LF newlines; original on-disk stdout and loc exit were not persisted."
+  },
+  "artifact_count": 33,
+  "input_count": 15,
+  "artifact_count_excludes_manifest": true
+}
