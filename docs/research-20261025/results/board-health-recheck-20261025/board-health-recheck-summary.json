@@ -54,7 +54,7 @@
       "finished_utc": "2026-10-25T05:12:50.487Z",
       "sent": 4,
       "received": 4,
-      "rtt_ms_reported": 0,
+      "latency_field_ms_reported": 0,
       "status": "Success"
     },
     {
@@ -63,11 +63,11 @@
       "finished_utc": "2026-10-25T05:17:56.262Z",
       "sent": 4,
       "received": 4,
-      "rtt_ms_reported": 0,
+      "latency_field_ms_reported": 0,
       "status": "Success"
     }
   ],
-  "icmp_rtt_note": "Test-Connection reports latency as whole milliseconds; 0 means below 1 ms and is not a claim of physical zero latency",
+  "icmp_latency_note": "Test-Connection reports latency in whole milliseconds; the reported 0 is that field at whole-millisecond granularity, and no sub-millisecond bound is inferred from it",
   "tcp22_banner_attempts": [
     {
       "index": 1,
@@ -96,37 +96,25 @@
       "evidence": "11-tcp22-rndis-attempt1.json"
     }
   ],
+  "elapsed_note": "elapsed_ms is the probe's total elapsed time; the stopwatch starts before the record is built and before the UTC timestamps are read, so it includes initialization and is not the pure TCP connection latency",
   "attempt_limits": {
     "count_per_address": 1,
     "connect_timeout_ms": 5000,
-    "read_timeout_ms": 5000,
-    "retries": 0
+    "read_timeout_ms": 5000
   },
   "ssh_banner_received": false,
   "ssh_authenticated": false,
   "device_state_collected": false,
   "remote_results_retrieved": false,
-  "connection_recovered": false,
-  "board_verdict": "unavailable for board testing; both USB network interfaces are ICMP-reachable, and TCP 22 accepts the connection then closes without sending an SSH banner",
+  "board_verdict": "unavailable for board testing; both USB network interfaces are ICMP-reachable and TCP 22 closes immediately without sending an SSH banner",
   "root_cause_known": false,
   "comparison_to_previous": {
     "previous_task": "board-health-20261025",
     "previous_utc": "2026-10-25T02:14:18.330Z",
     "interface_address_icmp_neighbor_match": true,
     "tcp22_result_match": true,
-    "new_evidence": "the same physical board reached over its second USB interface (RNDIS 10.132.86.1) behaves identically",
-    "new_evidence_for_eof": false,
-    "inference_about_reboot_oom_or_service": "none"
+    "new_evidence": "the same physical board reached over its second USB interface (RNDIS 10.132.86.1) behaves identically"
   },
-  "actions_not_taken": [
-    "no port scan",
-    "no board mutation",
-    "no reboot, reset, or USB power cycle",
-    "no service, process, or configuration change",
-    "no flashing",
-    "no new board-side load",
-    "no probe of any device other than the confirmed Nano"
-  ],
   "evidence_files": [
     "README.md",
     "board-health-recheck-summary.json",
