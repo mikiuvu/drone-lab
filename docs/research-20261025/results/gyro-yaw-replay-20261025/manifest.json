@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "task": "gyro-yaw-replay-20261025",
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/gyro-yaw-replay-20261025",
+  "origin_dir": "work/gyro-yaw-replay-20261025",
+  "run": "run_20261025_221944",
+  "vehicle": 2,
+  "storage": "files stored as original bytes; .gitattributes sets '* -text -eol'",
+  "file_count": 6,
+  "total_bytes_excluding_manifest": 124874,
+  "raw_sources": [
+    {
+      "path": "work/landing-adaptive-20261025/run_20261025_221944/truth_evaluation_only.jsonl",
+      "bytes": 3529653,
+      "sha256": "b04889a9f4742d36530ef8f5a5b04cc68910136c60e71c3c9e010e1800143e6d"
+    },
+    {
+      "path": "work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/log/2026-10-25/14_19_58.ulg",
+      "bytes": 29254235,
+      "sha256": "5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "derived_from": "byte-preserving Git attributes"
+    },
+    {
+      "path": "data/component_path_inputs_50_57.csv",
+      "bytes": 75904,
+      "sha256": "e273130fea6ab633a4f7435e61986971106726d0d2a8345b3e7d77bdb01acd3a",
+      "copied_from": "work/gyro-yaw-replay-20261025/outputs/component_path_inputs_50_57.csv"
+    },
+    {
+      "path": "data/gyro_yaw_replay.json",
+      "bytes": 14005,
+      "sha256": "e77f97e1bebcd6730bad962c7a1f119d51077e0d6256c180013c3bfaf90446d6",
+      "copied_from": "work/gyro-yaw-replay-20261025/outputs/gyro_yaw_replay.json"
+    },
+    {
+      "path": "data/gyro_yaw_replay.stdout.txt",
+      "bytes": 3152,
+      "sha256": "bded040bcccf0eb28b4b1cbc8977797462dc8dd2d7a6ce8f9ef05f7abdbcce9c",
+      "copied_from": "work/gyro-yaw-replay-20261025/outputs/gyro_yaw_replay.stdout.txt"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6034,
+      "sha256": "29e745f0ed5bd71591ed2fda44f38ad4d1ac372578f7a2399283d978bc42225e"
+    },
+    {
+      "path": "scripts/gyro_yaw_replay.py",
+      "bytes": 25766,
+      "sha256": "cf43d0f65394e3acbf9e5d9b228be5794503e9b50f4b23cfc884ec075cca082e",
+      "copied_from": "work/gyro-yaw-replay-20261025/scripts/gyro_yaw_replay.py"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "task": "gyro-yaw-replay-20261025",
+  "generated_utc": "2026-10-25T15:44:18Z",
+  "ulog": {
+    "path": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\wsl-px4\\run_20261025_221944\\px4_2\\log\\2026-10-25\\14_19_58.ulg",
+    "size_bytes": 29254235,
+    "sha256": "5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6"
+  },
+  "run": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\run_20261025_221944",
+  "vehicle": 2,
+  "window_s": [
+    50.0,
+    57.0
+  ],
+  "integration": {
+    "rate_topic": "vehicle_angular_velocity",
+    "rate_units": "rad/s in FRD body frame (xyz[0..2])",
+    "method": "q[k+1] = normalize(q[k] * exp(0.5*(w[k]+w[k+1]) * dt)); trapezoidal rate, per-step normalization",
+    "first_step_rate": "single sample w[0] over [seed_t, t[0]] (4 ms constant-rate fill from the 50.0s seed to the first 50.004s gyro sample)",
+    "time_base": "timestamp (identical to timestamp_sample for this topic)",
+    "seed": {
+      "topic": "vehicle_attitude",
+      "t_s": 50.0,
+      "sample_delta_us": 0,
+      "q": [
+        0.6692925095558167,
+        -0.0015786119038239121,
+        0.0004739522992167622,
+        0.7429972290992737
+      ],
+      "yaw_ned_deg": 95.97477866428348,
+      "yaw_enu_deg": -5.974778664283472,
+      "quat_reset_counter": 1
+    },
+    "no_attitude_yaw_correction_after_seed": true,
+    "yaw_from_full_quaternion_not_gyro_z": true,
+    "coverage": {
+      "n_samples_50_57": 700,
+      "seed_to_first_sample_us": 4000,
+      "t_first_s": 50.004,
+      "t_last_s": 56.992,
+      "dt_us_min": 4000,
+      "dt_us_max": 16000,
+      "dt_us_median": 8000,
+      "nonfinite_samples": 0,
+      "gap_count_over_20ms": 0,
+      "gaps": []
+    }
+  },
+  "yaw_conversion": "yaw_enu = wrap(pi/2 - yaw_ned); ULog groundtruth converted to ENU before unwrapping",
+  "scoring": "each path re-seeded at the same 50.0s instant; only the initial relative yaw increment is graded",
+  "primary": {
+    "seed_yaw_enu_deg": -5.974778664283472,
+    "px4_attitude_seed_yaw_enu_deg": -5.974778664283472,
+    "px4_attitude_seed_t_s": 50.0,
+    "px4_attitude_seed_sample_delta_us": 0,
+    "truth_seed_yaw_enu_deg": 0.0546120310212433,
+    "gt_seed_yaw_enu_deg": 0.05416006721152589,
+    "seed_integ_vs_truth_deg": -6.029390695304709,
+    "seed_row": {
+      "t_query_s": 50.0,
+      "t_eval_s": 50.0,
+      "eval_sample_delta_us": 0,
+      "integ_yaw_enu_deg": -5.974778664283472,
+      "integ_inc_deg": 0.0,
+      "px4_attitude_yaw_enu_deg": -5.974778664283472,
+      "px4_attitude_t_s": 50.0,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_attitude_quat_reset_counter": 1,
+      "px4_attitude_inc_deg": 0.0,
+      "truth_yaw_enu_deg": 0.0546120310212433,
+      "truth_inc_deg": 0.0,
+      "gt_yaw_enu_deg": 0.05416006721152589,
+      "gt_inc_deg": 0.0,
+      "inc_err_vs_px4_attitude_deg": 0.0,
+      "inc_err_vs_truth_deg": 0.0,
+      "inc_err_vs_gt_deg": 0.0
+    },
+    "rows": [
+      {
+        "t_query_s": 51.0,
+        "t_eval_s": 51.004,
+        "eval_sample_delta_us": 4000,
+        "integ_yaw_enu_deg": -6.16526584772024,
+        "integ_inc_deg": -0.1904871834367665,
+        "px4_attitude_yaw_enu_deg": -6.120089826958259,
+        "px4_attitude_t_s": 51.004,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 1,
+        "px4_attitude_inc_deg": -0.14531116267478641,
+        "truth_yaw_enu_deg": -0.10169507617566853,
+        "truth_inc_deg": -0.15630710719692456,
+        "gt_yaw_enu_deg": -0.10227580001405784,
+        "gt_inc_deg": -0.15643586722557623,
+        "inc_err_vs_px4_attitude_deg": -0.04517602076198007,
+        "inc_err_vs_truth_deg": -0.03418007623984192,
+        "inc_err_vs_gt_deg": -0.03405131621119024
+      },
+      {
+        "t_query_s": 52.0,
+        "t_eval_s": 52.004,
+        "eval_sample_delta_us": 4000,
+        "integ_yaw_enu_deg": -11.273781524803354,
+        "integ_inc_deg": -5.299002860519882,
+        "px4_attitude_yaw_enu_deg": -11.23363540470137,
+        "px4_attitude_t_s": 52.004,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 1,
+        "px4_attitude_inc_deg": -5.258856740417898,
+        "truth_yaw_enu_deg": -5.2426648623011625,
+        "truth_inc_deg": -5.297276893322413,
+        "gt_yaw_enu_deg": -5.217651255686124,
+        "gt_inc_deg": -5.27181132289766,
+        "inc_err_vs_px4_attitude_deg": -0.04014612010198357,
+        "inc_err_vs_truth_deg": -0.0017259671974692932,
+        "inc_err_vs_gt_deg": -0.027191537622221363
+      },
+      {
+        "t_query_s": 52.912,
+        "t_eval_s": 52.912,
+        "eval_sample_delta_us": 0,
+        "integ_yaw_enu_deg": -2.916823529382161,
+        "integ_inc_deg": 3.0579551349013117,
+        "px4_attitude_yaw_enu_deg": -33.70065938860938,
+        "px4_attitude_t_s": 52.912,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 2,
+        "px4_attitude_inc_deg": -27.72588072432591,
+        "truth_yaw_enu_deg": 3.120171954884808,
+        "truth_inc_deg": 3.0655599238635647,
+        "gt_yaw_enu_deg": 3.1095828360834483,
+        "gt_inc_deg": 3.055422768871922,
+        "inc_err_vs_px4_attitude_deg": 30.78383585922722,
+        "inc_err_vs_truth_deg": -0.007604788962253091,
+        "inc_err_vs_gt_deg": 0.002532366029389279
+      },
+      {
+        "t_query_s": 53.0,
+        "t_eval_s": 53.004,
+        "eval_sample_delta_us": 4000,
+        "integ_yaw_enu_deg": -2.239312385890583,
+        "integ_inc_deg": 3.73546627839289,
+        "px4_attitude_yaw_enu_deg": -32.89008367334122,
+        "px4_attitude_t_s": 53.004,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 2,
+        "px4_attitude_inc_deg": -26.91530500905775,
+        "truth_yaw_enu_deg": 4.121621809545962,
+        "truth_inc_deg": 4.0670097785247314,
+        "gt_yaw_enu_deg": 4.0986832547584635,
+        "gt_inc_deg": 4.044523187546928,
+        "inc_err_vs_px4_attitude_deg": 30.65077128745064,
+        "inc_err_vs_truth_deg": -0.3315435001318416,
+        "inc_err_vs_gt_deg": -0.30905690915403805
+      },
+      {
+        "t_query_s": 54.0,
+        "t_eval_s": 54.004,
+        "eval_sample_delta_us": 4000,
+        "integ_yaw_enu_deg": -33.32393072600787,
+        "integ_inc_deg": -27.349152061724396,
+        "px4_attitude_yaw_enu_deg": -31.813155089042414,
+        "px4_attitude_t_s": 54.004,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 2,
+        "px4_attitude_inc_deg": -25.83837642475894,
+        "truth_yaw_enu_deg": -27.211425076838648,
+        "truth_inc_deg": -27.266037107859898,
+        "gt_yaw_enu_deg": -27.212354870469174,
+        "gt_inc_deg": -27.26651493768069,
+        "inc_err_vs_px4_attitude_deg": -1.5107756369654557,
+        "inc_err_vs_truth_deg": -0.08311495386449887,
+        "inc_err_vs_gt_deg": -0.08263712404370853
+      },
+      {
+        "t_query_s": 57.0,
+        "t_eval_s": 56.992,
+        "eval_sample_delta_us": -8000,
+        "integ_yaw_enu_deg": -38.48040051419936,
+        "integ_inc_deg": -32.50562184991589,
+        "px4_attitude_yaw_enu_deg": -36.98526929423872,
+        "px4_attitude_t_s": 56.992,
+        "px4_attitude_sample_delta_us": 0,
+        "px4_attitude_quat_reset_counter": 2,
+        "px4_attitude_inc_deg": -31.01049062995525,
+        "truth_yaw_enu_deg": -32.11597010052821,
+        "truth_inc_deg": -32.170582131549466,
+        "gt_yaw_enu_deg": -32.11685608871862,
+        "gt_inc_deg": -32.17101615593016,
+        "inc_err_vs_px4_attitude_deg": -1.4951312199606404,
+        "inc_err_vs_truth_deg": -0.33503971836642216,
+        "inc_err_vs_gt_deg": -0.33460569398572904
+      }
+    ],
+    "aggregate": {
+      "vs_px4_attitude": {
+        "n": 701,
+        "rms_deg": 6.293096425443589,
+        "max_abs_deg": 30.868084452199682,
+        "max_at_s": 52.944,
+        "signed_at_max_deg": 30.868084452199682
+      },
+      "vs_truth": {
+        "n": 701,
+        "rms_deg": 0.21903726080421468,
+        "max_abs_deg": 0.7584434656692649,
+        "max_at_s": 52.344,
+        "signed_at_max_deg": -0.7584434656692649
+      },
+      "vs_gt": {
+        "n": 701,
+        "rms_deg": 0.2180502145859659,
+        "max_abs_deg": 0.6575896347878185,
+        "max_at_s": 52.364,
+        "signed_at_max_deg": -0.6575896347878185
+      }
+    }
+  },
+  "component_euler_path": {
+    "frame": "FLU (r = roll_FRD, p = -pitch_FRD, gyro = (x, -y, -z))",
+    "psi_dot": "psi_dot = (gy*sin(r) + gz*cos(r)) / cos(p)",
+    "att_sample_delta_us_max": 1000,
+    "min_abs_cos_pitch_flu": 0.7519467943299556,
+    "uses_truth_or_absolute_yaw": false,
+    "per_target": {
+      "51.0": {
+        "t_eval_s": 51.004,
+        "component_inc_deg": -0.1889575215922666,
+        "fullquat_inc_deg": -0.1904871834367665,
+        "truth_inc_deg": -0.15630710719692456
+      },
+      "52.0": {
+        "t_eval_s": 52.004,
+        "component_inc_deg": -5.375663793606517,
+        "fullquat_inc_deg": -5.299002860519882,
+        "truth_inc_deg": -5.297276893322413
+      },
+      "52.912": {
+        "t_eval_s": 52.912,
+        "component_inc_deg": 2.0786608157278006,
+        "fullquat_inc_deg": 3.0579551349013117,
+        "truth_inc_deg": 3.0655599238635647
+      },
+      "53.0": {
+        "t_eval_s": 53.004,
+        "component_inc_deg": 2.8091034195617604,
+        "fullquat_inc_deg": 3.73546627839289,
+        "truth_inc_deg": 4.0670097785247314
+      },
+      "54.0": {
+        "t_eval_s": 54.004,
+        "component_inc_deg": -27.445634647965946,
+        "fullquat_inc_deg": -27.349152061724396,
+        "truth_inc_deg": -27.266037107859898
+      },
+      "57.0": {
+        "t_eval_s": 56.992,
+        "component_inc_deg": -33.06126909440043,
+        "fullquat_inc_deg": -32.50562184991589,
+        "truth_inc_deg": -32.170582131549466
+      }
+    }
+  },
+  "metrics": {
+    "fullquat_vs_truth": {
+      "n": 701,
+      "rms_deg": 0.21903726080421468,
+      "max_abs_deg": 0.7584434656692649,
+      "max_at_s": 52.344,
+      "signed_at_max_deg": -0.7584434656692649
+    },
+    "fullquat_vs_gt": {
+      "n": 701,
+      "rms_deg": 0.2180502145859659,
+      "max_abs_deg": 0.6575896347878185,
+      "max_at_s": 52.364,
+      "signed_at_max_deg": -0.6575896347878185
+    },
+    "fullquat_vs_px4_attitude": {
+      "n": 701,
+      "rms_deg": 6.293096425443589,
+      "max_abs_deg": 30.868084452199682,
+      "max_at_s": 52.944,
+      "signed_at_max_deg": 30.868084452199682
+    },
+    "component_euler_vs_truth": {
+      "n": 701,
+      "rms_deg": 0.5557850690683381,
+      "max_abs_deg": 1.2579063589629613,
+      "max_at_s": 53.004,
+      "signed_at_max_deg": -1.2579063589629613
+    },
+    "component_euler_vs_gt": {
+      "n": 701,
+      "rms_deg": 0.5554355875880139,
+      "max_abs_deg": 1.23625899780439,
+      "max_at_s": 53.012,
+      "signed_at_max_deg": -1.23625899780439
+    },
+    "component_euler_vs_px4_attitude": {
+      "n": 701,
+      "rms_deg": 6.1759922595396315,
+      "max_abs_deg": 29.89520516518643,
+      "max_at_s": 52.944,
+      "signed_at_max_deg": 29.89520516518643
+    },
+    "px4_attitude_vs_truth": {
+      "n": 701,
+      "rms_deg": 6.308731608513806,
+      "max_abs_deg": 31.055278910396737,
+      "max_at_s": 52.972,
+      "signed_at_max_deg": -31.055278910396737
+    },
+    "px4_attitude_vs_gt": {
+      "n": 701,
+      "rms_deg": 6.309332153549645,
+      "max_abs_deg": 31.019141517486723,
+      "max_at_s": 53.044,
+      "signed_at_max_deg": -31.019141517486723
+    }
+  },
+  "gyro_z_only_diagnostic": {
+    "51.0": {
+      "gyro_z_naive_ned_inc_deg": 0.20806250158325276,
+      "quaternion_ned_inc_deg": 0.1904871834367665,
+      "difference_deg": 0.017575318146486274
+    },
+    "52.0": {
+      "gyro_z_naive_ned_inc_deg": 5.1101220893744275,
+      "quaternion_ned_inc_deg": 5.299002860519882,
+      "difference_deg": -0.18888077114545432
+    },
+    "52.912": {
+      "gyro_z_naive_ned_inc_deg": 5.59080852991304,
+      "quaternion_ned_inc_deg": -3.0579551349013117,
+      "difference_deg": 8.648763664814352
+    },
+    "53.0": {
+      "gyro_z_naive_ned_inc_deg": 8.50583893934695,
+      "quaternion_ned_inc_deg": -3.73546627839289,
+      "difference_deg": 12.24130521773984
+    },
+    "54.0": {
+      "gyro_z_naive_ned_inc_deg": 60.628111623415876,
+      "quaternion_ned_inc_deg": 27.349152061724396,
+      "difference_deg": 33.27895956169148
+    },
+    "57.0": {
+      "gyro_z_naive_ned_inc_deg": 66.6579276940323,
+      "quaternion_ned_inc_deg": 32.50562184991589,
+      "difference_deg": 34.152305844116405
+    }
+  },
+  "limitations": {
+    "seed_is_ekf_estimate_not_truth": true,
+    "seed_yaw_error_enu_deg": -6.029390695304709,
+    "gyro_bias_not_removed": true,
+    "ekf_gyro_bias_radps_at_seed": [
+      -8.452375368506182e-06,
+      9.427792247151956e-05,
+      -0.0002489689504727721
+    ],
+    "bias_z_magnitude_estimate_deg_over_7s": -0.09985409064324025,
+    "bias_z_note": "magnitude estimate assuming a constant z bias; not a measured yaw drift",
+    "rate_source_note": "the logged vehicle_angular_velocity topic publishes at about 100 Hz; the actual runner angular-velocity chain uses HIGHRES_IMU, which this offline replay does not reproduce. Representative offline verification, not a runner-chain reproduction."
+  },
+  "cross_checks": {
+    "gt_vs_truth_enu_yaw_50_57s": {
+      "n": 212,
+      "max_deg": 0.0019467384398228853,
+      "mean_deg": 0.0005258582880692463
+    },
+    "vav_timestamp_minus_timestamp_sample_us": [
+      0
+    ],
+    "px4_attitude_quat_reset_50_57s": "counter 1 -> 2 at 52.912s (delta_q_reset about z, 30.25 deg NED)",
+    "groundtruth_quat_reset_counter_50_57s": [
+      0
+    ]
+  }
+}

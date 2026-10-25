@@ -1,0 +1,25 @@
+ULog 14_19_58.ulg sha256 5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6
+seed vehicle_attitude t=50.0000s delta=0us q=[0.6692925, -0.0015786, 0.000474, 0.7429972] yaw_ned=95.9748deg yaw_enu=-5.9748deg
+seed refs (ENU deg): integ=-5.974779 att=-5.974779 truth=0.054612 gt=0.054160
+seed integ vs truth = -6.0294 deg (absolute seed error, allowed)
+gt vs truth ENU yaw 50-57s: n=212 max=0.001947 deg mean=0.000526 deg (tol 0.2)
+coverage 50-57s: n=700 dt=4000..16000us (median 8000) nonfinite=0 gaps>20ms=0
+gyro bias at seed (rad/s) [-8.452375368506182e-06, 9.427792247151956e-05, -0.0002489689504727721] -> constant-z-bias magnitude estimate over 7s -0.0999 deg
+  t_tgt   t_eval integ_inc   att_inc truth_inc    gt_inc  err_px4 err_truth   err_gt att_cnt att_dt_us
+ 51.000  51.0040    -0.190    -0.145    -0.156    -0.156   -0.045    -0.034   -0.034       1         0
+ 52.000  52.0040    -5.299    -5.259    -5.297    -5.272   -0.040    -0.002   -0.027       1         0
+ 52.912  52.9120    +3.058   -27.726    +3.066    +3.055  +30.784    -0.008   +0.003       2         0
+ 53.000  53.0040    +3.735   -26.915    +4.067    +4.045  +30.651    -0.332   -0.309       2         0
+ 54.000  54.0040   -27.349   -25.838   -27.266   -27.267   -1.511    -0.083   -0.083       2         0
+ 57.000  56.9920   -32.506   -31.010   -32.171   -32.171   -1.495    -0.335   -0.335       2         0
+aggregate vs PX4 attitude: n=701 rms=6.2931 deg max=30.8681 deg at 52.944s
+aggregate vs truth(json): n=701 rms=0.2190 deg max=0.7584 deg at 52.344s
+aggregate vs groundtruth: n=701 rms=0.2181 deg max=0.6576 deg at 52.364s
+metrics            fullquat_vs_truth: n=701 rms=0.2190 deg max=0.7584 deg at 52.344s
+metrics     component_euler_vs_truth: n=701 rms=0.5558 deg max=1.2579 deg at 53.004s
+metrics        px4_attitude_vs_truth: n=701 rms=6.3087 deg max=31.0553 deg at 52.972s
+metrics               fullquat_vs_gt: n=701 rms=0.2181 deg max=0.6576 deg at 52.364s
+metrics        component_euler_vs_gt: n=701 rms=0.5554 deg max=1.2363 deg at 53.012s
+metrics           px4_attitude_vs_gt: n=701 rms=6.3093 deg max=31.0191 deg at 53.044s
+component path: att_sample_delta_us_max=1000 min|cos(p_flu)|=0.7519 csv_rows=700 -> component_path_inputs_50_57.csv
+gyro_z-only diagnostic (NED deg): {"51.0": {"gyro_z_naive_ned_inc_deg": 0.20806250158325276, "quaternion_ned_inc_deg": 0.1904871834367665, "difference_deg": 0.017575318146486274}, "52.0": {"gyro_z_naive_ned_inc_deg": 5.1101220893744275, "quaternion_ned_inc_deg": 5.299002860519882, "difference_deg": -0.18888077114545432}, "52.912": {"gyro_z_naive_ned_inc_deg": 5.59080852991304, "quaternion_ned_inc_deg": -3.0579551349013117, "difference_deg": 8.648763664814352}, "53.0": {"gyro_z_naive_ned_inc_deg": 8.50583893934695, "quaternion_ned_inc_deg": -3.73546627839289, "difference_deg": 12.24130521773984}, "54.0": {"gyro_z_naive_ned_inc_deg": 60.628111623415876, "quaternion_ned_inc_deg": 27.349152061724396, "difference_deg": 33.27895956169148}, "57.0": {"gyro_z_naive_ned_inc_deg": 66.6579276940323, "quaternion_ned_inc_deg": 32.50562184991589, "difference_deg": 34.152305844116405}}
