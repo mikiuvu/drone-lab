@@ -1,0 +1,20 @@
+[ 12%] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[ 25%] Linking CXX static library libcompanion_core.a
+[ 50%] Built target companion_core
+[ 75%] Built target companion_protocol
+Consolidate compiler generated dependencies of target test_companion
+[ 87%] Building CXX object CMakeFiles/test_companion.dir/mnt/d/Robomaster_code/drone/simulation/tests/test_companion.cpp.o
+[100%] Linking CXX executable test_companion
+[100%] Built target test_companion
+Consolidate compiler generated dependencies of target companion_core
+[ 66%] Built target companion_core
+[ 83%] Linking CXX executable test_tof_bounded_recovery
+[100%] Built target test_tof_bounded_recovery
+[ 12%] Built target companion_periodic_worker
+[ 37%] Built target companion_core
+[ 50%] Built target companion_camera_metadata
+[ 62%] Built target companion_protocol
+[ 75%] Built target companion_rm_auto_aim
+[ 87%] Built target companion_vision_worker
+[ 93%] Linking CXX executable drone_companion_runner
+[100%] Built target drone_companion_runner

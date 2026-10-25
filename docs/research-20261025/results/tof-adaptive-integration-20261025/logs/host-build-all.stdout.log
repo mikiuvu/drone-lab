@@ -1,0 +1,57 @@
+[  2%] Built target companion_periodic_worker
+[  8%] Built target companion_core
+[ 11%] Built target companion_camera_metadata
+[ 14%] Built target team_mission
+[ 16%] Built target test_flight_feedback
+[ 18%] Linking CXX executable test_imu_attitude
+[ 21%] Built target test_imu_clock
+[ 22%] Linking CXX executable test_imu_yaw
+[ 23%] Built target test_imu_attitude
+[ 25%] Linking CXX executable test_intercept
+[ 26%] Built target test_intercept
+[ 28%] Linking CXX executable test_vision_delay
+[ 29%] Built target test_imu_yaw
+[ 30%] Linking CXX executable test_periodic_motion
+[ 32%] Built target test_vision_delay
+[ 35%] Built target test_periodic_worker
+[ 36%] Linking CXX executable test_visual_guidance
+[ 38%] Built target test_periodic_motion
+[ 40%] Built target test_team_mission
+[ 42%] Linking CXX executable test_estimator_stability
+[ 43%] Built target test_visual_guidance
+[ 45%] Linking CXX executable test_static_landmark
+[ 46%] Built target test_estimator_stability
+[ 49%] Built target test_tof_bounded_recovery
+[ 50%] Linking CXX executable test_armor_tracker
+[ 52%] Built target test_armor_tracker
+[ 54%] Built target test_variable_team
+[ 57%] Built target companion_rm_auto_aim
+[ 59%] Built target test_static_landmark
+[ 61%] Built target companion_protocol
+[ 67%] Built target team_coordinator
+[ 67%] Built target test_camera_metadata
+Consolidate compiler generated dependencies of target test_companion
+[ 69%] Linking CXX executable test_flow_cooperation
+[ 71%] Built target test_companion
+Consolidate compiler generated dependencies of target test_rm_auto_aim
+[ 73%] Linking CXX executable test_rm_auto_aim
+[ 74%] Built target test_flow_cooperation
+Consolidate compiler generated dependencies of target test_armor_corner_pnp
+[ 76%] Linking CXX executable test_armor_corner_pnp
+[ 77%] Built target test_rm_auto_aim
+[ 80%] Built target companion_vision_worker
+Consolidate compiler generated dependencies of target companion_benchmark
+[ 81%] Linking CXX executable companion_benchmark
+[ 83%] Built target test_armor_corner_pnp
+Consolidate compiler generated dependencies of target algorithm_load_test
+[ 84%] Linking CXX executable algorithm_load_test
+[ 85%] Built target companion_benchmark
+[ 87%] Linking CXX executable replay_prediction
+[ 90%] Built target algorithm_load_test
+[ 91%] Built target replay_prediction
+Consolidate compiler generated dependencies of target test_vision_worker
+[ 92%] Linking CXX executable test_vision_worker
+[ 95%] Built target drone_companion_runner
+[ 97%] Built target test_vision_worker
+[ 98%] Linking CXX executable test_odometry_height
+[100%] Built target test_odometry_height

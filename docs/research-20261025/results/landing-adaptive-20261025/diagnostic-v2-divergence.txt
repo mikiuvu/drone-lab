@@ -1,0 +1,68 @@
+land_all_start_s=80.781
+aligned_pairs=4319
+first_err>0.2: t=53.480s err=0.2205m truth=(11.061,2.824) est=(10.920,2.654) mode=STRUCTURAL xy_valid=True unc=0.042
+first_err>0.5: t=54.073s err=0.5002m truth=(10.582,3.059) est=(10.384,2.599) mode=FLOW_DRIFT xy_valid=True unc=0.057
+first_err>1.0: t=55.922s err=1.0454m truth=(9.568,3.312) est=(9.416,2.278) mode=FLOW_DRIFT xy_valid=True unc=0.120
+first_err>2.0: t=72.421s err=2.0242m truth=(7.569,1.992) est=(8.367,0.132) mode=FLOW_DRIFT xy_valid=True unc=0.348
+first_err>5.0: t=76.613s err=5.0639m truth=(2.692,2.879) est=(3.855,-2.049) mode=FLOW_DRIFT xy_valid=True unc=0.340
+mode timeline:
+  t=0.000s mode=INITIALIZING xy_valid=False unc=0.200 pos_conf=0.980
+  t=0.002s mode=SPAWN_PRIOR xy_valid=True unc=0.143 pos_conf=0.990
+  t=0.021s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=0.141s mode=STRUCTURAL xy_valid=True unc=0.048 pos_conf=0.999
+  t=1.381s mode=INITIALIZING xy_valid=False unc=0.200 pos_conf=0.980
+  t=1.401s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=1.481s mode=STRUCTURAL xy_valid=True unc=0.048 pos_conf=0.999
+  t=4.481s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=5.481s mode=STRUCTURAL xy_valid=True unc=0.091 pos_conf=0.996
+  t=7.121s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=7.301s mode=STRUCTURAL xy_valid=True unc=0.049 pos_conf=0.999
+  t=9.941s mode=FLOW_DRIFT xy_valid=True unc=0.067 pos_conf=0.998
+  t=10.501s mode=STRUCTURAL xy_valid=True unc=0.059 pos_conf=0.998
+  t=11.001s mode=FLOW_DRIFT xy_valid=True unc=0.063 pos_conf=0.998
+  t=11.541s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=12.501s mode=FLOW_DRIFT xy_valid=True unc=0.289 pos_conf=0.959
+  t=13.541s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=14.361s mode=FLOW_DRIFT xy_valid=True unc=0.283 pos_conf=0.961
+  t=15.801s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=23.001s mode=FLOW_DRIFT xy_valid=True unc=0.279 pos_conf=0.962
+  t=25.981s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=27.621s mode=FLOW_DRIFT xy_valid=True unc=0.283 pos_conf=0.961
+  t=30.541s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=38.961s mode=FLOW_DRIFT xy_valid=True unc=0.282 pos_conf=0.961
+  t=42.521s mode=STRUCTURAL xy_valid=True unc=0.074 pos_conf=0.997
+  t=42.941s mode=FLOW_DRIFT xy_valid=True unc=0.050 pos_conf=0.999
+  t=45.701s mode=STRUCTURAL xy_valid=True unc=0.041 pos_conf=0.999
+  t=51.521s mode=FLOW_DRIFT xy_valid=True unc=0.019 pos_conf=1.000
+  t=51.761s mode=STRUCTURAL xy_valid=True unc=0.018 pos_conf=1.000
+  t=53.581s mode=FLOW_DRIFT xy_valid=True unc=0.043 pos_conf=0.999
+  t=67.821s mode=PEER_REFERENCE xy_valid=True unc=0.283 pos_conf=0.961
+  t=68.641s mode=FLOW_DRIFT xy_valid=True unc=0.277 pos_conf=0.962
+  t=133.021s mode=STRUCTURAL xy_valid=True unc=0.087 pos_conf=0.996
+  t=133.441s mode=FLOW_DRIFT xy_valid=True unc=0.085 pos_conf=0.996
+fusion reasons (whole run):
+    7592  uwb_innovation_gated
+    6925  SIM_HEIGHT_ASSIST
+    6764  optical_flow_velocity
+    5357  reference_stale
+    5254  too_few_structural_returns
+    2240  reference_already_seen
+    1289  reference_path_loop
+    1057  independent_map_preferred
+     359  terrain_update_trust_region
+     245  terrain_normals_not_independent
+     235  peer_estimate_relative_constraint
+     185  terrain_point_to_plane_rank_2_cumulative_3
+fusion reasons in [land_all-30s, land_all+5s] (9951 rows):
+    2347  reference_stale
+    2183  uwb_innovation_gated
+    1751  SIM_HEIGHT_ASSIST
+    1665  optical_flow_velocity
+    1380  too_few_structural_returns
+     350  reference_path_loop
+      86  flow_quality_gate
+      84  terrain_normals_not_independent
+      52  terrain_update_trust_region
+      27  terrain_point_to_plane_rank_3_cumulative_3
+      17  terrain_point_to_plane_rank_2_cumulative_3
+       6  terrain_point_to_plane_rank_1_cumulative_3

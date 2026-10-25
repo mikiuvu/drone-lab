@@ -1,0 +1,42 @@
+date_utc=2026-10-25T14:24Z
+git_head=caa358e507bd527279865c608a69c2c34f291ace
+commit=caa358e feat(companion) ToF 地形匹配自适应鲁棒尺度
+
+[dirty files tracked by git (as-run)]
+ M .vscode/settings.json
+ M simulation/contact_evaluation.py
+ M simulation/docs/drone-visual-mesh.md
+ M simulation/docs/visual-armor.html
+ M simulation/evaluate_linux.py
+ M simulation/launch_linux.py
+ M simulation/maps/rmuc_2026_sentry26.json
+ M simulation/moving_armor.py
+ M simulation/tests/test_moving_armor.py
+ M simulation/trial_report.py
+
+[candidate source sha256]
+8c0c3ef77a8906e033f2cd49a5d7e94ac2cbc739202f2b6a5d8e49dd29d9fcfb  simulation/companion/src/estimator.cpp
+a7ebc808d443db345c3018efaf9a24df143a252d04ae0006ba09fbfe452ae395  simulation/tests/test_companion.cpp
+
+[as-run binaries sha256]
+8178806895c89343c3073b9dbd95d9096b76a0484e796633df0abff0f7e2364b  /home/devcontainers/drone-sim/build-companion/drone_companion_runner
+e6b4fab91e97775f5b7a5f4fc2a8887f5c54463cc60d586717699155f2595765  /home/devcontainers/drone-sim/build-companion/team_coordinator
+ec820dbc836b65aea230182033d227d0a36c86628c67ebfb752b9f445ef0d311  /home/devcontainers/drone-sim/build-sensors/sensor_gateway
+
+[cmake configuration]
+build-companion: CMAKE_BUILD_TYPE=RelWithDebInfo, CMAKE_CXX_COMPILER=/usr/bin/c++, COMPANION_BUILD_TESTS=ON
+build-companion-rv: riscv64-linux-musl cross, COMPANION_BUILD_TESTS=OFF
+build-sensors/sensor_gateway unchanged from baseline (ec820dbc…)
+
+[trial command]
+wsl -d Ubuntu-22.04 --exec /usr/bin/env DRONE_RECORD_LANDING_INPUT=1 /usr/bin/python3 '/mnt/d/Robomaster code/drone/simulation/tests/bounded_trial.py' --map '/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json' --sim-seconds 220 --mission team_contact
+
+[run outcome]
+run_dir=run_20261025_221944 phase=ABORTED aborted=true complete=false completed=[0,1,2,3]
+reason=降落阶段超时，等待着地停机反馈
+sim_seconds=138.517 flight_elapsed_s=134.6
+bounded_trial exit=0 verify_shutdown exit=0 manager_stopped=true alive=[] pgrep exit=1 collect exit=0
+physical_validation exit=1 passed=false failures=[mission_not_complete, vehicle_0_truth_home_not_confirmed, vehicle_1_truth_home_not_confirmed, vehicle_2_truth_home_not_confirmed]
+qualified_pressure_n: v0=297.1758 v1=307.4688 v2=308.6666 v3=305.1329
+drone_contact_pair_samples=0 unrecoverable_events=[]
+landings_xy_error_m: v0=1.494564568207044 v1=1.005268843742256 v2=7.847928326859054 v3=0.027725935289876828
