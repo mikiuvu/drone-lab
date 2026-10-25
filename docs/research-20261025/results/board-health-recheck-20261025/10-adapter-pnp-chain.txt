@@ -1,0 +1,66 @@
+=== interface ifIndex=6 ===
+name=以太网 8
+description=Remote NDIS based Internet Sharing Device #5
+status=Up linkSpeed=0 bps mac=F2-B0-77-4B-B0-D1
+pnpDeviceId=USB\VID_359F&PID_2120&MI_00\6&1c632343&0&0000
+driver=Remote NDIS based Internet Sharing Device version=10.0.26100.1
+  [0] instanceId=USB\VID_359F&PID_2120&MI_00\6&1c632343&0&0000
+      class=Net status=OK friendly=Remote NDIS based Internet Sharing Device #5
+      busReportedDesc=RNDIS
+      hardwareIds=USB\VID_359F&PID_2120&REV_0300&MI_00 | USB\VID_359F&PID_2120&MI_00
+  [1] instanceId=USB\VID_359F&PID_2120\e5c9de991519c372
+      class=USB status=OK friendly=USB Composite Device
+      busReportedDesc=licheervnano
+      hardwareIds=USB\VID_359F&PID_2120&REV_0300 | USB\VID_359F&PID_2120
+  [2] instanceId=USB\ROOT_HUB30\4&3b8acfd3&0&0
+      class=USB status=OK friendly=USB 根集线器(USB 3.0)
+      hardwareIds=USB\ROOT_HUB30&VID8086&PID7A60&REV0011 | USB\ROOT_HUB30&VID8086&PID7A60 | USB\ROOT_HUB30
+  [3] instanceId=PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05&REV_11\3&11583659&0&A0
+      class=USB status=OK friendly=Intel(R) USB 3.20 可扩展主机控制器 - 1.20 (Microsoft)
+      busReportedDesc=通用串行总线(USB)控制器
+      hardwareIds=PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05&REV_11 | PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05 | PCI\VEN_8086&DEV_7A60&CC_0C0330 | PCI\VEN_8086&DEV_7A60&CC_0C03
+  [4] instanceId=ACPI\PNP0A08\0
+      class=System status=OK friendly=PCI Express 根复合体
+      hardwareIds=ACPI\VEN_PNP&DEV_0A08 | ACPI\PNP0A08 | *PNP0A08
+  [5] instanceId=ACPI_HAL\PNP0C08\0
+      class=System status=OK friendly=Microsoft ACPI-Compliant System
+      hardwareIds=ACPI_HAL\PNP0C08 | *PNP0C08
+  [6] instanceId=ROOT\ACPI_HAL\0000
+      class=Computer status=OK friendly=基于 ACPI x64 的电脑
+      hardwareIds=acpiapic
+  [7] instanceId=HTREE\ROOT\0
+      class= status=OK friendly=
+
+=== interface ifIndex=17 ===
+name=以太网 7
+description=UsbNcm Host Device #2
+status=Up linkSpeed=426.0 Mbps mac=AE-0C-4E-B9-44-48
+pnpDeviceId=USB\VID_359F&PID_2120&MI_02\6&1c632343&0&0002
+driver=UsbNcm Host Device version=10.0.26100.5510
+  [0] instanceId=USB\VID_359F&PID_2120&MI_02\6&1c632343&0&0002
+      class=Net status=OK friendly=UsbNcm Host Device #2
+      busReportedDesc=CDC NCM
+      hardwareIds=USB\VID_359F&PID_2120&REV_0300&MI_02 | USB\VID_359F&PID_2120&MI_02
+  [1] instanceId=USB\VID_359F&PID_2120\e5c9de991519c372
+      class=USB status=OK friendly=USB Composite Device
+      busReportedDesc=licheervnano
+      hardwareIds=USB\VID_359F&PID_2120&REV_0300 | USB\VID_359F&PID_2120
+  [2] instanceId=USB\ROOT_HUB30\4&3b8acfd3&0&0
+      class=USB status=OK friendly=USB 根集线器(USB 3.0)
+      hardwareIds=USB\ROOT_HUB30&VID8086&PID7A60&REV0011 | USB\ROOT_HUB30&VID8086&PID7A60 | USB\ROOT_HUB30
+  [3] instanceId=PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05&REV_11\3&11583659&0&A0
+      class=USB status=OK friendly=Intel(R) USB 3.20 可扩展主机控制器 - 1.20 (Microsoft)
+      busReportedDesc=通用串行总线(USB)控制器
+      hardwareIds=PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05&REV_11 | PCI\VEN_8086&DEV_7A60&SUBSYS_13991D05 | PCI\VEN_8086&DEV_7A60&CC_0C0330 | PCI\VEN_8086&DEV_7A60&CC_0C03
+  [4] instanceId=ACPI\PNP0A08\0
+      class=System status=OK friendly=PCI Express 根复合体
+      hardwareIds=ACPI\VEN_PNP&DEV_0A08 | ACPI\PNP0A08 | *PNP0A08
+  [5] instanceId=ACPI_HAL\PNP0C08\0
+      class=System status=OK friendly=Microsoft ACPI-Compliant System
+      hardwareIds=ACPI_HAL\PNP0C08 | *PNP0C08
+  [6] instanceId=ROOT\ACPI_HAL\0000
+      class=Computer status=OK friendly=基于 ACPI x64 的电脑
+      hardwareIds=acpiapic
+  [7] instanceId=HTREE\ROOT\0
+      class= status=OK friendly=
+

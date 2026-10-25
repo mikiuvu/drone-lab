@@ -8,20 +8,38 @@
     {
       "name": "README.md",
       "origin_path": "authored in docs/research-20261025/results/board-health-recheck-20261025",
-      "bytes": 2185,
-      "sha256": "b0f8501e576609c344f7611708a351128be6ff4f0526b04ab33ba27ebb12ce8c"
+      "bytes": 3826,
+      "sha256": "15a980fc9deeccda134d90d50d9a1fab380e7c4a51f4686ae74f9a4115310474"
     },
     {
       "name": "board-health-recheck-summary.json",
       "origin_path": "authored in docs/research-20261025/results/board-health-recheck-20261025",
-      "bytes": 2489,
-      "sha256": "7e02fc695d9fb112561a3810c5af9f88fb149db7a8d7686cb52bfab1b2a14cc8"
+      "bytes": 4595,
+      "sha256": "5b2ea7d5ab421a8d1a9f0f3a300f06e508745f48af4418c7ef10b82c5600bebc"
     },
     {
       "name": "05-tcp22-attempt1.json",
       "origin_path": "work/board-health-recheck-20261025/05-tcp22-attempt1.json",
       "bytes": 814,
       "sha256": "88936119ca0b7734915ecbcf9050f3791697d8c3afab831bb065bd4334a15527"
+    },
+    {
+      "name": "10-adapter-pnp-chain.txt",
+      "origin_path": "work/board-health-recheck-20261025/10-adapter-pnp-chain.txt",
+      "bytes": 3691,
+      "sha256": "ac71edc50b783b800c93f61706a46f42a3486b52ab533433ec882937560cb1e0"
+    },
+    {
+      "name": "11-tcp22-rndis-attempt1.json",
+      "origin_path": "work/board-health-recheck-20261025/11-tcp22-rndis-attempt1.json",
+      "bytes": 815,
+      "sha256": "8927e9f58963d2f8f6b8880ddb8df9fda554475829cf852e046726f7621b9356"
+    },
+    {
+      "name": "12-ping-10.132.86.1.txt",
+      "origin_path": "work/board-health-recheck-20261025/12-ping-10.132.86.1.txt",
+      "bytes": 547,
+      "sha256": "11a87ac0c991232e8804d3ef9a18f316a4f6bfb2ace6aa48695f7c6d2604adda"
     }
   ]
 }

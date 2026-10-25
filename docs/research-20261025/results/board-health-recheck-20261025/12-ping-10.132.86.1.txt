@@ -1,0 +1,14 @@
+target=10.132.86.1
+started_utc=2026-10-25T05:17:53.127Z
+
+   Destination: 10.132.86.1
+
+Ping Source          Address     Latency(ms) BufferSize(B) Status
+---- ------          -------     ----------- ------------- ------
+   1 DESKTOP-OMA8G0G 10.132.86.1           0            32 Success
+   2 DESKTOP-OMA8G0G 10.132.86.1           0            32 Success
+   3 DESKTOP-OMA8G0G 10.132.86.1           0            32 Success
+   4 DESKTOP-OMA8G0G 10.132.86.1           0            32 Success
+
+received=4
+finished_utc=2026-10-25T05:17:56.262Z
