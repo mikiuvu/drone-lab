@@ -20,6 +20,7 @@
 #include "companion/flight_feedback.hpp"
 #include "companion/imu_attitude.hpp"
 #include "companion/imu_clock.hpp"
+#include "companion/gyro_yaw_increment.hpp"
 #ifdef COMPANION_WITH_OPENCV
 #include "companion/rm_auto_aim.hpp"
 #endif
@@ -532,7 +533,7 @@ int main(int argc,char**argv){try{
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
   Udp observation(16000+o.vehicle),peers(17000+o.vehicle),mav(o.local);std::map<int,companion::PeerEstimate>peer_cache;
   Eigen::Vector2d reliable_odometry_xy(config.initial_pose.x_m,config.initial_pose.y_m);
-  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;companion::ArmorObservation npu_detection;companion::ArmorObservation npu_control;bool npu_world_valid=false;Eigen::Vector3d npu_world_target_m=Eigen::Vector3d::Zero();double npu_world_confidence=0;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false,yaw_aligned=false;double yaw_offset=0;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
+  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;companion::ArmorObservation npu_detection;companion::ArmorObservation npu_control;bool npu_world_valid=false;Eigen::Vector3d npu_world_target_m=Eigen::Vector3d::Zero();double npu_world_confidence=0;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false;companion::GyroYawSource gyro_yaw_source;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
   companion::ImuClockMapper imu_clock(o.imu_clock=="gazebo"?
       companion::ImuClockDomain::Gazebo:companion::ImuClockDomain::FirstArrival);
   companion::ImuAttitudeHistory attitude_history;
@@ -679,18 +680,25 @@ int main(int argc,char**argv){try{
             {"fields_updated",i.fields_updated},{"acceleration_frd_mps2",{i.xacc,i.yacc,i.zacc}},
             {"body_rate_frd_radps",{i.xgyro,i.ygyro,i.zgyro}},{"abs_pressure",i.abs_pressure}});
         if(!i.time_usec||i.time_usec<=latest_imu_boot_us||i.time_usec>static_cast<uint64_t>(std::numeric_limits<int64_t>::max())){
+          // 时间戳不可用或回退：不进入 yaw 源。超大时间戳若送入会推进已见时间，
+          // 让其后的正常样本永远被丢弃。
           ++imu_stamp_rejected;continue;
         }
         latest_imu_boot_us=i.time_usec;
         // PX4 initializes and may reset its compass/yaw during early startup.
         // Do not interpret that estimator reset as physical angular motion.
-        if(!sim_us||!attitude_history.latestTimeUs()||age(attitude_rx)>.25||age(start)<8.0) continue;
+        if(!sim_us||!attitude_history.latestTimeUs()||age(attitude_rx)>.25||age(start)<8.0){
+          gyro_yaw_source.breakAnchor(i.time_usec);continue;
+        }
         std::optional<Eigen::Vector3d> body_rate;
         if((i.fields_updated&0x38)==0x38)body_rate=Eigen::Vector3d(i.xgyro,-i.ygyro,-i.zgyro);
         const auto timed_attitude=attitude_history.at(i.time_usec,body_rate);
-        if(!timed_attitude){++imu_attitude_missing;continue;}
+        if(!timed_attitude){
+          // 缺同曝光姿态：打断锚点，不跨该段积分，也不回落 PX4 绝对航向。
+          gyro_yaw_source.breakAnchor(i.time_usec);++imu_attitude_missing;continue;
+        }
         const auto mapped=imu_clock.map(i.time_usec,sim_us);
-        if(!mapped)continue;
+        if(!mapped){gyro_yaw_source.breakAnchor(i.time_usec);continue;}
         if(!first_imu){
           estimator.reset(*mapped);first_imu=i.time_usec;bias_start=Clock::now();
           emit({{"kind","imu_clock_alignment"},{"sim_time_us",*mapped},{"imu_boot_time_us",first_imu},
@@ -705,12 +713,16 @@ int main(int argc,char**argv){try{
         const auto attitude_rotation=timed_attitude->body_to_world.toRotationMatrix();
         const double roll_flu=std::atan2(attitude_rotation(2,1),attitude_rotation(2,2));
         const double pitch_flu=std::atan2(-attitude_rotation(2,0),std::hypot(attitude_rotation(0,0),attitude_rotation(1,0)));
-        // 起点航向补偿只在首次对齐时确定；姿态已采样到本条 IMU 的源时间。
-        const double raw_yaw=std::atan2(attitude_rotation(1,0),attitude_rotation(0,0));
-        if(!yaw_aligned){yaw_offset=companion::wrapAngle(config.initial_pose.yaw_rad-raw_yaw);yaw_aligned=true;}
-        const double aligned_yaw=companion::wrapAngle(raw_yaw+yaw_offset);
-        companion::ImuSample sample; sample.sim_time_us=*mapped; sample.attitude_valid=true;
-        sample.roll_flu_rad=roll_flu; sample.pitch_flu_rad=pitch_flu; sample.yaw_enu_rad=aligned_yaw;
+        // PX4 姿态仍提供同曝光 roll/pitch；航向增量只取机体角速度，PX4 的估计重置
+        // 因此不会被当成转动。缺口或失效后重锚：本条不产生增量，源 yaw 保持，
+        // 跨缺口不做补偿。
+        const bool attitude_finite=std::isfinite(roll_flu)&&std::isfinite(pitch_flu);
+        const companion::GyroYawSource::Update gyro_yaw=gyro_yaw_source.update(i.time_usec,
+            body_rate?*body_rate:Eigen::Vector3d::Zero(),body_rate.has_value(),roll_flu,pitch_flu,attitude_finite);
+        // 首有效点 anchor 即为 true：历史照常初始化，不丢首个真实增量。
+        const bool yaw_source_valid=attitude_finite&&gyro_yaw.anchor_valid;
+        companion::ImuSample sample; sample.sim_time_us=*mapped; sample.attitude_valid=yaw_source_valid;
+        sample.roll_flu_rad=roll_flu; sample.pitch_flu_rad=pitch_flu; sample.yaw_enu_rad=gyro_yaw.yaw_rad;
         // 加速度计给的是比力：先 FRD→FLU，再旋到世界系并补重力，得到平移加速度。
         Eigen::Vector3d specific_flu(i.xacc,-i.yacc,-i.zacc);
         const double acceleration_yaw=estimator.yawAfterImu(sample);
@@ -738,16 +750,26 @@ int main(int argc,char**argv){try{
           if(!visual_contact&&close_to_target&&impulse>(visual_contact?8.0:team_settings.value("impact_acceleration_mps2",2.0))){++impact_seq;last_impact_us=sim_us;if(!visual_contact)estimator.fuseMapContact(std::max(sim_us,estimator.estimate().sim_time_us),Eigen::Vector3d::UnitX(),tx-team_settings.value("contact_radius_m",.041));emit({{"kind","impact"},{"sim_time_us",sim_us},{"impact_seq",impact_seq},{"acceleration_mps2",raw_linear.head<2>().norm()},{"normal_deceleration_mps2",deceleration}});}
         }
         // 未解锁静置期间统计加速度偏置；样本数量和经过时间同时满足才认为可用。
-        if(!bias_ready&&!flight.armed&&flight.landed&&age(bias_start)<2.0&&raw_linear.allFinite()&&raw_linear.norm()<40){
+        if(!bias_ready&&!flight.armed&&flight.landed&&sample.attitude_valid&&age(bias_start)<2.0&&raw_linear.allFinite()&&raw_linear.norm()<40){
           bias_sum+=raw_linear; ++bias_samples; imu_linear_bias=bias_sum/static_cast<double>(bias_samples);
           if(bias_samples>=80&&age(bias_start)>.8) bias_ready=true;
         }
         sample.acceleration_enu_mps2=raw_linear-(bias_ready?imu_linear_bias:Eigen::Vector3d::Zero());
-        sample.acceleration_valid=bias_ready&&(i.fields_updated&7)==7&&sample.acceleration_enu_mps2.allFinite()&&sample.acceleration_enu_mps2.norm()<15;
+        sample.acceleration_valid=bias_ready&&sample.attitude_valid&&(i.fields_updated&7)==7&&sample.acceleration_enu_mps2.allFinite()&&sample.acceleration_enu_mps2.norm()<15;
         sample.pressure_valid=i.fields_updated&(1<<9); sample.absolute_pressure_hpa=i.abs_pressure;
         const auto disturbance=sensor_disturbance();
         if(!flight.armed||(team_enabled&&disturbance&&sim_us<disturbance+400000))sample.acceleration_valid=false;
+        const bool record_yaw_input=record_imu_input||landing_recording();
+        const double map_yaw_before=record_yaw_input?estimator.estimate().pose.yaw_rad:0.0;
         estimator.predict(sample); estimator.fuseBaroPressure(sample);
+        if(record_yaw_input)emit({{"kind","gyro_yaw_input"},{"sim_time_us",sim_us},
+            {"source_us",i.time_usec},{"mapped_us",*mapped},
+            {"delta_rad",gyro_yaw.delta_rad?json(*gyro_yaw.delta_rad):json(nullptr)},
+            {"source_yaw_rad",gyro_yaw.yaw_rad},{"anchor_valid",gyro_yaw.anchor_valid},
+            {"rate_valid",body_rate.has_value()},{"attitude_valid",sample.attitude_valid},
+            {"roll_flu_rad",roll_flu},{"pitch_flu_rad",pitch_flu},
+            {"gyro_flu_radps",{body_rate?(*body_rate).x():0.0,body_rate?(*body_rate).y():0.0,body_rate?(*body_rate).z():0.0}},
+            {"map_yaw_before_rad",map_yaw_before},{"map_yaw_after_rad",estimator.estimate().pose.yaw_rad}});
         if(!flight.armed&&flight.landed&&std::abs(estimator.estimate().pose.z_m-team_settings.value("home_ground_z_m",config.initial_pose.z_m-.0375)-team_settings.value("body_clearance_m",.0125))<.08)estimator.resetInertialVelocityWhileLanded(sample.sim_time_us);
         imu_rx=Clock::now();
       }      else if(msg.msgid==MAVLINK_MSG_ID_COMMAND_ACK){mavlink_command_ack_t a;mavlink_msg_command_ack_decode(&msg,&a);emit({{"kind","command_ack"},{"command",a.command},{"result",a.result},{"sim_time_us",sim_us}});}

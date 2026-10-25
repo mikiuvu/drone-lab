@@ -258,7 +258,7 @@ class FlightFeedbackIOTest(unittest.TestCase):
             stamp = 1_000_000 + int((time.monotonic() - started) * 1e6)
             self.send_sensors(stamp)
             time.sleep(0.01)
-        source = (stamp // 1000 + 100) * 1000
+        source = (stamp // 1000 + 101) * 1000
 
         def send_sample(imu_stamp, attitude_stamp, yaw, acceleration_x=0, yaw_rate=1):
             attitude = struct.pack("<Iffffff", attitude_stamp // 1000, 0, 0, yaw, 0, 0, yaw_rate)
@@ -285,6 +285,9 @@ class FlightFeedbackIOTest(unittest.TestCase):
             self.fail(f"Expected yaw {expected} after IMU {imu_stamp}, latest: "
                       f"{estimates[-1] if estimates else None}")
 
+        # 与 warmup 末帧间隔超过重锚阈值：本条只重建陀螺仪锚点、不产生增量，世界航向保持 0。
+        send_sample(source, source, 0)
+        expect_yaw(0.0, source)
         send_sample(source + 20_000, source, 0)
         expect_yaw(-0.02, source + 20_000)
         send_sample(source + 30_000, source - 1000, 1)
@@ -322,27 +325,35 @@ class FlightFeedbackIOTest(unittest.TestCase):
         attitudes = [row for row in recorded_rows(self.root / "companion_240.jsonl")
                      if row.get("kind") == "attitude_input" and row["time_boot_ms"] == source // 1000]
         self.assertEqual(attitudes[-1]["rpy_frd_rad"], [0, 0, 0])
-        # 重置判定小段：零角速度、无外推漂移，世界航向期望值就是姿态本身的航向。
+        # 后半段角速度归零：梯形积分把 1→0 的过渡段算成 -0.005，世界航向停在 -0.045，
+        # 之后的 PX4 绝对航向重置或渐变都不再带动它。
         send_sample(source + 50_000, source + 50_000, 0, yaw_rate=0)
-        expect_yaw(0.0, source + 50_000)
+        expect_yaw(-0.045, source + 50_000)
         # 被接受的新时间戳大 yaw 是估计器重置：只抵消原始跳变，世界航向保持连续。
         send_sample(source + 60_000, source + 60_000, 1.5, yaw_rate=0)
-        expect_yaw(0.0, source + 60_000)
+        expect_yaw(-0.045, source + 60_000)
         # 姿态时间戳晚于 IMU 曝光，曝光落在重置前后两个姿态之间，仍必须连续。
         send_sample(source + 70_000, source + 80_000, 2.0, yaw_rate=0)
-        expect_yaw(0.0, source + 70_000)
+        expect_yaw(-0.045, source + 70_000)
         # 乱序和重复时间戳的大 yaw 不是重置，也不污染重置判定。
         send_sample(source + 90_000, source + 70_000, -1.0, yaw_rate=0)
-        expect_yaw(0.0, source + 90_000)
+        expect_yaw(-0.045, source + 90_000)
         send_sample(source + 100_000, source + 80_000, -1.0, yaw_rate=0)
-        expect_yaw(0.0, source + 100_000)
-        # 被拒绝的帧之后，正常的小角变化仍按原始 yaw 差连续变化。
+        expect_yaw(-0.045, source + 100_000)
+        # 被拒绝的帧之后角速度仍为零，世界航向不随原始 yaw 变化。
         send_sample(source + 110_000, source + 110_000, 2.1, yaw_rate=0)
-        expect_yaw(-0.1, source + 110_000)
+        expect_yaw(-0.045, source + 110_000)
         # 非有限 yaw 不参与重置判定，随后的有效重置仍保持连续。
         send_sample(source + 120_000, source + 120_000, float("nan"), yaw_rate=0)
         send_sample(source + 130_000, source + 130_000, 3.0, yaw_rate=0)
-        expect_yaw(-0.1, source + 130_000)
+        expect_yaw(-0.045, source + 130_000)
+        # 连续渐变的外部航向参考同样不带动物理航向。
+        send_sample(source + 140_000, source + 140_000, 3.01, yaw_rate=0)
+        expect_yaw(-0.045, source + 140_000)
+        send_sample(source + 150_000, source + 150_000, 3.02, yaw_rate=0)
+        expect_yaw(-0.045, source + 150_000)
+        send_sample(source + 160_000, source + 160_000, 3.03, yaw_rate=0)
+        expect_yaw(-0.045, source + 160_000)
 
     def test_gazebo_imu_clock_preserves_source_epoch(self):
         self.grounded()
