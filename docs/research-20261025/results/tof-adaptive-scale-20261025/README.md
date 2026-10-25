@@ -57,10 +57,10 @@ w         = 1 / (sigma^2 * (1 + (r/c)^2))
 - 稀疏两例在同一个探针区间内先后调用两次 `fuseTof`（先 sensor 2 后 sensor 0），
   `probe_linearize` 是两次之和：clean=2（1 次退化 `too_few_structural_returns` + 1 次普通主调用收敛），
   foreground=6（1 次退化 + 5 次普通主循环未收敛）。
-- 每轮 linearize 访问 3×64=192 个 cell。观测收集数组 `std::array<LineObservation,192>`（sizeof 56，
-  192×56=10752 字节）与排序数组 `std::array<double,192>`（192×8=1536 字节）合计 12288 字节栈空间，
-  容量固定来自 3 个缓存 × 64 cell；`sensor_index` 已在 `fuseTof` 入口校验为 0..2，越界帧直接以
-  `tof_invalid_or_duplicate` 返回，构成数组边界依据。
+- 每轮 linearize 最多访问 192 个 cell（3 个缓存 × 64 cell，实际取决于缓存新鲜度与姿态）。观测收集数组
+  `std::array<LineObservation,192>`（sizeof 56，192×56=10752 字节）与排序数组 `std::array<double,192>`
+  （192×8=1536 字节）两数组 sizeof 合计 12288 B，未计其它局部对象与编译器栈布局。`sensor_index` 已在
+  `fuseTof` 入口校验为 0..2，越界帧直接以 `tof_invalid_or_duplicate` 返回，构成数组边界依据。
 
 ## 自适应 trace
 
