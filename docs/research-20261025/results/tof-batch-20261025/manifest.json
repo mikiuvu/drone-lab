@@ -1,7 +1,7 @@
 {
   "task": "tof-batch-20261025",
   "date": "2026-10-25",
-  "scope": "read-only exact geometry-query key counting for Estimator::fuseTof; probe lives in work/tof-batch-20261025/diag, production sources unchanged; conclusions limited to this window and to board_localization_replay consumption order",
+  "scope": "read-only exact geometry-query key counting for Estimator::fuseTof plus a first-round single-block reuse candidate probe; probe lives in work/tof-batch-20261025/diag, production sources unchanged; conclusions limited to this window and to board_localization_replay consumption order",
   "origin_dir": "work/tof-batch-20261025",
   "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
   "source": {
@@ -17,8 +17,8 @@
       {
         "name": "estimator_tail.cpp",
         "path": "work/tof-batch-20261025/diag/estimator_tail.cpp",
-        "bytes": 53246,
-        "sha256": "797124523d55e744d4de3bc888a4b8ce1df6b573fb5be239e95156bc2352e444"
+        "bytes": 56253,
+        "sha256": "02e39c6930babe0600a6744246f70c2a174047db2c3067334c6ff949f118f356"
       },
       {
         "name": "tail_probe.hpp",
@@ -72,7 +72,7 @@
       "path": "docs/research-20261025/results/tof-tail-20261025/raw/phase/eq-production.trace.jsonl",
       "bytes": 1583109,
       "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
-      "note": "production reference trace for the 1454-record core comparison; not copied into this directory"
+      "note": "production reference trace for the 1454-record core comparison and for the block-candidate byte-identity check; not copied into this directory"
     },
     {
       "path": "docs/research-20261025/results/tof-tail-20261025/manifest.json",
@@ -83,14 +83,26 @@
     {
       "name": "README.md",
       "origin_path": "docs/research-20261025/results/tof-batch-20261025/README.md",
-      "bytes": 7351,
-      "sha256": "8f5a8817d9f753db193623800e0c0eee64a1f35120ab6575015607782146d283"
+      "bytes": 8522,
+      "sha256": "e5efdb5a1547cfbecc20b27372c0c6712e632951f2a556452bd2b670019e3a23"
     },
     {
       "name": "geom-key-seed2027.json",
       "origin_path": "work/tof-batch-20261025/geom-key-seed2027.json",
       "bytes": 327,
       "sha256": "763c736eca079b0b33b6ce44987c4c1a8046a4cad4ee83cba3a6c3922f04b133"
+    },
+    {
+      "name": "block-key.json",
+      "origin_path": "work/tof-batch-20261025/block-key-1.json",
+      "bytes": 403,
+      "sha256": "1dcfc96f9d649e4813f4fd5438167196d0ef665101db242fa7cd411be3daecf3"
+    },
+    {
+      "name": "block-candidate.txt",
+      "origin_path": "docs/research-20261025/results/tof-batch-20261025/block-candidate.txt",
+      "bytes": 1962,
+      "sha256": "1f3bd08911ecfca5bfe1c563238aafb32278d72f8bf5974283502daa4d5885d3"
     },
     {
       "name": "replay-result.json",
@@ -107,8 +119,8 @@
     {
       "name": "sources/estimator-geomkey.diff",
       "origin_path": "work/tof-batch-20261025/diag/estimator_tail.cpp 相对 work/tof-tail-20261025/diag/estimator_tail.cpp",
-      "bytes": 7049,
-      "sha256": "3c16799aba592a577a20ba4adc5ba02108425f3c626ccc8bb54515488a039693"
+      "bytes": 12304,
+      "sha256": "3df26dbda27bfe1bc95387da8bd33ece5db13267d8f5b072ebf7c8e4ca7f43f9"
     },
     {
       "name": "sources/CMakeLists.txt",

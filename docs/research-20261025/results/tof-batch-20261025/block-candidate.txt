@@ -1,0 +1,20 @@
+候选：仅每次 fuseTof 第 0 轮、每 sensor 一个 64 cell block（3 个 block），trigger stamp 变化即清空；
+key 为 sensor/frame stamp/曝光位姿/曝光旋转，按位比较；第 1-4 轮不读不写缓存。
+
+运行（仓库根目录，WSL Ubuntu-22.04）：
+  work/tof-batch-20261025/diag/build/tail_trace_replay --map build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap
+    --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl
+    --start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0
+  GEOM_BLOCK=1（启用候选）与 GEOM_BLOCK=0（关闭候选，对照）各跑一次。
+
+GEOM_BLOCK=1 计数：
+  {"queries":2948,"distinct_theoretical":2778,"hits_theoretical_any":170,"raycasts_total":47574,"raycasts_saved_theoretical":0,"caps":[5,6],"hits_bounded":[170,170],"raycasts_saved_bounded":[0,0],"stamps":151,"stamps_with_saved":0,"max_saved_per_stamp":0,"max_raycasts_per_stamp":695,"stamps_saved_ge":[0,0,0,0,0],"block_enabled":1,"block_round0_queries":689,"block_hits":170,"block_saved_raycasts":2725}
+
+GEOM_BLOCK=0 计数：
+  {"queries":2948,"distinct_theoretical":2778,"hits_theoretical_any":170,"raycasts_total":50299,"raycasts_saved_theoretical":2725,"caps":[5,6],"hits_bounded":[170,170],"raycasts_saved_bounded":[2725,2725],"stamps":151,"stamps_with_saved":102,"max_saved_per_stamp":80,"max_raycasts_per_stamp":775,"stamps_saved_ge":[48,23,8,1,0],"block_enabled":0,"block_round0_queries":0,"block_hits":0,"block_saved_raycasts":0}
+
+trace SHA-256：
+  归档生产参照 : 413804D46512D9E093BB5750BD416360944B8C058E8B95529A97743605996EF0
+  GEOM_BLOCK=1 : 413804D46512D9E093BB5750BD416360944B8C058E8B95529A97743605996EF0
+  GEOM_BLOCK=0 : 413804D46512D9E093BB5750BD416360944B8C058E8B95529A97743605996EF0
+三者相同，候选复用的观测与直接计算逐位一致，未改变滤波行为。

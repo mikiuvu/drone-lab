@@ -96,21 +96,46 @@ missing_required=0 core_differing=0`。回放结果 `xy_rmse_m` 0.03692680576521
 `docs/research-20261025/results/tof-tail-20261025/raw/phase/eq-production.trace.jsonl` 与
 `tof-tail-20261025/manifest.json` 引用；逐条对照输出见 `trace-compare.txt`。
 
-## 候选与 write-set
+## 首轮单 block 候选
 
-- 每 sensor 有界 5 pose memo 可覆盖本窗口全部 170 次重复，但收益只在每 tick 三路连续调用的消费
-  顺序下成立；实机 `runner.cpp` 顺序下预计无命中，不作为生产方案。
-- 更小候选：仅缓存每次 `fuseTof` 第 0 轮、每 sensor 一个 64 cell block（3 个 block），
-  trigger stamp 变化即清空，key 仍为 sensor/frame stamp/曝光位姿/曝光旋转；第 1–4 轮不读不写缓存。
-  该候选的有界计数见后续阶段记录。
-- 若最终实施，write-set 为 `simulation/companion/src/estimator.cpp`（必要时
-  `simulation/companion/include/companion/estimator.hpp`）；不改 `terrain`/`map`/`CMakeLists`/`runner`/`report`。
+比 5 pose memo 更小的形态：仅缓存每次 `fuseTof` 第 0 轮、每 sensor 一个 64 cell block（共 3 个
+block），trigger stamp 变化即清空；key 仍为 sensor/frame stamp/曝光位姿/曝光旋转，按位比较；
+第 1–4 轮不读不写缓存。同 stamp 内每帧只做一次 key 比较，不逐 cell 哈希，不保留多 pose 历史。
+
+| 项 | 值 |
+| --- | ---: |
+| 第 0 轮帧-线性化 | 689 |
+| 命中 | 170 |
+| 节省 raycast | 2725 |
+| 启用后 raycast 总数 | 50299 → 47574 |
+| 启用后单 stamp 峰值 raycast | 775 → 695 |
+
+复用逐位等价：启用与关闭该候选的 trace 都与归档生产参照 SHA-256
+`413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0` 相同，滤波行为不变。
+运行命令与两次计数见 `block-candidate.txt`、`block-key.json`。
+
+## 主链收益
+
+170 次命中全部发生在同一 trigger stamp 内的连续调用之间：有界同 stamp 清空后的命中数与全历史
+去重一致，说明本窗口没有任何跨 stamp 的 key 重复。真实 `runner.cpp` 的 `navigation_due` 每
+≥20 ms 只取一帧，同 stamp 三路帧落在相邻导航周期，其间 `estimator.predict`（`runner.cpp:744`）
+与 `estimator.advanceTo`（`runner.cpp:798`）已推进 `state_`，`age`、曝光位姿与姿态差随之变化，
+key 不再相同。该顺序下预计命中为 0，上述 5.42% 与 2725 次 raycast 不构成实机主控优化收益；
+收益只在每 tick 三路连续调用的回放驱动下成立。
+
+## write-set
+
+若后续决定实施：`simulation/companion/src/estimator.cpp`（必要时
+`simulation/companion/include/companion/estimator.hpp` 新增成员）。不改
+`terrain`/`map`/`CMakeLists`/`runner`/`report`。
 
 ## 证据文件
 
 | 路径 | 内容 |
 | --- | --- |
 | `geom-key-seed2027.json` | 探针计数输出 |
+| `block-key.json` | 首轮单 block 候选的计数输出 |
+| `block-candidate.txt` | 候选运行命令、两次计数与 trace SHA 对照 |
 | `replay-result.json` | 该次回放的驱动结果 |
 | `trace-compare.txt` | trace 逐字节与 core 字段对照 |
 | `sources/estimator-geomkey.diff` | 相对 `tof-tail-20261025` diag 副本的探针改动 |
