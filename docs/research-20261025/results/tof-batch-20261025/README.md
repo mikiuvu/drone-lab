@@ -2,24 +2,36 @@
 
 seed 2027、10 s 固定回放（SAH map、453 帧、151 个 ToF stamp）下的只读计数。探针位于
 `work/tof-batch-20261025/diag`（`work/tof-tail-20261025/diag` 副本加几何 key 计数），未修改生产源码。
+结论只适用于本窗口与本回放驱动的消费顺序。
 
 ## 结论
 
 - `fuseTof` 每次调用先把本路帧写入 `tof_cache_`，再对全部新鲜未吸收帧做最多五轮 `linearize`；
   每轮遍历所有缓存帧 × 64 cell（terrain 分支即 raycast）。只有走完 `update()` 的调用才写
-  `assimilated_tof_us_`，被 gate 的路径在 `update` 前返回，不改 `state_`。
-- 同一 trigger stamp 内，前序调用被 gate 时 `state_.pose` 与 `state_.sim_time_us` 不变，后续调用
-  第 0 轮的 `prior`、`current_rotation(prior)`、`age` 与之前调用逐位相同，旧帧观测被精确重算。
-  缓存槽只增不减，重复仅限第 0 轮；第 1–4 轮从已移动的 `working` 出发，几何不同。
-- 跨 stamp 不存在精确复用：`advanceTo` 推进位姿与速度，`age` 变化，`attitude_delta` 随 IMU 姿态
-  历史推进而变，且到达帧会覆盖对应 sensor 槽。
+  `assimilated_tof_us_`；在 `update` 前返回的路径不写该时间戳，也不更新 `state_`。
+- 同一 trigger stamp 内，前序调用在 `update` 前返回时，后续调用不再推进时间：`advanceTo` 已使
+  `state_.sim_time_us` 等于该 stamp，再次调用直接返回。因此后续调用第 0 轮的 `prior`、
+  `current_rotation(prior)`、`age` 与之前调用逐位相同，旧帧观测被精确重算。缓存槽只增不减，
+  本窗口内重复只出现在第 0 轮；第 1–4 轮从已移动的 `working` 出发，几何不同。
+- 本窗口内跨 stamp 未出现精确复用：`advanceTo` 推进位姿与速度，`age` 变化，`attitude_delta`
+  随 IMU 姿态历史推进而变，且到达帧会覆盖对应 sensor 槽。该结论限于本窗口，不外推到其他输入。
 - 全窗口 2948 次帧-线性化中 170 次（5.77%）与更早的几何 query 完全同 key；对应 50299 次 raycast
   中 2725 次（5.42%）可复用。
 - 有界每 sensor 最近 5 pose 或 6 pose（trigger stamp 变化即清空）的命中数与全历史去重完全相同
-  （170 次 / 2725 次 raycast）。全部精确重复都落在同一 stamp 内且不超过 5 个最近 pose，
-  因此有界 memo 即可覆盖全部收益，不需要全历史缓存。
+  （170 次 / 2725 次 raycast）。本窗口内全部精确重复都落在同一 stamp 内且不超过 5 个最近 pose。
 - 最重 stamp 775 次 raycast 可省 80 次（−10.3%）；单 stamp 节省 ≥20 / ≥40 / ≥60 / ≥80 次的
   stamp 数为 48 / 23 / 8 / 1。
+
+## 消费顺序
+
+本计数来自 `simulation/research/board_localization_replay.cpp`：它在每个 tick 处理所有到期曝光，
+同一 stamp 的三路帧连续三次调用 `fuseTof`，构成上面的重复来源。
+
+真实 `simulation/companion/src/runner.cpp` 的消费顺序不同：`navigation_due` 每 ≥20 ms 成立一次
+（`runner.cpp:793`），每个成立周期只 `tof_queue.take()` 一帧（`runner.cpp:1429`；`LatestTof::take`
+返回最早待处理帧）。三路同 stamp 帧因此落在相邻导航周期，期间 `estimator.predict`（100 Hz IMU，
+`runner.cpp:744`）与 `estimator.advanceTo`（`runner.cpp:798`）已推进 `state_`，`age`、曝光位姿与
+姿态差随之变化，key 不再相同。该顺序下精确复用预计不出现，5.42% 不构成实机主控优化收益。
 
 ## key 口径
 
@@ -48,37 +60,51 @@ seed 2027、10 s 固定回放（SAH map、453 帧、151 个 ToF stamp）下的�
 
 完整输出见 `geom-key-seed2027.json`。
 
-## 输入与参数
+## 输入与哈希
 
-| 输入 | 路径 |
-| --- | --- |
-| SAH map | `build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap` |
-| 真值轨迹 | `simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl` |
-| ToF 量测 | `build/localization-realtime-host/recompute/frames.jsonl` |
+| 输入 | bytes | SHA-256 | 路径 |
+| --- | ---: | --- | --- |
+| SAH map | 40881892 | `97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6` | `build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap` |
+| 真值轨迹 | 2722432 | `245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa` | `simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl` |
+| ToF 量测 | 325222 | `ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5` | `build/localization-realtime-host/recompute/frames.jsonl` |
 
 参数 `--start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0`。
 ToF 量测来自仿真误差模型，相机与 ToF 未接入。
 
+## 来源与版本
+
+| 项 | 值 |
+| --- | --- |
+| ToF 生产路径起点 | `f2be1313b0733dd5afb4d5a2f7eeffab1434bf70` |
+| 调查时仓库 HEAD | `2107232a92170cb67801ca4da7bcbf1310a77689` |
+| `f2be1313..2107232` 内对 `estimator.cpp`/`terrain.cpp`/`board_localization_replay.cpp` 的提交 | 无 |
+| 探针基线 | `work/tof-tail-20261025/diag/estimator_tail.cpp`，SHA-256 `93c1b80552f4ff2bd946848fd95eea219d4317ce97506dde03e7289aa7010384` |
+| 探针副本 | `work/tof-batch-20261025/diag/estimator_tail.cpp`，SHA-256 `797124523d55e744d4de3bc888a4b8ce1df6b573fb5be239e95156bc2352e444` |
+| 探针 `tail_probe.hpp` | SHA-256 `f44d676e3b6d30c3fc5f99c2de7b51be692d4c006af8a8f0972df4dfd042b475` |
+| 探针 `terrain_tail.cpp` | SHA-256 `229cf514b4306c167f8ec009868958ac1a0a41cfb6bb7e3c2eb07989ca095ad5` |
+| 探针 CMake | SHA-256 `b3bdb991b5c8b0448a8b1cf89b718b9baf32a2fb6b363045ed3901b5d8c7705e` |
+
 ## 行为未变
 
-同参数 trace 与归档生产参照逐字节相同：1583109 B / 1454 行 / SHA-256 `413804d4…96ef0`；
+同参数 trace 与归档生产参照逐字节相同：1583109 B / 1454 行 / SHA-256
+`413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0`；
 `compare-trace-core.py` 输出 `records=1454 kinds={tof:453,tick:1001} cov_lengths=[49]
 missing_required=0 core_differing=0`。回放结果 `xy_rmse_m` 0.03692680576521179、input fingerprint
-`de64c59c27a8162a`、tof fingerprint `df613bc18183bcbf`，均与归档一致。明细见
-`trace-compare.txt`、`replay-result.json`。
+`de64c59c27a8162a`、tof fingerprint `df613bc18183bcbf`，均与归档一致。
 
-## 最小优化方案与 write-set
+参照 trace 未复制到本目录，按归档路径
+`docs/research-20261025/results/tof-tail-20261025/raw/phase/eq-production.trace.jsonl` 与
+`tof-tail-20261025/manifest.json` 引用；逐条对照输出见 `trace-compare.txt`。
 
-- 方案：在 `Estimator` 内为每路 sensor 维护有界几何 query memo（≤5 个最近 pose，trigger stamp
-  变化时清空）。`linearize` 命中时直接复用该帧的观测增量，不再逐 cell 调用
-  `terrainObservation`/`lineObservation`。不缓存滤波结果，`update`、`assimilated_tof_us_` 与统计
-  语义保持不变。
-- memo 载荷需包含该帧按 cell 顺序的观测列表（残差、雅可比、法向），以便 `first_normal`/
-  `independent_normals` 的地形独立性判定与 `info`/`gradient`/`count`/`sum_squared` 聚合逐位复现。
-- 预期：总 raycast −5.42%，最重 stamp 775→695（−10.3%）。
-- write-set：`simulation/companion/src/estimator.cpp`（必要时
-  `simulation/companion/include/companion/estimator.hpp` 新增成员）；ToF 相关测试与 replay 小文档。
-  不改 `terrain`/`map`/`CMakeLists`/`runner`/`report`。
+## 候选与 write-set
+
+- 每 sensor 有界 5 pose memo 可覆盖本窗口全部 170 次重复，但收益只在每 tick 三路连续调用的消费
+  顺序下成立；实机 `runner.cpp` 顺序下预计无命中，不作为生产方案。
+- 更小候选：仅缓存每次 `fuseTof` 第 0 轮、每 sensor 一个 64 cell block（3 个 block），
+  trigger stamp 变化即清空，key 仍为 sensor/frame stamp/曝光位姿/曝光旋转；第 1–4 轮不读不写缓存。
+  该候选的有界计数见后续阶段记录。
+- 若最终实施，write-set 为 `simulation/companion/src/estimator.cpp`（必要时
+  `simulation/companion/include/companion/estimator.hpp`）；不改 `terrain`/`map`/`CMakeLists`/`runner`/`report`。
 
 ## 证据文件
 

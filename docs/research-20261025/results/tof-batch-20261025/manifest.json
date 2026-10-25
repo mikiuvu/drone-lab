@@ -1,21 +1,90 @@
 {
   "task": "tof-batch-20261025",
   "date": "2026-10-25",
-  "scope": "read-only exact geometry-query key counting for Estimator::fuseTof; probe lives in work/tof-batch-20261025/diag, production sources unchanged",
+  "scope": "read-only exact geometry-query key counting for Estimator::fuseTof; probe lives in work/tof-batch-20261025/diag, production sources unchanged; conclusions limited to this window and to board_localization_replay consumption order",
   "origin_dir": "work/tof-batch-20261025",
   "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
-  "inputs": {
-    "map": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
-    "trajectory": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
-    "measurements": "build/localization-realtime-host/recompute/frames.jsonl",
-    "args": "--start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0"
+  "source": {
+    "tof_path_base_commit": "f2be1313b0733dd5afb4d5a2f7eeffab1434bf70",
+    "head_at_investigation": "2107232a92170cb67801ca4da7bcbf1310a77689",
+    "tof_path_changed_between": false,
+    "tof_path_files": [
+      "simulation/companion/src/estimator.cpp",
+      "simulation/companion/src/terrain.cpp",
+      "simulation/research/board_localization_replay.cpp"
+    ],
+    "probe_files": [
+      {
+        "name": "estimator_tail.cpp",
+        "path": "work/tof-batch-20261025/diag/estimator_tail.cpp",
+        "bytes": 53246,
+        "sha256": "797124523d55e744d4de3bc888a4b8ce1df6b573fb5be239e95156bc2352e444"
+      },
+      {
+        "name": "tail_probe.hpp",
+        "path": "work/tof-batch-20261025/diag/tail_probe.hpp",
+        "bytes": 473,
+        "sha256": "f44d676e3b6d30c3fc5f99c2de7b51be692d4c006af8a8f0972df4dfd042b475"
+      },
+      {
+        "name": "terrain_tail.cpp",
+        "path": "work/tof-batch-20261025/diag/terrain_tail.cpp",
+        "bytes": 17734,
+        "sha256": "229cf514b4306c167f8ec009868958ac1a0a41cfb6bb7e3c2eb07989ca095ad5"
+      },
+      {
+        "name": "CMakeLists.txt",
+        "path": "work/tof-batch-20261025/diag/CMakeLists.txt",
+        "bytes": 1361,
+        "sha256": "b3bdb991b5c8b0448a8b1cf89b718b9baf32a2fb6b363045ed3901b5d8c7705e"
+      },
+      {
+        "name": "baseline estimator_tail.cpp",
+        "path": "work/tof-tail-20261025/diag/estimator_tail.cpp",
+        "bytes": 48574,
+        "sha256": "93c1b80552f4ff2bd946848fd95eea219d4317ce97506dde03e7289aa7010384"
+      }
+    ]
   },
+  "inputs": [
+    {
+      "name": "map",
+      "path": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    {
+      "name": "trajectory",
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    {
+      "name": "measurements",
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    }
+  ],
+  "args": "--start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0",
+  "referenced_evidence": [
+    {
+      "path": "docs/research-20261025/results/tof-tail-20261025/raw/phase/eq-production.trace.jsonl",
+      "bytes": 1583109,
+      "sha256": "413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0",
+      "note": "production reference trace for the 1454-record core comparison; not copied into this directory"
+    },
+    {
+      "path": "docs/research-20261025/results/tof-tail-20261025/manifest.json",
+      "note": "manifest of the archived diag probe baseline and trace evidence"
+    }
+  ],
   "files": [
     {
       "name": "README.md",
       "origin_path": "docs/research-20261025/results/tof-batch-20261025/README.md",
-      "bytes": 5158,
-      "sha256": "32bb82aaf1e9a3b1d8584ce2e36b50c46c8cf9bae93f51939ba443587975a841"
+      "bytes": 7351,
+      "sha256": "8f5a8817d9f753db193623800e0c0eee64a1f35120ab6575015607782146d283"
     },
     {
       "name": "geom-key-seed2027.json",
