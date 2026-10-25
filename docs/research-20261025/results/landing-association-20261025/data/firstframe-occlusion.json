@@ -1,0 +1,614 @@
+{
+  "run": "run_20261025_133204",
+  "exposure_us": 109297000,
+  "cells": [
+    58,
+    59,
+    60,
+    61
+  ],
+  "body_approximation": {
+    "radius_m": 0.052,
+    "half_height_m": 0.016,
+    "note": "collision cylinder only; a miss does not rule out props or the visual mesh"
+  },
+  "results": [
+    {
+      "variant": 0,
+      "sensor": 0,
+      "cell": 58,
+      "distance_m": 0.284889126,
+      "map_depth_m": 0.3651674088181645,
+      "depth_diff_m": -0.08027828281816451,
+      "measured_endpoint": [
+        -0.874805463436244,
+        -0.9992600556089943,
+        1.6375921603992507
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.253550499893562,
+          "endpoint_to_center_xy_m": 0.25271280564667864,
+          "endpoint_to_center_z_m": 0.02059353924072238,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.19891647119545763,
+          "endpoint_to_center_xy_m": 0.19784718803291676,
+          "endpoint_to_center_z_m": 0.020597395474210023,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.04750115270523828,
+          "endpoint_to_center_xy_m": 0.04280548005373857,
+          "endpoint_to_center_z_m": 0.02059248371846767,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.29796526754277425,
+            0.32961447126158205
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 2,
+      "sensor": 0,
+      "cell": 58,
+      "distance_m": 0.284889126,
+      "map_depth_m": 0.3379673262688615,
+      "depth_diff_m": -0.05307820026886151,
+      "measured_endpoint": [
+        -0.8533089348986136,
+        -0.9908165197907698,
+        1.634241410243426
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.27325881618524683,
+          "endpoint_to_center_xy_m": 0.27271425860694604,
+          "endpoint_to_center_z_m": 0.017242789084897625,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.21088497296579173,
+          "endpoint_to_center_xy_m": 0.21017855515738165,
+          "endpoint_to_center_z_m": 0.017246645318385267,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.05009773583864725,
+          "endpoint_to_center_xy_m": 0.047037280532719085,
+          "endpoint_to_center_z_m": 0.017241733562642914,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.28829660196796103,
+            0.298510055453812
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 0,
+      "sensor": 0,
+      "cell": 59,
+      "distance_m": 0.235198756,
+      "map_depth_m": 0.3815123972877463,
+      "depth_diff_m": -0.14631364128774627,
+      "measured_endpoint": [
+        -0.9249234829360874,
+        -1.0306622901515645,
+        1.6556006878971132
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.20219082346609393,
+          "endpoint_to_center_xy_m": 0.19847168447263958,
+          "endpoint_to_center_z_m": 0.038602066738584906,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.19122437641962636,
+          "endpoint_to_center_xy_m": 0.18728679838298629,
+          "endpoint_to_center_z_m": 0.03860592297207255,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.07921506390549433,
+          "endpoint_to_center_xy_m": 0.06917360972674697,
+          "endpoint_to_center_z_m": 0.038601011216330194,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.2999585137257391,
+            0.35404120929762245
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 2,
+      "sensor": 0,
+      "cell": 59,
+      "distance_m": 0.235198756,
+      "map_depth_m": 0.3599765948436116,
+      "depth_diff_m": -0.1247778388436116,
+      "measured_endpoint": [
+        -0.9022976444851549,
+        -1.0239381175466296,
+        1.6522771905325924
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.21939134432250745,
+          "endpoint_to_center_xy_m": 0.21653633530323813,
+          "endpoint_to_center_z_m": 0.03527856937406404,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.19865034193117956,
+          "endpoint_to_center_xy_m": 0.19549196605646518,
+          "endpoint_to_center_z_m": 0.03528242560755168,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.05973748389701801,
+          "endpoint_to_center_xy_m": 0.04820854694742299,
+          "endpoint_to_center_z_m": 0.03527751385180933,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.28794298884668246,
+            0.32931258582314515
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 0,
+      "sensor": 0,
+      "cell": 60,
+      "distance_m": 0.248437226,
+      "map_depth_m": 0.37808981931659147,
+      "depth_diff_m": -0.12965259331659146,
+      "measured_endpoint": [
+        -0.9117543528865968,
+        -1.0558732740538164,
+        1.6515615569607696
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.18854495177393096,
+          "endpoint_to_center_xy_m": 0.18534994553051293,
+          "endpoint_to_center_z_m": 0.034562935802241235,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.21834996018854197,
+          "endpoint_to_center_xy_m": 0.21559647956934858,
+          "endpoint_to_center_z_m": 0.03456679203572888,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.06795497955404954,
+          "endpoint_to_center_xy_m": 0.058509449473595036,
+          "endpoint_to_center_z_m": 0.03456188027998652,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.30197860724601416,
+            0.34936401437566716
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 2,
+      "sensor": 0,
+      "cell": 60,
+      "distance_m": 0.248437226,
+      "map_depth_m": 0.35924309185766895,
+      "depth_diff_m": -0.11080586585766894,
+      "measured_endpoint": [
+        -0.8885854961304711,
+        -1.0486932945085645,
+        1.6473282032237226
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.20812819613456243,
+          "endpoint_to_center_xy_m": 0.20590644107938325,
+          "endpoint_to_center_z_m": 0.030329582065194316,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.22537127997578885,
+          "endpoint_to_center_xy_m": 0.2233206133766103,
+          "endpoint_to_center_z_m": 0.03033343829868196,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.04575376023133311,
+          "endpoint_to_center_xy_m": 0.03425765685274647,
+          "endpoint_to_center_z_m": 0.030328526542939604,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.28759024211824197,
+            0.3311704663874287
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 0,
+      "sensor": 0,
+      "cell": 61,
+      "distance_m": 0.285196362,
+      "map_depth_m": 0.34489923353896496,
+      "depth_diff_m": -0.059702871538964974,
+      "measured_endpoint": [
+        -0.8749798748517577,
+        -1.0877916692754632,
+        1.639485602780746
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.19117231907336796,
+          "endpoint_to_center_xy_m": 0.18984517701909534,
+          "endpoint_to_center_z_m": 0.02248698162221774,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.26365307916542974,
+          "endpoint_to_center_xy_m": 0.2626920409261779,
+          "endpoint_to_center_z_m": 0.02249083785570538,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.05799683868328411,
+          "endpoint_to_center_xy_m": 0.05346041923406401,
+          "endpoint_to_center_z_m": 0.022485926099963027,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        }
+      }
+    },
+    {
+      "variant": 2,
+      "sensor": 0,
+      "cell": 61,
+      "distance_m": 0.285196362,
+      "map_depth_m": 0.33340593037801664,
+      "depth_diff_m": -0.048209568378016654,
+      "measured_endpoint": [
+        -0.8512604002328172,
+        -1.0793434863820899,
+        1.6337496240651672
+      ],
+      "peers": {
+        "1": {
+          "center_m": [
+            -1.027852367132204,
+            -1.2003580600916235,
+            1.6169986211585283
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            3.0468835372882922e-06,
+            0.0001358691732997282,
+            0.9999999907651421
+          ],
+          "endpoint_to_center_m": 0.21473203282666622,
+          "endpoint_to_center_xy_m": 0.21407767240769002,
+          "endpoint_to_center_z_m": 0.01675100290663889,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "2": {
+          "center_m": [
+            -1.0284091722343558,
+            -0.8745627803540907,
+            1.6169947649250407
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            4.704986634186301e-05,
+            1.5604689645612534e-05,
+            0.9999999987714019
+          ],
+          "endpoint_to_center_m": 0.271288684407928,
+          "endpoint_to_center_xy_m": 0.27077079787705854,
+          "endpoint_to_center_z_m": 0.016754859140126532,
+          "ray_enters_body_cylinder": false,
+          "cylinder_depth_span_m": null,
+          "measured_depth_inside_span": false
+        },
+        "3": {
+          "center_m": [
+            -0.8561160035139735,
+            -1.0377699661573825,
+            1.616999676680783
+          ],
+          "attitude_slerp_fraction": 1.0,
+          "axis_world": [
+            1.4168236190652164e-05,
+            4.465516900456397e-05,
+            0.9999999989025885
+          ],
+          "endpoint_to_center_m": 0.04508320313018773,
+          "endpoint_to_center_xy_m": 0.04185611624479905,
+          "endpoint_to_center_z_m": 0.01674994738438418,
+          "ray_enters_body_cylinder": true,
+          "cylinder_depth_span_m": [
+            0.2872383586023924,
+            0.3071733507763021
+          ],
+          "measured_depth_inside_span": false
+        }
+      }
+    }
+  ]
+}

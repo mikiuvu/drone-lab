@@ -1,0 +1,119 @@
+{
+  "run": "run_20261025_133204",
+  "target": {
+    "sensor": 0,
+    "exposure_sim_time_us": 109297000,
+    "fusion_state_time_us": 109361000
+  },
+  "files": {
+    "data/firstframe-occlusion.json": {
+      "bytes": 19574,
+      "sha256": "b9e921319a21fd786ff3fdf7b71f1441c2b36348393a216b1734ee7e5a2590fc"
+    },
+    "data/firstframe-probe.json": {
+      "bytes": 84316,
+      "sha256": "176077579db63c8aed6b87e17e308f1d0e4759dccdbad5b9593e02419925ab25"
+    },
+    "raw/firstframe-helper-stderr.bin": {
+      "bytes": 168,
+      "sha256": "9c369daf65f106e7c2a8e1fa1c9e5731e85398f65a6e54067fcab0d77094de4d"
+    },
+    "raw/firstframe-helper-stdout.txt": {
+      "bytes": 8881,
+      "sha256": "aef1d259d877db821fd0c525ff1fef0cacfcf727e4e6146209c474623b55fc1d"
+    },
+    "raw/firstframe-queries.txt": {
+      "bytes": 13907,
+      "sha256": "740c04df6fdeed4ea0bee572b1b97e5498d20159914140ec64abadc2aebf4584"
+    },
+    "scripts/dump_ulog_attitude.py": {
+      "bytes": 1625,
+      "sha256": "738236181ceffc92a7e3a43e9fdcfcf1787e05de7a4a34f76bae3cac0cfc5315"
+    },
+    "scripts/probe_firstframe.py": {
+      "bytes": 19178,
+      "sha256": "f0ba4d6be742091356d6a7f581f833600c55a65da74004ec4e0d526386eb1be8"
+    },
+    "scripts/probe_occlusion.py": {
+      "bytes": 7938,
+      "sha256": "9a1f2728246359fe72efd8f0bca381af80cd481177d58608f9dbaf29cf27a941"
+    },
+    "scripts/raycast_query.cc": {
+      "bytes": 3920,
+      "sha256": "e042c1ddf0f69ddcedce8a4f5234f3b758b18da9bd85d8c1f89deafc4d0aa8c7"
+    }
+  },
+  "external_inputs": {
+    "simulation/runtime/run_20261025_133204/companion_0.jsonl": {
+      "bytes": 49701476,
+      "sha256": "bdc0d373a85d5519daee0bf463339471b802b6e8b562b9f12fed5aba1bf2bff7"
+    },
+    "simulation/runtime/run_20261025_133204/truth_evaluation_only.jsonl": {
+      "bytes": 3976024,
+      "sha256": "570e9d280b2557d973b3a4b51e5b2660ac8f1332e6a965366c630fae294763f4"
+    },
+    "simulation/runtime/run_20261025_133204/companion_config.json": {
+      "bytes": 2181,
+      "sha256": "defd69e6cfbd4d7d77f140b108442504e9a059c23843449f803236dad31b4174"
+    },
+    "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap": {
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "simulation/companion/include/companion/types.hpp": {
+      "bytes": 14606,
+      "sha256": "28e47d98ca52a01ee8d735cdab964f68b9147a9dd7a1fc80aff58dafcc805679"
+    },
+    "simulation/companion/src/estimator.cpp": {
+      "bytes": 42125,
+      "sha256": "b0c52039916afcc0ad7fcdbea186bb5b70d34c503016d8babda110e60a35d262"
+    },
+    "simulation/companion/src/terrain.cpp": {
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    }
+  },
+  "derived_inputs": {
+    "helper_binary": {
+      "bytes": 62232,
+      "sha256": "5614b11351d469021002c44d8c39913766d75a214eabee7396f973d9a453bd04"
+    },
+    "ulog_vehicle_0": {
+      "bytes": 23237352,
+      "sha256": "95ad5b2318bde47a3d9d9aa775451d05a3aa23b689ff83a2c33eb45f9661aeea"
+    },
+    "ulog_attitude_v0": {
+      "bytes": 675249,
+      "sha256": "df01217e10e2f33bb4006230eb9cafdd751b1ed32f984df16640f392b022de45"
+    },
+    "ulog_local_position_v0": {
+      "bytes": 395399,
+      "sha256": "848df9f04705cc53b494c656f37cd0fbc82acb3dcaeb6b2f380f49e4d7a91a03"
+    },
+    "ulog_attitude_v1": {
+      "bytes": 603196,
+      "sha256": "59770e5e138beec969bceff3e71a7d3b1ea4f39611d62e022e9e3b5df537128a"
+    },
+    "ulog_local_position_v1": {
+      "bytes": 360746,
+      "sha256": "b26830fd6620b33401e6b46a627466f2451ba905087f03df5116cf361a13a312"
+    },
+    "ulog_attitude_v2": {
+      "bytes": 557300,
+      "sha256": "5e98c41d6d952350f37413c6fcdb04e4581a62425aaf4bfb21170ca16dbe7189"
+    },
+    "ulog_local_position_v2": {
+      "bytes": 338146,
+      "sha256": "c580af3988060aa7e94eca52a2b07b4bee32320c2764c6b6fb05ca4552f235cd"
+    },
+    "ulog_attitude_v3": {
+      "bytes": 517835,
+      "sha256": "e589313c101cb75a333f4a7d03c1192dcf2b7c9e91fe1d47fb9cc7e929908b94"
+    },
+    "ulog_local_position_v3": {
+      "bytes": 315099,
+      "sha256": "28f7b1030773aaeb07f4989447ff3d837a61c7da44c3467777ffc7c71deda9d7"
+    }
+  },
+  "helper_build": "wsl -d Ubuntu-22.04 --exec /usr/bin/g++ -std=c++17 -O2 -Wall -Wextra -I'/mnt/d/Robomaster code/drone/simulation/companion/include' -I/usr/include/eigen3 '/mnt/d/Robomaster code/drone/work/landing-current-20261025/tof-raycast-helper/raycast_query.cc' '/mnt/d/Robomaster code/drone/simulation/companion/src/terrain.cpp' -o '/mnt/d/Robomaster code/drone/work/landing-current-20261025/tof-raycast-helper/raycast_query'"
+}
