@@ -114,14 +114,19 @@ block），trigger stamp 变化即清空；key 仍为 sensor/frame stamp/曝光�
 `413804d46512d9e093bb5750bd416360944b8c058e8b95529a97743605996ef0` 相同，滤波行为不变。
 运行命令与两次计数见 `block-candidate.txt`、`block-key.json`。
 
+`block-key.json` 的 `raycasts_saved_theoretical` 为 0 是计数口径所致：启用候选后，被复用的帧不再
+调用 raycast，exact-key 探针的全局计数 `raycasts_total`（47574）已不含这些射线，以该计数为基准的
+“理论可省”因此为 0；候选自身节省记在 `block_saved_raycasts` 2725，两者基准不同，不矛盾。
+
 ## 主链收益
 
 170 次命中全部发生在同一 trigger stamp 内的连续调用之间：有界同 stamp 清空后的命中数与全历史
 去重一致，说明本窗口没有任何跨 stamp 的 key 重复。真实 `runner.cpp` 的 `navigation_due` 每
 ≥20 ms 只取一帧，同 stamp 三路帧落在相邻导航周期，其间 `estimator.predict`（`runner.cpp:744`）
 与 `estimator.advanceTo`（`runner.cpp:798`）已推进 `state_`，`age`、曝光位姿与姿态差随之变化，
-key 不再相同。该顺序下预计命中为 0，上述 5.42% 与 2725 次 raycast 不构成实机主控优化收益；
-收益只在每 tick 三路连续调用的回放驱动下成立。
+key 通常不再相同。按当前调用顺序预期复用机会少，且该顺序未实测：相邻导航周期之间仍可能出现
+位姿恰好静止、key 逐位相同的个例，不能断言命中为零。上述 5.42% 与 2725 次 raycast 不构成实机
+主控优化收益；收益只在每 tick 三路连续调用的回放驱动下成立。
 
 ## write-set
 
