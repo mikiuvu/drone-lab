@@ -17,7 +17,8 @@ w         = 1 / (sigma^2 * (1 + (r/c)^2))
 ```
 
 非地形分支保持 `huber(r, sigma)/sigma^2`。信任域（0.15 m / 0.10 rad）、80% 支持保留门限、
-普通 ICP 5 轮循环、bounded recovery 的三帧确认流程与 `test_tof_bounded_recovery.cpp` 的断言均未改。
+普通 ICP 5 轮循环、bounded recovery 的独立曝光一致性确认流程（候选一致、曝光递增、间隔 ≤ tof_timeout、
+累计跨度 ≥ 50000 µs，无固定帧数要求）与 `test_tof_bounded_recovery.cpp` 的断言均未改。
 基线两份：`sources/base-estimator.cpp`（原文件，用于角点探针与恢复回归），
 `sources/base-instrumented-estimator.cpp`（追加探针计数，用于 9 用例指标）。
 
