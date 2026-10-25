@@ -1,0 +1,129 @@
+{
+  "task": "tof-bias-observability-20261025",
+  "date": "2026-10-25",
+  "scope": "read-only geometry and Jacobian decomposition of one ToF regional depth-bias counterexample; no production or test changes",
+  "origin_dir": "work/tof-bias-observability-20261025",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "toolchain": {
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "compile_command": "wsl.exe --exec g++ -std=c++17 -O1 -I /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/include -I /usr/include/eigen3 /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability.cpp /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/estimator.cpp /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/terrain.cpp -o /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability",
+    "run_command": "wsl.exe --exec /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability"
+  },
+  "run_verification": {
+    "output": "bias-observability.json",
+    "bytes": 37619,
+    "sha256": "191c41baae3d70b57e1943a92b97e435301f5dcd4f821891585e498dd73a3ca6",
+    "rerun_bytes": 37619,
+    "rerun_sha256": "191c41baae3d70b57e1943a92b97e435301f5dcd4f821891585e498dd73a3ca6",
+    "rerun_compare_result": "identical",
+    "byte_identical": true
+  },
+  "files": [
+    {
+      "name": ".gitattributes",
+      "origin_path": "authored in docs/research-20261025/results/tof-bias-observability-20261025",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "name": "README.md",
+      "origin_path": "authored in docs/research-20261025/results/tof-bias-observability-20261025",
+      "bytes": 9067,
+      "sha256": "488b0a0e009855324f212f6cf75623853ac21adca7f5419a9dbb7053273613d7"
+    },
+    {
+      "name": "bias-observability.json",
+      "origin_path": "work/tof-bias-observability-20261025/bias-observability.json",
+      "bytes": 37619,
+      "sha256": "191c41baae3d70b57e1943a92b97e435301f5dcd4f821891585e498dd73a3ca6"
+    },
+    {
+      "name": "bias-observability.json.stderr.log",
+      "origin_path": "work/tof-bias-observability-20261025/bias-observability.json.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "name": "bias-observability.json.run-record.txt",
+      "origin_path": "work/tof-bias-observability-20261025/bias-observability.json.run-record.txt",
+      "bytes": 873,
+      "sha256": "eee59e4b9955703a6083107451282c38a5d977d28b840d1ac4bc281596d74bd6"
+    },
+    {
+      "name": "bias-observability.rerun.json.run-record.txt",
+      "origin_path": "work/tof-bias-observability-20261025/bias-observability.rerun.json.run-record.txt",
+      "bytes": 860,
+      "sha256": "52142a75fbab0b596674c4504099a25c6340a6933e7b78f6a7fcd1377ef2a53d"
+    },
+    {
+      "name": "bias_observability.cpp",
+      "origin_path": "work/tof-bias-observability-20261025/bias_observability.cpp",
+      "bytes": 29513,
+      "sha256": "856a0f2bc3b239922a6da4c6c7c67d63753d8b2cb482ceadb56558a983cbb492"
+    },
+    {
+      "name": "run.ps1",
+      "origin_path": "work/tof-bias-observability-20261025/run.ps1",
+      "bytes": 6155,
+      "sha256": "58f68ac5344e6f62a7f60cdb1365e88876556fa6a300817c0fbeeb1f9fff40cc"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "sources/estimator.cpp",
+      "upstream_path": "simulation/companion/src/estimator.cpp",
+      "bytes": 44216,
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da",
+      "upstream_sha256_now": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da",
+      "upstream_matches": true
+    },
+    {
+      "path": "sources/terrain.cpp",
+      "upstream_path": "simulation/companion/src/terrain.cpp",
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+      "upstream_sha256_now": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+      "upstream_matches": true
+    },
+    {
+      "path": "sources/include/companion/estimator.hpp",
+      "upstream_path": "simulation/companion/include/companion/estimator.hpp",
+      "bytes": 9766,
+      "sha256": "649c7272a22cee52456083449f6e178c710b162137c11b4b1dccda796d796669",
+      "upstream_sha256_now": "649c7272a22cee52456083449f6e178c710b162137c11b4b1dccda796d796669",
+      "upstream_matches": true
+    },
+    {
+      "path": "sources/include/companion/terrain.hpp",
+      "upstream_path": "simulation/companion/include/companion/terrain.hpp",
+      "bytes": 4215,
+      "sha256": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b",
+      "upstream_sha256_now": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b",
+      "upstream_matches": true
+    },
+    {
+      "path": "sources/include/companion/types.hpp",
+      "upstream_path": "simulation/companion/include/companion/types.hpp",
+      "bytes": 14979,
+      "sha256": "5c596b31dbbdc387b63836f782719ea1a1384c8be989b9372e8aa23c48917d44",
+      "upstream_sha256_now": "5c596b31dbbdc387b63836f782719ea1a1384c8be989b9372e8aa23c48917d44",
+      "upstream_matches": true
+    },
+    {
+      "path": "upstream-scene/scene_probe.cpp",
+      "upstream_path": "work/tof-support-guard-20261025/scene_probe.cpp",
+      "bytes": 6149,
+      "sha256": "591508a797acef1189a6d934941830929d9809311316cb2d95aec9ae403e327e",
+      "upstream_sha256_now": "591508a797acef1189a6d934941830929d9809311316cb2d95aec9ae403e327e",
+      "upstream_matches": true
+    },
+    {
+      "path": "upstream-scene/probe-instrumented.log",
+      "upstream_path": "work/tof-support-guard-20261025/probe-instrumented.log",
+      "bytes": 2302,
+      "sha256": "77cdd72632825e90baca0df9c22c699586d459cf4bcc99725c948f988b821bf5",
+      "upstream_sha256_now": "77cdd72632825e90baca0df9c22c699586d459cf4bcc99725c948f988b821bf5",
+      "upstream_matches": true
+    }
+  ]
+}

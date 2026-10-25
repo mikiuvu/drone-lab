@@ -1,0 +1,10 @@
+compiler=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+build=ok
+compile_command=wsl.exe --exec g++ -std=c++17 -O1 -I /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/include -I /usr/include/eigen3 /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability.cpp /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/estimator.cpp /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/sources/terrain.cpp -o /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability
+run_command=wsl.exe --exec /mnt/d/Robomaster code/drone/work/tof-bias-observability-20261025/bias_observability
+output=bias-observability.json
+output_bytes=37619
+output_sha256=191c41baae3d70b57e1943a92b97e435301f5dcd4f821891585e498dd73a3ca6
+stderr_bytes=132
+compare_with=
+compare_result=not_requested
