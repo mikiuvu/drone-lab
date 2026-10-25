@@ -1,0 +1,666 @@
+{
+  "ulog": {
+    "path": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\wsl-px4\\run_20261025_221944\\px4_2\\log\\2026-10-25\\14_19_58.ulg",
+    "size_bytes": 29254235,
+    "sha256": "5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6"
+  },
+  "time_axis": {
+    "method": "scan integer offset of vehicle_attitude_groundtruth timestamps vs json truth yaw; report best offset and mean |dyaw|",
+    "best_offset_us": 0,
+    "mean_abs_yaw_err_deg": 0.0005458797151558794,
+    "yaw_conversion": "yaw_enu = wrap(pi/2 - yaw_ned)"
+  },
+  "coverage_tolerance_us": 40000,
+  "attitude_reset_events_48_58s": [
+    {
+      "t_s": 52.912,
+      "counter_from": 1,
+      "counter_to": 2,
+      "delta_q_reset": [
+        0.965354323387146,
+        1.4901161193847656e-08,
+        0.0,
+        0.26094290614128113
+      ]
+    }
+  ],
+  "ekf2_params": {
+    "EKF2_EVA_NOISE": 0.10000000149011612,
+    "EKF2_EVP_GATE": 5.0,
+    "EKF2_EVP_NOISE": 0.10000000149011612,
+    "EKF2_EVV_GATE": 3.0,
+    "EKF2_EVV_NOISE": 0.10000000149011612,
+    "EKF2_EV_CTRL": 7,
+    "EKF2_EV_DELAY": 0.0,
+    "EKF2_EV_NOISE_MD": 0,
+    "EKF2_EV_POS_X": 0.0,
+    "EKF2_EV_POS_Y": 0.0,
+    "EKF2_EV_POS_Z": 0.0,
+    "EKF2_EV_QMIN": 0,
+    "EKF2_GPS_CTRL": 0
+  },
+  "key_stamps": [
+    {
+      "t_sim_s": 52.0,
+      "estimate_yaw_deg": -5.449137221306619,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -11.198521958400734,
+      "px4_attitude_sample_t_us": 52000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -5.132483963224963,
+      "px4_groundtruth_sample_t_us": 51995000,
+      "json_truth_yaw_deg": -5.193464027559229,
+      "gyro_xyz_radps": [
+        -2.057481288909912,
+        -3.4889941215515137,
+        -0.579338550567627
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.0050579308414935,
+      "estimate_yaw_err_deg": -0.2556731937473804,
+      "estimate_minus_px4_attitude_deg": 5.749384737094113
+    },
+    {
+      "t_sim_s": 53.0,
+      "estimate_yaw_deg": 4.478307682703361,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -33.060605842492556,
+      "px4_attitude_sample_t_us": 53000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 3.9208446305642415,
+      "px4_groundtruth_sample_t_us": 53000000,
+      "json_truth_yaw_deg": 3.9501716463242147,
+      "gyro_xyz_radps": [
+        1.8590195178985596,
+        -3.0777742862701416,
+        0.732764482498169
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -37.010777488816785,
+      "estimate_yaw_err_deg": 0.5281360363791601,
+      "estimate_minus_px4_attitude_deg": 37.538913525195916
+    },
+    {
+      "t_sim_s": 53.2,
+      "estimate_yaw_deg": 19.583231238693703,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -15.834692142106253,
+      "px4_attitude_sample_t_us": 53200000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 10.495498240327667,
+      "px4_groundtruth_sample_t_us": 53198000,
+      "json_truth_yaw_deg": 10.44402110006694,
+      "gyro_xyz_radps": [
+        -0.9636192917823792,
+        -1.60117769241333,
+        0.8760852217674255
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -26.278713242173204,
+      "estimate_yaw_err_deg": 9.139210138626764,
+      "estimate_minus_px4_attitude_deg": 35.41792338079997
+    },
+    {
+      "t_sim_s": 53.5,
+      "estimate_yaw_deg": 23.315551389329215,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -13.094061751627157,
+      "px4_attitude_sample_t_us": 53500000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -6.39397335317044,
+      "px4_groundtruth_sample_t_us": 53498000,
+      "json_truth_yaw_deg": -6.523777179915401,
+      "gyro_xyz_radps": [
+        -1.0566184520721436,
+        0.834243655204773,
+        1.363905906677246
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.5702845717117535,
+      "estimate_yaw_err_deg": 29.839328569244625,
+      "estimate_minus_px4_attitude_deg": 36.40961314095638
+    },
+    {
+      "t_sim_s": 54.0,
+      "estimate_yaw_deg": 5.221609690996993,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -31.753095164631322,
+      "px4_attitude_sample_t_us": 54000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -27.25634192187855,
+      "px4_groundtruth_sample_t_us": 54007000,
+      "json_truth_yaw_deg": -27.15216842543456,
+      "gyro_xyz_radps": [
+        -0.2585318386554718,
+        -0.5204809904098511,
+        0.30238664150238037
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.60092673919675,
+      "estimate_yaw_err_deg": 32.37377811643156,
+      "estimate_minus_px4_attitude_deg": 36.97470485562831
+    }
+  ],
+  "dense_table_52_54_5s": [
+    {
+      "t_sim_s": 52.0,
+      "estimate_yaw_deg": -5.449137221306619,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -11.198521958400734,
+      "px4_attitude_sample_t_us": 52000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -5.132483963224963,
+      "px4_groundtruth_sample_t_us": 51995000,
+      "json_truth_yaw_deg": -5.193464027559229,
+      "gyro_xyz_radps": [
+        -2.057481288909912,
+        -3.4889941215515137,
+        -0.579338550567627
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.0050579308414935,
+      "estimate_yaw_err_deg": -0.2556731937473804,
+      "estimate_minus_px4_attitude_deg": 5.749384737094113
+    },
+    {
+      "t_sim_s": 52.1,
+      "estimate_yaw_deg": -7.723872613250269,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -13.264926632967253,
+      "px4_attitude_sample_t_us": 52100000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -7.124228909977854,
+      "px4_groundtruth_sample_t_us": 52093000,
+      "json_truth_yaw_deg": -7.306936718334149,
+      "gyro_xyz_radps": [
+        -1.6524326801300049,
+        -2.721540927886963,
+        -0.7131876349449158
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -5.9579899146331,
+      "estimate_yaw_err_deg": -0.41693589491612304,
+      "estimate_minus_px4_attitude_deg": 5.541054019716977
+    },
+    {
+      "t_sim_s": 52.2,
+      "estimate_yaw_deg": -9.166240276400385,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -14.665448497105832,
+      "px4_attitude_sample_t_us": 52200000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -8.808967338178785,
+      "px4_groundtruth_sample_t_us": 52194000,
+      "json_truth_yaw_deg": -8.74119790171852,
+      "gyro_xyz_radps": [
+        -0.5367962718009949,
+        -0.7848281264305115,
+        -0.5676771402359009
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -5.924250595387317,
+      "estimate_yaw_err_deg": -0.42504237468187256,
+      "estimate_minus_px4_attitude_deg": 5.4992082207054445
+    },
+    {
+      "t_sim_s": 52.3,
+      "estimate_yaw_deg": -7.0045254141845605,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -12.477177997777071,
+      "px4_attitude_sample_t_us": 52300000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -6.293917697734878,
+      "px4_groundtruth_sample_t_us": 52308000,
+      "json_truth_yaw_deg": -6.506978187682174,
+      "gyro_xyz_radps": [
+        -0.03332250937819481,
+        0.13943520188331604,
+        -0.38478681445121765
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -5.970199810094893,
+      "estimate_yaw_err_deg": -0.4975472265023769,
+      "estimate_minus_px4_attitude_deg": 5.472652583592517
+    },
+    {
+      "t_sim_s": 52.4,
+      "estimate_yaw_deg": 0.4439838507065785,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -5.958520887938107,
+      "px4_attitude_sample_t_us": 52400000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 0.554504228599914,
+      "px4_groundtruth_sample_t_us": 52406000,
+      "json_truth_yaw_deg": 0.13760739620179593,
+      "gyro_xyz_radps": [
+        0.6846334934234619,
+        3.858198881149292,
+        0.662284791469574
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.0961282841399,
+      "estimate_yaw_err_deg": 0.3063764545047774,
+      "estimate_minus_px4_attitude_deg": 6.402504738644677
+    },
+    {
+      "t_sim_s": 52.5,
+      "estimate_yaw_deg": 5.574104965829562,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": 0.33281056807670534,
+      "px4_attitude_sample_t_us": 52500000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 6.6658493056851364,
+      "px4_groundtruth_sample_t_us": 52506000,
+      "json_truth_yaw_deg": 6.33783275927839,
+      "gyro_xyz_radps": [
+        1.8770415782928467,
+        4.107443332672119,
+        0.2758606970310211
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.005022191201684,
+      "estimate_yaw_err_deg": -0.7637277934488368,
+      "estimate_minus_px4_attitude_deg": 5.2412943977528474
+    },
+    {
+      "t_sim_s": 52.6,
+      "estimate_yaw_deg": 9.16845655392065,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": 2.999404081290348,
+      "px4_attitude_sample_t_us": 52600000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 8.911414100940169,
+      "px4_groundtruth_sample_t_us": 52604000,
+      "json_truth_yaw_deg": 8.853423864561305,
+      "gyro_xyz_radps": [
+        1.308119297027588,
+        3.316143035888672,
+        0.3376602828502655
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -5.854019783270958,
+      "estimate_yaw_err_deg": 0.31503268935935536,
+      "estimate_minus_px4_attitude_deg": 6.169052472630313
+    },
+    {
+      "t_sim_s": 52.7,
+      "estimate_yaw_deg": 8.651249265832012,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": 1.348911502777109,
+      "px4_attitude_sample_t_us": 52700000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 7.262237201049245,
+      "px4_groundtruth_sample_t_us": 52704000,
+      "json_truth_yaw_deg": 7.357579681737676,
+      "gyro_xyz_radps": [
+        0.8241575360298157,
+        1.385725498199463,
+        0.3716382086277008
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.0086681789605585,
+      "estimate_yaw_err_deg": 1.2936695840943384,
+      "estimate_minus_px4_attitude_deg": 7.302337763054897
+    },
+    {
+      "t_sim_s": 52.8,
+      "estimate_yaw_deg": 5.164728609256837,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -1.5336963890740891,
+      "px4_attitude_sample_t_us": 52800000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 4.714498530115351,
+      "px4_groundtruth_sample_t_us": 52802000,
+      "json_truth_yaw_deg": 4.772679562208736,
+      "gyro_xyz_radps": [
+        1.0499144792556763,
+        0.4134711027145386,
+        0.27338171005249023
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.306375951282819,
+      "estimate_yaw_err_deg": 0.39204904704809956,
+      "estimate_minus_px4_attitude_deg": 6.698424998330918
+    },
+    {
+      "t_sim_s": 52.9,
+      "estimate_yaw_deg": 2.7957773037542855,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -3.352861921589291,
+      "px4_attitude_sample_t_us": 52900000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 3.166768224825141,
+      "px4_groundtruth_sample_t_us": 52902000,
+      "json_truth_yaw_deg": 3.2057938432995323,
+      "gyro_xyz_radps": [
+        1.5705924034118652,
+        -0.2841793894767761,
+        0.18342415988445282
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.558655764888821,
+      "estimate_yaw_err_deg": -0.41001653954523737,
+      "estimate_minus_px4_attitude_deg": 6.148639225343583
+    },
+    {
+      "t_sim_s": 53.0,
+      "estimate_yaw_deg": 4.478307682703361,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -33.060605842492556,
+      "px4_attitude_sample_t_us": 53000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 3.9208446305642415,
+      "px4_groundtruth_sample_t_us": 53000000,
+      "json_truth_yaw_deg": 3.9501716463242147,
+      "gyro_xyz_radps": [
+        1.8590195178985596,
+        -3.0777742862701416,
+        0.732764482498169
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -37.010777488816785,
+      "estimate_yaw_err_deg": 0.5281360363791601,
+      "estimate_minus_px4_attitude_deg": 37.538913525195916
+    },
+    {
+      "t_sim_s": 53.1,
+      "estimate_yaw_deg": 10.0616293026636,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -27.072238610067373,
+      "px4_attitude_sample_t_us": 53100000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 8.049734436122645,
+      "px4_groundtruth_sample_t_us": 53100000,
+      "json_truth_yaw_deg": 8.031167417070524,
+      "gyro_xyz_radps": [
+        1.0588030815124512,
+        -2.49776291847229,
+        0.8281463384628296
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -35.10340602713791,
+      "estimate_yaw_err_deg": 2.0304618855930774,
+      "estimate_minus_px4_attitude_deg": 37.133867912730985
+    },
+    {
+      "t_sim_s": 53.2,
+      "estimate_yaw_deg": 19.583231238693703,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -15.834692142106253,
+      "px4_attitude_sample_t_us": 53200000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 10.495498240327667,
+      "px4_groundtruth_sample_t_us": 53198000,
+      "json_truth_yaw_deg": 10.44402110006694,
+      "gyro_xyz_radps": [
+        -0.9636192917823792,
+        -1.60117769241333,
+        0.8760852217674255
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -26.278713242173204,
+      "estimate_yaw_err_deg": 9.139210138626764,
+      "estimate_minus_px4_attitude_deg": 35.41792338079997
+    },
+    {
+      "t_sim_s": 53.3,
+      "estimate_yaw_deg": 27.064355318258617,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -8.354376182579731,
+      "px4_attitude_sample_t_us": 53301000,
+      "px4_attitude_sample_delta_us": 1000,
+      "px4_groundtruth_yaw_enu_deg": 8.43397466697005,
+      "px4_groundtruth_sample_t_us": 53299000,
+      "json_truth_yaw_deg": 8.314059134985413,
+      "gyro_xyz_radps": [
+        -2.195355176925659,
+        -0.6348490715026855,
+        1.1388001441955566
+      ],
+      "gyro_sample_delta_us": 0,
+      "px4_attitude_yaw_err_deg": -16.66843531756513,
+      "estimate_yaw_err_deg": 18.750296183273207,
+      "estimate_minus_px4_attitude_deg": 35.41873150083836
+    },
+    {
+      "t_sim_s": 53.4,
+      "estimate_yaw_deg": 27.779791296444127,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -8.242961838788704,
+      "px4_attitude_sample_t_us": 53400000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": 1.898373497399632,
+      "px4_groundtruth_sample_t_us": 53396000,
+      "json_truth_yaw_deg": 1.5600561213678659,
+      "gyro_xyz_radps": [
+        -2.11114501953125,
+        0.32781457901000977,
+        1.3603559732437134
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -9.803017960156582,
+      "estimate_yaw_err_deg": 26.21973517507627,
+      "estimate_minus_px4_attitude_deg": 36.022753135232826
+    },
+    {
+      "t_sim_s": 53.5,
+      "estimate_yaw_deg": 23.315551389329215,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -13.094061751627157,
+      "px4_attitude_sample_t_us": 53500000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -6.39397335317044,
+      "px4_groundtruth_sample_t_us": 53498000,
+      "json_truth_yaw_deg": -6.523777179915401,
+      "gyro_xyz_radps": [
+        -1.0566184520721436,
+        0.834243655204773,
+        1.363905906677246
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -6.5702845717117535,
+      "estimate_yaw_err_deg": 29.839328569244625,
+      "estimate_minus_px4_attitude_deg": 36.40961314095638
+    },
+    {
+      "t_sim_s": 53.6,
+      "estimate_yaw_deg": 18.148137268201662,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -18.47930198272751,
+      "px4_attitude_sample_t_us": 53600000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -13.000018856587369,
+      "px4_groundtruth_sample_t_us": 53594000,
+      "json_truth_yaw_deg": -13.35181885012167,
+      "gyro_xyz_radps": [
+        0.2150765061378479,
+        0.5792599320411682,
+        1.115623116493225
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -5.127483132605831,
+      "estimate_yaw_err_deg": 31.49995611832333,
+      "estimate_minus_px4_attitude_deg": 36.627439250929164
+    },
+    {
+      "t_sim_s": 53.7,
+      "estimate_yaw_deg": 12.979239722492071,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -23.231009281343294,
+      "px4_attitude_sample_t_us": 53700000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -18.574281131155793,
+      "px4_groundtruth_sample_t_us": 53695000,
+      "json_truth_yaw_deg": -18.797649995726875,
+      "gyro_xyz_radps": [
+        0.8504934906959534,
+        -0.06961102038621902,
+        0.8421173095703125
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.43335928561641,
+      "estimate_yaw_err_deg": 31.77688971821896,
+      "estimate_minus_px4_attitude_deg": 36.21024900383537
+    },
+    {
+      "t_sim_s": 53.8,
+      "estimate_yaw_deg": 9.161400321627605,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -27.19044771558007,
+      "px4_attitude_sample_t_us": 53800000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -22.607886697590633,
+      "px4_groundtruth_sample_t_us": 53792000,
+      "json_truth_yaw_deg": -22.861440521062203,
+      "gyro_xyz_radps": [
+        0.685731828212738,
+        -0.7081209421157837,
+        0.6268486380577087
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.329007194517867,
+      "estimate_yaw_err_deg": 32.022840842689824,
+      "estimate_minus_px4_attitude_deg": 36.35184803720767
+    },
+    {
+      "t_sim_s": 53.9,
+      "estimate_yaw_deg": 6.830237564337564,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -29.968811836655494,
+      "px4_attitude_sample_t_us": 53900000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -25.323126816679725,
+      "px4_groundtruth_sample_t_us": 53892000,
+      "json_truth_yaw_deg": -25.47470169558271,
+      "gyro_xyz_radps": [
+        0.17468349635601044,
+        -0.7994133830070496,
+        0.43589895963668823
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.494110141072783,
+      "estimate_yaw_err_deg": 32.30493925992026,
+      "estimate_minus_px4_attitude_deg": 36.79904940099307
+    },
+    {
+      "t_sim_s": 54.0,
+      "estimate_yaw_deg": 5.221609690996993,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -31.753095164631322,
+      "px4_attitude_sample_t_us": 54000000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -27.25634192187855,
+      "px4_groundtruth_sample_t_us": 54007000,
+      "json_truth_yaw_deg": -27.15216842543456,
+      "gyro_xyz_radps": [
+        -0.2585318386554718,
+        -0.5204809904098511,
+        0.30238664150238037
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.60092673919675,
+      "estimate_yaw_err_deg": 32.37377811643156,
+      "estimate_minus_px4_attitude_deg": 36.97470485562831
+    },
+    {
+      "t_sim_s": 54.1,
+      "estimate_yaw_deg": 3.830368300842545,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -33.08939108330205,
+      "px4_attitude_sample_t_us": 54100000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -28.59266113016302,
+      "px4_groundtruth_sample_t_us": 54107000,
+      "json_truth_yaw_deg": -28.504399261655045,
+      "gyro_xyz_radps": [
+        -0.5074661374092102,
+        -0.11792311072349548,
+        0.2171441614627838
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.584991821647001,
+      "estimate_yaw_err_deg": 32.3347675624976,
+      "estimate_minus_px4_attitude_deg": 36.91975938414458
+    },
+    {
+      "t_sim_s": 54.2,
+      "estimate_yaw_deg": 2.891747957382984,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -34.10369792256319,
+      "px4_attitude_sample_t_us": 54200000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -29.645007867194177,
+      "px4_groundtruth_sample_t_us": 54205000,
+      "json_truth_yaw_deg": -29.59618857593717,
+      "gyro_xyz_radps": [
+        -0.45898887515068054,
+        0.24810975790023804,
+        0.1625969409942627
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.507509346626032,
+      "estimate_yaw_err_deg": 32.487936533320166,
+      "estimate_minus_px4_attitude_deg": 36.99544587994617
+    },
+    {
+      "t_sim_s": 54.3,
+      "estimate_yaw_deg": 2.125103176965746,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -34.79575871513395,
+      "px4_attitude_sample_t_us": 54300000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -30.382084046839918,
+      "px4_groundtruth_sample_t_us": 54305000,
+      "json_truth_yaw_deg": -30.35027259432635,
+      "gyro_xyz_radps": [
+        -0.28229209780693054,
+        0.4983650743961334,
+        0.12804290652275085
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.445486120807585,
+      "estimate_yaw_err_deg": 32.47537577129209,
+      "estimate_minus_px4_attitude_deg": 36.9208618920997
+    },
+    {
+      "t_sim_s": 54.4,
+      "estimate_yaw_deg": 1.8149014930245435,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -35.236659859814885,
+      "px4_attitude_sample_t_us": 54400000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -30.82683432536272,
+      "px4_groundtruth_sample_t_us": 54403000,
+      "json_truth_yaw_deg": -30.814820413164185,
+      "gyro_xyz_radps": [
+        -0.10245907306671143,
+        0.5759420394897461,
+        0.1042800024151802
+      ],
+      "gyro_sample_delta_us": 4000,
+      "px4_attitude_yaw_err_deg": -4.421839446650687,
+      "estimate_yaw_err_deg": 32.62972190618873,
+      "estimate_minus_px4_attitude_deg": 37.051561352839414
+    },
+    {
+      "t_sim_s": 54.5,
+      "estimate_yaw_deg": 1.5134228426430951,
+      "estimate_sample_delta_us": 1000,
+      "px4_attitude_yaw_enu_deg": -35.54578100914128,
+      "px4_attitude_sample_t_us": 54500000,
+      "px4_attitude_sample_delta_us": 0,
+      "px4_groundtruth_yaw_enu_deg": -31.121041596478445,
+      "px4_groundtruth_sample_t_us": 54503000,
+      "json_truth_yaw_deg": -31.112678557303287,
+      "gyro_xyz_radps": [
+        0.08791006356477737,
+        0.5259508490562439,
+        0.08317485451698303
+      ],
+      "gyro_sample_delta_us": 0,
+      "px4_attitude_yaw_err_deg": -4.433102451838,
+      "estimate_yaw_err_deg": 32.626101399946386,
+      "estimate_minus_px4_attitude_deg": 37.05920385178436
+    }
+  ]
+}

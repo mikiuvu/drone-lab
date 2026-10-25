@@ -1,0 +1,173 @@
+[
+  {
+    "type": "mode_transition",
+    "t_s": 51.521,
+    "from": "STRUCTURAL",
+    "to": "FLOW_DRIFT",
+    "line": 27892,
+    "byte_offset": 10930488,
+    "raw": "{\"degenerate_geometry\":true,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"FLOW_DRIFT\",\"pose_covariance\":[0.00026759238607702363,7.16091546297299e-05,0.0,7.16091546297299e-05,7.607597428201381e-05,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9998281805824676,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":175,\"reference_time_us\":51019000,\"schema\":1,\"sim_time_us\":51521000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":0.04261886367622962,\"vy_mps\":0.18764505150638205,\"vz_derived_from_height\":true,\"vz_...<truncated>"
+  },
+  {
+    "type": "mode_transition",
+    "t_s": 51.761,
+    "from": "FLOW_DRIFT",
+    "to": "STRUCTURAL",
+    "line": 28007,
+    "byte_offset": 10973251,
+    "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"STRUCTURAL\",\"pose_covariance\":[0.00012185154223830966,6.904127356323982e-05,0.0,6.904127356323982e-05,0.00020430679837856993,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9998369341263766,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":176,\"reference_time_us\":51679000,\"schema\":1,\"sim_time_us\":51761000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":0.013193992020249493,\"vy_mps\":0.619696632304649,\"vz_derived_from_height\":true,\"...<truncated>"
+  },
+  {
+    "type": "mode_transition",
+    "t_s": 53.581,
+    "from": "STRUCTURAL",
+    "to": "FLOW_DRIFT",
+    "line": 28941,
+    "byte_offset": 11330071,
+    "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"FLOW_DRIFT\",\"pose_covariance\":[0.0004993796103183985,-0.00018163669295525746,0.0,-0.00018163669295525746,0.0013145253626338355,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9990934586706208,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":199,\"reference_time_us\":53065000,\"schema\":1,\"sim_time_us\":53581000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":-0.9077033321833199,\"vy_mps\":-0.10669095272468754,\"vz_derived_from_height\":tr...<truncated>"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.001,
+    "sensor_kind": "height_assist",
+    "reason": "SIM_HEIGHT_ASSIST",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 26041,
+    "byte_offset": 10199940,
+    "raw": "{\"accepted\":true,\"degenerate\":false,\"gated\":false,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"SIM_HEIGHT_ASSIST\",\"sensor_kind\":\"height_assist\",\"sim_time_us\":48001000,\"source\":\"ESTIMATE\",\"stale\":false,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.001,
+    "sensor_kind": "optical_flow",
+    "reason": "optical_flow_velocity",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 26042,
+    "byte_offset": 10200147,
+    "raw": "{\"accepted\":true,\"degenerate\":false,\"gated\":false,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"optical_flow_velocity\",\"sensor_kind\":\"optical_flow\",\"sim_time_us\":48001000,\"source\":\"ESTIMATE\",\"stale\":false,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.001,
+    "sensor_kind": "uwb",
+    "reason": "reference_path_loop",
+    "accepted": false,
+    "gated": true,
+    "stale": false,
+    "line": 26043,
+    "byte_offset": 10200357,
+    "raw": "{\"accepted\":false,\"degenerate\":false,\"gated\":true,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"reference_path_loop\",\"sensor_kind\":\"uwb\",\"sim_time_us\":48001000,\"source\":\"ESTIMATE\",\"stale\":false,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.049,
+    "sensor_kind": "tof",
+    "reason": "terrain_point_to_plane_rank_3_cumulative_3",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 26106,
+    "byte_offset": 10225815,
+    "raw": "{\"accepted\":true,\"bounded_recovery_requested\":false,\"degenerate\":false,\"fit_dx_m\":0.008408360740144616,\"fit_dy_m\":-0.02835721945318287,\"fit_rank\":3,\"fit_translation_m\":0.029577566253029985,\"fit_yaw_rad\":0.025014233995119626,\"gated\":false,\"inliers\":31,\"kind\":\"fusion\",\"reason\":\"terrain_point_to_plane_rank_3_cumulative_3\",\"recovery_gate\":\"\",\"residual_rms_m\":0.007275938230595869,\"sensor_kind\":\"tof\",\"sim_time_us\":48049000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":31,\"support_retained\":31,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.049,
+    "sensor_kind": "tof",
+    "reason": "terrain_update_trust_region",
+    "accepted": false,
+    "gated": true,
+    "stale": false,
+    "line": 26115,
+    "byte_offset": 10229283,
+    "raw": "{\"accepted\":false,\"bounded_recovery_requested\":false,\"degenerate\":true,\"fit_dx_m\":-0.0001739001441194432,\"fit_dy_m\":-0.06176168438408364,\"fit_rank\":2,\"fit_translation_m\":0.06176192920577599,\"fit_yaw_rad\":-0.10158615598346628,\"gated\":true,\"inliers\":8,\"kind\":\"fusion\",\"reason\":\"terrain_update_trust_region\",\"recovery_gate\":\"disabled\",\"residual_rms_m\":0.001238771435609772,\"sensor_kind\":\"tof\",\"sim_time_us\":48049000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":0,\"support_retained\":0,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.049,
+    "sensor_kind": "tof",
+    "reason": "terrain_point_to_plane_rank_2_cumulative_3",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 26124,
+    "byte_offset": 10232736,
+    "raw": "{\"accepted\":true,\"bounded_recovery_requested\":false,\"degenerate\":true,\"fit_dx_m\":-4.050921146081521e-05,\"fit_dy_m\":-0.02013180271582482,\"fit_rank\":2,\"fit_translation_m\":0.02013184347209924,\"fit_yaw_rad\":-0.018182066609640817,\"gated\":false,\"inliers\":17,\"kind\":\"fusion\",\"reason\":\"terrain_point_to_plane_rank_2_cumulative_3\",\"recovery_gate\":\"\",\"residual_rms_m\":0.00445935472810758,\"sensor_kind\":\"tof\",\"sim_time_us\":48049000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":17,\"support_retained\":17,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.247,
+    "sensor_kind": "tof",
+    "reason": "terrain_normals_not_independent",
+    "accepted": false,
+    "gated": true,
+    "stale": false,
+    "line": 26219,
+    "byte_offset": 10269870,
+    "raw": "{\"accepted\":false,\"bounded_recovery_requested\":false,\"degenerate\":true,\"fit_dx_m\":0.0,\"fit_dy_m\":0.0,\"fit_rank\":0,\"fit_translation_m\":0.0,\"fit_yaw_rad\":0.0,\"gated\":true,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"terrain_normals_not_independent\",\"recovery_gate\":\"\",\"residual_rms_m\":0.0,\"sensor_kind\":\"tof\",\"sim_time_us\":48247000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":0,\"support_retained\":0,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 48.313,
+    "sensor_kind": "tof",
+    "reason": "too_few_structural_returns",
+    "accepted": false,
+    "gated": false,
+    "stale": false,
+    "line": 26252,
+    "byte_offset": 10282959,
+    "raw": "{\"accepted\":false,\"bounded_recovery_requested\":false,\"degenerate\":true,\"fit_dx_m\":0.0,\"fit_dy_m\":0.0,\"fit_rank\":0,\"fit_translation_m\":0.0,\"fit_yaw_rad\":0.0,\"gated\":false,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"too_few_structural_returns\",\"recovery_gate\":\"\",\"residual_rms_m\":0.0,\"sensor_kind\":\"tof\",\"sim_time_us\":48313000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":0,\"support_retained\":0,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 49.303,
+    "sensor_kind": "tof",
+    "reason": "terrain_point_to_plane_rank_1_cumulative_3",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 26776,
+    "byte_offset": 10487274,
+    "raw": "{\"accepted\":true,\"bounded_recovery_requested\":false,\"degenerate\":true,\"fit_dx_m\":1.346866250528933e-06,\"fit_dy_m\":0.0013570154062678697,\"fit_rank\":1,\"fit_translation_m\":0.0013570160746642053,\"fit_yaw_rad\":-0.00147976209086991,\"gated\":false,\"inliers\":15,\"kind\":\"fusion\",\"reason\":\"terrain_point_to_plane_rank_1_cumulative_3\",\"recovery_gate\":\"\",\"residual_rms_m\":0.004691402003642558,\"sensor_kind\":\"tof\",\"sim_time_us\":49303000,\"source\":\"ESTIMATE\",\"stale\":false,\"support_initial\":15,\"support_retained\":15,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 50.161,
+    "sensor_kind": "static_armor",
+    "reason": "static_visual_landmark",
+    "accepted": true,
+    "gated": false,
+    "stale": false,
+    "line": 27221,
+    "byte_offset": 10661853,
+    "raw": "{\"accepted\":true,\"degenerate\":false,\"gated\":false,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"static_visual_landmark\",\"sensor_kind\":\"static_armor\",\"sim_time_us\":50161000,\"source\":\"ESTIMATE\",\"stale\":false,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 51.441,
+    "sensor_kind": "uwb",
+    "reason": "reference_stale",
+    "accepted": false,
+    "gated": false,
+    "stale": true,
+    "line": 27850,
+    "byte_offset": 10914772,
+    "raw": "{\"accepted\":false,\"degenerate\":false,\"gated\":false,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"reference_stale\",\"sensor_kind\":\"uwb\",\"sim_time_us\":51441000,\"source\":\"ESTIMATE\",\"stale\":true,\"vehicle\":2}"
+  },
+  {
+    "type": "fusion_reason_first",
+    "t_s": 52.761,
+    "sensor_kind": "optical_flow",
+    "reason": "flow_quality_gate",
+    "accepted": false,
+    "gated": true,
+    "stale": false,
+    "line": 28510,
+    "byte_offset": 11165369,
+    "raw": "{\"accepted\":false,\"degenerate\":false,\"gated\":true,\"inliers\":0,\"kind\":\"fusion\",\"reason\":\"flow_quality_gate\",\"sensor_kind\":\"optical_flow\",\"sim_time_us\":52761000,\"source\":\"ESTIMATE\",\"stale\":false,\"vehicle\":2}"
+  }
+]

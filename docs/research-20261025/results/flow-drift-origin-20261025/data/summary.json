@@ -1,0 +1,194 @@
+{
+  "window_s": [
+    40.0,
+    57.0
+  ],
+  "window_sample_count": 987,
+  "named_rows": {
+    "48": {
+      "t_s": 48.001,
+      "xy_err_m": 0.004409013751346361,
+      "yaw_err_deg": -0.08903792338092849,
+      "dv_norm_mps": 0.017170788401557592,
+      "localization_mode": "STRUCTURAL",
+      "xy_uncertainty_m": 0.008857766497520894
+    },
+    "50": {
+      "t_s": 50.001,
+      "xy_err_m": 0.0026615341501558163,
+      "yaw_err_deg": -0.07087321162725099,
+      "dv_norm_mps": 0.02530746513068428,
+      "localization_mode": "STRUCTURAL",
+      "xy_uncertainty_m": 0.006992075997127677
+    },
+    "51": {
+      "t_s": 51.001,
+      "xy_err_m": 0.002709868134112672,
+      "yaw_err_deg": -0.1881499222841654,
+      "dv_norm_mps": 0.02991976526480309,
+      "localization_mode": "STRUCTURAL",
+      "xy_uncertainty_m": 0.010676014600074925
+    },
+    "52": {
+      "t_s": 52.001,
+      "xy_err_m": 0.011735714685048972,
+      "yaw_err_deg": -0.0683195663548992,
+      "dv_norm_mps": 0.1028364033133718,
+      "localization_mode": "STRUCTURAL",
+      "xy_uncertainty_m": 0.0198204967338638
+    },
+    "53": {
+      "t_s": 53.001,
+      "xy_err_m": 0.09883308104431958,
+      "yaw_err_deg": 0.4852734955737064,
+      "dv_norm_mps": 0.04029798149929891,
+      "localization_mode": "STRUCTURAL",
+      "xy_uncertainty_m": 0.02325792689064555
+    },
+    "54": {
+      "t_s": 54.001,
+      "xy_err_m": 0.46992637929937775,
+      "yaw_err_deg": 32.38859227928258,
+      "dv_norm_mps": 0.42563979867940627,
+      "localization_mode": "FLOW_DRIFT",
+      "xy_uncertainty_m": 0.05303104169840757
+    },
+    "55": {
+      "t_s": 55.001,
+      "xy_err_m": 0.5472385984246373,
+      "yaw_err_deg": 32.245192079501855,
+      "dv_norm_mps": 0.022443787641581583,
+      "localization_mode": "FLOW_DRIFT",
+      "xy_uncertainty_m": 0.07036403355515242
+    },
+    "56": {
+      "t_s": 56.001,
+      "xy_err_m": 1.1508879216309449,
+      "yaw_err_deg": 31.901696255293647,
+      "dv_norm_mps": 1.269723203970943,
+      "localization_mode": "FLOW_DRIFT",
+      "xy_uncertainty_m": 0.12760961937929602
+    },
+    "57": {
+      "t_s": 56.981,
+      "xy_err_m": 1.522007724839618,
+      "yaw_err_deg": 32.90996816315265,
+      "dv_norm_mps": 0.05973304461688255,
+      "localization_mode": "FLOW_DRIFT",
+      "xy_uncertainty_m": 0.1630657283339402
+    }
+  },
+  "onsets": {
+    "scope": "first crossing within scanned window 40-57s",
+    "xy_err_m": {
+      "0.05": {
+        "t_s": 52.481,
+        "value": 0.050243599259779496,
+        "mode": "STRUCTURAL",
+        "line": 28374
+      },
+      "0.1": {
+        "t_s": 52.921,
+        "value": 0.10684073432088914,
+        "mode": "STRUCTURAL",
+        "line": 28599
+      },
+      "0.2": {
+        "t_s": 53.441,
+        "value": 0.20193578994979486,
+        "mode": "STRUCTURAL",
+        "line": 28871
+      },
+      "0.5": {
+        "t_s": 54.101,
+        "value": 0.5055764859414766,
+        "mode": "FLOW_DRIFT",
+        "line": 29209
+      },
+      "1.0": {
+        "t_s": 55.901,
+        "value": 1.016922580666012,
+        "mode": "FLOW_DRIFT",
+        "line": 30140
+      },
+      "5.0": null
+    },
+    "yaw_err_deg": {
+      "2.0": {
+        "t_s": 46.301,
+        "value": 2.099063542098937,
+        "mode": "STRUCTURAL",
+        "line": 25160
+      },
+      "5.0": {
+        "t_s": 53.181,
+        "value": 7.242627241242796,
+        "mode": "STRUCTURAL",
+        "line": 28734
+      },
+      "10.0": {
+        "t_s": 53.221,
+        "value": 11.031638322499507,
+        "mode": "STRUCTURAL",
+        "line": 28758
+      },
+      "20.0": {
+        "t_s": 53.321,
+        "value": 20.562749012285337,
+        "mode": "STRUCTURAL",
+        "line": 28808
+      },
+      "30.0": {
+        "t_s": 53.521,
+        "value": 30.335869667823555,
+        "mode": "STRUCTURAL",
+        "line": 28909
+      }
+    },
+    "yaw_step_deg": {
+      "2.0": {
+        "t_s": 53.101,
+        "value": 2.3039760221738663,
+        "mode": "STRUCTURAL",
+        "line": 28696
+      },
+      "5.0": null,
+      "10.0": null,
+      "20.0": null,
+      "30.0": null
+    }
+  },
+  "projection_test": {
+    "model": "predicted_dv = (R2(yaw_err) - I) * v_truth_secant (exact planar rotation)",
+    "caveat": "kinematic check on logged estimate/truth only; does not validate measured flow input and is not causal evidence",
+    "samples_total": 987,
+    "samples_active_dv_gt_0.05": 292,
+    "mean_dv_norm": 0.35051323763008346,
+    "mean_pred_norm": 0.3011040864973513,
+    "mean_resid_norm": 0.07512423171191909,
+    "mean_cos_angle": 0.6494398037377352
+  },
+  "optical_flow_rejected_count_window": 16,
+  "tof_fit_candidate_count_window": 171,
+  "event_count": 15,
+  "identifiability": {
+    "flow_input_logged": false,
+    "tof_input_time_range_s": [
+      80.653,
+      138.337
+    ],
+    "uwb_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "imu_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "attitude_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "note": "tof_input/uwb_input/imu_input/attitude_input are recorded only from ~80.8s (landing). In the 48-57s window only estimate (50Hz) and fusion decisions (sensor_kind/reason/accepted) exist; the raw optical-flow measurement is not logged, so the flow input cannot be verified from raw."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "first crossing within scanned window 40-57s",
+  "xy_err_m": {
+    "0.05": {
+      "t_s": 52.481,
+      "value": 0.050243599259779496,
+      "mode": "STRUCTURAL",
+      "line": 28374
+    },
+    "0.1": {
+      "t_s": 52.921,
+      "value": 0.10684073432088914,
+      "mode": "STRUCTURAL",
+      "line": 28599
+    },
+    "0.2": {
+      "t_s": 53.441,
+      "value": 0.20193578994979486,
+      "mode": "STRUCTURAL",
+      "line": 28871
+    },
+    "0.5": {
+      "t_s": 54.101,
+      "value": 0.5055764859414766,
+      "mode": "FLOW_DRIFT",
+      "line": 29209
+    },
+    "1.0": {
+      "t_s": 55.901,
+      "value": 1.016922580666012,
+      "mode": "FLOW_DRIFT",
+      "line": 30140
+    },
+    "5.0": null
+  },
+  "yaw_err_deg": {
+    "2.0": {
+      "t_s": 46.301,
+      "value": 2.099063542098937,
+      "mode": "STRUCTURAL",
+      "line": 25160
+    },
+    "5.0": {
+      "t_s": 53.181,
+      "value": 7.242627241242796,
+      "mode": "STRUCTURAL",
+      "line": 28734
+    },
+    "10.0": {
+      "t_s": 53.221,
+      "value": 11.031638322499507,
+      "mode": "STRUCTURAL",
+      "line": 28758
+    },
+    "20.0": {
+      "t_s": 53.321,
+      "value": 20.562749012285337,
+      "mode": "STRUCTURAL",
+      "line": 28808
+    },
+    "30.0": {
+      "t_s": 53.521,
+      "value": 30.335869667823555,
+      "mode": "STRUCTURAL",
+      "line": 28909
+    }
+  },
+  "yaw_step_deg": {
+    "2.0": {
+      "t_s": 53.101,
+      "value": 2.3039760221738663,
+      "mode": "STRUCTURAL",
+      "line": 28696
+    },
+    "5.0": null,
+    "10.0": null,
+    "20.0": null,
+    "30.0": null
+  }
+}

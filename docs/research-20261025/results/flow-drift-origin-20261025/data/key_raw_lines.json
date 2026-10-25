@@ -1,0 +1,86 @@
+[
+  {
+    "requested_stamp_s": 53.001,
+    "estimate": {
+      "t_s": 53.001,
+      "line": 28644,
+      "byte_offset": 11216733,
+      "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"STRUCTURAL\",\"pose_covariance\":[0.0003690289907871499,0.00010569380846153198,0.0,0.00010569380846153198,0.00017190217246346341,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9997295709908929,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":196,\"reference_time_us\":52867000,\"schema\":1,\"sim_time_us\":53001000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":-1.0336169756225588,\"vy_mps\":2.363251953292279,\"vz_derived_from_height\":true,\"vz_mps\":0.8065366362529299,\"x_m\":11.525763738471772,\"xy_peer_valid\":false,\"xy_structural_valid\":true,\"xy_uncertainty_m\":0.02325792689064555,\"xy_valid\":true,\"y_m\":2.279034817179878,\"yaw_rad\":0.07816121398053118,\"z_m\":1.63834537,\"z_valid\":true}"
+    },
+    "truth_bracket": [
+      {
+        "line": 6591,
+        "byte_offset": 1343049,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 52985000, \"x_m\": 11.638344407933557, \"y_m\": 2.2622850667668284, \"z_m\": 1.6259250579856142, \"yaw_rad\": 0.05772211430490331, \"landed\": false}"
+      },
+      {
+        "line": 6595,
+        "byte_offset": 1343863,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53018000, \"x_m\": 11.605432614144013, \"y_m\": 2.339694201714432, \"z_m\": 1.6511908873769363, \"yaw_rad\": 0.0824091655781376, \"landed\": false}"
+      }
+    ]
+  },
+  {
+    "requested_stamp_s": 53.181,
+    "estimate": {
+      "t_s": 53.181,
+      "line": 28734,
+      "byte_offset": 11250617,
+      "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"STRUCTURAL\",\"pose_covariance\":[0.00028691101764511404,0.00016715001120459015,0.0,0.00016715001120459015,0.00036423336285652607,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9996744808026236,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":199,\"reference_time_us\":53065000,\"schema\":1,\"sim_time_us\":53181000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":-1.5279990921440614,\"vy_mps\":1.0708367835835273,\"vz_derived_from_height\":true,\"vz_mps\":0.6965655274818683,\"x_m\":11.309845902706183,\"xy_peer_valid\":false,\"xy_structural_valid\":true,\"xy_uncertainty_m\":0.0255175308464914,\"xy_valid\":true,\"y_m\":2.5992311906941246,\"yaw_rad\":0.30605442279449485,\"z_m\":1.76730783,\"z_valid\":true}"
+    },
+    "truth_bracket": [
+      {
+        "line": 6611,
+        "byte_offset": 1347110,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53149000, \"x_m\": 11.442145826459917, \"y_m\": 2.582568869897519, \"z_m\": 1.7456179568829486, \"yaw_rad\": 0.16843471603203689, \"landed\": false}"
+      },
+      {
+        "line": 6615,
+        "byte_offset": 1347920,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53183000, \"x_m\": 11.39689765490255, \"y_m\": 2.6277165723735845, \"z_m\": 1.7686250646513113, \"yaw_rad\": 0.1803474818719332, \"landed\": false}"
+      }
+    ]
+  },
+  {
+    "requested_stamp_s": 53.521,
+    "estimate": {
+      "t_s": 53.521,
+      "line": 28909,
+      "byte_offset": 11317462,
+      "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"STRUCTURAL\",\"pose_covariance\":[0.0004597188912438753,-0.00016977005524939888,0.0,-0.00016977005524939888,0.001312952635144141,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9991140569163247,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":199,\"reference_time_us\":53065000,\"schema\":1,\"sim_time_us\":53521000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":-0.9489972945737766,\"vy_mps\":-0.14754838769047374,\"vz_derived_from_height\":true,\"vz_mps\":0.4642688243058388,\"x_m\":10.880596568708263,\"xy_peer_valid\":false,\"xy_structural_valid\":true,\"xy_uncertainty_m\":0.042103105899541624,\"xy_valid\":true,\"y_m\":2.6496784870458603,\"yaw_rad\":0.38807511168913145,\"z_m\":1.94021658,\"z_valid\":true}"
+    },
+    "truth_bracket": [
+      {
+        "line": 6655,
+        "byte_offset": 1356045,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53514000, \"x_m\": 11.030297434368821, \"y_m\": 2.8372059241367364, \"z_m\": 1.937008152755561, \"yaw_rad\": -0.13265266806886, \"landed\": false}"
+      },
+      {
+        "line": 6659,
+        "byte_offset": 1356856,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53545000, \"x_m\": 11.003377112945612, \"y_m\": 2.8497221938761035, \"z_m\": 1.9511774254496421, \"yaw_rad\": -0.1713275037036684, \"landed\": false}"
+      }
+    ]
+  },
+  {
+    "requested_stamp_s": 54.001,
+    "estimate": {
+      "t_s": 54.001,
+      "line": 29156,
+      "byte_offset": 11410999,
+      "raw": "{\"degenerate_geometry\":false,\"flow_valid\":true,\"height_assisted\":true,\"kind\":\"estimate\",\"localization_mode\":\"FLOW_DRIFT\",\"pose_covariance\":[0.0008187280328092367,-0.00033587098735988455,0.0,-0.00033587098735988455,0.001993563350809006,0.0,0.0,0.0,0.0006250000000000001],\"position_confidence\":0.9985948424678245,\"reference_hops\":0,\"reference_origin\":2,\"reference_path\":[2],\"reference_seq\":199,\"reference_time_us\":53065000,\"schema\":1,\"sim_time_us\":54001000,\"source\":\"ESTIMATE\",\"spawn_prior_valid\":false,\"vehicle\":2,\"vx_mps\":-0.7741674640915575,\"vy_mps\":-0.18089748512440396,\"vz_derived_from_height\":true,\"vz_mps\":0.36449210396321435,\"x_m\":10.438436696276378,\"xy_peer_valid\":false,\"xy_structural_valid\":false,\"xy_uncertainty_m\":0.05303104169840757,\"xy_valid\":true,\"y_m\":2.6172822716864204,\"yaw_rad\":0.09113428136194124,\"z_m\":2.14231824,\"z_valid\":true}"
+    },
+    "truth_bracket": [
+      {
+        "line": 6711,
+        "byte_offset": 1367418,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 53975000, \"x_m\": 10.650302008943543, \"y_m\": 3.0395667590236504, \"z_m\": 2.132960964656326, \"yaw_rad\": -0.4674308401379533, \"landed\": false}"
+      },
+      {
+        "line": 6715,
+        "byte_offset": 1368229,
+        "raw": "{\"kind\": \"truth_evaluation_only\", \"vehicle\": 2, \"sim_time_us\": 54007000, \"x_m\": 10.626692479074997, \"y_m\": 3.0473486991017995, \"z_m\": 2.1443982783446915, \"yaw_rad\": -0.4757046295036163, \"landed\": false}"
+      }
+    ]
+  }
+]

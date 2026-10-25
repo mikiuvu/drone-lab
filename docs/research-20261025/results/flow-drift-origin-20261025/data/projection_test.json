@@ -1,0 +1,10 @@
+{
+  "model": "predicted_dv = (R2(yaw_err) - I) * v_truth_secant (exact planar rotation)",
+  "caveat": "kinematic check on logged estimate/truth only; does not validate measured flow input and is not causal evidence",
+  "samples_total": 987,
+  "samples_active_dv_gt_0.05": 292,
+  "mean_dv_norm": 0.35051323763008346,
+  "mean_pred_norm": 0.3011040864973513,
+  "mean_resid_norm": 0.07512423171191909,
+  "mean_cos_angle": 0.6494398037377352
+}

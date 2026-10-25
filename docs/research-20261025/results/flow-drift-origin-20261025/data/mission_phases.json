@@ -1,0 +1,97 @@
+[
+  {
+    "line": 1,
+    "t_s": 0.0,
+    "mission_phase": "WAIT_READY"
+  },
+  {
+    "line": 171,
+    "t_s": 1.481,
+    "mission_phase": "TAKEOFF"
+  },
+  {
+    "line": 258,
+    "t_s": 5.321,
+    "mission_phase": "TRANSIT"
+  },
+  {
+    "line": 376,
+    "t_s": 11.241,
+    "mission_phase": "ASSEMBLE"
+  },
+  {
+    "line": 413,
+    "t_s": 13.141,
+    "mission_phase": "APPROACH"
+  },
+  {
+    "line": 545,
+    "t_s": 19.601,
+    "mission_phase": "CONTACT"
+  },
+  {
+    "line": 565,
+    "t_s": 20.621,
+    "mission_phase": "RETREAT"
+  },
+  {
+    "line": 683,
+    "t_s": 26.381,
+    "mission_phase": "APPROACH"
+  },
+  {
+    "line": 860,
+    "t_s": 35.401,
+    "mission_phase": "CONTACT"
+  },
+  {
+    "line": 882,
+    "t_s": 36.521,
+    "mission_phase": "RETREAT"
+  },
+  {
+    "line": 993,
+    "t_s": 42.061,
+    "mission_phase": "APPROACH"
+  },
+  {
+    "line": 1153,
+    "t_s": 50.041,
+    "mission_phase": "CONTACT"
+  },
+  {
+    "line": 1177,
+    "t_s": 51.221,
+    "mission_phase": "RETREAT"
+  },
+  {
+    "line": 1284,
+    "t_s": 56.681,
+    "mission_phase": "APPROACH"
+  },
+  {
+    "line": 1453,
+    "t_s": 64.941,
+    "mission_phase": "CONTACT"
+  },
+  {
+    "line": 1476,
+    "t_s": 66.041,
+    "mission_phase": "RETREAT"
+  },
+  {
+    "line": 1594,
+    "t_s": 71.481,
+    "mission_phase": "RETURN_ALL"
+  },
+  {
+    "line": 1794,
+    "t_s": 80.781,
+    "mission_phase": "LAND_ALL"
+  },
+  {
+    "line": 3036,
+    "t_s": 138.441,
+    "mission_phase": "ABORTED"
+  }
+]

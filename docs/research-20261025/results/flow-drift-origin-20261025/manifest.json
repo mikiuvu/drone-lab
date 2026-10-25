@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "task": "flow-drift-origin-20261025",
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/flow-drift-origin-20261025",
+  "origin_dir": "work/flow-drift-origin-20261025",
+  "run": "run_20261025_221944",
+  "vehicle": 2,
+  "storage": "files stored as original bytes; .gitattributes sets '* -text -eol'",
+  "file_count": 15,
+  "total_bytes_excluding_manifest": 292195,
+  "raw_sources": [
+    {
+      "path": "work/landing-adaptive-20261025/run_20261025_221944/companion_2.jsonl",
+      "bytes": 43875381,
+      "sha256": "ccfecbba07e5946eb7ad167ce67c393087dee5fe2ce538ded7c906e331929eac"
+    },
+    {
+      "path": "work/landing-adaptive-20261025/run_20261025_221944/truth_evaluation_only.jsonl",
+      "bytes": 3529653,
+      "sha256": "b04889a9f4742d36530ef8f5a5b04cc68910136c60e71c3c9e010e1800143e6d"
+    },
+    {
+      "path": "work/landing-adaptive-20261025/run_20261025_221944/team_mission.jsonl",
+      "bytes": 10249234,
+      "sha256": "94fb187f0c424d1d2f4911b9eede331e19a286e720a31e3bc46c9356eaca766f"
+    },
+    {
+      "path": "work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/log/2026-10-25/14_19_58.ulg",
+      "bytes": 29254235,
+      "sha256": "5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "derived_from": "byte-preserving Git attributes"
+    },
+    {
+      "path": "data/events_window_48_57.json",
+      "bytes": 10364,
+      "sha256": "a1ccb263b9de3cc0be1be0a75594d10175a382a24d185da2711d9ac44b978b63",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/events_window_48_57.json"
+    },
+    {
+      "path": "data/key_raw_lines.json",
+      "bytes": 6933,
+      "sha256": "20e1a209095edbf2ef1aaddc7af10094ff9845c32edf93fc4757772ef8daf198",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/key_raw_lines.json"
+    },
+    {
+      "path": "data/meta_sources.json",
+      "bytes": 2681,
+      "sha256": "78ea416accecebef3752619307a713fa9cee72637cfc78bca2df6336bc0e1e08",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/meta_sources.json"
+    },
+    {
+      "path": "data/mission_phases.json",
+      "bytes": 1558,
+      "sha256": "a65758bb8549f7058099b6e4aaf5b891a78e517418f664399472fc6949e47e60",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/mission_phases.json"
+    },
+    {
+      "path": "data/named_table_48_57.json",
+      "bytes": 10258,
+      "sha256": "ffb768b47e8a93cfe644bf882620b6afd88d0024c1c7e65bd5b48bd7bf61bab6",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/named_table_48_57.json"
+    },
+    {
+      "path": "data/onsets.json",
+      "bytes": 1665,
+      "sha256": "74a7b1d854eeea671010deb1c2a130db47a5e736dbd44975cc071f6a640e101d",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/onsets.json"
+    },
+    {
+      "path": "data/projection_test.json",
+      "bytes": 449,
+      "sha256": "59e9f71493513e7478929e267909784d63a41cd61b8b77c9fd2323536621c55b",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/projection_test.json"
+    },
+    {
+      "path": "data/summary.json",
+      "bytes": 5504,
+      "sha256": "cfb17d97d9d69d604cf736c0b779f22f4bae068b661f963dbc12ae043bcdfd99",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/summary.json"
+    },
+    {
+      "path": "data/tof_fit_candidates_48_57.json",
+      "bytes": 66169,
+      "sha256": "27893de2658055dd99f806068dbf0ef0760ff56ca4da8469bb07eebb15e30eda",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/tof_fit_candidates_48_57.json"
+    },
+    {
+      "path": "data/ulog_attitude_check.json",
+      "bytes": 24630,
+      "sha256": "9f2c13a0cdd25074c913434bbecaa45516900a03732fa9ff2a1e4518fcd849dc",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/ulog_attitude_check.json"
+    },
+    {
+      "path": "data/window_table_40_57.csv",
+      "bytes": 125404,
+      "sha256": "2c5d9726efdee4eb544139f2d79dd39d5dbbf838dadfb70325fbd66155f7aa98",
+      "copied_from": "work/flow-drift-origin-20261025/outputs/window_table_40_57.csv"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5528,
+      "sha256": "13500154ee015edc474d9b9fb68bf243a6a51de266c2baf9ebf5fb51b7a70a98"
+    },
+    {
+      "path": "scripts/flow_drift_origin.py",
+      "bytes": 21153,
+      "sha256": "eaadce84787699b9b95e80b2e5bd5f3836d8ce409ac8c37edfeb1d728a8823f9",
+      "copied_from": "work/flow-drift-origin-20261025/scripts/flow_drift_origin.py"
+    },
+    {
+      "path": "scripts/ulog_attitude_check.py",
+      "bytes": 9886,
+      "sha256": "7c669230d573d51cbddab88cd6894e712260352c46bf586765fbc65a2b70352c",
+      "copied_from": "work/flow-drift-origin-20261025/scripts/ulog_attitude_check.py"
+    }
+  ]
+}

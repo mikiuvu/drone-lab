@@ -1,0 +1,58 @@
+{
+  "run_dir": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\run_20261025_221944",
+  "vehicle": 2,
+  "truth_time_base": "linear interpolation of truth_evaluation_only vehicle-2 rows in sim_time_us; yaw shortest-arc; bracket gap asserted <= 0.1s; stamps outside truth span raise",
+  "reference_velocity": "secant over the bracketing truth interval",
+  "estimate_duplicate_rows_dropped": 787,
+  "sources": {
+    "companion_2": {
+      "path": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\run_20261025_221944\\companion_2.jsonl",
+      "size_bytes": 43875381,
+      "sha256": "ccfecbba07e5946eb7ad167ce67c393087dee5fe2ce538ded7c906e331929eac"
+    },
+    "truth_evaluation_only": {
+      "path": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\run_20261025_221944\\truth_evaluation_only.jsonl",
+      "size_bytes": 3529653,
+      "sha256": "b04889a9f4742d36530ef8f5a5b04cc68910136c60e71c3c9e010e1800143e6d"
+    },
+    "team_mission": {
+      "path": "D:\\Robomaster code\\drone\\work\\landing-adaptive-20261025\\run_20261025_221944\\team_mission.jsonl",
+      "size_bytes": 10249234,
+      "sha256": "94fb187f0c424d1d2f4911b9eede331e19a286e720a31e3bc46c9356eaca766f"
+    }
+  },
+  "identifiability": {
+    "flow_input_logged": false,
+    "tof_input_time_range_s": [
+      80.653,
+      138.337
+    ],
+    "uwb_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "imu_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "attitude_input_time_range_s": [
+      80.801,
+      138.441
+    ],
+    "note": "tof_input/uwb_input/imu_input/attitude_input are recorded only from ~80.8s (landing). In the 48-57s window only estimate (50Hz) and fusion decisions (sensor_kind/reason/accepted) exist; the raw optical-flow measurement is not logged, so the flow input cannot be verified from raw."
+  },
+  "fusion_reason_counts_window_48_57": {
+    "height_assist|SIM_HEIGHT_ASSIST|accepted=True": 450,
+    "optical_flow|optical_flow_velocity|accepted=True": 434,
+    "uwb|reference_path_loop|accepted=False": 759,
+    "tof|terrain_point_to_plane_rank_3_cumulative_3|accepted=True": 69,
+    "tof|terrain_update_trust_region|accepted=False": 22,
+    "tof|terrain_point_to_plane_rank_2_cumulative_3|accepted=True": 76,
+    "tof|terrain_normals_not_independent|accepted=False": 39,
+    "tof|too_few_structural_returns|accepted=False": 174,
+    "tof|terrain_point_to_plane_rank_1_cumulative_3|accepted=True": 4,
+    "static_armor|static_visual_landmark|accepted=True": 12,
+    "uwb|reference_stale|accepted=False": 566,
+    "optical_flow|flow_quality_gate|accepted=False": 16
+  }
+}
