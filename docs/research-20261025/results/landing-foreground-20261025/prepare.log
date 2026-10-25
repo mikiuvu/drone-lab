@@ -1,0 +1,6 @@
+frames=3 queries=24
+  sensor=0 line=69908 exposure=110.551000 s valid_cells=8 truth=(-1.185492, -1.031745, 1.733335) yaw_truth=-0.016889357 yaw_from_R=-0.016892132 diff=-2.776e-06
+  sensor=1 line=69869 exposure=110.485000 s valid_cells=0 truth=(-1.185402, -1.032685, 1.750014) yaw_truth=-0.017066531 yaw_from_R=-0.017066406 diff=+1.249e-07
+  sensor=2 line=69885 exposure=110.485000 s valid_cells=4 truth=(-1.185402, -1.032685, 1.750014) yaw_truth=-0.017066531 yaw_from_R=-0.017066406 diff=+1.249e-07
+wrote D:\Robomaster code\drone\work\landing-foreground-20261025\frames.json
+wrote D:\Robomaster code\drone\work\landing-foreground-20261025\queries.txt

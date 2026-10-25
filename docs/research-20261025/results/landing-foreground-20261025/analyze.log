@@ -1,0 +1,16 @@
+sensor=0 line=69908 exposure=110.551 s valid=8 map_hits=8 misses=0 max_negative=-0.113270
+   cell 56 d=0.287957774 d_map=0.288131323 diff=-0.000173549 n·ray=-0.328782 residual=+0.000057060 axial_eq=-0.000173549 consistent_with_map | peer3 3d=0.105185 xy=0.102626 dz=+0.023062
+   cell 57 d=0.304534259 d_map=0.301906803 diff=+0.002627456 n·ray=-0.892998 residual=-0.002346313 axial_eq=+0.002627456 consistent_with_map | peer3 3d=0.083783 xy=0.082058 dz=+0.016912
+   cell 58 d=0.334392784 d_map=0.329342513 diff=+0.005050271 n·ray=-0.818607 residual=-0.004134188 axial_eq=+0.005050271 consistent_with_map | peer3 3d=0.078286 xy=0.078036 dz=+0.006258
+   cell 59 d=0.247060597 d_map=0.349298215 diff=-0.102237618 n·ray=-1.009720 residual=+0.103231338 axial_eq=-0.102237618 foreground_return | peer3 3d=0.045717 xy=0.029642 dz=+0.034805
+   cell 60 d=0.236613582 d_map=0.349883939 diff=-0.113270357 n·ray=-1.008029 residual=+0.114179849 axial_eq=-0.113270357 foreground_return | peer3 3d=0.056023 xy=0.041378 dz=+0.037768
+   cell 61 d=0.324977603 d_map=0.325199273 diff=-0.000221670 n·ray=-0.827743 residual=+0.000183486 axial_eq=-0.000221670 consistent_with_map | peer3 3d=0.073509 xy=0.073160 dz=+0.007156
+   cell 62 d=0.301993908 d_map=0.299175830 diff=+0.002818078 n·ray=-0.899744 residual=-0.002535548 axial_eq=+0.002818078 consistent_with_map | peer3 3d=0.086383 xy=0.085194 dz=+0.014283
+   cell 63 d=0.276374299 d_map=0.277008741 diff=-0.000634442 n·ray=-0.971744 residual=+0.000616515 axial_eq=-0.000634442 consistent_with_map | peer3 3d=0.105243 xy=0.102826 dz=+0.022424
+sensor=1 line=69869 exposure=110.485 s valid=0 map_hits=0 misses=0 max_negative=n/a
+sensor=2 line=69885 exposure=110.485 s valid=4 map_hits=4 misses=0 max_negative=-0.003055
+   cell 36 d=3.101842640 d_map=3.100604946 diff=+0.001237694 n·ray=-0.967939 residual=-0.001198012 axial_eq=+0.001237694 consistent_with_map | peer3 3d=3.354575 xy=3.353173 dz=-0.096979
+   cell 44 d=3.213629480 d_map=3.208268395 diff=+0.005361085 n·ray=-0.894752 residual=-0.004796842 axial_eq=+0.005361085 consistent_with_map | peer3 3d=3.484698 xy=3.457073 dz=-0.437914
+   cell 52 d=3.196975990 d_map=3.200030685 diff=-0.003054695 n·ray=-0.897055 residual=+0.002740231 axial_eq=-0.003054695 consistent_with_map | peer3 3d=3.517429 xy=3.433026 dz=-0.765925
+   cell 60 d=3.148451100 d_map=3.148746820 diff=-0.000295720 n·ray=-0.837863 residual=+0.000247773 axial_eq=-0.000295720 consistent_with_map | peer3 3d=3.545441 xy=3.377507 dz=-1.078240
+wrote D:\Robomaster code\drone\work\landing-foreground-20261025\foreground-analysis.json

@@ -1,0 +1,721 @@
+{
+  "run": "run_20261025_154938",
+  "cache_rule": "按 companion_0.jsonl 原始 tof_input 日志顺序推进到第 69908 行处理完即停止，取当时每 sensor 的最新帧；这是记录顺序下的缓存候选，不是估计器内部缓存重放。",
+  "max_depth_m": 4.0,
+  "production_range_gate_m": 0.35,
+  "classification_thresholds_m": {
+    "consistent_with_map": "abs(d - d_map) <= 0.02",
+    "slightly_foreground": "-0.05 < d - d_map <= -0.02",
+    "foreground_return": "d - d_map <= -0.05",
+    "behind_map": "d - d_map >= 0.02"
+  },
+  "identity_note": "对平面命中点有 n·(endpoint-point) = (d - d_map)·(n·ray)，故 axial_from_residual_m 与 measured_minus_map_axial_m 是同一个量；n·ray 接近 0 时平面残差必然很小，不能读成深度一致。",
+  "frames": [
+    {
+      "sensor": 0,
+      "input_line": 69908,
+      "exposure_s": 110.551,
+      "exposure_sim_time_us": 110551000,
+      "is_target_frame": true,
+      "truth_position_m": [
+        -1.1854923391788736,
+        -1.0317445572231327,
+        1.733335002902239
+      ],
+      "truth_yaw_rad": -0.016889356822532488,
+      "yaw_from_rotation_rad": -0.01689213244301769,
+      "yaw_difference_rad": -2.7756204852014132e-06,
+      "truth_span": {
+        "left_time_us": 110541000,
+        "right_time_us": 110566000,
+        "left_index": 3422,
+        "right_index": 3423,
+        "fraction": 0.4,
+        "left_position_m": [
+          -1.185396390346048,
+          -1.0318221617222754,
+          1.7357972039609944
+        ],
+        "right_position_m": [
+          -1.1856362624281118,
+          -1.031628150474419,
+          1.7296417013141059
+        ]
+      },
+      "attitude_span": {
+        "left_time_us": 110541000,
+        "right_time_us": 110552000,
+        "left_index": 6834,
+        "right_index": 6835,
+        "fraction": 0.9090909090909091,
+        "quaternion": [
+          0.7011101457898559,
+          -0.0012746606449156146,
+          0.016821448153949113,
+          0.7128534054016795
+        ],
+        "fields": [
+          "delta_q_reset[0]",
+          "delta_q_reset[1]",
+          "delta_q_reset[2]",
+          "delta_q_reset[3]",
+          "q[0]",
+          "q[1]",
+          "q[2]",
+          "q[3]",
+          "quat_reset_counter",
+          "timestamp",
+          "timestamp_sample"
+        ]
+      },
+      "origin_m": [
+        -1.130517934710372,
+        -1.0326732804813172,
+        1.7347322596586368
+      ],
+      "peer3_position_m": [
+        -0.8532816308275774,
+        -1.0324633434687827,
+        1.6169948462878105
+      ],
+      "summary": {
+        "valid_cells": 8,
+        "map_hits_within_4m": 8,
+        "map_misses_within_4m": 0,
+        "map_miss_cells": [],
+        "max_negative_axial_diff_m": -0.11327035655803824,
+        "classification_counts": {
+          "consistent_with_map": 6,
+          "foreground_return": 2
+        }
+      },
+      "cells": [
+        {
+          "cell": 56,
+          "row": 7,
+          "col": 0,
+          "measured_depth_m": 0.287957774,
+          "ray_world": [
+            1.014790686431064,
+            0.3533036870603376,
+            -0.3287815881017936
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.2881313230180687,
+          "map_point": [
+            -0.8381249516425754,
+            -0.9308754217014604,
+            1.6399999856948853
+          ],
+          "map_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_dot_ray": -0.3287815881017936,
+          "measured_minus_map_axial_m": -0.00017354901806870826,
+          "plane_residual_m": 5.7059721774166405e-05,
+          "axial_from_residual_m": -0.00017354901806879838,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.2881313230180687,
+          "range_gate_abs_diff_m": 0.00017354901806870826,
+          "endpoint_m": [
+            -0.8383010675697508,
+            -0.9309367372094298,
+            1.6400570454166594
+          ],
+          "endpoint_to_peer3_3d_m": 0.10518523699988551,
+          "endpoint_to_peer3_xy_m": 0.10262586932184013,
+          "endpoint_to_peer3_dz_m": 0.02306219912884888
+        },
+        {
+          "cell": 57,
+          "row": 7,
+          "col": 1,
+          "measured_depth_m": 0.304534259,
+          "ray_world": [
+            1.0131003632385067,
+            0.24978960603292807,
+            -0.33107996577282955
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.3019068034103068,
+          "map_point": [
+            -0.8246560425112137,
+            -0.957260098998796,
+            1.634776965518968
+          ],
+          "map_normal": [
+            -0.7071067811865476,
+            -0.7071067811865476,
+            0.0
+          ],
+          "n_dot_ray": -0.8929980611643022,
+          "measured_minus_map_axial_m": 0.002627455589693184,
+          "plane_residual_m": -0.0023463127473912844,
+          "axial_from_residual_m": 0.0026274555896931423,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.3019068034103068,
+          "range_gate_abs_diff_m": 0.002627455589693184,
+          "endpoint_m": [
+            -0.8219941662989025,
+            -0.9566037879021776,
+            1.6339070676122627
+          ],
+          "endpoint_to_peer3_3d_m": 0.08378305817719463,
+          "endpoint_to_peer3_xy_m": 0.08205837926376518,
+          "endpoint_to_peer3_dz_m": 0.016912221324452137
+        },
+        {
+          "cell": 58,
+          "row": 7,
+          "col": 2,
+          "measured_depth_m": 0.334392784,
+          "ray_world": [
+            1.0114100400459496,
+            0.14627552500551858,
+            -0.3333783434438655
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.32934251336607856,
+          "map_point": [
+            -0.7974176100779529,
+            -0.9844985314320571,
+            1.6249365981270143
+          ],
+          "map_normal": [
+            -0.7071067811865476,
+            -0.7071067811865476,
+            0.0
+          ],
+          "n_dot_ray": -0.8186073135296732,
+          "measured_minus_map_axial_m": 0.005050270633921439,
+          "plane_residual_m": -0.004134188476232283,
+          "axial_from_residual_m": 0.0050502706339215055,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.32934251336607856,
+          "range_gate_abs_diff_m": 0.005050270633921439,
+          "endpoint_m": [
+            -0.7923097156538554,
+            -0.9837598004436603,
+            1.6232529472691344
+          ],
+          "endpoint_to_peer3_3d_m": 0.07828648268407473,
+          "endpoint_to_peer3_xy_m": 0.07803595032516414,
+          "endpoint_to_peer3_dz_m": 0.006258100981323844
+        },
+        {
+          "cell": 59,
+          "row": 7,
+          "col": 3,
+          "measured_depth_m": 0.247060597,
+          "ray_world": [
+            1.0097197168533922,
+            0.042761443978109055,
+            -0.3356767211149015
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.34929821469212136,
+          "map_point": [
+            -0.7778246402740479,
+            -1.0177367844421066,
+            1.6174809802594965
+          ],
+          "map_normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "n_dot_ray": -1.0097197168533922,
+          "measured_minus_map_axial_m": -0.10223761769212136,
+          "plane_residual_m": 0.10323133838785403,
+          "axial_from_residual_m": -0.10223761769212125,
+          "classification": "foreground_return",
+          "map_depth_in_production_range_m": 0.34929821469212136,
+          "range_gate_abs_diff_m": 0.10223761769212136,
+          "endpoint_m": [
+            -0.8810559786619019,
+            -1.0221086126035035,
+            1.6517997685409866
+          ],
+          "endpoint_to_peer3_3d_m": 0.04571670878315767,
+          "endpoint_to_peer3_xy_m": 0.029641775400849602,
+          "endpoint_to_peer3_dz_m": 0.03480492225317611
+        },
+        {
+          "cell": 60,
+          "row": 7,
+          "col": 4,
+          "measured_depth_m": 0.236613582,
+          "ray_world": [
+            1.008029393660835,
+            -0.06075263704930045,
+            -0.33797509878593746
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.34988393855803823,
+          "map_point": [
+            -0.7778246402740479,
+            -1.0539296524099135,
+            1.616480200960871
+          ],
+          "map_normal": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "n_dot_ray": -1.008029393660835,
+          "measured_minus_map_axial_m": -0.11327035655803824,
+          "plane_residual_m": 0.1141798488409459,
+          "axial_from_residual_m": -0.11327035655803826,
+          "classification": "foreground_return",
+          "map_depth_in_production_range_m": 0.34988393855803823,
+          "range_gate_abs_diff_m": 0.11327035655803824,
+          "endpoint_m": [
+            -0.8920044891149937,
+            -1.0470481795494981,
+            1.6547627609080922
+          ],
+          "endpoint_to_peer3_3d_m": 0.056023143183987406,
+          "endpoint_to_peer3_xy_m": 0.04137846296624215,
+          "endpoint_to_peer3_dz_m": 0.03776791462028162
+        },
+        {
+          "cell": 61,
+          "row": 7,
+          "col": 5,
+          "measured_depth_m": 0.324977603,
+          "ray_world": [
+            1.0063390704682778,
+            -0.16426671807670998,
+            -0.3402734764569734
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.3251992728073126,
+          "map_point": [
+            -0.8032572007965011,
+            -1.0860926977463072,
+            1.6240755725592129
+          ],
+          "map_normal": [
+            -0.7071069674510195,
+            0.7071065949220265,
+            0.0
+          ],
+          "n_dot_ray": -0.8277434480245406,
+          "measured_minus_map_axial_m": -0.00022166980731258557,
+          "plane_residual_m": 0.0001834857306279995,
+          "axial_from_residual_m": -0.00022166980731276,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.3251992728073126,
+          "range_gate_abs_diff_m": 0.00022166980731258557,
+          "endpoint_m": [
+            -0.803480275784343,
+            -1.0860562847745632,
+            1.6241510009151725
+          ],
+          "endpoint_to_peer3_3d_m": 0.07350910740172155,
+          "endpoint_to_peer3_xy_m": 0.07315995025932644,
+          "endpoint_to_peer3_dz_m": 0.007156154627361966
+        },
+        {
+          "cell": 62,
+          "row": 7,
+          "col": 6,
+          "measured_depth_m": 0.301993908,
+          "ray_world": [
+            1.0046487472757206,
+            -0.2677807991041195,
+            -0.3425718541280094
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.29917582967586365,
+          "map_point": [
+            -0.8299513122113412,
+            -1.112786823224558,
+            1.6322430409762907
+          ],
+          "map_normal": [
+            -0.7071069674510195,
+            0.7071065949220265,
+            0.0
+          ],
+          "n_dot_ray": -0.8997436980796137,
+          "measured_minus_map_axial_m": 0.0028180783241363305,
+          "plane_residual_m": -0.0025355482128364398,
+          "axial_from_residual_m": 0.0028180783241363496,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.29917582967586365,
+          "range_gate_abs_diff_m": 0.0028180783241363305,
+          "endpoint_m": [
+            -0.8271201333532727,
+            -1.113541450490133,
+            1.6312776466597132
+          ],
+          "endpoint_to_peer3_3d_m": 0.08638334199790619,
+          "endpoint_to_peer3_xy_m": 0.08519438589639344,
+          "endpoint_to_peer3_dz_m": 0.01428280037190266
+        },
+        {
+          "cell": 63,
+          "row": 7,
+          "col": 7,
+          "measured_depth_m": 0.276374299,
+          "ray_world": [
+            1.0029584240831633,
+            -0.37129488013152906,
+            -0.34487023179904536
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 0.2770087407133395,
+          "map_point": [
+            -0.8526896846672594,
+            -1.1355252076598625,
+            1.6392001910384657
+          ],
+          "map_normal": [
+            -0.7071069674510195,
+            0.7071065949220265,
+            0.0
+          ],
+          "n_dot_ray": -0.9717439481346867,
+          "measured_minus_map_axial_m": -0.0006344417133394842,
+          "plane_residual_m": 0.000616514895381922,
+          "axial_from_residual_m": -0.0006344417133395629,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 0.2770087407133395,
+          "range_gate_abs_diff_m": 0.0006344417133394842,
+          "endpoint_m": [
+            -0.853326003328243,
+            -1.1352896426999577,
+            1.639418991099208
+          ],
+          "endpoint_to_peer3_3d_m": 0.10524301427182942,
+          "endpoint_to_peer3_xy_m": 0.10282630880517867,
+          "endpoint_to_peer3_dz_m": 0.02242414481139754
+        }
+      ]
+    },
+    {
+      "sensor": 1,
+      "input_line": 69869,
+      "exposure_s": 110.485,
+      "exposure_sim_time_us": 110485000,
+      "is_target_frame": false,
+      "truth_position_m": [
+        -1.1854016734896173,
+        -1.032685258394342,
+        1.7500137400443125
+      ],
+      "truth_yaw_rad": -0.017066531181584084,
+      "yaw_from_rotation_rad": -0.01706640629908266,
+      "yaw_difference_rad": 1.248825014232846e-07,
+      "truth_span": {
+        "left_time_us": 110483000,
+        "right_time_us": 110514000,
+        "left_index": 3420,
+        "right_index": 3421,
+        "fraction": 0.06451612903225806,
+        "left_position_m": [
+          -1.1854079930429282,
+          -1.0327205987523156,
+          1.7505251750442268
+        ],
+        "right_position_m": [
+          -1.1853100399666092,
+          -1.032172823203724,
+          1.7425979325455545
+        ]
+      },
+      "attitude_span": {
+        "left_time_us": 110483000,
+        "right_time_us": 110486000,
+        "left_index": 6829,
+        "right_index": 6830,
+        "fraction": 0.6666666666666666,
+        "quaternion": [
+          0.7010449252575722,
+          -0.0022013130682876783,
+          0.01166667260214089,
+          0.7130182716745587
+        ],
+        "fields": [
+          "delta_q_reset[0]",
+          "delta_q_reset[1]",
+          "delta_q_reset[2]",
+          "delta_q_reset[3]",
+          "q[0]",
+          "q[1]",
+          "q[2]",
+          "q[3]",
+          "quat_reset_counter",
+          "timestamp",
+          "timestamp_sample"
+        ]
+      },
+      "origin_m": [
+        -1.2120922441415034,
+        -0.984595742928822,
+        1.7501230129512289
+      ],
+      "peer3_position_m": [
+        -0.8532816272270498,
+        -1.032463343187908,
+        1.6169903995704114
+      ],
+      "summary": {
+        "valid_cells": 0,
+        "map_hits_within_4m": 0,
+        "map_misses_within_4m": 0,
+        "map_miss_cells": [],
+        "max_negative_axial_diff_m": null,
+        "classification_counts": {}
+      },
+      "cells": []
+    },
+    {
+      "sensor": 2,
+      "input_line": 69885,
+      "exposure_s": 110.485,
+      "exposure_sim_time_us": 110485000,
+      "is_target_frame": false,
+      "truth_position_m": [
+        -1.1854016734896173,
+        -1.032685258394342,
+        1.7500137400443125
+      ],
+      "truth_yaw_rad": -0.017066531181584084,
+      "yaw_from_rotation_rad": -0.01706640629908266,
+      "yaw_difference_rad": 1.248825014232846e-07,
+      "truth_span": {
+        "left_time_us": 110483000,
+        "right_time_us": 110514000,
+        "left_index": 3420,
+        "right_index": 3421,
+        "fraction": 0.06451612903225806,
+        "left_position_m": [
+          -1.1854079930429282,
+          -1.0327205987523156,
+          1.7505251750442268
+        ],
+        "right_position_m": [
+          -1.1853100399666092,
+          -1.032172823203724,
+          1.7425979325455545
+        ]
+      },
+      "attitude_span": {
+        "left_time_us": 110483000,
+        "right_time_us": 110486000,
+        "left_index": 6829,
+        "right_index": 6830,
+        "fraction": 0.6666666666666666,
+        "quaternion": [
+          0.7010449252575722,
+          -0.0022013130682876783,
+          0.01166667260214089,
+          0.7130182716745587
+        ],
+        "fields": [
+          "delta_q_reset[0]",
+          "delta_q_reset[1]",
+          "delta_q_reset[2]",
+          "delta_q_reset[3]",
+          "q[0]",
+          "q[1]",
+          "q[2]",
+          "q[3]",
+          "quat_reset_counter",
+          "timestamp",
+          "timestamp_sample"
+        ]
+      },
+      "origin_m": [
+        -1.2136926403249275,
+        -1.0798363454908102,
+        1.7488321389506052
+      ],
+      "peer3_position_m": [
+        -0.8532816272270498,
+        -1.032463343187908,
+        1.6169903995704114
+      ],
+      "summary": {
+        "valid_cells": 4,
+        "map_hits_within_4m": 4,
+        "map_misses_within_4m": 0,
+        "map_miss_cells": [],
+        "max_negative_axial_diff_m": -0.0030546948872389734,
+        "classification_counts": {
+          "consistent_with_map": 4
+        }
+      },
+      "cells": [
+        {
+          "cell": 36,
+          "row": 4,
+          "col": 4,
+          "measured_depth_m": 3.10184264,
+          "ray_world": [
+            -0.5577499578058385,
+            -0.829960687999913,
+            -0.07376918932710354
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 3.100604946171269,
+          "map_point": [
+            -2.9430549182245267,
+            -3.6532165598310495,
+            1.520103025647943
+          ],
+          "map_normal": [
+            0.5043624272361086,
+            0.8436598333333072,
+            -0.18400170546089387
+          ],
+          "n_dot_ray": -0.9679389615743388,
+          "measured_minus_map_axial_m": 0.001237693828731068,
+          "plane_residual_m": -0.001198012079328858,
+          "axial_from_residual_m": 0.0012376938287310066,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 3.100604946171269,
+          "range_gate_abs_diff_m": 0.001237693828731068,
+          "endpoint_m": [
+            -2.943745241905278,
+            -3.6542437970526764,
+            1.5200117219775624
+          ],
+          "endpoint_to_peer3_3d_m": 3.3545753436863763,
+          "endpoint_to_peer3_xy_m": 3.353173254181912,
+          "endpoint_to_peer3_dz_m": -0.09697867759284895
+        },
+        {
+          "cell": 44,
+          "row": 5,
+          "col": 4,
+          "measured_depth_m": 3.21362948,
+          "ray_world": [
+            -0.5557075183456145,
+            -0.8285918602197164,
+            -0.17729338676385067
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 3.2082683954397404,
+          "map_point": [
+            -2.9965515085414123,
+            -3.7381814233523496,
+            1.1800273694756687
+          ],
+          "map_normal": [
+            0.8739010880020377,
+            0.4839329252165161,
+            0.04588913030599786
+          ],
+          "n_dot_ray": -0.8947521269474649,
+          "measured_minus_map_axial_m": 0.00536108456025941,
+          "plane_residual_m": -0.004796841813037395,
+          "axial_from_residual_m": 0.005361084560259492,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 3.2082683954397404,
+          "range_gate_abs_diff_m": 0.00536108456025941,
+          "endpoint_m": [
+            -2.999530703538035,
+            -3.7426235743809304,
+            1.179076884637253
+          ],
+          "endpoint_to_peer3_3d_m": 3.4846982398576616,
+          "endpoint_to_peer3_xy_m": 3.457072978157385,
+          "endpoint_to_peer3_dz_m": -0.43791351493315833
+        },
+        {
+          "cell": 52,
+          "row": 6,
+          "col": 4,
+          "measured_depth_m": 3.19697599,
+          "ray_world": [
+            -0.5536650788853904,
+            -0.8272230324395198,
+            -0.28081758420059777
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 3.200030684887239,
+          "map_point": [
+            -2.98543788190869,
+            -3.726975432542745,
+            0.8502072526527864
+          ],
+          "map_normal": [
+            0.8739010880020377,
+            0.4839329252165161,
+            0.04588913030599786
+          ],
+          "n_dot_ray": -0.8970554514352073,
+          "measured_minus_map_axial_m": -0.0030546948872389734,
+          "plane_residual_m": 0.002740230701068462,
+          "axial_from_residual_m": -0.0030546948872383997,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 3.200030684887239,
+          "range_gate_abs_diff_m": 0.0030546948872389734,
+          "endpoint_m": [
+            -2.9837466040229765,
+            -3.7244485185749463,
+            0.8510650646914908
+          ],
+          "endpoint_to_peer3_3d_m": 3.5174290071680248,
+          "endpoint_to_peer3_xy_m": 3.433025662860336,
+          "endpoint_to_peer3_dz_m": -0.7659253348789206
+        },
+        {
+          "cell": 60,
+          "row": 7,
+          "col": 4,
+          "measured_depth_m": 3.1484511,
+          "ray_world": [
+            -0.5516226394251664,
+            -0.8258542046593232,
+            -0.38434178163734495
+          ],
+          "map_hit_within_4m": true,
+          "map_hit_within_production_range": true,
+          "map_depth_m": 3.1487468203669633,
+          "map_point": [
+            -2.9506126722573525,
+            -3.680242146498542,
+            0.5386371760858415
+          ],
+          "map_normal": [
+            0.9309795909722659,
+            0.3568516751199399,
+            0.07703170228681946
+          ],
+          "n_dot_ray": -0.8378633772600821,
+          "measured_minus_map_axial_m": -0.0002957203669633479,
+          "plane_residual_m": 0.00024777326538908106,
+          "axial_from_residual_m": -0.00029572036696403963,
+          "classification": "consistent_with_map",
+          "map_depth_in_production_range_m": 3.1487468203669633,
+          "range_gate_abs_diff_m": 0.0002957203669633479,
+          "endpoint_m": [
+            -2.950449546207996,
+            -3.679997924590081,
+            0.5387508337785467
+          ],
+          "endpoint_to_peer3_3d_m": 3.5454411857147314,
+          "endpoint_to_peer3_xy_m": 3.3775068675168156,
+          "endpoint_to_peer3_dz_m": -1.0782395657918646
+        }
+      ]
+    }
+  ]
+}

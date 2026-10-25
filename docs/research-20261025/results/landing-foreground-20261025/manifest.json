@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/landing-foreground-20261025",
+  "run": "run_20261025_154938",
+  "target": "融合状态时刻 110.609 s（曝光 110.551 s）的 0 号 ToF 地形更新",
+  "file_count": 12,
+  "total_bytes_excluding_manifest": 77866,
+  "inputs": {
+    "companion_0.jsonl": {
+      "path": "simulation/runtime/run_20261025_154938/companion_0.jsonl",
+      "sha256": "cdf730a917a108e776ae44f9cf3a0fc80a705d1267a18efa63990e386bb62239"
+    },
+    "truth_evaluation_only.jsonl": {
+      "path": "simulation/runtime/run_20261025_154938/truth_evaluation_only.jsonl",
+      "sha256": "9143329dd68898d51ebf7381072cf879777ea7bafad40cef4cc5634e83e1de44"
+    },
+    "companion_config.json": {
+      "path": "simulation/runtime/run_20261025_154938/companion_config.json",
+      "sha256": "defd69e6cfbd4d7d77f140b108442504e9a059c23843449f803236dad31b4174"
+    },
+    "ulog_vehicle0": {
+      "path": "wsl-px4/run_20261025_154938/px4_0/log/2026-10-25/07_49_55.ulg",
+      "sha256": "22d88cb703dbf0ab936aef734b4f4d88e8761d95ec41081f3ad69e619f3ae70c"
+    },
+    "terrain_index": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "terrain_manifest": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json",
+      "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34"
+    },
+    "helper_binary": {
+      "path": "work/landing-current-20261025/tof-raycast-helper/raycast_query",
+      "bytes": 62232,
+      "sha256": "5614b11351d469021002c44d8c39913766d75a214eabee7396f973d9a453bd04"
+    },
+    "helper_source": {
+      "path": "work/landing-current-20261025/tof-raycast-helper/raycast_query.cc",
+      "sha256": "e042c1ddf0f69ddcedce8a4f5234f3b758b18da9bd85d8c1f89deafc4d0aa8c7"
+    },
+    "production_estimator": {
+      "path": "simulation/companion/src/estimator.cpp",
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da"
+    },
+    "production_types": {
+      "path": "simulation/companion/include/companion/types.hpp",
+      "sha256": "5c596b31dbbdc387b63836f782719ea1a1384c8be989b9372e8aa23c48917d44"
+    }
+  },
+  "verification": {
+    "query_id_uniqueness": "24 条查询 ID 严格唯一（prepare 与 analyze 各断言一次）",
+    "result_id_set_equality": "helper 结果 ID 集合与查询 ID 集合逐条相等（analyze 断言）",
+    "yaw_cross_check": "旋转航向与真值航向差 -2.776e-06 / +1.249e-07 / +1.249e-07 rad，门限 1e-3 rad",
+    "identity": "n·(endpoint-point) = (d-d_map)·(n·ray)，逐 cell 数值一致"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "note": "* -text -eol，保证证据文件按原始字节入库"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5905,
+      "sha256": "9a7fef53c395e2c6137e5cb99236109a5f10ba1ef188363a56dce3648664571c",
+      "note": "帧来源、方法、逐 cell 结果、掠射角不构成解释、peer 3 端点对照与限制"
+    },
+    {
+      "path": "analyze.log",
+      "bytes": 2609,
+      "sha256": "6cbd15915019cf19c1c95bc2d1042f99e87ab3d517a6de3d326ef1378b0c7350",
+      "note": "foreground_analyze.py 标准输出"
+    },
+    {
+      "path": "foreground-analysis.json",
+      "bytes": 23926,
+      "sha256": "7ceb293215f722705f937faac3abbfd981ee6393d60fe72dd2d29de3679425b1",
+      "note": "逐 cell 深度差、n·ray、平面残差、分类与 peer 3 端点距离"
+    },
+    {
+      "path": "frames.json",
+      "bytes": 14272,
+      "sha256": "4361f0695473d1745cc5d584bb63d8a81906b44a0392a6e4c0554e6cc161221f",
+      "note": "三帧曝光时刻、真值左右样本、四元数左右覆盖与插值比例、安装外参、origin 与 cell 明细"
+    },
+    {
+      "path": "helper-stderr.bin",
+      "bytes": 168,
+      "sha256": "898f4002c2c47081aa53f99571706db915f3d11bf4c0f15112da4c000bfd3463",
+      "note": "helper 原始标准错误字节（含 WSL 控制台警告）"
+    },
+    {
+      "path": "helper-stdout.txt",
+      "bytes": 2992,
+      "sha256": "5034ef3f96443a1344bd80b60b2001fe8e97a86812a06656a7a091ac835e80e9",
+      "note": "helper 原始标准输出，24 行结果"
+    },
+    {
+      "path": "prepare.log",
+      "bytes": 658,
+      "sha256": "b4d946c383c91d89aae251b1ff7abaf6c0a59120e3f39169dca05b38237e76e6",
+      "note": "foreground_prepare.py 标准输出"
+    },
+    {
+      "path": "queries.txt",
+      "bytes": 3270,
+      "sha256": "537790f19e68f9d9052850575334f2062c1c25220ceef3a6caaf235ed1c83bc3",
+      "note": "24 条 helper 查询原始文本（4 m 与 d+0.35 m 两组，ID 唯一）"
+    },
+    {
+      "path": "scripts/foreground_analyze.py",
+      "bytes": 8445,
+      "sha256": "8c2d04f6e4a1eecc47529488586cebdbc3814238c108abbeb33765095d2fdf77",
+      "note": "结果汇总、ID 集合核对、分类与 peer 3 距离"
+    },
+    {
+      "path": "scripts/foreground_prepare.py",
+      "bytes": 11688,
+      "sha256": "07c776411c463b23b6b8d28c948ba1a0d91211848464d4e357b56a12bfd5cac0",
+      "note": "帧缓存扫描、真值位姿与姿态、射线构造与查询生成"
+    },
+    {
+      "path": "sources/raycast_query.cc",
+      "bytes": 3920,
+      "sha256": "e042c1ddf0f69ddcedce8a4f5234f3b758b18da9bd85d8c1f89deafc4d0aa8c7",
+      "note": "所用 helper 的原始源码"
+    }
+  ]
+}
