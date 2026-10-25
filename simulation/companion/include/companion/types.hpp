@@ -243,6 +243,10 @@ struct FusionReport {
   int fit_rank{0}; // ToF 最后一次匹配的 [x,y,yaw] 信息秩
   double fit_translation_m{0.0}; // 截断前的 XY 匹配修正量
   double fit_yaw_rad{0.0}; // 截断前的有符号航向匹配修正量
+  double fit_dx_m{0.0}; // 截断前的有符号 XY 匹配修正量，ENU x，m
+  double fit_dy_m{0.0}; // 截断前的有符号 XY 匹配修正量，ENU y，m
+  int support_initial{0}; // 首次成功线性化贡献观测的 (sensor,cell) 数；0 表示未统计
+  int support_retained{0}; // 末次线性化仍保留的初次支持数；仅在评估保留门限时统计
   bool bounded_recovery_requested{false};
   std::string recovery_gate;
   std::string reason;

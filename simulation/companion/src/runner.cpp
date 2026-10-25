@@ -548,6 +548,8 @@ int main(int argc,char**argv){try{
     if(std::string(kind)=="tof"){
       entry["residual_rms_m"]=r.innovation_norm;entry["fit_rank"]=r.fit_rank;
       entry["fit_translation_m"]=r.fit_translation_m;entry["fit_yaw_rad"]=r.fit_yaw_rad;
+      entry["fit_dx_m"]=r.fit_dx_m;entry["fit_dy_m"]=r.fit_dy_m;
+      entry["support_initial"]=r.support_initial;entry["support_retained"]=r.support_retained;
       entry["bounded_recovery_requested"]=r.bounded_recovery_requested;entry["recovery_gate"]=r.recovery_gate;
     }
     emit(entry);

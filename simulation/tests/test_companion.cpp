@@ -1,5 +1,6 @@
 #include <cassert>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -233,6 +234,140 @@ static void tofExposureAttitude() {
   assert((old_static.estimate().covariance-current_static.estimate().covariance).cwiseAbs().maxCoeff()==0);
 }
 
+// 走廊场景：近处竖面、侧墙与带 y 下边界的远墙。支持集合由有限平面边界决定，
+// 便于构造"位移后支持流失"与"正常可纠偏"两类 ToF 输入。
+static EstimatorConfig supportRetentionConfig() {
+  using T=TerrainMap::Triangle;
+  EstimatorConfig c;c.initial_covariance*=.02;
+  c.terrain=std::make_shared<TerrainMap>(std::vector<T>{
+      T{Eigen::Vector3f(1,-.35f,-4),Eigen::Vector3f(1,.35f,-4),Eigen::Vector3f(1,.35f,4)},
+      T{Eigen::Vector3f(1,-.35f,-4),Eigen::Vector3f(1,.35f,4),Eigen::Vector3f(1,-.35f,4)},
+      T{Eigen::Vector3f(0,.3f,-4),Eigen::Vector3f(1.2f,.3f,-4),Eigen::Vector3f(1.2f,.3f,4)},
+      T{Eigen::Vector3f(0,.3f,-4),Eigen::Vector3f(1.2f,.3f,4),Eigen::Vector3f(0,.3f,4)},
+      T{Eigen::Vector3f(2,-1.52f,-4),Eigen::Vector3f(2,3,-4),Eigen::Vector3f(2,3,4)},
+      T{Eigen::Vector3f(2,-1.52f,-4),Eigen::Vector3f(2,3,4),Eigen::Vector3f(2,-1.52f,4)}});
+  c.tof_mounts[0].horizontal_fov_rad=c.tof_mounts[0].vertical_fov_rad=1.4;
+  return c;
+}
+
+static Eigen::Matrix3d supportRetentionRotation(const Pose3& pose) {
+  return (Eigen::AngleAxisd(pose.yaw_rad,Eigen::Vector3d::UnitZ())*
+      Eigen::AngleAxisd(pose.pitch_rad,Eigen::Vector3d::UnitY())*
+      Eigen::AngleAxisd(pose.roll_rad,Eigen::Vector3d::UnitX())).toRotationMatrix();
+}
+
+// 按位姿渲染一帧：机体射线和安装平移都随姿态转到 ENU，与估计器的曝光姿态口径一致。
+static TofFrame supportRetentionFrame(const EstimatorConfig& config,const Pose3& pose,uint64_t stamp) {
+  TofFrame frame;frame.sensor_index=0;frame.sim_time_us=stamp;
+  const auto& mount=config.tof_mounts[0];
+  const Eigen::Matrix3d r=supportRetentionRotation(pose);
+  const Eigen::Vector3d origin=Eigen::Vector3d(pose.x_m,pose.y_m,pose.z_m)+r*mount.translation_body_m;
+  for(int cell=0;cell<64;++cell) {
+    TerrainMap::Hit hit;
+    if(config.terrain->raycast(origin,r*Estimator::tofRayBody(mount,cell/8,cell%8),4,hit)) {
+      frame.valid[cell]=1;frame.distance_m[cell]=hit.depth_m;
+    }
+  }
+  return frame;
+}
+
+// 用同一套生产门限独立统计某位姿下形成观测的 cell 数与残差 RMS。
+static void supportRetentionObservation(const EstimatorConfig& config,const TofFrame& frame,const Pose3& pose,int& observed,double& rms) {
+  const auto& mount=config.tof_mounts[0];
+  const Eigen::Matrix3d r=supportRetentionRotation(pose);
+  const Eigen::Vector3d origin=Eigen::Vector3d(pose.x_m,pose.y_m,pose.z_m)+r*mount.translation_body_m;
+  double sum=0;observed=0;
+  for(int cell=0;cell<64;++cell) {
+    if(!frame.valid[cell])continue;
+    const double d=frame.distance_m[cell];
+    if(d<mount.min_range_m||d>mount.max_range_m)continue;
+    const Eigen::Vector3d ray=r*Estimator::tofRayBody(mount,cell/8,cell%8);
+    TerrainMap::Hit hit;
+    if(!config.terrain->raycast(origin,ray,d+config.terrain_range_gate_m,hit))continue;
+    if(std::abs(d-hit.depth_m)>config.terrain_range_gate_m)continue;
+    const double residual=hit.normal.dot(origin+d*ray-hit.point);
+    if(std::abs(residual)>config.terrain_plane_gate_m)continue;
+    sum+=residual*residual;++observed;
+  }
+  rms=observed?std::sqrt(sum/observed):0.0;
+}
+
+// 由报告中的截断前有符号位移重建候选位姿，即该次线性化实际评估的位姿。
+static Pose3 supportRetentionCandidate(const EstimatorConfig& config,const FusionReport& report) {
+  Pose3 candidate=config.initial_pose;
+  candidate.x_m+=report.fit_dx_m;candidate.y_m+=report.fit_dy_m;
+  candidate.yaw_rad=wrapAngle(candidate.yaw_rad+report.fit_yaw_rad);
+  return candidate;
+}
+
+// 提供覆盖 frame 时刻的有效姿态历史，使曝光姿态走正常插值路径。
+static void supportRetentionPredict(Estimator& estimator,uint64_t stamp) {
+  ImuSample imu;imu.attitude_valid=true;imu.sim_time_us=stamp;estimator.predict(imu);
+}
+
+static void terrainSupportRetentionRejectsUnmodeledRegion() {
+  auto config=supportRetentionConfig();
+  const Pose3 prior=config.initial_pose;
+  auto frame=supportRetentionFrame(config,prior,1000000);
+  // 前三行 24 个 cell 出现地图未建模的远端回波：轴向深度比地图深 0.15 m。
+  for(int cell=0;cell<24;++cell)frame.distance_m[cell]+=.15;
+  Estimator estimator(config);supportRetentionPredict(estimator,1000000);
+  const auto before=estimator.estimate();
+  const auto report=estimator.fuseTof(frame);
+  assert(!report.accepted&&report.gated&&report.reason=="terrain_support_retention_gate");
+  assert(report.support_initial==64&&report.support_retained==48);
+  assert(report.support_retained*5<report.support_initial*4);
+  assert(report.inliers==report.support_retained&&report.innovation_norm<=config.terrain_plane_gate_m);
+  assert(report.fit_translation_m>0&&report.fit_translation_m<=config.terrain_max_translation_update_m);
+  assert(std::abs(report.fit_yaw_rad)<=config.terrain_max_yaw_update_rad);
+  // 首次线性化在先验位姿上，末次线性化在位移重建出的候选位姿上；两者都逐 cell 独立重算。
+  int observed=0;double rms=0;
+  supportRetentionObservation(config,frame,prior,observed,rms);
+  assert(observed==report.support_initial);
+  supportRetentionObservation(config,frame,supportRetentionCandidate(config,report),observed,rms);
+  assert(observed==report.support_retained);
+  assert(std::abs(rms-report.innovation_norm)<1e-12);
+  // 拒绝不得改动位姿、协方差、绝对参考与融合时间。
+  const auto after=estimator.estimate();
+  assert(after.pose.x_m==before.pose.x_m&&after.pose.y_m==before.pose.y_m);
+  assert(std::abs(wrapAngle(after.pose.yaw_rad-before.pose.yaw_rad))<1e-12);
+  assert((after.covariance-before.covariance).cwiseAbs().maxCoeff()==0);
+  assert(after.reference_origin==before.reference_origin&&after.reference_seq==before.reference_seq);
+  assert(after.reference_time_us==before.reference_time_us&&after.xy_structural_valid==before.xy_structural_valid);
+  // 下一帧干净输入仍可融合，候选支持完整保留。
+  const auto clean=supportRetentionFrame(config,prior,1060000);
+  const auto recovered=estimator.fuseTof(clean);
+  assert(recovered.accepted&&!recovered.gated);
+  assert(recovered.support_initial==64&&recovered.support_retained==64);
+  supportRetentionObservation(config,clean,supportRetentionCandidate(config,recovered),observed,rms);
+  assert(observed==recovered.support_retained&&std::abs(rms-recovered.innovation_norm)<1e-12);
+}
+
+static void terrainSupportRetentionKeepsBiasedCorrection() {
+  auto config=supportRetentionConfig();
+  config.initial_pose.x_m=.12;
+  const Pose3 truth{};
+  const auto frame=supportRetentionFrame(config,truth,1000000);
+  Estimator estimator(config);supportRetentionPredict(estimator,1000000);
+  const auto before=estimator.estimate();
+  const auto report=estimator.fuseTof(frame);
+  assert(report.accepted&&!report.gated);
+  assert(report.support_initial==64&&report.support_retained==64);
+  // 报告的截断前有符号位移即本次评估的候选位姿，独立重算的计数与 RMS 与报告一致。
+  const auto candidate=supportRetentionCandidate(config,report);
+  // 地形顶点使用 float，候选修正按 1 μm 容差核对。
+  assert(std::abs(candidate.x_m-truth.x_m)<1e-6&&std::abs(candidate.y_m-truth.y_m)<1e-6);
+  assert(std::abs(report.fit_dx_m+.12)<1e-6&&std::abs(report.fit_dy_m)<1e-6);
+  int observed=0;double rms=0;
+  supportRetentionObservation(config,frame,candidate,observed,rms);
+  assert(observed==report.support_retained&&observed==report.inliers);
+  assert(std::abs(rms-report.innovation_norm)<1e-12);
+  // 正常可观测纠偏把 0.12 m 初值误差降到亚厘米级。
+  const auto after=estimator.estimate();
+  assert(std::hypot(after.pose.x_m,after.pose.y_m)<std::hypot(before.pose.x_m,before.pose.y_m));
+  assert(std::hypot(after.pose.x_m-truth.x_m,after.pose.y_m-truth.y_m)<.01);
+}
+
 static int terrainBenchmark(const char* path) {
   const auto map=TerrainMap::load(path); TerrainMap::Hit hit; std::size_t hits=0;
   for(int i=0;i<1000;++i) { const double a=(i%37-18)*.015,b=(i%29-14)*.015; hits+=map->raycast(Eigen::Vector3d(-14+(i%101)*.27,-8+(i%61)*.26,5),Eigen::Vector3d(a,b,-1),8,hit); }
@@ -277,4 +412,4 @@ static int terrainDepthDiagnostic(const char* depth_path,const char* mesh_path) 
   return 0;
 }
 
-int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();peerGate();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();std::cout<<"PASS companion tests\n";}
+int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();peerGate();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();terrainSupportRetentionRejectsUnmodeledRegion();terrainSupportRetentionKeepsBiasedCorrection();std::cout<<"PASS companion tests\n";}

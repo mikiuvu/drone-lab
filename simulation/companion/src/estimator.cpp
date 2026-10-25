@@ -233,9 +233,14 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   Eigen::Vector3d values=Eigen::Vector3d::Zero();
   int count=0,rank=0;
   double sum_squared=0;
+  // 迭代支持保留：记录每次线性化真正贡献观测的 (sensor,cell) 集合，与首次成功线性化比较。
+  std::array<bool,3*kTofCellCount> pass_support{}, initial_support{};
+  int pass_support_count=0, initial_support_count=0;
+  bool initial_support_taken=false;
   const auto linearize=[&](Eigen::Vector3d& step) {
     info.setZero(); Eigen::Vector3d gradient=Eigen::Vector3d::Zero();
     count=0;sum_squared=0; int independent_normals=0; Eigen::Vector3d first_normal=Eigen::Vector3d::Zero();
+    pass_support.fill(false);pass_support_count=0;
     const auto current_rotation=rotation(working.roll_rad,working.pitch_rad,working.yaw_rad);
     for(const auto& cached:tof_cache_) {
       if(cached.sensor_index<0 || !attitude_deltas[cached.sensor_index])continue;
@@ -251,6 +256,8 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
         LineObservation observation;
         const bool observed=config_.terrain ? terrainObservation(cached,cell,exposure_pose,exposure_rotation,observation) : lineObservation(cached,cell,exposure_pose,exposure_rotation,observation);
         if(!observed)continue;
+        const int support_index=cached.sensor_index*kTofCellCount+cell;
+        if(!pass_support[support_index]){pass_support[support_index]=true;++pass_support_count;}
         if(config_.terrain) {
           if(first_normal.squaredNorm()<0.5) first_normal=observation.normal;
           else if(independent_normals<2 && first_normal.cross(observation.normal).norm()>0.20) independent_normals=2;
@@ -281,6 +288,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     }
     if(!rank){report.degenerate=true;report.reason="structure_unobservable";return false;}
     if(config_.terrain && independent_normals<2){report.degenerate=true;report.gated=true;report.reason="terrain_normals_not_independent";return false;}
+    if(config_.terrain && !initial_support_taken){initial_support=pass_support;initial_support_count=pass_support_count;initial_support_taken=true;}
     return true;
   };
   for(int iteration=0;iteration<5;++iteration) {
@@ -288,12 +296,29 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     if(!linearize(step))return report;
     report.inliers=count;report.innovation_norm=std::sqrt(sum_squared/count);
     step*=std::min(1.0,0.2/std::max(step.norm(),1e-9));
+    // 地形匹配的接受位姿必须已经在本轮线性化中评估过：收敛或到达最后一轮都不再施加该步，
+    // 否则被检查的 (sensor,cell) 支持与残差对应上一轮位姿，而 shift 已经包含这一轮位移。
+    // 点到线匹配保持原有流程，收敛时的微小步仍然施加。
+    const bool converged=step.norm()<1e-5;
+    if(config_.terrain&&(converged||iteration==4))break;
     working.x_m+=step.x();working.y_m+=step.y();working.yaw_rad=wrapAngle(working.yaw_rad+step.z());
-    if(step.norm()<1e-5)break;
+    if(converged)break;
   }
-  // 3. 残差 RMS 和位姿信任域共同检查匹配可信度，避免错误表面关联引起大幅跳变。
+  // 3. 支持保留、残差 RMS 和位姿信任域共同检查匹配可信度，避免错误表面关联引起大幅跳变。
   Eigen::Vector3d shift(working.x_m-prior.x_m,working.y_m-prior.y_m,wrapAngle(working.yaw_rad-prior.yaw_rad));
   report.fit_rank=rank;report.fit_translation_m=shift.head<2>().norm();report.fit_yaw_rad=shift.z();
+  report.fit_dx_m=shift.x();report.fit_dy_m=shift.y();
+  // 信任域内的普通地形匹配比较初次与末次线性化的 (sensor,cell) 支持：位移后残差只在仍然关联
+  // 上的少数点上计算，低残差因此不能证明关联正确；支持大面积流失时直接拒绝，不更新状态、
+  // 协方差、绝对参考与已融合时间。超出信任域的位移仍由 bounded recovery 的既有候选门槛处理。
+  if(config_.terrain && initial_support_count>0 &&
+      shift.head<2>().norm()<=config_.terrain_max_translation_update_m &&
+      std::abs(shift.z())<=config_.terrain_max_yaw_update_rad) {
+    int retained=0;
+    for(int index=0;index<3*kTofCellCount;++index)if(initial_support[index]&&pass_support[index])++retained;
+    report.support_initial=initial_support_count;report.support_retained=retained;
+    if(retained*5<initial_support_count*4){report.gated=true;report.degenerate=true;report.reason="terrain_support_retention_gate";return report;}
+  }
   if (!std::isfinite(sum_squared) || count < 1 || std::sqrt(sum_squared/count) > (config_.terrain ? config_.terrain_plane_gate_m : 0.20)) {
     report.gated=true; report.degenerate=true; report.reason="tof_residual_gate"; return report;
   }
