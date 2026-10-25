@@ -1,8 +1,8 @@
 {
   "run": "run_20261025_133204",
   "target": {
-    "exposure_sim_time_us": 109297000,
     "sensor": 0,
+    "exposure_sim_time_us": 109297000,
     "fusion_state_time_us": 109361000
   },
   "files": {
@@ -31,8 +31,8 @@
       "sha256": "740c04df6fdeed4ea0bee572b1b97e5498d20159914140ec64abadc2aebf4584"
     },
     "README.md": {
-      "bytes": 5646,
-      "sha256": "57814763f361539f1afbecd062c2e437ef26970892b7f474bb9c6e79c4c35161"
+      "bytes": 5784,
+      "sha256": "68e6b16c982c0bd1523409d24e0d8c660454ff38657f254b1e6557bf3632daaa"
     },
     "scripts/dump_ulog_attitude.py": {
       "bytes": 1625,
