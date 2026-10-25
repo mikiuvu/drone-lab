@@ -1,0 +1,12 @@
+输入：docs/research-20261025/results/tof-tail-20261025/raw/phase/eq-production.trace.jsonl（归档生产参照）
+对照：work/tof-batch-20261025/geom-run.trace.jsonl（带 exact-key 计数的 trace 驱动回放）
+参数：--start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0 --measurements build/localization-realtime-host/recompute/frames.jsonl
+
+bytes      : 1583109 / 1583109
+lines      : 1454 / 1454
+sha256 ref : 413804D46512D9E093BB5750BD416360944B8C058E8B95529A97743605996EF0
+sha256 mine: 413804D46512D9E093BB5750BD416360944B8C058E8B95529A97743605996EF0
+
+compare-trace-core.py 输出：
+records=1454 kinds={'tof': 453, 'tick': 1001} cov_lengths=[49]
+missing_required=0 core_differing=0

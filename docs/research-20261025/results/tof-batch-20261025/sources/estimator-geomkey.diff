@@ -1,0 +1,131 @@
+diff --git a/work/tof-tail-20261025/diag/estimator_tail.cpp b/work/tof-batch-20261025/diag/estimator_tail.cpp
+index 1282634..64bdc78 100644
+--- a/work/tof-tail-20261025/diag/estimator_tail.cpp
++++ b/work/tof-batch-20261025/diag/estimator_tail.cpp
+@@ -14,8 +14,12 @@
+ #include "tail_probe.hpp"
+ #include <array>
+ #include <chrono>
++#include <cstdint>
+ #include <cstdlib>
++#include <cstring>
++#include <deque>
+ #include <fstream>
++#include <map>
+ #include <string>
+ #include <vector>
+ 
+@@ -26,6 +30,87 @@ Eigen::Matrix3d rotation(double r,double p,double y) {
+ }
+ // Huber 权重：2.5σ 内保持二次代价，外侧按 1/|残差| 降权，使离群深度不主导匹配。
+ double huber(double e,double s) { const double a=std::abs(e)/s; return a<=2.5?1.0:2.5/a; }
++// work 诊断：exact geometry query key 复用计数。key 由 sensor、stamp、曝光位姿与曝光旋转逐位组成，
++// 命中表示同一帧会在同一曝光位姿/旋转下被再次线性化，整段观测（含 false observation）可复用。
++struct GeomKeyMemo {
++  using Key=std::array<std::uint64_t,14>;
++  static constexpr std::size_t kCapCount=2;
++  static constexpr std::size_t kCaps[kCapCount]={5,6};
++  // seen_all 只用于给出“全历史去重”的理论上界，不作为可实现 memo 的命中数。
++  std::map<Key,std::uint64_t> seen_all;
++  // recent 是实际可实现的每 sensor 有界最近 pose memo，仅在当前 trigger stamp 内保留。
++  std::array<std::array<std::deque<Key>,3>,kCapCount> recent;
++  std::uint64_t memo_stamp=0;
++  std::uint64_t queries=0,distinct_theoretical=0,hits_theoretical_any=0;
++  std::array<std::uint64_t,kCapCount> hits_bounded{};
++  std::uint64_t raycasts_total=0,raycasts_saved_theoretical=0;
++  std::array<std::uint64_t,kCapCount> raycasts_saved_bounded{};
++  std::uint64_t current_raycasts=0;
++  // 按 trigger stamp 汇总，用于峰值节省分布；{stamp, raycasts, bounded(cap=6) 节省}。
++  std::uint64_t stamp_saved=0,stamp_raycasts=0;
++  std::vector<std::array<std::uint64_t,3>> stamps;
++  void flush_stamp(){
++    if(memo_stamp)stamps.push_back({memo_stamp,stamp_raycasts,stamp_saved});
++    stamp_raycasts=0;stamp_saved=0;
++  }
++  Key key(int sensor,std::uint64_t stamp,const Pose3& pose,const Eigen::Matrix3d& rot) const {
++    Key k{};std::size_t i=0;
++    k[i++]=static_cast<std::uint64_t>(sensor);k[i++]=stamp;
++    const double v[12]={pose.x_m,pose.y_m,pose.z_m,rot(0,0),rot(0,1),rot(0,2),rot(1,0),rot(1,1),rot(1,2),rot(2,0),rot(2,1),rot(2,2)};
++    for(double d:v){std::memcpy(&k[i++],&d,sizeof(double));}
++    return k;
++  }
++  void record(const Key& k,int sensor,std::uint64_t trigger_stamp){
++    ++queries;raycasts_total+=current_raycasts;
++    const auto it=seen_all.find(k);
++    if(it==seen_all.end()){++distinct_theoretical;seen_all.emplace(k,trigger_stamp);}
++    else{++hits_theoretical_any;raycasts_saved_theoretical+=current_raycasts;}
++    if(trigger_stamp!=memo_stamp){
++      flush_stamp();
++      for(auto& per_sensor:recent)for(auto& dq:per_sensor)dq.clear();
++      memo_stamp=trigger_stamp;
++    }
++    stamp_raycasts+=current_raycasts;
++    const std::size_t s=static_cast<std::size_t>(sensor);
++    for(std::size_t c=0;c<kCapCount;++c){
++      auto& dq=recent[c][s];
++      bool hit=false;for(const auto& e:dq)if(e==k){hit=true;break;}
++      if(hit){++hits_bounded[c];raycasts_saved_bounded[c]+=current_raycasts;if(c==kCapCount-1)stamp_saved+=current_raycasts;}
++      dq.push_back(k);if(dq.size()>kCaps[c])dq.pop_front();
++    }
++  }
++};
++GeomKeyMemo g_geom;
++struct GeomKeyDump {
++  ~GeomKeyDump(){
++    g_geom.flush_stamp();
++    std::uint64_t max_saved=0,max_raycasts=0,stamps_with_saved=0;
++    std::array<std::uint64_t,5> saved_ge{};  // 每 stamp 节省 >= 20/40/60/80/100
++    for(const auto& s:g_geom.stamps){
++      if(s[2]>max_saved)max_saved=s[2];
++      if(s[1]>max_raycasts)max_raycasts=s[1];
++      if(s[2])++stamps_with_saved;
++      const std::uint64_t thresholds[5]={20,40,60,80,100};
++      for(std::size_t i=0;i<5;++i)if(s[2]>=thresholds[i])++saved_ge[i];
++    }
++    const char* path=std::getenv("GEOM_KEY_OUT");
++    std::ofstream out(path?path:"/dev/stderr");
++    out<<"{\"queries\":"<<g_geom.queries
++       <<",\"distinct_theoretical\":"<<g_geom.distinct_theoretical
++       <<",\"hits_theoretical_any\":"<<g_geom.hits_theoretical_any
++       <<",\"raycasts_total\":"<<g_geom.raycasts_total
++       <<",\"raycasts_saved_theoretical\":"<<g_geom.raycasts_saved_theoretical
++       <<",\"caps\":["<<GeomKeyMemo::kCaps[0]<<","<<GeomKeyMemo::kCaps[1]<<"]"
++       <<",\"hits_bounded\":["<<g_geom.hits_bounded[0]<<","<<g_geom.hits_bounded[1]<<"]"
++       <<",\"raycasts_saved_bounded\":["<<g_geom.raycasts_saved_bounded[0]<<","<<g_geom.raycasts_saved_bounded[1]<<"]"
++       <<",\"stamps\":"<<g_geom.stamps.size()
++       <<",\"stamps_with_saved\":"<<stamps_with_saved
++       <<",\"max_saved_per_stamp\":"<<max_saved
++       <<",\"max_raycasts_per_stamp\":"<<max_raycasts
++       <<",\"stamps_saved_ge\":["<<saved_ge[0]<<","<<saved_ge[1]<<","<<saved_ge[2]<<","<<saved_ge[3]<<","<<saved_ge[4]<<"]"
++       <<"}\n";
++  }
++} g_geom_dump;
+ }
+ 
+ namespace {
+@@ -242,6 +327,7 @@ bool Estimator::terrainObservation(const TofFrame& f,int cell,const Pose3& pose,
+   // 2. 地图射线找最近面，先筛轴向深度差，再用面法向得到点到面残差。
+   if(g_tail_current)++g_tail_current->obs_calls;
+   companion::g_raycast_counters={};
++  ++g_geom.current_raycasts;
+   TerrainMap::Hit hit; const bool ray_hit=config_.terrain->raycast(origin,ray,d+config_.terrain_range_gate_m,hit);
+   if(g_tail_current){
+     ++g_ray_calls;++g_ray_total;
+@@ -367,6 +453,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+       exposure_pose.z_m-=state_.velocity_enu_mps.z()*age;
+       Eigen::Matrix3d exposure_rotation=current_rotation;
+       if(rotated[cached.sensor_index])exposure_rotation*=*attitude_deltas[cached.sensor_index];
++      g_geom.current_raycasts=0;
+       for(int cell=0;cell<64;++cell) {
+         LineObservation observation;
+         const bool observed=config_.terrain ? terrainObservation(cached,cell,exposure_pose,exposure_rotation,observation) : lineObservation(cached,cell,exposure_pose,exposure_rotation,observation);
+@@ -381,6 +468,8 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+         gradient+=weight*observation.jacobian.transpose()*observation.residual;
+         sum_squared+=observation.residual*observation.residual;++count;
+       }
++      // 触发 stamp 取当前 fuseTof 的 frame.sim_time_us，而不是缓存帧自身的 stamp。
++      g_geom.record(g_geom.key(cached.sensor_index,cached.sim_time_us,exposure_pose,exposure_rotation),cached.sensor_index,frame.sim_time_us);
+     }
+     if(count<(config_.terrain?8:2)){
+       report.stale=missing_attitude&&!exposure_ready;report.degenerate=!report.stale;
+

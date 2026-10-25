@@ -1,0 +1,51 @@
+{
+  "task": "tof-batch-20261025",
+  "date": "2026-10-25",
+  "scope": "read-only exact geometry-query key counting for Estimator::fuseTof; probe lives in work/tof-batch-20261025/diag, production sources unchanged",
+  "origin_dir": "work/tof-batch-20261025",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "inputs": {
+    "map": "build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap",
+    "trajectory": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+    "measurements": "build/localization-realtime-host/recompute/frames.jsonl",
+    "args": "--start 7 --seconds 10 --eval-start 3 --tof-hz 15 --seed 2027 --vehicles 1 --paced 0"
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "origin_path": "docs/research-20261025/results/tof-batch-20261025/README.md",
+      "bytes": 5158,
+      "sha256": "32bb82aaf1e9a3b1d8584ce2e36b50c46c8cf9bae93f51939ba443587975a841"
+    },
+    {
+      "name": "geom-key-seed2027.json",
+      "origin_path": "work/tof-batch-20261025/geom-key-seed2027.json",
+      "bytes": 327,
+      "sha256": "763c736eca079b0b33b6ce44987c4c1a8046a4cad4ee83cba3a6c3922f04b133"
+    },
+    {
+      "name": "replay-result.json",
+      "origin_path": "work/tof-batch-20261025/geom-run-result.json",
+      "bytes": 3460,
+      "sha256": "533564f685192950b8c16622c04848552b901cbd3f11e075c2d5b996888a3c02"
+    },
+    {
+      "name": "trace-compare.txt",
+      "origin_path": "docs/research-20261025/results/tof-batch-20261025/trace-compare.txt",
+      "bytes": 731,
+      "sha256": "448b9c7ac69bb18dc60c369858f588b452f8295d86371992603c14b274487fef"
+    },
+    {
+      "name": "sources/estimator-geomkey.diff",
+      "origin_path": "work/tof-batch-20261025/diag/estimator_tail.cpp 相对 work/tof-tail-20261025/diag/estimator_tail.cpp",
+      "bytes": 7049,
+      "sha256": "3c16799aba592a577a20ba4adc5ba02108425f3c626ccc8bb54515488a039693"
+    },
+    {
+      "name": "sources/CMakeLists.txt",
+      "origin_path": "work/tof-batch-20261025/diag/CMakeLists.txt",
+      "bytes": 1361,
+      "sha256": "b3bdb991b5c8b0448a8b1cf89b718b9baf32a2fb6b363045ed3901b5d8c7705e"
+    }
+  ]
+}
