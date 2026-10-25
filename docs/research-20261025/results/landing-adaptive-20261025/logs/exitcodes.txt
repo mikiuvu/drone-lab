@@ -1,0 +1,5 @@
+bounded_trial exit=0
+verify_shutdown exit=0
+pgrep exit=1
+physical_validation exit=1
+collect exit=0

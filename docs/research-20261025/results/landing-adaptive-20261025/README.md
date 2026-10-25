@@ -52,8 +52,11 @@ FLOW_DRIFT / PEER_REFERENCE（`xy_uncertainty`≈0.28），STRUCTURAL 窗口短�
 - `as-run-evidence.txt`：commit、候选源码与二进制 SHA-256、配置、trial 命令与结果。
 - `team-physical-validation.json`：四机触压、归位误差与失败项。
 - `verify-shutdown.txt`：exitcodes、`verify_shutdown`（`manager_stopped=true`、`alive=[]`）与 pgrep。
-- `diagnostic-v2-divergence.txt`、`scripts/diagnose_v2_landing.py`：2 号机分歧诊断与脚本。
-- `scripts/run-trial.ps1`、`scripts/collect_run.py`：运行与采集脚本。
+- `diagnostic-v2-divergence.txt`：2 号机分歧诊断原始输出。
+- `logs/`：trial、verify_shutdown、pgrep、physical validation、collect 与 diagnostic 的原始 stdout/stderr 及 exitcodes。
+- `collect-manifest.json`：raw 运行目录与 PX4 ULog 的逐文件 SHA-256 复制清单。
+- `scripts/run-trial.ps1`、`scripts/collect_run.py`、`scripts/diagnose_v2_landing.py`：运行、采集与诊断脚本。
+- `scripts/wsl-capture.ps1`：`wsl.exe --exec` 参数数组捕获封装，`run-trial.ps1` 依赖它。
 - `manifest.sha256`：本目录逐文件 SHA-256 与字节数。
 
 完整 raw 运行目录与 WSL PX4 ULog 已按字节采集在 `work/landing-adaptive-20261025/`

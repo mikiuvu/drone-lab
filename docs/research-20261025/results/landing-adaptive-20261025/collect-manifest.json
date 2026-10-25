@@ -1,0 +1,399 @@
+{
+  "run": "run_20261025_221944",
+  "work_root": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025",
+  "copies": [
+    {
+      "kind": "run_dir",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944"
+    },
+    {
+      "kind": "px4_ulog_dir",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944"
+    }
+  ],
+  "file_count": 54,
+  "total_bytes": 337443627,
+  "verified": "sha256 per file, source vs destination, after copy",
+  "files": [
+    {
+      "relative_path": "armor_truth.jsonl",
+      "bytes": 441388,
+      "sha256": "e9021b978c69d3c9727e76841f274b8013173540e8763b5c3763ab2540936c1e",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/armor_truth.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/armor_truth.jsonl"
+    },
+    {
+      "relative_path": "bounded_trial.json",
+      "bytes": 274,
+      "sha256": "b19766af15ff0c647bf4966a4125e1d39555d5a140dc82ecdd2e7c3cf99cc99b",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/bounded_trial.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/bounded_trial.json"
+    },
+    {
+      "relative_path": "camera/camera_0.json",
+      "bytes": 211,
+      "sha256": "639ef478abf11c76b8e3463f6c0829758c5211a27cb0670797dc186268a7ce81",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_0.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_0.json"
+    },
+    {
+      "relative_path": "camera/camera_0.ppm",
+      "bytes": 691254,
+      "sha256": "0d43f8f7cecbd1f8d87338df3c3dc128feb0b78ebc6d7b6b3eaa2ff73caa9e4b",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_0.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_0.ppm"
+    },
+    {
+      "relative_path": "camera/camera_1.json",
+      "bytes": 211,
+      "sha256": "9bddb897d57fd7d81c39988c15fdca27535b0173b9913184d589f2135618eb30",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_1.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_1.json"
+    },
+    {
+      "relative_path": "camera/camera_1.ppm",
+      "bytes": 691254,
+      "sha256": "a1688f4483a22bd5f9932193d156f376d222d60bade2d0a829adee8cbc94babb",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_1.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_1.ppm"
+    },
+    {
+      "relative_path": "camera/camera_2.json",
+      "bytes": 211,
+      "sha256": "af899ebd2eaefdbefa5ba1ed3a653363c12d08fa1036fa6795970a7c25217c18",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_2.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_2.json"
+    },
+    {
+      "relative_path": "camera/camera_2.ppm",
+      "bytes": 691254,
+      "sha256": "f7601f7c36d0dd9a15b69bd6b64cf168e44b994d316a926fdb3326c2f44d0627",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_2.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_2.ppm"
+    },
+    {
+      "relative_path": "camera/camera_3.json",
+      "bytes": 211,
+      "sha256": "b0d1a35141fd278d6dec3422046adffd687acd88cc77ecf73bd274c668dc74c6",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_3.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_3.json"
+    },
+    {
+      "relative_path": "camera/camera_3.ppm",
+      "bytes": 691254,
+      "sha256": "0255bc8e2ae636f6a889703a4f3a91f835e002d9f2dca76f120df2ab4f641179",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_3.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_3.ppm"
+    },
+    {
+      "relative_path": "camera/camera_3.ppm.tmp",
+      "bytes": 691254,
+      "sha256": "68839a010becb409527cab68d75bfae15a3fed295de67c72508658a8a7070bed",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/camera/camera_3.ppm.tmp",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/camera/camera_3.ppm.tmp"
+    },
+    {
+      "relative_path": "companion_0.jsonl",
+      "bytes": 45922327,
+      "sha256": "e5bc5e1d073990711d4ff5e9e845100466b5f2e7023e3115998ef5225fd979b1",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_0.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_0.jsonl"
+    },
+    {
+      "relative_path": "companion_0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_0.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_0.log"
+    },
+    {
+      "relative_path": "companion_1.jsonl",
+      "bytes": 45307597,
+      "sha256": "43b14d1f2dc0f9134a0ef4b7ac3327579bdb103180544802cd3bdc3cd70df072",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_1.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_1.jsonl"
+    },
+    {
+      "relative_path": "companion_1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_1.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_1.log"
+    },
+    {
+      "relative_path": "companion_2.jsonl",
+      "bytes": 43875381,
+      "sha256": "ccfecbba07e5946eb7ad167ce67c393087dee5fe2ce538ded7c906e331929eac",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_2.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_2.jsonl"
+    },
+    {
+      "relative_path": "companion_2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_2.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_2.log"
+    },
+    {
+      "relative_path": "companion_3.jsonl",
+      "bytes": 44299435,
+      "sha256": "39f760a98c56e80468fb6f14221e6bc5b8021a1433f99614a98dde58bedd167f",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_3.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_3.jsonl"
+    },
+    {
+      "relative_path": "companion_3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_3.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_3.log"
+    },
+    {
+      "relative_path": "companion_config.json",
+      "bytes": 2181,
+      "sha256": "defd69e6cfbd4d7d77f140b108442504e9a059c23843449f803236dad31b4174",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/companion_config.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/companion_config.json"
+    },
+    {
+      "relative_path": "evaluator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/evaluator.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/evaluator.log"
+    },
+    {
+      "relative_path": "gazebo.log",
+      "bytes": 383,
+      "sha256": "3255022f01a41f17ad9d1da61d27ae818c56f4042ed5e6b480f9258ff5eeccee",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/gazebo.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/gazebo.log"
+    },
+    {
+      "relative_path": "map.json",
+      "bytes": 12411,
+      "sha256": "1f8a19d6344b4f5670e2f07c2486795a7005577f9add81c842540d4c9ecc22ad",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/map.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/map.json"
+    },
+    {
+      "relative_path": "px4_0.log",
+      "bytes": 5141,
+      "sha256": "24d725204c69daf7fa61ddb36b671f6a9bab39fdb921839a0c6b730986171901",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/px4_0.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/px4_0.log"
+    },
+    {
+      "relative_path": "px4_1.log",
+      "bytes": 5208,
+      "sha256": "4d364b102b04b2932816b23a5f6545778484f83c8398c16adea33adc94cca474",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/px4_1.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/px4_1.log"
+    },
+    {
+      "relative_path": "px4_2.log",
+      "bytes": 5263,
+      "sha256": "12ca6d81a312c738031d9bcb1dd233ac1eec1e6acfa0c5596d96dba51b3fba8a",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/px4_2.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/px4_2.log"
+    },
+    {
+      "relative_path": "px4_3.log",
+      "bytes": 5263,
+      "sha256": "69e96b4f2fe7969b8f6e359022c5380bafb0b13d882b27073a5940c2bab8241b",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/px4_3.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/px4_3.log"
+    },
+    {
+      "relative_path": "sensors.log",
+      "bytes": 135,
+      "sha256": "1289a856d35c74b4f1e9f05432afde4344e60e0cc83098fa3f384e696524cd66",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/sensors.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/sensors.log"
+    },
+    {
+      "relative_path": "team_coordinator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/team_coordinator.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/team_coordinator.log"
+    },
+    {
+      "relative_path": "team_mission.jsonl",
+      "bytes": 10249234,
+      "sha256": "94fb187f0c424d1d2f4911b9eede331e19a286e720a31e3bc46c9356eaca766f",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/team_mission.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/team_mission.jsonl"
+    },
+    {
+      "relative_path": "team_status.json",
+      "bytes": 4925,
+      "sha256": "a7da5051f45f495219dde567526eb9f65803e68533e43560a0a3fbf03be167be",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/team_status.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/team_status.json"
+    },
+    {
+      "relative_path": "truth_evaluation_only.jsonl",
+      "bytes": 3529653,
+      "sha256": "b04889a9f4742d36530ef8f5a5b04cc68910136c60e71c3c9e010e1800143e6d",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/truth_evaluation_only.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/truth_evaluation_only.jsonl"
+    },
+    {
+      "relative_path": "truth_evaluation_only_contacts.jsonl",
+      "bytes": 638080,
+      "sha256": "341223e0966db02d61980df6bd004d1dd8230c159ce03f99c3dc860861b450cd",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/truth_evaluation_only_contacts.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/truth_evaluation_only_contacts.jsonl"
+    },
+    {
+      "relative_path": "world.sdf",
+      "bytes": 14540,
+      "sha256": "27484f31231e54808bdccc906624ab9aec6a31a1a9d2c2ba527f6fb0280dd684",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_221944/world.sdf",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/run_20261025_221944/world.sdf"
+    },
+    {
+      "relative_path": "px4_0/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_0/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_0/dataman"
+    },
+    {
+      "relative_path": "px4_0/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_0/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_0/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_0/log/2026-10-25/14_19_58.ulg",
+      "bytes": 29660989,
+      "sha256": "39d52203f3fa1ec4203b783949ac13926daad51fb78b5fb4e14dd109e1b54731",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_0/log/2026-10-25/14_19_58.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_0/log/2026-10-25/14_19_58.ulg"
+    },
+    {
+      "relative_path": "px4_0/parameters.bson",
+      "bytes": 1467,
+      "sha256": "be07a3d7d0d6197f50010483c09e3feabe985288578ca05bf347bf0986f0da3d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_0/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_0/parameters.bson"
+    },
+    {
+      "relative_path": "px4_0/parameters_backup.bson",
+      "bytes": 1467,
+      "sha256": "be07a3d7d0d6197f50010483c09e3feabe985288578ca05bf347bf0986f0da3d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_0/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_0/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_1/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_1/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_1/dataman"
+    },
+    {
+      "relative_path": "px4_1/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_1/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_1/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_1/log/2026-10-25/14_19_58.ulg",
+      "bytes": 29647063,
+      "sha256": "4096818340fc65aeb8726ecf1c4f9ce77a955e62a85e39b5c3b643c626207779",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_1/log/2026-10-25/14_19_58.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_1/log/2026-10-25/14_19_58.ulg"
+    },
+    {
+      "relative_path": "px4_1/parameters.bson",
+      "bytes": 1502,
+      "sha256": "c85527a286b62e7ea23c5b9d07520b875abac018bc95edc0c07830dcae8e783a",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_1/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_1/parameters.bson"
+    },
+    {
+      "relative_path": "px4_1/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "c85527a286b62e7ea23c5b9d07520b875abac018bc95edc0c07830dcae8e783a",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_1/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_1/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_2/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_2/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/dataman"
+    },
+    {
+      "relative_path": "px4_2/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_2/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_2/log/2026-10-25/14_19_58.ulg",
+      "bytes": 29254235,
+      "sha256": "5c74e042e2224939925b3e2532b63430b20480ace33c8c72ac28e0f6d058deb6",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_2/log/2026-10-25/14_19_58.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/log/2026-10-25/14_19_58.ulg"
+    },
+    {
+      "relative_path": "px4_2/parameters.bson",
+      "bytes": 1502,
+      "sha256": "528af20ea70d75cef04c432f8e918f698e8f9edc8ebbf79b447fcf255e856af8",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_2/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/parameters.bson"
+    },
+    {
+      "relative_path": "px4_2/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "528af20ea70d75cef04c432f8e918f698e8f9edc8ebbf79b447fcf255e856af8",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_2/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_2/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_3/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_3/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_3/dataman"
+    },
+    {
+      "relative_path": "px4_3/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_3/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_3/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_3/log/2026-10-25/14_19_58.ulg",
+      "bytes": 19593617,
+      "sha256": "0d31de78b3659b8a9843a59199fdc5701db50b7d9a9d79e47d6d1b42f6d31104",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_3/log/2026-10-25/14_19_58.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_3/log/2026-10-25/14_19_58.ulg"
+    },
+    {
+      "relative_path": "px4_3/parameters.bson",
+      "bytes": 1502,
+      "sha256": "8a91706c91e2387f4c385fd0160eab272836c7a99e7811c423abcbc0c1c56d0d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_3/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_3/parameters.bson"
+    },
+    {
+      "relative_path": "px4_3/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "8a91706c91e2387f4c385fd0160eab272836c7a99e7811c423abcbc0c1c56d0d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261025_221944/px4_3/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-adaptive-20261025/wsl-px4/run_20261025_221944/px4_3/parameters_backup.bson"
+    }
+  ]
+}

@@ -36,4 +36,5 @@ RV 为 riscv64-linux-musl（`/home/devcontainers/drone-sim/build-companion-rv`�
 
 - `sources/candidate-change.diff`：候选对两文件的完整 diff。
 - `logs/`：候选与恢复后的定向构建、2 target、全量构建、23 ctest 与 RV 构建的原始输出及退出码。
+- `scripts/run-host.ps1`、`scripts/run-rv.ps1`、`scripts/wsl-capture.ps1`：实际构建/测试命令载体与 `wsl.exe --exec` 捕获封装。
 - `manifest.sha256`：本目录逐文件 SHA-256 与字节数。
