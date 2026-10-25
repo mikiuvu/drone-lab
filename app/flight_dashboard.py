@@ -411,8 +411,6 @@ class FlightDashboard(QDialog):
             for key, name in [
                 ("optical_flow", "光流"),
                 ("tof", "ToF"),
-                ("uwb", "机间 UWB"),
-                ("uwb_anchor", "基站"),
             ]
         )
         self.summary.setText(

@@ -22,7 +22,6 @@ parser.add_argument("--vehicle-count", type=int)
 parser.add_argument("--vision-delay-ms", type=float, default=0)
 parser.add_argument("--visual-lateral-gate", type=float)
 parser.add_argument("--visual-vertical-gate", type=float)
-parser.add_argument("--uwb-anchors", action="store_true")
 parser.add_argument("--flow-disable", action="store_true")
 parser.add_argument(
     "--mission", choices=["hover", "survey", "team_contact"], default="hover"
@@ -52,8 +51,6 @@ if args.visual_vertical_gate is not None:
     command += ["--visual-vertical-gate", str(args.visual_vertical_gate)]
 if args.vehicle_count is not None:
     command += ["--vehicle-count", str(args.vehicle_count)]
-if args.uwb_anchors:
-    command += ["--uwb-anchors"]
 if args.flow_disable:
     command += ["--flow-disable"]
 subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
@@ -117,7 +114,6 @@ report = {
     "sim_seconds": last[0],
     "mission": args.mission,
     "vehicle_count": len(state["map"]["spawns"]),
-    "uwb_anchor_count": len(state["map"].get("uwb_anchors", [])),
     "real_physics": True,
     "height_assisted": True,
     "stopped_on_team_failure": aborted,

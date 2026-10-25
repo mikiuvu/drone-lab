@@ -58,9 +58,6 @@ def make_world(path, models, port_base):
     plugin = add(world, "plugin", filename="libpeer_height_system.so",
                  name="drone_sim::PeerHeightSystem")
     add(plugin, "port_base", port_base)
-    add(plugin, "range_noise_std_m", "0")
-    add(plugin, "bearing_noise_std_rad", "0")
-    add(plugin, "drop_probability", "0")
     add(plugin, "publish_hz", "50")
     scene = add(world, "scene")
     add(scene, "ambient", "0.8 0.8 0.8 1")
@@ -180,24 +177,13 @@ def main(args):
                     assert record["schema"] == 1 and record["vehicle"] == vehicle
                     assert type(record["sim_time_us"]) is int
                     kind = record["kind"]
-                    key = (vehicle, kind, record.get("sensor", record.get("peer", -1)))
+                    key = (vehicle, kind, record.get("sensor", -1))
                     counts[key] = counts.get(key, 0) + 1
                     seen[key] = record
                     if kind == "height_assist":
                         assert set(record) == {"schema", "kind", "vehicle", "sim_time_us", "z_world_m", "source"}
                         assert record["source"] == "SIM_HEIGHT_ASSIST"
                         assert abs(record["z_world_m"] - 1) < 1e-9
-                    elif kind == "uwb":
-                        # nlos 与 quality 由地形遮挡模型加入，伴随端 protocol.cpp 会读取它们。
-                        assert set(record) == {"schema", "kind", "vehicle", "peer", "sim_time_us",
-                                               "range_m", "bearing_rad", "nlos", "quality", "valid"}
-                        peer = record["peer"]
-                        assert peer != vehicle and record["valid"]
-                        assert isinstance(record["nlos"], bool)
-                        assert 0.0 <= record["quality"] <= 1.0
-                        assert abs(record["range_m"] - abs(peer - vehicle) * 8) < 1e-7
-                        bearing = 0 if peer > vehicle else math.pi
-                        assert abs(abs(record["bearing_rad"]) - bearing) < 1e-7
                     elif kind == "tof":
                         assert len(record["distance_m"]) == len(record["valid"]) == 64
                         for index, (distance, valid) in enumerate(zip(record["distance_m"], record["valid"])):
@@ -215,22 +201,13 @@ def main(args):
                         assert record["variance_m2s2"] > 0.0
                         assert math.isfinite(record["vx_body_mps"])
                         assert math.isfinite(record["vy_body_mps"])
-                    elif kind == "uwb_anchor":
-                        # 基站只给三维距离；遮挡时附加正偏差并把质量降到 0.25。
-                        assert set(record) == {"schema", "kind", "vehicle", "anchor_id",
-                                               "sim_time_us", "range_m", "variance_m2",
-                                               "quality", "valid"}
-                        assert record["range_m"] > 0.0
-                        assert record["variance_m2"] > 0.0
-                        assert 0.0 <= record["quality"] <= 1.0
                     else:
                         raise AssertionError(f"unexpected observation kind {kind}")
-            # 观测构成：每机 1 条高度辅助、3 颗 ToF、1 条光流，外加 4×3 条机间 UWB。
+            # 观测构成：每机 1 条高度辅助、3 颗 ToF、1 条光流。
             # 用构成而不是总数，避免以后再加一类观测时又要改一个魔数。
             expected = {(i, "height_assist", -1) for i in range(4)}
             expected |= {(i, "tof", sensor) for i in range(4) for sensor in range(3)}
             expected |= {(i, "optical_flow", -1) for i in range(4)}
-            expected |= {(i, "uwb", peer) for i in range(4) for peer in range(4) if i != peer}
             if (expected <= set(seen) and min(counts.values()) >= 5 and
                     all((runtime / f"camera_{i}.json").exists() for i in range(4))):
                 break

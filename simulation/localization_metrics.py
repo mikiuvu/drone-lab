@@ -232,7 +232,6 @@ class LocalizationMetrics:
                 "samples": 0,
                 "valid": 0,
                 "structural": 0,
-                "peer": 0,
                 "flow_valid": 0,
                 "position_confidence": 0,
                 "position_confidence_count": 0,
@@ -244,7 +243,7 @@ class LocalizationMetrics:
         self.fusion = [
             {
                 kind + suffix: 0
-                for kind in ("tof", "uwb", "optical_flow", "uwb_anchor")
+                for kind in ("tof", "optical_flow")
                 for suffix in ("_accepted", "_rejected")
             }
             for _ in range(self.vehicle_count)
@@ -313,7 +312,7 @@ class LocalizationMetrics:
                 if index and kind == "fusion" and row.get("source") == "ESTIMATE":
                     sensor = row.get("sensor_kind")
                     if (
-                        sensor in ("tof", "uwb", "optical_flow", "uwb_anchor")
+                        sensor in ("tof", "optical_flow")
                         and row.get("vehicle") == index - 1
                     ):
                         suffix = (
@@ -359,7 +358,6 @@ class LocalizationMetrics:
                     for key, field in (
                         ("valid", "xy_valid"),
                         ("structural", "xy_structural_valid"),
-                        ("peer", "xy_peer_valid"),
                     ):
                         counts[key] += row.get(field) is True
                     counts["flow_valid"] += row.get("flow_valid") is True
@@ -503,7 +501,7 @@ class LocalizationMetrics:
                 "samples": n,
                 "validity": {
                     k: counts[k] / n if n else None
-                    for k in ("valid", "structural", "peer")
+                    for k in ("valid", "structural")
                 },
                 "flow_validity": counts["flow_valid"] / n if n else None,
                 "position_confidence": (
@@ -807,7 +805,7 @@ def report_text(report):
             else f"RMSE={vehicle['rmse_m']:.3f}m max={vehicle['max_error_m']:.3f}m"
         )
         lines.append(
-            f"vehicle {vehicle['vehicle']}: {vehicle['status']}, {error}, valid={ratio('valid')}, structural={ratio('structural')}, peer={ratio('peer')}, trajectory={vehicle['trajectory']}"
+            f"vehicle {vehicle['vehicle']}: {vehicle['status']}, {error}, valid={ratio('valid')}, structural={ratio('structural')}, trajectory={vehicle['trajectory']}"
         )
     pairs = (
         ", ".join(

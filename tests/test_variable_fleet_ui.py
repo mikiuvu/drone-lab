@@ -36,7 +36,6 @@ class VariableFleetMetricsTests(unittest.TestCase):
                 source="ESTIMATE",
                 xy_valid=True,
                 xy_structural_valid=True,
-                xy_peer_valid=True,
                 flow_valid=True,
                 position_confidence=0.8,
                 localization_mode="continuousodom",

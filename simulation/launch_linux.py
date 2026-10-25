@@ -110,17 +110,6 @@ def prepare_world(output, map_path, config=None, contract=None, tof_rays=True, a
         ("drop_probability", 0.01),
     ):
         ET.SubElement(plugin, "flow_" + key).text = str(flow.get(key, default))
-    anchors = config.get("uwb_anchors", [])
-    ET.SubElement(plugin, "anchor_count").text = str(len(anchors))
-    for i, anchor in enumerate(anchors):
-        ET.SubElement(plugin, f"anchor_{i}_id").text = str(anchor["id"])
-        ET.SubElement(plugin, f"anchor_{i}_position").text = " ".join(
-            str(anchor[k]) for k in ("x", "y", "z")
-        )
-    if "terrain_triangles_file" in config:
-        ET.SubElement(plugin, "terrain_triangles_file").text = str(
-            (map_path.parent / config["terrain_triangles_file"]).resolve()
-        )
     # ToF 射线可视化使用与伴随端相同的安装外参，画出来的线就是算法看到的那条。
     if tof_rays and contract:
         rays = ET.SubElement(
@@ -485,9 +474,6 @@ def main():
     parser.add_argument("--vision-delay-ms", type=float, default=None)
     parser.add_argument("--visual-lateral-gate", type=float)
     parser.add_argument("--visual-vertical-gate", type=float)
-    parser.add_argument(
-        "--uwb-anchors", action=argparse.BooleanOptionalAction, default=None
-    )
     parser.add_argument("--flow-disable", action="store_true")
     parser.add_argument(
         "--companions",
@@ -553,7 +539,6 @@ def main():
     config = configure_fleet(
         json.loads(args.map.read_text(encoding="utf-8")),
         args.vehicle_count,
-        args.uwb_anchors,
     )
     count = len(config["spawns"])
     if count > 245:

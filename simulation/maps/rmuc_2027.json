@@ -451,7 +451,6 @@
     "scale_error": 0.005,
     "drop_probability": 0.01
   },
-  "uwb_anchors": [],
   "px4_parameters": {
     "COM_SPOOLUP_TIME": 0.5,
     "MPC_TKO_RAMP_T": 0.5,

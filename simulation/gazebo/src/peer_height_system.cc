@@ -1,6 +1,6 @@
 /**
  * @file peer_height_system.cc
- * @brief 根据 Gazebo 物理状态生成高度、光流速度、基站测距和机间 UWB 观测。
+ * @brief 根据 Gazebo 物理状态生成高度和光流速度观测。
  */
 #include "drone_sim/peer_height_system.hh"
 
@@ -12,7 +12,6 @@
 #include <iostream>
 #include <limits>
 #include <sstream>
-#include <filesystem>
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -25,28 +24,8 @@
 #include <gz/sim/components/Model.hh>
 #include <gz/sim/components/Name.hh>
 
-#include "companion/terrain.hpp"
-#include "drone_sim/uwb_occlusion.hh"
-
 namespace
 {
-constexpr double kPi = 3.141592653589793238462643383279502884;
-constexpr double kTwoPi = 2.0 * kPi;
-
-/**
- * @brief 将有限方位角归一到 [-π,π]，便于视场检查和角噪声叠加。
- * @param _angle 角度，单位 rad。
- * @return 与输入等价的主值角，单位 rad。
- */
-double WrapBearing(double _angle)
-{
-  while (_angle > kPi)
-    _angle -= kTwoPi;
-  while (_angle < -kPi)
-    _angle += kTwoPi;
-  return _angle;
-}
-
 // 可选 SDF 元素缺失时保留默认值；存在时由 SDF 完成类型转换。
 template<typename T>
 T GetOr(const std::shared_ptr<const sdf::Element> &_sdf,
@@ -74,10 +53,10 @@ PeerHeightSystem::~PeerHeightSystem()
 }
 
 /**
- * @brief 读取世界插件参数、加载遮挡地形并创建观测发送套接字。
+ * @brief 读取世界插件参数并创建观测发送套接字。
  * @param _sdf 插件配置；缺失字段使用默认值。
- * @note 位置/距离为 m，速度为 m/s，角度为 rad，发布周期为 us；
- *       光流和基站非法参数可抛异常，其他已检查的配置失败记录错误后返回。
+ * @note 速度为 m/s，发布周期为 us；光流非法参数可抛异常，
+ *       其他已检查的配置失败记录错误后返回。
  */
 void PeerHeightSystem::Configure(
     const gz::sim::Entity &,
@@ -101,67 +80,8 @@ void PeerHeightSystem::Configure(
   flowScaleError_=GetOr<double>(_sdf,"flow_scale_error",.005);
   flowDropProbability_=GetOr<double>(_sdf,"flow_drop_probability",.01);
   if(!std::isfinite(flowNoiseStdMps_)||flowNoiseStdMps_<0||!std::isfinite(flowScaleError_)||!std::isfinite(flowDropProbability_)||flowDropProbability_<0||flowDropProbability_>1)throw std::invalid_argument("invalid optical flow parameters");
-  const int anchorCount=GetOr<int>(_sdf,"anchor_count",0);
-  if(anchorCount<0)throw std::invalid_argument("invalid anchor count");
-  for(int i=0;i<anchorCount;++i){
-    const auto prefix="anchor_"+std::to_string(i);
-    Anchor anchor{GetOr<int>(_sdf,prefix+"_id",i),GetOr<gz::math::Vector3d>(_sdf,prefix+"_position",gz::math::Vector3d::Zero)};
-    if(anchor.id<0||!anchor.position.IsFinite())throw std::invalid_argument("invalid anchor");
-    anchors_.push_back(anchor);
-  }
   publishPeriodUs_ = publishHz > 0.0
       ? static_cast<int64_t>(std::llround(1.0e6 / publishHz)) : 20000;
-  rangeNoiseStdM_ = std::max(0.0, GetOr<double>(_sdf, "range_noise_std_m", rangeNoiseStdM_));
-  bearingNoiseStdRad_ = std::max(0.0, GetOr<double>(
-      _sdf, "bearing_noise_std_rad", bearingNoiseStdRad_));
-  rangeMinM_ = std::max(0.0, GetOr<double>(_sdf, "range_min_m", rangeMinM_));
-  rangeMaxM_ = std::max(rangeMinM_, GetOr<double>(_sdf, "range_max_m", rangeMaxM_));
-  bearingFovRad_ = std::clamp(GetOr<double>(_sdf, "bearing_fov_rad", bearingFovRad_),
-                              0.0, kTwoPi);
-  dropProbability_ = std::clamp(
-      GetOr<double>(_sdf, "drop_probability", dropProbability_), 0.0, 1.0);
-  bearingPiAmbiguityProbability_ = std::clamp(GetOr<double>(
-      _sdf, "bearing_pi_ambiguity_probability", bearingPiAmbiguityProbability_), 0.0, 1.0);
-  const auto terrainTrianglesFile = GetOr<std::string>(
-      _sdf, "terrain_triangles_file", "");
-  nlosDropProbability_ = GetOr<double>(
-      _sdf, "nlos_drop_probability", nlosDropProbability_);
-  nlosRangeBiasM_ = GetOr<double>(
-      _sdf, "nlos_range_bias_m", nlosRangeBiasM_);
-  nlosRangeNoiseStdM_ = GetOr<double>(
-      _sdf, "nlos_range_noise_std_m", nlosRangeNoiseStdM_);
-  if (!std::isfinite(nlosDropProbability_) || nlosDropProbability_ < 0.0 ||
-      nlosDropProbability_ > 1.0 || !std::isfinite(nlosRangeBiasM_) ||
-      nlosRangeBiasM_ < 0.0 || !std::isfinite(nlosRangeNoiseStdM_) ||
-      nlosRangeNoiseStdM_ < 0.0)
-  {
-    std::cerr << "peer_height_system: invalid NLOS stress parameters\n";
-    return;
-  }
-  terrainMap_.reset();
-  terrainLoadFailed_ = false;
-  if (!terrainTrianglesFile.empty())
-  {
-    try
-    {
-      terrainMap_ = companion::TerrainMap::load(
-          std::filesystem::path(terrainTrianglesFile));
-      std::cerr << "peer_height_system: loaded " << terrainMap_->triangleCount()
-                << " terrain triangles from " << terrainTrianglesFile << '\n';
-    }
-    catch (const std::exception &error)
-    {
-      terrainMap_.reset();
-      terrainLoadFailed_ = true;
-      std::cerr << "peer_height_system: configured terrain load failed: "
-                << error.what() << '\n';
-    }
-  }
-  if (terrainMap_)
-    std::cerr << "peer_height_system: NLOS is an uncalibrated stress model, "
-              << "not radio physics (additional drop=" << nlosDropProbability_
-              << ", positive bias=" << nlosRangeBiasM_
-              << " m, half-normal noise sigma=" << nlosRangeNoiseStdM_ << " m)\n";
   seed_ = GetOr<uint64_t>(_sdf, "seed", seed_);
   random_.seed(seed_);
 
@@ -255,10 +175,10 @@ bool PeerHeightSystem::Send(int _vehicle, const std::string &_json) const
 }
 
 /**
- * @brief 将当前物理位姿和相邻时刻差分转换为带误差与质量标志的观测。
+ * @brief 将当前物理位姿和相邻时刻差分转换为高度与光流速度观测。
  * @param _info 当前更新信息；暂停时不发送。
  * @param _ecm 用于读取模型世界位姿的组件视图。
- * @note 世界坐标为 ENU，机体速度和方位角使用 FLU；无有效位姿的车辆跳过。
+ * @note 世界坐标为 ENU，机体速度使用 FLU；无有效位姿的车辆跳过。
  */
 void PeerHeightSystem::Publish(
     const gz::sim::UpdateInfo &_info,
@@ -283,12 +203,6 @@ void PeerHeightSystem::Publish(
                    std::isfinite(poses[i].Pos().Z());
   }
 
-  std::bernoulli_distribution dropout(dropProbability_);
-  std::bernoulli_distribution ambiguity(bearingPiAmbiguityProbability_);
-  std::normal_distribution<double> rangeNoise(0.0, rangeNoiseStdM_);
-  std::normal_distribution<double> bearingNoise(0.0, bearingNoiseStdRad_);
-  std::normal_distribution<double> nlosRangeNoise(0.0, 1.0);
-  std::bernoulli_distribution nlosDrop(nlosDropProbability_);
   std::normal_distribution<double> flowNoise(0,flowNoiseStdMps_);
   std::bernoulli_distribution flowDrop(flowDropProbability_);
 
@@ -326,72 +240,6 @@ void PeerHeightSystem::Publish(
       }
     }
     vehicle.previousPosition=poses[i].Pos();vehicle.previousTimeUs=simUs;
-    // 3. 基站提供三维距离；地形遮挡附加正偏差并降低质量，地形加载失败则 valid=false。
-    // 基站分支只使用普通丢帧和距离噪声，额外 NLOS 丢帧与半正态噪声用于后面的机间分支。
-    for(const auto&anchor:anchors_){
-      const auto delta=anchor.position-poses[i].Pos();
-      const Eigen::Vector3d from(poses[i].Pos().X(),poses[i].Pos().Y(),poses[i].Pos().Z());
-      const Eigen::Vector3d to(anchor.position.X(),anchor.position.Y(),anchor.position.Z());
-      const bool nlos=TerrainOccludesPeer(terrainMap_.get(),from,to);
-      const bool valid=!terrainLoadFailed_&&delta.Length()<=rangeMaxM_&&!dropout(random_);
-      const double range=std::max(.01,delta.Length()+rangeNoise(random_)+(nlos?nlosRangeBiasM_:0));
-      std::ostringstream message;message<<std::setprecision(9)<<"{\"schema\":1,\"kind\":\"uwb_anchor\",\"vehicle\":"<<i<<",\"anchor_id\":"<<anchor.id
-         <<",\"sim_time_us\":"<<simUs<<",\"range_m\":"<<range<<",\"variance_m2\":"<<(nlos?.25:.0025)<<",\"quality\":"<<(nlos?.25:.95)
-         <<",\"valid\":"<<(valid?"true":"false")<<"}";
-      Send(i,message.str());
-    }
-    // 4. 对每个有向机对，将相对位置转到观察者机体系：模长为三维距离，atan2(y,x) 为水平方位。
-    // 先检查视场、量程、遮挡和丢帧，再叠加测量误差；无效帧仍发送 valid=false。
-    for (size_t j = 0; j < vehicles_.size(); ++j)
-    {
-      if (i == j || !poseValid[j])
-        continue;
-
-      const auto deltaWorld = poses[j].Pos() - poses[i].Pos();
-      const auto deltaBody = poses[i].Rot().Inverse().RotateVector(deltaWorld);
-      const auto trueRange = deltaBody.Length();
-      auto trueBearing = std::atan2(deltaBody.Y(), deltaBody.X());
-      const auto inFov = bearingFovRad_ >= kTwoPi - 1e-9 ||
-          std::abs(WrapBearing(trueBearing)) <= bearingFovRad_ * 0.5;
-      const auto inRange = trueRange >= rangeMinM_ && trueRange <= rangeMaxM_;
-      const Eigen::Vector3d observerPosition(
-          poses[i].Pos().X(), poses[i].Pos().Y(), poses[i].Pos().Z());
-      const Eigen::Vector3d peerPosition(
-          poses[j].Pos().X(), poses[j].Pos().Y(), poses[j].Pos().Z());
-      const bool nlos = TerrainOccludesPeer(terrainMap_.get(),
-          observerPosition, peerPosition);
-      const auto valid = !terrainLoadFailed_ && inFov && inRange && !dropout(random_) &&
-          (!nlos || !nlosDrop(random_));
-
-      double range = 0.0;
-      double bearing = 0.0;
-      if (valid)
-      {
-        range = trueRange + rangeNoise(random_);
-        if (nlos)
-        {
-          // 遮挡距离增加固定正偏差和半正态随机量，用于模拟偏大的测距误差。
-          range += nlosRangeBiasM_;
-          if (nlosRangeNoiseStdM_ > 0.0)
-            range += nlosRangeNoiseStdM_ * std::abs(nlosRangeNoise(random_));
-        }
-        range = std::clamp(range, rangeMinM_, rangeMaxM_);
-        bearing = WrapBearing(trueBearing + bearingNoise(random_));
-        if (ambiguity(random_))
-          bearing = WrapBearing(bearing + kPi);
-      }
-
-      std::ostringstream uwb;
-      uwb << std::setprecision(9)
-          << "{\"schema\":1,\"kind\":\"uwb\",\"vehicle\":" << i
-          << ",\"peer\":" << j << ",\"sim_time_us\":" << simUs
-          << ",\"range_m\":" << range
-          << ",\"bearing_rad\":" << bearing
-          << ",\"nlos\":" << (nlos ? "true" : "false")
-          << ",\"quality\":" << (nlos ? .25 : .95)
-          << ",\"valid\":" << (valid ? "true" : "false") << "}\n";
-      Send(i, uwb.str());
-    }
   }
 }
 

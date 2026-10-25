@@ -5,7 +5,6 @@ find_package(gz-sim8 REQUIRED)
 find_package(gz-transport13 REQUIRED)
 find_package(gz-msgs10 REQUIRED)
 find_package(Threads REQUIRED)
-find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 find_package(nlohmann_json 3.10 REQUIRED)
 
 add_library(actuation_recorder SHARED src/actuation_recorder.cc)
@@ -21,13 +20,11 @@ target_link_libraries(moving_armor_system PRIVATE gz-sim8::gz-sim8)
 
 add_library(peer_height_system SHARED
   src/peer_height_system.cc
-  ../companion/src/terrain.cpp
 )
-target_include_directories(peer_height_system PRIVATE
-  include ../companion/include)
+target_include_directories(peer_height_system PRIVATE include)
 target_compile_features(peer_height_system PRIVATE cxx_std_17)
 target_compile_options(peer_height_system PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(peer_height_system PRIVATE gz-sim8::gz-sim8 Eigen3::Eigen)
+target_link_libraries(peer_height_system PRIVATE gz-sim8::gz-sim8)
 
 # ToF 射线可视化：订阅三向深度图，向 /marker 服务发送 GUI 线标记。
 add_library(tof_ray_visualizer SHARED src/tof_ray_visualizer.cc)
@@ -47,13 +44,6 @@ if(DRONE_GAZEBO_BUILD_TESTS)
   target_compile_options(test_actuation_recorder PRIVATE -Wall -Wextra -Wpedantic -UNDEBUG)
   target_link_libraries(test_actuation_recorder PRIVATE gz-sim8::gz-sim8 nlohmann_json::nlohmann_json)
   add_test(NAME actuation_recorder COMMAND test_actuation_recorder)
-  add_executable(test_uwb_occlusion
-    ../tests/test_uwb_occlusion.cpp ../companion/src/terrain.cpp)
-  target_include_directories(test_uwb_occlusion PRIVATE include ../companion/include)
-  target_compile_features(test_uwb_occlusion PRIVATE cxx_std_17)
-  target_compile_options(test_uwb_occlusion PRIVATE -Wall -Wextra -Wpedantic -UNDEBUG)
-  target_link_libraries(test_uwb_occlusion PRIVATE Eigen3::Eigen)
-  add_test(NAME uwb_occlusion COMMAND test_uwb_occlusion)
 
   add_executable(test_tof_ray_visualizer ../tests/test_tof_ray_visualizer.cpp)
   target_compile_features(test_tof_ray_visualizer PRIVATE cxx_std_17)

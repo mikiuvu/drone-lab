@@ -38,7 +38,7 @@ class LocalizationMetricsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             tmp_path = Path(folder)
             truth = [row("truth_evaluation_only", 0, 1_000_000, 0, 0), row("truth_evaluation_only", 0, 2_000_000, 2, 0)]
-            estimates = [row("estimate", 0, 1_000_000, 0.1, 0, source="ESTIMATE", xy_valid=True, xy_structural_valid=True, xy_peer_valid=False), row("estimate", 0, 2_000_000, 2.1, 0, source="ESTIMATE", xy_valid=True, xy_structural_valid=True, xy_peer_valid=True)]
+            estimates = [row("estimate", 0, 1_000_000, 0.1, 0, source="ESTIMATE", xy_valid=True, xy_structural_valid=True), row("estimate", 0, 2_000_000, 2.1, 0, source="ESTIMATE", xy_valid=True, xy_structural_valid=True)]
             write_rows(tmp_path / "truth_evaluation_only.jsonl", truth)
             write_rows(tmp_path / "companion_0.jsonl", estimates)
             metrics = LocalizationMetrics(tmp_path)
@@ -48,7 +48,6 @@ class LocalizationMetricsTests(unittest.TestCase):
             self.assertEqual(vehicle["matched_samples"], 2)
             self.assertGreater(vehicle["rmse_m"], 0)
             self.assertEqual(vehicle["validity"]["valid"], 1)
-            self.assertEqual(vehicle["validity"]["peer"], 0.5)
 
     def test_latest_localization_state_preserves_invalid_bit_and_legacy_uncertainty(self):
         with tempfile.TemporaryDirectory() as folder:

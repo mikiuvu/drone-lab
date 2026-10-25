@@ -504,8 +504,6 @@ class GazeboPanel(QWidget):
         self.height_only = QCheckBox("仅融合高度")
         self.height_only.setToolTip("只验证高度链路；启用后不执行飞行任务。")
         row.addWidget(self.height_only)
-        self.uwb_anchors = QCheckBox("启用固定 UWB 锚点")
-        row.addWidget(self.uwb_anchors)
         self.fly = QCheckBox("自动解锁并执行任务（SITL）")
         self.fly.setChecked(True)
         self.fly.setToolTip(
@@ -797,9 +795,6 @@ class GazeboPanel(QWidget):
                 "--vision-delay-ms",
                 str(self.vision_delay.value()),
             ]
-            args += [
-                "--uwb-anchors" if self.uwb_anchors.isChecked() else "--no-uwb-anchors"
-            ]
             if self.tof_mount.currentData() == "horizontal":
                 args += ["--horizontal-tof"]
             if self.height_only.isChecked():
@@ -993,7 +988,7 @@ class GazeboPanel(QWidget):
         extent = config.get("vehicle_extent_m", [0.082, 0.082, 0.0285])
         marker = config.get("home_marker", {})
         pieces = [
-            f"无人机 {len(config.get('spawns', []))} 架 · UWB 基站 {len(config.get('uwb_anchors', []))} 个"
+            f"无人机 {len(config.get('spawns', []))} 架"
         ]
         if bounds:
             pieces.append(

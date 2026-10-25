@@ -5,7 +5,7 @@
     "explorer_vehicle": 0,
     "policy": "地图提供起点、航路与装甲目标；运行模式决定是否启用任务制导。"
   },
-  "purpose": "Gazebo/PX4 机队仿真：静态地形定位与无固定锚点的机间测距。",
+  "purpose": "Gazebo/PX4 机队仿真：静态地形定位。",
   "height_input": {
     "source": "SIM_HEIGHT_ASSIST",
     "reference": "Gazebo world ENU z in meters",

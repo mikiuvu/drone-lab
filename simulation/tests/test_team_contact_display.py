@@ -264,7 +264,6 @@ class TeamContactQtTests(unittest.TestCase):
             self.assertEqual(args[args.index("--dynamics") + 1], "micro")
             self.assertEqual(args[args.index("--vehicle-count") + 1], "4")
             self.assertEqual(args[args.index("--vision-delay-ms") + 1], "0")
-            self.assertNotIn("--uwb-anchors", args)
             self.assertIn("--fly", args)
 
     def test_observation_mode_does_not_request_flight(self):

@@ -1,4 +1,4 @@
-"""Verify live processed-flow, ToF, peer and anchor observation streams."""
+"""Verify live processed-flow, ToF and height observation streams."""
 
 import argparse
 import json
@@ -12,13 +12,10 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--vehicle-count", type=int, required=True)
-    parser.add_argument("--anchors", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     sockets = []
     counts = Counter()
-    peers = set()
-    anchors = set()
     forbidden = []
     try:
         for i in range(args.vehicle_count):
@@ -35,10 +32,6 @@ def main():
                 assert 0 <= i < args.vehicle_count
                 kind = row["kind"]
                 counts[i, kind] += 1
-                if kind == "uwb":
-                    peers.add((i, row["peer"]))
-                if kind == "uwb_anchor":
-                    anchors.add((i, row["anchor_id"]))
                 if kind == "optical_flow":
                     assert 0 <= row["quality"] <= 1 and row["variance_m2s2"] > 0
                     assert abs(row["vx_body_mps"]) < 1 and abs(row["vy_body_mps"]) < 1
@@ -49,15 +42,10 @@ def main():
         for i in range(args.vehicle_count):
             for kind in ("tof", "height_assist", "optical_flow"):
                 assert counts[i, kind] >= 10, (i, kind, counts[i, kind])
-        assert len(peers) == args.vehicle_count * (args.vehicle_count - 1)
-        assert len(anchors) == (args.vehicle_count * 4 if args.anchors else 0)
         report = {
             "vehicles": args.vehicle_count,
-            "anchors_enabled": args.anchors,
             "sensor_source": "live Gazebo module publisher",
             "counts": {f"{i}:{kind}": v for (i, kind), v in counts.items()},
-            "directed_peer_links": len(peers),
-            "anchor_links": len(anchors),
             "passed": True,
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)

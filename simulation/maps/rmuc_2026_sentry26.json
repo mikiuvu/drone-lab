@@ -80,9 +80,9 @@
   "waypoint_provenance": "Hand-authored local survey routes on the static map, executed through estimated state and PX4 velocity control.",
   "limitations": [
     "Open boundary derivative. Competition nets/fences have not been calibrated.",
-    "3x8x8 ToF cannot observe planar XY position over featureless horizontal floor. UWB peers provide relative constraints only.",
-    "No anchor infrastructure; known spawn initializes a common coordinate frame.",
-    "Exact world height is temporarily assisted; RV timing and real UWB radio are not emulated."
+    "3x8x8 ToF cannot observe planar XY position over featureless horizontal floor.",
+    "Known spawn initializes a common coordinate frame.",
+    "Exact world height is temporarily assisted; RV timing is not emulated."
   ],
   "home_marker": {
     "size_m": 0.3,
@@ -255,7 +255,6 @@
     "scale_error": 0.005,
     "drop_probability": 0.01
   },
-  "uwb_anchors": [],
   "px4_parameters": {
     "COM_SPOOLUP_TIME": 0.5,
     "MPC_TKO_RAMP_T": 0.5,
