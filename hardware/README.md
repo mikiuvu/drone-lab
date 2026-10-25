@@ -34,4 +34,4 @@ Nano 的 MAVLink 接收串口和 bridge 的飞控 MAVLink 串口必须是两条�
 
 5. 首次部署和回环测试不要使用 runner 的 --arm 参数，不自动解锁真机。
 
-当前验证仅覆盖电脑上的 JSONL、UDP、MAVLink 帧解析和 TIMESYNC 数学闭环；没有实物串口、飞控、Nano、相机或 UWB 验证，因此不能据此声称已上板。相机和 UWB 标定仍需实测。
+当前验证仅覆盖电脑上的 JSONL、UDP、MAVLink 帧解析和 TIMESYNC 数学闭环；没有实物串口、飞控、Nano 或相机验证，因此不能据此声称已上板。相机标定仍需实测。

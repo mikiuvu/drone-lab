@@ -39,9 +39,8 @@
 <li>连接断开和状态无效分别输出<code>connection_alive</code>与<code>state_valid</code>。链路还活着时，位置/速度/偏航或时间质量仍可能不合格；链路断开时也不能根据连接字段假设估计器安全。</li>
 <li>策略不做坐标变换、轨迹生成、控制律、姿态补偿、限幅或飞控模式切换。通用点导航只在“数据门槛和失效处理”的意义上被引用。</li>
 </ul>
-<h2>4. 与视觉、ToF 和 UWB 的关系</h2>
+<h2>4. 与视觉和 ToF 的关系</h2>
 <div class="card"><h3>视觉与 ToF</h3><p>未来视觉识别、双 VL53L5CX 或融合估计器接入时，必须将结果转换为带采集时间、估计器 epoch、坐标系、单位、质量/协方差、数据年龄和失效标志的测量。视觉置信度不能代替位置有效标志；ToF 有效距离也不能单独证明三维位置可观测。这里的<code>observable_axes</code>是结果合同，不是从原始热力图自动推导的能力。</p></div>
-<div class="card"><h3>可选 UWB</h3><p>UWB 后续必须提供自身测量时间、设备或估计器 epoch、基站几何/解算质量、位置协方差、锚点健康和最大允许年龄。UWB 时间不能直接与飞控 boot time 或 Nano monotonic time 相减；需要明确的时钟映射、同步置信度和漂移上限。UWB 解算有效性需单独检查；单个锚点或退化几何不能自动满足位置门槛。</p></div>
 <div class="card"><h3>时钟同步</h3><p>当前<code>clock_confidence</code>只是输入门槛。生产实现需要记录同步协议、参考源、偏差、漂移、最近同步时间、估计不确定度和跨重启行为；还要规定测量年龄由哪个时钟计算。未完成同步时，策略应保持禁止位置控制参考。</p></div>
 <h2>5. 测试覆盖</h2>
   <p>测试文件包含 31 个确定性用例：</p>
@@ -51,6 +50,6 @@
 if ($LASTEXITCODE -ne 0) { throw "control policy tests failed" }</pre>
   <p>验证结果：<strong>31 passed</strong>。测试运行 Python 状态机。</p>
 <h2>6. 实施前仍需补齐的证据</h2>
-<ol><li>确定当前定制飞控的失效保护配置、消息源和模式转换合同；不能用主线 PX4 文档替代 <code>board_id=7140</code> 定制固件的实际行为。</li><li>用离线录制和仿真数据验证 epoch 重启、时钟漂移、消息乱序、估计器质量下降和恢复样本独立性。</li><li>为生产数据总线补充有界队列、消息年龄、丢弃计数、坐标系、协方差和会话/启动标识。</li><li>在 SG2002 实机上分别测视觉、ToF、UWB、估计器和日志负载；PC 测试不能证明 NPU 并发余量、实时性、温度或飞行安全。</li><li>将<code>REQUEST_CONFIGURED_FC_FAILSAFE</code>映射到经审查的飞控配置和人工台架流程，保持本参考模块不发送动作。</li></ol>
+<ol><li>确定当前定制飞控的失效保护配置、消息源和模式转换合同；不能用主线 PX4 文档替代 <code>board_id=7140</code> 定制固件的实际行为。</li><li>用离线录制和仿真数据验证 epoch 重启、时钟漂移、消息乱序、估计器质量下降和恢复样本独立性。</li><li>为生产数据总线补充有界队列、消息年龄、丢弃计数、坐标系、协方差和会话/启动标识。</li><li>在 SG2002 实机上分别测视觉、ToF、估计器和日志负载；PC 测试不能证明 NPU 并发余量、实时性、温度或飞行安全。</li><li>将<code>REQUEST_CONFIGURED_FC_FAILSAFE</code>映射到经审查的飞控配置和人工台架流程，保持本参考模块不发送动作。</li></ol>
 <p class="small">本文件与 <a href="../../research/control_policy.py">research/control_policy.py</a> 是实现准备材料，不是生产自动飞行代码。没有新增或修改 GUI、Nano 采集器、MAVLink 发送路径或硬件配置。</p>
 </body></html>

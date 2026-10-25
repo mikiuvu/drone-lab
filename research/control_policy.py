@@ -352,7 +352,6 @@ def run_control(config: Mapping[str, Any] | None = None) -> dict[str, Any]:
             "恢复只计入同一 epoch 内严格递增的 odom_time_s；若提供 odom_frame_seq，它也必须严格递增。",
             "fresh_odom/fresh_setpoint 不能绕过来源时间的新鲜度检查。",
             "高度失效时，实际动作由飞控配置的失效保护决定。",
-            "UWB 输入需要独立时间、epoch 或时钟映射、协方差、年龄上限和健康标志。",
             "clock_confidence 为外部时间同步模块提供的准入指标。",
         ],
     }

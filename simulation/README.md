@@ -17,14 +17,14 @@
 - 单探索机 + 三架参考机的65秒试验：探索机到达像素识别目标前约1.2m并对准，四机XY RMSE约1.4–2.5cm。
 - 标定房间采用配置尺寸；2027 全场采用 RMUC2027 V1.0.0 STEP 装配体几何。
 - 四机同时移动的测试失败，日志保留；完整参考交接/多机同时制导/撞击恢复尚未完成。
-- GC4653仅提供渲染图像模型，UWB仅近似测距/方位/噪声/歧义；未完成硬件滚动快门、光学和射频标定。
-- 同一核心已编译x86与riscv64；真实硬件I2C/CSI/UWB输入适配和NPU尚未接入。
+- GC4653仅提供渲染图像模型；未完成硬件滚动快门与光学标定。
+- 同一核心已编译x86与riscv64；真实硬件I2C/CSI输入适配和NPU尚未接入。
 
 ## 主要代码
 
-- gazebo/：真实引擎传感器桥接及UWB/高度插件。
+- gazebo/：真实引擎传感器桥接及高度插件。
 - models/：x500参考与180g微型动力学生成器；generated_micro与generated_micro_horizontal。
-- companion/：Eigen状态估计、ToF结构约束、UWB同伴约束、像素条带制导与MAVLink进程。
+- companion/：Eigen状态估计、ToF结构约束、像素条带制导与MAVLink进程。
 - launch_linux.py：Gazebo/PX4/companions进程管理。
 - evaluate_linux.py：只读真值评估器，数据不提供给算法。
 - tests/height_to_px4.py：高度-only诊断，运行前检查EV_CTRL=2。

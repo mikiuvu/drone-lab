@@ -69,7 +69,7 @@ def main():
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>RM2027 无人机预研总览</title>
 <style>body{{font:16px 'Microsoft YaHei UI',sans-serif;line-height:1.7;margin:30px;color:#19334b;max-width:1180px}}h1,h2{{color:#126884}}table{{border-collapse:collapse;width:100%;margin:16px 0}}td,th{{border:1px solid #ccdce8;padding:10px;text-align:left;vertical-align:top}}img{{max-width:100%}}code,pre{{background:#eef3f8}}.note{{padding:16px;background:#fff3d4}}.cards{{display:flex;gap:14px;flex-wrap:wrap}}.card{{padding:16px;background:#edf5fa;border-radius:8px}}a{{color:#08758f}}</style></head><body>
 <h1>RV Nano 同时做视觉和定位：现在能确定什么</h1>
-<p>日期：2026-10-02。对象：DM-FC01 + LicheeRV Nano / SG2002 + 两颗 VL53L5CX，后续增加相机与可选 UWB。研究采用电脑仿真与实现分析；硬件性能待板上测量。</p>
+<p>日期：2026-10-02。对象：DM-FC01 + LicheeRV Nano / SG2002 + 两颗 VL53L5CX，后续增加相机。研究采用电脑仿真与实现分析；硬件性能待板上测量。</p>
 <div class="note"><b>结论：</b>Nano 是否够用，不能由 1 TOPS 或电脑运行速度判定。当前更值得推进的基线是单 Linux CPU 预算、低频检测与必要的 ROI 跟踪、NPU独立推理、固定频率的小规模定位任务、有界最新帧槽，以及独立的状态新鲜度检查。最大风险同时来自视觉链路适配、应用可用内存、观测覆盖和时序，不只是数学计算量。</div>
 <div class="cards"><div class="card"><a href="compute.html">1. 算力、内存、相机与 NPU</a></div><div class="card"><a href="geometry.html">2. 双 ToF 几何仿真</a></div><div class="card"><a href="implementation.html">3. 最终代码与飞控接口</a></div><div class="card"><a href="collector-audit.html">4. 采集器接口与测试</a></div><div class="card"><a href="control-readiness.html">5. 失效与恢复状态机</a></div><div class="card"><a href="image-audit.html">6. Nano 镜像内容</a></div></div>
 <h2>三个需要先调整的方案假设</h2>

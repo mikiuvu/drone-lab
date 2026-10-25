@@ -7,9 +7,9 @@
 <p>任务时间与飞机数量、场地航路和传感器质量有关。配置位于地图 JSON 的 <code>team_mission</code>；飞控响应参数位于 <code>px4_parameters</code>。光流启用时，PX4 同时融合伴随端的位置和速度。</p>
 <table><tr><th>验证</th><th>离地→物理落地</th><th>离地→全队落地确认</th><th>四机真实接触</th></tr><tr><td>1</td><td>24.49 s</td><td>27.18 s</td><td>4 / 4</td></tr><tr><td>2</td><td>26.73 s</td><td>29.50 s</td><td>4 / 4</td></tr></table>
 <p>两次运行均完成解除武装，最终返航偏差为 1.2–3.1 cm。计时与接触记录：<a href="fast-mission-verification.json">四机快速任务验证</a>。</p></section>
-<section><h2>定位输入</h2><p>成品光流模块提供机体系水平速度，IMU 提供姿态和运动预测，ToF 对匹配可靠的场地结构进行漂移修正。UWB 机间距离与方位把可信参考传递给其他飞机；参考携带来源、序号和传播路径，重复参考和环路被剔除。</p>
-<p>无基站时使用已知起飞位置初始化共同坐标系。有基站时，根据固定坐标和测距融合；至少两条质量合格、方向独立的近期测距才能提供完整 XY 参考。高度由仿真环境直接提供。</p>
-<p>光流有效率、定位置信度、ToF／UWB 融合计数和每机误差均可在实验台查看。接口字段见<a href="sensor-interfaces.html">传感器接口与机群配置</a>。</p></section>
+<section><h2>定位输入</h2><p>成品光流模块提供机体系水平速度，IMU 提供姿态和运动预测，ToF 对匹配可靠的场地结构进行漂移修正。</p>
+<p>使用已知起飞位置初始化共同坐标系。高度由仿真环境直接提供。</p>
+<p>光流有效率、定位置信度、ToF 融合计数和每机误差均可在实验台查看。接口字段见<a href="sensor-interfaces.html">传感器接口与机群配置</a>。</p></section>
 <section><h2>尺寸与目标</h2><table><tr><th>对象</th><th>尺寸或位置</th></tr>
 <tr><td>比赛区</td><td>28 × 15 m，依据 RoboMaster 2026 规则手册第 4 节。</td></tr>
 <tr><td>场地网格外包</td><td>29.15 × 16.05 m，包含周边结构；网格缩放为 1。</td></tr>
@@ -43,7 +43,6 @@
 <img src="flight-dashboard.png" alt="飞行曲线窗口，包含轨迹、高度、速度、误差、航向、置信度和阶段时间轴"></section>
 <section><h2>图形操作</h2><ol>
 <li>打开定位仿真实验台，选择“<b>多机轮流撞击与返航</b>”，设置“<b>启动数量</b>”。</li>
-<li>需要固定基站时勾选“<b>启用固定 UWB 锚点</b>”；坐标在地图 JSON 的 <code>uwb_anchors</code> 中配置。</li>
 <li>“<b>中心放大／全场</b>”切换地图视角；中心视图显示各机红框与机体尺寸。</li>
 <li>保持“启用多机定位飞行”未勾选，可查看地形、起点和传感器。勾选后点击“启动多机环境”执行任务。</li>
 <li>界面显示飞行计时、当前阶段、当前撞击机、已完成机号，以及每机到红框中心的 ΔX、ΔY、XY 距离。</li>
@@ -54,7 +53,6 @@
 <p>运行目录包含 <code>team_status.json</code>、<code>team_mission.jsonl</code>、各机的 <code>companion_ID.jsonl</code>、<code>truth_evaluation_only.jsonl</code> 和 <code>truth_evaluation_only_contacts.jsonl</code>。</p>
 <p>验证结果：<a href="fleet-verification.json">机群定位与任务验证</a>；尺寸核验：<a href="scale-verification.json">尺寸记录</a>。</p>
 <table><caption>0.25 m/s 航行配置记录</caption><tr><th>配置</th><th>物理仿真结果</th><th>定位与返航</th></tr>
-<tr><td>1 架，无基站</td><td>完成基地接触、返航和落地</td><td>XY 均方根误差 2.7 cm；返航偏差 2.0 cm</td></tr>
-<tr><td>4 架，无基站</td><td>按机号依次接触基地，共同返航并解除武装</td><td>各机 XY 均方根误差 1.8–2.7 cm；返航偏差 0.8、5.6、12.4、3.1 cm</td></tr>
-<tr><td>6 架，4 个固定基站</td><td>60 s 起飞与编队航行；六机均融合光流、ToF、机间 UWB 和基站测距</td><td>各机 XY 均方根误差 2.4–2.8 cm</td></tr></table>
+<tr><td>1 架</td><td>完成基地接触、返航和落地</td><td>XY 均方根误差 2.7 cm；返航偏差 2.0 cm</td></tr>
+<tr><td>4 架</td><td>按机号依次接触基地，共同返航并解除武装</td><td>各机 XY 均方根误差 1.8–2.7 cm；返航偏差 0.8、5.6、12.4、3.1 cm</td></tr></table>
 <p>以上为 Gazebo/PX4 仿真测量；RV 程序已交叉编译，板上时延和实体传感器接入需在连接硬件后测量。</p></section></html>

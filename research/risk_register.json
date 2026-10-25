@@ -176,14 +176,6 @@
       "evidence_needed": "受约束仿真/SITL及控制时延验证，不能只看单帧检测准确率"
     },
     {
-      "id": "S01",
-      "area": "swarm",
-      "problem": "双天线UWB角度误差随距离放大，相对量不提供全局绝对基准",
-      "status": "prepared",
-      "action": "先单机；PDoA使用实测标定与NLOS质量，机库锚点有规则依赖；集群信息防重复计算",
-      "evidence_needed": "range/bearing误差随姿态/遮挡数据与跨机因子一致性"
-    },
-    {
       "id": "S02",
       "area": "swarm",
       "problem": "共享未来轨迹的时间不同步或无线掉线，预约避碰失效",
@@ -194,7 +186,7 @@
     {
       "id": "R01",
       "area": "rules",
-      "problem": "飞行中机库链路/UWB锚点、30秒上限、同时出动数与伤害判定尚未锁定",
+      "problem": "飞行中机库链路、30秒上限、同时出动数与伤害判定尚未锁定",
       "status": "rule_gate",
       "action": "以2026-09-09前瞻已核对部分为当前输入，正式规则/答疑后重新建立逐条矩阵",
       "evidence_needed": "正式规则编号及官方答疑，不以第三方发布会摘录替代"
