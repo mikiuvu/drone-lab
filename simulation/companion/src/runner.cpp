@@ -23,6 +23,9 @@
 #ifdef COMPANION_WITH_OPENCV
 #include "companion/rm_auto_aim.hpp"
 #endif
+#ifdef COMPANION_WITH_CVI_NPU
+#include "companion/npu_vision.hpp"
+#endif
 #include <deque>
 #include "companion/terrain.hpp"
 #include <common/mavlink.h>
@@ -279,6 +282,16 @@ int main(int argc,char**argv){try{
 #ifndef COMPANION_WITH_OPENCV
   if(visual_contact)throw std::runtime_error("移动装甲视觉任务需要启用 COMPANION_WITH_OPENCV 构建");
 #endif
+  // 视觉后端默认 CPU。未知名称、以及未编入 NPU 却配置 cvi_npu 的情况都在启动时拒绝，不做静默回退。
+  const auto companion_settings=std::filesystem::exists(o.config)?readJson(o.config).value("companion",json::object()):json::object();
+  const auto vision_settings=companion_settings.value("vision",json::object());
+  const std::string vision_backend_name=vision_settings.value("backend",std::string("cpu"));
+  const companion::VisionBackend vision_backend=companion::parseVisionBackend(vision_backend_name);
+  const bool npu_vision=vision_backend==companion::VisionBackend::CviNpu;
+  if(npu_vision&&!companion::visionNpuCompiled())
+    throw std::runtime_error("companion.vision.backend=cvi_npu 需要 COMPANION_WITH_CVI_NPU 构建");
+  // NPU 位置的显式测量方差：静态地标融合与 request 标定都以它为唯一数据源；CPU 模式不使用。
+  double npu_position_variance=0.0;
   // 俯冲撞击参数：接触阶段不再用视觉伺服爬行，而是从高处按一条直线冲进装甲板。
   // 现场调参项一律在启动时报错，避免飞行中静默退化成默认值。
   const auto dive=team_settings.value("dive_attack",json::object());
@@ -366,7 +379,29 @@ int main(int argc,char**argv){try{
   companion::ArmorTrack dive_track;
   companion::RailMotionFit rail_motion_fit(dive_linear_speed_limit);
   companion::PeriodicMotionWorker periodic_motion;
-  companion::VisionWorker vision_worker;
+  // NPU 模型在进入控制循环之前一次加载；之后的推理只在该 worker 线程内串行执行。
+  std::unique_ptr<companion::VisionWorker> vision_worker;
+#ifdef COMPANION_WITH_CVI_NPU
+  if(npu_vision){
+    if(!vision_settings.contains("npu")||!vision_settings.at("npu").is_object())
+      throw std::runtime_error("companion.vision.backend=cvi_npu 需要 companion.vision.npu 配置对象");
+    const auto npu_config=companion::parseNpuVisionConfig(vision_settings.at("npu"));
+    // 静态装甲地标只有一个固定 anchor：必须显式指定关联类别，逐帧再检查该帧的关联唯一性。
+    if(static_armor_localization&&npu_config.anchor_class_id<0)
+      throw std::runtime_error("NPU 视觉与 static_armor_localization 需要显式 anchor_class_id 身份关联；"
+          "当前无法建立唯一关联，拒绝启动");
+    // 绿色引导依赖相机与机体对齐的像素假设；NPU 外参不保证该合同，因此拒绝而不是逐帧报错。
+    if(team_settings.value("green_guide",json::object()).value("enabled",false))
+      throw std::runtime_error("NPU 视觉后端不支持绿色引导，拒绝启动");
+    // 过程相机改用 NPU 标定：request 标定、PnP 内参与 worker 内的核对必须来自同一组数值。
+    camera.width=npu_config.width;camera.height=npu_config.height;
+    camera.fx_px=npu_config.fx_px;camera.fy_px=npu_config.fy_px;
+    camera.cx_px=npu_config.cx_px;camera.cy_px=npu_config.cy_px;
+    npu_position_variance=npu_config.position_variance_m2;
+    vision_worker=std::make_unique<companion::VisionWorker>(npu_config);
+  }else
+#endif
+    vision_worker=std::make_unique<companion::VisionWorker>();
   companion::LatestTof tof_queue;
   uint64_t requested_frame_seq=0;
   if(visual_contact&&team_settings.value("green_guide",json::object()).value("enabled",false)){
@@ -380,7 +415,7 @@ int main(int argc,char**argv){try{
   if(dive_enabled){periodic_motion.setHorizonCap(dive_predict_horizon);periodic_motion.setHorizonFraction(dive_predict_fraction);periodic_motion.setMinSpan(dive_learn_span);}
   std::deque<companion::Estimate> pose_history;
   uint64_t visual_pose_stamp=0;
-  struct DelayedPose {uint64_t stamp;Eigen::Vector3d world;bool valid;double error;bool green{false};Eigen::Matrix3d covariance{Eigen::Matrix3d::Zero()};Eigen::Vector3d relative_body{Eigen::Vector3d::Zero()};};
+  struct DelayedPose {uint64_t stamp;Eigen::Vector3d world;bool valid;double error;bool green{false};Eigen::Matrix3d covariance{Eigen::Matrix3d::Zero()};Eigen::Vector3d relative_body{Eigen::Vector3d::Zero()};bool npu_anchor_unique{false};};
   const double vision_delay_ms=team_settings.value("vision_delay_ms",0.0);
   if(!std::isfinite(vision_delay_ms)||vision_delay_ms<0||vision_delay_ms>2000)throw std::runtime_error("vision_delay_ms must be 0..2000");
   companion::VisionDelay<DelayedPose> vision_queue(static_cast<uint64_t>(vision_delay_ms*1000));
@@ -478,7 +513,7 @@ int main(int argc,char**argv){try{
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
   Udp observation(16000+o.vehicle),peers(17000+o.vehicle),mav(o.local);std::map<int,companion::PeerEstimate>peer_cache;
   Eigen::Vector2d reliable_odometry_xy(config.initial_pose.x_m,config.initial_pose.y_m);
-  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false,yaw_aligned=false;double yaw_offset=0;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
+  uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;companion::ArmorObservation npu_detection;companion::ArmorObservation npu_control;bool npu_world_valid=false;Eigen::Vector3d npu_world_target_m=Eigen::Vector3d::Zero();double npu_world_confidence=0;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false,yaw_aligned=false;double yaw_offset=0;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
   companion::ImuClockMapper imu_clock(o.imu_clock=="gazebo"?
       companion::ImuClockDomain::Gazebo:companion::ImuClockDomain::FirstArrival);
   companion::ImuAttitudeHistory attitude_history;
@@ -747,11 +782,31 @@ int main(int argc,char**argv){try{
       const auto slots=std::chrono::duration_cast<std::chrono::milliseconds>(now-last_publish).count()/20;
       last_publish+=std::chrono::milliseconds(slots*20);estimator.advanceTo(sim_us);auto e=estimator.estimate();
       pose_history.push_back(e);while(pose_history.size()>120)pose_history.pop_front();
-      // 相机 PPM 与元数据序号/时间一致才检测；移动装甲接触任务使用蓝色灯条像素闭环。
-      auto vision_done=vision_worker.poll(sim_us,camera.timeout_us);
+      // 相机 PPM 与元数据序号/时间一致才检测；CPU 后端用蓝色灯条像素闭环，NPU 后端只用 PnP 世界观测。
+      auto vision_done=vision_worker->poll(sim_us,camera.timeout_us);
       if(vision_done){
         target=vision_done->pixel;frame_seq=vision_done->sequence;camera_us=vision_done->stamp;
-        emit({{"kind","vision"},{"sim_time_us",camera_us},{"frame_seq",frame_seq},{"pixel_only",true},{"detected",target.valid},{"reason",vision_done->error.empty()?target.rejection_reason:vision_done->error},{"bright_pixels",target.bright_pixels},{"components",target.candidate_components},{"strips",target.accepted_strips},{"pairs",target.tested_pairs},{"pair_aspect_rejected",target.rejected_pair_aspect},{"max_pair_aspect",target.max_observed_pair_aspect},{"centroid_x_px",target.centroid_x_px},{"centroid_y_px",target.centroid_y_px},{"angular_error_rad",target.angular_error_rad},{"range_m",target.range_m},{"frame_age_ms",(sim_us-camera_us)*.001}});
+        emit({{"kind","vision"},{"sim_time_us",camera_us},{"frame_seq",frame_seq},{"backend",vision_backend_name},{"npu",vision_done->npu},{"detected",target.valid},{"reason",vision_done->error.empty()?target.rejection_reason:vision_done->error},{"bright_pixels",target.bright_pixels},{"components",target.candidate_components},{"strips",target.accepted_strips},{"pairs",target.tested_pairs},{"pair_aspect_rejected",target.rejected_pair_aspect},{"max_pair_aspect",target.max_observed_pair_aspect},{"centroid_x_px",target.centroid_x_px},{"centroid_y_px",target.centroid_y_px},{"angular_error_rad",target.angular_error_rad},{"range_m",target.range_m},{"range_valid",target.range_valid},{"npu_detections",vision_done->npu_detections},{"npu_stage_ms",{vision_done->npu_stage_ms[0],vision_done->npu_stage_ms[1],vision_done->npu_stage_ms[2],vision_done->npu_stage_ms[3]}},{"npu_class_id",vision_done->npu_class_id},{"npu_color_id",vision_done->npu_color_id},{"npu_size",vision_done->npu_size},{"npu_score",vision_done->npu_score},{"frame_age_ms",(sim_us-camera_us)*.001}});
+        emit({{"kind","vision_timing"},{"sim_time_us",camera_us},{"backend",vision_backend_name},
+            {"npu_pnp_ms",vision_done->npu_pnp_ms},{"npu_world_ms",vision_done->npu_world_ms},
+            {"compute_ms",vision_done->compute_ms}});
+        // NPU 的 NN 二维框只用于日志：不进入像素闭环。缓存有效曝光的世界目标，控制观测在每个
+        // 控制 tick 由当前估计位姿重新生成，机身倾斜因此不进入竖向误差。
+#ifdef COMPANION_WITH_CVI_NPU
+        if(npu_vision){
+          npu_detection=target;
+          target=companion::ArmorObservation{};
+          npu_control=companion::ArmorObservation{};
+          npu_world_valid=false;
+          npu_world_target_m.setZero();
+          npu_world_confidence=0;
+          if(vision_done->pnp.valid&&vision_done->world_valid&&vision_done->world.allFinite()){
+            npu_world_valid=true;
+            npu_world_target_m=vision_done->world;
+            npu_world_confidence=vision_done->npu_score;
+          }
+        }
+#endif
       }
       try {
         auto camera_timing=runtime_profile.measure(RuntimeProfile::Camera,&sim_us);
@@ -802,7 +857,7 @@ int main(int argc,char**argv){try{
             const auto exposure_pose=request.exposure_pose;
             const bool exposure_pose_valid=request.pose_valid;
             const double exposure_variance_y=request.exposure_covariance(1,1);
-            if(vision_worker.submit(std::move(request))){
+            if(vision_worker->submit(std::move(request))){
               requested_frame_seq=seq;
               if(runtime_profile.enabled){
                 json projection={{"kind","vision_projection_input"},{"sim_time_us",stamp},
@@ -823,11 +878,13 @@ int main(int argc,char**argv){try{
         }else if(seq!=frame_seq){frame_seq=seq;camera_us=stamp;emit({{"kind","camera_metadata"},{"sim_time_us",camera_us},{"frame_seq",frame_seq},{"detection_skipped",true}});}
         }
       }catch(const std::exception&){}
-      if(!camera_us||camera_us>sim_us||sim_us-camera_us>camera.timeout_us)target.valid=false;
+      // 曝光过期时两种后端都不能继续给出控制观测，二维日志状态也不再算新鲜。
+      if(!camera_us||camera_us>sim_us||sim_us-camera_us>camera.timeout_us){target.valid=false;npu_control.valid=false;npu_detection.valid=false;npu_world_valid=false;}
       // 像素闭环结果留作退化参考：PnP 在近距会因灯条轮廓不再是四边形而连续失锁。
       companion::VisualGuidanceResult pixel_result;
       bool pixel_ready=false;
-      if(visual_contact){
+      // NPU 后端不做像素闭环：相机外参不再假定与机体对齐，改用 PnP 世界观测。
+      if(visual_contact&&!npu_vision){
         pixel_result=visual_tracker.update(sim_us,target,camera_us);
         visual_result=pixel_result;
         pixel_ready=visual_result.target_valid&&visual_result.range_valid&&std::abs(target.angular_error_rad)<.15&&std::abs(target.vertical_error_rad)<.15;
@@ -840,20 +897,22 @@ int main(int argc,char**argv){try{
           visual_pose_stamp=vision_done->stamp;
           DelayedPose task{vision_done->stamp,vision_done->world,vision_done->world_valid,
             vision_done->green?0.0:vision_done->pnp.reprojection_error_px,vision_done->green,vision_done->world_covariance,
-            {vision_done->pnp.position_camera_m.z()+.052,-vision_done->pnp.position_camera_m.x(),-vision_done->pnp.position_camera_m.y()}};
+            vision_done->pnp_body_m,vision_done->npu_anchor_unique};
           if(vision_done->green_ran)emit({{"kind","green_guide"},{"sim_time_us",task.stamp},{"detected",vision_done->guide.valid},{"accepted",task.green},{"candidates",vision_done->guide.candidates},{"area_px",vision_done->guide.area}});
           vision_queue.submit(task,sim_us);
         }
         if(auto done=vision_queue.poll(sim_us)){
-          if(static_armor_localization&&done->valid&&!done->green) {
-            fusion(estimator.fuseStaticLandmark(done->stamp,static_armor_anchor,
-                done->relative_body,visual_pose_variance),"static_armor",done->stamp);
+          // 静态地标只有一个固定 anchor：NPU 只在被选中的候选是该帧唯一 anchor 类观测时融合。
+          const bool landmark_unique=!npu_vision||done->npu_anchor_unique;
+          if(static_armor_localization&&done->valid&&!done->green&&landmark_unique) {
+            fusion(estimator.fuseStaticLandmark(done->stamp,static_armor_anchor,done->relative_body,
+                npu_vision?npu_position_variance:visual_pose_variance),"static_armor",done->stamp);
           }
           emit({{"kind","vision_service"},{"sim_time_us",done->stamp},{"completed_sim_us",sim_us},{"frame_age_ms",(sim_us-done->stamp)*.001},{"valid",done->valid},{"received",vision_queue.received},{"completed",vision_queue.completed},{"dropped",vision_queue.dropped}});
           const bool accepted=done->valid&&armor_track.observe(done->stamp,done->world,done->covariance);
           if(dive_robust_linear&&accepted&&std::abs(done->world.y()-team_settings.at("target").value("y",0.0))<=dive_aim_lateral_limit+.08)
             rail_motion_fit.observe(done->stamp,done->world.y());
-          if(done->valid)emit({{"kind","visual_pose"},{"sim_time_us",done->stamp},{"completed_sim_us",sim_us},{"frame_age_ms",(sim_us-done->stamp)*.001},{"vision_delay_ms",vision_delay_ms},{"dropped",vision_queue.dropped},{"accepted",accepted},{"pnp",!done->green},{"measurement",done->green?"green_rail_plane":"blue_pnp"},{"x_m",done->world.x()},{"y_m",done->world.y()},{"z_m",done->world.z()},{"reprojection_error_px",done->error},
+          if(done->valid)emit({{"kind","visual_pose"},{"sim_time_us",done->stamp},{"completed_sim_us",sim_us},{"frame_age_ms",(sim_us-done->stamp)*.001},{"vision_delay_ms",vision_delay_ms},{"dropped",vision_queue.dropped},{"accepted",accepted},{"pnp",!done->green},{"measurement",done->green?"green_rail_plane":(npu_vision?"npu_pnp":"blue_pnp")},{"x_m",done->world.x()},{"y_m",done->world.y()},{"z_m",done->world.z()},{"reprojection_error_px",done->error},
               {"observation_covariance",{done->covariance(0,0),done->covariance(0,1),done->covariance(0,2),done->covariance(1,0),done->covariance(1,1),done->covariance(1,2),done->covariance(2,0),done->covariance(2,1),done->covariance(2,2)}}});
         }
         auto tracked=armor_track.at(sim_us);
@@ -920,19 +979,34 @@ int main(int argc,char**argv){try{
           const Eigen::Vector3d gate_rel=rotation(0,0,-e.pose.yaw_rad)*(tracked.position-Eigen::Vector3d(e.pose.x_m,e.pose.y_m,e.pose.z_m));
           gate_rel_y=gate_rel.y();
         }
+        const auto& pixel_log=npu_vision?npu_detection:target;
+        // NPU 模式没有像素跟踪器：检测年龄由真实曝光时戳计算，无可用帧时给 null，不用 0 冒充新鲜。
+        const json pixel_age_s=npu_vision?(camera_us&&camera_us<=sim_us?
+            json(static_cast<double>(sim_us-camera_us)*1e-6):json(nullptr)):json(pixel_result.observation_age_s);
         emit({{"kind","visual_gate"},{"sim_time_us",sim_us},
-              {"pixel_detected",target.valid},{"pixel_clipped",target.image_clipped},{"pixel_conf",target.confidence},
-              {"pixel_ang",target.angular_error_rad},{"pixel_vert",target.vertical_error_rad},
-              {"pixel_range_valid",target.range_valid},{"pixel_range_m",target.range_m},
-              {"pixel_ready",pixel_ready},{"pixel_age_s",pixel_result.observation_age_s},
+              {"pixel_detected",pixel_log.valid},{"pixel_clipped",pixel_log.image_clipped},{"pixel_conf",pixel_log.confidence},
+              {"pixel_ang",pixel_log.angular_error_rad},{"pixel_vert",pixel_log.vertical_error_rad},
+              {"pixel_range_valid",pixel_log.range_valid},{"pixel_range_m",pixel_log.range_m},
+              {"pixel_ready",pixel_ready},{"pixel_age_s",pixel_age_s},
               {"pnp_valid",tracked.valid},{"pnp_measured",tracked.measured},{"pnp_age_s",tracked.age_s},
               {"rel_y_m",gate_rel_y},
               {"visual_ready",visual_ready},
               {"vis_vx",visual_result.velocity_flu_mps.x()},{"vis_vy",visual_result.velocity_flu_mps.y()}});
       }
 #endif
-      if(armor_enabled&&!visual_contact&&o.vehicle!=o.mission_vehicle)target.valid=false;
-      std::vector<companion::PeerEstimate>p;for(auto&entry:peer_cache)p.push_back(entry.second);const bool schedule_active=sim_us>=static_cast<uint64_t>(start_delay_s*1e6);auto intention=companion::makeControlIntention(sim_us,e,target,camera,p,schedule_active?config.safe_waypoints:std::vector<companion::Pose2>{},&waypoint_index,config.waypoint_radius_m,armor_enabled&&schedule_active);if(!schedule_active){intention.mode="HOLD_DELAY";intention.velocity_flu_mps.setZero();intention.target_valid=false;intention.waypoint_valid=false;}
+      // 角色门限：armor 模式下只有任务机的视觉观测进入控制，NPU 观测同样失效，避免绕过该门限。
+      if(armor_enabled&&!visual_contact&&o.vehicle!=o.mission_vehicle){target.valid=false;npu_world_valid=false;}
+      // NPU 装甲模式：由缓存的有效曝光世界目标与当前估计位姿生成仅偏航的水平控制观测。
+      // PX4 MAV_FRAME_BODY_NED 的速度参考只绕航向旋转、垂向直接传递，因此竖向误差取世界高度差。
+      npu_control=companion::ArmorObservation{};
+#ifdef COMPANION_WITH_CVI_NPU
+      if(npu_vision&&npu_world_valid){
+        npu_control=companion::npuArmorControlObservation(npu_world_target_m,Eigen::Vector3d(e.pose.x_m,e.pose.y_m,e.pose.z_m),e.pose.yaw_rad,npu_world_confidence);
+        if(npu_control.valid){npu_control.centroid_x_px=npu_detection.centroid_x_px;npu_control.centroid_y_px=npu_detection.centroid_y_px;}
+      }
+#endif
+      const companion::ArmorObservation& control_target=npu_vision?npu_control:target;
+      std::vector<companion::PeerEstimate>p;for(auto&entry:peer_cache)p.push_back(entry.second);const bool schedule_active=sim_us>=static_cast<uint64_t>(start_delay_s*1e6);auto intention=companion::makeControlIntention(sim_us,e,control_target,camera,p,schedule_active?config.safe_waypoints:std::vector<companion::Pose2>{},&waypoint_index,config.waypoint_radius_m,armor_enabled&&schedule_active);if(!schedule_active){intention.mode="HOLD_DELAY";intention.velocity_flu_mps.setZero();intention.target_valid=false;intention.waypoint_valid=false;}
       flight=native_feedback.state(Clock::now());
       const bool live=sim_us&&age(obs_rx)<1.0&&age(imu_rx)<.5&&flight.heartbeat_fresh&&age(attitude_rx)<.5;intention.safe_to_arm=intention.safe_to_arm&&live&&!flight.failsafe_active&&!flight.failsafe_latched&&!flight.heartbeat_gap_latched&&!flight.setpoint_gap_latched;
       if(live&&e.z_valid&&!team_enabled){

@@ -268,7 +268,11 @@ struct BrightStrip {
   int area{0};
 };
 
-/** @brief 灯条配对结果；像素中心 px、左/上为正的角误差 rad、针孔模型距离 m。 */
+/** @brief 装甲目标观测；像素中心 px、左/上为正的角误差 rad、前向深度 m。
+ * @note CPU 像素路径的 range_m 是灯条中心间距的针孔模型距离；NPU 装甲模式的控制观测由缓存的
+ *       世界目标与当前估计位姿生成，range_m 为世界位移在仅偏航水平机体系下的前向分量 body.x。
+ *       角误差取水平机体系分量，竖向误差取世界高度差，不叠加横滚/俯仰。
+ */
 struct ArmorObservation {
   bool valid{false};
   double centroid_x_px{0.0};
