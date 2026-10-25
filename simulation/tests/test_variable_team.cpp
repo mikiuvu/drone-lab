@@ -108,13 +108,23 @@ void missingVehicleAndRecovery() {
     first.sim_time_us=tick*100000;mission.updateStatus(first,first.sim_time_us);
     mission.step(first.sim_time_us,first.sim_time_us);
   }
-  assert(mission.phase()==TeamPhase::TAKEOFF && mission.partial());
+  // 启动阶段缺少成员只等待：不累计失效时间，也不写入历史 skipped_。
+  assert(mission.phase()==TeamPhase::WAIT_READY && !mission.partial());
   TeamVehicleStatus second=first;second.vehicle=1;
   second.sim_time_us=1900000;
   assert(mission.updateStatus(second,1900000));
   assert(!mission.partial());
   auto commands=mission.step(1900000,1900000);
   assert(!commands[1].skipped && !commands[1].degraded);
+  // 全员就绪后进入起飞阶段，接触轮次没有被启动等待越过。
+  for(uint64_t tick=20;tick<=24;++tick) {
+    first.sim_time_us=tick*100000;second.sim_time_us=tick*100000;
+    assert(mission.updateStatus(first,tick*100000));
+    assert(mission.updateStatus(second,tick*100000));
+    commands=mission.step(tick*100000,tick*100000);
+  }
+  assert(mission.phase()==TeamPhase::TAKEOFF && !mission.partial());
+  assert(!commands[0].skipped && !commands[1].skipped);
 
   TeamMission empty(c);
   for(uint64_t tick=1;tick<=30;++tick)empty.step(tick*100000,tick*100000);
