@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/tof-robust-loss-20261025",
+  "file_count": 21,
+  "total_bytes_excluding_manifest": 196344,
+  "experiment": "terrain 分支信息权重 huber(r,sigma)/sigma^2 对 1/(sigma^2+r^2)，sigma=0.035 m",
+  "unchanged": [
+    "terrain_range_gate_m",
+    "terrain_plane_gate_m",
+    "80% 支持保留门限",
+    "非地形（点到线）分支权重",
+    "接口与状态维度",
+    "噪声配置"
+  ],
+  "build": "g++ -std=c++17 -O1 -I simulation/companion/include -I /usr/include/eigen3；两个 binary 只差链接的 estimator.cpp",
+  "inputs": {
+    "production_estimator_cpp": {
+      "path": "simulation/companion/src/estimator.cpp",
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da"
+    },
+    "production_terrain_cpp": {
+      "path": "simulation/companion/src/terrain.cpp",
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    "production_types_hpp": {
+      "path": "simulation/companion/include/companion/types.hpp",
+      "sha256": "5c596b31dbbdc387b63836f782719ea1a1384c8be989b9372e8aa23c48917d44"
+    },
+    "candidate_estimator_cpp": {
+      "path": "work/tof-robust-loss-20261025/candidate/estimator.cpp",
+      "sha256": "248313007fe98eea10a0083266643a7e995975f9b3564bb9730fde8449b10ad1"
+    },
+    "terrain_index": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "terrain_manifest": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json",
+      "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34"
+    },
+    "reference_frames_json": {
+      "path": "docs/research-20261025/results/landing-foreground-20261025/frames.json",
+      "sha256": "4361f0695473d1745cc5d584bb63d8a81906b44a0392a6e4c0554e6cc161221f"
+    },
+    "companion_config_json": {
+      "path": "simulation/runtime/run_20261025_154938/companion_config.json",
+      "sha256": "defd69e6cfbd4d7d77f140b108442504e9a059c23843449f803236dad31b4174"
+    }
+  },
+  "verification": {
+    "inputs_identical": "run_base-inputs.txt 与 run_candidate-inputs.txt SHA-256 相同，8e3b809747de1d4d15e9ea0286ce963258d92fe7f9f0156d03b58316db4460c7",
+    "independent_recompute": "稀疏两例断言重算 count == report.inliers 且残差 RMS 一致，两版 check=pass"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "note": "* -text -eol，保证证据文件按原始字节入库"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5248,
+      "sha256": "69d3de6e43622c847d0296a9253b79149404a162a707f4428debd6aacf33080b",
+      "note": "改动、权重对比、8 个用例结果、独立核对与限制"
+    },
+    {
+      "path": "ab-comparison.json",
+      "bytes": 20330,
+      "sha256": "8e877a66ab9ec437e6d1f367c9a4ea773b88f4e67b1bedfe2d8266054cc6fac1",
+      "note": "逐 case 基线/候选指标与差值、输入 SHA、字段适用范围"
+    },
+    {
+      "path": "build.log",
+      "bytes": 998,
+      "sha256": "aaeffea22c413fa52ed5eaf52810ccb2abed7e30f5086f48fd6e0dd6f9ad7b03",
+      "note": "两个 binary 的编译命令与退出码、原始编译器输出字节数"
+    },
+    {
+      "path": "compare.log",
+      "bytes": 1271,
+      "sha256": "cae7ece94eec1eaa6a70c07e397b250475faa0ab6232fb15469ace5d89a26f1e",
+      "note": "compare_ab.py 的汇总输出"
+    },
+    {
+      "path": "run.log",
+      "bytes": 571,
+      "sha256": "a64487d1cb1ad66c9c04272da98b1ecc0acc2a3c4929f13f696e06fe6dd466eb",
+      "note": "两个 binary 的运行命令、退出码与输入 SHA 一致性"
+    },
+    {
+      "path": "run_base-inputs.txt",
+      "bytes": 6645,
+      "sha256": "8e3b809747de1d4d15e9ea0286ce963258d92fe7f9f0156d03b58316db4460c7",
+      "note": "基线逐 case 输入转储（valid 与距离）"
+    },
+    {
+      "path": "run_base-metrics.txt",
+      "bytes": 4954,
+      "sha256": "40e9bc0ec1711888f24f45bf209eba3d9e3146436fcd924873140f0ec2d9ff77",
+      "note": "基线逐 case 指标"
+    },
+    {
+      "path": "run_base-stderr.bin",
+      "bytes": 140,
+      "sha256": "b15227798ed5175c49668fc15b3cc78fbd18b2336a5780fbeb62db083db5f22d",
+      "note": "基线标准错误原始字节"
+    },
+    {
+      "path": "run_base-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "note": "基线标准输出原始字节（空）"
+    },
+    {
+      "path": "run_candidate-inputs.txt",
+      "bytes": 6645,
+      "sha256": "8e3b809747de1d4d15e9ea0286ce963258d92fe7f9f0156d03b58316db4460c7",
+      "note": "候选逐 case 输入转储，与基线字节相同"
+    },
+    {
+      "path": "run_candidate-metrics.txt",
+      "bytes": 4983,
+      "sha256": "94a37711d016e75824b1f14d9f203db967687f58e586e62c4bd025649f292310",
+      "note": "候选逐 case 指标"
+    },
+    {
+      "path": "run_candidate-stderr.bin",
+      "bytes": 140,
+      "sha256": "b15227798ed5175c49668fc15b3cc78fbd18b2336a5780fbeb62db083db5f22d",
+      "note": "候选标准错误原始字节"
+    },
+    {
+      "path": "run_candidate-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "note": "候选标准输出原始字节（空）"
+    },
+    {
+      "path": "sources/base/estimator.cpp",
+      "bytes": 44216,
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da",
+      "note": "production estimator.cpp 的不可变副本"
+    },
+    {
+      "path": "sources/base/terrain.cpp",
+      "bytes": 17509,
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+      "note": "production terrain.cpp 的不可变副本"
+    },
+    {
+      "path": "sources/base/types.hpp",
+      "bytes": 14979,
+      "sha256": "5c596b31dbbdc387b63836f782719ea1a1384c8be989b9372e8aa23c48917d44",
+      "note": "production types.hpp 的不可变副本"
+    },
+    {
+      "path": "sources/candidate/estimator.cpp",
+      "bytes": 44312,
+      "sha256": "248313007fe98eea10a0083266643a7e995975f9b3564bb9730fde8449b10ad1",
+      "note": "仅 terrain 分支权重改为 1/(sigma^2+r^2) 的副本"
+    },
+    {
+      "path": "sources/compare_ab.py",
+      "bytes": 6170,
+      "sha256": "f29de19067c5db20d68911554c901169beb59b84e51d16760587f596edee41fa",
+      "note": "对比脚本，含输入 SHA 一致性与字段适用范围"
+    },
+    {
+      "path": "sources/estimator-loss.diff",
+      "bytes": 1303,
+      "sha256": "e25939c3cb6ee9ac2c37bb8d13396232b11e2dfef1d9b4dd12230a92fd456004",
+      "note": "base 与 candidate 的 estimator.cpp 源码差异"
+    },
+    {
+      "path": "sources/tof_robust_loss_ab.cpp",
+      "bytes": 15917,
+      "sha256": "f5c8f3c510bb8a34261f492371e3ca4334aa1a8206685fd938056bdfb2ef1a3b",
+      "note": "A/B fixture：6 个单帧用例与 2 个稀疏静态合成用例"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# 运行记录：两个 binary 使用同一 terrain 路径与同一 case 集合
+# command: wsl.exe -d Ubuntu-22.04 --exec "<ab_base>" "<prefix>" "/mnt/d/Robomaster code/drone/simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap"
+# exit=0 stdout_bytes=0 stderr_bytes=140
+# command: wsl.exe -d Ubuntu-22.04 --exec "<ab_candidate>" "<prefix>" "/mnt/d/Robomaster code/drone/simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap"
+# exit=0 stdout_bytes=0 stderr_bytes=140
+# inputs sha256 base=candidate=8e3b809747de1d4d15e9ea0286ce963258d92fe7f9f0156d03b58316db4460c7

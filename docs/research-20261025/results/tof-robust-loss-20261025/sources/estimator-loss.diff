@@ -1,0 +1,13 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\tof-robust-loss-20261025\\base\\estimator.cpp" "b/D:\\Robomaster code\\drone\\work\\tof-robust-loss-20261025\\candidate\\estimator.cpp"
+index 4cbf920..7b6b5ab 100644
+--- "a/D:\\Robomaster code\\drone\\work\\tof-robust-loss-20261025\\base\\estimator.cpp"	
++++ "b/D:\\Robomaster code\\drone\\work\\tof-robust-loss-20261025\\candidate\\estimator.cpp"	
+@@ -263,7 +263,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+           else if(independent_normals<2 && first_normal.cross(observation.normal).norm()>0.20) independent_normals=2;
+         }
+         // 信息矩阵 I=ΣwJᵀJ、梯度 g=ΣwJᵀr；这里只优化 [x,y,yaw]，高度由独立观测提供。
+-        const double weight=huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);
++        const double weight=config_.terrain?1.0/(std::pow(config_.tof_sigma_m,2)+observation.residual*observation.residual):huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);
+         info+=weight*observation.jacobian.transpose()*observation.jacobian;
+         gradient+=weight*observation.jacobian.transpose()*observation.residual;
+         sum_squared+=observation.residual*observation.residual;++count;

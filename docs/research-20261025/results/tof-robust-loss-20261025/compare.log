@@ -1,0 +1,12 @@
+case                               acc b->c support b->c candidate_xy b->c        posterior_xy b->c       
+reject-regional-far-echo           0/1      48/64->64/64 0.0362201363 -> 0.00736108508 0 -> 0.00706176033      
+counterexample-regional-far-echo   1/0      56/64->48/64 0.120438709 -> 0.104055336 0.115688808 -> 0        
+accept-biased-initial-x            1/1      64/64->64/64 2.98487242e-09 -> 2.8020384e-09 0.0028792706 -> 0.00287927075
+accept-clean-unbiased              1/1      64/64->64/64 0 -> 0                   0 -> 0                  
+accept-biased-initial-y            1/1      48/48->48/48 0.0189901994 -> 8.72375203e-10 0.0155489495 -> 0.00369233009
+foreground-2cell-110mm             1/1      64/64->64/64 0.00994875284 -> 0.00115698502 0.00945552257 -> 0.00109629468
+sparse-12cell-clean                1/1      12/12->12/12 0 -> 0                   0 -> 0                  
+sparse-12cell-foreground           1/1      10/12->12/12 0.0721319467 -> 0.00966492978 0.0691611579 -> 0.00923836434
+reason changed: ['reject-regional-far-echo', 'counterexample-regional-far-echo']
+accepted changed: ['reject-regional-far-echo', 'counterexample-regional-far-echo']
+wrote D:\Robomaster code\drone\work\tof-robust-loss-20261025\ab-comparison.json

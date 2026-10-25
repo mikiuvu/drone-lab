@@ -1,0 +1,5 @@
+# 编译记录：两个 binary 只差链接的 estimator.cpp
+# command: g++ -std=c++17 -O1 -I /mnt/d/Robomaster code/drone/simulation/companion/include -I /usr/include/eigen3 -o /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/ab_base /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/tof_robust_loss_ab.cpp /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/base/estimator.cpp /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/base/terrain.cpp
+# exit=0 stdout_bytes=0 stderr_bytes=132
+# command: g++ -std=c++17 -O1 -I /mnt/d/Robomaster code/drone/simulation/companion/include -I /usr/include/eigen3 -o /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/ab_candidate /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/tof_robust_loss_ab.cpp /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/candidate/estimator.cpp /mnt/d/Robomaster code/drone/work/tof-robust-loss-20261025/base/terrain.cpp
+# exit=0 stdout_bytes=0 stderr_bytes=132
