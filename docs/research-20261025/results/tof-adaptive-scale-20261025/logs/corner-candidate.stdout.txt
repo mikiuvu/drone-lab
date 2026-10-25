@@ -1,0 +1,16 @@
+A-hist residual_cells<=sigma=16 (sigma,3sigma]=8 >3sigma=40 max_abs=0.160000000
+A-strict accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=disabled reason=terrain_update_trust_region
+B-1 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=confirmation reason=terrain_recovery_pending
+B-2 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=confirmation reason=terrain_recovery_pending
+B-3 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.007905694 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate= reason=terrain_bounded_recovery_rank_3_cumulative_3
+B-final pose=(0.012665547,0.002975187) yaw=-0.002324439 xy_structural_valid=1
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C-final pose=(0.300000000,-0.300000000) yaw=0.000000000 xy_structural_valid=0
+D-1 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=confirmation reason=terrain_recovery_pending
+D-2 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.220000000 yaw=-0.000000000 dx=-0.220000000 dy=0.000000000 support=0/0 recovery_gate=clipped_residual reason=terrain_update_trust_region
+D-3 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=confirmation reason=terrain_recovery_pending
+D-4 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=disabled reason=terrain_update_trust_region
+D-5 accepted=0 stale=0 gated=1 degenerate=1 inliers=64 rms=0.000000000 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate=confirmation reason=terrain_recovery_pending
+D-6 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.007905694 rank=3 translation=0.160000000 yaw=0.000000000 dx=-0.160000000 dy=0.000000000 support=0/0 recovery_gate= reason=terrain_bounded_recovery_rank_3_cumulative_3
