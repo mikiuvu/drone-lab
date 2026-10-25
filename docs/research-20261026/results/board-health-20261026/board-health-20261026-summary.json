@@ -1,0 +1,148 @@
+{
+  "task": "board-health-20261026",
+  "scope": "read-only board health check",
+  "host": {
+    "timezone": "China Standard Time (UTC+08:00)",
+    "started_utc": "2026-10-25T16:33:12.440Z",
+    "started_local": "2026-10-26T00:33:12.440+08:00"
+  },
+  "device_identity": {
+    "usb_vid_pid": "359F:2120",
+    "usb_serial": "e5c9de991519c372",
+    "bus_reported_desc": "licheervnano",
+    "composite_parent_instance_id": "USB\\VID_359F&PID_2120\\e5c9de991519c372",
+    "same_physical_device": true,
+    "interfaces": [
+      {
+        "ifindex": 6,
+        "alias": "以太网 8",
+        "description": "Remote NDIS based Internet Sharing Device #5",
+        "instance_id": "USB\\VID_359F&PID_2120&MI_00\\6&1c632343&0&0000",
+        "bus_reported_desc": "RNDIS",
+        "host_address": "10.132.86.100/24",
+        "board_address": "10.132.86.1",
+        "status": "Up",
+        "link_speed_driver_reported": "0 bps",
+        "neighbor_mac": "48-DA-35-6F-84-55",
+        "neighbor_state_after": "Reachable"
+      },
+      {
+        "ifindex": 17,
+        "alias": "以太网 7",
+        "description": "UsbNcm Host Device #2",
+        "instance_id": "USB\\VID_359F&PID_2120&MI_02\\6&1c632343&0&0002",
+        "bus_reported_desc": "CDC NCM",
+        "host_address": "10.132.85.100/24",
+        "board_address": "10.132.85.1",
+        "status": "Up",
+        "link_speed_driver_reported": "426.0 Mbps",
+        "neighbor_mac": "48-DA-35-6E-84-55",
+        "neighbor_state_after": "Reachable"
+      }
+    ]
+  },
+  "icmp": [
+    {
+      "target": "10.132.85.1",
+      "started_utc": "2026-10-25T16:34:00.364Z",
+      "finished_utc": "2026-10-25T16:34:00.467Z",
+      "sent": 1,
+      "received": 1,
+      "latency_field_ms_reported": 0,
+      "status": "Success"
+    },
+    {
+      "target": "10.132.86.1",
+      "started_utc": "2026-10-25T16:34:01.637Z",
+      "finished_utc": "2026-10-25T16:34:01.733Z",
+      "sent": 1,
+      "received": 1,
+      "latency_field_ms_reported": 0,
+      "status": "Success"
+    }
+  ],
+  "icmp_latency_note": "Test-Connection reports latency in whole milliseconds; the reported 0 is that field at whole-millisecond granularity, and no sub-millisecond bound is inferred from it",
+  "link_speed_note": "link_speed_driver_reported is the adapter driver's reported link rate, not a measured board throughput",
+  "tcp22_banner_attempts": [
+    {
+      "index": 1,
+      "target": "10.132.85.1",
+      "started_utc": "2026-10-25T16:34:01.028Z",
+      "finished_utc": "2026-10-25T16:34:01.071Z",
+      "connect": "ok",
+      "read": "eof",
+      "bytes": 0,
+      "banner": null,
+      "error": null,
+      "elapsed_ms": 224,
+      "evidence": "21-tcp22-10.132.85.1-attempt1.json"
+    },
+    {
+      "index": 2,
+      "target": "10.132.86.1",
+      "started_utc": "2026-10-25T16:34:02.310Z",
+      "finished_utc": "2026-10-25T16:34:02.366Z",
+      "connect": "ok",
+      "read": "eof",
+      "bytes": 0,
+      "banner": null,
+      "error": null,
+      "elapsed_ms": 243,
+      "evidence": "23-tcp22-10.132.86.1-attempt1.json"
+    }
+  ],
+  "elapsed_note": "elapsed_ms is the probe's total elapsed time; the stopwatch starts before the record is built and before the UTC timestamps are read, so it includes script initialization and is not the pure TCP connection latency. This run started each probe script as a separate process, so initialization overhead is larger than an in-process run.",
+  "attempt_limits": {
+    "count_per_address": 1,
+    "connect_timeout_ms": 5000,
+    "read_timeout_ms": 5000
+  },
+  "probe_exit_codes": {
+    "note": "each probe script ran as a separate pwsh process; adapter-pnp-chain.ps1 was invoked once per interface because its -IfIndex is [int[]] and a comma-joined value passed through -File is cast to a single integer",
+    "records": [
+      { "label": "10-adapter-pnp-chain attempt1", "script": "adapter-pnp-chain.ps1", "exit": 1 },
+      { "label": "10-adapter-pnp-chain-ifIndex6", "script": "adapter-pnp-chain.ps1", "exit": 0 },
+      { "label": "10-adapter-pnp-chain-ifIndex17", "script": "adapter-pnp-chain.ps1", "exit": 0 },
+      { "label": "20-ping-10.132.85.1", "script": "ping-single.ps1", "exit": 0 },
+      { "label": "21-tcp22-10.132.85.1", "script": "tcp22-banner.ps1", "exit": 0 },
+      { "label": "20-ping-10.132.86.1", "script": "ping-single.ps1", "exit": 0 },
+      { "label": "21-tcp22-10.132.86.1", "script": "tcp22-banner.ps1", "exit": 0 }
+    ]
+  },
+  "ssh_banner_received": false,
+  "ssh_authenticated": false,
+  "device_state_collected": false,
+  "remote_results_retrieved": false,
+  "board_verdict": "unavailable for board testing; both USB network interfaces are ICMP-reachable, but TCP 22 accepts the connection and then closes immediately without sending an SSH banner, so no SSH login is possible",
+  "root_cause_known": false,
+  "comparison_to_previous": {
+    "previous_task": "board-health-evening-20261025",
+    "previous_utc": "2026-10-25T13:52:45.537Z",
+    "gap_hours": 2.67,
+    "interface_address_icmp_match": true,
+    "tcp22_result_match": true,
+    "neighbor_mac_match": true,
+    "new_evidence": "fresh single ICMP and single TCP 22 attempt per address at 2026-10-25T16:34Z"
+  },
+  "evidence_files": [
+    "README.md",
+    "board-health-20261026-summary.json",
+    "00-host-time.txt",
+    "01-net-adapters.txt",
+    "02-net-ipv4.txt",
+    "03-net-neighbor.txt",
+    "05-nano-discovery.txt",
+    "10-adapter-pnp-chain.txt",
+    "20-ping-10.132.85.1.txt",
+    "21-tcp22-10.132.85.1-attempt1.json",
+    "22-ping-10.132.86.1.txt",
+    "23-tcp22-10.132.86.1-attempt1.json",
+    "30-net-neighbor-post.txt",
+    "40-exit-codes.txt",
+    "manifest.json",
+    "scripts/run-probe.ps1",
+    "scripts/tcp22-banner.ps1",
+    "scripts/adapter-pnp-chain.ps1",
+    "scripts/ping-single.ps1"
+  ]
+}

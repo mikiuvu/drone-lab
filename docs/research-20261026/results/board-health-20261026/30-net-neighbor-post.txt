@@ -1,0 +1,7 @@
+
+ifIndex IPAddress   LinkLayerAddress      State InterfaceAlias
+------- ---------   ----------------      ----- --------------
+      6 10.132.86.1 48-DA-35-6F-84-55 Reachable 以太网 8
+     17 10.132.85.1 48-DA-35-6E-84-55 Reachable 以太网 7
+
+

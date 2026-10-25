@@ -1,0 +1,18 @@
+
+InterfaceIndex InterfaceAlias                     IPAddress       PrefixLength AddressState PrefixOrigin
+-------------- --------------                     ---------       ------------ ------------ ------------
+             1 Loopback Pseudo-Interface 1        127.0.0.1                  8    Preferred    WellKnown
+             5 WLAN                               192.168.1.170             24    Preferred         Dhcp
+             6 以太网 8                           10.132.86.100             24    Preferred         Dhcp
+             8 本地连接* 9                        169.254.117.132           16    Tentative    WellKnown
+            11 Tailscale                          100.125.225.44            32    Preferred       Manual
+            16 以太网 2                           169.254.8.137             16    Tentative    WellKnown
+            16 以太网 2                           192.168.1.2               24    Tentative       Manual
+            17 以太网 7                           10.132.85.100             24    Preferred         Dhcp
+            20 VMware Network Adapter VMnet1      192.168.88.1              24    Preferred       Manual
+            22 VMware Network Adapter VMnet8      192.168.119.1             24    Preferred       Manual
+            25 蓝牙网络连接                       169.254.179.171           16    Tentative    WellKnown
+            28 本地连接* 10                       169.254.61.16             16    Tentative    WellKnown
+            49 vEthernet (WSL (Hyper-V firewall)) 192.168.112.1             20    Preferred       Manual
+
+

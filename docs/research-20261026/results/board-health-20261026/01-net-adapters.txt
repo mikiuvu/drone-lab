@@ -1,0 +1,83 @@
+
+ifIndex              : 5
+Name                 : WLAN
+InterfaceDescription : Intel(R) Wi-Fi 6E AX211 160MHz
+Status               : Up
+LinkSpeed            : 2.4 Gbps
+MacAddress           : 44-A3-BB-59-30-0D
+MediaConnectionState : Connected
+PnpDeviceID          : PCI\VEN_8086&DEV_7A70&SUBSYS_00948086&REV_11\3&11583659&0&A3
+
+ifIndex              : 6
+Name                 : 以太网 8
+InterfaceDescription : Remote NDIS based Internet Sharing Device #5
+Status               : Up
+LinkSpeed            : 0 bps
+MacAddress           : F2-B0-77-4B-B0-D1
+MediaConnectionState : Connected
+PnpDeviceID          : USB\VID_359F&PID_2120&MI_00\6&1c632343&0&0000
+
+ifIndex              : 11
+Name                 : Tailscale
+InterfaceDescription : Tailscale Tunnel
+Status               : Up
+LinkSpeed            : 100 Gbps
+MacAddress           : 
+MediaConnectionState : Connected
+PnpDeviceID          : SWD\Wintun\{37217669-42DA-4657-A55B-0D995D328250}
+
+ifIndex              : 16
+Name                 : 以太网 2
+InterfaceDescription : Motorcomm YT6801 Gigabit Ethernet Adapter
+Status               : Disconnected
+LinkSpeed            : 0 bps
+MacAddress           : B0-25-AA-7A-DC-0F
+MediaConnectionState : Disconnected
+PnpDeviceID          : PCI\VEN_1F0A&DEV_6801&SUBSYS_13991D05&REV_01\4&139ea160&0&00E0
+
+ifIndex              : 17
+Name                 : 以太网 7
+InterfaceDescription : UsbNcm Host Device #2
+Status               : Up
+LinkSpeed            : 426.0 Mbps
+MacAddress           : AE-0C-4E-B9-44-48
+MediaConnectionState : Connected
+PnpDeviceID          : USB\VID_359F&PID_2120&MI_02\6&1c632343&0&0002
+
+ifIndex              : 20
+Name                 : VMware Network Adapter VMnet1
+InterfaceDescription : VMware Virtual Ethernet Adapter for VMnet1
+Status               : Up
+LinkSpeed            : 100 Mbps
+MacAddress           : 00-50-56-C0-00-01
+MediaConnectionState : Connected
+PnpDeviceID          : ROOT\VMWARE\0000
+
+ifIndex              : 22
+Name                 : VMware Network Adapter VMnet8
+InterfaceDescription : VMware Virtual Ethernet Adapter for VMnet8
+Status               : Up
+LinkSpeed            : 100 Mbps
+MacAddress           : 00-50-56-C0-00-08
+MediaConnectionState : Connected
+PnpDeviceID          : ROOT\VMWARE\0001
+
+ifIndex              : 25
+Name                 : 蓝牙网络连接
+InterfaceDescription : Bluetooth Device (Personal Area Network)
+Status               : Disconnected
+LinkSpeed            : 3 Mbps
+MacAddress           : 44-A3-BB-59-30-11
+MediaConnectionState : Disconnected
+PnpDeviceID          : BTH\MS_BTHPAN\6&922375d&0&2
+
+ifIndex              : 49
+Name                 : vEthernet (WSL (Hyper-V firewall))
+InterfaceDescription : Hyper-V Virtual Ethernet Adapter
+Status               : Up
+LinkSpeed            : 10 Gbps
+MacAddress           : 00-15-5D-64-79-0D
+MediaConnectionState : Connected
+PnpDeviceID          : 
+
+

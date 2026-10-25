@@ -1,0 +1,228 @@
+
+ifIndex IPAddress       LinkLayerAddress        State InterfaceAlias
+------- ---------       ----------------        ----- --------------
+      1 224.0.0.22                          Permanent Loopback Pseudo-Interface 1
+      1 224.0.0.251                         Permanent Loopback Pseudo-Interface 1
+      1 224.0.0.252                         Permanent Loopback Pseudo-Interface 1
+      1 224.32.32.118                       Permanent Loopback Pseudo-Interface 1
+      1 224.32.32.248                       Permanent Loopback Pseudo-Interface 1
+      1 224.32.32.32                        Permanent Loopback Pseudo-Interface 1
+      1 224.32.32.65                        Permanent Loopback Pseudo-Interface 1
+      1 239.192.152.143                     Permanent Loopback Pseudo-Interface 1
+      1 239.255.0.7                         Permanent Loopback Pseudo-Interface 1
+      1 239.255.255.250                     Permanent Loopback Pseudo-Interface 1
+      5 169.254.255.255 00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.1     DC-D8-7B-54-84-FA   Reachable WLAN
+      5 192.168.1.10    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.100   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.101   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.104   00-00-00-00-00-00  Incomplete WLAN
+      5 192.168.1.107   FE-DC-E5-63-61-F6       Stale WLAN
+      5 192.168.1.11    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.110   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.112   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.115   04-D3-B0-6C-3A-FE       Stale WLAN
+      5 192.168.1.116   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.117   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.119   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.12    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.124   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.131   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.132   F2-CF-E7-69-1C-DB       Stale WLAN
+      5 192.168.1.14    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.142   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.143   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.145   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.159   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.16    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.160   C0-35-32-36-0E-E5       Stale WLAN
+      5 192.168.1.168   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.17    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.172   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.18    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.185   A2-23-FB-8A-55-A8       Stale WLAN
+      5 192.168.1.187   F4-4E-B4-A9-F5-D7       Stale WLAN
+      5 192.168.1.189   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.196   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.198   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.199   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.2     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.200   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.21    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.22    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.223   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.23    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.231   2A-5B-2B-E6-DC-30       Stale WLAN
+      5 192.168.1.232   32-F3-DD-71-29-42       Stale WLAN
+      5 192.168.1.236   52-1B-EC-B1-82-2C       Stale WLAN
+      5 192.168.1.242   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.243   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.245   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.25    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.254   00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.255   FF-FF-FF-FF-FF-FF   Permanent WLAN
+      5 192.168.1.26    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.29    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.3     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.34    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.36    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.4     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.41    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.44    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.48    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.5     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.53    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.54    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.55    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.57    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.6     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.61    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.7     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.71    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.76    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.79    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.8     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.81    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.87    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.88    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.9     00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.97    00-00-00-00-00-00 Unreachable WLAN
+      5 192.168.1.98    00-00-00-00-00-00 Unreachable WLAN
+      5 224.0.0.22      01-00-5E-00-00-16   Permanent WLAN
+      5 224.0.0.251     01-00-5E-00-00-FB   Permanent WLAN
+      5 224.0.0.252     01-00-5E-00-00-FC   Permanent WLAN
+      5 239.192.152.143 01-00-5E-40-98-8F   Permanent WLAN
+      5 239.255.0.7     01-00-5E-7F-00-07   Permanent WLAN
+      5 239.255.255.250 01-00-5E-7F-FF-FA   Permanent WLAN
+      5 255.255.255.255 FF-FF-FF-FF-FF-FF   Permanent WLAN
+      6 10.132.86.1     48-DA-35-6F-84-55       Stale 以太网 8
+      6 10.132.86.255   FF-FF-FF-FF-FF-FF   Permanent 以太网 8
+      6 224.0.0.22      01-00-5E-00-00-16   Permanent 以太网 8
+      6 224.0.0.251     01-00-5E-00-00-FB   Permanent 以太网 8
+      6 224.0.0.252     01-00-5E-00-00-FC   Permanent 以太网 8
+      6 239.192.152.143 01-00-5E-40-98-8F   Permanent 以太网 8
+      6 239.255.0.7     01-00-5E-7F-00-07   Permanent 以太网 8
+      6 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 以太网 8
+      6 255.255.255.255 FF-FF-FF-FF-FF-FF   Permanent 以太网 8
+      8 224.0.0.22      01-00-5E-00-00-16   Permanent 本地连接* 9
+      8 224.0.0.251     01-00-5E-00-00-FB   Permanent 本地连接* 9
+      8 224.0.0.252     01-00-5E-00-00-FC   Permanent 本地连接* 9
+      8 224.32.32.118   01-00-5E-20-20-76   Permanent 本地连接* 9
+      8 224.32.32.248   01-00-5E-20-20-F8   Permanent 本地连接* 9
+      8 224.32.32.32    01-00-5E-20-20-20   Permanent 本地连接* 9
+      8 224.32.32.65    01-00-5E-20-20-41   Permanent 本地连接* 9
+      8 239.192.152.143 01-00-5E-40-98-8F   Permanent 本地连接* 9
+      8 239.255.0.7     01-00-5E-7F-00-07   Permanent 本地连接* 9
+      8 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 本地连接* 9
+     11 100.100.100.100                   Unreachable Tailscale
+     11 100.108.127.127                   Unreachable Tailscale
+     11 100.114.141.77                    Unreachable Tailscale
+     11 100.117.145.105                         Stale Tailscale
+     11 100.123.235.85                          Stale Tailscale
+     11 100.125.106.5                     Unreachable Tailscale
+     11 100.64.64.128                     Unreachable Tailscale
+     11 100.82.204.58                           Stale Tailscale
+     11 100.84.244.123                    Unreachable Tailscale
+     11 100.90.53.13                      Unreachable Tailscale
+     11 100.94.122.36                     Unreachable Tailscale
+     11 100.94.171.50                     Unreachable Tailscale
+     11 100.97.219.111                          Stale Tailscale
+     11 100.97.225.98                     Unreachable Tailscale
+     11 100.98.133.49                     Unreachable Tailscale
+     11 224.0.0.22                          Permanent Tailscale
+     11 224.0.0.251                         Permanent Tailscale
+     11 239.255.255.250                     Permanent Tailscale
+     16 224.0.0.22      01-00-5E-00-00-16   Permanent 以太网 2
+     16 224.0.0.251     01-00-5E-00-00-FB   Permanent 以太网 2
+     16 224.0.0.252     01-00-5E-00-00-FC   Permanent 以太网 2
+     16 224.32.32.118   01-00-5E-20-20-76   Permanent 以太网 2
+     16 224.32.32.248   01-00-5E-20-20-F8   Permanent 以太网 2
+     16 224.32.32.32    01-00-5E-20-20-20   Permanent 以太网 2
+     16 224.32.32.65    01-00-5E-20-20-41   Permanent 以太网 2
+     16 239.192.152.143 01-00-5E-40-98-8F   Permanent 以太网 2
+     16 239.255.0.7     01-00-5E-7F-00-07   Permanent 以太网 2
+     16 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 以太网 2
+     17 10.132.85.1     48-DA-35-6E-84-55       Stale 以太网 7
+     17 10.132.85.255   FF-FF-FF-FF-FF-FF   Permanent 以太网 7
+     17 224.0.0.22      01-00-5E-00-00-16   Permanent 以太网 7
+     17 224.0.0.251     01-00-5E-00-00-FB   Permanent 以太网 7
+     17 224.0.0.252     01-00-5E-00-00-FC   Permanent 以太网 7
+     17 239.192.152.143 01-00-5E-40-98-8F   Permanent 以太网 7
+     17 239.255.0.7     01-00-5E-7F-00-07   Permanent 以太网 7
+     17 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 以太网 7
+     17 255.255.255.255 FF-FF-FF-FF-FF-FF   Permanent 以太网 7
+     20 192.168.88.100  00-00-00-00-00-00 Unreachable VMware Network Adapter VMnet1
+     20 192.168.88.101  00-00-00-00-00-00 Unreachable VMware Network Adapter VMnet1
+     20 192.168.88.104  00-00-00-00-00-00 Unreachable VMware Network Adapter VMnet1
+     20 192.168.88.157  00-00-00-00-00-00 Unreachable VMware Network Adapter VMnet1
+     20 192.168.88.255  FF-FF-FF-FF-FF-FF   Permanent VMware Network Adapter VMnet1
+     20 224.0.0.22      01-00-5E-00-00-16   Permanent VMware Network Adapter VMnet1
+     20 224.0.0.251     01-00-5E-00-00-FB   Permanent VMware Network Adapter VMnet1
+     20 224.0.0.252     01-00-5E-00-00-FC   Permanent VMware Network Adapter VMnet1
+     20 224.32.32.118   01-00-5E-20-20-76   Permanent VMware Network Adapter VMnet1
+     20 224.32.32.248   01-00-5E-20-20-F8   Permanent VMware Network Adapter VMnet1
+     20 224.32.32.32    01-00-5E-20-20-20   Permanent VMware Network Adapter VMnet1
+     20 224.32.32.65    01-00-5E-20-20-41   Permanent VMware Network Adapter VMnet1
+     20 239.192.152.143 01-00-5E-40-98-8F   Permanent VMware Network Adapter VMnet1
+     20 239.255.0.7     01-00-5E-7F-00-07   Permanent VMware Network Adapter VMnet1
+     20 239.255.255.250 01-00-5E-7F-FF-FA   Permanent VMware Network Adapter VMnet1
+     22 192.168.119.255 FF-FF-FF-FF-FF-FF   Permanent VMware Network Adapter VMnet8
+     22 192.168.119.28  00-00-00-00-00-00 Unreachable VMware Network Adapter VMnet8
+     22 224.0.0.22      01-00-5E-00-00-16   Permanent VMware Network Adapter VMnet8
+     22 224.0.0.251     01-00-5E-00-00-FB   Permanent VMware Network Adapter VMnet8
+     22 224.0.0.252     01-00-5E-00-00-FC   Permanent VMware Network Adapter VMnet8
+     22 224.32.32.118   01-00-5E-20-20-76   Permanent VMware Network Adapter VMnet8
+     22 224.32.32.248   01-00-5E-20-20-F8   Permanent VMware Network Adapter VMnet8
+     22 224.32.32.32    01-00-5E-20-20-20   Permanent VMware Network Adapter VMnet8
+     22 224.32.32.65    01-00-5E-20-20-41   Permanent VMware Network Adapter VMnet8
+     22 239.192.152.143 01-00-5E-40-98-8F   Permanent VMware Network Adapter VMnet8
+     22 239.255.0.7     01-00-5E-7F-00-07   Permanent VMware Network Adapter VMnet8
+     22 239.255.255.250 01-00-5E-7F-FF-FA   Permanent VMware Network Adapter VMnet8
+     25 224.0.0.22      01-00-5E-00-00-16   Permanent 蓝牙网络连接
+     25 224.0.0.251     01-00-5E-00-00-FB   Permanent 蓝牙网络连接
+     25 224.0.0.252     01-00-5E-00-00-FC   Permanent 蓝牙网络连接
+     25 224.32.32.118   01-00-5E-20-20-76   Permanent 蓝牙网络连接
+     25 224.32.32.248   01-00-5E-20-20-F8   Permanent 蓝牙网络连接
+     25 224.32.32.32    01-00-5E-20-20-20   Permanent 蓝牙网络连接
+     25 224.32.32.65    01-00-5E-20-20-41   Permanent 蓝牙网络连接
+     25 239.192.152.143 01-00-5E-40-98-8F   Permanent 蓝牙网络连接
+     25 239.255.0.7     01-00-5E-7F-00-07   Permanent 蓝牙网络连接
+     25 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 蓝牙网络连接
+     28 224.0.0.22      01-00-5E-00-00-16   Permanent 本地连接* 10
+     28 224.0.0.251     01-00-5E-00-00-FB   Permanent 本地连接* 10
+     28 224.0.0.252     01-00-5E-00-00-FC   Permanent 本地连接* 10
+     28 224.32.32.118   01-00-5E-20-20-76   Permanent 本地连接* 10
+     28 224.32.32.248   01-00-5E-20-20-F8   Permanent 本地连接* 10
+     28 224.32.32.32    01-00-5E-20-20-20   Permanent 本地连接* 10
+     28 224.32.32.65    01-00-5E-20-20-41   Permanent 本地连接* 10
+     28 239.192.152.143 01-00-5E-40-98-8F   Permanent 本地连接* 10
+     28 239.255.0.7     01-00-5E-7F-00-07   Permanent 本地连接* 10
+     28 239.255.255.250 01-00-5E-7F-FF-FA   Permanent 本地连接* 10
+     49 192.168.119.28  00-15-5D-30-F8-01       Stale vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.1   00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.103 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.119 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.121 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.163 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.212 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.234 00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.29  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.54  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.55  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.86  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.9   00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.122.95  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.125.20  00-00-00-00-00-00 Unreachable vEthernet (WSL (Hyper-V firewall))
+     49 192.168.127.255 FF-FF-FF-FF-FF-FF   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.0.0.22      01-00-5E-00-00-16   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.0.0.251     01-00-5E-00-00-FB   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.0.0.252     01-00-5E-00-00-FC   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.32.32.118   01-00-5E-20-20-76   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.32.32.248   01-00-5E-20-20-F8   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.32.32.32    01-00-5E-20-20-20   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 224.32.32.65    01-00-5E-20-20-41   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 239.192.152.143 01-00-5E-40-98-8F   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 239.255.0.7     01-00-5E-7F-00-07   Permanent vEthernet (WSL (Hyper-V firewall))
+     49 239.255.255.250 01-00-5E-7F-FF-FA   Permanent vEthernet (WSL (Hyper-V firewall))
+
+

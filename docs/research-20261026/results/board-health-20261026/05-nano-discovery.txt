@@ -1,0 +1,4 @@
+transport=CDC NCM ifindex=17 alias=以太网 7 host=10.132.85.100/24 board=10.132.85.1
+  instance_id=USB\VID_359F&PID_2120&MI_02\6&1c632343&0&0002
+transport=RNDIS ifindex=6 alias=以太网 8 host=10.132.86.100/24 board=10.132.86.1
+  instance_id=USB\VID_359F&PID_2120&MI_00\6&1c632343&0&0000

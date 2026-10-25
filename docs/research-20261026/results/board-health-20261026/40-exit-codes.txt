@@ -1,0 +1,10 @@
+# 子进程真实退出码：每个脚本以独立 pwsh -NoProfile -File 进程运行，记录该进程退出码。
+# adapter-pnp-chain.ps1 的 -IfIndex 为 [int[]]；经子进程 -File 传 "-IfIndex 17,6" 会被转成整数 176，
+# 因此按接口逐个调用后按 ifIndex 升序合并。attempt1 为失败记录，ifIndex6/ifIndex17 为最终成功调用。
+label=10-adapter-pnp-chain attempt1 script=adapter-pnp-chain.ps1 args=[-IfIndex 17,6 -OutFile D:\Robomaster code\drone\work\board-health-20261026\10-adapter-pnp-chain.txt] exit=1
+label=10-adapter-pnp-chain-ifIndex6 script=adapter-pnp-chain.ps1 args=[-IfIndex 6 -OutFile D:\Robomaster code\drone\work\board-health-20261026\10-adapter-pnp-chain-ifIndex6.part.txt] exit=0
+label=10-adapter-pnp-chain-ifIndex17 script=adapter-pnp-chain.ps1 args=[-IfIndex 17 -OutFile D:\Robomaster code\drone\work\board-health-20261026\10-adapter-pnp-chain-ifIndex17.part.txt] exit=0
+label=20-ping-10.132.85.1 script=ping-single.ps1 args=[-Target 10.132.85.1 -OutFile D:\Robomaster code\drone\work\board-health-20261026\20-ping-10.132.85.1.txt] exit=0
+label=21-tcp22-10.132.85.1 script=tcp22-banner.ps1 args=[-Target 10.132.85.1 -Port 22 -TimeoutMs 5000 -OutFile D:\Robomaster code\drone\work\board-health-20261026\21-tcp22-10.132.85.1-attempt1.json] exit=0
+label=20-ping-10.132.86.1 script=ping-single.ps1 args=[-Target 10.132.86.1 -OutFile D:\Robomaster code\drone\work\board-health-20261026\22-ping-10.132.86.1.txt] exit=0
+label=21-tcp22-10.132.86.1 script=tcp22-banner.ps1 args=[-Target 10.132.86.1 -Port 22 -TimeoutMs 5000 -OutFile D:\Robomaster code\drone\work\board-health-20261026\23-tcp22-10.132.86.1-attempt1.json] exit=0
