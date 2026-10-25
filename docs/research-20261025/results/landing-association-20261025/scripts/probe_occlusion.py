@@ -83,14 +83,17 @@ def load_attitude(vehicle):
 
 
 def attitude_at(stamps, quaternions, stamp):
+    """Interpolated quaternion plus how the requested stamp mapped onto the log."""
+    if stamp < stamps[0]:
+        return quaternions[0], 0.0, "clamped_before_first_sample"
+    if stamp > stamps[-1]:
+        return quaternions[-1], 1.0, "clamped_after_last_sample"
     index = int(np.searchsorted(stamps, stamp))
-    if index <= 0:
-        return quaternions[0], 0.0
-    if index >= len(stamps):
-        return quaternions[-1], 1.0
+    if index == 0:
+        return quaternions[0], 0.0, "at_first_sample"
     span = stamps[index] - stamps[index - 1]
     fraction = 0.0 if span == 0 else (stamp - stamps[index - 1]) / span
-    return slerp(quaternions[index - 1], quaternions[index], fraction), fraction
+    return slerp(quaternions[index - 1], quaternions[index], fraction), fraction, "interpolated"
 
 
 def cylinder_span(origin, ray, center, axis):
@@ -137,13 +140,18 @@ def main():
         for peer in PEERS:
             pose = truth_at(truth[peer], row["frame_us"])
             center = np.array([pose["x_m"], pose["y_m"], pose["z_m"]])
-            quaternion, fraction = attitude_at(*attitudes[peer], row["frame_us"])
+            stamps, quaternions = attitudes[peer]
+            quaternion, fraction, mapping = attitude_at(stamps, quaternions, row["frame_us"])
             rotation = NED_TO_ENU @ quaternion_rotation(quaternion) @ FRD_FROM_FLU
             axis = rotation @ np.array([0.0, 0.0, 1.0])
             span = cylinder_span(origin, ray, center, axis)
             entry["peers"][str(peer)] = {
                 "center_m": center.tolist(),
                 "attitude_slerp_fraction": fraction,
+                "attitude_mapping": mapping,
+                "attitude_first_us": int(stamps[0]),
+                "attitude_last_us": int(stamps[-1]),
+                "attitude_age_us": int(row["frame_us"]) - int(stamps[-1]),
                 "axis_world": axis.tolist(),
                 "endpoint_to_center_m": float(np.linalg.norm(endpoint - center)),
                 "endpoint_to_center_xy_m": float(np.linalg.norm((endpoint - center)[:2])),
@@ -160,6 +168,10 @@ def main():
         "body_approximation": {"radius_m": BODY_RADIUS_M, "half_height_m": BODY_HALF_HEIGHT_M,
                                "note": "collision cylinder only; a miss does not rule out props or "
                                        "the visual mesh"},
+        "attitude_note": "Peer positions are truth at the exposure stamp. Peer attitudes come from each "
+                         "ULog, which for an already-landed and disarmed vehicle may end before the "
+                         "exposure stamp; check attitude_mapping per peer. A clamped last sample is a "
+                         "stationary-body approximation, so the cylinder result is approximate too.",
         "results": results,
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -171,11 +183,12 @@ def main():
         for peer in PEERS:
             info = entry["peers"][str(peer)]
             print("    peer%d center=(%.3f, %.3f, %.3f) dist3d=%.3f distxy=%.3f dz=%+.3f "
-                  "cylinder=%s span=%s inside=%s" % (
+                  "cylinder=%s span=%s inside=%s attitude=%s last_us=%d age_us=%d" % (
                       peer, *info["center_m"], info["endpoint_to_center_m"],
                       info["endpoint_to_center_xy_m"], info["endpoint_to_center_z_m"],
                       info["ray_enters_body_cylinder"], info["cylinder_depth_span_m"],
-                      info["measured_depth_inside_span"]))
+                      info["measured_depth_inside_span"], info["attitude_mapping"],
+                      info["attitude_last_us"], info["attitude_age_us"]))
     print("wrote", OUT)
 
 

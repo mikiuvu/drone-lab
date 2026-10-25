@@ -12,6 +12,7 @@
     "half_height_m": 0.016,
     "note": "collision cylinder only; a miss does not rule out props or the visual mesh"
   },
+  "attitude_note": "Peer positions are truth at the exposure stamp. Peer attitudes come from each ULog, which for an already-landed and disarmed vehicle may end before the exposure stamp; check attitude_mapping per peer. A clamped last sample is a stationary-body approximation, so the cylinder result is approximate too.",
   "results": [
     {
       "variant": 0,
@@ -33,6 +34,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -52,6 +57,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -71,6 +80,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -108,6 +121,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -127,6 +144,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -146,6 +167,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -183,6 +208,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -202,6 +231,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -221,6 +254,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -258,6 +295,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -277,6 +318,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -296,6 +341,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -333,6 +382,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -352,6 +405,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -371,6 +428,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -408,6 +469,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -427,6 +492,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -446,6 +515,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -483,6 +556,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -502,6 +579,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -521,6 +602,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,
@@ -555,6 +640,10 @@
             1.6169986211585283
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 105620000,
+          "attitude_age_us": 3677000,
           "axis_world": [
             3.0468835372882922e-06,
             0.0001358691732997282,
@@ -574,6 +663,10 @@
             1.6169947649250407
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 323000,
+          "attitude_last_us": 98738000,
+          "attitude_age_us": 10559000,
           "axis_world": [
             4.704986634186301e-05,
             1.5604689645612534e-05,
@@ -593,6 +686,10 @@
             1.616999676680783
           ],
           "attitude_slerp_fraction": 1.0,
+          "attitude_mapping": "clamped_after_last_sample",
+          "attitude_first_us": 306000,
+          "attitude_last_us": 91990000,
+          "attitude_age_us": 17307000,
           "axis_world": [
             1.4168236190652164e-05,
             4.465516900456397e-05,

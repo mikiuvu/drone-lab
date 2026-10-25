@@ -152,11 +152,12 @@ def truth_at(rows, stamp):
 
 
 def ulog_attitude_at(stamps, quaternions, stamp):
+    if stamp < stamps[0] or stamp > stamps[-1]:
+        raise RuntimeError("stamp %d is outside the ULog attitude coverage [%d, %d]"
+                           % (stamp, stamps[0], stamps[-1]))
     index = int(np.searchsorted(stamps, stamp))
-    if index <= 0:
+    if index == 0:
         return quaternions[0], 0.0
-    if index >= len(stamps):
-        return quaternions[-1], 1.0
     span = stamps[index] - stamps[index - 1]
     fraction = 0.0 if span == 0 else (stamp - stamps[index - 1]) / span
     return slerp(quaternions[index - 1], quaternions[index], fraction), fraction
@@ -320,6 +321,15 @@ def main():
         "gates": {"terrain_range_gate_m": {"value": range_gate, "source": range_source},
                   "terrain_plane_gate_m": {"value": plane_gate, "source": plane_source}},
         "ulog_attitude_cross_check": cross_check,
+        "ulog_attitude_coverage": {
+            "vehicle": 0,
+            "first_us": int(stamps[0]),
+            "last_us": int(stamps[-1]),
+            "fusion_stamp_us": fusion_us,
+            "fusion_stamp_covered": bool(stamps[0] <= fusion_us <= stamps[-1]),
+            "frame_stamp_covered": {str(sensor): bool(stamps[0] <= cache[sensor]["sim_time_us"] <= stamps[-1])
+                                    for sensor in sorted(cache)},
+        },
         "variants": {"0": "exposure_xyz_rollback_constant_attitude",
                      "1": "fusion_pose_no_rollback",
                      "2": "truth_position_ulog_attitude",
@@ -356,6 +366,7 @@ def main():
     print("logged update:", json.dumps(report["logged_update"], ensure_ascii=False))
     print("gates:", json.dumps(report["gates"], ensure_ascii=False))
     print("ulog cross-check:", json.dumps(cross_check, ensure_ascii=False))
+    print("ulog coverage:", json.dumps(report["ulog_attitude_coverage"], ensure_ascii=False))
     print("helper:", stderr.encode("ascii", "replace").decode("ascii"))
     for variant in (0, 1, 2, 3):
         print("variant=%d %s -> %s" % (variant, report["variants"][str(variant)],

@@ -75,6 +75,18 @@
     "truth_yaw_rad": 0.020843375593252656,
     "rotation_definition": "return (Eigen::AngleAxisd(y,Eigen::Vector3d::UnitZ())*Eigen::AngleAxisd(p,Eigen::Vector3d::UnitY())*Eigen::AngleAxisd(r,Eigen::Vector3d::UnitX())).toRotationMatrix();"
   },
+  "ulog_attitude_coverage": {
+    "vehicle": 0,
+    "first_us": 306000,
+    "last_us": 115605000,
+    "fusion_stamp_us": 109361000,
+    "fusion_stamp_covered": true,
+    "frame_stamp_covered": {
+      "0": true,
+      "1": true,
+      "2": true
+    }
+  },
   "variants": {
     "0": "exposure_xyz_rollback_constant_attitude",
     "1": "fusion_pose_no_rollback",
