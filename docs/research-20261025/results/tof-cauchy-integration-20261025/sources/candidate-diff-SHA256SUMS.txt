@@ -1,0 +1,9 @@
+682696ea76987ecaea01837f0dc6f3665c0db87884055849688a9d5afa2e9449  candidate-combined.diff  bytes=7066
+fefd2f15a618bbfb7daefab6f5e87f0e89087a315a7a0a7fc7dcb19e75c7b42b  estimator.cpp.diff  bytes=1358
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  git-diff.stderr.log  bytes=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  git-show.stderr.log  bytes=0
+d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da  HEAD-estimator.cpp  bytes=44216
+2f7658c4068c732832e2ce2647532cfc9ecc835185878a82532928164f0a222c  HEAD-test_companion.cpp  bytes=27545
+703bf78e6295b6b031ba1bec3adff82b4dbbeebeed6ccbf0b192a8106f0dd0aa  test_companion.cpp.diff  bytes=5708
+6ad540260be41cd0ef10f4c3cf83091aa1206e48bbf2ee33e64cb42658e4b81c  workingtree:simulation/companion/src/estimator.cpp  bytes=44562
+0464bf978f5f25edabc57071b1e52b24de7ddc922f4ffa54a23796379b43fca0  workingtree:simulation/tests/test_companion.cpp  bytes=30688

@@ -1,0 +1,51 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\tof-cauchy-integration-20261025\\sources\\candidate\\estimator.cpp" "b/D:\\Robomaster code\\drone\\work\\tof-cauchy-integration-20261025\\sources\\counter-cand-b5\\estimator.cpp"
+index 46fb90a..9b79bb7 100644
+--- "a/D:\\Robomaster code\\drone\\work\\tof-cauchy-integration-20261025\\sources\\candidate\\estimator.cpp"	
++++ "b/D:\\Robomaster code\\drone\\work\\tof-cauchy-integration-20261025\\sources\\counter-cand-b5\\estimator.cpp"	
+@@ -12,7 +12,12 @@
+ #include <Eigen/Eigenvalues>
+ #include <Eigen/Geometry>
+ 
+-namespace companion { namespace {
++namespace companion {
++long g_probe_linearize_calls=0;
++long g_probe_cell_visits=0;
++long g_probe_raycast_calls=0;
++double g_probe_last_step_norm=0.0;
++namespace {
+ // R=Rz(y)Ry(p)Rx(r) 将 FLU 向量转到 ENU；Rᵀ 把世界速度或相对位移转回机体。
+ Eigen::Matrix3d rotation(double r,double p,double y) {
+   return (Eigen::AngleAxisd(y,Eigen::Vector3d::UnitZ())*Eigen::AngleAxisd(p,Eigen::Vector3d::UnitY())*Eigen::AngleAxisd(r,Eigen::Vector3d::UnitX())).toRotationMatrix();
+@@ -154,7 +159,7 @@ bool Estimator::terrainObservation(const TofFrame& f,int cell,const Pose3& pose,
+   const Eigen::Vector3d off=r*m.translation_body_m;
+   const Eigen::Vector3d ray=r*body_ray, origin=Eigen::Vector3d(pose.x_m,pose.y_m,pose.z_m)+off;
+   // 2. 地图射线找最近面，先筛轴向深度差，再用面法向得到点到面残差。
+-  TerrainMap::Hit hit; if(!config_.terrain->raycast(origin,ray,d+config_.terrain_range_gate_m,hit)) return false;
++  ++g_probe_raycast_calls; TerrainMap::Hit hit; if(!config_.terrain->raycast(origin,ray,d+config_.terrain_range_gate_m,hit)) return false;
+   if(std::abs(d-hit.depth_m)>config_.terrain_range_gate_m) return false;
+   const Eigen::Vector3d endpoint=origin+d*ray; o.residual=hit.normal.dot(endpoint-hit.point);
+   // 3. 航向绕世界 Z 轴旋转，端点导数为 (-lever_y,lever_x,0)，与法向点乘得到 yaw 列。
+@@ -239,6 +244,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+   bool initial_support_taken=false;
+   const auto linearize=[&](Eigen::Vector3d& step) {
+     info.setZero(); Eigen::Vector3d gradient=Eigen::Vector3d::Zero();
++    ++g_probe_linearize_calls;
+     count=0;sum_squared=0; int independent_normals=0; Eigen::Vector3d first_normal=Eigen::Vector3d::Zero();
+     pass_support.fill(false);pass_support_count=0;
+     const auto current_rotation=rotation(working.roll_rad,working.pitch_rad,working.yaw_rad);
+@@ -253,6 +259,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+       Eigen::Matrix3d exposure_rotation=current_rotation;
+       if(rotated[cached.sensor_index])exposure_rotation*=*attitude_deltas[cached.sensor_index];
+       for(int cell=0;cell<64;++cell) {
++        ++g_probe_cell_visits;
+         LineObservation observation;
+         const bool observed=config_.terrain ? terrainObservation(cached,cell,exposure_pose,exposure_rotation,observation) : lineObservation(cached,cell,exposure_pose,exposure_rotation,observation);
+         if(!observed)continue;
+@@ -289,6 +296,7 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+       ++rank;step-=modes.col(axis)*(modes.col(axis).dot(gradient)/values(axis));
+     }
+     if(!rank){report.degenerate=true;report.reason="structure_unobservable";return false;}
++    g_probe_last_step_norm=step.norm();
+     if(config_.terrain && independent_normals<2){report.degenerate=true;report.gated=true;report.reason="terrain_normals_not_independent";return false;}
+     if(config_.terrain && !initial_support_taken){initial_support=pass_support;initial_support_count=pass_support_count;initial_support_taken=true;}
+     return true;

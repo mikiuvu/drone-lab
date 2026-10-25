@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/tof-cauchy-integration-20261025",
+  "file_count": 40,
+  "total_bytes_excluding_manifest": 250942,
+  "experiment": "候选 terrain 信息权重 1/(sigma^2+r^2) 直接合入生产估计器的集成与回归复核",
+  "candidate_change": "const double weight=config_.terrain?1.0/(std::pow(config_.tof_sigma_m,2)+observation.residual*observation.residual):huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);",
+  "decision": "直接 Cauchy 替换未采用；8 用例静态收益不覆盖 bounded recovery 语义，生产两文件保持 HEAD d0a2d6b",
+  "unchanged": [
+    "tof_sigma_m = 0.035 m",
+    "terrain_range_gate_m / terrain_plane_gate_m",
+    "信任域 terrain_max_translation_update_m 0.15 m / terrain_max_yaw_update_rad 0.10 rad",
+    "80% 支持保留门限",
+    "bounded recovery 流程与确认窗口",
+    "非地形（点到线）分支 Huber 权重",
+    "迭代预算 5 次",
+    "接口与状态维度",
+    "噪声配置"
+  ],
+  "build": "WSL Ubuntu-22.04；g++ -std=c++17 -O1 -I simulation/companion/include -I /usr/include/eigen3；官方 host build /home/devcontainers/drone-sim/build-companion（RelWithDebInfo、OpenCV ON、NPU OFF、TESTS ON）",
+  "inputs": {
+    "production_estimator_cpp": {
+      "path": "simulation/companion/src/estimator.cpp",
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da"
+    },
+    "candidate_estimator_cpp": {
+      "path": "work/tof-cauchy-integration-20261025/sources/candidate/estimator.cpp",
+      "sha256": "6ad540260be41cd0ef10f4c3cf83091aa1206e48bbf2ee33e64cb42658e4b81c"
+    },
+    "candidate_test_companion_cpp": {
+      "path": "simulation/tests/test_companion.cpp",
+      "sha256": "0464bf978f5f25edabc57071b1e52b24de7ddc922f4ffa54a23796379b43fca0",
+      "note": "保存的候选快照；HEAD 版本 2f7658c4068c732832e2ce2647532cfc9ecc835185878a82532928164f0a222c"
+    },
+    "terrain_index": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    }
+  },
+  "verification": {
+    "candidate_targets": "test_companion exit=0；test_tof_bounded_recovery exit=134（test_tof_bounded_recovery.cpp:34 断言失败）；drone_companion_runner 未构建",
+    "baseline_targets": "恢复 HEAD 内容后重建：test_companion exit=0；test_tof_bounded_recovery exit=0；drone_companion_runner 构建通过",
+    "independent_recompute": "fixture 稀疏两例重算 count == report.inliers 且残差 RMS 一致，check=pass",
+    "timing": "每个 binary 重复 5 次同输入，报告最小/中位/最大；宿主耗时含探针计数，仅用于相对比较",
+    "raw_bytes": "logs/ 下的构建与 target 运行日志、logs/trace-*-stderr.txt 为原始字节（含 WSL 警告字节）",
+    "work_raw": "逐次运行的原始 metrics（含输入转储）保留在 work/tof-cauchy-integration-20261025/probe/，SHA 见 sources/work-raw-sha256.txt"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "path": "budget-runs-all.csv",
+      "bytes": 35878,
+      "sha256": "3794ef0a203136d8cab6f9a40b646ceac8885905d20678387a7905af6e328117"
+    },
+    {
+      "path": "budget-summary.csv",
+      "bytes": 7590,
+      "sha256": "44a3763ee5039023940656c28a11a977f3b262ef7f68ca50dfa53d71fcd7e636"
+    },
+    {
+      "path": "corner-trace.txt",
+      "bytes": 2467,
+      "sha256": "a3e200e09cbb35e9310100b5f51e19960c4d488ec7a9e7647440879c7b162b27"
+    },
+    {
+      "path": "logs/build-baseline.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/build-baseline.stdout.log",
+      "bytes": 1031,
+      "sha256": "c8f58f6d4f990ce45816e0245f23302887a2255aad3c05820b8d8bda2766607c"
+    },
+    {
+      "path": "logs/build-candidate-targeted.log",
+      "bytes": 614,
+      "sha256": "674e3c75e68782cb3df32223825d80f96f74d5780ce5ef5ded82a1d883c2d709"
+    },
+    {
+      "path": "logs/target-baseline-exitcodes.txt",
+      "bytes": 122,
+      "sha256": "715cffb6b9edd0afdeb8c74e5f699a51e871777475a8b9e194179ec3a1c17947"
+    },
+    {
+      "path": "logs/target-baseline-test_companion.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/target-baseline-test_companion.stdout.log",
+      "bytes": 21,
+      "sha256": "f023ee27b9fd5eb5a27d87a21e1866652927482ca87f72ef5f50983a8e60321f"
+    },
+    {
+      "path": "logs/target-baseline-test_tof_bounded_recovery.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/target-baseline-test_tof_bounded_recovery.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/target-candidate-exitcodes.txt",
+      "bytes": 124,
+      "sha256": "a4427ef9c08ac366eb7d681da5c815faf8e2b5d46ee6e528fe2a6d08b79fbed9"
+    },
+    {
+      "path": "logs/target-candidate-test_companion.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/target-candidate-test_companion.stdout.log",
+      "bytes": 21,
+      "sha256": "f023ee27b9fd5eb5a27d87a21e1866652927482ca87f72ef5f50983a8e60321f"
+    },
+    {
+      "path": "logs/target-candidate-test_tof_bounded_recovery.stderr.log",
+      "bytes": 403,
+      "sha256": "4fb12afe2b5c633470604adfbef59b44b6e2c20d1fefde252419ffdeb70a4a16"
+    },
+    {
+      "path": "logs/target-candidate-test_tof_bounded_recovery.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/trace-base-stderr.txt",
+      "bytes": 10925,
+      "sha256": "53691c2aa9b8a153f1610cb8e4f9386c4d82dd44caf33e5fe9c4d27560551bf0"
+    },
+    {
+      "path": "logs/trace-candidate-stderr.txt",
+      "bytes": 14277,
+      "sha256": "18d0376bc333c396dabe8ef7683046c8944caba04d0a0187cea3b893d14612a4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8482,
+      "sha256": "ad52851ba0899db392dcf40be0997d1a1ccb40046ef6b6bc8a4845e5abb88829"
+    },
+    {
+      "path": "report-base.txt",
+      "bytes": 3090,
+      "sha256": "93fcb42797e67fa5afcf5a1f7659f5f4314b50698086a14b4ff3e80b3d1277b5"
+    },
+    {
+      "path": "report-candidate.txt",
+      "bytes": 3146,
+      "sha256": "6d56ce6114a9a71dc44da02b5aefb9c2d1f8c7b7949c6832bc48c1e5a5472d4b"
+    },
+    {
+      "path": "sources/base-estimator.cpp",
+      "bytes": 44216,
+      "sha256": "d11ae9c0fd36f5cbaeb5e1fa658ccdba3141854738f3f009765e8219d86e08da"
+    },
+    {
+      "path": "sources/budget_harness.cpp",
+      "bytes": 18642,
+      "sha256": "25160a28e1a2eae0963d3b5976f95496475c0daf6857367e5ffd40322b81f8dc"
+    },
+    {
+      "path": "sources/build-targets.ps1",
+      "bytes": 1275,
+      "sha256": "328982effe05a0b2028df6023c325ada4d70b118862e6b11b9f9f93d93348fba"
+    },
+    {
+      "path": "sources/candidate-diff-SHA256SUMS.txt",
+      "bytes": 958,
+      "sha256": "0fd348e26c7a58d4231ed1f097b6b685b71c8430b8a8106ac0585ad488b7bc20"
+    },
+    {
+      "path": "sources/candidate-estimator.cpp",
+      "bytes": 44562,
+      "sha256": "6ad540260be41cd0ef10f4c3cf83091aa1206e48bbf2ee33e64cb42658e4b81c"
+    },
+    {
+      "path": "sources/probe-instrumentation-b8.diff",
+      "bytes": 4607,
+      "sha256": "ed3700bfc27b04a8d4290192fdf3fc067a8589ef30dc8ed2e8fc87bab2f4f465"
+    },
+    {
+      "path": "sources/probe-instrumentation.diff",
+      "bytes": 3760,
+      "sha256": "c190b62754ae1abf919cdd7a04cb59939de6bf584c3833638bcfefa8ea7e6085"
+    },
+    {
+      "path": "sources/production-combined.diff",
+      "bytes": 7066,
+      "sha256": "682696ea76987ecaea01837f0dc6f3665c0db87884055849688a9d5afa2e9449"
+    },
+    {
+      "path": "sources/production-estimator.diff",
+      "bytes": 1358,
+      "sha256": "fefd2f15a618bbfb7daefab6f5e87f0e89087a315a7a0a7fc7dcb19e75c7b42b"
+    },
+    {
+      "path": "sources/production-test_companion.diff",
+      "bytes": 5708,
+      "sha256": "703bf78e6295b6b031ba1bec3adff82b4dbbeebeed6ccbf0b192a8106f0dd0aa"
+    },
+    {
+      "path": "sources/run-budget.ps1",
+      "bytes": 5268,
+      "sha256": "0600040bf9affd0bc7f8c3c2beb2809f0f028e9008fb9ea565cdd5fdeca63522"
+    },
+    {
+      "path": "sources/run-probe.ps1",
+      "bytes": 2389,
+      "sha256": "ebdc83c6275121af7e56f2886d57383c6763070091e122a0467283e8009ae8dc"
+    },
+    {
+      "path": "sources/run-targets.ps1",
+      "bytes": 1322,
+      "sha256": "70d5b0856954dba854b7742c863d7cbfd12dcbbefd12bded88253e57a46062be"
+    },
+    {
+      "path": "sources/run-trace.ps1",
+      "bytes": 1707,
+      "sha256": "95020ada26b254a3b9d19ae3c62d79984e6524e22f3a9dd052be5015796ec49c"
+    },
+    {
+      "path": "sources/summarize-budget.ps1",
+      "bytes": 3429,
+      "sha256": "5e7f184770bdd45d6d379c3a6ea315c508a68581775a300de8a8c8454849daff"
+    },
+    {
+      "path": "sources/trust_region_probe.cpp",
+      "bytes": 5138,
+      "sha256": "6e57b5d598628298581f9bbbb1c361c5af622d7f05d619c0a2b45903b6b87b39"
+    },
+    {
+      "path": "sources/work-raw-sha256.txt",
+      "bytes": 8484,
+      "sha256": "3f009214735ff058a7449fcf27400b7721be1222f4bbd8210dfe405fd0cc33ff"
+    },
+    {
+      "path": "sources/wsl-capture.ps1",
+      "bytes": 2321,
+      "sha256": "8f515dbe4ebf81556e0d8aadf47c3b4c50082fcba85b58aec9dc0c7b961e54b6"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+diff --git a/simulation/companion/src/estimator.cpp b/simulation/companion/src/estimator.cpp
+index 4cbf920..46fb90a 100644
+--- a/simulation/companion/src/estimator.cpp
++++ b/simulation/companion/src/estimator.cpp
+@@ -263,7 +263,9 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
+           else if(independent_normals<2 && first_normal.cross(observation.normal).norm()>0.20) independent_normals=2;
+         }
+         // 信息矩阵 I=ΣwJᵀJ、梯度 g=ΣwJᵀr；这里只优化 [x,y,yaw]，高度由独立观测提供。
+-        const double weight=huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);
++        // 地形匹配用重尾权重 1/(σ²+r²)：残差增大时权重按平方衰减，抑制未建模表面与近景前景返回
++        // 对位姿匹配的拉扯；σ 沿用 tof_sigma_m，不引入新参数。点到线匹配保持 Huber。
++        const double weight=config_.terrain?1.0/(std::pow(config_.tof_sigma_m,2)+observation.residual*observation.residual):huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);
+         info+=weight*observation.jacobian.transpose()*observation.jacobian;
+         gradient+=weight*observation.jacobian.transpose()*observation.residual;
+         sum_squared+=observation.residual*observation.residual;++count;

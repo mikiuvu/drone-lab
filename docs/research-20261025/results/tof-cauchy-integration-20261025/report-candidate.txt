@@ -1,0 +1,16 @@
+A-hist residual_cells<=sigma=16 (sigma,3sigma]=8 >3sigma=40 max_abs=0.160000000
+A-strict accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.017416687 rank=3 translation=0.145320489 yaw=-0.037466700 dx=-0.140426579 dy=0.037395460 support=24/24 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+B-1 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.017416687 rank=3 translation=0.145320489 yaw=-0.037466700 dx=-0.140426579 dy=0.037395460 support=24/24 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+B-2 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019006446 rank=3 translation=0.014094553 yaw=0.011988575 dx=-0.008926588 dy=-0.010907450 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+B-3 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019111303 rank=3 translation=0.008041288 yaw=0.007014478 dx=-0.004627629 dy=-0.006576272 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+B-final pose=(0.014160621,0.027189502) yaw=-0.027460274 xy_structural_valid=1
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C accepted=0 stale=0 gated=0 degenerate=1 inliers=0 rms=0.000000000 rank=0 translation=0.000000000 yaw=0.000000000 dx=0.000000000 dy=0.000000000 support=0/0 recovery_gate= reason=too_few_structural_returns
+C-final pose=(0.300000000,-0.300000000) yaw=0.000000000 xy_structural_valid=0
+D-1 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.017416687 rank=3 translation=0.145320489 yaw=-0.037466700 dx=-0.140426579 dy=0.037395460 support=24/24 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+D-2 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.040096173 rank=3 translation=0.071208155 yaw=0.014243115 dx=-0.069969982 dy=-0.013221308 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+D-3 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019293032 rank=3 translation=0.033557201 yaw=0.011745182 dx=0.032329876 dy=-0.008992491 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+D-4 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019287032 rank=3 translation=0.020341670 yaw=0.007876195 dx=0.018743571 dy=-0.007903294 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+D-5 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019264725 rank=3 translation=0.012287553 yaw=0.005117361 dx=0.010586725 dy=-0.006237405 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
+D-6 accepted=1 stale=0 gated=0 degenerate=0 inliers=64 rms=0.019182910 rank=3 translation=0.003636181 yaw=0.002714790 dx=-0.000438962 dy=-0.003609588 support=64/64 recovery_gate= reason=terrain_point_to_plane_rank_3_cumulative_3
