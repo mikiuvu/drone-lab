@@ -60,9 +60,24 @@
     }
   },
   "runner_binaries": [
-    {"config": "Release, 无 OpenCV/NPU", "path": "work/sah-production-20261025/build-companion/drone_companion_runner", "bytes": 1006288, "sha256": "c548e9ea4055a9fb7dd53cdd287914c3272f281fee8cb167fc66cac455b7f336"},
-    {"config": "主机 NPU（CVI NPU + OpenCV）", "path": "work/npu-vision-20261025/build-npu/drone_companion_runner", "bytes": 97367168, "sha256": "512b863760488e79dbe9990e3e7e71b5a8808e994580b49d260d24f9a498d2e6"},
-    {"config": "riscv64 musl 交叉（CVI NPU + OpenCV）", "path": "work/npu-vision-20261025/cross-npu-runner/drone_companion_runner", "bytes": 1129384, "sha256": "6a41d27262a3f481b65a5182298811a5308ee3f0f9e0e95a9dc088a710423c30"}
+    {
+      "config": "Release, 无 OpenCV/NPU",
+      "path": "work/sah-production-20261025/build-companion/drone_companion_runner",
+      "bytes": 1006288,
+      "sha256": "c548e9ea4055a9fb7dd53cdd287914c3272f281fee8cb167fc66cac455b7f336"
+    },
+    {
+      "config": "主机 NPU（CVI NPU + OpenCV）",
+      "path": "work/npu-vision-20261025/build-npu/drone_companion_runner",
+      "bytes": 97367168,
+      "sha256": "512b863760488e79dbe9990e3e7e71b5a8808e994580b49d260d24f9a498d2e6"
+    },
+    {
+      "config": "riscv64 musl 交叉（CVI NPU + OpenCV）",
+      "path": "work/npu-vision-20261025/cross-npu-runner/drone_companion_runner",
+      "bytes": 1129384,
+      "sha256": "6a41d27262a3f481b65a5182298811a5308ee3f0f9e0e95a9dc088a710423c30"
+    }
   ],
   "verification": {
     "runner_startup": {
@@ -89,7 +104,15 @@
     "replay": {
       "binary": "work/sah-production-20261025/build/board_localization_replay",
       "trajectory": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
-      "window": {"start_s": 7.0, "seconds": 10.0, "eval_start_s": 3.0, "tof_hz": 15.0, "seed": 2027, "vehicles": 1, "paced": 1},
+      "window": {
+        "start_s": 7.0,
+        "seconds": 10.0,
+        "eval_start_s": 3.0,
+        "tof_hz": 15.0,
+        "seed": 2027,
+        "vehicles": 1,
+        "paced": 1
+      },
       "frames": {
         "baseline_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
         "sah_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
@@ -105,8 +128,17 @@
         "samples": 1001,
         "xy_valid_fraction": 1.0
       },
-      "tof": {"frames": 453, "cells": 28992, "cells_valid": 7907, "fused_accepted": 271, "order_violations": 0},
-      "raw": ["host/baseline-result.json", "host/sah-result.json"]
+      "tof": {
+        "frames": 453,
+        "cells": 28992,
+        "cells_valid": 7907,
+        "fused_accepted": 271,
+        "order_violations": 0
+      },
+      "raw": [
+        "host/baseline-result.json",
+        "host/sah-result.json"
+      ]
     }
   },
   "tests": {
@@ -127,22 +159,71 @@
     "log_sha256": "da9845a7f1a1f57143819792f885d11f1bf95598f4ebef4215f4a304e27ecf7b"
   },
   "evidence_files": {
-    ".gitattributes": {"bytes": 67, "sha256": "1beb30b87394e658f1d202094d88ad5632db5c39d8082a4ac9f89eeab858a297"},
-    "findings.md": {"bytes": 4576, "sha256": "548fc5a8753d7ab35b02c4501a8d6fc2be11275ea6653791be1d2a2938a73061"},
-    "host/baseline-result.json": {"bytes": 3594, "sha256": "37c535869e5c7cf24b421565e2e5ac8fba86d2fc97db5c3afebb40ed4a0373e9"},
-    "host/cache-check.json": {"bytes": 650, "sha256": "2590fe8072fb45b72cdd9e1a3d31e0e4290cd045f173767194bb0d97505fffa5"},
-    "host/frames-sah.jsonl": {"bytes": 325222, "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"},
-    "host/runner-startup.jsonl": {"bytes": 227, "sha256": "7613ab1b27d9f78f4595fd372de89346416d1fd936125042c3994601bc550516"},
-    "host/sah-result.json": {"bytes": 3639, "sha256": "7eb0554096aec9e8773f937f13bac6eda40743f2b23f650dc91f4a40da5ad814"},
-    "host/verify-raw-index.json": {"bytes": 698, "sha256": "7bb0e5e4c0a8e8ab0f5118705ed618c6d939e792e8b278567f6b6ee628031af4"},
-    "host/verify-raw-index.stdout.log": {"bytes": 851, "sha256": "ced9de6e57a8e36c0fc20eae64722b965a094a224db04abac614739f6463985c"},
-    "index-manifest.json": {"bytes": 1667, "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34"},
-    "pytest-terrain-index.log": {"bytes": 2568, "sha256": "da9845a7f1a1f57143819792f885d11f1bf95598f4ebef4215f4a304e27ecf7b"}
+    ".gitattributes": {
+      "bytes": 67,
+      "sha256": "1beb30b87394e658f1d202094d88ad5632db5c39d8082a4ac9f89eeab858a297",
+      "git_blob": "d78b82f418c1562fb4e75f7fd93c803f40c5fe84"
+    },
+    "findings.md": {
+      "bytes": 4724,
+      "sha256": "d3f5aca397700e899d1b85e92850ff99387f9a5cf8d133f7c1e978eb97931f1d",
+      "git_blob": "2aaab3243d8bba2dfc39eeb4da773bdaabbff4d6"
+    },
+    "host/baseline-result.json": {
+      "bytes": 3594,
+      "sha256": "37c535869e5c7cf24b421565e2e5ac8fba86d2fc97db5c3afebb40ed4a0373e9",
+      "git_blob": "dff57494a8336323a88d3fe092e7b68857f9d95c"
+    },
+    "host/cache-check.json": {
+      "bytes": 650,
+      "sha256": "2590fe8072fb45b72cdd9e1a3d31e0e4290cd045f173767194bb0d97505fffa5",
+      "git_blob": "2f1856e9dffa32ed55288e4f6e48f4664389fb54"
+    },
+    "host/frames-sah.jsonl": {
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "git_blob": "93e163c35bbe069c59c6a4b0b85e42a1fc4d5430"
+    },
+    "host/runner-startup.jsonl": {
+      "bytes": 227,
+      "sha256": "7613ab1b27d9f78f4595fd372de89346416d1fd936125042c3994601bc550516",
+      "git_blob": "87add277f6b06009df2cdacd85634c5aa41bd2a8"
+    },
+    "host/sah-result.json": {
+      "bytes": 3639,
+      "sha256": "7eb0554096aec9e8773f937f13bac6eda40743f2b23f650dc91f4a40da5ad814",
+      "git_blob": "32e2bf0bf7a3e5711645f359b2ca0b53962d842d"
+    },
+    "host/verify-raw-index.json": {
+      "bytes": 698,
+      "sha256": "7bb0e5e4c0a8e8ab0f5118705ed618c6d939e792e8b278567f6b6ee628031af4",
+      "git_blob": "67646a00351a72fd8c5acaf3565cd138063a6a6d"
+    },
+    "host/verify-raw-index.stdout.log": {
+      "bytes": 851,
+      "sha256": "ced9de6e57a8e36c0fc20eae64722b965a094a224db04abac614739f6463985c",
+      "git_blob": "434cfae4183f8c64d52e2ce1f773af8ae8cde213"
+    },
+    "index-manifest.json": {
+      "bytes": 1667,
+      "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34",
+      "git_blob": "e6d47c2a9354af3acadea699cb858e0d122b4951"
+    },
+    "pytest-terrain-index.log": {
+      "bytes": 2568,
+      "sha256": "da9845a7f1a1f57143819792f885d11f1bf95598f4ebef4215f4a304e27ecf7b",
+      "git_blob": "e9b87b71f208a7335bd9e0958b307722cd1c9b41"
+    }
   },
   "notes": [
     "主机测量，不含板端吞吐或飞行复现。",
     "FNV-1a 64 只做一致性核对，不构成安全承诺；SHA-256 与工具依赖源码哈希由离线构建脚本负责。",
     "索引与 manifest 位于 gitignore 的地形模型目录，是运行依赖，不入库。",
     "index-manifest.json 是 simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json 的逐字节副本。"
-  ]
+  ],
+  "evidence_audit": {
+    "attributes": "docs/research-20261025/results/sah-production-20261025/.gitattributes 声明 * -text -eol，原始数据不做行尾转换",
+    "working_tree": "bytes 与 sha256 由工作区文件原始字节计算",
+    "git_blob": "git_blob 是 git ls-files -s 的暂存 blob，逐文件等于 git hash-object --no-filters"
+  }
 }
