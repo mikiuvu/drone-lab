@@ -19,9 +19,6 @@ Eigen::Matrix3d rotation(double r,double p,double y) {
 }
 // Huber 权重：2.5σ 内保持二次代价，外侧按 1/|残差| 降权，使离群深度不主导匹配。
 double huber(double e,double s) { const double a=std::abs(e)/s; return a<=2.5?1.0:2.5/a; }
-// 标准高斯 75% 分位 Φ⁻¹(0.75)=0.6744897501960817，把观测残差中位数换算成鲁棒尺度：
-// c=median(|r|)/Φ⁻¹(0.75)=1.4826022185·median(|r|)（高斯残差下的一致性换算）。
-constexpr double kGaussianQuantile75=0.6744897501960817;
 }
 
 /**
@@ -244,10 +241,6 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     info.setZero(); Eigen::Vector3d gradient=Eigen::Vector3d::Zero();
     count=0;sum_squared=0; int independent_normals=0; Eigen::Vector3d first_normal=Eigen::Vector3d::Zero();
     pass_support.fill(false);pass_support_count=0;
-    // 地形分支分两遍：先按既有门限收集观测（raycast 仍是每 cell 一次），再用观测残差的中位尺度
-    // 组装信息矩阵与梯度；点到线分支保持即时累计。
-    std::array<LineObservation,3*kTofCellCount> collected{};
-    int collected_count=0;
     const auto current_rotation=rotation(working.roll_rad,working.pitch_rad,working.yaw_rad);
     for(const auto& cached:tof_cache_) {
       if(cached.sensor_index<0 || !attitude_deltas[cached.sensor_index])continue;
@@ -265,35 +258,15 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
         if(!observed)continue;
         const int support_index=cached.sensor_index*kTofCellCount+cell;
         if(!pass_support[support_index]){pass_support[support_index]=true;++pass_support_count;}
-        sum_squared+=observation.residual*observation.residual;++count;
         if(config_.terrain) {
           if(first_normal.squaredNorm()<0.5) first_normal=observation.normal;
           else if(independent_normals<2 && first_normal.cross(observation.normal).norm()>0.20) independent_normals=2;
-          collected[collected_count++]=observation;
-          continue;
         }
         // 信息矩阵 I=ΣwJᵀJ、梯度 g=ΣwJᵀr；这里只优化 [x,y,yaw]，高度由独立观测提供。
         const double weight=huber(observation.residual,config_.tof_sigma_m)/std::pow(config_.tof_sigma_m,2);
         info+=weight*observation.jacobian.transpose()*observation.jacobian;
         gradient+=weight*observation.jacobian.transpose()*observation.residual;
-      }
-    }
-    if(config_.terrain) {
-      // 地形自适应鲁棒尺度 c=max(σ, median(|r|)/Φ⁻¹(0.75))，只用本轮已收集观测的残差；
-      // σ 仍是噪声底，c 只控制重尾衰减。
-      double adaptive_scale=config_.tof_sigma_m;
-      if(collected_count>0) {
-        std::array<double,3*kTofCellCount> sorted{};
-        for(int index=0;index<collected_count;++index)sorted[index]=std::abs(collected[index].residual);
-        std::sort(sorted.begin(),sorted.begin()+collected_count);
-        const double median_abs=collected_count%2?sorted[collected_count/2]:.5*(sorted[collected_count/2-1]+sorted[collected_count/2]);
-        adaptive_scale=std::max(config_.tof_sigma_m,median_abs/kGaussianQuantile75);
-      }
-      for(int index=0;index<collected_count;++index) {
-        const auto& observation=collected[index];
-        const double weight=1.0/(std::pow(config_.tof_sigma_m,2)*(1.0+std::pow(observation.residual/adaptive_scale,2)));
-        info+=weight*observation.jacobian.transpose()*observation.jacobian;
-        gradient+=weight*observation.jacobian.transpose()*observation.residual;
+        sum_squared+=observation.residual*observation.residual;++count;
       }
     }
     if(count<(config_.terrain?8:2)){
