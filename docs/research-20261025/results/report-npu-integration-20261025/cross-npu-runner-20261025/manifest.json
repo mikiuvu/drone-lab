@@ -1,0 +1,15 @@
+{
+  "task": "cross-npu-runner-20261025",
+  "date": "2026-10-25",
+  "scope": "cross build record for the RISC-V main program built with the NPU backend",
+  "origin_dir": "work/npu-vision-20261025/cross-npu-runner",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "files": [
+    {
+      "name": "cross-build-record.txt",
+      "origin_path": "work/npu-vision-20261025/cross-npu-runner/cross-build-record.txt",
+      "bytes": 3809,
+      "sha256": "88bd427abda60b61bc0ad46f886492634c4422b9d361053bd72c25f5e93f87d1"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-25",
+  "created_utc": "2026-10-25T03:57:30.351672+00:00",
+  "artifacts": [
+    {
+      "path": "scripts/build_research_20261023_report.py",
+      "bytes": 256605,
+      "sha256": "54d89215c91bb58efa06c2f43b71896ded4d6b755a8230f97e8467d82d574e22"
+    },
+    {
+      "path": "docs/research-20261023/report.md",
+      "bytes": 77526,
+      "sha256": "d68520b591f81f86f3c78ce16bcd4d25e8d17d3cd18d6a899413d1084293914d"
+    },
+    {
+      "path": "docs/research-20261023/report.pdf",
+      "bytes": 1232106,
+      "sha256": "db58e499dd896960f2a0c0288a1ea5b9a4bb538d727d6dc6aa75e803a0895894"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/research-20261025/results/board-health-20261025/board-health-summary.json",
+      "bytes": 2605,
+      "sha256": "2f068971ccabd9d2f878501eb60921a67f0b7e3502deb07c3c11aa6c18696132"
+    },
+    {
+      "path": "docs/research-20261025/results/board-health-20261025/05-tcp22-attempt1.json",
+      "bytes": 814,
+      "sha256": "4849c2e9a07ebf32a8de005f7db414fbeddd940b5d95d60a98219b46041e1ca2"
+    },
+    {
+      "path": "docs/research-20261025/results/board-health-20261025/06-tcp22-attempt2.json",
+      "bytes": 814,
+      "sha256": "8826f15efb075d370e39dcb8f8ffe7a487063833a464a6db7f9befd87ab8c1c9"
+    },
+    {
+      "path": "docs/research-20261025/results/board-health-20261025/manifest.json",
+      "bytes": 1046,
+      "sha256": "4072e0d53e07fc34ac3caddd40f0661928c9b48acff53dff4b54a94db5b213c8"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/LastTest.log",
+      "bytes": 2251,
+      "sha256": "7bcba451e52dce03cf77469be37e80848c306e1a7c330f270ba4a7590bf5da38"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/manifest.json",
+      "bytes": 589,
+      "sha256": "0615fe9412b39d573a1e1bf67acc658b51895a2de77e06cdfe571301c1e07a09"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-cpu-20261025/LastTest.log",
+      "bytes": 15199,
+      "sha256": "28c7e9b0d3875f406eb0ace0ad1d4db0e8b4c2e9560824b4b3be07246c95fe73"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-cpu-20261025/manifest.json",
+      "bytes": 729,
+      "sha256": "43849f59dfe9afb57fbb7080f67cb3f196e2a3ffee7ad9374629021eafe4db97"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-npu-20261025/LastTest.log",
+      "bytes": 18662,
+      "sha256": "f46a2207564d7faa767a6e71034ab803682c78a16cdebcd82004a6e008182d02"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-npu-20261025/manifest.json",
+      "bytes": 675,
+      "sha256": "8c19d214aeda224346c9f4500b0997f7e7f9f2a07ad4b7b57ef3f168d3fb5e62"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/cross-npu-runner-20261025/cross-build-record.txt",
+      "bytes": 3809,
+      "sha256": "88bd427abda60b61bc0ad46f886492634c4422b9d361053bd72c25f5e93f87d1"
+    },
+    {
+      "path": "docs/research-20261025/results/report-npu-integration-20261025/cross-npu-runner-20261025/manifest.json",
+      "bytes": 602,
+      "sha256": "f0eb7edc9f4d079f70a9c45a5bbf445007cecb4f5f19bb67605362d6e67ca1c5"
+    }
+  ],
+  "validation": {
+    "commands": [
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py check",
+        "exit_code": 0,
+        "log": "work/report-npu-integration-20261025/check.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py markdown",
+        "exit_code": 0,
+        "log": "work/report-npu-integration-20261025/markdown-final.log"
+      },
+      {
+        "command": "python -X utf8 scripts/build_research_20261023_report.py pdf",
+        "exit_code": 0,
+        "log": "work/report-npu-integration-20261025/pdf-final.log"
+      },
+      {
+        "command": "pdftoppm -r 110 -png docs/research-20261023/report.pdf work/report-npu-integration-20261025/render-final2/page",
+        "exit_code": 0,
+        "log": "work/report-npu-integration-20261025/render-final2.log"
+      },
+      {
+        "command": "git diff --check -- scripts/build_research_20261023_report.py",
+        "exit_code": 0
+      }
+    ],
+    "page_count": 25,
+    "rendered_pages": 25,
+    "key_pages": [1, 2, 9, 22, 23, 25],
+    "outside_media_box": [],
+    "original_table_rows_preserved": true,
+    "visual_review": "All 25 pages reviewed at 110 dpi; no clipping, overlapping text, missing Chinese glyphs, empty tables or orphaned table captions. Page 1 summary, page 2 hardware scope, page 9 section 6.1, pages 22 and 23 source list and page 25 test status and sources re-checked after the last wording change.",
+    "contact_sheet": "work/report-npu-integration-20261025/contact-sheet-final.png",
+    "key_page_pngs": [
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-01.png",
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-02.png",
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-09.png",
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-22.png",
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-23.png",
+      "D:\\Robomaster code\\drone\\work\\report-npu-integration-20261025\\render-final2\\page-25.png"
+    ]
+  }
+}

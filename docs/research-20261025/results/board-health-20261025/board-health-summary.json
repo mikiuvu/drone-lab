@@ -1,0 +1,95 @@
+{
+  "task": "board-health-20261025",
+  "scope": "read-only board health recheck",
+  "host": {
+    "timezone": "China Standard Time (UTC+08:00)",
+    "started_utc": "2026-10-25T02:14:18.330Z",
+    "interface_index": 17,
+    "interface_alias": "以太网 7",
+    "interface_description": "UsbNcm Host Device #2",
+    "interface_status": "Up",
+    "interface_link_speed_driver_reported": "426.0 Mbps",
+    "interface_mac": "AE-0C-4E-B9-44-48",
+    "host_address": "10.132.85.100/24"
+  },
+  "target": {
+    "address": "10.132.85.1",
+    "neighbor_mac": "48-DA-35-6E-84-55",
+    "neighbor_state_before": "Stale",
+    "neighbor_state_after": "Reachable"
+  },
+  "icmp": {
+    "utc": "2026-10-25T02:14:54.833Z",
+    "sent": 4,
+    "received": 4,
+    "loss_percent": 0,
+    "rtt_ms": {
+      "min": 0,
+      "max": 0,
+      "avg": 0
+    },
+    "ttl": 64,
+    "evidence": "04-ping-10.132.85.1.txt"
+  },
+  "tcp22_banner_attempts": [
+    {
+      "index": 1,
+      "started_utc": "2026-10-25T02:14:58.002Z",
+      "finished_utc": "2026-10-25T02:14:58.098Z",
+      "connect": "ok",
+      "read": "eof",
+      "bytes": 0,
+      "banner": null,
+      "error": null,
+      "elapsed_ms": 96,
+      "evidence": "05-tcp22-attempt1.json"
+    },
+    {
+      "index": 2,
+      "started_utc": "2026-10-25T02:15:23.083Z",
+      "finished_utc": "2026-10-25T02:15:23.135Z",
+      "connect": "ok",
+      "read": "eof",
+      "bytes": 0,
+      "banner": null,
+      "error": null,
+      "elapsed_ms": 51,
+      "evidence": "06-tcp22-attempt2.json"
+    }
+  ],
+  "attempt_limits": {
+    "count": 2,
+    "connect_timeout_ms": 3000,
+    "read_timeout_ms": 3000,
+    "requested_idle_sleep_s": 15,
+    "observed_idle_sleep_s": 15.02,
+    "observed_start_gap_s": 25.081,
+    "attempt1_finish_to_attempt2_start_s": 24.985
+  },
+  "ssh_banner_received": false,
+  "ssh_authenticated": false,
+  "device_state_collected": false,
+  "remote_results_retrieved": false,
+  "connection_recovered": false,
+  "board_verdict": "unavailable for board testing; TCP 22 accepts the connection then closes without sending an SSH banner",
+  "root_cause_known": false,
+  "actions_not_taken": [
+    "no port scan",
+    "no board mutation",
+    "no reboot, reset, or USB power cycle",
+    "no service, process, or configuration change",
+    "no flashing",
+    "no new board-side load"
+  ],
+  "evidence_files": [
+    "00-host-time.txt",
+    "01-net-adapters.txt",
+    "02-net-ipv4.txt",
+    "03-net-neighbor.txt",
+    "04-ping-10.132.85.1.txt",
+    "05-tcp22-attempt1.json",
+    "06-tcp22-attempt2.json",
+    "07-net-neighbor-post.txt",
+    "tcp22-banner.ps1"
+  ]
+}

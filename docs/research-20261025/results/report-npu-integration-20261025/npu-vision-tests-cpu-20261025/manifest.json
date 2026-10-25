@@ -1,0 +1,16 @@
+{
+  "task": "npu-vision-tests-cpu-20261025",
+  "date": "2026-10-25",
+  "scope": "CTest log of the host-side companion suite built without the NPU target",
+  "origin_dir": "work/npu-vision-20261025/build-cpu",
+  "origin_note": "complete 23 / 23 CPU configuration run of 2026-10-25 11:00-11:02 CST; the origin build directory has since been rebuilt",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "files": [
+    {
+      "name": "LastTest.log",
+      "origin_path": "work/npu-vision-20261025/build-cpu/Testing/Temporary/LastTest.log",
+      "bytes": 15199,
+      "sha256": "28c7e9b0d3875f406eb0ace0ad1d4db0e8b4c2e9560824b4b3be07246c95fe73"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+Start testing: Oct 25 10:21 CST
+----------------------------------------------------------
+1/3 Testing: npu_armor_decode
+1/3 Test: npu_armor_decode
+Command: "/mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host/test_npu_armor_decode"
+Directory: /mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host
+"npu_armor_decode" start time: Oct 25 10:21 CST
+Output:
+----------------------------------------------------------
+npu armor decode: OK
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"npu_armor_decode" end time: Oct 25 10:21 CST
+"npu_armor_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: npu_runtime
+2/3 Test: npu_runtime
+Command: "/mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host/test_npu_runtime" "/mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host/npu_runtime_mock_trace.log"
+Directory: /mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host
+"npu_runtime" start time: Oct 25 10:21 CST
+Output:
+----------------------------------------------------------
+npu runtime: OK
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"npu_runtime" end time: Oct 25 10:21 CST
+"npu_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: npu_armor_detector
+3/3 Test: npu_armor_detector
+Command: "/mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host/test_npu_armor_detector" "/mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host/npu_detector_mock_trace.log"
+Directory: /mnt/d/Robomaster code/drone/work/npu-detector-20261025/build-host
+"npu_armor_detector" start time: Oct 25 10:21 CST
+Output:
+----------------------------------------------------------
+npu armor detector: OK (3 dtypes, 921600 inputs/frame, lifecycle, validation, tensor-file)
+<end of output>
+Test time =   0.52 sec
+----------------------------------------------------------
+Test Passed.
+"npu_armor_detector" end time: Oct 25 10:21 CST
+"npu_armor_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 25 10:21 CST

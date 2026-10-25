@@ -5,9 +5,9 @@
 
 ## 1 摘要与结论
 
-截至 2026-10-25，当前开发板未连接相机与 ToF；板端性能由固定图像和仿真量测回放测得，CPU 与耗时为真板实测，定位误差来自仿真输入。本报告汇总 216 条定位运行记录（landing 108 条、transit 108 条）、10/23 板端负载的 6 组完成校验测量与 1 组未完成配置。定位结论的重复单位是独立随机种子（2027, 4099, 6151），同一条件下的连续帧不作为独立重复。固定 ToF+IMU+高度辅助模式、完整共享通信、transit 窗口时，水平 RMSE 中位数按理想静态、仅测距噪声、仅未知占位、噪声与占位、恶劣测距依次为 0.037、0.056、0.066、0.103、0.272 m，对应总有效率中位数 100.0%、100.0%、99.9%、99.8%、99.6%；其中噪声与占位叠加的大误差仍标为有效比例中位数 15.0%。同一批输入下 ToF+光流+IMU+高度辅助模式的水平 RMSE 中位数依次为 0.016、0.022、0.030、0.033、0.047 m，总有效率中位数均为 100.0%。
+截至 2026-10-25，当前开发板未连接相机与 ToF；板端性能由固定图像和仿真量测回放测得，CPU 与耗时为真板实测，定位误差来自仿真输入。同日板端只读复核显示板端网络可达，但 SSH 端口在连接建立后未发送 banner 即关闭，未完成认证，当前无法登录并复测，原因未知。本报告汇总 216 条定位运行记录（landing 108 条、transit 108 条）、10/23 板端负载的 6 组完成校验测量与 1 组未完成配置。定位结论的重复单位是独立随机种子（2027, 4099, 6151），同一条件下的连续帧不作为独立重复。固定 ToF+IMU+高度辅助模式、完整共享通信、transit 窗口时，水平 RMSE 中位数按理想静态、仅测距噪声、仅未知占位、噪声与占位、恶劣测距依次为 0.037、0.056、0.066、0.103、0.272 m，对应总有效率中位数 100.0%、100.0%、99.9%、99.8%、99.6%；其中噪声与占位叠加的大误差仍标为有效比例中位数 15.0%。同一批输入下 ToF+光流+IMU+高度辅助模式的水平 RMSE 中位数依次为 0.016、0.022、0.030、0.033、0.047 m，总有效率中位数均为 100.0%。
 
-2026-10-23 板端负载参考配置 sustained15 完成 180 s 运行：实测视觉频率 15.00 Hz、导航频率 50.00 Hz，平均进程 CPU 60.1%、整机 CPU 67.1%，单轮 P99 15.0 ms、最长 20.2 ms，跳过槽位 2 次（约 0.011%），10 ms 截止期违例 2581 次（180 s 内累计）。2026-10-24 的 NPU 视觉与完整地图定位板端离线回放已验证可行（见第 9 节）。NPU raw uint8 输入保持 BF16 权重，6 帧输出与 BF16 输入逐位相同；solo 200/10 端到端 7.9007 → 7.9769 Hz、进程 CPU 11.8420% → 7.2556%。SAH 索引与 NPU 并发时，定位平均 99.9994 Hz、定位进程 CPU 12.2214%，整机 busy 31.5306%，NPU 端到端 7.6858 FPS；平均吞吐达到 100 Hz 量级，但 tick 计算 P99 20.445 ms、52 个计算超预算、70 次调度迟到，10 ms 硬实时仍未满足。该回放的 3.69 cm 水平 RMSE 来自仿真真值轨迹、合成 IMU 与 SIM_HEIGHT_ASSIST 高度辅助，不能作为实机传感器精度；真实相机/ISP、PnP 与飞控闭环尚未接入验证。精度结论必须与发散样本同时引用：本批 transit 窗口 108 条运行中有 12 条水平 RMSE 超过 1.0 m（两个窗口合计 18 条），最差一条为恶劣测距、ToF+IMU+高度辅助、完全关闭、种子 2027，RMSE 6.395 m、单点最大误差 25.043 m、总有效率 76.3%；中位数不能代表这些样本。
+2026-10-23 板端负载参考配置 sustained15 完成 180 s 运行：实测视觉频率 15.00 Hz、导航频率 50.00 Hz，平均进程 CPU 60.1%、整机 CPU 67.1%，单轮 P99 15.0 ms、最长 20.2 ms，跳过槽位 2 次（约 0.011%），10 ms 截止期违例 2581 次（180 s 内累计）。2026-10-24 的 NPU 视觉与完整地图定位板端离线回放已验证可行（见第 9 节）。NPU raw uint8 输入保持 BF16 权重，6 帧输出与 BF16 输入逐位相同；solo 200/10 端到端 7.9007 → 7.9769 Hz、进程 CPU 11.8420% → 7.2556%。SAH 索引与 NPU 并发时，定位平均 99.9994 Hz、定位进程 CPU 12.2214%，整机 busy 31.5306%，NPU 端到端 7.6858 FPS；平均吞吐达到 100 Hz 量级，但 tick 计算 P99 20.445 ms、52 个计算超预算、70 次调度迟到，10 ms 硬实时仍未满足。该回放的 3.69 cm 水平 RMSE 来自仿真真值轨迹、合成 IMU 与 SIM_HEIGHT_ASSIST 高度辅助，不能作为实机传感器精度；真实相机/ISP 与飞控闭环尚未接入验证，PnP 的主机侧合成链见 6.1。精度结论必须与发散样本同时引用：本批 transit 窗口 108 条运行中有 12 条水平 RMSE 超过 1.0 m（两个窗口合计 18 条），最差一条为恶劣测距、ToF+IMU+高度辅助、完全关闭、种子 2027，RMSE 6.395 m、单点最大误差 25.043 m、总有效率 76.3%；中位数不能代表这些样本。
 
 ToF+IMU+高度辅助：相对完整共享，完全关闭的逐种子配对 RMSE 差值中位数为 0.893 m，四分位区间 0.008 到 1.057 m，13 / 18 组误差增大，其中 13 组绝对变化超过 0.5 m。ToF+IMU+高度辅助：相对完整共享，间歇中断的逐种子配对 RMSE 差值中位数为 0.001 m，四分位区间 -0.002 到 0.185 m，10 / 18 组误差增大，其中 4 组绝对变化超过 0.5 m。ToF+光流+IMU+高度辅助：相对完整共享，完全关闭的逐种子配对 RMSE 差值中位数为 -0.009 m，四分位区间 -0.013 到 -0.001 m，1 / 18 组误差增大，其中 0 组绝对变化超过 0.5 m。ToF+光流+IMU+高度辅助：相对完整共享，间歇中断的逐种子配对 RMSE 差值中位数为 -0.004 m，四分位区间 -0.007 到 0.000 m，2 / 18 组误差增大，其中 0 组绝对变化超过 0.5 m。配对差值只覆盖本批场景与种子，不构成协同融合普遍提升或普遍退化的结论。最长单次调用依次为：OpenCV 检测与 PnP（sustained15，最长 80.860 ms）、灯条像素检测（camera30，最长 66.595 ms）、绿灯检测与平面求交（allbranches15，最长 40.929 ms），调度决策按该排序给出。
 
@@ -22,7 +22,7 @@ ToF+IMU+高度辅助：相对完整共享，完全关闭的逐种子配对 RMSE 
 
 ### 2.2 回放与闭环的差别
 
-当前开发板未连接相机与 ToF（硬件配置记录：2026-10-25）；板端性能测量使用固定图像和仿真量测回放。实验输入是历史仿真运行记录的轨迹与按模型生成的测量，估计器在固定时间步上回放。回放不等同真实传感器采集与飞控闭环：相机曝光与取帧、ToF 硬件时序、传感器总线、MAVLink 传输、飞控执行与碰撞物理都不在数据链路内。因此本报告给出的是算法层在给定输入条件下的误差、有效率与负载，不是飞行试验的落点或命中结论。
+当前开发板未连接相机与 ToF（硬件配置记录：2026-10-25）；板端性能测量使用固定图像和仿真量测回放。2026-10-25 的只读复核显示板端网络可达，但 SSH 端口在连接建立后未发送 banner 即关闭，未完成认证，当前无法登录并复测，原因未知（原始记录见第 14.2 节清单）。实验输入是历史仿真运行记录的轨迹与按模型生成的测量，估计器在固定时间步上回放。回放不等同真实传感器采集与飞控闭环：相机曝光与取帧、ToF 硬件时序、传感器总线、MAVLink 传输、飞控执行与碰撞物理都不在数据链路内。因此本报告给出的是算法层在给定输入条件下的误差、有效率与负载，不是飞行试验的落点或命中结论。
 
 
 ### 2.3 传感器与占位的假设性质
@@ -231,9 +231,9 @@ rmuc2027_15 在 9.5 s 后结束，退出状态 -1，内核记录显示 Out of me
 
 ## 6 板端 NPU 视觉推理（2026-10-24）
 
-本节为 2026-10-24 的独立测量：装甲 2D 检测模型已在板端 TPU 的独立 runner 中运行。主任务 VisionWorker 仍走 CPU 检测路径，NPU 尚未集成到该主路径。结论：BF16 模型 200 帧端到端实测 6.57 Hz、进程 CPU 25.67%（不含 PnP、相机与定位），所测 480×640 配置未达到 15 Hz；预处理耗时由首轮的 258.69 ms 降到 36.72 ms，推理 113.46 ms 是主要瓶颈。
+本节为 2026-10-24 的独立测量。该次测量中装甲 2D 检测模型在板端 TPU 的独立 runner 中运行，主任务 VisionWorker 走 CPU 检测路径；当前软件状态与集成范围见 6.1。结论：BF16 模型 200 帧端到端实测 6.57 Hz、进程 CPU 25.67%（不含 PnP、相机与定位），所测 480×640 配置未达到 15 Hz；预处理耗时由首轮的 258.69 ms 降到 36.72 ms，推理 113.46 ms 是主要瓶颈。
 
-本节只覆盖 2D 检测链：预处理（letterbox 与输入张量转换）、TPU 推理与解码，输入为 640×480 离线帧回放。PnP 未运行：训练用物理点与相机标定同既有模型的对应关系尚未核验，未接入；因此不给出 PnP 帧率，也不声称自瞄全链已替换。多任务并发未实测。
+本节只覆盖 2D 检测链：预处理（letterbox 与输入张量转换）、TPU 推理与解码，输入为 640×480 离线帧回放。该次测量未运行 PnP：训练用物理点与相机标定同既有模型的对应关系当时未核验，未接入；因此不给出 PnP 帧率，也不声称自瞄全链已替换。多任务并发未实测。
 
 **表 12 NPU 视觉推理板端阶段耗时**
 
@@ -267,6 +267,17 @@ rmuc2027_15 在 9.5 s 后结束，退出状态 -1，内核记录显示 Out of me
 | 计时帧：armor_frame_rgb.bin | 921600 | 62c47fe710194f83 |
 
 限制：本次为离线固定帧回放，不是相机实时采集；只验证 2D 检测存在性与阶段耗时，未做端到端检测精度认证，也未覆盖 PnP、弹道与火控；模型与计时帧位于 build/npu-handoff/tpumlir/（体积较大，未入库），其字节数与本地 SHA-256 见上表；runner 的实测哈希取自板端 provenance 的远端校验值，本地副本在测量后被改动，不用其哈希。三个实测目录各含 provenance.json，逐项记录远端与本地 SHA-256 比对，全部 match。逐帧分组比对指标与量化失败数据已随原始 JSON 入库。
+
+
+### 6.1 当前软件状态与集成范围（2026-10-25）
+
+主机侧接口：NPU 运行时以 RAII 库 RuntimeModel 管理，一次加载常驻单个模型实例；逐帧装甲板检测接口 NpuArmorDetector 在按真实 SDK ABI 实现的 fake 运行时下运行，输入为原始 RGB8 图像，模型输入张量支持 U8、BF16 与 FP32 三种类型，三者均直写输入张量；每帧 921600 个模型输入元素逐元素校验。四角 PnP 入口使用显式几何与畸变处理。
+
+主任务 VisionWorker 提供可选的 cvi_npu 后端，启用后按以下链路运行：常驻模型一次加载，原始 RGB8 帧直接写入输入张量，解码给出显式四角，用显式相机标定求解 PnP，再经配置的相机到机体外参 R/t 换算，并按曝光位姿转到世界系，输出世界系位置与协方差。普通装甲板目标在每个 tick 按当前位姿转到水平航向 FLU 坐标系，地标保留体坐标测量。颜色按类别显式给出，anchor 类使用唯一门限，取最新帧并校验曝光时效，链路分阶段记录耗时。不启用该后端时，CPU 检测路径与既有行为一致。
+
+测试覆盖：NPU 配置的完整 companion 测试 27 / 27 通过（记录见 docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-npu-20261025/LastTest.log，2026-10-25 11:39 至 11:41 CST），CPU 配置 23 / 23 通过（记录见 docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-cpu-20261025/LastTest.log，2026-10-25 11:00 至 11:02 CST），CPU 配置的套件包含四角 PnP 用例，37 组检测数值与原有实现一致；独立 research 检测库配置的主机侧 CTest 3 / 3 通过（记录见 docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/LastTest.log）。三套 CTest 分属不同配置，用例数按配置分别统计，不合并计数。
+
+完整主程序已通过 RISC-V 交叉编译：产物 1106872 B，SHA-256 79a66aa9086244e64a93ffcedce4311deace73a22c36439a0e7112be415d699b，为 ELF64 RISC-V double-float ABI 动态链接可执行文件，解释器 /lib/ld-musl-riscv64xthead.so.1，构建记录见 docs/research-20261025/results/report-npu-integration-20261025/cross-npu-runner-20261025/cross-build-record.txt。板端实时运行尚无测量，新版链路不给出性能数字。训练用物理点与真实相机标定的对应关系仍需实物核验；当前开发板未连接相机与 ToF，板端 SSH 无法登录，主机测试与交叉编译结果不代表板端实时性能或实机精度。
 
 
 ## 7 板端定位回放的输入可靠性与 A/B（2026-10-24）
@@ -361,7 +372,7 @@ rmuc2027_15 在 9.5 s 后结束，退出状态 -1，内核记录显示 Out of me
 | 计时帧：armor_frame_rgb.bin | 921600 | 62c47fe710194f83 |
 | 上游 ONNX：Infantry-v8n-fp16-20260726-D1.8w-B16.onnx | 6429469 | 8b735d0e68faf330 |
 
-限制：仍是离线固定帧回放，不是相机实时采集；PnP 未接入，训练用物理点与相机标定的对应关系尚未核验；第 8 节批次的定位回放与 NPU 检测两路分别实测，未做并发实验；后续并发见第 9 节，也不把两路的单独平均相加当作整机并发负载；进程 CPU 与既有检测链的读数不可直接比较，因为帧率、算法与工作内容不同，不构成等精度加速结论。
+限制：仍是离线固定帧回放，不是相机实时采集；该次测量未接入 PnP，训练用物理点与相机标定的对应关系当时未核验；第 8 节批次的定位回放与 NPU 检测两路分别实测，未做并发实验；后续并发见第 9 节，也不把两路的单独平均相加当作整机并发负载；进程 CPU 与既有检测链的读数不可直接比较，因为帧率、算法与工作内容不同，不构成等精度加速结论。
 
 
 ## 9 板端 NPU uint8 输入与 SAH 索引最新实测（2026-10-24）
@@ -413,7 +424,7 @@ rmuc2027_15 在 9.5 s 后结束，退出状态 -1，内核记录显示 Out of me
 | 定位二进制 | 416848 | d51d6133b498d66e |
 | 地图 | 40461668 | fe0c3b9dc13444fe |
 
-限制：离线固定帧回放，不是相机实时采集；PnP 与位姿解算、飞控与闭环控制、长时温漂与多组重复统计、INT8 权重量化都尚未验证；所测 480×640 配置仍未达到 15 Hz，候选不修改定位算法与 10 ms 预算。
+限制：离线固定帧回放，不是相机实时采集；该次板端回放未覆盖 PnP 与位姿解算、飞控与闭环控制、长时温漂与多组重复统计、INT8 权重量化；其中 PnP 的主机侧合成链见 6.1，板端实时链路仍未覆盖。所测 480×640 配置仍未达到 15 Hz，候选不修改定位算法与 10 ms 预算。
 
 
 ### 9.2 离线 binned-SAH 重建 BVH 索引
@@ -614,7 +625,7 @@ ToF+IMU+高度辅助、完全关闭 的配对差值中位数 0.893 m，四分位
 
 ## 13 后续验证
 
-后续验证按以下顺序安排：第一，用实机采集的 ToF 与图像数据重新标定噪声参数，替换本报告的假设取值；第二，在真实多机链路上重复通信对照，覆盖丢包、延迟与断链恢复；第三，把回放链路接入飞控闭环，验证定位误差对轨迹与接触结果的传递；第四，延长板端持续运行时间，观察温度与内存的长期趋势；第五，在更多独立种子上重复遮挡与恶劣测距场景，确认误差分位数的稳定性；第六，把实机相机与 ISP 通路接入 NPU 前向并接上 PnP 与位姿解算，再测端到端；第七，针对 SAH 后仍存在的 10 ms 尾延迟定位具体阶段并继续削峰，用多组重复确认。
+板端 SSH 当前不可用（见第 2.2 节），板端复测需在连接恢复后进行；后续验证按以下顺序安排：第一，用实机采集的 ToF 与图像数据重新标定噪声参数，替换本报告的假设取值；第二，在真实多机链路上重复通信对照，覆盖丢包、延迟与断链恢复；第三，把回放链路接入飞控闭环，验证定位误差对轨迹与接触结果的传递；第四，延长板端持续运行时间，观察温度与内存的长期趋势；第五，在更多独立种子上重复遮挡与恶劣测距场景，确认误差分位数的稳定性；第六，把实机相机与 ISP 通路接入 NPU 前向链路，在板上测端到端并与主机证据对照；第七，针对 SAH 后仍存在的 10 ms 尾延迟定位具体阶段并继续削峰，用多组重复确认。
 
 
 ## 14 复现附录
@@ -717,6 +728,18 @@ if ($LASTEXITCODE -ne 0) { throw 'PDF 页面渲染失败' }
 | docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json | 42131 | bd59844000401457 |
 | docs/research-20261024/results/tof-bvh-sah-20261024/raw/board-co-base/manifest.json | 42665 | e305238a4c48c562 |
 | docs/research-20261024/results/tof-bvh-sah-20261024/raw/board-co-cand/manifest.json | 42847 | 13bf7bbf6df97d3f |
+| docs/research-20261025/results/board-health-20261025/board-health-summary.json | 2605 | 2f068971ccabd9d2 |
+| docs/research-20261025/results/board-health-20261025/05-tcp22-attempt1.json | 814 | 4849c2e9a07ebf32 |
+| docs/research-20261025/results/board-health-20261025/06-tcp22-attempt2.json | 814 | 8826f15efb075d37 |
+| docs/research-20261025/results/board-health-20261025/manifest.json | 1046 | 4072e0d53e07fc34 |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/LastTest.log | 2251 | 7bcba451e52dce03 |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/manifest.json | 589 | 0615fe9412b39d57 |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-cpu-20261025/LastTest.log | 15199 | 28c7e9b0d3875f40 |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-npu-20261025/LastTest.log | 18662 | f46a2207564d7faa |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-cpu-20261025/manifest.json | 729 | 43849f59dfe9afb5 |
+| docs/research-20261025/results/report-npu-integration-20261025/npu-vision-tests-npu-20261025/manifest.json | 675 | 8c19d214aeda2243 |
+| docs/research-20261025/results/report-npu-integration-20261025/cross-npu-runner-20261025/cross-build-record.txt | 3809 | 88bd427abda60b61 |
+| docs/research-20261025/results/report-npu-integration-20261025/cross-npu-runner-20261025/manifest.json | 602 | f0eb7edc9f4d079f |
 | docs/research-20261023/tof-sources.md | 4939 | b84f5e42e867092b |
 | docs/research-20261023/nano-findings.md | 10502 | 6246108683ff61f9 |
 | docs/research-20261023/localization-findings.md | 26073 | 3abc75a22010a971 |
@@ -787,9 +810,9 @@ if ($LASTEXITCODE -ne 0) { throw 'PDF 页面渲染失败' }
 
 ### 14.5 测试状态
 
-完整 CTest 通过 22 / 22，失败 0。测试命令为 `ctest --test-dir '/mnt/d/Robomaster code/drone/build/companion-tests' --output-on-failure`，逐用例日志逐字节入库为 results/companion-20261024/LastTest.log（12813 字节，SHA-256 f4b433cf9401bf19a727380f0236e837cc30823c240a2e0ab7ee6ca0f1cb38bf）。该次测试的 companion runner drone_companion_runner SHA-256 为 b98b3d0562328f1f7ee2224abc02e30538e903d09982c96eb40b2d5edcdde695（本地副本 93251080 字节，与该哈希一致）。`flight_feedback_io`（simulation/tests/test_flight_feedback_io.py）的姿态时间对齐用例修复前航向断言给出期望 -0.03、实测 -1.03，本次运行记为通过。
+2026-10-24 的测试记录：完整 CTest 通过 22 / 22，失败 0。测试命令为 `ctest --test-dir '/mnt/d/Robomaster code/drone/build/companion-tests' --output-on-failure`，逐用例日志逐字节入库为 results/companion-20261024/LastTest.log（12813 字节，SHA-256 f4b433cf9401bf19a727380f0236e837cc30823c240a2e0ab7ee6ca0f1cb38bf）。该次测试的 companion runner drone_companion_runner SHA-256 为 b98b3d0562328f1f7ee2224abc02e30538e903d09982c96eb40b2d5edcdde695。`flight_feedback_io`（simulation/tests/test_flight_feedback_io.py）的姿态时间对齐用例修复前航向断言给出期望 -0.03、实测 -1.03，本次运行记为通过。当前 CPU 与 NPU 配置的测试见 6.1。
 
 
 ### 14.6 来源
 
-场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、通信消融三项实验，对应说明文档为 docs/research-20261023/tof-sources.md、docs/research-20261023/nano-findings.md 与 docs/research-20261023/localization-findings.md。完整图板端定位见 docs/research-20261023/board-localization-findings.md。NPU 迁移见 docs/research-20261023/npu-findings.md，其上游为 SZURPVision 固定提交 ccb5dfe09696edeea445ffb8f99adaa7c383ec3a（MIT），装甲模型 Infantry-v8n-fp16-20260726-D1.8w-B16.onnx 的 SHA-256 为 8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e，转换使用 TPU-MLIR 1.30.2。板端定位回放的输入可靠性与 A/B 见 docs/research-20261023/localization-realtime-findings.md 与 docs/research-20261023/localization-realtime-evidence.json。NPU 输入路径优化见 docs/research-20261023/npu-optimization-findings.md，采用批次的汇总为 docs/research-20261023/npu-optimization-evidence.json，其 SHA-256（LF 归一化）为 301c55bd980146422ea398f3dd9dede2b6d82e9029f5df6978b4606a1f2ffb27，字节数 25134。uint8 输入与 SAH 索引见 docs/research-20261024/npu-uint8-board-findings.md、docs/research-20261024/tof-bvh-sah-findings.md 及对应 evidence.json；板端并发原始 manifest 见第 14.2 节清单。场景与定位数字来自原始 JSON（见 14.2 清单）；板端数字取自板端测量 JSON 与 summary 的 device 字段。
+场景噪声与占位参数、板端测量与定位消融实验分别来自场地与测距干扰、板端负载、通信消融三项实验，对应说明文档为 docs/research-20261023/tof-sources.md、docs/research-20261023/nano-findings.md 与 docs/research-20261023/localization-findings.md。完整图板端定位见 docs/research-20261023/board-localization-findings.md。NPU 迁移见 docs/research-20261023/npu-findings.md，其上游为 SZURPVision 固定提交 ccb5dfe09696edeea445ffb8f99adaa7c383ec3a（MIT），装甲模型 Infantry-v8n-fp16-20260726-D1.8w-B16.onnx 的 SHA-256 为 8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e，转换使用 TPU-MLIR 1.30.2。板端定位回放的输入可靠性与 A/B 见 docs/research-20261023/localization-realtime-findings.md 与 docs/research-20261023/localization-realtime-evidence.json。NPU 输入路径优化见 docs/research-20261023/npu-optimization-findings.md，采用批次的汇总为 docs/research-20261023/npu-optimization-evidence.json，其 SHA-256（LF 归一化）为 301c55bd980146422ea398f3dd9dede2b6d82e9029f5df6978b4606a1f2ffb27，字节数 25134。uint8 输入与 SAH 索引见 docs/research-20261024/npu-uint8-board-findings.md、docs/research-20261024/tof-bvh-sah-findings.md 及对应 evidence.json；板端并发原始 manifest 见第 14.2 节清单。2026-10-25 的主机侧接口状态见 simulation/research/npu-runtime.md 与 docs/research-20261025/armor-corner-pnp.md；主机侧 CTest 记录见 docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/。板端只读健康复核的原始记录见第 14.2 节清单中的 board-health-20261025。场景与定位数字来自原始 JSON（见 14.2 清单）；板端数字取自板端测量 JSON 与 summary 的 device 字段。

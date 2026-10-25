@@ -286,6 +286,118 @@ SAH_ARTIFACT_CHECKS = (
 )
 
 
+# 2026-10-25 板端只读健康复核：网络可达，但 SSH 端口在连接建立后未发送 banner 即关闭，
+# 无法登录复测。三份原始 JSON 按原始字节入库（05/06 为 CRLF），哈希按字节核对。
+BOARD_HEALTH_DIR = Path("docs") / "research-20261025" / "results" / "board-health-20261025"
+BOARD_HEALTH_SUMMARY = BOARD_HEALTH_DIR / "board-health-summary.json"
+BOARD_HEALTH_ATTEMPTS = (
+    BOARD_HEALTH_DIR / "05-tcp22-attempt1.json",
+    BOARD_HEALTH_DIR / "06-tcp22-attempt2.json",
+)
+BOARD_HEALTH_MANIFEST = BOARD_HEALTH_DIR / "manifest.json"
+BOARD_HEALTH_FILES = (
+    (
+        BOARD_HEALTH_SUMMARY,
+        2605,
+        "2f068971ccabd9d2f878501eb60921a67f0b7e3502deb07c3c11aa6c18696132",
+    ),
+    (
+        BOARD_HEALTH_ATTEMPTS[0],
+        814,
+        "4849c2e9a07ebf32a8de005f7db414fbeddd940b5d95d60a98219b46041e1ca2",
+    ),
+    (
+        BOARD_HEALTH_ATTEMPTS[1],
+        814,
+        "8826f15efb075d370e39dcb8f8ffe7a487063833a464a6db7f9befd87ab8c1c9",
+    ),
+    (
+        BOARD_HEALTH_MANIFEST,
+        1046,
+        "4072e0d53e07fc34ac3caddd40f0661928c9b48acff53dff4b54a94db5b213c8",
+    ),
+)
+
+
+# 2026-10-25 主机侧 NPU 运行时与装甲板检测库的 CTest 记录，按原始字节入库。
+DETECTOR_TEST_DIR = (
+    Path("docs")
+    / "research-20261025"
+    / "results"
+    / "report-npu-integration-20261025"
+    / "npu-detector-tests-20261025"
+)
+DETECTOR_TEST_LOG = DETECTOR_TEST_DIR / "LastTest.log"
+DETECTOR_TEST_MANIFEST = DETECTOR_TEST_DIR / "manifest.json"
+DETECTOR_TEST_FILES = (
+    (
+        DETECTOR_TEST_LOG,
+        2251,
+        "7bcba451e52dce03cf77469be37e80848c306e1a7c330f270ba4a7590bf5da38",
+    ),
+    (
+        DETECTOR_TEST_MANIFEST,
+        589,
+        "0615fe9412b39d573a1e1bf67acc658b51895a2de77e06cdfe571301c1e07a09",
+    ),
+)
+
+
+# 2026-10-25 集成验证证据：两份 companion CTest 记录与各自清单，以及 RV 主程序交叉构建记录。
+VISION_TEST_DIR = (
+    Path("docs") / "research-20261025" / "results" / "report-npu-integration-20261025"
+)
+VISION_TEST_CPU_DIR = VISION_TEST_DIR / "npu-vision-tests-cpu-20261025"
+VISION_TEST_NPU_DIR = VISION_TEST_DIR / "npu-vision-tests-npu-20261025"
+VISION_TEST_CPU = VISION_TEST_CPU_DIR / "LastTest.log"
+VISION_TEST_NPU = VISION_TEST_NPU_DIR / "LastTest.log"
+VISION_TEST_FILES = (
+    (
+        VISION_TEST_CPU,
+        15199,
+        "28c7e9b0d3875f406eb0ace0ad1d4db0e8b4c2e9560824b4b3be07246c95fe73",
+    ),
+    (
+        VISION_TEST_NPU,
+        18662,
+        "f46a2207564d7faa767a6e71034ab803682c78a16cdebcd82004a6e008182d02",
+    ),
+    (
+        VISION_TEST_CPU_DIR / "manifest.json",
+        729,
+        "43849f59dfe9afb57fbb7080f67cb3f196e2a3ffee7ad9374629021eafe4db97",
+    ),
+    (
+        VISION_TEST_NPU_DIR / "manifest.json",
+        675,
+        "8c19d214aeda224346c9f4500b0997f7e7f9f2a07ad4b7b57ef3f168d3fb5e62",
+    ),
+)
+VISION_TEST_CASES = (
+    ("CPU 配置", VISION_TEST_CPU, 23),
+    ("NPU 配置", VISION_TEST_NPU, 27),
+)
+
+# RV 主程序交叉构建：记录与正文引用同一产物，字节数与 SHA-256 以构建记录为准。
+CROSS_BUILD_DIR = VISION_TEST_DIR / "cross-npu-runner-20261025"
+CROSS_BUILD_RECORD = CROSS_BUILD_DIR / "cross-build-record.txt"
+CROSS_BUILD_FILES = (
+    (
+        CROSS_BUILD_RECORD,
+        3809,
+        "88bd427abda60b61bc0ad46f886492634c4422b9d361053bd72c25f5e93f87d1",
+    ),
+    (
+        CROSS_BUILD_DIR / "manifest.json",
+        602,
+        "f0eb7edc9f4d079f70a9c45a5bbf445007cecb4f5f19bb67605362d6e67ca1c5",
+    ),
+)
+CROSS_BUILD_RUNNER_BYTES = 1106872
+CROSS_BUILD_RUNNER_SHA256 = "79a66aa9086244e64a93ffcedce4311deace73a22c36439a0e7112be415d699b"
+CROSS_BUILD_RUNNER_INTERPRETER = "/lib/ld-musl-riscv64xthead.so.1"
+
+
 def read_json(path: Path):
     with path.open("r", encoding="utf-8") as stream:
         return json.load(stream)
@@ -318,6 +430,19 @@ def verify_text_source(path: Path, label: str, expected_bytes: int, expected_sha
         raise MissingData(
             f"{label} 与交付基线不一致：{path} 为 {size} B / {digest}，"
             f"基线为 {expected_bytes} B / {expected_sha256}"
+        )
+
+
+def verify_byte_source(path: Path, label: str, expected_bytes: int, expected_sha256: str) -> None:
+    """核对按原始字节入库的来源；入库数据不做行尾归一化。"""
+    if not path.is_file():
+        raise MissingData(f"缺少{label}：{path}")
+    digest = sha256_file(path)
+    size = path.stat().st_size
+    if size != expected_bytes or digest != expected_sha256:
+        raise MissingData(
+            f"{label} 与入库基线不一致：{path} 为 {size} B / {digest}，"
+            f"入库基线为 {expected_bytes} B / {expected_sha256}"
         )
 
 
@@ -1651,6 +1776,108 @@ def load_json_source(root: Path, relative: Path, label: str) -> dict:
     return read_json(path)
 
 
+@dataclass
+class BoardHealth:
+    """2026-10-25 板端只读健康复核：网络可达但 SSH 未建立，无法登录复测。"""
+
+    directory: Path
+    summary: dict
+    attempts: list
+    sources: list = field(default_factory=list)
+
+    def network_reachable(self) -> bool:
+        icmp = self.summary.get("icmp") or {}
+        sent = int(icmp.get("sent") or 0)
+        received = int(icmp.get("received") or 0)
+        return sent > 0 and received == sent and as_float(icmp.get("loss_percent")) == 0.0
+
+    def ssh_banner_received(self) -> bool:
+        return bool(self.summary.get("ssh_banner_received"))
+
+    def ssh_authenticated(self) -> bool:
+        return bool(self.summary.get("ssh_authenticated"))
+
+    def retest_possible(self) -> bool:
+        return bool(self.summary.get("connection_recovered")) or self.ssh_authenticated()
+
+    def root_cause_known(self) -> bool:
+        return bool(self.summary.get("root_cause_known"))
+
+
+def load_board_health(root: Path) -> BoardHealth:
+    """读取板端健康复核原始证据并核对入库字节；条件与报告表述不符即报错。"""
+    for path, expected_bytes, expected_sha256 in BOARD_HEALTH_FILES:
+        verify_byte_source(root / path, "板端健康复核原始证据", expected_bytes, expected_sha256)
+    summary = read_json(root / BOARD_HEALTH_SUMMARY)
+    attempts = [read_json(root / path) for path in BOARD_HEALTH_ATTEMPTS]
+    for attempt in attempts:
+        if (
+            attempt.get("connect") != "ok"
+            or attempt.get("read") != "eof"
+            or int(attempt.get("bytes") or 0) != 0
+        ):
+            raise MissingData(
+                f"板端健康复核记录与预期不符：{BOARD_HEALTH_DIR} 中的 SSH 连接"
+                "不是「连接建立后未收到数据即关闭」"
+            )
+    health = BoardHealth(
+        directory=root / BOARD_HEALTH_DIR,
+        summary=summary,
+        attempts=attempts,
+        sources=[root / path for path, _size, _digest in BOARD_HEALTH_FILES],
+    )
+    if (
+        health.ssh_banner_received()
+        or health.ssh_authenticated()
+        or health.retest_possible()
+        or health.root_cause_known()
+    ):
+        raise MissingData(
+            "板端健康复核记录显示 SSH 已建立或根因已定位，与报告中的板端连接状态表述不符"
+        )
+    if not health.network_reachable():
+        raise MissingData("板端健康复核记录显示网络不可达，与报告中的板端连接状态表述不符")
+    return health
+
+
+def load_detector_tests(root: Path) -> list:
+    """核对主机侧 NPU 运行时与检测库的 CTest 记录，返回入库来源路径。"""
+    for path, expected_bytes, expected_sha256 in DETECTOR_TEST_FILES:
+        verify_byte_source(root / path, "NPU 检测库 CTest 记录", expected_bytes, expected_sha256)
+    text = (root / DETECTOR_TEST_LOG).read_text(encoding="utf-8")
+    if "npu_armor_detector" not in text or text.count("Test Passed.") != 3:
+        raise MissingData(f"{DETECTOR_TEST_LOG} 不是含装甲板检测用例的 3 / 3 通过记录")
+    return [root / path for path, _size, _digest in DETECTOR_TEST_FILES]
+
+
+def load_vision_tests(root: Path) -> dict:
+    """核对集成阶段两份 companion CTest 记录与各自清单，返回 {配置: 通过用例数}。"""
+    for path, expected_bytes, expected_sha256 in VISION_TEST_FILES:
+        verify_byte_source(root / path, "集成阶段 CTest 记录", expected_bytes, expected_sha256)
+    counts = {}
+    for label, relative, expected in VISION_TEST_CASES:
+        text = (root / relative).read_text(encoding="utf-8")
+        if text.count("Test Passed.") != expected or "Test Failed." in text:
+            raise MissingData(f"{relative} 不是 {expected} / {expected} 通过的记录")
+        counts[label] = expected
+    return counts
+
+
+def load_cross_build(root: Path) -> dict:
+    """核对 RV 主程序交叉构建记录，并确认记录与正文引用同一产物。"""
+    for path, expected_bytes, expected_sha256 in CROSS_BUILD_FILES:
+        verify_byte_source(root / path, "RV 主程序交叉构建记录", expected_bytes, expected_sha256)
+    text = (root / CROSS_BUILD_RECORD).read_text(encoding="utf-8")
+    for needle in (
+        f"{CROSS_BUILD_RUNNER_BYTES} B",
+        CROSS_BUILD_RUNNER_SHA256,
+        CROSS_BUILD_RUNNER_INTERPRETER,
+    ):
+        if needle not in text:
+            raise MissingData(f"{CROSS_BUILD_RECORD} 未记录 {needle}")
+    return {"bytes": CROSS_BUILD_RUNNER_BYTES, "sha256": CROSS_BUILD_RUNNER_SHA256}
+
+
 def load_sah_manifests(root: Path) -> dict:
     """读取两份 SAH 板端并发清单并做最小 fail-loud 核对，返回 {组名: 清单}。
 
@@ -1940,6 +2167,9 @@ class ReportData:
     npu_uint8: dict
     sah: dict
     sah_manifests: dict
+    vision_tests: dict
+    cross_build: dict
+    board_health: BoardHealth
     sources: list = field(default_factory=list)
 
 
@@ -1959,6 +2189,10 @@ def collect(root: Path) -> ReportData:
     npu_uint8 = load_json_source(root, NPU_UINT8_EVIDENCE, "板端 NPU uint8 原始输入证据")
     sah = load_json_source(root, SAH_EVIDENCE, "离线 SAH 重建 BVH 证据")
     sah_manifests = load_sah_manifests(root)
+    board_health = load_board_health(root)
+    detector_tests = load_detector_tests(root)
+    vision_tests = load_vision_tests(root)
+    cross_build = load_cross_build(root)
     sources = [
         scenarios.path,
         *board.sources,
@@ -1975,6 +2209,10 @@ def collect(root: Path) -> ReportData:
         root / SAH_EVIDENCE,
         root / "docs/research-20261024/results/current-board-smoke-20261024/20261024-233428/manifest.json",
         *(root / relative for relative in SAH_MANIFESTS.values()),
+        *board_health.sources,
+        *detector_tests,
+        *(root / path for path, _size, _digest in VISION_TEST_FILES),
+        *(root / path for path, _size, _digest in CROSS_BUILD_FILES),
     ]
     for extra in (
         root / "docs" / "research-20261023" / "tof-sources.md",
@@ -1999,6 +2237,9 @@ def collect(root: Path) -> ReportData:
         npu_uint8=npu_uint8,
         sah=sah,
         sah_manifests=sah_manifests,
+        vision_tests=vision_tests,
+        cross_build=cross_build,
+        board_health=board_health,
         sources=sources,
     )
 
@@ -3500,6 +3741,9 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         paragraph(
             "当前开发板未连接相机与 ToF（硬件配置记录：2026-10-25）；"
             "板端性能测量使用固定图像和仿真量测回放。"
+            "2026-10-25 的只读复核显示板端网络可达，但 SSH 端口在连接建立后未发送 banner 即关闭，"
+            "未完成认证，当前无法登录并复测，原因未知"
+            "（原始记录见第 14.2 节清单）。"
             "实验输入是历史仿真运行记录的轨迹与按模型生成的测量，估计器在固定时间步上回放。"
             "回放不等同真实传感器采集与飞控闭环：相机曝光与取帧、ToF 硬件时序、传感器总线、"
             "MAVLink 传输、飞控执行与碰撞物理都不在数据链路内。"
@@ -3847,8 +4091,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(h1("6 板端 NPU 视觉推理（2026-10-24）"))
     blocks.append(
         paragraph(
-            "本节为 2026-10-24 的独立测量：装甲 2D 检测模型已在板端 TPU 的独立 runner 中运行。"
-            "主任务 VisionWorker 仍走 CPU 检测路径，NPU 尚未集成到该主路径。"
+            "本节为 2026-10-24 的独立测量。该次测量中装甲 2D 检测模型在板端 TPU 的独立 runner "
+            "中运行，主任务 VisionWorker 走 CPU 检测路径；当前软件状态与集成范围见 6.1。"
             f"结论：BF16 模型 200 帧端到端实测 "
             f"{fmt(NpuEvidence.end_to_end_hz(data.npu.bf16), 2)} Hz、进程 CPU "
             f"{fmt(NpuEvidence.process_cpu(data.npu.bf16), 2)}%（不含 PnP、相机与定位），"
@@ -3861,8 +4105,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     blocks.append(
         paragraph(
             "本节只覆盖 2D 检测链：预处理（letterbox 与输入张量转换）、TPU 推理与解码，"
-            "输入为 640×480 离线帧回放。PnP 未运行：训练用物理点与相机标定同既有模型的对应关系"
-            "尚未核验，未接入；因此不给出 PnP 帧率，也不声称自瞄全链已替换。"
+            "输入为 640×480 离线帧回放。该次测量未运行 PnP：训练用物理点与相机标定同既有模型的"
+            "对应关系当时未核验，未接入；因此不给出 PnP 帧率，也不声称自瞄全链已替换。"
             "多任务并发未实测。"
         )
     )
@@ -3948,6 +4192,51 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "runner 的实测哈希取自板端 provenance 的远端校验值，本地副本在测量后被改动，"
             "不用其哈希。三个实测目录各含 provenance.json，逐项记录远端与本地 SHA-256 比对，"
             "全部 match。逐帧分组比对指标与量化失败数据已随原始 JSON 入库。"
+        )
+    )
+
+    blocks.append(h2("6.1 当前软件状态与集成范围（2026-10-25）"))
+    blocks.append(
+        paragraph(
+            "主机侧接口：NPU 运行时以 RAII 库 RuntimeModel 管理，一次加载常驻单个模型实例；"
+            "逐帧装甲板检测接口 NpuArmorDetector 在按真实 SDK ABI 实现的 fake 运行时下运行，"
+            "输入为原始 RGB8 图像，模型输入张量支持 U8、BF16 与 FP32 三种类型，三者均直写输入"
+            "张量；每帧 921600 个模型输入元素逐元素校验。四角 PnP 入口使用显式几何与畸变处理。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "主任务 VisionWorker 提供可选的 cvi_npu 后端，启用后按以下链路运行：常驻模型一次"
+            "加载，原始 RGB8 帧直接写入输入张量，解码给出显式四角，用显式相机标定求解 PnP，"
+            "再经配置的相机到机体外参 R/t 换算，并按曝光位姿转到世界系，输出世界系位置与协方差。"
+            "普通装甲板目标在每个 tick 按当前位姿转到水平航向 FLU 坐标系，地标保留体坐标测量。"
+            "颜色按类别显式给出，anchor 类使用唯一门限，取最新帧并校验曝光时效，链路分阶段记录"
+            "耗时。不启用该后端时，CPU 检测路径与既有行为一致。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "测试覆盖：NPU 配置的完整 companion 测试 27 / 27 通过（记录见 "
+            + VISION_TEST_NPU.as_posix()
+            + "，2026-10-25 11:39 至 11:41 CST），CPU 配置 23 / 23 通过（记录见 "
+            + VISION_TEST_CPU.as_posix()
+            + "，2026-10-25 11:00 至 11:02 CST），CPU 配置的套件包含四角 PnP 用例，37 组检测"
+            "数值与原有实现一致；独立 research 检测库配置的主机侧 CTest 3 / 3 通过（记录见 "
+            + DETECTOR_TEST_LOG.as_posix()
+            + "）。三套 CTest 分属不同配置，用例数按配置分别统计，不合并计数。"
+        )
+    )
+    blocks.append(
+        paragraph(
+            "完整主程序已通过 RISC-V 交叉编译：产物 "
+            f"{CROSS_BUILD_RUNNER_BYTES} B，SHA-256 {CROSS_BUILD_RUNNER_SHA256}，为 ELF64 RISC-V "
+            "double-float ABI 动态链接可执行文件，解释器 "
+            + CROSS_BUILD_RUNNER_INTERPRETER
+            + "，构建记录见 "
+            + CROSS_BUILD_RECORD.as_posix()
+            + "。板端实时运行尚无测量，新版链路不给出性能数字。训练用物理点与真实相机标定的"
+            "对应关系仍需实物核验；当前开发板未连接相机与 ToF，板端 SSH 无法登录，主机测试与"
+            "交叉编译结果不代表板端实时性能或实机精度。"
         )
     )
 
@@ -4191,8 +4480,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     )
     blocks.append(
         paragraph(
-            "限制：仍是离线固定帧回放，不是相机实时采集；PnP 未接入，训练用物理点与相机标定的对应关系"
-            "尚未核验；第 8 节批次的定位回放与 NPU 检测两路分别实测，未做并发实验；后续并发见第 9 节，也不把两路的单独平均相加"
+            "限制：仍是离线固定帧回放，不是相机实时采集；该次测量未接入 PnP，训练用物理点与相机"
+            "标定的对应关系当时未核验；第 8 节批次的定位回放与 NPU 检测两路分别实测，未做并发实验；后续并发见第 9 节，也不把两路的单独平均相加"
             "当作整机并发负载；进程 CPU 与既有检测链的读数不可直接比较，"
             "因为帧率、算法与工作内容不同，不构成等精度加速结论。"
         )
@@ -4290,9 +4579,10 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
     )
     blocks.append(
         paragraph(
-            "限制：离线固定帧回放，不是相机实时采集；PnP 与位姿解算、飞控与闭环控制、长时温漂与"
-            "多组重复统计、INT8 权重量化都尚未验证；所测 480×640 配置仍未达到 15 Hz，"
-            "候选不修改定位算法与 10 ms 预算。"
+            "限制：离线固定帧回放，不是相机实时采集；该次板端回放未覆盖 PnP 与位姿解算、飞控与"
+            "闭环控制、长时温漂与多组重复统计、INT8 权重量化；其中 PnP 的主机侧合成链见 6.1，"
+            "板端实时链路仍未覆盖。所测 480×640 配置仍未达到 15 Hz，候选不修改定位算法与 "
+            "10 ms 预算。"
         )
     )
 
@@ -4640,7 +4930,8 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
         )
     blocks.append(
         paragraph(
-            f"完整 CTest 通过 {companion.passed} / {companion.total}，失败 {companion.failed}。"
+            f"2026-10-24 的测试记录：完整 CTest 通过 {companion.passed} / {companion.total}，"
+            f"失败 {companion.failed}。"
             "测试命令为 `ctest --test-dir '/mnt/d/Robomaster code/drone/build/companion-tests' "
             "--output-on-failure`，逐用例日志逐字节入库为 "
             f"results/companion-20261024/{COMPANION_TEST_LOG_NAME}"
@@ -4648,6 +4939,7 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             + companion_runner
             + "`flight_feedback_io`（simulation/tests/test_flight_feedback_io.py）"
             "的姿态时间对齐用例修复前航向断言给出期望 -0.03、实测 -1.03，本次运行记为通过。"
+            "当前 CPU 与 NPU 配置的测试见 6.1。"
         )
     )
     blocks.append(h2("14.6 来源"))
@@ -4671,6 +4963,10 @@ def build_blocks(data: ReportData, figure_dir: Path) -> list:
             "uint8 输入与 SAH 索引见 docs/research-20261024/npu-uint8-board-findings.md、"
             "docs/research-20261024/tof-bvh-sah-findings.md 及对应 evidence.json；"
             "板端并发原始 manifest 见第 14.2 节清单。"
+            "2026-10-25 的主机侧接口状态见 simulation/research/npu-runtime.md 与 "
+            "docs/research-20261025/armor-corner-pnp.md；主机侧 CTest 记录见 "
+            "docs/research-20261025/results/report-npu-integration-20261025/npu-detector-tests-20261025/。"
+            "板端只读健康复核的原始记录见第 14.2 节清单中的 board-health-20261025。"
             "场景与定位数字来自原始 JSON（见 14.2 清单）；"
             "板端数字取自板端测量 JSON 与 summary 的 device 字段。"
         )
@@ -4710,6 +5006,8 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
     first = [
         "截至 2026-10-25，当前开发板未连接相机与 ToF；板端性能由固定图像和仿真量测回放测得，"
         "CPU 与耗时为真板实测，定位误差来自仿真输入。",
+        "同日板端只读复核显示板端网络可达，但 SSH 端口在连接建立后未发送 banner 即关闭，"
+        "未完成认证，当前无法登录并复测，原因未知。",
         f"本报告汇总 {len(localization.records)} 条定位运行记录（{window_text}）、"
         f"10/23 板端负载的 {len(data.board.completed())} 组完成校验测量"
         + (f"与 {len(data.board.incomplete())} 组未完成配置。" if data.board.incomplete() else "。"),
@@ -4768,7 +5066,7 @@ def _summary_text(data: ReportData, reference, seeds) -> list:
         f"{fmt(current.get('over_budget_ticks'), 0)} 个计算超预算、"
         f"{fmt(current.get('deadline_misses'), 0)} 次调度迟到，10 ms 硬实时仍未满足。"
         "该回放的 3.69 cm 水平 RMSE 来自仿真真值轨迹、合成 IMU 与 SIM_HEIGHT_ASSIST 高度辅助，"
-        "不能作为实机传感器精度；真实相机/ISP、PnP 与飞控闭环尚未接入验证。"
+        "不能作为实机传感器精度；真实相机/ISP 与飞控闭环尚未接入验证，PnP 的主机侧合成链见 6.1。"
     )
     diverged = divergence_records(data)
     if diverged:
@@ -5161,12 +5459,13 @@ def _decision_text(data: ReportData, reference) -> str:
 
 def _followup_text(data: ReportData) -> str:
     return (
+        "板端 SSH 当前不可用（见第 2.2 节），板端复测需在连接恢复后进行；"
         "后续验证按以下顺序安排：第一，用实机采集的 ToF 与图像数据重新标定噪声参数，"
         "替换本报告的假设取值；第二，在真实多机链路上重复通信对照，覆盖丢包、延迟与断链恢复；"
         "第三，把回放链路接入飞控闭环，验证定位误差对轨迹与接触结果的传递；"
         "第四，延长板端持续运行时间，观察温度与内存的长期趋势；"
         "第五，在更多独立种子上重复遮挡与恶劣测距场景，确认误差分位数的稳定性；"
-        "第六，把实机相机与 ISP 通路接入 NPU 前向并接上 PnP 与位姿解算，再测端到端；"
+        "第六，把实机相机与 ISP 通路接入 NPU 前向链路，在板上测端到端并与主机证据对照；"
         "第七，针对 SAH 后仍存在的 10 ms 尾延迟定位具体阶段并继续削峰，用多组重复确认。"
     )
 
@@ -5619,6 +5918,37 @@ def run_check(root: Path) -> int:
             f"{fmt((coexist.get('baseline') or {}).get('ticks_per_second'), 2)} Hz、"
             f"SAH 定位 {fmt((coexist.get('candidate') or {}).get('ticks_per_second'), 2)} Hz，"
             f"清单 {len(manifests)} 份，10 ms 达标 {bool(coexist.get('deadline_10ms_met'))}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        health = load_board_health(root)
+        print(
+            f"板端健康复核：{health.directory.name}，入库原始文件 {len(health.sources)} 份，"
+            f"网络可达 {health.network_reachable()}，SSH banner 收到 {health.ssh_banner_received()}，"
+            f"已认证 {health.ssh_authenticated()}，可复测 {health.retest_possible()}，"
+            f"根因已知 {health.root_cause_known()}"
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        detector_sources = load_detector_tests(root)
+        print(f"NPU 检测库 CTest：入库 {len(detector_sources)} 份记录，3 / 3 通过")
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        vision_counts = load_vision_tests(root)
+        print(
+            "集成阶段 CTest："
+            + "、".join(f"{label} {count} / {count}" for label, count in vision_counts.items())
+        )
+    except MissingData as error:
+        problems.append(str(error))
+    try:
+        cross_build = load_cross_build(root)
+        print(
+            f"RV 主程序交叉构建：{cross_build['bytes']} B，"
+            f"SHA-256 {cross_build['sha256'][:16]}，解释器 {CROSS_BUILD_RUNNER_INTERPRETER}"
         )
     except MissingData as error:
         problems.append(str(error))

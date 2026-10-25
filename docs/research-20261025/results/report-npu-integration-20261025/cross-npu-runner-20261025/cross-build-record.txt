@@ -1,0 +1,61 @@
+NPU 装甲视觉交叉构建记录（主机 WSL Ubuntu-22.04）
+
+范围：仅为 riscv64-linux-musl 目标编译并链接 drone_companion_runner，验证 NPU 后端在真实交叉工具链与目标 OpenCV 下可构建。未在板端执行，不构成硬件验证或性能结论。
+
+工具链：
+  /home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++
+  g++ 10.2.0，隐含 sysroot .../bin/../sysroot/usr（CMake 自动探测，无需 -DCMAKE_SYSROOT）。
+目标 OpenCV 库（仓库既有，只读）：
+  /mnt/d/Robomaster code/drone/build/nano-opencv/{headers,lib}
+路径含空格，因此建立无空格别名：
+  /home/devcontainers/.cache/drone-nano-opencv-8475a135c75f -> /mnt/d/Robomaster code/drone/build/nano-opencv
+  该目录同时含 headers/nlohmann/json.hpp 与 OpenCV 头/库，纯头文件供 -I 使用。
+
+复现配置（取自 cross-npu-runner/CMakeCache.txt）：
+  CMAKE_BUILD_TYPE=Release
+  CMAKE_SYSTEM_NAME=Linux
+  CMAKE_SYSTEM_PROCESSOR=riscv64
+  CMAKE_CXX_COMPILER=<工具链>/riscv64-unknown-linux-musl-g++
+  OpenCV_DIR=/mnt/d/Robomaster code/drone/work/npu-vision-20261025/cross-opencv-config
+  COMPANION_WITH_CVI_NPU=ON
+  COMPANION_WITH_OPENCV=ON
+  COMPANION_BUILD_TESTS=OFF
+  NPU_RUNTIME_BUILD_TESTS=OFF
+  NPU_ARMOR_DECODE_BUILD_TESTS=OFF
+  CMAKE_CXX_FLAGS=-I/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers
+  CMAKE_EXE_LINKER_FLAGS=-Wl,-rpath-link,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib
+cross-opencv-config/OpenCVConfig.cmake 为纯模块，指向上述 nano-opencv 的 headers 与 lib。
+
+configure：
+  cmake -S simulation/companion -B work/npu-vision-20261025/cross-npu-runner \
+    -DCMAKE_CXX_COMPILER=/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++ \
+    -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=riscv64 -DCMAKE_BUILD_TYPE=Release \
+    -DCOMPANION_WITH_CVI_NPU=ON -DCOMPANION_WITH_OPENCV=ON \
+    -DCOMPANION_BUILD_TESTS=OFF -DNPU_RUNTIME_BUILD_TESTS=OFF -DNPU_ARMOR_DECODE_BUILD_TESTS=OFF \
+    -DOpenCV_DIR=<cross-opencv-config> \
+    -DCMAKE_CXX_FLAGS=-I<别名>/headers \
+    -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath-link,<别名>/lib
+  退出码 0。
+
+尝试 1：构建失败（退出码 2），保留为失败记录。
+  cmake --build work/npu-vision-20261025/cross-npu-runner -j 4 --target drone_companion_runner
+  报错：src/camera_metadata_worker.cpp: fatal error: nlohmann/json.hpp: No such file or directory
+  原因：主机 nlohmann CMake 包把 /usr/include 作为包含目录，目标编译器忽略它；不能把 host glibc 系统头混入目标编译。
+  修复：复用已复制进 nano OpenCV 别名目录的纯 nlohmann 头（headers/nlohmann/json.hpp），加入
+    -DCMAKE_CXX_FLAGS=-I<别名>/headers
+    -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath-link,<别名>/lib
+
+尝试 2：构建成功（退出码 0）。
+  cmake --build work/npu-vision-20261025/cross-npu-runner -j 4 --target drone_companion_runner
+
+最终产物 work/npu-vision-20261025/cross-npu-runner/drone_companion_runner：
+  file:   ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV),
+          dynamically linked, interpreter /lib/ld-musl-riscv64xthead.so.1, with debug_info, not stripped
+  readelf -h: ELF64 / Machine RISC-V / Type EXEC / Entry 0x6320e
+  readelf -l: [Requesting program interpreter: /lib/ld-musl-riscv64xthead.so.1]
+  readelf -d NEEDED:
+    libopencv_core.so.409, libopencv_imgproc.so.409, libopencv_calib3d.so.409,
+    libopencv_imgcodecs.so.409, libatomic.so.1, libstdc++.so.6, libgcc_s.so.1, libc.so
+  RPATH: /mnt/d/Robomaster code/drone/build/nano-opencv/lib
+  大小: 1106872 B
+  SHA256: 79a66aa9086244e64a93ffcedce4311deace73a22c36439a0e7112be415d699b

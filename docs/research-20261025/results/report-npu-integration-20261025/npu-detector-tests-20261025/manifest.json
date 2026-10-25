@@ -1,0 +1,15 @@
+{
+  "task": "npu-detector-tests-20261025",
+  "date": "2026-10-25",
+  "scope": "host-side CTest log for the NPU runtime and armor detector libraries",
+  "origin_dir": "work/npu-detector-20261025/build-host",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "files": [
+    {
+      "name": "LastTest.log",
+      "origin_path": "work/npu-detector-20261025/build-host/Testing/Temporary/LastTest.log",
+      "bytes": 2251,
+      "sha256": "7bcba451e52dce03cf77469be37e80848c306e1a7c330f270ba4a7590bf5da38"
+    }
+  ]
+}

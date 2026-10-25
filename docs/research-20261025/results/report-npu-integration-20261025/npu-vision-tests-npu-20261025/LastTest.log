@@ -1,0 +1,458 @@
+Start testing: Oct 25 11:39 CST
+----------------------------------------------------------
+9/27 Testing: flight_feedback_io
+9/27 Test: flight_feedback_io
+Command: "/usr/bin/python3.10" "/mnt/d/Robomaster code/drone/simulation/companion/../tests/test_flight_feedback_io.py"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"flight_feedback_io" start time: Oct 25 11:39 CST
+Output:
+----------------------------------------------------------
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 78.064s
+
+OK
+<end of output>
+Test time =  78.21 sec
+----------------------------------------------------------
+Test Passed.
+"flight_feedback_io" end time: Oct 25 11:41 CST
+"flight_feedback_io" time elapsed: 00:01:18
+----------------------------------------------------------
+
+15/27 Testing: visual_guidance
+15/27 Test: visual_guidance
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_visual_guidance"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"visual_guidance" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+PASS visual guidance tests
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"visual_guidance" end time: Oct 25 11:41 CST
+"visual_guidance" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/27 Testing: rm_auto_aim
+23/27 Test: rm_auto_aim
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_rm_auto_aim"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"rm_auto_aim" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"rm_auto_aim" end time: Oct 25 11:41 CST
+"rm_auto_aim" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/27 Testing: periodic_worker
+13/27 Test: periodic_worker
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_periodic_worker"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"periodic_worker" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"periodic_worker" end time: Oct 25 11:41 CST
+"periodic_worker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/27 Testing: periodic_motion
+12/27 Test: periodic_motion
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_periodic_motion"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"periodic_motion" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"periodic_motion" end time: Oct 25 11:41 CST
+"periodic_motion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/27 Testing: tof_bounded_recovery
+21/27 Test: tof_bounded_recovery
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_tof_bounded_recovery"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"tof_bounded_recovery" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tof_bounded_recovery" end time: Oct 25 11:41 CST
+"tof_bounded_recovery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/27 Testing: armor_corner_pnp
+24/27 Test: armor_corner_pnp
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_armor_corner_pnp"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"armor_corner_pnp" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+undistorted position= 0.031 -0.024   0.76 rms=2.84217094304e-14
+distorted position= 0.0309999999998 -0.0240000000002   0.760000000006 rms=4.91977215081e-10 matched_error=5.90743614988e-12 zero_distortion_error=0.00500139480536 zero_distortion_valid=1
+object origin centered= 0.031 -0.024   0.76 shifted= -0.0159322198549 -0.00728316487275    0.755767487411 expected= -0.0159322198549 -0.00728316487275    0.755767487411
+depth scaling z=0.45 and 0.9 size_ratio=2 doubled_size_position=-3.98678806247e-17 -8.33465923578e-19                0.9
+mapped position= 0.031 -0.024   0.76 mismatched_valid=0 mismatched_rms=9.51320572476
+rejected missing_geometry
+rejected zero_focal
+rejected zero_vertical_focal
+rejected nan_focal
+rejected infinite_focal
+rejected nan_distortion
+rejected nan_pixel
+rejected nan_object_point
+rejected collinear_object_points
+rejected nonplanar_object_points
+rejected beyond_plane_tolerance
+accepted within_plane_tolerance z=1e-12
+rejected coincident_object_points
+rejected self_cross_pixels
+rejected duplicate_pixel
+no valid solution displaced_pixel rms=5.17774437212
+legacy vs helper position=-4.11661473365e-08  0.000282231829859     0.999758253865 rms=0.638277103376
+test_armor_corner_pnp passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"armor_corner_pnp" end time: Oct 25 11:41 CST
+"armor_corner_pnp" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/27 Testing: static_landmark
+20/27 Test: static_landmark
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_static_landmark"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"static_landmark" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"static_landmark" end time: Oct 25 11:41 CST
+"static_landmark" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/27 Testing: npu_vision
+25/27 Test: npu_vision
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_npu_vision"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"npu_vision" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+backend parsing ok
+config validation ok
+small plate camera= 0.0310000080847 -0.0240000019773   0.759999947265 body=  0.803836935267   0.111443557564 0.00400000197728 world= 11.2862584806 -1.99213442897  1.58589194227 rms=2.8125101943e-06
+configured position variance propagates
+large plate camera= 0.0309999997237 -0.0239999873969   0.759999934659
+selection and class filter ok
+no-target and degenerate-PnP paths ok
+geometry mismatch and guide rejection ok
+anchor uniqueness ok
+frame metadata verification ok
+configured self color filter ok
+armor-mode control observation ok: yaw=0.136241640611 range=0.790916252834
+cpu frame timing ok
+library and forward failure paths ok: CVI_NN_Forward returned non-zero
+async replacement and exposure staleness ok
+test_npu_vision passed
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"npu_vision" end time: Oct 25 11:41 CST
+"npu_vision" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/27 Testing: team_mission
+17/27 Test: team_mission
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_team_mission"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"team_mission" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+队伍任务测试通过
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"team_mission" end time: Oct 25 11:41 CST
+"team_mission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/27 Testing: imu_clock
+7/27 Test: imu_clock
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_imu_clock"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"imu_clock" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"imu_clock" end time: Oct 25 11:41 CST
+"imu_clock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/27 Testing: imu_attitude
+6/27 Test: imu_attitude
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_imu_attitude"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"imu_attitude" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"imu_attitude" end time: Oct 25 11:41 CST
+"imu_attitude" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/27 Testing: estimator_stability
+18/27 Test: estimator_stability
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_estimator_stability"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"estimator_stability" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"estimator_stability" end time: Oct 25 11:41 CST
+"estimator_stability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/27 Testing: vision_worker
+14/27 Test: vision_worker
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_vision_worker"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"vision_worker" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"vision_worker" end time: Oct 25 11:41 CST
+"vision_worker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/27 Testing: odometry_height
+27/27 Test: odometry_height
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_odometry_height"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"odometry_height" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"odometry_height" end time: Oct 25 11:41 CST
+"odometry_height" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/27 Testing: vision_delay
+11/27 Test: vision_delay
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_vision_delay"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"vision_delay" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"vision_delay" end time: Oct 25 11:41 CST
+"vision_delay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/27 Testing: armor_tracker
+22/27 Test: armor_tracker
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_armor_tracker"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"armor_tracker" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"armor_tracker" end time: Oct 25 11:41 CST
+"armor_tracker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/27 Testing: companion_core
+16/27 Test: companion_core
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_companion"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"companion_core" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+PASS companion tests
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"companion_core" end time: Oct 25 11:41 CST
+"companion_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/27 Testing: npu_armor_detector
+3/27 Test: npu_armor_detector
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_npu_armor_detector" "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/npu_detector_mock_trace.log"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"npu_armor_detector" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+npu armor detector: OK (3 dtypes, 921600 inputs/frame, lifecycle, validation, tensor-file)
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"npu_armor_detector" end time: Oct 25 11:41 CST
+"npu_armor_detector" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/27 Testing: npu_runtime
+2/27 Test: npu_runtime
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_npu_runtime" "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/npu_runtime_mock_trace.log"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"npu_runtime" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+npu runtime: OK
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"npu_runtime" end time: Oct 25 11:41 CST
+"npu_runtime" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/27 Testing: camera_metadata
+4/27 Test: camera_metadata
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_camera_metadata"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"camera_metadata" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"camera_metadata" end time: Oct 25 11:41 CST
+"camera_metadata" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/27 Testing: variable_team
+26/27 Test: variable_team
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_variable_team"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"variable_team" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"variable_team" end time: Oct 25 11:41 CST
+"variable_team" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/27 Testing: intercept
+10/27 Test: intercept
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_intercept"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"intercept" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"intercept" end time: Oct 25 11:41 CST
+"intercept" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/27 Testing: flow_cooperation
+19/27 Test: flow_cooperation
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_flow_cooperation"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"flow_cooperation" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"flow_cooperation" end time: Oct 25 11:41 CST
+"flow_cooperation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/27 Testing: imu_yaw
+8/27 Test: imu_yaw
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_imu_yaw"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"imu_yaw" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"imu_yaw" end time: Oct 25 11:41 CST
+"imu_yaw" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/27 Testing: npu_armor_decode
+1/27 Test: npu_armor_decode
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_npu_armor_decode"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"npu_armor_decode" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+npu armor decode: OK
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"npu_armor_decode" end time: Oct 25 11:41 CST
+"npu_armor_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/27 Testing: flight_feedback
+5/27 Test: flight_feedback
+Command: "/mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu/test_flight_feedback"
+Directory: /mnt/d/Robomaster code/drone/work/npu-vision-20261025/build-npu
+"flight_feedback" start time: Oct 25 11:41 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"flight_feedback" end time: Oct 25 11:41 CST
+"flight_feedback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 25 11:41 CST
