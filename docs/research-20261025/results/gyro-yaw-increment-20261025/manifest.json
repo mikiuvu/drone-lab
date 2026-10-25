@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "stage": "gyro-yaw-increment-20261025",
+  "date": "2026-10-25",
+  "repo_head": "23de506a95bcf9e99d9472dee92c283a02fd2f0f",
+  "scope": "由连续机体 FLU 角速度与同曝光 roll/pitch 推 yaw 增量的最小实现及 standalone 数值测试；不改 production，不接 SITL，不做板端验证",
+  "verdict": "449 项检查全部通过；平飞与固定 tilt 恒 yaw 的梯形积分与解析值一致，全 3D 轨迹在 2 kHz/100 Hz/50 Hz 下与独立四元数 yaw 参照的误差分别为 2.0e-08 / 8.0e-06 / 3.2e-05 rad",
+  "files": {
+    ".gitattributes": {
+      "bytes": 73,
+      "sha256": "ef6570953197a1070333994e231ecbcbc022805fd1e88739891a4b05ca605d64"
+    },
+    "raw/compile.stderr.txt": {
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "raw/compile.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/run.stderr.txt": {
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "raw/run.stdout.txt": {
+      "bytes": 500,
+      "sha256": "b890e511df37667ed90d5ddc9d15bd4d7fcaeca2960016dbe7c96e0a912dc4e2"
+    },
+    "README.md": {
+      "bytes": 2805,
+      "sha256": "77041da337ad03c0d47651d9ae45c8736b22529b5260ed6777236437255f0a5c"
+    },
+    "sources/build-and-run.ps1": {
+      "bytes": 1527,
+      "sha256": "df2d89af3f7f94411d2559edd41ba601bb78958614f10279df4b1763c7dbabcc"
+    },
+    "sources/gyro_yaw_increment_test.cpp": {
+      "bytes": 13924,
+      "sha256": "71f92a5b6f3dd63fb2b5a7e192fd41e8b77e0186c97bad9db04468adbc24cf5f"
+    },
+    "sources/gyro_yaw_increment.hpp": {
+      "bytes": 4833,
+      "sha256": "f48a61394802dc2319860b2e70497ff58fe06ec7182c1da847621b26ae9dfe54"
+    },
+    "sources/wsl-capture.ps1": {
+      "bytes": 2321,
+      "sha256": "8f515dbe4ebf81556e0d8aadf47c3b4c50082fcba85b58aec9dc0c7b961e54b6"
+    }
+  },
+  "build": "wsl -d Ubuntu-22.04 --exec g++ -O1 -UNDEBUG -std=c++17 -Wall -Wextra -I/usr/include/eigen3 -I<task> <task>/gyro_yaw_increment_test.cpp -o <task>/gyro_yaw_increment_test",
+  "environment": "pwsh 7.6.5 / WSL Ubuntu-22.04 / g++ 11.4.0 / Eigen at /usr/include/eigen3"
+}

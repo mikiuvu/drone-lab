@@ -1,0 +1,9 @@
+INFO level_yaw: sum=1.600000000000 expected=1.600000000000 err=1.332e-15
+INFO fixed_tilt: sum=0.600000000000 expected=0.600000000000 err=4.441e-16
+INFO 3d_quat 2kHz dt=0.0005: sum=1.804551817 reference=1.804551837 err=2.000e-08
+INFO 3d_quat 100Hz dt=0.0100: sum=1.804546719 reference=1.804554718 err=7.998e-06
+INFO 3d_quat 50Hz dt=0.0200: sum=1.804531389 reference=1.804563382 err=3.199e-05
+INFO wrap: sum=4.000000000 expected=4.000000000 (window spans 4.000 rad)
+
+checks=449 failures=0
+RESULT: PASS
