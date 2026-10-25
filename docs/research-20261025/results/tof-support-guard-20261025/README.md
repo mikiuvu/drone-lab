@@ -51,18 +51,10 @@ cell 由 21 降到 10，生产日志该次更新最终 `inliers=11`。该核对�
 | 初值 x 偏 0.12 m，输入与地图一致 | 接受；候选位姿距真值 3.0e-9 m；后验 XY 误差 0.0029 m |
 | 左侧三列 24 个 cell 远端回波 | 支持 64→56（保留 87.5%）仍被接受；候选位移 0.1204 m；后验 XY 误差 0.1157 m |
 
-第三类是本次改动未覆盖的已知反例：80% 保留门限只拦截支持大幅流失的一类错误关联，区域性偏差
-造成的错误仍会通过。该反例仅保留在诊断 fixture 与日志中，默认测试不要求错误复现；后续修正后
-再补"误差受限或拒绝"的正向回归。
-
-`sources/estimator_instrumented.cpp` 与 `sources/scene_probe.cpp` 是逐轮记录线性化步长与支持数的
-诊断副本，输出见 `raw/probe-instrumented.log`：该走廊场景在第五轮线性化后仍有 1.7e-5 的步长，
-说明末步口径在实测中会被触发。
+第三类是已知反例：80% 保留门限不能识别该区域性偏差，已知后验误差 0.1157 m。
 
 ## 文件
 
 - `sources/support_guard_diagnostic.cpp`：三类输入诊断 fixture 与逐 cell 重算。
-- `sources/scene_probe.cpp`、`sources/estimator_instrumented.cpp`：逐轮线性化记录使用的探针与
-  打印副本。
-- `raw/`：构建、CTest、交叉编译、诊断与逐轮记录。
+- `raw/`：构建、CTest、交叉编译与诊断记录。
 - `manifest.json`：本目录文件的 bytes 与 SHA-256。

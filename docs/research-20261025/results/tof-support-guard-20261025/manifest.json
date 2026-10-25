@@ -2,9 +2,9 @@
   "schema": 1,
   "date": "2026-10-25",
   "root": "docs/research-20261025/results/tof-support-guard-20261025",
-  "experiment_base_commit": "1dfef035c86cb32bd1556e6462da50f921a6ae44",
-  "file_count": 12,
-  "total_bytes_excluding_manifest": 77433,
+  "experiment_base_commit": "23baab1bee56d253372f229d948baf9b6a72c4ea",
+  "file_count": 9,
+  "total_bytes_excluding_manifest": 23938,
   "host": "WSL Ubuntu-22.04, g++ 11.4.0, Eigen 3.4, cmake build-companion (RelWithDebInfo)",
   "verification": {
     "full_build": "cmake --build /home/devcontainers/drone-sim/build-companion -j 2 -> exit 0",
@@ -12,8 +12,7 @@
     "rv_crossbuild": "cmake --build /home/devcontainers/drone-sim/build-companion-rv -j 2 -> exit 0"
   },
   "source_build": {
-    "support_guard_diagnostic": "g++ -std=c++17 -O1 -I simulation/companion/include -I /usr/include/eigen3 -o support_guard_diagnostic sources/support_guard_diagnostic.cpp simulation/companion/src/estimator.cpp simulation/companion/src/terrain.cpp",
-    "scene_probe": "g++ -std=c++17 -O1 -I simulation/companion/include -I /usr/include/eigen3 -o scene_probe_instr sources/scene_probe.cpp sources/estimator_instrumented.cpp simulation/companion/src/terrain.cpp"
+    "support_guard_diagnostic": "g++ -std=c++17 -O1 -I simulation/companion/include -I /usr/include/eigen3 -o support_guard_diagnostic sources/support_guard_diagnostic.cpp simulation/companion/src/estimator.cpp simulation/companion/src/terrain.cpp"
   },
   "files": [
     {
@@ -32,12 +31,6 @@
       "bytes": 2859,
       "sha256": "96047d6fc0c5ddedc5ca4899e4be6523811e8b7ee055f0ca653d9f179399c475",
       "note": "ctest --output-on-failure, 23/23 passed"
-    },
-    {
-      "path": "raw/probe-instrumented.log",
-      "bytes": 2302,
-      "sha256": "77cdd72632825e90baca0df9c22c699586d459cf4bcc99725c948f988b821bf5",
-      "note": "per-iteration step and support trace"
     },
     {
       "path": "raw/runner-build.log",
@@ -65,21 +58,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 4352,
-      "sha256": "ade7139e4ff8c07b880253291fb15dfb23f5209ecdae8f39dd4d7775ee042826",
+      "bytes": 3726,
+      "sha256": "3bdb652df9a640c65d08f0e26da7c3e9f5ccfb08745d400ead770a33e472646b",
       "note": "fix description, verification commands and known counterexample"
-    },
-    {
-      "path": "sources/estimator_instrumented.cpp",
-      "bytes": 44418,
-      "sha256": "b186de411b63e5bea09c619ba0cff2618107e7303433b79bdb14711228d5177f",
-      "note": "diagnostic copy of estimator.cpp printing per-iteration state"
-    },
-    {
-      "path": "sources/scene_probe.cpp",
-      "bytes": 6149,
-      "sha256": "591508a797acef1189a6d934941830929d9809311316cb2d95aec9ae403e327e",
-      "note": "scene probe driving the instrumented estimator copy"
     },
     {
       "path": "sources/support_guard_diagnostic.cpp",
