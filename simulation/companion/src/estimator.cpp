@@ -422,9 +422,16 @@ FusionReport Estimator::fuseOpticalFlow(const FlowSample& sample) {
   const Eigen::Vector2d residual=measured-h.block<2,3>(0,4)*state_.velocity_enu_mps;
   // 较低质量增大方差、减小权重；光流提供速度约束，位置仍随积分漂移。
   Eigen::Matrix2d noise=Eigen::Matrix2d::Identity()*std::max(sample.variance_m2s2,1e-6)/sample.quality;
+  report.innovation_norm=residual.norm();
+  // 协方差感知新息门：S=HPHᵀ+R 归一化残差，与静态地标同一套判据，门限取 2 自由度卡方
+  // 99.9% 分位（13.816）。拒绝时不执行测量更新，也不刷新最近有效光流时间与 flow_valid_；
+  // advanceTo 已在门控前推进状态，故拒绝帧之后的状态时间是预测后的时间。
+  const Eigen::Matrix2d innovation=h*state_.covariance*h.transpose()+noise;
+  const double mahalanobis=residual.dot(innovation.ldlt().solve(residual));
+  if(!std::isfinite(mahalanobis)||mahalanobis>13.816){report.gated=true;report.reason="flow_innovation_gated";return report;}
   update(h,residual,noise);
   last_flow_us_=sample.sim_time_us; flow_valid_=true; state_.flow_valid=true;
-  report.accepted=true; report.innovation_norm=residual.norm(); report.reason="optical_flow_velocity";
+  report.accepted=true; report.reason="optical_flow_velocity";
   return report;
 }
 
