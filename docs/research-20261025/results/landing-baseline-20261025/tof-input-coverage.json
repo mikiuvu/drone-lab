@@ -1,0 +1,100 @@
+{
+  "run": "run_20261025_133204",
+  "vehicle": 0,
+  "kinds": {
+    "startup": 1,
+    "visual_gate": 9913,
+    "estimate": 9913,
+    "control_intention": 9913,
+    "fusion": 42490,
+    "vision": 2204,
+    "vision_timing": 2204,
+    "vision_service": 2204,
+    "periodic_learn": 142,
+    "command_ack": 6,
+    "imu_clock_alignment": 1,
+    "command_request": 3,
+    "dive_commit_gate": 2,
+    "dive_aim": 2,
+    "visual_pose": 12,
+    "impact": 1,
+    "tof_input": 2929,
+    "imu_input": 6444,
+    "uwb_input": 9479,
+    "attitude_input": 3222,
+    "contact_final": 1,
+    "stop": 1
+  },
+  "recorder": {
+    "env": "DRONE_RECORD_LANDING_INPUT=1",
+    "gate": "mission_phase in {LAND_ALL, COMPLETE} and team_enabled",
+    "gate_opened_s": 80.917,
+    "gate_closed_s": 145.333,
+    "fields": [
+      "accepted",
+      "armed",
+      "distance_m",
+      "estimate_after",
+      "estimate_before",
+      "kind",
+      "landed",
+      "peers",
+      "reason",
+      "sensor",
+      "sim_time_us",
+      "source",
+      "team_command",
+      "valid",
+      "vehicle"
+    ],
+    "estimate_fields": [
+      "covariance",
+      "localization_mode",
+      "pose_m_rad",
+      "reference_origin",
+      "reference_seq",
+      "reference_time_us",
+      "sim_time_us",
+      "velocity_enu_mps"
+    ],
+    "peers_per_frame": 3
+  },
+  "coverage_note": "记录自 mission_phase=LAND_ALL 起，不含起飞与巡航段，也不含估计器内部缓存与线性化中间量；estimate_before/after 可定位单次错误更新，不是逐位完整 EKF 重放输入。",
+  "tof_input_span_s": [
+    80.917,
+    145.333
+  ],
+  "tof_input_frames": 2929,
+  "windows": {
+    "108.5_111.5": {
+      "frames": 138,
+      "per_sensor": {
+        "0": 46,
+        "1": 46,
+        "2": 46
+      },
+      "max_valid_cells": 44,
+      "accepted_frames": 34
+    },
+    "108.5_110.5": {
+      "frames": 93,
+      "per_sensor": {
+        "0": 31,
+        "1": 31,
+        "2": 31
+      },
+      "max_valid_cells": 39,
+      "accepted_frames": 19
+    },
+    "110.0_111.5": {
+      "frames": 69,
+      "per_sensor": {
+        "0": 23,
+        "1": 23,
+        "2": 23
+      },
+      "max_valid_cells": 44,
+      "accepted_frames": 23
+    }
+  }
+}

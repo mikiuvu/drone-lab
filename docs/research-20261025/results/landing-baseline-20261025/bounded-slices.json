@@ -1,0 +1,42 @@
+{
+  "run": "run_20261025_133204",
+  "run_dir": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261025_133204",
+  "slices": [
+    {
+      "file": "bounded-raw\\tof_input_vehicle0_108.5_110.5s.jsonl",
+      "source": "companion_0.jsonl",
+      "kind": "tof_input",
+      "window_s": [
+        108.5,
+        110.5
+      ],
+      "lines": 93,
+      "bytes": 418237,
+      "sha256": "c08b6926079e3969b68a1271d06e3101eca192f3e7eafc049e117bd9bded51a8"
+    },
+    {
+      "file": "bounded-raw\\estimate_vehicle0_108.5_110.5s.jsonl",
+      "source": "companion_0.jsonl",
+      "kind": "estimate",
+      "window_s": [
+        108.5,
+        110.5
+      ],
+      "lines": 130,
+      "bytes": 116187,
+      "sha256": "05964160592611497b54a32dc568487c172acf714d1cc2eb267b903731ffd052"
+    },
+    {
+      "file": "bounded-raw\\contacts_vehicle0_100_150s.jsonl",
+      "source": "truth_evaluation_only_contacts.jsonl",
+      "kind": null,
+      "window_s": [
+        100.0,
+        150.0
+      ],
+      "lines": 690,
+      "bytes": 288584,
+      "sha256": "d8766c927bab395c6f2df27ee05047e65de4b1822311d1df43ee7322db8c7e8f"
+    }
+  ]
+}

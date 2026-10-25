@@ -1,0 +1,138 @@
+{
+  "run": "run_20261025_133204",
+  "run_dir": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261025_133204",
+  "trial": {
+    "command": "wsl -d Ubuntu-22.04 --exec /usr/bin/env DRONE_RECORD_LANDING_INPUT=1 /usr/bin/python3 '/mnt/d/Robomaster code/drone/simulation/tests/bounded_trial.py' --map '/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json' --sim-seconds 220 --mission team_contact",
+    "exit_code": 0
+  },
+  "bounded_trial": {
+    "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261025_133204",
+    "sim_seconds": 145.442,
+    "mission": "team_contact",
+    "vehicle_count": 4,
+    "uwb_anchor_count": 0,
+    "real_physics": true,
+    "height_assisted": true,
+    "stopped_on_team_failure": true
+  },
+  "team_status": {
+    "aborted": true,
+    "complete": false,
+    "phase": "ABORTED",
+    "mission_phase": "ABORTED",
+    "reason": "降落阶段超时，等待着地停机反馈",
+    "flight_elapsed_s": 140.92,
+    "completed": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "skipped": []
+  },
+  "acceptance": {
+    "run": "run_20261025_133204",
+    "passed": false,
+    "failures": [
+      "mission_not_complete",
+      "vehicle_0_truth_home_not_confirmed"
+    ],
+    "mission_phase": "ABORTED",
+    "flight_elapsed_s": 140.92,
+    "qualified_pressure_n": {
+      "0": [
+        294.1438
+      ],
+      "1": [
+        299.1084
+      ],
+      "2": [
+        306.8907,
+        58.4102
+      ],
+      "3": [
+        305.7447
+      ]
+    },
+    "truth_home_xy_tolerance_m": 0.05,
+    "truth_home_z_tolerance_m": 0.035,
+    "truth_max_age_s": 0.2,
+    "landings": [
+      {
+        "vehicle": 0,
+        "xy_error_m": 0.09713606299418044,
+        "z_error_m": 0.03999718273814268,
+        "truth_age_s": 0.015,
+        "passed": false
+      },
+      {
+        "vehicle": 1,
+        "xy_error_m": 0.00908928124209126,
+        "z_error_m": 0.0009997928740470563,
+        "truth_age_s": 0.015,
+        "passed": true
+      },
+      {
+        "vehicle": 2,
+        "xy_error_m": 0.004383317138056968,
+        "z_error_m": 0.0009983719902078025,
+        "truth_age_s": 0.015,
+        "passed": true
+      },
+      {
+        "vehicle": 3,
+        "xy_error_m": 0.01700144659059856,
+        "z_error_m": 0.0009993097650389249,
+        "truth_age_s": 0.015,
+        "passed": true
+      }
+    ],
+    "drone_contact_pair_samples": 0,
+    "drone_contacts": [],
+    "unrecoverable_events": []
+  },
+  "shutdown": {
+    "checked_by": "build/rmuc2027/verify_shutdown.py",
+    "manager_stopped": true,
+    "alive": [],
+    "leftover_pgrep": "no match (exit 1) for gz sim|px4|drone_companion_runner|team_coordinator|sensor_gateway|evaluate_linux"
+  },
+  "physics": {
+    "world_sdf": "<physics name=\"calibration_physics\" type=\"ignored\"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>",
+    "plugin": "<plugin filename=\"gz-sim-physics-system\" name=\"gz::sim::systems::Physics\" />",
+    "engine_selection": "world.sdf 未在 <physics> 中声明引擎，Physics 插件也未传 engine 参数，使用该插件默认引擎；<physics type=\"ignored\"> 表示该配置档名不选择引擎。",
+    "gravity": "0 0 -9.80665"
+  },
+  "host_binaries": {
+    "drone_companion_runner": {
+      "sha256": "50ed6d639332456276c84097e3a39a7fbccfa4296db8657fd71c1a9be7b10721",
+      "rebuilt_from_current_source": true,
+      "note": "relinked from current source before the trial"
+    },
+    "team_coordinator": {
+      "sha256": "e6b4fab91e97775f5b7a5f4fc2a8887f5c54463cc60d586717699155f2595765",
+      "rebuilt_from_current_source": false,
+      "note": "cmake reported up-to-date; no recompile, binary unchanged"
+    }
+  },
+  "configuration": {
+    "landing_alignment_height_m": 0.08,
+    "descent_speed_mps": 0.2,
+    "landing_order": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "landing_alignment_tolerance_m": 0.025,
+    "landing_alignment_stable_s": 0.5,
+    "landing_require_structural": true,
+    "bounded_landing_relocalization": true,
+    "home_ground_z_m": 1.600000023841858
+  },
+  "terrain": {
+    "terrain.sah.rmtmap": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "terrain.sah.rmtmap.manifest.json": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34",
+    "terrain_triangles.f32": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6"
+  }
+}
