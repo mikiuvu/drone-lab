@@ -1,0 +1,11 @@
+target=10.132.86.1
+started_utc=2026-10-25T13:54:20.988Z
+
+Source     : DESKTOP-OMA8G0G
+Address    : 10.132.86.1
+Status     : Success
+Latency    : 0
+BufferSize : 32
+
+received=1
+finished_utc=2026-10-25T13:54:20.990Z

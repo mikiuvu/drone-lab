@@ -1,0 +1,93 @@
+{
+  "task": "board-health-evening-20261025",
+  "date": "2026-10-25",
+  "scope": "read-only board health check; original bytes copied from work/board-health-evening-20261025",
+  "origin_dir": "work/board-health-evening-20261025",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "files": [
+    {
+      "name": ".gitattributes",
+      "origin_path": "authored in docs/research-20261025/results/board-health-evening-20261025",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "name": "00-host-time.txt",
+      "origin_path": "work/board-health-evening-20261025/00-host-time.txt",
+      "bytes": 196,
+      "sha256": "a4de3dcd630df968db00f450a09f94d3c47b37ae7ebb052e3236c83f3390cb0b"
+    },
+    {
+      "name": "10-adapter-pnp-chain.txt",
+      "origin_path": "work/board-health-evening-20261025/10-adapter-pnp-chain.txt",
+      "bytes": 3691,
+      "sha256": "ac71edc50b783b800c93f61706a46f42a3486b52ab533433ec882937560cb1e0"
+    },
+    {
+      "name": "20-ping-10.132.85.1.txt",
+      "origin_path": "work/board-health-evening-20261025/20-ping-10.132.85.1.txt",
+      "bytes": 221,
+      "sha256": "176c33df979c3fbe1a424dd6662e6fa3f7386762fb2c4952ee05a37d996e28c4"
+    },
+    {
+      "name": "21-tcp22-10.132.85.1-attempt1.json",
+      "origin_path": "work/board-health-evening-20261025/21-tcp22-10.132.85.1-attempt1.json",
+      "bytes": 814,
+      "sha256": "20ed8b2936991fbd00ba89c82362e11b3886c885d3055be0a7a1d937d0884e51"
+    },
+    {
+      "name": "22-ping-10.132.86.1.txt",
+      "origin_path": "work/board-health-evening-20261025/22-ping-10.132.86.1.txt",
+      "bytes": 221,
+      "sha256": "4583325a6199bcbbffa98a998d00838ba4674caf2c8bf784eb068257adb8a8de"
+    },
+    {
+      "name": "23-tcp22-10.132.86.1-attempt1.json",
+      "origin_path": "work/board-health-evening-20261025/23-tcp22-10.132.86.1-attempt1.json",
+      "bytes": 840,
+      "sha256": "46aba2dfd5ad57490743da9764eb55d335533351b2a7aa1f3389f06f2c489384"
+    },
+    {
+      "name": "30-net-neighbor-post.txt",
+      "origin_path": "work/board-health-evening-20261025/30-net-neighbor-post.txt",
+      "bytes": 256,
+      "sha256": "fca47579f25b36a4f9036e7a35e48b32b6a4ea5a443086f4c9745b35b6990781"
+    },
+    {
+      "name": "board-health-evening-summary.json",
+      "origin_path": "authored in docs/research-20261025/results/board-health-evening-20261025",
+      "bytes": 4621,
+      "sha256": "aab3a766e3038515736daf07928e8c22f734e183f8fef001e4028c59f30a498d"
+    },
+    {
+      "name": "README.md",
+      "origin_path": "authored in docs/research-20261025/results/board-health-evening-20261025",
+      "bytes": 4281,
+      "sha256": "8b3d668fce8050aa8630a8183aeb4d34398a1c1249c79c412b4ac290fe40d416"
+    },
+    {
+      "name": "scripts/adapter-pnp-chain.ps1",
+      "origin_path": "work/board-health-evening-20261025/adapter-pnp-chain.ps1",
+      "bytes": 1723,
+      "sha256": "4f1e79f81d8fe0f7a5679b1deb2698a8d5bf8511a7745a3da8c83ae37e62dda9"
+    },
+    {
+      "name": "scripts/ping-single.ps1",
+      "origin_path": "work/board-health-evening-20261025/ping-single.ps1",
+      "bytes": 797,
+      "sha256": "cfee767b5a9db1bdb03bdf908edab109eed3350b48c21caf84cfa683a2a2ae27"
+    },
+    {
+      "name": "scripts/run-probe.ps1",
+      "origin_path": "work/board-health-evening-20261025/run-probe.ps1",
+      "bytes": 3307,
+      "sha256": "d7f9051f4c46c78737f54551c9761b4a5017a9036822b7508ccba2bd4bcf06cb"
+    },
+    {
+      "name": "scripts/tcp22-banner.ps1",
+      "origin_path": "work/board-health-evening-20261025/tcp22-banner.ps1",
+      "bytes": 2745,
+      "sha256": "594cff842110b2f8ae3217356271f4e48b593007aaeea14fb7e7379ca39ff92b"
+    }
+  ]
+}
