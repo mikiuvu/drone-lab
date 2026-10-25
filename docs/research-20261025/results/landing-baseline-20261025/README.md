@@ -25,7 +25,7 @@ xy 误差 0.097 m 对 0.083 m。
 | 时刻 s | 事件 |
 | ---: | --- |
 | 108.90 | 模式 `PEER_REFERENCE`，XY 误差 0.013 m，真值距 home 0.011 m，z=1.810 m |
-| 109.40 | 模式转 `STRUCTURAL`，XY 误差跳到 0.089 m，`xy_uncertainty` 0.283→0.037；真值仍距 home 0.011 m，z=1.719 m |
+| 109.36 | 窗口内首个 `accepted` 地形更新：模式 `PEER_REFERENCE`→`STRUCTURAL`，XY 误差 0.0246→0.0880 m，`xy_uncertainty` 0.283→0.037；真值仍距 home 0.011 m，z=1.719 m |
 | 109.4–110.9 | 误差稳定约 0.09 m，`xy_uncertainty` 收敛到 0.010，`xy_structural_valid` 全程为真 |
 | 110.90 | 真值距 home 0.097 m，z=1.666 m |
 | 111.0–145.4 | 真值固定在 `(-1.277, -0.984, 1.656)`；估计自认在 home 中心，误差约 `(+0.09, -0.02)` |
@@ -35,13 +35,27 @@ xy 误差 0.097 m 对 0.083 m。
 高度是 1.616 m（`home_ground_z_m` + 机体半高 0.016）。接触日志记录的对象是
 `rmuc_2027::terrain` 单一碰撞体，不能据此判定所接触的具体三角或部件，凸边只是与高度一致的候选。
 
+### 首次错误更新
+
+`jump-verification.json` 用记录行定位窗口内第一个 `accepted` 帧：曝光时刻 109.297 s、融合状态
+时刻 109.361 s 的 0 号 ToF，`reason=terrain_point_to_plane_rank_3_cumulative_3`。该次更新在
+`STRUCTURAL` 方向一次把状态 XY 移动 0.1087 m，并把模式从 `PEER_REFERENCE` 切到 `STRUCTURAL`；
+按融合时刻的真值插值（真值约 31 Hz，插值比例 0.87）XY 误差由 0.0246 m 变为 0.0880 m。更早的
+accepted 帧（融合时刻 105.521 s 传感器 0、106.481 s 与 106.541 s 传感器 2）同样把误差推高
+0.03–0.09 m，其中 106.541 s 也切到 `STRUCTURAL`。
+
+真值在该窗口是单条连续轨迹的插值采样，不是独立重复；`estimate_before/after` 只确定这一次更新，
+不含估计器内部缓存与线性化中间量，因此不是逐位完整的 EKF 重放。
+
 ## 关键更新过程
 
-109.4 s 之前 0 号模式为 `PEER_REFERENCE`，XY 误差约 0.013 m。109.4 s 模式转 `STRUCTURAL`，
-误差跳到 0.089 m、`xy_uncertainty` 由 0.283 降到 0.037；此后误差稳定约 0.09 m，
-`xy_uncertainty` 收敛到 0.010、`xy_structural_valid` 全程为真。同期 `independent_map_preferred`
-从 109.5 s 持续到结束，抑制队友约束。真值在 109.4 s 仍距 home 0.011 m、z=1.719 m，
-说明偏差先出现在估计侧，随后机体才被引导外移。
+108.90 s 采样点上 0 号模式为 `PEER_REFERENCE`，XY 误差约 0.013 m。窗口内第一个 `accepted` 的
+地形更新在融合时刻 109.361 s（曝光 109.297 s）：该次更新把模式从 `PEER_REFERENCE` 切到
+`STRUCTURAL`，XY 一次移动 0.1087 m，误差由 0.0246 m 变为 0.0880 m；0.013 m 与 0.088 m 分属
+不同时刻，不是同一次更新的前后值。此后误差稳定约 0.09 m，`xy_uncertainty` 由 0.283 降到 0.037
+再收敛到 0.010、`xy_structural_valid` 全程为真。同期 `independent_map_preferred` 从 109.5 s
+持续到结束，抑制队友约束。真值在 109.4 s 仍距 home 0.011 m、z=1.719 m，说明偏差先出现在
+估计侧，随后机体才被引导外移。
 
 ## 与 230101 的差异
 
@@ -97,6 +111,9 @@ mixed-pixel 0.05/0.10，range-sigma / bias / scale / frame-bias 均为 0.0。可
 
 - `baseline-summary.json`：版本、配置、二进制与地形哈希、验收、停止记录。
 - `tof-input-coverage.json`：记录开关、覆盖区间与窗口帧数。
-- `bounded-slices.json`：有界原始片段的来源、行数、字节与 SHA-256。
-- `bounded-raw/`：`tof_input`、`estimate`、`contacts` 的有界原始行（保持原始字节）。
-- `scripts/`：片段抽取、汇总与时间线分析脚本。
+- `bounded-slices.json`：每个有界原始片段的来源日志、源文件 SHA-256、过滤条件、行数、字节与
+  片段 SHA-256。
+- `bounded-raw/`：`tof_input`、`estimate`、`contacts`、`truth`、`fusion(uwb/independent_map_preferred)`
+  的有界原始行（保持原始字节）。
+- `jump-verification.json`：首次错误更新的曝光/融合时刻、前后状态与真值插值核对。
+- `scripts/`：片段抽取、首次错误更新核对、汇总与时间线分析脚本。
