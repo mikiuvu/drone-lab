@@ -1,7 +1,7 @@
 7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c  bytes=13  .gitattributes
 c907567284d7b39bac1599c4f4ac8bbeec90539d6e69391759dbd8d51c59d1d8  bytes=2439  as-run-evidence.txt
 0c24a7fef347d7a9526f868102ff1f2e45f5639b44c12fb50331cf8b1d1ae0b2  bytes=3921  diagnostic-v2-divergence.txt
-404ebf755bf8a66097bd827298768c888835de3744f978a7485866cad0bbdd6a  bytes=3602  README.md
+75a7b29fdce476a67ccda6e52d5a266c110f74832f22b7bab9a9d8c11e7347b2  bytes=3562  README.md
 ee6759f9432af7814d523ca1a8ac1d7a0a702bdde0ca9505d34e2100ea0be823  bytes=3171  scripts/collect_run.py
 b4c4ffa98abdfe4ffb0b165e0970ac7b2dff787d97af76aa7075c3a641d2a512  bytes=3696  scripts/diagnose_v2_landing.py
 d9e970ea10d39db5112f13324d1028235bc7939e5e75eb96fbfabd9ac9f7d3e5  bytes=4027  scripts/run-trial.ps1

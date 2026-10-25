@@ -6,7 +6,7 @@ landing-support-guard 的 as-run trial 命令与配置。物理判定未通过�
 
 ## 运行
 
-`run_20261025_221944`，mission `team_contact`，4 机，真实物理。sim_seconds=138.517，
+`run_20261025_221944`，mission `team_contact`，4 机，Gazebo 刚体物理仿真。sim_seconds=138.517，
 flight_elapsed_s=134.6。团队完成四机接触（`completed=[0,1,2,3]`）后于降落阶段超时：
 `phase=ABORTED`，`reason=降落阶段超时，等待着地停机反馈`。
 
@@ -14,7 +14,7 @@ flight_elapsed_s=134.6。团队完成四机接触（`completed=[0,1,2,3]`）后�
 `pgrep=1`（无残留）、`collect=0`、`physical_validation=1`（源码约定 1 = 物理判定不通过）。
 trial 退出码 0 只表示仿真按时收尾，不构成验收通过。
 
-## 真值物理判定（XY 0.05 / Z 0.035 / truth age 0.2）
+## 真值物理判定（XY 0.05 m / Z 0.035 m / truth age 0.2 s）
 
 `passed=false`，`failures=[mission_not_complete, vehicle_0_truth_home_not_confirmed,
 vehicle_1_truth_home_not_confirmed, vehicle_2_truth_home_not_confirmed]`。四机触压
@@ -34,18 +34,18 @@ vehicle_1_truth_home_not_confirmed, vehicle_2_truth_home_not_confirmed]`。四�
 | 2.0 m | 72.421 s | 2.0242 m | FLOW_DRIFT |
 | 5.0 m | 76.613 s | 5.0639 m | FLOW_DRIFT |
 
-LAND_ALL 起点 80.781 s，其边界处分歧已达 8.7177 m，说明分歧早于降落阶段形成。模式时间线显示
-2 号机长时间处于 FLOW_DRIFT / PEER_REFERENCE（`xy_uncertainty`≈0.28），STRUCTURAL 窗口短暂；
-全程融合原因以 `reference_stale`（5357）与 `too_few_structural_returns`（5254）为主。
+LAND_ALL 起点 80.781 s，>5 m 的记录（76.613 s）早于降落阶段。模式时间线显示 2 号机长时间处于
+FLOW_DRIFT / PEER_REFERENCE（`xy_uncertainty`≈0.28），STRUCTURAL 窗口短暂；全程融合原因计数：
+`uwb_innovation_gated` 7592、`SIM_HEIGHT_ASSIST` 6925、`optical_flow_velocity` 6764、
+`reference_stale` 5357、`too_few_structural_returns` 5254。
 
 上表时间是"逐真值采样 + 20 ms 最近邻对齐"口径下的首次记录，不是精确物理越阈时刻。本次诊断
 未把某条 ToF/融合更新与某次分歧配对（那需要 fusion 前后估计与真值插值），因此不归因于任何单条
-融合，也不推断 OOM 或碰撞。一次运行轨迹不同不能证明严格因果，只说明候选没有动态通过证据。
+融合。一次运行轨迹不同不能证明严格因果，只说明候选没有动态通过证据。
 
 ## 未覆盖
 
-- 不是受控 A/B，只有候选一次运行；基线运行来自另一项改动（support guard）。
-- 不给出根因结论，不把静态 9 例收益当作动态结果。
+- 单次运行不提供受控 A/B 因果结论，不把静态 9 例收益当作动态结果。
 
 ## 文件
 
