@@ -7,6 +7,11 @@
 远端返回值参与判定：远端非零退出直接抛出，不会留下看似成功的结果。
 上传后逐个核对远端 SHA-256 与本地值，并独立记录远端哈希；下载后再核对结果文件两侧哈希。
 --measurements 可把一个预生成的 ToF 量测文件一并上传并校验哈希，让板端只承担估计器负载。
+
+--map 省略时取 simulation/maps/rmuc_2027.json 声明的 terrain_index_file（相对
+terrain_triangles_file 的父目录），上传前按 <索引文件名>.manifest.json 核对源与索引的字节数和
+FNV-1a 64 指纹，缺索引或不一致时报出离线构建命令。显式 --map 只按给定路径上传，不套用默认地图
+的源做核对，便于继续使用实验用紧凑地形。
 """
 
 import argparse
@@ -23,8 +28,50 @@ import paramiko
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_KNOWN_HOSTS = ROOT / "downloads/nano-ram-recovery/known_hosts"
 DEFAULT_BINARY = ROOT / "build/research-riscv64/board_localization_replay"
-DEFAULT_MAP = ROOT / "build/board-localization-20261024/terrain_rmuc2027.rmtmap"
+DEFAULT_MAP_CONFIG = ROOT / "simulation/maps/rmuc_2027.json"
 DEFAULT_TRAJECTORY = ROOT / "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl"
+TERRAIN_INDEX_BUILD = "python simulation/build_terrain_index.py"
+MANIFEST_SUFFIX = ".manifest.json"
+MANIFEST_SCHEMA = 1
+MANIFEST_BUILDER = "simulation/build_terrain_index.py"
+FNV_OFFSET_BASIS = 14695981039346656037
+FNV_PRIME = 1099511628211
+
+
+def fnv1a64_file(path):
+    """流式计算 FNV-1a 64，返回固定 16 位小写十六进制。"""
+    digest = FNV_OFFSET_BASIS
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            for byte in block:
+                digest ^= byte
+                digest = (digest * FNV_PRIME) & 0xFFFFFFFFFFFFFFFF
+    return "{:016x}".format(digest)
+
+
+def terrain_paths():
+    """地图 JSON 声明的原始网格与预建索引路径；索引相对原始网格的父目录解析。"""
+    config = json.loads(DEFAULT_MAP_CONFIG.read_text(encoding="utf-8"))
+    raw = (DEFAULT_MAP_CONFIG.parent / config["terrain_triangles_file"]).resolve()
+    value = Path(config["terrain_index_file"])
+    return raw, (value if value.is_absolute() else raw.parent / value)
+
+
+def verify_terrain_index(index, raw):
+    """按 manifest 核对源与索引的字节数和 FNV-1a 64；任何不一致都抛异常。"""
+    if not index.is_file():
+        raise RuntimeError("terrain index missing: {}; rebuild with: {}".format(index, TERRAIN_INDEX_BUILD))
+    manifest = Path(str(index) + MANIFEST_SUFFIX)
+    if not manifest.is_file():
+        raise RuntimeError("terrain index manifest missing: {}; rebuild with: {}".format(manifest, TERRAIN_INDEX_BUILD))
+    recorded = json.loads(manifest.read_text(encoding="utf-8"))
+    if recorded.get("schema") != MANIFEST_SCHEMA or recorded.get("builder") != MANIFEST_BUILDER:
+        raise RuntimeError("terrain index manifest unsupported: {}; rebuild with: {}".format(manifest, TERRAIN_INDEX_BUILD))
+    for key, path in (("source", raw), ("index", index)):
+        entry = recorded.get(key)
+        if not isinstance(entry, dict) or entry.get("name") != path.name or \
+                entry.get("bytes") != path.stat().st_size or entry.get("fnv1a64") != fnv1a64_file(path):
+            raise RuntimeError("terrain {} does not match {}; rebuild with: {}".format(key, manifest, TERRAIN_INDEX_BUILD))
 
 
 def sha256(path):
@@ -70,7 +117,8 @@ def main():
     parser.add_argument("--host", default="10.132.85.1")
     parser.add_argument("--known-hosts", type=Path, default=DEFAULT_KNOWN_HOSTS)
     parser.add_argument("--binary", type=Path, default=DEFAULT_BINARY)
-    parser.add_argument("--map", type=Path, default=DEFAULT_MAP)
+    parser.add_argument("--map", type=Path, default=None,
+                        help="紧凑地形 .rmtmap；省略时取地图 JSON 声明的预建索引")
     parser.add_argument("--trajectory", type=Path, default=DEFAULT_TRAJECTORY)
     parser.add_argument("--measurements", type=Path, default=None,
                         help="可选：预生成的 ToF 量测文件，上传后让板端只跑估计器")
@@ -83,6 +131,18 @@ def main():
     parser.add_argument("--paced", default="0")
     parser.add_argument("--password-env", default="NANO_SSH_PASSWORD")
     args = parser.parse_args()
+
+    # 省略 --map 时用地图声明的预建索引，并按 manifest 核对源与索引。
+    if args.map is None:
+        try:
+            raw, args.map = terrain_paths()
+        except (OSError, ValueError, KeyError) as error:
+            parser.error("cannot resolve the default terrain index ({}); rebuild with: {}".format(
+                error, TERRAIN_INDEX_BUILD))
+        try:
+            verify_terrain_index(args.map, raw)
+        except (OSError, ValueError, RuntimeError) as error:
+            parser.error(str(error))
 
     required = [args.binary, args.map, args.trajectory, args.known_hosts]
     if args.measurements is not None:

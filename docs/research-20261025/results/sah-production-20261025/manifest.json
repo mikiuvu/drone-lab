@@ -1,0 +1,148 @@
+{
+  "task": "sah-production-20261025",
+  "date": "2026-10-25",
+  "goal": "地图声明预建 SAH 索引，离线构建脚本产出索引与 manifest，伴随程序启动期校验后按紧凑格式加载，板端定位默认地图指向同一产物。",
+  "scope": {
+    "map": "simulation/maps/rmuc_2027.json",
+    "builder": "simulation/build_terrain_index.py",
+    "index_contract": "simulation/companion/include/companion/terrain_index.hpp",
+    "runner": "simulation/companion/src/runner.cpp",
+    "build_entry": "simulation/build_linux.py",
+    "board_default": "scripts/run_board_localization.py",
+    "interface_doc": "simulation/companion/INTERFACE.md",
+    "tool_doc": "simulation/research/terrain-sah.md",
+    "tests": "simulation/tests/test_terrain_index.py"
+  },
+  "source_mesh": {
+    "path": "simulation/models/terrain/rmuc_2027/terrain_triangles.f32",
+    "bytes": 27967968,
+    "faces": 776888,
+    "sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+    "fnv1a64": "afba4bb110633f1b"
+  },
+  "index": {
+    "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+    "bytes": 40881892,
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "fnv1a64": "38e2f0ab849610b7",
+    "format": "RMTMAP1",
+    "version": 1,
+    "triangles": 728933,
+    "nodes": 275275,
+    "leaves": 137638,
+    "leaf_limit": 8,
+    "note": "与历史验收 build/tof-bvh-sah-20261024/sah-map/terrain_rmuc2027.sah.rmtmap 同 SHA-256"
+  },
+  "index_manifest": {
+    "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json",
+    "bytes": 1667,
+    "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34",
+    "copy": "index-manifest.json"
+  },
+  "baseline_median_map": {
+    "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+    "bytes": 40461668,
+    "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+  },
+  "builder": {
+    "command": "python simulation/build_terrain_index.py --map simulation/maps/rmuc_2027.json --work-dir work/sah-production-20261025",
+    "status": "rebuilt",
+    "tools_dir": "work/sah-production-20261025/build",
+    "cache_check": "up-to-date",
+    "cache_check_log": "host/cache-check.json",
+    "build_record": {
+      "sah_splits": 137637,
+      "median_splits": 0,
+      "max_internal_depth": 35,
+      "max_leaf_depth": 36,
+      "bijection": true,
+      "record_mismatches": 0
+    }
+  },
+  "runner_binaries": [
+    {"config": "Release, 无 OpenCV/NPU", "path": "work/sah-production-20261025/build-companion/drone_companion_runner", "bytes": 1006288, "sha256": "c548e9ea4055a9fb7dd53cdd287914c3272f281fee8cb167fc66cac455b7f336"},
+    {"config": "主机 NPU（CVI NPU + OpenCV）", "path": "work/npu-vision-20261025/build-npu/drone_companion_runner", "bytes": 97367168, "sha256": "512b863760488e79dbe9990e3e7e71b5a8808e994580b49d260d24f9a498d2e6"},
+    {"config": "riscv64 musl 交叉（CVI NPU + OpenCV）", "path": "work/npu-vision-20261025/cross-npu-runner/drone_companion_runner", "bytes": 1129384, "sha256": "6a41d27262a3f481b65a5182298811a5308ee3f0f9e0e95a9dc088a710423c30"}
+  ],
+  "verification": {
+    "runner_startup": {
+      "command": "work/sah-production-20261025/build-companion/drone_companion_runner --vehicle 0 --map simulation/maps/rmuc_2027.json --config simulation/config.json --runtime work/sah-production-20261025/runner-runtime --duration 0.03",
+      "exit_status": 0,
+      "log": "host/runner-startup.jsonl"
+    },
+    "ray_verify": {
+      "command": "work/sah-production-20261025/build/terrain_compact_tool verify simulation/models/terrain/rmuc_2027/terrain_triangles.f32 simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "poses": 13328,
+      "rays": 2558976,
+      "both_hit": 1184855,
+      "both_miss": 1374121,
+      "hit_disagree": 0,
+      "depth_mismatch": 0,
+      "max_abs_depth_diff_m": 0.0,
+      "rms_depth_diff_m": 0.0,
+      "autodetect_hit_disagree": 0,
+      "autodetect_depth_mismatch": 0,
+      "raw_log": "host/verify-raw-index.stdout.log",
+      "parsed": "host/verify-raw-index.json",
+      "raw_note": "原始日志含 wsl.exe 转发告警与 NUL 字节；parsed 由原始日志中截取的有界完整 JSON 对象重新序列化，两者都保留"
+    },
+    "replay": {
+      "binary": "work/sah-production-20261025/build/board_localization_replay",
+      "trajectory": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "window": {"start_s": 7.0, "seconds": 10.0, "eval_start_s": 3.0, "tof_hz": 15.0, "seed": 2027, "vehicles": 1, "paced": 1},
+      "frames": {
+        "baseline_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+        "sah_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+        "reference_path": "build/localization-realtime-host/recompute/frames.jsonl",
+        "reference_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+        "bytes": 325222,
+        "lines": 454,
+        "file": "host/frames-sah.jsonl"
+      },
+      "metrics_equal": {
+        "xy_rmse_m": 0.03692680576521179,
+        "max_xy_error_m": 0.13725545609129491,
+        "samples": 1001,
+        "xy_valid_fraction": 1.0
+      },
+      "tof": {"frames": 453, "cells": 28992, "cells_valid": 7907, "fused_accepted": 271, "order_violations": 0},
+      "raw": ["host/baseline-result.json", "host/sah-result.json"]
+    }
+  },
+  "tests": {
+    "command": "python -m pytest simulation/tests/test_terrain_index.py -v -p no:cacheprovider",
+    "environment": {
+      "DRONE_COMPANION_BIN": "work/sah-production-20261025/build-companion/drone_companion_runner",
+      "TERRAIN_COMPACT_TOOL": "work/sah-production-20261025/build/terrain_compact_tool",
+      "TERRAIN_SAH_TOOL": "work/sah-production-20261025/build/terrain_sah_tool"
+    },
+    "python": "3.12.10",
+    "pytest": "9.1.1",
+    "collected": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 18.21,
+    "log": "pytest-terrain-index.log",
+    "log_sha256": "da9845a7f1a1f57143819792f885d11f1bf95598f4ebef4215f4a304e27ecf7b"
+  },
+  "evidence_files": {
+    ".gitattributes": {"bytes": 67, "sha256": "1beb30b87394e658f1d202094d88ad5632db5c39d8082a4ac9f89eeab858a297"},
+    "findings.md": {"bytes": 4576, "sha256": "548fc5a8753d7ab35b02c4501a8d6fc2be11275ea6653791be1d2a2938a73061"},
+    "host/baseline-result.json": {"bytes": 3594, "sha256": "37c535869e5c7cf24b421565e2e5ac8fba86d2fc97db5c3afebb40ed4a0373e9"},
+    "host/cache-check.json": {"bytes": 650, "sha256": "2590fe8072fb45b72cdd9e1a3d31e0e4290cd045f173767194bb0d97505fffa5"},
+    "host/frames-sah.jsonl": {"bytes": 325222, "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"},
+    "host/runner-startup.jsonl": {"bytes": 227, "sha256": "7613ab1b27d9f78f4595fd372de89346416d1fd936125042c3994601bc550516"},
+    "host/sah-result.json": {"bytes": 3639, "sha256": "7eb0554096aec9e8773f937f13bac6eda40743f2b23f650dc91f4a40da5ad814"},
+    "host/verify-raw-index.json": {"bytes": 698, "sha256": "7bb0e5e4c0a8e8ab0f5118705ed618c6d939e792e8b278567f6b6ee628031af4"},
+    "host/verify-raw-index.stdout.log": {"bytes": 851, "sha256": "ced9de6e57a8e36c0fc20eae64722b965a094a224db04abac614739f6463985c"},
+    "index-manifest.json": {"bytes": 1667, "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34"},
+    "pytest-terrain-index.log": {"bytes": 2568, "sha256": "da9845a7f1a1f57143819792f885d11f1bf95598f4ebef4215f4a304e27ecf7b"}
+  },
+  "notes": [
+    "主机测量，不含板端吞吐或飞行复现。",
+    "FNV-1a 64 只做一致性核对，不构成安全承诺；SHA-256 与工具依赖源码哈希由离线构建脚本负责。",
+    "索引与 manifest 位于 gitignore 的地形模型目录，是运行依赖，不入库。",
+    "index-manifest.json 是 simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json 的逐字节副本。"
+  ]
+}

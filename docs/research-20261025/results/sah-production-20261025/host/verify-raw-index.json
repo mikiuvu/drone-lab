@@ -1,0 +1,22 @@
+{
+  "autodetect_depth_mismatch": 0,
+  "autodetect_hit_disagree": 0,
+  "autodetect_max_abs_depth_diff_m": 0.0,
+  "autodetect_storage_bytes": 40881852,
+  "autodetect_triangles": 728933,
+  "both_hit": 1184855,
+  "both_miss": 1374121,
+  "command": "verify",
+  "compact_storage_bytes": 40881852,
+  "compact_triangles": 728933,
+  "depth_mismatch": 0,
+  "file": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+  "hit_disagree": 0,
+  "max_abs_depth_diff_m": 0.0,
+  "poses": 13328,
+  "rays": 2558976,
+  "reference_storage_bytes": 40461628,
+  "reference_triangles": 728933,
+  "rms_depth_diff_m": 0.0,
+  "terrain": "simulation/models/terrain/rmuc_2027/terrain_triangles.f32"
+}

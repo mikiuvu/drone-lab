@@ -1,0 +1,18 @@
+{
+  "status": "up-to-date",
+  "reason": "up to date",
+  "map": "D:\\Robomaster code\\drone\\simulation\\maps\\rmuc_2027.json",
+  "source": {
+    "name": "terrain_triangles.f32",
+    "bytes": 27967968,
+    "sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+    "fnv1a64": "afba4bb110633f1b"
+  },
+  "index": {
+    "name": "terrain.sah.rmtmap",
+    "bytes": 40881892,
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "fnv1a64": "38e2f0ab849610b7"
+  },
+  "manifest": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap.manifest.json"
+}

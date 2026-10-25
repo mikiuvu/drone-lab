@@ -5,6 +5,7 @@
   "season": 2027,
   "world_file": "../worlds/rmuc_2027.sdf",
   "terrain_triangles_file": "../models/terrain/rmuc_2027/terrain_triangles.f32",
+  "terrain_index_file": "terrain.sah.rmtmap",
   "terrain_height_grid": "../models/terrain/rmuc_2027/terrain_height_grid.npz",
   "provenance": "RMUC2027_V1.0.0.stp；部件实例与坐标变换见 cad_import，网格校验见 models/terrain/rmuc_2027/provenance.json。",
   "bounds": {

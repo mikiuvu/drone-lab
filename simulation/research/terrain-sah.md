@@ -4,6 +4,37 @@
 写出同格式新地图与构建摘要。三角形 36 B 顶点位模式与每面 8 B 平行判定阈值逐字节搬运，只改变
 记录顺序；叶子沿用 8，节点按前序编号。
 
+## 生产索引
+
+`simulation/build_terrain_index.py` 把地图声明的原始网格离线转成预建索引并写 manifest；
+`simulation/build_linux.py` 在伴随程序构建与测试之后调用同一脚本，正式构建入口一次产出索引。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath 'D:\Robomaster code\drone'
+python simulation/build_terrain_index.py
+if ($LASTEXITCODE -ne 0) { throw 'terrain index build failed' }
+```
+
+- 输入输出取自 `simulation/maps/rmuc_2027.json`：`terrain_triangles_file` 是原始 float32 网格，
+  `terrain_index_file` 取值相对该网格的父目录。RMUC2027 的索引落在
+  `simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap`，与源同目录，属生成物不入库。
+- 步骤：cmake Release 构建 `terrain_compact_tool` 与 `terrain_sah_tool` → `terrain_compact_tool
+  export` 导出中位数 BVH 紧凑地形 → `terrain_sah_tool` 重建 SAH → `terrain_compact_tool load`
+  自检 → 原子替换索引 → 最后写 manifest。工具构建目录、中间地图与摘要都在 `work/`。
+- manifest 为 `<索引文件名>.manifest.json`：源与索引的名称、字节数、SHA-256 与 FNV-1a 64
+  （16 位小写十六进制），索引的格式/版本/三角形/节点/叶子/叶上限，SAH 构建统计，以及决定索引
+  内容的工具依赖源码 SHA-256。
+- 缓存：源、工具依赖与既有产物三者全部一致时跳过重建；源或工具变化、索引损坏、manifest 字段
+  不符都会重建。工具失败或校验失败保留原有完整产物；索引与 manifest 各自先落同目录临时文件再
+  原子替换，中断只留下新索引与旧 manifest 的不一致状态，启动校验会拒绝它。
+- 安装前按解析后的路径拒绝索引与原始网格同路、manifest 与源或索引同路，以及索引与源互为硬
+  链接（同一 inode）；源或索引路径为目录也直接拒绝，不会覆盖源。
+- 运行期：伴随程序在地图声明 `terrain_index_file` 时只按紧凑格式加载该索引，并核对 manifest 与
+  源、索引的字节数和 FNV-1a 64；缺失或不一致时报出 `python simulation/build_terrain_index.py`，
+  不回退原始网格。`scripts/run_board_localization.py` 省略 `--map` 时取同一份索引并按 manifest
+  核对，显式 `--map` 保持原语义。
+
 ## 构建
 
 WSL Ubuntu-22.04（g++ 11.4）Release 构建，产物落在 `work/`。

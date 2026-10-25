@@ -1,0 +1,1 @@
+{"gnss_position_ignored":true,"height_assist_allowed":true,"kind":"startup","map":"simulation/maps/rmuc_2027.json","mavlink_local_port":14540,"mavlink_remote_port":14580,"simulation_only":true,"source":"ESTIMATE","vehicle":0}

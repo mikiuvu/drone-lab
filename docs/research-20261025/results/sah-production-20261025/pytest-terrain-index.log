@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- D:\Robomaster code\drone\.venv\Scripts\python.exe
+rootdir: D:\Robomaster code\drone
+collecting ... collected 21 items
+
+simulation/tests/test_terrain_index.py::test_raw_grid_is_used_without_index_key PASSED [  4%]
+simulation/tests/test_terrain_index.py::test_declared_index_is_loaded_in_compact_format PASSED [  9%]
+simulation/tests/test_terrain_index.py::test_relative_index_resolves_next_to_the_source PASSED [ 14%]
+simulation/tests/test_terrain_index.py::test_copied_runtime_map_resolves_against_the_absolute_source PASSED [ 19%]
+simulation/tests/test_terrain_index.py::test_absolute_index_value_is_used PASSED [ 23%]
+simulation/tests/test_terrain_index.py::test_missing_index_reports_the_build_command PASSED [ 28%]
+simulation/tests/test_terrain_index.py::test_missing_manifest_is_rejected PASSED [ 33%]
+simulation/tests/test_terrain_index.py::test_source_change_is_rejected PASSED [ 38%]
+simulation/tests/test_terrain_index.py::test_index_corruption_is_rejected PASSED [ 42%]
+simulation/tests/test_terrain_index.py::test_manifest_schema_and_builder_are_strict[2-simulation/build_terrain_index.py-schema unsupported] PASSED [ 47%]
+simulation/tests/test_terrain_index.py::test_manifest_schema_and_builder_are_strict[4294967297-simulation/build_terrain_index.py-schema unsupported] PASSED [ 52%]
+simulation/tests/test_terrain_index.py::test_manifest_schema_and_builder_are_strict[1-other/tool.py-builder mismatch] PASSED [ 57%]
+simulation/tests/test_terrain_index.py::test_manifest_index_name_mismatch_is_rejected PASSED [ 61%]
+simulation/tests/test_terrain_index.py::test_index_key_without_raw_key_is_rejected PASSED [ 66%]
+simulation/tests/test_terrain_index.py::test_builder_rebuilds_then_serves_cache PASSED [ 71%]
+simulation/tests/test_terrain_index.py::test_builder_rebuilds_when_source_changes PASSED [ 76%]
+simulation/tests/test_terrain_index.py::test_builder_rebuilds_when_index_is_corrupted PASSED [ 80%]
+simulation/tests/test_terrain_index.py::test_builder_rebuilds_when_manifest_tools_change PASSED [ 85%]
+simulation/tests/test_terrain_index.py::test_builder_rejects_index_aliasing_the_source PASSED [ 90%]
+simulation/tests/test_terrain_index.py::test_builder_keeps_old_artifacts_when_a_tool_fails PASSED [ 95%]
+simulation/tests/test_terrain_index.py::test_builder_requires_both_map_keys PASSED [100%]
+
+============================= 21 passed in 18.21s =============================

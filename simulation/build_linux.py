@@ -1,11 +1,12 @@
 # @file build_linux.py
-# @brief 构建 Gazebo 插件、Linux 伴随程序及 RISC-V 可执行文件，组织构建检查与产物复制。
+# @brief 构建 Gazebo 插件、Linux 伴随程序及 RISC-V 可执行文件，生成地图声明的预建地形索引，组织构建检查与产物复制。
 
 """Rebuild the real Gazebo plugins and executable companion in existing WSL."""
 import json
 from pathlib import Path
 import subprocess
 import shutil
+import sys
 
 ROOT=Path(__file__).resolve().parent
 BASE=Path('/home/devcontainers/drone-sim')
@@ -21,6 +22,8 @@ def main():
         run(['cmake','-S',ROOT/source,'-B',BASE/dest,'-DCMAKE_BUILD_TYPE=RelWithDebInfo'])
         run(['cmake','--build',BASE/dest,'-j4'])
     run(['ctest','--test-dir',BASE/'build-companion','--output-on-failure'])
+    # 地图声明的预建地形索引：与伴随程序同一批源码离线生成，缓存命中时脚本直接跳过。
+    run([sys.executable,ROOT/'build_terrain_index.py'])
     compiler=json.loads((ROOT.parent/'config/toolchain.json').read_text(encoding='utf-8-sig'))['compiler']
     compiler=compiler.removesuffix('-gcc')+'-g++'
     include=BASE/'rv-include';include.mkdir(exist_ok=True)

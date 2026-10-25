@@ -28,6 +28,7 @@
 #endif
 #include <deque>
 #include "companion/terrain.hpp"
+#include "companion/terrain_index.hpp"
 #include <common/mavlink.h>
 #include <nlohmann/json.hpp>
 #include <Eigen/Geometry>
@@ -48,6 +49,7 @@
 #include <memory>
 #include <thread>
 #include <stdexcept>
+#include <string>
 #include <sys/socket.h>
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -106,6 +108,8 @@ struct RuntimeProfile {
   }
 };
 json readJson(const std::filesystem::path& p){std::ifstream f(p);if(!f)throw std::runtime_error("cannot read "+p.string());json j;f>>j;return j;}
+// 预建索引缺失或与源不一致时给出的离线构建命令；运行时不重建、不回退原始网格。
+constexpr const char* kTerrainIndexBuildCommand="python simulation/build_terrain_index.py";
 /**
  * @brief 非阻塞回环 UDP，当前进程拥有套接字，析构负责关闭。
  * @note receive 空串表示无包或接收失败；不等待下一包，避免阻塞其他数据源。
@@ -179,7 +183,22 @@ companion::EstimatorConfig configure(const Options&o,companion::CameraConfig&cam
     if(id<0||!point.allFinite()||c.uwb_anchors.count(id))throw std::runtime_error("invalid UWB anchor configuration");
     c.uwb_anchors.emplace(id,point);
   }
-  if(map.contains("terrain_triangles_file")) { c.terrain=companion::TerrainMap::load(o.map.parent_path()/map.at("terrain_triangles_file").get<std::string>()); }
+  // 声明 terrain_index_file 时只加载预建索引：manifest 与两文件指纹任一不符即启动失败。
+  if(map.contains("terrain_index_file")&&!map.contains("terrain_triangles_file"))
+    throw std::runtime_error("terrain_index_file requires terrain_triangles_file");
+  if(map.contains("terrain_triangles_file")) {
+    const auto raw=o.map.parent_path()/map.at("terrain_triangles_file").get<std::string>();
+    if(map.contains("terrain_index_file")) {
+      const auto index=companion::terrain_index::ResolveIndexPath(
+          raw,map.at("terrain_index_file").get<std::string>());
+      const auto verified=companion::terrain_index::VerifiedIndexPath(raw,index,kTerrainIndexBuildCommand);
+      // 已声明的预建索引只按紧凑格式加载：magic 或版本不符即失败，不退回原始网格解析。
+      try { c.terrain=companion::TerrainMap::loadCompact(verified); }
+      catch(const std::exception& error) {
+        throw std::runtime_error(std::string(error.what())+" (rebuild with: "+kTerrainIndexBuildCommand+")");
+      }
+    } else c.terrain=companion::TerrainMap::load(raw);
+  }
   if(map.contains("safe_waypoints"))for(const auto&w:map.at("safe_waypoints")){companion::Pose2 p;p.x_m=w.at("x");p.y_m=w.at("y");p.yaw_rad=w.value("yaw",0.0);c.safe_waypoints.push_back(p);}
   if(map.contains("vehicle_waypoints")){
     auto key=std::to_string(o.vehicle);
