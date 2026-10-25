@@ -77,6 +77,22 @@ xy 误差 0.097 m 对 0.083 m。
   也未传 engine 参数，使用该插件默认引擎；步长 0.001 s，`real_time_factor` 1，重力 `0 0 -9.80665`。
   引擎不保证逐位可复现，本条为同配置单样本。
 
+## 传感器剖面与来源
+
+`manager.json` 记录的 sensors 命令只传 `--runtime-dir` 与 `--vehicle-count`，未传任何研究噪声参数，
+因此使用 `sensor_gateway` 自带缺省剖面，不是 nominal 噪声实验。
+
+as-run 二进制 `/home/devcontainers/drone-sim/build-sensors/sensor_gateway`，sha256 `ec820dbc…d311`，
+1518960 字节，mtime `2026-10-06 05:18:33 +0800`。它早于当前源码，未由当前源码重建。其自身
+`--help`（实际退出码 2，Configure 帮助约定）列出缺省：noise std 0.003 m、invalid 0.03、
+mixed-pixel 0.05（阈值 0.10 m）、seed `0x544f465f53494d`；未列出 range-sigma / bias / scale /
+frame-bias 选项，说明该二进制只做白噪声、失效与混合像素处理。
+
+当前源码工作树 sha256：`simulation/gazebo/src/sensor_gateway.cc` `9E45254B…B679`、
+`simulation/research/tof_error_model.hpp` `149F752C…FFCA`。共享缺省为 noise std 0.003、invalid 0.03、
+mixed-pixel 0.05/0.10，range-sigma / bias / scale / frame-bias 均为 0.0。可核范围仅限上述记录，
+未重建二进制。
+
 ## 文件
 
 - `baseline-summary.json`：版本、配置、二进制与地形哈希、验收、停止记录。

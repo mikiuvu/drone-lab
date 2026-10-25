@@ -39,6 +39,70 @@ HOST_BINARIES = {
                          "rebuilt_from_current_source": False,
                          "note": "cmake reported up-to-date; no recompile, binary unchanged"},
 }
+SENSORS = {
+    "manager_command": [
+        "/home/devcontainers/drone-sim/build-sensors/sensor_gateway",
+        "--runtime-dir", "<run_dir>/camera",
+        "--vehicle-count", "4",
+    ],
+    "noise_arguments_passed": [],
+    "profile": "sensor_gateway 自带缺省剖面；未传任何研究噪声参数，不是 nominal 噪声实验。",
+    "binary": {
+        "path": "/home/devcontainers/drone-sim/build-sensors/sensor_gateway",
+        "sha256": "ec820dbc836b65aea230182033d227d0a36c86628c67ebfb752b9f445ef0d311",
+        "bytes": 1518960,
+        "mtime": "2026-10-06 05:18:33.355898026 +0800",
+        "rebuilt_from_current_source": False,
+    },
+    "binary_usage_defaults": {
+        "tof-noise-std-m": 0.003,
+        "tof-invalid-probability": 0.03,
+        "tof-mixed-pixel-probability": 0.05,
+        "tof-mixed-pixel-threshold-m": 0.10,
+        "seed": "0x544f465f53494d",
+    },
+    "binary_usage_probe": {
+        "command": "/home/devcontainers/drone-sim/build-sensors/sensor_gateway --help",
+        "exit_code": 2,
+        "exit_code_note": "Configure 帮助约定；该次记录实际退出码，不视为失败。",
+        "stdout": [
+            "sensor_gateway [options]",
+            "  --runtime-dir PATH",
+            "  --tof-topic TEMPLATE   default /simulation/vehicle_{i}/tof_{s}/depth_image",
+            "  --camera-topic TEMPLATE default /simulation/vehicle_{i}/camera/image",
+            "  --udp-host IPv4        default 127.0.0.1",
+            "  --udp-base-port N      default 16000",
+            "  --tof-noise-std-m M    default 0.003",
+            "  --tof-invalid-probability P default 0.03",
+            "  --tof-mixed-pixel-probability P default 0.05",
+            "  --tof-mixed-pixel-threshold-m M default 0.10",
+            "  --seed N                default 0x544f465f53494d",
+        ],
+    },
+    "binary_usage_missing_options": [
+        "--tof-range-sigma-per-m", "--tof-bias-bound-m", "--tof-scale-bound",
+        "--tof-frame-bias-std-m", "--tof-research-schema",
+    ],
+    "source_working_tree_sha256": {
+        "simulation/gazebo/src/sensor_gateway.cc": "9E45254B0D3BAD6429310D6712AEB663FF9588C477F355515768D47BB63BB679",
+        "simulation/research/tof_error_model.hpp": "149F752C9C386C0F3ECCDF6616584087AA32742E66B7D3407B6751C17B7CFFCA",
+    },
+    "shared_defaults_in_current_source": {
+        "kDefaultTofNoiseStdM": 0.003,
+        "kDefaultTofDropProbability": 0.03,
+        "kDefaultTofMixedPixelProbability": 0.05,
+        "kDefaultTofMixedPixelThresholdM": 0.10,
+        "kDefaultTofMinRangeM": 0.02,
+        "tofMaxM": 4.0,
+        "tofRangeSigmaPerM": 0.0,
+        "tofBiasBoundM": 0.0,
+        "tofScaleBound": 0.0,
+        "tofFrameBiasStdM": 0.0,
+    },
+    "note": ("as-run 二进制（2026-10-06）早于当前源码；其自身 usage 未列出 range-sigma/bias/scale/"
+             "frame-bias 选项，说明该二进制只做白噪声、失效与混合像素处理。当前源码把这些项作为共享"
+             "缺省加入且默认 0.0。两者可核范围仅限此处记录，未重建二进制。"),
+}
 
 
 def sha256(path):
@@ -64,6 +128,7 @@ def main():
         "shutdown": SHUTDOWN,
         "physics": PHYSICS,
         "host_binaries": HOST_BINARIES,
+        "sensors": SENSORS,
         "configuration": {key: mission[key] for key in
                           ("landing_alignment_height_m", "descent_speed_mps", "landing_order",
                            "landing_alignment_tolerance_m", "landing_alignment_stable_s",
