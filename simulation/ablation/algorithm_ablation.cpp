@@ -25,9 +25,8 @@ struct Input {
   std::array<Truth,4> truth;
   std::array<ImuSample,4> imu;
   std::array<std::array<TofFrame,3>,4> tof;
-  std::array<std::array<UwbPeerSample,4>,4> uwb;
 };
-struct Variant { std::string id; bool uwb, acceleration; int sensors; };
+struct Variant { std::string id; bool acceleration; int sensors; };
 
 Eigen::Matrix3d rotate(double yaw) {
   return Eigen::AngleAxisd(yaw,Eigen::Vector3d::UnitZ()).toRotationMatrix();
@@ -109,11 +108,6 @@ std::vector<Input> inputs(int seed,const std::string& scenario,const std::shared
           frame.valid[cell]=live;
         }
       }
-      for(int j=0;j<4;++j)if(i!=j) {
-        Eigen::Vector3d delta=f.truth[j].position-truth.position;
-        Eigen::Vector3d body=rotate(-truth.yaw)*delta;
-        f.uwb[i][j]={f.stamp,j,delta.norm()+.15*normal(rng),wrapAngle(std::atan2(body.y(),body.x())+.08*normal(rng)),uniform(rng)>.02};
-      }
     }
     result.push_back(std::move(f));
   }
@@ -122,8 +116,8 @@ std::vector<Input> inputs(int seed,const std::string& scenario,const std::shared
 json run(const std::vector<Input>& frames,const Variant& variant,const std::shared_ptr<const TerrainMap>& map) {
   std::array<std::unique_ptr<Estimator>,4> estimators;
   for(int i=0;i<4;++i)estimators[i]=std::make_unique<Estimator>(config(i,map));
-  double sq=0,maximum=0,commonSq=0,relativeSq=0;int count=0,valid=0,peerValid=0;
-  int uwbCalls=0,uwbAccepted=0,tofCalls=0,tofAccepted=0;
+  double sq=0,maximum=0,commonSq=0,relativeSq=0;int count=0,valid=0;
+  int tofCalls=0,tofAccepted=0;
   std::array<double,4> vehicleSq{};std::array<int,4> vehicleValid{};
   double degradedSq=0;int degradedCount=0;
   const auto begin=std::chrono::steady_clock::now();
@@ -137,18 +131,6 @@ json run(const std::vector<Input>& frames,const Variant& variant,const std::shar
         ++tofCalls;tofAccepted+=estimators[i]->fuseTof(f.tof[i][s]).accepted;
       }
     }
-    // Freeze all peer publications before processing this timestamp's links.
-    std::array<PeerEstimate,4> peers;
-    for(int i=0;i<4;++i) {
-      auto e=estimators[i]->estimate();auto&p=peers[i];
-      p.sim_time_us=e.sim_time_us;p.vehicle_id=i;p.pose=e.pose;
-      p.velocity_enu_mps=e.velocity_enu_mps;p.pose_covariance=e.covariance.topLeftCorner<3,3>();
-      p.xy_structural_valid=e.xy_structural_valid;p.xy_peer_valid=e.xy_peer_valid;
-      p.height_assisted=e.height_assisted;p.source="ESTIMATE";
-    }
-    if(variant.uwb&&k%5==0)for(int i=0;i<4;++i)for(int j=0;j<4;++j)if(i!=j) {
-      ++uwbCalls;uwbAccepted+=estimators[i]->fuseUwb(f.uwb[i][j],peers[j]).accepted;
-    }
     if(k<300)continue;
     Eigen::Vector2d common=Eigen::Vector2d::Zero();std::array<Eigen::Vector2d,4> positions;
     for(int i=0;i<4;++i) {
@@ -156,7 +138,7 @@ json run(const std::vector<Input>& frames,const Variant& variant,const std::shar
       Eigen::Vector2d error=positions[i]-f.truth[i].position.head<2>();
       if(!error.allFinite())throw std::runtime_error("nonfinite estimate");
       double squared=error.squaredNorm();sq+=squared;vehicleSq[i]+=squared;
-      valid+=e.xy_valid;vehicleValid[i]+=e.xy_valid;peerValid+=e.xy_peer_valid;
+      valid+=e.xy_valid;vehicleValid[i]+=e.xy_valid;
       maximum=std::max(maximum,std::sqrt(squared));++count;common+=error/4;
       if(i==0&&k>=800&&k<1600){degradedSq+=squared;++degradedCount;}
     }
@@ -168,19 +150,19 @@ json run(const std::vector<Input>& frames,const Variant& variant,const std::shar
   }
   json vehicles=json::array();for(int i=0;i<4;++i)vehicles.push_back({{"vehicle",i},{"xy_rmse_m",std::sqrt(vehicleSq[i]/(count/4))},{"valid_fraction",double(vehicleValid[i])/(count/4)}});
   return {{"variant",variant.id},{"xy_rmse_m",std::sqrt(sq/count)},{"max_xy_error_m",maximum},
-          {"valid_fraction",double(valid)/count},{"peer_valid_fraction",double(peerValid)/count},
+          {"valid_fraction",double(valid)/count},
           {"vehicle0_window_rmse_m",std::sqrt(degradedSq/degradedCount)},
           {"common_drift_rmse_m",std::sqrt(commonSq/(count/4))},
           {"pair_distance_rmse_m",std::sqrt(relativeSq/(6*(count/4)))},
           {"samples",count},{"tof_calls",tofCalls},{"tof_accepted",tofAccepted},
-          {"uwb_calls",uwbCalls},{"uwb_accepted",uwbAccepted},{"vehicles",vehicles},
+          {"vehicles",vehicles},
           {"elapsed_seconds",std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count()}};
 }
 int main(int argc,char**argv) {
   try {
     if(argc!=2)throw std::runtime_error("usage: algorithm_ablation OUTPUT.json");
     const auto map=terrain();json rows=json::array();
-    std::vector<Variant> variants{{"full",true,true,3},{"no_uwb",false,true,3},{"no_tof",true,true,0},{"no_acceleration",true,false,3},{"one_tof",true,true,1},{"two_tof",true,true,2}};
+    std::vector<Variant> variants{{"full",true,3},{"no_tof",true,0},{"no_acceleration",false,3},{"one_tof",true,1},{"two_tof",true,2}};
     for(const std::string scenario:{"all_structure","one_vehicle_single_axis","all_tof_blackout"})for(int seed:{2027,4099,6151}) {
       auto frames=inputs(seed,scenario,map);
       for(const auto&v:variants) {
@@ -188,7 +170,7 @@ int main(int argc,char**argv) {
         rows.push_back(row);std::cout<<scenario<<" "<<seed<<" "<<v.id<<" rmse="<<row["xy_rmse_m"]<<std::endl;
       }
     }
-    json output{{"schema",1},{"input_model","analytic finite-wall sensor fixtures"},{"duration_s",kSteps*kStep},{"evaluation_start_s",3},{"degraded_window_s",{8,16}},{"height_assist",true},{"imu_hz",100},{"tof_uwb_hz",20},{"runs",rows}};
+    json output{{"schema",1},{"input_model","analytic finite-wall sensor fixtures"},{"duration_s",kSteps*kStep},{"evaluation_start_s",3},{"degraded_window_s",{8,16}},{"height_assist",true},{"imu_hz",100},{"tof_hz",20},{"runs",rows}};
     std::ofstream file(argv[1]);if(!file)throw std::runtime_error("cannot open output");file<<output.dump(2)<<std::endl;
     return file.good()?0:2;
   }catch(const std::exception&e){std::cerr<<e.what()<<std::endl;return 2;}

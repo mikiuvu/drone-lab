@@ -37,16 +37,6 @@ static void heightAndPrediction() {
   e.advanceTo(5000001); assert(!e.estimate().xy_valid);
 }
 
-static void peerGate() {
-  Estimator e(makeConfig()); e.reset(1000000); PeerEstimate p; p.vehicle_id=1;p.sim_time_us=1000000;p.pose.x_m=-2;p.pose.y_m=-2;p.source="ESTIMATE";
-  assert(!e.fuseUwb({1000000,1,1,0,true},p).accepted);
-  p.xy_structural_valid=true;
-  assert(e.fuseUwb({1000000,1,1,0,true},p).accepted);
-  assert(e.estimate().covariance.allFinite());
-  assert(e.fuseUwb({1100000,1,30,2,true},p).gated);
-  p.source="TRUTH"; assert(!e.fuseUwb({1200000,1,1,0,true},p).accepted);
-}
-
 static void sensorAndVisionGates() {
   auto c=makeConfig(); auto ray=Estimator::tofRayBody(c.tof_mounts[0],3,3); assert(ray.x()>0&&ray.z()<0);
   PpmImage image; image.width=64; image.height=48; image.rgb.assign(64*48*3,0); CameraConfig camera; camera.fx_px=50; camera.cx_px=32; assert(!detectArmorStrips(image,camera).valid);
@@ -327,13 +317,12 @@ static void terrainSupportRetentionRejectsUnmodeledRegion() {
   supportRetentionObservation(config,frame,supportRetentionCandidate(config,report),observed,rms);
   assert(observed==report.support_retained);
   assert(std::abs(rms-report.innovation_norm)<1e-12);
-  // 拒绝不得改动位姿、协方差、绝对参考与融合时间。
+  // 拒绝不得改动位姿、协方差与融合时间。
   const auto after=estimator.estimate();
   assert(after.pose.x_m==before.pose.x_m&&after.pose.y_m==before.pose.y_m);
   assert(std::abs(wrapAngle(after.pose.yaw_rad-before.pose.yaw_rad))<1e-12);
   assert((after.covariance-before.covariance).cwiseAbs().maxCoeff()==0);
-  assert(after.reference_origin==before.reference_origin&&after.reference_seq==before.reference_seq);
-  assert(after.reference_time_us==before.reference_time_us&&after.xy_structural_valid==before.xy_structural_valid);
+  assert(after.xy_structural_valid==before.xy_structural_valid);
   // 下一帧干净输入仍可融合，候选支持完整保留。
   const auto clean=supportRetentionFrame(config,prior,1060000);
   const auto recovered=estimator.fuseTof(clean);
@@ -412,4 +401,4 @@ static int terrainDepthDiagnostic(const char* depth_path,const char* mesh_path) 
   return 0;
 }
 
-int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();peerGate();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();terrainSupportRetentionRejectsUnmodeledRegion();terrainSupportRetentionKeepsBiasedCorrection();std::cout<<"PASS companion tests\n";}
+int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();terrainSupportRetentionRejectsUnmodeledRegion();terrainSupportRetentionKeepsBiasedCorrection();std::cout<<"PASS companion tests\n";}

@@ -67,7 +67,7 @@ void largeJumpAndStaleSequenceCannotTriggerRecovery() {
   c=corner();Estimator stale(c);
   assert(!stale.fuseTof(frameAt(c,{0,0,0},1000000),true).accepted);
   assert(!stale.fuseTof(frameAt(c,{0,0,0},1400000),true).accepted);
-  assert(stale.estimate().reference_origin==-1);
+  assert(!stale.estimate().xy_structural_valid);
 }
 }
 int main(){

@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
-#include <unordered_set>
 #include <Eigen/Cholesky>
 #include <Eigen/Eigenvalues>
 #include <Eigen/Geometry>
@@ -40,7 +39,7 @@ void Estimator::reset(uint64_t now) {
   last_landmark_us_=0;
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   attitude_begin_=attitude_count_=0;
-  last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_peer_xy_us_=last_flow_us_=0; flow_valid_=false; next_reference_seq_=0; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); last_uwb_us_.clear(); last_anchor_us_.clear(); seen_reference_seq_.clear(); accepted_anchors_.clear(); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero(); state_.reference_path.clear();
+  last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero();
 }
 bool Estimator::fresh(uint64_t t,uint64_t timeout) const { return t&&t<=state_.sim_time_us&&state_.sim_time_us-t<=timeout; }
 Estimate Estimator::estimate() const {
@@ -49,19 +48,18 @@ Estimate Estimator::estimate() const {
   e.xy_structural_valid=fresh(last_absolute_us_,config_.terrain?std::min<uint64_t>(config_.prediction_timeout_us,500000):config_.prediction_timeout_us)&&xy_trace<2.0;
   const bool flow=fresh(last_flow_us_,config_.flow_timeout_us)&&flow_valid_&&xy_trace<=config_.flow_xy_covariance_limit;
   const bool within_spawn_window=startup_sim_us_!=0&&state_.sim_time_us>=startup_sim_us_&&state_.sim_time_us-startup_sim_us_<=config_.spawn_prior_timeout_us;
-  const bool has_xy_measurement=last_local_tof_us_||last_absolute_us_||last_peer_xy_us_||last_flow_us_;
-  e.xy_peer_valid=!e.xy_structural_valid&&fresh(last_peer_xy_us_,config_.peer_timeout_us*2)&&xy_trace<=config_.spawn_prior_xy_variance_limit;
+  const bool has_xy_measurement=last_local_tof_us_||last_absolute_us_||last_flow_us_;
   // 出生点先验门限仍保留；没有任何有效 XY 来源时，初始位姿不能触发 SPAWN_PRIOR。
-  e.spawn_prior_valid=!e.xy_structural_valid&&!e.xy_peer_valid&&!flow&&has_xy_measurement&&within_spawn_window&&xy_trace<=config_.spawn_prior_xy_variance_limit;
+  e.spawn_prior_valid=!e.xy_structural_valid&&!flow&&has_xy_measurement&&within_spawn_window&&xy_trace<=config_.spawn_prior_xy_variance_limit;
   e.flow_valid=flow;
-  e.xy_valid=e.xy_structural_valid||e.xy_peer_valid||e.spawn_prior_valid||flow;
+  e.xy_valid=e.xy_structural_valid||e.spawn_prior_valid||flow;
   e.z_valid=fresh(last_height_us_,config_.height_timeout_us)||fresh(last_baro_us_,500000);
   e.height_assisted=fresh(last_height_us_,config_.height_timeout_us);
   e.vz_derived_from_height=e.height_assisted&&state_.vz_derived_from_height;
   // 该值只描述协方差规模，保留原始公式用于诊断，不能解释为概率或校准置信度。
   e.position_confidence=std::exp(-0.5*xy_trace);
   e.xy_uncertainty_m=std::sqrt(xy_trace);
-  e.localization_mode=e.xy_structural_valid?"STRUCTURAL":(e.xy_peer_valid?"PEER_REFERENCE":(flow?"FLOW_DRIFT":(e.spawn_prior_valid?"SPAWN_PRIOR":(has_xy_measurement?"INVALID":"INITIALIZING"))));
+  e.localization_mode=e.xy_structural_valid?"STRUCTURAL":(flow?"FLOW_DRIFT":(e.spawn_prior_valid?"SPAWN_PRIOR":(has_xy_measurement?"INVALID":"INITIALIZING")));
   return e;
 }
 /**
@@ -384,18 +382,14 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   for(const auto& cached:tof_cache_)
     if(cached.sensor_index>=0 && attitude_deltas[cached.sensor_index])
       assimilated_tof_us_[cached.sensor_index]=cached.sim_time_us;
-  // 衰减累计信息只用于诊断，不能把当前不可观测的 XY 方向伪装成全队的新绝对参考。
+  // 衰减累计信息只用于诊断，不能把当前不可观测的 XY 方向当作可用的绝对定位来源。
   // 5. Schur 补 Ixy-Ixy,yaw*Iyaw,xy/Iyaw,yaw 消去航向耦合，判断未知航向下 XY 是否可观测。
-  //    最小特征值过门限才创建本机绝对参考；累计秩不参与此决定。
+  //    最小特征值过门限才刷新本机绝对定位时间；累计秩不参与此决定。
   Eigen::Matrix2d xy_information=info.block<2,2>(0,0);
   if (info(2,2)>1e-9) xy_information-=info.block<2,1>(0,2)*info.block<1,2>(2,0)/info(2,2);
   Eigen::SelfAdjointEigenSolver<Eigen::Matrix2d> xy_solver(xy_information);
   const bool xy_observable=xy_solver.info()==Eigen::Success && xy_solver.eigenvalues()(0)>threshold;
-  if(xy_observable) {
-    last_absolute_us_=frame.sim_time_us;
-    state_.reference_origin=config_.vehicle_id; state_.reference_seq=++next_reference_seq_;
-    state_.reference_time_us=frame.sim_time_us; state_.reference_hops=0; state_.reference_path={config_.vehicle_id};
-  }
+  if(xy_observable) last_absolute_us_=frame.sim_time_us;
   last_local_tof_us_=frame.sim_time_us;
   report.accepted=true;report.degenerate=rank<3;report.inliers=count;
   report.innovation_norm=std::sqrt(sum_squared/count);report.reason=(recovering?"terrain_bounded_recovery_rank_":config_.terrain?"terrain_point_to_plane_rank_":"point_to_line_rank_")+std::to_string(rank)+"_cumulative_"+std::to_string(cumulative_rank);
@@ -464,120 +458,10 @@ FusionReport Estimator::fuseStaticLandmark(uint64_t stamp, const Eigen::Vector3d
   }
   update(h,residual,noise);
   last_absolute_us_=stamp;
-  state_.reference_origin=config_.vehicle_id;state_.reference_seq=++next_reference_seq_;
-  state_.reference_time_us=stamp;state_.reference_hops=0;state_.reference_path={config_.vehicle_id};
   report.accepted=true;report.innovation_norm=residual.norm();report.reason="static_visual_landmark";
   return report;
 }
 
-FusionReport Estimator::fuseAnchorRange(const AnchorRangeSample& sample) {
-  FusionReport report;
-  const auto anchor=config_.uwb_anchors.find(sample.anchor_id);
-  if (anchor==config_.uwb_anchors.end() || !sample.valid || !sample.sim_time_us ||
-      !std::isfinite(sample.range_m)||!std::isfinite(sample.variance_m2)||!std::isfinite(sample.quality)||
-      sample.sim_time_us<=last_anchor_us_[sample.anchor_id] || sample.range_m<=0.0 ||
-      sample.variance_m2<=0.0 || sample.quality<=0.0 || sample.quality>1.0 ||
-      !anchor->second.allFinite()) { report.stale=true; report.reason="anchor_invalid_or_unknown"; return report; }
-  advanceTo(sample.sim_time_us);
-  if (!fresh(sample.sim_time_us,config_.anchor_timeout_us)) {
-    report.stale=true; report.reason="anchor_stale"; return report;
-  }
-  const Eigen::Vector3d p(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m);
-  // 固定基站距离 ||anchor-p|| 的位置导数为 -(anchor-p)ᵀ/距离，只约束径向。
-  const Eigen::Vector3d delta=anchor->second-p; const double predicted=delta.norm();
-  if (!std::isfinite(predicted) || predicted<0.1) { report.gated=true; report.reason="anchor_geometry"; return report; }
-  Eigen::Matrix<double,1,7> h=Eigen::Matrix<double,1,7>::Zero(); h.block<1,3>(0,0)=-delta.transpose()/predicted;
-  Eigen::VectorXd residual(1); residual(0)=sample.range_m-predicted;
-  Eigen::MatrixXd noise(1,1); noise(0,0)=std::max(sample.variance_m2,1e-6)/sample.quality;
-  const double innovation=(h*state_.covariance*h.transpose()+noise)(0,0);
-  if (!std::isfinite(innovation) || residual(0)*residual(0)/innovation>13.82 || std::abs(residual(0))>1.5) { report.gated=true; report.reason="anchor_innovation_gated"; return report; }
-  update(h,residual,noise); last_anchor_us_[sample.anchor_id]=sample.sim_time_us;
-  accepted_anchors_[sample.anchor_id]={anchor->second,sample.sim_time_us,sample.quality};
-  // 收集新鲜基站的水平单位方向外积，检查两个 XY 方向均有信息；至少两个基站、
-  // 最小特征值>0.25 且全部质量≥0.5 时，才标记本机绝对 XY 参考。
-  Eigen::Matrix2d geometry=Eigen::Matrix2d::Zero();
-  bool all_high_quality=true; size_t fresh_count=0;
-  for (const auto& item:accepted_anchors_) if(fresh(item.second.sim_time_us,config_.anchor_timeout_us)) { ++fresh_count; all_high_quality=all_high_quality&&item.second.quality>=0.5; const Eigen::Vector2d d=item.second.position.head<2>()-p.head<2>(); const double n=d.norm(); if(n>0.1) geometry+=d*d.transpose()/(n*n); }
-  Eigen::SelfAdjointEigenSolver<Eigen::Matrix2d> solver(geometry);
-  const bool full_xy=solver.info()==Eigen::Success && solver.eigenvalues()(0)>0.25 && fresh_count>=2 && all_high_quality && sample.quality>=0.5;
-  if (full_xy) { last_absolute_us_=sample.sim_time_us; state_.reference_origin=config_.vehicle_id; state_.reference_seq=++next_reference_seq_; state_.reference_time_us=sample.sim_time_us; state_.reference_hops=0; state_.reference_path={config_.vehicle_id}; }
-  report.accepted=true; report.innovation_norm=std::abs(residual(0)); report.reason=full_xy?"uwb_anchor_absolute":"uwb_anchor_range"; return report;
-}
-
-FusionReport Estimator::fuseUwb(const UwbPeerSample& sample,const PeerEstimate& peer) {
-  FusionReport report;
-  // 1. 检查源观测时效、路径环路/重复节点、已使用的源序号，阻止同一参考反复计权。
-  const bool has_reference=peer.reference_origin>=0 && peer.reference_seq>0 && peer.reference_time_us>0 && peer.reference_hops>=0;
-  bool loop=false; bool duplicate_path=false;
-  std::unordered_set<int> path_ids;
-  for(int id:peer.reference_path) { if(id==config_.vehicle_id) loop=true; if(!path_ids.insert(id).second) duplicate_path=true; }
-  if (has_reference && (peer.reference_time_us>peer.sim_time_us || peer.sim_time_us-peer.reference_time_us>config_.peer_timeout_us)) { report.stale=true; report.reason="reference_stale"; return report; }
-  if (loop || duplicate_path || (has_reference && seen_reference_seq_[peer.reference_origin]>=peer.reference_seq)) { report.gated=true; report.reason=loop?"reference_path_loop":(duplicate_path?"reference_path_duplicate":"reference_already_seen"); return report; }
-  // 当前地图解已完整约束时优先保留独立定位，队友参考主要用于补缺，避免共同误差扩散。
-  // 后续单方向深度帧退化，不撤销仍在有效期内的完整 XY 地图参考。
-  if(config_.terrain && estimate().xy_structural_valid) {
-    report.gated=true;report.reason="independent_map_preferred";return report;
-  }
-  if(!peer.xy_structural_valid && !has_reference){report.gated=true;report.reason="peer_without_reference";return report;}
-  if(!sample.valid || peer.source!="ESTIMATE" || peer.vehicle_id==config_.vehicle_id ||
-     !std::isfinite(sample.quality)||!std::isfinite(peer.pose.x_m)||!std::isfinite(peer.pose.y_m)||!std::isfinite(peer.pose.z_m)||
-     sample.peer_id!=peer.vehicle_id || sample.peer_id<0 || sample.quality<=0.0 || sample.quality>1.0 ||
-     sample.sim_time_us<=last_uwb_us_[sample.peer_id] || !peer.pose_covariance.allFinite() ||
-     !peer.velocity_enu_mps.allFinite() || !std::isfinite(sample.range_m) || sample.range_m<=0.0 ||
-     !std::isfinite(sample.bearing_rad)) {
-    report.stale=true;report.reason="uwb_or_peer_invalid";return report;
-  }
-  advanceTo(sample.sim_time_us);
-  if(!fresh(sample.sim_time_us,config_.peer_timeout_us) || !fresh(peer.sim_time_us,config_.peer_timeout_us)) {
-    report.stale=true;report.reason="uwb_or_peer_stale";return report;
-  }
-  last_uwb_us_[sample.peer_id]=sample.sim_time_us;
-  // 2. 以队友速度外推到当前时间；距离用三维位移，方位用 FLU 中 atan2(y,x)。
-  const double peer_age=(state_.sim_time_us-peer.sim_time_us)*1e-6;
-  const Eigen::Vector3d delta=Eigen::Vector3d(peer.pose.x_m-state_.pose.x_m,
-      peer.pose.y_m-state_.pose.y_m,peer.pose.z_m-state_.pose.z_m)+peer.velocity_enu_mps*peer_age;
-  const double range=delta.norm();
-  const Eigen::Matrix3d body_rotation=rotation(state_.pose.roll_rad,state_.pose.pitch_rad,state_.pose.yaw_rad);
-  const Eigen::Vector3d body=body_rotation.transpose()*delta;
-  if(range<.1 || body.head<2>().squaredNorm()<.01) {
-    report.gated=true;report.reason="uwb_geometry";return report;
-  }
-  const double bearing=std::atan2(body.y(),body.x());
-  const Eigen::Vector2d residual(sample.range_m-range,wrapAngle(sample.bearing_rad-bearing));
-  // 3. H 对自身位置/航向求导；j 对队友位置求导，将队友协方差传到距离和方位噪声。
-  Eigen::Matrix<double,2,7> h=Eigen::Matrix<double,2,7>::Zero();
-  h.block<1,3>(0,0)=-delta.transpose()/range;
-  const Eigen::RowVector3d d_body(-body.y()/body.head<2>().squaredNorm(),body.x()/body.head<2>().squaredNorm(),0);
-  const Eigen::RowVector3d d_world=d_body*body_rotation.transpose();
-  h.block<1,3>(1,0)=-d_world;
-  h(1,3)=d_body.dot(body_rotation.transpose()*Eigen::Vector3d(delta.y(),-delta.x(),0));
-  Eigen::Matrix<double,2,3> j;
-  j.row(0)=delta.transpose()/range;j.row(1)=d_world;
-  // 队友估计可能已经共享过同一参考源；放大噪声以降低重复信息权重，不把它宣称为新基站。
-  Eigen::Matrix2d noise=2*j*peer.pose_covariance*j.transpose();
-  noise(0,0)+=(std::pow(config_.uwb_range_sigma_m,2)+.25*peer_age*peer_age)/sample.quality;
-  noise(1,1)+=std::pow(config_.uwb_bearing_sigma_rad,2)/sample.quality;
-  const Eigen::Matrix2d innovation=h*state_.covariance*h.transpose()+noise;
-  // 马氏距离联合检查两种单位的创新，同时保留距离 1 m、角度 0.65 rad 的独立门限。
-  const double mahalanobis=residual.dot(innovation.ldlt().solve(residual));
-  if(!std::isfinite(mahalanobis)||mahalanobis>13.82||std::abs(residual(0))>1||std::abs(residual(1))>.65) {
-    report.gated=true;report.reason="uwb_innovation_gated";return report;
-  }
-  update(h,residual,noise);
-  state_.covariance(0,0)=std::max(state_.covariance(0,0),config_.uwb_xy_covariance_floor_m2);
-  state_.covariance(1,1)=std::max(state_.covariance(1,1),config_.uwb_xy_covariance_floor_m2);
-  // 4. 传播原始 origin/seq/time，增加一跳并追加本机；本次接收时间用于本地队友约束有效期。
-  if (has_reference && (state_.reference_origin!=peer.reference_origin || peer.reference_time_us>state_.reference_time_us || peer.reference_seq>state_.reference_seq)) {
-    state_.reference_origin=peer.reference_origin; state_.reference_seq=peer.reference_seq; state_.reference_time_us=peer.reference_time_us;
-    state_.reference_hops=peer.reference_hops+1; state_.reference_path=peer.reference_path; state_.reference_path.push_back(config_.vehicle_id);
-    last_peer_xy_us_=sample.sim_time_us;
-  } else if (peer.xy_structural_valid) {
-    last_peer_xy_us_=sample.sim_time_us;
-  }
-  if (has_reference) seen_reference_seq_[peer.reference_origin]=std::max(seen_reference_seq_[peer.reference_origin],peer.reference_seq);
-  report.accepted=true;report.innovation_norm=residual.norm();
-  report.reason="peer_estimate_relative_constraint";return report;
-}
 // 高度辅助直接替换 z 并清除其交叉协方差，以独立测量方差重建 Pzz；
 // 连续高度间隔在 (1 ms,250 ms) 内时差分得到 vz，保持其来源标记。
 FusionReport Estimator::fuseHeightAssist(const HeightAssistSample&s){FusionReport q;if(s.source!="SIM_HEIGHT_ASSIST"||!std::isfinite(s.z_world_m)||s.sim_time_us<=last_height_us_){q.stale=true;q.reason="height_invalid_stale_source";return q;}advanceTo(s.sim_time_us);q.innovation_norm=std::abs(s.z_world_m-state_.pose.z_m);state_.pose.z_m=s.z_world_m;state_.covariance.row(2).setZero();state_.covariance.col(2).setZero();state_.covariance(2,2)=std::max(1e-6,config_.height_sigma_m*config_.height_sigma_m);if(previous_height_us_&&s.sim_time_us>previous_height_us_){double dt=(s.sim_time_us-previous_height_us_)*1e-6;if(dt>.001&&dt<.25){state_.velocity_enu_mps.z()=(s.z_world_m-previous_height_m_)/dt;state_.vz_derived_from_height=true;}}previous_height_m_=s.z_world_m;previous_height_us_=last_height_us_=s.sim_time_us;state_.height_assisted=state_.z_valid=true;q.accepted=true;q.reason="SIM_HEIGHT_ASSIST";return q;}

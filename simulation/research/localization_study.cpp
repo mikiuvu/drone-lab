@@ -1,6 +1,6 @@
 /**
  * @file localization_study.cpp
- * @brief RMUC2027 实飞轨迹上的四机定位与通信消融实验。
+ * @brief RMUC2027 实飞轨迹上的四机定位消融实验。
  * @note 真值日志只含位置与 yaw，roll/pitch 固定为 0，属于仅 yaw 的姿态重建。
  *       传感器与估计器先验共用同一静态地形网格，结构定位精度不代表真实建图误差。
  *       高度辅助使用带噪真值高度，不是真实高度传感器。
@@ -17,7 +17,6 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
-#include <deque>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -42,11 +41,8 @@ constexpr double kKinematicsHalfS = 0.05;
 constexpr double kTofHz = 15.0;
 constexpr int kHeightDivisor = 2;
 constexpr int kFlowDivisor = 2;
-constexpr int kUwbDivisor = 5;
 constexpr int kTraceStride = 10;
 
-constexpr double kUwbRangeSigmaM = 0.15;
-constexpr double kUwbBearingSigmaRad = 0.08;
 constexpr double kImuAccelBiasMps2 = 0.008;
 constexpr double kImuAccelWhiteMps2 = 0.02;
 constexpr double kImuYawBiasRad = 0.01;
@@ -59,9 +55,6 @@ constexpr double kInitOffsetY = -0.06;
 constexpr double kInitYawOffset = 0.02;
 constexpr double kInitCovariance = 0.02;
 constexpr double kFalseValidErrorM = 0.1;
-constexpr double kIntermittentDropProbability = 0.30;
-constexpr double kIntermittentOutageStartS = 8.0;
-constexpr double kIntermittentOutageEndS = 16.0;
 constexpr double kVehicle0TofBlackoutStartS = 8.0;
 constexpr double kVehicle0TofBlackoutEndS = 16.0;
 constexpr double kRobotMotionPeriodS = 4.0;
@@ -581,12 +574,9 @@ struct SensorBundle {
   std::array<HeightAssistSample, kVehicles> height;
   std::array<FlowSample, kVehicles> flow;
   std::array<std::array<TofFrame, 3>, kVehicles> tof;
-  std::array<std::array<UwbPeerSample, kVehicles>, kVehicles> uwb;
-  std::array<std::array<uint8_t, kVehicles>, kVehicles> uwb_drop{};
   bool has_height{false};
   bool has_flow{false};
   bool has_tof{false};
-  bool has_uwb{false};
 };
 
 struct SensorStats {
@@ -601,7 +591,6 @@ struct SensorStats {
   // 以及曝光时刻几何采样时间与帧时间戳的最大偏差。
   long long tof_frames{0};
   long long blackout_frames{0};
-  long long uwb_outage_links{0};
   double tof_geometry_time_offset_max_s{0.0};
   std::vector<float> terrain_error;
 
@@ -679,7 +668,6 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
   const DeviceConstants device = makeDeviceConstants(seed);
   std::mt19937 noise(static_cast<uint32_t>(seed) * 1000003u + 7919u);
   std::normal_distribution<double> normal(0.0, 1.0);
-  std::uniform_real_distribution<double> uniform(0.0, 1.0);
 
   const std::array<TofMount, 3> mounts{tof.mount(0), tof.mount(1), tof.mount(2)};
   const drone_sim::research::TofNoiseProfile tof_profile = toSharedTofProfile(profile);
@@ -841,36 +829,7 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
       ++tof_index;
     }
 
-    if (tick % kUwbDivisor == 0) {
-      bundle.has_uwb = true;
-      for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
-        for (int peer = 0; peer < kVehicles; ++peer) {
-          if (peer == vehicle) continue;
-          const Eigen::Vector3d delta =
-              bundle.truth[peer].position - bundle.truth[vehicle].position;
-          const Eigen::Vector3d body = rotateZ(-bundle.truth[vehicle].yaw) * delta;
-          UwbPeerSample& sample = bundle.uwb[vehicle][peer];
-          sample.sim_time_us = stamp;
-          sample.peer_id = peer;
-          sample.range_m = delta.norm() + kUwbRangeSigmaM * normal(noise);
-          sample.bearing_rad = wrapAngle(std::atan2(body.y(), body.x()) +
-                                         kUwbBearingSigmaRad * normal(noise));
-          sample.valid = true;
-          sample.quality = 1.0;
-          sample.nlos = false;
-          // 定时断链按窗口内相对秒判定：landing 窗长 10 s，只有相对 8–10 s 段落在窗内。
-          const double uwb_relative_s = t_s - window.start_s;
-          const bool outage = (uwb_relative_s >= kIntermittentOutageStartS) &&
-                              (uwb_relative_s < kIntermittentOutageEndS) &&
-                              (vehicle == 0 || peer == 0);
-          if (outage) ++input.stats.uwb_outage_links;
-          bundle.uwb_drop[vehicle][peer] =
-              (outage || uniform(noise) < kIntermittentDropProbability) ? 1 : 0;
-        }
-      }
-    }
-
-    // 指纹只覆盖量测本身，与通信模式、融合模式无关。
+    // 指纹只覆盖量测本身，与融合模式无关。
     for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
       const Truth& truth = bundle.truth[vehicle];
       hasher.add(truth.position.x());
@@ -902,17 +861,6 @@ InputSet generateInputs(const Trajectory& trajectory, const Scenario& scenario,
           }
         }
       }
-      if (bundle.has_uwb) {
-        for (int peer = 0; peer < kVehicles; ++peer) {
-          if (peer == vehicle) continue;
-          const UwbPeerSample& sample = bundle.uwb[vehicle][peer];
-          hasher.add(sample.sim_time_us);
-          hasher.add(sample.peer_id);
-          hasher.add(sample.range_m);
-          hasher.add(sample.bearing_rad);
-          hasher.add(static_cast<int>(sample.valid));
-        }
-      }
     }
     input.bundles.push_back(std::move(bundle));
   }
@@ -942,25 +890,6 @@ EstimatorConfig makeConfig(int vehicle, const Eigen::Vector3d& initial_position,
   return config;
 }
 
-PeerEstimate snapshot(const Estimate& estimate) {
-  PeerEstimate peer;
-  peer.sim_time_us = estimate.sim_time_us;
-  peer.vehicle_id = estimate.vehicle_id;
-  peer.pose = estimate.pose;
-  peer.velocity_enu_mps = estimate.velocity_enu_mps;
-  peer.pose_covariance = estimate.covariance.topLeftCorner<3, 3>();
-  peer.height_assisted = estimate.height_assisted;
-  peer.xy_structural_valid = estimate.xy_structural_valid;
-  peer.xy_peer_valid = estimate.xy_peer_valid;
-  peer.reference_origin = estimate.reference_origin;
-  peer.reference_seq = estimate.reference_seq;
-  peer.reference_time_us = estimate.reference_time_us;
-  peer.reference_hops = estimate.reference_hops;
-  peer.reference_path = estimate.reference_path;
-  peer.source = "ESTIMATE";
-  return peer;
-}
-
 // ---------- 单次运行 ----------
 
 struct RunSpec {
@@ -968,7 +897,6 @@ struct RunSpec {
   std::string scenario;
   std::string profile;
   int seed{0};
-  std::string comm;
   std::string fusion;
   bool use_flow{false};
 };
@@ -994,7 +922,7 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
                      const std::array<double, kVehicles>& initial_yaw,
                      const std::array<Eigen::Vector3d, kVehicles>& initial_truth,
                      const std::array<double, kVehicles>& initial_truth_yaw,
-                     double evaluation_start_s, int delay_ticks) {
+                     double evaluation_start_s) {
   std::array<std::unique_ptr<Estimator>, kVehicles> estimators;
   for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
     estimators[vehicle] = std::make_unique<Estimator>(
@@ -1006,7 +934,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
   int samples = 0;
   int valid_all = 0;
   int structural_all = 0;
-  int peer_valid_all = 0;
   int false_valid = 0;
   double maximum_error = 0.0;
   double common_squared = 0.0;
@@ -1015,13 +942,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
   int relative_count = 0;
   long long tof_calls = 0;
   long long tof_accepted = 0;
-  long long uwb_calls = 0;
-  long long uwb_accepted = 0;
-  std::map<std::string, long long> uwb_rejections;
-
-  std::deque<std::pair<long long, std::array<PeerEstimate, kVehicles>>> pending;
-  std::array<PeerEstimate, kVehicles> delivered{};
-  bool has_delivered = false;
 
   std::ostringstream trace;
   const bool want_trace = true;
@@ -1053,41 +973,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
       }
     }
 
-    if (spec.comm != "off") {
-      std::array<PeerEstimate, kVehicles> current;
-      for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
-        current[vehicle] = snapshot(estimators[vehicle]->estimate());
-      }
-      if (delay_ticks > 0) {
-        pending.emplace_back(static_cast<long long>(index) + delay_ticks, current);
-        while (!pending.empty() && pending.front().first <= static_cast<long long>(index)) {
-          delivered = pending.front().second;
-          has_delivered = true;
-          pending.pop_front();
-        }
-      } else {
-        delivered = current;
-        has_delivered = true;
-      }
-    }
-
-    if (spec.comm != "off" && bundle.has_uwb && has_delivered) {
-      for (int vehicle = 0; vehicle < kVehicles; ++vehicle) {
-        for (int peer = 0; peer < kVehicles; ++peer) {
-          if (peer == vehicle) continue;
-          if (spec.comm == "intermittent" && bundle.uwb_drop[vehicle][peer]) continue;
-          ++uwb_calls;
-          const FusionReport report =
-              estimators[vehicle]->fuseUwb(bundle.uwb[vehicle][peer], delivered[peer]);
-          if (report.accepted) {
-            ++uwb_accepted;
-          } else {
-            ++uwb_rejections[report.reason];
-          }
-        }
-      }
-    }
-
     if (t_s + 1e-9 < evaluation_start_s) continue;
 
     std::array<Eigen::Vector2d, kVehicles> estimated{};
@@ -1111,7 +996,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
       valid_all += estimate.xy_valid ? 1 : 0;
       vehicles[vehicle].structural += estimate.xy_structural_valid ? 1 : 0;
       structural_all += estimate.xy_structural_valid ? 1 : 0;
-      peer_valid_all += estimate.xy_peer_valid ? 1 : 0;
       if (estimate.xy_valid && norm > kFalseValidErrorM) ++false_valid;
       maximum_error = std::max(maximum_error, norm);
       if (estimate.xy_valid) {
@@ -1124,13 +1008,12 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
       mean_error += error / static_cast<double>(kVehicles);
       if (want_trace && index % kTraceStride == 0) {
         trace << "{\"w\":\"" << spec.window << "\",\"s\":\"" << spec.scenario
-              << "\",\"k\":" << spec.seed << ",\"c\":\"" << spec.comm << "\",\"f\":\"" << spec.fusion
+              << "\",\"k\":" << spec.seed << ",\"f\":\"" << spec.fusion
               << "\",\"t\":" << t_s << ",\"v\":" << vehicle << ",\"ex\":" << estimate.pose.x_m
               << ",\"ey\":" << estimate.pose.y_m << ",\"ez\":" << estimate.pose.z_m
               << ",\"tx\":" << truth.x() << ",\"ty\":" << truth.y()
               << ",\"e\":" << norm << ",\"xyv\":" << (estimate.xy_valid ? 1 : 0)
-              << ",\"stv\":" << (estimate.xy_structural_valid ? 1 : 0)
-              << ",\"pvv\":" << (estimate.xy_peer_valid ? 1 : 0) << ",\"m\":\""
+              << ",\"stv\":" << (estimate.xy_structural_valid ? 1 : 0) << ",\"m\":\""
               << estimate.localization_mode << "\"}\n";
       }
     }
@@ -1198,7 +1081,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
   row["scenario"] = spec.scenario;
   row["profile"] = spec.profile;
   row["seed"] = spec.seed;
-  row["comm"] = spec.comm;
   row["fusion"] = spec.fusion;
   row["samples"] = samples;
   row["xy_rmse_m"] = rmse(error_all);
@@ -1209,8 +1091,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
       samples ? static_cast<double>(valid_all) / static_cast<double>(samples) : 0.0;
   row["xy_structural_fraction"] =
       samples ? static_cast<double>(structural_all) / static_cast<double>(samples) : 0.0;
-  row["xy_peer_fraction"] =
-      samples ? static_cast<double>(peer_valid_all) / static_cast<double>(samples) : 0.0;
   row["false_valid_fraction"] =
       samples ? static_cast<double>(false_valid) / static_cast<double>(samples) : 0.0;
   row["common_drift_rmse_m"] =
@@ -1220,12 +1100,6 @@ RunResult runVariant(const InputSet& input, const RunSpec& spec,
   row["tof_calls"] = tof_calls;
   row["tof_accepted"] = tof_accepted;
   row["tof_accept_fraction"] = tof_calls ? static_cast<double>(tof_accepted) / tof_calls : 0.0;
-  row["uwb_calls"] = uwb_calls;
-  row["uwb_accepted"] = uwb_accepted;
-  row["uwb_accept_fraction"] = uwb_calls ? static_cast<double>(uwb_accepted) / uwb_calls : 0.0;
-  row["uwb_rejections"] = uwb_rejections;
-  row["collaboration_evidence"] =
-      (spec.comm != "off" && uwb_accepted > 0) ? "accepted_updates" : "no_accepted_updates";
   row["vehicles"] = vehicle_rows;
 
   RunResult result;
@@ -1248,7 +1122,6 @@ int main(int argc, char** argv) {
     double evaluation_start_s = 3.0;
     double landing_start_s = 90.0;
     double landing_seconds = 10.0;
-    int delay_ms = 0;
     int jobs = 1;
     bool allow_default_scenarios = false;
     bool run_landing = true;
@@ -1285,8 +1158,6 @@ int main(int argc, char** argv) {
         landing_seconds = std::stod(value());
       } else if (key == "--no-landing") {
         run_landing = false;
-      } else if (key == "--comm-delay-ms") {
-        delay_ms = std::stoi(value());
       } else if (key == "--jobs") {
         jobs = std::max(1, std::stoi(value()));
       } else if (key == "--allow-default-scenarios") {
@@ -1338,7 +1209,6 @@ int main(int argc, char** argv) {
     add_window(windows, "transit", start_s, seconds);
     if (run_landing) add_window(windows, "landing", landing_start_s, landing_seconds);
 
-    const std::array<std::string, 3> comm_modes{"on", "off", "intermittent"};
     const std::array<std::pair<std::string, bool>, 2> fusion_modes{
         std::make_pair(std::string("tof_imu_height"), false),
         std::make_pair(std::string("tof_flow_imu_height"), true)};
@@ -1349,7 +1219,6 @@ int main(int argc, char** argv) {
     if (!trace_file) throw std::runtime_error("cannot open trace file: " + trace_path);
 
     std::mutex print_mutex;
-    const int delay_ticks = static_cast<int>(std::lround(delay_ms / 1000.0 / kLoopStepS));
 
     for (const Window& window : windows) {
       const int steps = static_cast<int>(std::lround(window.seconds / kLoopStepS));
@@ -1371,18 +1240,15 @@ int main(int argc, char** argv) {
               generateInputs(trajectory, scenario, map, seed, window, steps, scenario_load.tof);
 
           std::vector<RunSpec> specs;
-          for (const std::string& comm : comm_modes) {
-            for (const auto& fusion : fusion_modes) {
-              RunSpec spec;
-              spec.window = window.name;
-              spec.scenario = scenario.name;
-              spec.profile = scenario.profile_name;
-              spec.seed = seed;
-              spec.comm = comm;
-              spec.fusion = fusion.first;
-              spec.use_flow = fusion.second;
-              specs.push_back(std::move(spec));
-            }
+          for (const auto& fusion : fusion_modes) {
+            RunSpec spec;
+            spec.window = window.name;
+            spec.scenario = scenario.name;
+            spec.profile = scenario.profile_name;
+            spec.seed = seed;
+            spec.fusion = fusion.first;
+            spec.use_flow = fusion.second;
+            specs.push_back(std::move(spec));
           }
 
           std::vector<RunResult> results(specs.size());
@@ -1392,8 +1258,7 @@ int main(int argc, char** argv) {
               try {
                 results[index] =
                     runVariant(input, specs[index], map, scenario_load.tof, initial_position,
-                               initial_yaw, initial_truth, initial_truth_yaw, evaluation_start_s,
-                               delay_ticks);
+                               initial_yaw, initial_truth, initial_truth_yaw, evaluation_start_s);
               } catch (const std::exception& error) {
                 failures[index] = error.what();
               }
@@ -1419,10 +1284,9 @@ int main(int argc, char** argv) {
             {
               std::lock_guard<std::mutex> guard(print_mutex);
               std::cout << window.name << " " << scenario.name << " " << seed << " "
-                        << specs[index].comm << " " << specs[index].fusion
+                        << specs[index].fusion
                         << " rmse=" << results[index].row["xy_rmse_m"].get<double>()
                         << " valid=" << results[index].row["xy_valid_fraction"].get<double>()
-                        << " uwb_acc=" << results[index].row["uwb_accepted"].get<long long>()
                         << std::endl;
             }
             trace_file << results[index].trace;
@@ -1445,7 +1309,6 @@ int main(int argc, char** argv) {
           entry["valid_returns"] = stats.valid_returns;
           entry["tof_frames"] = stats.tof_frames;
           entry["blackout_frames"] = stats.blackout_frames;
-          entry["uwb_outage_links"] = stats.uwb_outage_links;
           entry["tof_geometry_time_offset_max_s"] = stats.tof_geometry_time_offset_max_s;
           entry["robot_count"] = static_cast<int>(scenario.robots.size());
           if (!stats.terrain_error.empty()) {
@@ -1473,49 +1336,6 @@ int main(int argc, char** argv) {
       }
     }
 
-    // 按 seed 配对的通信模式对比，不做把帧当独立样本的区间估计。
-    json paired = json::array();
-    for (const Window& window : windows) {
-      for (const Scenario& scenario : scenario_load.scenarios) {
-        for (const auto& fusion : fusion_modes) {
-          for (int seed : seeds) {
-            const auto find = [&](const std::string& comm) -> const json* {
-              for (const auto& row : runs) {
-                if (row["window"] == window.name && row["scenario"] == scenario.name &&
-                    row["seed"] == seed && row["comm"] == comm && row["fusion"] == fusion.first) {
-                  return &row;
-                }
-              }
-              return nullptr;
-            };
-            const json* on = find("on");
-            const json* off = find("off");
-            const json* intermittent = find("intermittent");
-            if (!on || !off || !intermittent) continue;
-            json entry;
-            entry["window"] = window.name;
-            entry["scenario"] = scenario.name;
-            entry["fusion"] = fusion.first;
-            entry["seed"] = seed;
-            entry["xy_rmse_on_m"] = (*on)["xy_rmse_m"];
-            entry["xy_rmse_off_m"] = (*off)["xy_rmse_m"];
-            entry["xy_rmse_intermittent_m"] = (*intermittent)["xy_rmse_m"];
-            entry["delta_rmse_on_minus_off_m"] =
-                (*on)["xy_rmse_m"].get<double>() - (*off)["xy_rmse_m"].get<double>();
-            entry["delta_rmse_intermittent_minus_off_m"] =
-                (*intermittent)["xy_rmse_m"].get<double>() - (*off)["xy_rmse_m"].get<double>();
-            entry["delta_valid_on_minus_off"] =
-                (*on)["xy_valid_fraction"].get<double>() -
-                (*off)["xy_valid_fraction"].get<double>();
-            entry["uwb_accepted_on"] = (*on)["uwb_accepted"];
-            entry["uwb_accepted_intermittent"] = (*intermittent)["uwb_accepted"];
-            entry["collaboration_evidence_on"] = (*on)["collaboration_evidence"];
-            paired.push_back(entry);
-          }
-        }
-      }
-    }
-
     json output;
     output["schema"] = 1;
     output["generator"] = "simulation/research/localization_study.cpp";
@@ -1539,18 +1359,14 @@ int main(int argc, char** argv) {
                              {"evaluation_start_s", evaluation_start_s},
                              {"vehicle0_blackout_effective_s",
                               {{"start_s", kVehicle0TofBlackoutStartS},
-                               {"end_s", std::min(window.seconds, kVehicle0TofBlackoutEndS)}}},
-                             {"intermittent_outage_effective_s",
-                              {{"start_s", kIntermittentOutageStartS},
-                               {"end_s", std::min(window.seconds, kIntermittentOutageEndS)}}}});
+                               {"end_s", std::min(window.seconds, kVehicle0TofBlackoutEndS)}}}});
     }
     output["windows"] = window_rows;
     output["rates_hz"] = {{"imu", 100.0},
                           {"height_assist", 50.0},
                           {"optical_flow", 50.0},
                           {"tof", kTofHz},
-                          {"tof_sensors", 3},
-                          {"uwb", 20.0}};
+                          {"tof_sensors", 3}};
     json profile_rows = json::object();
     for (const auto& entry : scenario_load.profiles) {
       profile_rows[entry.first] = {{"noise_std_m", entry.second.noise_std_m},
@@ -1593,14 +1409,6 @@ int main(int argc, char** argv) {
         {"cells", kTofCellCount}};
     output["scenario_groups_available"] = scenario_load.available_groups;
     output["scenario_groups_excluded"] = scenario_load.excluded_groups;
-    output["communication_modes"] = {
-        {"on", "本地传感器更新后发布估计器快照，再融合全部队友链路"},
-        {"off", "不调用 fuseUwb"},
-        {"intermittent",
-         {{"packet_drop_probability", kIntermittentDropProbability},
-          {"vehicle0_outage_s", {kIntermittentOutageStartS, kIntermittentOutageEndS}},
-          {"outage_reference", "窗口内相对秒"},
-          {"clipped_to_window", true}}}};
     output["vehicle0_tof_blackout_s"] = {{"start_s", kVehicle0TofBlackoutStartS},
                                           {"end_s", kVehicle0TofBlackoutEndS},
                                           {"reference", "窗口内相对秒"},
@@ -1617,9 +1425,7 @@ int main(int argc, char** argv) {
                               {"imu_yaw_white_rad", kImuYawWhiteRad},
                               {"height_white_m", kHeightWhiteM},
                               {"flow_scale", kFlowScale},
-                              {"flow_white_mps", kFlowWhiteMps},
-                              {"uwb_range_sigma_m", kUwbRangeSigmaM},
-                              {"uwb_bearing_sigma_rad", kUwbBearingSigmaRad}};
+                              {"flow_white_mps", kFlowWhiteMps}};
     output["tof_error_model"] = {
         {"header", "simulation/research/tof_error_model.hpp"},
         {"shared_with_gateway", true},
@@ -1628,29 +1434,24 @@ int main(int argc, char** argv) {
     output["initialization"] = {{"offset_m", {kInitOffsetX, kInitOffsetY}},
                                 {"yaw_offset_rad", kInitYawOffset},
                                 {"covariance_diagonal", kInitCovariance},
-                                {"per_frame_truth_reset", false},
-                                {"communication_delay_ms", delay_ms}};
+                                {"per_frame_truth_reset", false}};
     output["limitations"] = json::array(
         {"真值日志只提供位置与 yaw，roll/pitch 固定为 0，属于仅 yaw 姿态重建",
          "传感器与估计器先验共用同一静态地形网格，结构定位精度不代表真实建图误差",
          "高度辅助使用带噪真值高度，不是真实高度传感器；两种融合模式均为 ToF+IMU+高度辅助",
          "机器人以 AABB 射线交点只进入传感器模型，不进入估计器先验；高空飞行时地面机器人遮挡比例可能为 0",
          "共享 schema 中的 tray_pressure 组是托盘平台上的非比赛站位，未纳入六个场景；其遮挡压力不代表正式比赛",
-         "UWB 距离与方位由真值相对几何加噪生成，仅用于合成量测；队友位姿来自各估计器快照",
          "初始位置与航向偏移固定，若门控不收敛即为该配置下的实际结果"});
     output["sensor_model"] = sensor_model;
     {
-      // 曝光侧诊断：证明黑障与定时断链在每个窗口都实际执行，且几何采样与帧时间戳一致。
+      // 曝光侧诊断：证明黑障在每个窗口都实际执行，且几何采样与帧时间戳一致。
       json diagnostics = json::array();
       for (const Window& window : windows) {
         long long tof_frames = 0;
         long long blackout_frames = 0;
-        long long uwb_outage_links = 0;
         double geometry_offset = 0.0;
         for (const auto& entry : sensor_model) {
           if (entry.at("window").get<std::string>() != window.name) continue;
-          uwb_outage_links =
-              std::max(uwb_outage_links, entry.at("uwb_outage_links").get<long long>());
           geometry_offset = std::max(geometry_offset,
                                      entry.at("tof_geometry_time_offset_max_s").get<double>());
           if (entry.at("scenario").get<std::string>() != "blackout") continue;
@@ -1661,13 +1462,11 @@ int main(int argc, char** argv) {
         diagnostics.push_back({{"window", window.name},
                                {"tof_frames", tof_frames},
                                {"blackout_frames", blackout_frames},
-                               {"uwb_outage_links", uwb_outage_links},
                                {"tof_geometry_time_offset_max_s", geometry_offset}});
       }
       output["input_diagnostics"] = diagnostics;
     }
     output["runs"] = runs;
-    output["paired_by_seed"] = paired;
 
     std::ofstream output_file(output_path);
     if (!output_file) throw std::runtime_error("cannot open output: " + output_path);

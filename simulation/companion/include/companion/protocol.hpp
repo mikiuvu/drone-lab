@@ -30,24 +30,6 @@ std::optional<TofFrame> parseTofDatagram(const std::string& payload, int expecte
 std::optional<FlowSample> parseOpticalFlowDatagram(const std::string& payload,
                                                    int expected_vehicle);
 /**
- * @brief 解析 schema=1 的 JSON 队友 UWB 距离和方位报文。
- * @param payload 完整 JSON 文本。
- * @param expected_vehicle 接收车辆编号，报文 vehicle 必须与之相同。
- * @return 解码样本；格式、字段检查失败或转换异常时返回 nullopt。
- * @note 测量时效与融合门限由 Estimator 进一步检查。
- */
-std::optional<UwbPeerSample> parseUwbDatagram(const std::string& payload,
-                                              int expected_vehicle);
-/**
- * @brief 解析 schema=1 的 JSON 固定基站距离报文。
- * @param payload 完整 JSON 文本。
- * @param expected_vehicle 接收车辆编号，报文 vehicle 必须与之相同。
- * @return 解码样本；格式、字段检查失败或转换异常时返回 nullopt。
- * @note 测量时效与融合门限由 Estimator 进一步检查。
- */
-std::optional<AnchorRangeSample> parseAnchorRangeDatagram(const std::string& payload,
-                                                          int expected_vehicle);
-/**
  * @brief 解析 schema=1 的 JSON SIM_HEIGHT_ASSIST 辅助高度报文。
  * @param payload 完整 JSON 文本。
  * @param expected_vehicle 接收车辆编号，报文 vehicle 必须与之相同。

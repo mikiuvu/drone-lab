@@ -24,7 +24,7 @@ void correctsTranslationWithoutUsingOwnPositionAsMeasurement() {
   assert(report.accepted);
   const auto after=estimator.estimate();
   assert(std::hypot(after.pose.x_m-actual.x(),after.pose.y_m-actual.y())<.025);
-  assert(after.xy_structural_valid&&after.reference_origin==2&&after.reference_path==std::vector<int>{2});
+  assert(after.xy_structural_valid);
   assert(!estimator.fuseStaticLandmark(1000000,landmark,landmark-actual,.0009).accepted);
   assert((estimator.estimate().covariance-after.covariance).norm()==0);
   estimator.reset();
@@ -88,7 +88,6 @@ void rejectsOutliersOldFramesAndInvalidValues() {
   assert(estimator.fuseStaticLandmark(1201000,landmark,relative,std::numeric_limits<double>::quiet_NaN()).stale);
   assert(estimator.fuseStaticLandmark(1201000,landmark,{9,0,0},.0009).stale);
   assert((estimator.estimate().covariance-before.covariance).norm()==0);
-  assert(estimator.estimate().reference_origin==-1);
 }
 }
 int main() {

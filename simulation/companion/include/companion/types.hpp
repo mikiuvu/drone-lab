@@ -11,7 +11,6 @@
 #include <limits>
 #include <memory>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #include <Eigen/Core>
@@ -91,27 +90,6 @@ struct FlowSample {
   double variance_m2s2{0.0}; // 两个速度分量共用的测量方差，m²/s²，必须为正
 };
 
-/** @brief 指向队友的三维距离 m 和 FLU 水平方位角 rad，atan2(左,前)，左为正。 */
-struct UwbPeerSample {
-  uint64_t sim_time_us{0};
-  int peer_id{-1};
-  double range_m{0.0};
-  double bearing_rad{0.0};
-  bool valid{false};
-  double quality{1.0};
-  bool nlos{false}; // 非视距标记；融合权重由 quality 与噪声配置决定
-};
-
-/** @brief 到已知 ENU 基站的三维距离 m；variance_m2 为正距离方差 m²。 */
-struct AnchorRangeSample {
-  uint64_t sim_time_us{0};
-  int anchor_id{-1};
-  double range_m{0.0};
-  double variance_m2{0.0};
-  double quality{1.0};
-  bool valid{false};
-};
-
 /** @brief 世界 ENU 高度 m；融合器要求 source 为 SIM_HEIGHT_ASSIST。 */
 struct HeightAssistSample {
   uint64_t sim_time_us{0};
@@ -133,25 +111,13 @@ struct ImuSample {
 };
 
 /**
- * @brief 队友状态及其绝对定位信息的传播凭据。
- * @note pose_covariance 只包含 [x,y,z] 的位置协方差 m²，不包含姿态。
- *       origin 与 seq 标识一份源信息，time 保留源观测时间，hops/path 记录传播链；
- *       转发时不能把旧源观测时间改成当前报文时间，否则会错误延长参考有效期。
+ * @brief 邻机 ENU 位姿与来源标记，供视觉与避碰的水平排斥使用。
+ * @note 位置为 ENU，m；yaw 为绕世界 Z 轴的航向，rad。
  */
 struct PeerEstimate {
   uint64_t sim_time_us{0};
   int vehicle_id{-1};
   Pose3 pose;
-  Eigen::Vector3d velocity_enu_mps{Eigen::Vector3d::Zero()};
-  Eigen::Matrix3d pose_covariance{Eigen::Matrix3d::Identity()};
-  bool height_assisted{false};
-  bool xy_structural_valid{false};
-  bool xy_peer_valid{false};
-  int reference_origin{-1}; // 首次获得绝对参考的车辆编号，-1 表示缺省
-  uint64_t reference_seq{0}; // 源车辆递增参考序号，0 表示缺省
-  uint64_t reference_time_us{0}; // 源观测时间 us，转发时保留
-  int reference_hops{0}; // 从源到当前发送者的转发跳数
-  std::vector<int> reference_path; // 从源开始的车辆编号链，接收者检查自身是否已在链中
   std::string source;
 };
 
@@ -175,12 +141,8 @@ struct EstimatorConfig {
   double waypoint_radius_m{0.45};
   std::array<TofMount, 3> tof_mounts{};
   uint64_t tof_timeout_us{250000};
-  uint64_t peer_timeout_us{400000};
   uint64_t height_timeout_us{250000};
   double tof_sigma_m{0.035};
-  double uwb_range_sigma_m{0.15};
-  double uwb_bearing_sigma_rad{0.08};
-  double uwb_xy_covariance_floor_m2{0.04}; // 队友 UWB 更新后 Pxx/Pyy 的下限，m²
   double height_sigma_m{0.025};
   double baro_sigma_m{0.30};
   double initial_z_sigma_m{0.50};
@@ -188,11 +150,9 @@ struct EstimatorConfig {
   uint64_t prediction_timeout_us{5000000};
   uint64_t flow_timeout_us{500000};
   double flow_xy_covariance_limit{4.0}; // 光流支撑 XY 有效性时的 Pxx+Pyy 上限，m²
-  uint64_t anchor_timeout_us{500000};
   uint64_t spawn_prior_timeout_us{4000000};
-  double spawn_prior_xy_variance_limit{0.40}; // 出生先验和队友参考的 Pxx+Pyy 上限，m²
+  double spawn_prior_xy_variance_limit{0.40}; // 出生先验的 Pxx+Pyy 上限，m²
   bool use_baro_fallback{true};
-  std::unordered_map<int, Eigen::Vector3d> uwb_anchors; // 基站编号到固定 ENU 位置，m
 };
 
 /**
@@ -213,7 +173,6 @@ struct Estimate {
   bool initialized{false};
   bool xy_valid{false};
   bool xy_structural_valid{false};
-  bool xy_peer_valid{false};
   bool spawn_prior_valid{false}; // 初始位置先验仍在有效时间窗内，且水平不确定度足够小
   bool z_valid{false};
   bool height_assisted{false};
@@ -224,11 +183,6 @@ struct Estimate {
   double position_confidence{0.0}; // exp(-0.5*(Pxx+Pyy)) 的协方差评分，不是统计校准后的概率
   double xy_uncertainty_m{0.0}; // sqrt(Pxx+Pyy)，XY 协方差迹的平方根，单位 m
   std::string localization_mode{"INITIALIZING"};
-  int reference_origin{-1};
-  uint64_t reference_seq{0};
-  uint64_t reference_time_us{0};
-  int reference_hops{0};
-  std::vector<int> reference_path;
   std::string source{"ESTIMATE"};
 };
 
@@ -239,7 +193,7 @@ struct FusionReport {
   bool gated{false};
   bool degenerate{false};
   int inliers{0};
-  double innovation_norm{0.0}; // ToF 为残差 RMS m；其他来源按实现报告，UWB 混合距离与角度
+  double innovation_norm{0.0}; // ToF 为残差 RMS m；其他来源按实现报告
   int fit_rank{0}; // ToF 最后一次匹配的 [x,y,yaw] 信息秩
   double fit_translation_m{0.0}; // 截断前的 XY 匹配修正量
   double fit_yaw_rad{0.0}; // 截断前的有符号航向匹配修正量

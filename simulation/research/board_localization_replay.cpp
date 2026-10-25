@@ -2,8 +2,8 @@
  * @file board_localization_replay.cpp
  * @brief 板端定位回放：用 TerrainMap::loadCompact 载入完整地形，驱动既有 Estimator 做多帧融合。
  *
- * 数据路径：独立标称（nominal）测距剖面、无通信的 ToF + IMU + 高度辅助回放。没有光流与 UWB
- * 量测；IMU 施加与 localization_study 相同的逐机固定加速度偏置与偏航偏置，roll/pitch 恒为 0。
+ * 数据路径：独立标称（nominal）测距剖面、无通信的 ToF + IMU + 高度辅助回放。没有光流量测；
+ * IMU 施加与 localization_study 相同的逐机固定加速度偏置与偏航偏置，roll/pitch 恒为 0。
  * 与 localization_study 共用同一套 ToF 外参、同一份共享噪声模型与同一个 companion::Estimator，
  * 用于在目标板上核对「完整 2027 地图能否载入」与「定位能否按目标频率运行、误差是否正常」。
  *
@@ -1011,7 +1011,7 @@ int main(int argc, char **argv)
     json output;
     output["schema"] = kOutputSchema;
     output["generator"] = "simulation/research/board_localization_replay.cpp";
-    output["input_model"] = {{"fusion", "ToF + IMU + 高度辅助，无光流、无 UWB"},
+    output["input_model"] = {{"fusion", "ToF + IMU + 高度辅助，无光流"},
                              {"profile", "nominal"},
                              {"noise_draw_order", kNoiseDrawOrder},
                              {"imu_bias", {{"accel_bias_mps2", kImuAccelBiasMps2},

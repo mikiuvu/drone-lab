@@ -178,12 +178,6 @@ companion::EstimatorConfig configure(const Options&o,companion::CameraConfig&cam
   companion::EstimatorConfig c;c.vehicle_id=o.vehicle;c.initial_covariance.setIdentity();c.initial_covariance*=0.02;c.initial_covariance(3,3)=0.01;c.initial_covariance.block<3,3>(4,4)*=0.1;
   bool found=false;for(const auto&s:map.at("spawns"))if(s.at("id").get<int>()==o.vehicle){c.initial_pose.x_m=s.at("x");c.initial_pose.y_m=s.at("y");c.initial_pose.z_m=s.at("z");c.initial_pose.roll_rad=s.value("roll",0.0);c.initial_pose.pitch_rad=s.value("pitch",0.0);c.initial_pose.yaw_rad=s.value("yaw",0.0);found=true;}if(!found)throw std::runtime_error("vehicle spawn missing");
   for(const auto&w:map.at("walls")){companion::MapLineSegment l;l.start_m=Eigen::Vector2d(w.at("x1").get<double>(),w.at("y1").get<double>());l.end_m=Eigen::Vector2d(w.at("x2").get<double>(),w.at("y2").get<double>());l.z_min_m=w.at("z_min");l.z_max_m=w.at("z_max");c.map_lines.push_back(l);}c.floor_z_m=map.value("room",json::object()).value("floor_z",0.0);
-  if(map.contains("uwb_anchors"))for(const auto&anchor:map.at("uwb_anchors")){
-    const int id=anchor.at("id").get<int>();
-    Eigen::Vector3d point(anchor.at("x").get<double>(),anchor.at("y").get<double>(),anchor.at("z").get<double>());
-    if(id<0||!point.allFinite()||c.uwb_anchors.count(id))throw std::runtime_error("invalid UWB anchor configuration");
-    c.uwb_anchors.emplace(id,point);
-  }
   // 声明 terrain_index_file 时只加载预建索引：manifest 与两文件指纹任一不符即启动失败。
   if(map.contains("terrain_index_file")&&!map.contains("terrain_triangles_file"))
     throw std::runtime_error("terrain_index_file requires terrain_triangles_file");
@@ -525,9 +519,7 @@ int main(int argc,char**argv){try{
     return json{{"sim_time_us",e.sim_time_us},
         {"pose_m_rad",{e.pose.x_m,e.pose.y_m,e.pose.z_m,e.pose.roll_rad,e.pose.pitch_rad,e.pose.yaw_rad}},
         {"velocity_enu_mps",{e.velocity_enu_mps.x(),e.velocity_enu_mps.y(),e.velocity_enu_mps.z()}},
-        {"covariance",covariance},{"localization_mode",e.localization_mode},
-        {"reference_origin",e.reference_origin},{"reference_seq",e.reference_seq},
-        {"reference_time_us",e.reference_time_us}};
+        {"covariance",covariance},{"localization_mode",e.localization_mode}};
   };
   emit({{"kind","startup"},{"simulation_only",true},{"height_assist_allowed",true},{"map",o.map.string()},{"gnss_position_ignored",true},{"mavlink_local_port",o.local},{"mavlink_remote_port",o.remote}});
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
@@ -595,7 +587,7 @@ int main(int argc,char**argv){try{
         }
       }catch(const std::exception&){}
     }
-    // 3. 测量按 kind 分流。UWB 必须配合邻机估计；仅有距离不能直接得到世界位置。
+    // 3. 测量按 kind 分流；ToF 帧经队列限流后交给融合器。
     // 碰撞后 0.4 s 暂不使用 ToF，避免剧烈姿态变化时错误的结构匹配。
     {auto measured=runtime_profile.measure(RuntimeProfile::Observations,&sim_us);
     for(int n=0;n<256;++n){auto s=observation.receive();if(s.empty())break;try{
@@ -603,17 +595,12 @@ int main(int argc,char**argv){try{
       if(j.value("vehicle",-1)!=o.vehicle||!stamp)continue;
       sim_us=std::max(sim_us,stamp);profile_sim_us=sim_us;obs_rx=Clock::now();
       if(auto flow=companion::parseOpticalFlowDatagram(s,o.vehicle))fusion(estimator.fuseOpticalFlow(*flow),"optical_flow",stamp);
-      else if(auto anchor=companion::parseAnchorRangeDatagram(s,o.vehicle))fusion(estimator.fuseAnchorRange(*anchor),"uwb_anchor",stamp);
       else if(auto t=companion::parseTofDatagram(s,o.vehicle)){
         const auto disturbance=sensor_disturbance();
         if(!team_enabled||!disturbance||stamp>disturbance+400000)tof_queue.submit(*t);
       }else if(auto h=companion::parseHeightAssistDatagram(s,o.vehicle))fusion(estimator.fuseHeightAssist(*h),"height_assist",stamp);
-      else if(auto u=companion::parseUwbDatagram(s,o.vehicle)){
-        if(landing_recording())emit({{"kind","uwb_input"},{"sim_time_us",stamp},{"measurement",j}});
-        auto p=peer_cache.find(u->peer_id);if(p!=peer_cache.end())fusion(estimator.fuseUwb(*u,p->second),"uwb",stamp);
-      }
     }catch(const std::exception&){} }}
-    // 4. 更新邻机缓存；只保存配置机群成员，是否新鲜由融合器再次判断。
+    // 4. 更新邻机缓存；只保存配置机群成员，是否新鲜由视觉/避碰消费端在使用时判断。
     //    同一通道还承载滑轨观测样本：滑轨全周期 5.6 s，学成一个模型需要两个以上完整
     //    周期（>11 s）的连续观测，而单机一次回合的视觉窗最长只有 9–10 s，谁都学不成，
     //    所以共享的是原始观测而不是学成的模型——合入队友样本后才够长。
@@ -1471,9 +1458,7 @@ int main(int argc,char**argv){try{
           for(const auto& entry:peer_cache){const auto& peer=entry.second;
             recorded_peers.push_back({{"vehicle",peer.vehicle_id},{"sim_time_us",peer.sim_time_us},
                 {"position_m",{peer.pose.x_m,peer.pose.y_m,peer.pose.z_m}},
-                {"yaw_rad",peer.pose.yaw_rad},{"xy_structural_valid",peer.xy_structural_valid},
-                {"reference_origin",peer.reference_origin},{"reference_seq",peer.reference_seq},
-                {"reference_time_us",peer.reference_time_us}});
+                {"yaw_rad",peer.pose.yaw_rad}});
           }
           emit({{"kind","tof_input"},{"sim_time_us",frame->sim_time_us},{"sensor",frame->sensor_index},
               {"distance_m",frame->distance_m},{"valid",frame->valid},

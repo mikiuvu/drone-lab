@@ -510,8 +510,8 @@ void narrowHangarLandsOneVehicleAtATime(bool with_headings=false) {
     check(f.commands[active].phase==TeamPhase::RETURN_ALL,"对准误差超限仍下降");
     f.set(active,home);f.states[active].vx_mps=.11;f.settle();
     check(f.commands[active].phase==TeamPhase::RETURN_ALL,"水平速度过高仍下降");
-    f.states[active].vx_mps=0;f.states[active].xy_reason="PEER_REFERENCE";f.settle();
-    check(f.commands[active].phase==TeamPhase::RETURN_ALL,"仅有队友参考时仍下降");
+    f.states[active].vx_mps=0;f.states[active].xy_reason="FLOW_DRIFT";f.settle();
+    check(f.commands[active].phase==TeamPhase::RETURN_ALL,"非结构定位时仍下降");
     f.states[active].xy_reason="STRUCTURAL";
     if(with_headings){
       f.states[active].yaw_rad=c.landing_yaw_rad[active]+.11;f.settle();

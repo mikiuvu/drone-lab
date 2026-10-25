@@ -1,6 +1,6 @@
 /**
  * @file estimator.hpp
- * @brief 七维 EKF 及结构定位、光流、UWB、高度融合接口。
+ * @brief 七维 EKF 及结构定位、光流、高度融合接口。
  */
 #pragma once
 #include "companion/types.hpp"
@@ -22,7 +22,7 @@ class Estimator {
  */
   explicit Estimator(EstimatorConfig config);
 /**
- * @brief 恢复初始状态，清空测量缓存、去重记录和参考历史。
+ * @brief 恢复初始状态，清空测量缓存与去重记录。
  * @param now_us 仿真时间，单位 us；0 表示等待首个有效时间戳。
  */
   void reset(uint64_t now_us = 0);
@@ -82,19 +82,6 @@ class Estimator {
   FusionReport fuseStaticLandmark(uint64_t stamp_us, const Eigen::Vector3d& landmark_world_m,
       const Eigen::Vector3d& relative_body_m, double variance_m2);
 /**
- * @brief 结合队友参考与相对距离/方位角更新自身状态。
- * @param sample 指向队友的三维距离和机体系水平角。
- * @param peer 队友估计、位置协方差与参考路径。
- * @return 时间、循环路径、重复参考、几何和创新门限检查结果。
- */
-  FusionReport fuseUwb(const UwbPeerSample& sample, const PeerEstimate& peer);
-/**
- * @brief 融合已配置基站的三维距离。
- * @param sample 基站编号、距离、方差与质量。
- * @return 更新结果；新鲜基站的水平几何充分时才建立绝对参考。
- */
-  FusionReport fuseAnchorRange(const AnchorRangeSample& sample);
-/**
  * @brief 直接替换辅助高度并重设 z 协方差，适当间隔内差分得到垂直速度。
  * @param sample 来源为 SIM_HEIGHT_ASSIST 的世界高度，单位 m。
  * @return 来源、时间检查及更新结果。
@@ -146,20 +133,14 @@ class Estimator {
   // 固定容量保存原始 IMU 姿态；地图匹配的航向修正不写入这段相对运动历史。
   std::array<StampedAttitude,128> attitude_history_;
   std::size_t attitude_begin_{0},attitude_count_{0};
-  std::unordered_map<int, uint64_t> last_uwb_us_;
-  std::unordered_map<int, uint64_t> last_anchor_us_;
-  // 按参考源记录已使用的最大序号，避免同一绝对信息沿队友链路反复回流。
-  std::unordered_map<int, uint64_t> seen_reference_seq_;
-  struct AnchorMeasurement { Eigen::Vector3d position{Eigen::Vector3d::Zero()}; uint64_t sim_time_us{0}; double quality{0.0}; };
-  std::unordered_map<int, AnchorMeasurement> accepted_anchors_;
   // [x,y,yaw] 的衰减累计信息，仅用于累计秩诊断；新绝对参考仍要求当前匹配的 XY 可观测。
   Eigen::Matrix3d structural_information_{Eigen::Matrix3d::Zero()};
   uint64_t structural_information_us_{0};
   // 各来源最后一次有效测量时间，单位 us；0 表示尚无样本。
   uint64_t last_imu_us_{0}, last_height_us_{0}, last_baro_us_{0}, last_absolute_us_{0};
   uint64_t startup_sim_us_{0};
-  uint64_t last_local_tof_us_{0}, last_peer_xy_us_{0};
-  uint64_t last_flow_us_{0}, next_reference_seq_{0};
+  uint64_t last_local_tof_us_{0};
+  uint64_t last_flow_us_{0};
   uint64_t last_landmark_us_{0};
   Pose3 terrain_recovery_candidate_;
   uint64_t terrain_recovery_since_us_{0}, terrain_recovery_last_us_{0};
