@@ -2,9 +2,9 @@
   "schema": 1,
   "stage": "gyro-yaw-increment-20261025",
   "date": "2026-10-25",
-  "repo_head": "23de506a95bcf9e99d9472dee92c283a02fd2f0f",
-  "scope": "由连续机体 FLU 角速度与同曝光 roll/pitch 推 yaw 增量的最小实现及 standalone 数值测试；不改 production，不接 SITL，不做板端验证",
-  "verdict": "449 项检查全部通过；平飞与固定 tilt 恒 yaw 的梯形积分与解析值一致，全 3D 轨迹在 2 kHz/100 Hz/50 Hz 下与独立四元数 yaw 参照的误差分别为 2.0e-08 / 8.0e-06 / 3.2e-05 rad",
+  "repo_head": "5c8a2b654f2394f8854ea87998772a2167dcc2bc",
+  "scope": "由连续机体 FLU 角速度与同曝光 roll/pitch 推 yaw 增量的最小实现及 standalone 数值测试",
+  "verdict": "449 次检查全部通过；平飞与固定 tilt 恒 yaw 的梯形积分与解析值一致，全 3D 轨迹在 2 kHz/100 Hz/50 Hz 下与独立四元数 yaw 参照的误差分别为 2.0e-08 / 8.0e-06 / 3.2e-05 rad",
   "files": {
     ".gitattributes": {
       "bytes": 73,
@@ -27,8 +27,8 @@
       "sha256": "b890e511df37667ed90d5ddc9d15bd4d7fcaeca2960016dbe7c96e0a912dc4e2"
     },
     "README.md": {
-      "bytes": 2805,
-      "sha256": "77041da337ad03c0d47651d9ae45c8736b22529b5260ed6777236437255f0a5c"
+      "bytes": 3163,
+      "sha256": "004c90ab1bf49242897236eb644fa1e5c0ebd91d95b260ea025631d367257789"
     },
     "sources/build-and-run.ps1": {
       "bytes": 1527,

@@ -39,11 +39,15 @@
 | 3d_quat 50 Hz（2 s，dt 20 ms） | 1.804531389 | 1.804563382 | 3.199e-05 |
 | wrap（2 s，dt 5 ms，跨 pi） | 4.000000000 | 4.000000000 | < 1e-12 |
 
-合计 `checks=449 failures=0`，`RESULT: PASS`，进程退出码 0；失败时 `main` 返回 1。
+合计 449 次检查全部通过（`checks=449 failures=0`），`RESULT: PASS`，进程退出码 0；失败时 `main` 返回 1。
 
 ## 复现
 
 `sources/build-and-run.ps1` 在 WSL `Ubuntu-22.04` 内编译并运行测试，复用 `sources/wsl-capture.ps1`
-的参数数组启动与原始字节捕获，原始 stdout/stderr 写回本目录 `raw/`。依赖 `g++` 与
-`/usr/include/eigen3`。`raw/*.stderr.txt` 是 wsl.exe 输出的原始 UTF-16LE 字节，
+的参数数组启动与原始字节捕获。脚本以自身目录为根（`$PSScriptRoot` 即 `sources/`）：
+可执行文件写到 `sources/gyro_yaw_increment_test`，本次运行的 stdout/stderr 写到 `sources/raw/`，
+不会写入本证据根的 `raw/`。依赖 `g++` 与 `/usr/include/eigen3`。
+
+本证据根的 `raw/` 保存同一源码在相同环境下那次运行的已存证结果，重跑脚本不会覆盖。
+`raw/*.stderr.txt` 与 `sources/raw/*.stderr.txt` 都是 wsl.exe 输出的原始 UTF-16LE 字节，
 内容为宿主 WSL NAT 提示，与测试无关。
