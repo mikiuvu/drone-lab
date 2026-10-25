@@ -1,0 +1,2 @@
+test_companion exit=0 stdout_bytes=21 stderr_bytes=132
+test_tof_bounded_recovery exit=0 stdout_bytes=0 stderr_bytes=132
