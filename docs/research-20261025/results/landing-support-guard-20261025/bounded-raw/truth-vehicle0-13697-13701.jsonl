@@ -1,0 +1,2 @@
+{"kind": "truth_evaluation_only", "vehicle": 0, "sim_time_us": 110595000, "x_m": -1.1861395206260483, "y_m": -1.0315994385586018, "z_m": 1.72275127118853, "yaw_rad": -0.01657373072676557, "landed": false}
+{"kind": "truth_evaluation_only", "vehicle": 0, "sim_time_us": 110618000, "x_m": -1.186699390151805, "y_m": -1.0317264609749977, "z_m": 1.7175152454675422, "yaw_rad": -0.01615884132906499, "landed": false}

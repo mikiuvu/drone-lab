@@ -1,0 +1,77 @@
+date_utc=2026-10-25T07:49:22.8189438Z
+git_head=a0c2cee44dffd7a0ba43c0d2b9ddeac30b3f50a5
+commits=23baab1 fix(companion) support retention guard; a0c2cee docs(research) support evidence cleanup
+
+[dirty files tracked by git (as-run)]
+ M .vscode/settings.json
+ M simulation/contact_evaluation.py
+ M simulation/docs/drone-visual-mesh.md
+ M simulation/docs/visual-armor.html
+ M simulation/evaluate_linux.py
+ M simulation/launch_linux.py
+ M simulation/maps/rmuc_2026_sentry26.json
+ M simulation/moving_armor.py
+ M simulation/tests/test_moving_armor.py
+ M simulation/trial_report.py
+?? .agentcad/
+?? .ai-archive/
+?? "docs/RMUC2027_V1.0.0\350\243\205\351\205\215\344\275\223\347\211\210\346\234\254/"
+?? docs/green-guide-20261007.html
+?? docs/nano-algorithm-load-test-20261014.md
+?? docs/nano-closed-loop-20261015.md
+?? docs/nano-color-kernels-20261015.md
+?? docs/nano-contact-guidance-20261015.md
+?? docs/nano-independent-learning-20261015.md
+?? docs/nano-motion-guard-20261015.md
+?? docs/nano-navigation-slot-20261015.md
+?? docs/nano-observation-consensus-20261015.md
+?? docs/nano-optimization-20261015.md
+?? docs/nano-recovery-20261015.md
+?? docs/nano-scheduling-20261015.md
+?? docs/research-20261025/results/tof-bias-observability-20261025/
+?? docs/rules/
+?? scripts/aim_source_accuracy.py
+?? scripts/build_nano_algorithms.py
+?? scripts/compare_pose.py
+?? scripts/contact_timing.py
+?? scripts/diagnose_run.py
+?? scripts/fusion_audit.py
+?? scripts/nano_usb_flash_watch.py
+?? scripts/periodic_model_accuracy.py
+?? scripts/run_nano_algorithm_load.py
+?? scripts/step_measure.py
+?? scripts/step_to_mesh.py
+?? scripts/summarize_nano_algorithm_load.py
+?? scripts/summarize_nano_motion_guard.py
+?? scripts/summarize_nano_observation_consensus.py
+?? scripts/summarize_nano_optimization.py
+?? scripts/summarize_nano_scheduling.py
+?? scripts/trace_vehicle.py
+?? scripts/vision_gate_stats.py
+?? simulation/tests/replay_armor_strips.cpp
+?? tmp/
+
+[sha256 of files relevant to this run]
+DB841F81EEFDF0C94B4419BD6E4CA49ED4A952723C68F9BA7375BD13469332C6  simulation/launch_linux.py
+929BA42798C1127AF460B0689A1BD08BDE6E0B097127723D2033746E9A0591C9  simulation/evaluate_linux.py
+E92C3C85F698378F76E2F5433441482FB458C69D42374AC7C671FF6ECB5BDA96  simulation/contact_evaluation.py
+BF6B262A7194BE3A5DEE95341A93428C98AC3ACCC6B314261097FE2E9392C352  simulation/moving_armor.py
+94332A37E5715FCD0AB17A71B2DEF51D75CF63495AEB76CA13CCC156704BC8DF  simulation/trial_report.py
+F2A4FD68DC10DC553332E106088652603F621570C866010F8391AE6E3B46BB23  simulation/maps/rmuc_2026_sentry26.json
+ED82EFE0E62317A063AA3ADBCCA8FC7C41F64FB767DD2F6ABEA08A299A8AA548  simulation/maps/rmuc_2027.json
+97C4700F0225C21F7D50F19362A382ADBC8333E3FBF045A86139DE0FD26FEDB6  simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap
+91E44CBB0B77ADAAB5E88D0B2DCA02C8E3CAE20855089A7FC619F4591E21FD34  simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json
+A5184E52C004B2BAA0EF4DB5141F4B8DC7FE86F63E16DE623D05135E4050D4C6  simulation/models/terrain/rmuc_2027/terrain_triangles.f32
+
+[cmake configuration]
+build-companion: CMAKE_BUILD_TYPE=RelWithDebInfo, CMAKE_CXX_COMPILER=/usr/bin/c++, COMPANION_BUILD_RUNNER=ON, COMPANION_BUILD_TESTS=ON, COMPANION_BUILD_LOAD_TEST=ON, COMPANION_WITH_OPENCV=ON, COMPANION_WITH_CVI_NPU=OFF, Eigen3_DIR=/usr/share/eigen3/cmake
+build-companion-rv: riscv64-linux-musl cross, COMPANION_WITH_OPENCV=OFF, COMPANION_BUILD_TESTS=OFF
+
+[as-run binaries]
+d443ea0584910de52fa4326e1405207afb88b48e69d3f03cd0fa2da5fbb97e58  /home/devcontainers/drone-sim/build-companion/drone_companion_runner
+e6b4fab91e97775f5b7a5f4fc2a8887f5c54463cc60d586717699155f2595765  /home/devcontainers/drone-sim/build-companion/team_coordinator
+ec820dbc836b65aea230182033d227d0a36c86628c67ebfb752b9f445ef0d311  /home/devcontainers/drone-sim/build-sensors/sensor_gateway
+runner rebuilt from current source (support retention guard); coordinator and sensor_gateway unchanged from baseline
+
+[trial command]
+wsl -d Ubuntu-22.04 --exec /usr/bin/env DRONE_RECORD_LANDING_INPUT=1 /usr/bin/python3 '/mnt/d/Robomaster code/drone/simulation/tests/bounded_trial.py' --map '/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json' --sim-seconds 220 --mission team_contact

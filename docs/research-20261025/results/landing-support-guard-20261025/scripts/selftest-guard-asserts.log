@@ -1,0 +1,14 @@
+clean pair                       ok
+exposure mismatch                assertion fired: 配对前提不成立:
+accepted mismatch                assertion fired: 配对前提不成立:
+reason mismatch                  assertion fired: 配对前提不成立:
+state stamp mismatch             assertion fired: 配对前提不成立:
+missing state stamp              assertion fired: 配对前提不成立:
+duplicate input line             assertion fired: 配对前提不成立:
+duplicate fusion line            assertion fired: 配对前提不成立:
+input/fusion line overlap        assertion fired: 配对前提不成立:
+pending overwritten              assertion fired: 配对前提不成立:
+pending dangling at eof          assertion fired: 配对前提不成立:
+truth interpolation inside range fraction=0.500
+truth interpolation outside range returns None, no extrapolation
+all 13 checks behaved as expected

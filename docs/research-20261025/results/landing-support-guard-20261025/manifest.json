@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "root": "docs/research-20261025/results/landing-support-guard-20261025",
+  "run": "run_20261025_154938",
+  "experiment_base_commit": "23baab1bee56d253372f229d948baf9b6a72c4ea",
+  "as_run_head": "a0c2cee44dffd7a0ba43c0d2b9ddeac30b3f50a5",
+  "file_count": 14,
+  "total_bytes_excluding_manifest": 381593,
+  "host": "四机 SITL（WSL Ubuntu-22.04）；分析与抽取用 CPython 3.14，命令行 pwsh 7",
+  "verification": {
+    "guard_analysis": "python guard_analysis_20261025.py <run_dir> -> exit 0，配对前提断言全部通过",
+    "assert_selftest": "python selftest_guard_asserts.py guard_analysis_20261025.py -> 13/13 按预期",
+    "event_recompute": "python extract_event_raw.py <run_dir> <out> guard-analysis-20261025.json -> exit 0"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c",
+      "note": "* -text -eol，保证证据文件按原始字节入库"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5373,
+      "sha256": "e15414e9e04764e2524fbf8e6fd9a9ceca3e33daac00d505b626d67bd86f535b",
+      "note": "运行与验收、关键事件、门控拒绝、配对断言、时间口径与真值用途"
+    },
+    {
+      "path": "as-run-evidence.txt",
+      "bytes": 4279,
+      "sha256": "ac3106de7cbbbfd837f5714245243fa99c8566020c1b5dd59c7b9ccb8e6b7583",
+      "note": "版本、脏文件清单、相关文件 SHA-256、CMake 配置、二进制与试验命令"
+    },
+    {
+      "path": "bounded-raw/event-110609-recompute.json",
+      "bytes": 14346,
+      "sha256": "59d3a127b84a7b0798b0a563c9f6503f584eb25cec399b18cb343c4cfa811645",
+      "note": "来源 SHA-256、行号偏移、逐行 SHA-256 与重算误差"
+    },
+    {
+      "path": "bounded-raw/tof-input-69908.fusion-69909.jsonl",
+      "bytes": 5296,
+      "sha256": "4ec8dde39e3c5ef6f7459bef4e54f05fa2b0ba98f4895309e49f783b694de7df",
+      "note": "companion_0.jsonl 第 69908、69909 行原始字节"
+    },
+    {
+      "path": "bounded-raw/truth-vehicle0-13697-13701.jsonl",
+      "bytes": 411,
+      "sha256": "7f9597188cd07258b364d8879a855336ba28366ae7b6105b0d6f9728e27ae095",
+      "note": "truth_evaluation_only.jsonl 第 13697、13701 行原始字节"
+    },
+    {
+      "path": "guard-analysis-20261025.json",
+      "bytes": 317824,
+      "sha256": "10d4ea7b5fc96b3acf412ba2332a91bd4ea3014468509678f8ca74f99700358a",
+      "note": "配对结果、断言计数、门控拒绝与误差增大的 accepted 修正"
+    },
+    {
+      "path": "guard-analysis-20261025.log",
+      "bytes": 2892,
+      "sha256": "588b15ad46cc35ecfb9ad0f8babb29506426fe74c52e8c9e67408a57652c004e",
+      "note": "guard_analysis_20261025.py 的标准输出"
+    },
+    {
+      "path": "scripts/extract_event_raw.py",
+      "bytes": 9818,
+      "sha256": "71170ab27185a11f4d097f5e41abb9e7d51917a8fcb2925aba0c952afff0a684",
+      "note": "关键事件有界原始字节抽取与独立重算"
+    },
+    {
+      "path": "scripts/guard_analysis_20261025.py",
+      "bytes": 14795,
+      "sha256": "1a808486e33d01bc8af413e60623182ee12485fec16b262d6248c2bfa5713c8e",
+      "note": "配对分析与配对前提断言"
+    },
+    {
+      "path": "scripts/selftest-guard-asserts.log",
+      "bytes": 927,
+      "sha256": "0e423bd162ad0a5d26959d7905a7604412fc49939af4fe391e7f37e2b0084d3d",
+      "note": "断言自检输出"
+    },
+    {
+      "path": "scripts/selftest_guard_asserts.py",
+      "bytes": 3895,
+      "sha256": "60098cd9631057585c139e4a29c5aeebcfe645256c0b76c2cd0a4e48f04b90d3",
+      "note": "用构造的违规样本验证断言会触发"
+    },
+    {
+      "path": "team-physical-validation.json",
+      "bytes": 1310,
+      "sha256": "8d6633534e912fff79aa4c034eab3fae4faddc90622790f1da7ee3a93eed3bab",
+      "note": "四机触压、归位误差与失败项"
+    },
+    {
+      "path": "verify-shutdown.txt",
+      "bytes": 414,
+      "sha256": "5cfd2d64041897b6899239efe8e323ea5391c092ec435998490d52e455a374ab",
+      "note": "verify_shutdown exit=0、manager_stopped=true、alive=[]、pgrep exit=1"
+    }
+  ]
+}

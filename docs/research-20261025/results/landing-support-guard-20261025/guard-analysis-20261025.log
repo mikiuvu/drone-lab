@@ -1,0 +1,23 @@
+run=run_20261025_154938 paired=2913 unpaired=3754
+recording window 83.227 .. 147.313 s, terrain fusion frames=2913 accepted=568
+invariants: exposure/reason/stamp violations 0, rows unique, pending overwritten 0, pending dangling at eof 0
+truth interpolation: covered=2913 uncovered_out_of_range=0 clamped=0 (truth range 0.021 .. 147.383 s)
+retention rejections in window=3
+pairing mismatches (input accepted/reason vs fusion)=0
+   110.681 s sensor=0 support=12/16 inliers=12 rms=0.0143 dx=+0.0205 dy=-0.0228 yaw=-0.0076 mode STRUCTURAL->STRUCTURAL lines 69973/69974
+   110.701 s sensor=1 support=13/17 inliers=13 rms=0.0143 dx=+0.0235 dy=-0.0248 yaw=-0.0062 mode STRUCTURAL->STRUCTURAL lines 69988/69989
+   110.709 s sensor=2 support=13/17 inliers=13 rms=0.0144 dx=+0.0243 dy=-0.0223 yaw=-0.0080 mode STRUCTURAL->STRUCTURAL lines 69995/69996
+error-increasing accepted corrections=252
+  fusion  107.461 s (exposure  107.383 s) sensor=1 support=8/8 inliers=8 rms=0.0177 |d|=0.1303 err 0.0507 -> 0.0558 (+0.0051) mode PEER_REFERENCE->STRUCTURAL
+  fusion  107.509 s (exposure  107.449 s) sensor=0 support=10/10 inliers=10 rms=0.0038 |d|=0.0343 err 0.0555 -> 0.0559 (+0.0005) mode STRUCTURAL->STRUCTURAL
+  fusion  107.581 s (exposure  107.515 s) sensor=0 support=21/21 inliers=21 rms=0.0065 |d|=0.1035 err 0.0550 -> 0.0565 (+0.0015) mode STRUCTURAL->STRUCTURAL
+  fusion  107.701 s (exposure  107.647 s) sensor=0 support=16/16 inliers=16 rms=0.0126 |d|=0.0235 err 0.0279 -> 0.0282 (+0.0003) mode STRUCTURAL->STRUCTURAL
+  fusion  107.789 s (exposure  107.713 s) sensor=1 support=11/11 inliers=11 rms=0.0160 |d|=0.0083 err 0.0317 -> 0.0322 (+0.0005) mode STRUCTURAL->STRUCTURAL
+  fusion  108.121 s (exposure  108.043 s) sensor=2 support=12/12 inliers=12 rms=0.0369 |d|=0.0660 err 0.0455 -> 0.0569 (+0.0114) mode STRUCTURAL->STRUCTURAL
+  fusion  108.261 s (exposure  108.175 s) sensor=2 support=18/18 inliers=18 rms=0.0073 |d|=0.0085 err 0.0582 -> 0.0587 (+0.0004) mode STRUCTURAL->STRUCTURAL
+  fusion  108.329 s (exposure  108.241 s) sensor=2 support=18/18 inliers=18 rms=0.0055 |d|=0.0026 err 0.0586 -> 0.0589 (+0.0003) mode STRUCTURAL->STRUCTURAL
+  fusion  110.609 s (exposure  110.551 s) sensor=0 support=10/12 inliers=10 rms=0.0165 |d|=0.0733 err 0.0047 -> 0.0681 (+0.0634) mode PEER_REFERENCE->STRUCTURAL
+  fusion  110.881 s (exposure  110.815 s) sensor=0 support=21/24 inliers=21 rms=0.0371 |d|=0.0376 err 0.0619 -> 0.0622 (+0.0003) mode STRUCTURAL->STRUCTURAL
+  fusion  110.941 s (exposure  110.881 s) sensor=0 support=23/25 inliers=24 rms=0.0318 |d|=0.0467 err 0.0623 -> 0.0691 (+0.0068) mode STRUCTURAL->STRUCTURAL
+  fusion  111.001 s (exposure  110.947 s) sensor=0 support=26/27 inliers=26 rms=0.0242 |d|=0.0371 err 0.0697 -> 0.0755 (+0.0058) mode STRUCTURAL->STRUCTURAL
+wrote D:\Robomaster code\drone\work\landing-support-guard-20261025\guard-analysis-20261025.json
