@@ -1,0 +1,27 @@
+{
+  "task": "board-health-recheck-20261025",
+  "date": "2026-10-25",
+  "scope": "read-only board health recheck; original bytes copied from work/board-health-recheck-20261025",
+  "origin_dir": "work/board-health-recheck-20261025",
+  "storage": "files are stored as original bytes; .gitattributes sets '* -text -eol' so Git does not convert line endings",
+  "files": [
+    {
+      "name": "README.md",
+      "origin_path": "authored in docs/research-20261025/results/board-health-recheck-20261025",
+      "bytes": 2185,
+      "sha256": "b0f8501e576609c344f7611708a351128be6ff4f0526b04ab33ba27ebb12ce8c"
+    },
+    {
+      "name": "board-health-recheck-summary.json",
+      "origin_path": "authored in docs/research-20261025/results/board-health-recheck-20261025",
+      "bytes": 2489,
+      "sha256": "7e02fc695d9fb112561a3810c5af9f88fb149db7a8d7686cb52bfab1b2a14cc8"
+    },
+    {
+      "name": "05-tcp22-attempt1.json",
+      "origin_path": "work/board-health-recheck-20261025/05-tcp22-attempt1.json",
+      "bytes": 814,
+      "sha256": "88936119ca0b7734915ecbcf9050f3791697d8c3afab831bb065bd4334a15527"
+    }
+  ]
+}
