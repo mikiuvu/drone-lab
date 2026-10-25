@@ -5,7 +5,7 @@
   "run": "run_20261025_154938",
   "target": "融合状态时刻 110.609 s（曝光 110.551 s）的 0 号 ToF 地形更新",
   "file_count": 12,
-  "total_bytes_excluding_manifest": 77866,
+  "total_bytes_excluding_manifest": 78020,
   "inputs": {
     "companion_0.jsonl": {
       "path": "simulation/runtime/run_20261025_154938/companion_0.jsonl",
@@ -64,8 +64,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5905,
-      "sha256": "9a7fef53c395e2c6137e5cb99236109a5f10ba1ef188363a56dce3648664571c",
+      "bytes": 6059,
+      "sha256": "7ce6410db3840e825f1def3d893f4ff2b5ef77ce0edb0a220b3706bea140ae72",
       "note": "帧来源、方法、逐 cell 结果、掠射角不构成解释、peer 3 端点对照与限制"
     },
     {
