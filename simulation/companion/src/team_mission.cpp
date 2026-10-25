@@ -143,6 +143,8 @@ void TeamMission::enter(TeamPhase p, uint64_t now) {
 // 记录按机号去重：已经错过轮次的成员恢复后再次失联时只更新 skipped_now_，
 // 不重复追加历史条目，否则 skipped_ 会随失联次数线性增长并淹没界面与日志。
 void TeamMission::skipUnrecoverable(uint64_t wall) {
+  // 就绪阶段只等待成员上线，不产生任务中失联记录；否则启动延迟会被当成飞行中失联。
+  if (phase_==TeamPhase::WAIT_READY) return;
   if (std::none_of(seen_.begin(),seen_.end(),[](bool seen){return seen;})) return;
   for (size_t i=0;i<status_.size();++i) if (!skipped_now_[i] && loss_start_[i] && wall-loss_start_[i] >= config_.loss_abort_us) {
     skipped_now_[i]=true;
@@ -167,7 +169,10 @@ std::vector<TeamCommand> TeamMission::step(uint64_t sim, uint64_t wall) {
   clock_=std::max(clock_,sim); sim=clock_;wall_clock_=wall;
   if(!flight_start_)for(size_t i=0;i<status_.size();++i)
     if(validForBarrier(static_cast<int>(i),sim,wall)&&status_[i].armed&&status_[i].z_m>config_.home_ground_z_m+config_.body_clearance_m+.03){flight_start_=sim;break;}
-  for (size_t i=0;i<status_.size();++i) { if (!validForBarrier(static_cast<int>(i),sim,wall)) { if (!loss_start_[i]) loss_start_[i]=wall; } else loss_start_[i]=0; }
+  // 起飞前的整队就绪是启动门槛而不是任务中失联：此时不累计失效时间，
+  // 否则一次启动延迟会把成员写入历史 skipped_，并让接触轮次永久越过全部成员。
+  if (phase_ != TeamPhase::WAIT_READY)
+    for (size_t i=0;i<status_.size();++i) { if (!validForBarrier(static_cast<int>(i),sim,wall)) { if (!loss_start_[i]) loss_start_[i]=wall; } else loss_start_[i]=0; }
   skipUnrecoverable(wall);
   // 接触失败的成员仍可参与返航；无法继续飞行的成员退出路线屏障，独立恢复。
   for (size_t i = 0; i < status_.size(); ++i) {
@@ -219,7 +224,8 @@ std::vector<TeamCommand> TeamMission::step(uint64_t sim, uint64_t wall) {
   }
   if (!terminal) switch(phase_) {
     case TeamPhase::WAIT_READY: { bool ok=true, any=false; for(size_t i=0;i<status_.size();++i) { ok&=skipped_now_[i]||validForBarrier(static_cast<int>(i),sim,wall); any|=!skipped_now_[i]&&validForBarrier(static_cast<int>(i),sim,wall); } if(barrier(ok&&any,sim))enter(TeamPhase::TAKEOFF,sim); break; }
-    case TeamPhase::TAKEOFF: { bool ok=true; for(size_t i=0;i<status_.size();++i)if(!skipped_now_[i]){auto p=config_.homes[i];p.z=config_.cruise_z_m;ok&=status_[i].armed&&near(static_cast<int>(i),p,false);} if(barrier(ok,sim))enter(config_.transit_waypoints.empty()?TeamPhase::ASSEMBLE:TeamPhase::TRANSIT,sim); break; }
+    // 至少保留一架在队的成员才能进入航路；全员被跳过时不得推进零成员任务。
+    case TeamPhase::TAKEOFF: { bool ok=true, any=false; for(size_t i=0;i<status_.size();++i)if(!skipped_now_[i]){any=true;auto p=config_.homes[i];p.z=config_.cruise_z_m;ok&=status_[i].armed&&near(static_cast<int>(i),p,false);} if(barrier(ok&&any,sim))enter(config_.transit_waypoints.empty()?TeamPhase::ASSEMBLE:TeamPhase::TRANSIT,sim); break; }
     case TeamPhase::TRANSIT: if(transit_index_<static_cast<int>(config_.transit_waypoints.size())&&barrier(routeNear(transit_index_),sim)){if(++transit_index_==static_cast<int>(config_.transit_waypoints.size()))enter(TeamPhase::ASSEMBLE,sim); else { phase_start_=sim; stable_=false; }} break;
     case TeamPhase::ASSEMBLE: if(barrier(allNear(false),sim))enter(TeamPhase::APPROACH,sim); break;
     case TeamPhase::APPROACH: {

@@ -60,6 +60,12 @@ struct Fixture {
     commands = mission.step(now,wall);
   }
   void settle(int omitted = -1) { for (int j = 0; j < 4; ++j) tick(omitted); }
+  // 只上报给定机号的状态，用来构造「部分成员尚未上线」的启动窗口。
+  void tickSubset(const std::vector<int>& online, uint64_t dt = 100000) {
+    now += dt; wall += dt;
+    for (int i : online) { states[i].sim_time_us = now; check(mission.updateStatus(states[i],wall),"有效状态被拒绝"); }
+    commands = mission.step(now,wall);
+  }
   void follow() {
     for (int i = 0; i < 4; ++i)
       set(i,{commands[i].target_x_m,commands[i].target_y_m,commands[i].target_z_m,commands[i].target_yaw_rad});
@@ -413,6 +419,83 @@ void landedDuringTakeoffIsNotFailure() {
   check(f.mission.phase() == TeamPhase::TAKEOFF,"落地误判：就绪阶段未完成");
   check(f.mission.skipped().empty(),"起飞阶段的落地被误判为趴窝失败");
 }
+// 启动阶段的等待不是任务中失联：成员陆续上线期间不得累计失效时间、
+// 不得写入历史 skipped_，也不得让接触轮次越过任何成员。
+void startupDelayKeepsEveryMemberAvailable() {
+  Fixture f;
+  // 只有机 2 上线，其余三机在远超失效窗口的 8 s 内没有状态。
+  for (int i = 0; i < 80; ++i) f.tickSubset({2});
+  check(f.mission.phase() == TeamPhase::WAIT_READY,"启动等待期间离开了就绪阶段");
+  check(f.mission.skipped().empty() && !f.mission.partial(),"启动延迟被记成任务中失联");
+  check(!f.commands[2].skipped,"已上线成员在启动阶段被标记为跳过");
+  f.settle();
+  check(f.mission.phase() == TeamPhase::TAKEOFF,"全员上线后未进入起飞阶段");
+  check(f.mission.skipped().empty() && !f.mission.partial(),"上线后仍保留启动期的历史失联记录");
+  for (auto& state : f.states) {
+    state.armed = true;
+    auto home = f.c.homes[state.vehicle]; home.z = f.c.cruise_z_m; f.set(state.vehicle,home);
+  }
+  f.settle();
+  check(f.mission.phase() == TeamPhase::ASSEMBLE,"起飞屏障未通过");
+  for (int i = 0; i < 4; ++i) f.set(i,f.c.assembly[i]);
+  f.settle();
+  check(f.mission.phase() == TeamPhase::APPROACH && f.mission.activeVehicle() == 0,
+        "启动延迟导致接触轮次被越过");
+}
+// 渐进上线：每加入一架都跨过失效窗口，历史记录必须始终为空。
+void gradualStartupKeepsEveryMemberAvailable() {
+  Fixture f;
+  for (const std::vector<int>& online : {std::vector<int>{0}, std::vector<int>{0,1},
+                                         std::vector<int>{0,1,2}}) {
+    for (int i = 0; i < 60; ++i) f.tickSubset(online);
+    check(f.mission.phase() == TeamPhase::WAIT_READY,"渐进上线期间离开了就绪阶段");
+    check(f.mission.skipped().empty() && !f.mission.partial(),"渐进上线被记成任务中失联");
+  }
+  f.settle();
+  check(f.mission.phase() == TeamPhase::TAKEOFF,"全员上线后未进入起飞阶段");
+  check(f.mission.skipped().empty() && !f.mission.partial(),"渐进上线后仍保留历史失联记录");
+}
+// 曾在启动阶段上线、随后暂断再恢复的成员，恢复后必须仍然可用且没有历史记录。
+void startupTransientLossThenRecoveryKeepsHistoryEmpty() {
+  Fixture f;
+  f.states[0].ready = false; // 让整队停在就绪阶段，机 3 有机会先上线再暂断。
+  for (int i = 0; i < 10; ++i) f.tick();
+  check(f.mission.phase() == TeamPhase::WAIT_READY,"就绪阶段被提前通过");
+  for (int i = 0; i < 60; ++i) f.tickSubset({1,2});
+  check(f.mission.phase() == TeamPhase::WAIT_READY,"启动暂断期间离开了就绪阶段");
+  check(f.mission.skipped().empty() && !f.mission.partial(),"启动阶段暂断被记成任务中失联");
+  f.states[0].ready = true;
+  f.settle();
+  check(f.mission.phase() == TeamPhase::TAKEOFF,"启动暂断恢复后未进入起飞阶段");
+  check(f.mission.skipped().empty() && !f.mission.partial(),"启动暂断恢复后仍留有历史记录");
+  for (auto& state : f.states) {
+    state.armed = true;
+    auto home = f.c.homes[state.vehicle]; home.z = f.c.cruise_z_m; f.set(state.vehicle,home);
+  }
+  f.settle();
+  for (int i = 0; i < 4; ++i) f.set(i,f.c.assembly[i]);
+  f.settle();
+  check(f.mission.phase() == TeamPhase::APPROACH && f.mission.activeVehicle() == 0,
+        "启动暂断恢复后接触轮次被越过");
+}
+// 真正任务中的持续断链仍按原策略记录部分结果，不被启动门槛放宽。
+void sustainedLossDuringFlightStillRecordsPartialMission() {
+  Fixture f; f.contact();
+  for (int i = 0; i < 65; ++i) f.tick(3);
+  check(f.mission.partial() && !f.mission.aborted(),"飞行中持续断链没有记录部分结果");
+  check(f.mission.skipped().size() == 1 && f.mission.skipped()[0] == 3,
+        "飞行中持续断链没有按原策略记录机号");
+  f.tick();
+  check(!f.commands[3].degraded,"飞行中失联恢复后未重新纳入队伍");
+}
+// 全员被跳过时不得继续推进任务阶段。
+void allMembersSkippedDoesNotAdvanceMission() {
+  Fixture f; f.settle();
+  check(f.mission.phase() == TeamPhase::TAKEOFF,"全员就绪未进入起飞阶段");
+  for (int i = 0; i < 65; ++i) f.tickSubset({});
+  check(f.mission.skipped().size() == 4,"全员失联没有保留记录");
+  check(f.mission.phase() == TeamPhase::TAKEOFF,"全员被跳过仍推进零成员任务");
+}
 void allUnrecoverableWaitsForFreshLandingAndDisarm() {
   Fixture f(true);
   f.takeoff();
@@ -580,6 +663,9 @@ int main() {
     approachTimeoutSkipsVehicleThatCannotReachEntry(); retreatHoldingDirect();
     retreatUsesSeparateSideExitBeforeHolding();
     landedVehicleFailsImmediately(); landedDuringTakeoffIsNotFailure();
+    startupDelayKeepsEveryMemberAvailable(); gradualStartupKeepsEveryMemberAvailable();
+    startupTransientLossThenRecoveryKeepsHistoryEmpty(); sustainedLossDuringFlightStillRecordsPartialMission();
+    allMembersSkippedDoesNotAdvanceMission();
     allUnrecoverableWaitsForFreshLandingAndDisarm();
     partialLandingWaitsForSkippedMember();
     landingTimeoutKeepsLandingCommands();
