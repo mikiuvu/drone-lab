@@ -309,8 +309,8 @@ static void terrainSupportRetentionRejectsUnmodeledRegion() {
   auto config=supportRetentionConfig();
   const Pose3 prior=config.initial_pose;
   auto frame=supportRetentionFrame(config,prior,1000000);
-  // 前三行 24 个 cell 出现地图未建模的远端回波：轴向深度比地图深 0.15 m。
-  for(int cell=0;cell<24;++cell)frame.distance_m[cell]+=.15;
+  // 左三列 24 个 cell 出现地图未建模的远端回波：轴向深度比地图深 0.15 m。
+  for(int cell=0;cell<64;++cell)if(cell%8<3)frame.distance_m[cell]+=.15;
   Estimator estimator(config);supportRetentionPredict(estimator,1000000);
   const auto before=estimator.estimate();
   const auto report=estimator.fuseTof(frame);
@@ -368,6 +368,60 @@ static void terrainSupportRetentionKeepsBiasedCorrection() {
   assert(std::hypot(after.pose.x_m-truth.x_m,after.pose.y_m-truth.y_m)<.01);
 }
 
+// 前三行 24 个 cell 出现地图未建模的远端回波：接受或拒绝均可，但报告的候选位姿独立重算须与报告一致，
+// 且后验 XY 误差保持在亚厘米级。
+static void terrainSupportRetentionHandlesBiasedRows() {
+  auto config=supportRetentionConfig();
+  const Pose3 prior=config.initial_pose;
+  const Pose3 truth=prior;
+  auto frame=supportRetentionFrame(config,prior,1000000);
+  for(int cell=0;cell<24;++cell)frame.distance_m[cell]+=.15;
+  Estimator estimator(config);supportRetentionPredict(estimator,1000000);
+  const auto report=estimator.fuseTof(frame);
+  const auto candidate=supportRetentionCandidate(config,report);
+  int observed=0;double rms=0;
+  supportRetentionObservation(config,frame,candidate,observed,rms);
+  assert(observed==report.support_retained&&std::abs(rms-report.innovation_norm)<1e-12);
+  const auto after=estimator.estimate();
+  assert(std::hypot(after.pose.x_m-truth.x_m,after.pose.y_m-truth.y_m)<.01);
+}
+
+// 59/60 两个 cell 比真值短 0.11 m 的近景污染：仍应接受，并把后验 XY 误差压到 3 mm 以内。
+static void terrainForegroundTwoCellBiasStaysAccurate() {
+  auto config=supportRetentionConfig();
+  const Pose3 prior=config.initial_pose;
+  const Pose3 truth=prior;
+  auto frame=supportRetentionFrame(config,truth,1000000);
+  frame.distance_m[59]-=.11;frame.distance_m[60]-=.11;
+  Estimator estimator(config);supportRetentionPredict(estimator,1000000);
+  const auto report=estimator.fuseTof(frame);
+  assert(report.accepted&&!report.gated);
+  assert(report.support_initial==64&&report.support_retained==64);
+  const auto candidate=supportRetentionCandidate(config,report);
+  int observed=0;double rms=0;
+  supportRetentionObservation(config,frame,candidate,observed,rms);
+  assert(observed==report.support_retained&&std::abs(rms-report.innovation_norm)<1e-12);
+  const auto after=estimator.estimate();
+  assert(std::hypot(after.pose.x_m-truth.x_m,after.pose.y_m-truth.y_m)<.003);
+}
+
+// 初值 y 偏 -0.11 m、输入与地图一致：正常纠偏把后验 XY 误差降到 1 cm 以内。
+static void terrainSupportRetentionKeepsBiasedYCorrection() {
+  auto config=supportRetentionConfig();
+  config.initial_pose.y_m=-.11;
+  const Pose3 truth{};
+  const auto frame=supportRetentionFrame(config,truth,1000000);
+  Estimator estimator(config);supportRetentionPredict(estimator,1000000);
+  const auto report=estimator.fuseTof(frame);
+  assert(report.accepted&&!report.gated);
+  const auto candidate=supportRetentionCandidate(config,report);
+  int observed=0;double rms=0;
+  supportRetentionObservation(config,frame,candidate,observed,rms);
+  assert(observed==report.inliers&&std::abs(rms-report.innovation_norm)<1e-12);
+  const auto after=estimator.estimate();
+  assert(std::hypot(after.pose.x_m-truth.x_m,after.pose.y_m-truth.y_m)<.01);
+}
+
 static int terrainBenchmark(const char* path) {
   const auto map=TerrainMap::load(path); TerrainMap::Hit hit; std::size_t hits=0;
   for(int i=0;i<1000;++i) { const double a=(i%37-18)*.015,b=(i%29-14)*.015; hits+=map->raycast(Eigen::Vector3d(-14+(i%101)*.27,-8+(i%61)*.26,5),Eigen::Vector3d(a,b,-1),8,hit); }
@@ -412,4 +466,4 @@ static int terrainDepthDiagnostic(const char* depth_path,const char* mesh_path) 
   return 0;
 }
 
-int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();peerGate();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();terrainSupportRetentionRejectsUnmodeledRegion();terrainSupportRetentionKeepsBiasedCorrection();std::cout<<"PASS companion tests\n";}
+int main(int argc,char**argv){if(argc==2)return terrainBenchmark(argv[1]);if(argc==4&&std::string(argv[1])=="--depth-diagnostic")return terrainDepthDiagnostic(argv[2],argv[3]);heightAndPrediction();peerGate();sensorAndVisionGates();mavlinkCoordinateRoundTrip();terrainSurfaceTests();terrainTraversalBudgetTests();terrainEstimatorRegression();tofExposureAttitude();terrainSupportRetentionRejectsUnmodeledRegion();terrainSupportRetentionKeepsBiasedCorrection();terrainSupportRetentionHandlesBiasedRows();terrainForegroundTwoCellBiasStaysAccurate();terrainSupportRetentionKeepsBiasedYCorrection();std::cout<<"PASS companion tests\n";}
