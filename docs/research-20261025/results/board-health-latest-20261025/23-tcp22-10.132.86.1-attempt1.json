@@ -1,0 +1,15 @@
+{
+  "target": "10.132.86.1",
+  "port": 22,
+  "timeout_ms": 5000,
+  "started_utc": "2026-10-25T07:26:05.705Z",
+  "connect": "ok",
+  "connect_task": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Net.Sockets.TcpClient+<CompleteConnectAsync>d__33, System.Net.Sockets, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a]]",
+  "read": "eof",
+  "read_task": "System.Threading.Tasks.ValueTask`1+ValueTaskSourceAsTask[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+  "bytes": 0,
+  "banner": null,
+  "error": null,
+  "elapsed_ms": 6,
+  "finished_utc": "2026-10-25T07:26:05.711Z"
+}

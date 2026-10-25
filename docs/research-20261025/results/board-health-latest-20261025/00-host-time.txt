@@ -1,0 +1,5 @@
+utc=2026-10-25T07:24:32.841Z
+local=2026-10-25T15:24:32.841
+timezone_id=China Standard Time
+timezone_display=(UTC+08:00) 北京，重庆，香港特别行政区，乌鲁木齐
+utc_offset=08:00:00
