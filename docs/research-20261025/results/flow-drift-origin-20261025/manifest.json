@@ -8,7 +8,7 @@
   "vehicle": 2,
   "storage": "files stored as original bytes; .gitattributes sets '* -text -eol'",
   "file_count": 15,
-  "total_bytes_excluding_manifest": 292195,
+  "total_bytes_excluding_manifest": 292238,
   "raw_sources": [
     {
       "path": "work/landing-adaptive-20261025/run_20261025_221944/companion_2.jsonl",
@@ -106,8 +106,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5528,
-      "sha256": "13500154ee015edc474d9b9fb68bf243a6a51de266c2baf9ebf5fb51b7a70a98"
+      "bytes": 5571,
+      "sha256": "79c5f0a5d1df5c180372dda9e276e31d9a50b84fa6002a2aacbff15a7559382d"
     },
     {
       "path": "scripts/flow_drift_origin.py",

@@ -40,17 +40,17 @@
 XY 误差先增长（52.481 s 越过 5 cm），yaw 误差随后急剧放大（53.181 s 越过 5 deg），
 53.5 s 前仍在 STRUCTURAL。估计 yaw 在 53.0–53.4 s 继续向正向增长，而真值 yaw 同期转为
 负向，二者方向相反。46.301 s 有一次孤立 2.1 deg 的 yaw 瞬变，XY 误差始终 < 0.01 m。
-20 ms 内估计 yaw 最大步进 2.30 deg（53.101 s），无单步跳变。
+相邻 `estimate` 最大包角差 2.30 deg（53.101 s），未记录 > 5 deg 的相邻差。
 
 ## 关联：窗口内融合决策
 
-50 Hz `fusion` 决策（`estimate` 50 Hz；窗口内无原始 tof/flow 输入记录）：
+逐行 `fusion` 和 `estimate` 记录（窗口内无原始 tof/flow 输入记录）：
 
 - 光学流 `optical_flow_velocity` 接受 434 次；`flow_quality_gate` 拒绝 16 次，其中
   52.761–52.941 s 连续拒绝 10 次，与 XY 误差从 0.05 m 增至 0.11 m 同期；55.541–55.621 s 再连续拒绝 5 次。
-- UWB 在本窗口几乎全被门控/过期（`reference_path_loop`、`reference_stale`）。
-- ToF 结构拟合以 `terrain_point_to_plane_rank_2/3_cumulative_3` 接受为主，
-  `too_few_structural_returns` 拒绝。
+- UWB 在本窗口几乎全被门控/过期（`reference_path_loop` 759 次、`reference_stale` 566 次）。
+- ToF 结构拟合接受 149 次（rank_2 76、rank_3 69、rank_1 4），拒绝 235 次
+  （`too_few_structural_returns` 174、`terrain_normals_not_independent` 39、`terrain_update_trust_region` 22）。
 
 平面运动学检验 `predicted_dv = (R2(yaw_err) - I)·v_truth`（精确旋转）在 dv>0.05 m/s 的
 292 个样本上：平均 |dv| 0.351、平均 |pred| 0.301、平均残差 0.075 m/s、平均夹角余弦 0.649。
@@ -60,19 +60,18 @@ XY 误差先增长（52.481 s 越过 5 cm），yaw 误差随后急剧放大（53
 - 时间轴：ULog boot `timestamp` 与 `sim_time_us` 偏移 0（`vehicle_attitude_groundtruth` yaw
   对 json 真值全程平均 |Δyaw| = 0.00055 deg）；yaw 换算 `yaw_enu = wrap(pi/2 - yaw_ned)`。
 - 52.912 s `vehicle_attitude` 的 `quat_reset_counter` 由 1 变 2，`delta_q_reset` =
-  (0.9653543, ~0, 0, 0.2609429)，约 +30.25 deg 的 NED yaw 重置；真值姿态无重置。
+  (0.9653543, ~0, 0, 0.2609429)，约 +30.25 deg 的 NED yaw 重置。
 - 该重置后 PX4 姿态 yaw 误差从约 -37.0 deg（53.0 s）逐步回到 -4.6 deg（54.0 s）；
   同期 companion 估计 yaw 误差从约 +0.5 deg 增长到约 +32.4 deg 并保持；
   `est - PX4 attitude` 由约 +6 deg（52.9 s 前）变为约 +37 deg（53.0 s 起）。
-- `EKF2_EV_CTRL = 7` = 水平位置 + 垂直位置 + 3D 速度，未启用 bit3（Yaw）；
-  不能称 PX4 已融合外部 vision yaw。
+- `EKF2_EV_CTRL = 7`（未核对本地源码位义，仅记录参数值 7）。
 
 ## 未证因果
 
 - 估计 yaw 与真值 yaw 的分歧与 XY 漂移同期，运动学投影平均残差 0.075 m/s 仍有明显余量，
   属相关证据而非因果结论。
-- 光学流原始输入未记录（`flow_input` 不存在），无法从 raw 验证该输入；`tof_input` /
-  `uwb_input` / `imu_input` / `attitude_input` 仅在 80.8 s 之后记录，窗口内不可得。
+- 光学流原始输入未记录（`flow_input` 不存在），无法从 raw 验证该输入；`tof_input` 最早 80.653 s，
+  `uwb_input` / `imu_input` / `attitude_input` 从 80.801 s 起记录，窗口内均不可得。
 - companion 估计 yaw 的分歧与 PX4 姿态重置在时间上相邻、量级相近，与"保留补偿量"一致，
   但窗口内 MAVLink 原始姿态报文缺失，不能声称精确还原内部补偿路径或重置量。
 - `tof_fit_candidates` 是逐行结构拟合候选参数，不是 EKF 前后状态配对。
