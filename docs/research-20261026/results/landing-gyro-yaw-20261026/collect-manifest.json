@@ -1,0 +1,392 @@
+{
+  "run": "run_20261026_005735",
+  "work_root": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026",
+  "copies": [
+    {
+      "kind": "run_dir",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735"
+    },
+    {
+      "kind": "px4_ulog_dir",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735"
+    }
+  ],
+  "file_count": 53,
+  "total_bytes": 376039564,
+  "verified": "sha256 per file, source vs destination, after copy",
+  "files": [
+    {
+      "relative_path": "armor_truth.jsonl",
+      "bytes": 474764,
+      "sha256": "e91782f48c10e026766ffec41e82548a26ba910d99149cd57289467c52b39dec",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/armor_truth.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/armor_truth.jsonl"
+    },
+    {
+      "relative_path": "bounded_trial.json",
+      "bytes": 274,
+      "sha256": "453b7fc1eb62b5e18393e67324a38f25bc21ff98353563c2a99bcdce1704cee4",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/bounded_trial.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/bounded_trial.json"
+    },
+    {
+      "relative_path": "camera/camera_0.json",
+      "bytes": 211,
+      "sha256": "c4e891fa51012b529750585ccb85f33ae96f05918b02051c72323f2932f78bfd",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_0.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_0.json"
+    },
+    {
+      "relative_path": "camera/camera_0.ppm",
+      "bytes": 691254,
+      "sha256": "30b8e7b739cf328482d7e32bcafce14c47f2beb2ec77d1cf50b545578d5838c9",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_0.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_0.ppm"
+    },
+    {
+      "relative_path": "camera/camera_1.json",
+      "bytes": 211,
+      "sha256": "16f25b28a0f563eb02deed45825f4c79902b15858f9428c89ac634b9cf565ef5",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_1.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_1.json"
+    },
+    {
+      "relative_path": "camera/camera_1.ppm",
+      "bytes": 691254,
+      "sha256": "117ee915da2d9f93a2cf66b46cf7e53d718a86b1d4503e43738c0260622a8398",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_1.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_1.ppm"
+    },
+    {
+      "relative_path": "camera/camera_2.json",
+      "bytes": 211,
+      "sha256": "9cb6997237c178ace3b23c5238bd684ef9b8b700b8963b26040afb24b25aa4ee",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_2.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_2.json"
+    },
+    {
+      "relative_path": "camera/camera_2.ppm",
+      "bytes": 691254,
+      "sha256": "c55d9d973eb960badf098dfd465dacf0c35d705d7d3625070e07726dd4b73d0e",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_2.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_2.ppm"
+    },
+    {
+      "relative_path": "camera/camera_3.json",
+      "bytes": 211,
+      "sha256": "6ff6a9186f5a93174d7eb4186d27cb384b17cacdca6dfedac89e63ea99bc0143",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_3.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_3.json"
+    },
+    {
+      "relative_path": "camera/camera_3.ppm",
+      "bytes": 691254,
+      "sha256": "dda478ae841fd11d5667fdb9101175f8a29b29ed0d8edfddd357d9a9e369c919",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/camera/camera_3.ppm",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/camera/camera_3.ppm"
+    },
+    {
+      "relative_path": "companion_0.jsonl",
+      "bytes": 60296575,
+      "sha256": "67bcbfc2d9a09bf70fb4461a0cd26a57462b56aeb9cf3072f9efd189080d2446",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_0.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_0.jsonl"
+    },
+    {
+      "relative_path": "companion_0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_0.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_0.log"
+    },
+    {
+      "relative_path": "companion_1.jsonl",
+      "bytes": 60398553,
+      "sha256": "70018e994a1512eb7124c28445cfbd860baa1bb7d2e7526dab45a29035d84c75",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_1.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_1.jsonl"
+    },
+    {
+      "relative_path": "companion_1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_1.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_1.log"
+    },
+    {
+      "relative_path": "companion_2.jsonl",
+      "bytes": 60749943,
+      "sha256": "819d9d70dea5c9880ee88cbe0bd6aae1e0ee053a9adbf66d48846eb4ac32995e",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_2.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_2.jsonl"
+    },
+    {
+      "relative_path": "companion_2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_2.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_2.log"
+    },
+    {
+      "relative_path": "companion_3.jsonl",
+      "bytes": 60521424,
+      "sha256": "d91a5aecd6fc106f37b93107269f49a823c4c147db4e973b4553a153874975fb",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_3.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_3.jsonl"
+    },
+    {
+      "relative_path": "companion_3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_3.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_3.log"
+    },
+    {
+      "relative_path": "companion_config.json",
+      "bytes": 2181,
+      "sha256": "defd69e6cfbd4d7d77f140b108442504e9a059c23843449f803236dad31b4174",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/companion_config.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/companion_config.json"
+    },
+    {
+      "relative_path": "evaluator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/evaluator.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/evaluator.log"
+    },
+    {
+      "relative_path": "gazebo.log",
+      "bytes": 383,
+      "sha256": "3255022f01a41f17ad9d1da61d27ae818c56f4042ed5e6b480f9258ff5eeccee",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/gazebo.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/gazebo.log"
+    },
+    {
+      "relative_path": "map.json",
+      "bytes": 12411,
+      "sha256": "1f8a19d6344b4f5670e2f07c2486795a7005577f9add81c842540d4c9ecc22ad",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/map.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/map.json"
+    },
+    {
+      "relative_path": "px4_0.log",
+      "bytes": 5214,
+      "sha256": "16ee6bcfb240d4f9ccff36dca9084be103885046e66b9c9ff469348de8459f0c",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/px4_0.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/px4_0.log"
+    },
+    {
+      "relative_path": "px4_1.log",
+      "bytes": 5494,
+      "sha256": "4f77ab7b7f2a8b14806ed420ca5de44bf83ad7add35af71e1e0d235b4d94ac0f",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/px4_1.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/px4_1.log"
+    },
+    {
+      "relative_path": "px4_2.log",
+      "bytes": 5358,
+      "sha256": "0fa1b969968915b657ab1994e22b03adea2c7172c097fa0ebd93f9b2c0a0dfb2",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/px4_2.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/px4_2.log"
+    },
+    {
+      "relative_path": "px4_3.log",
+      "bytes": 5290,
+      "sha256": "1481cdd30448bb27e8d56975b7ba8f324935985a5c8757b737fed6dd33977c2f",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/px4_3.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/px4_3.log"
+    },
+    {
+      "relative_path": "sensors.log",
+      "bytes": 135,
+      "sha256": "0cda78e4787bd3616757c59c9de65d840a1007dbeb133d63f0602138adc87861",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/sensors.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/sensors.log"
+    },
+    {
+      "relative_path": "team_coordinator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/team_coordinator.log",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/team_coordinator.log"
+    },
+    {
+      "relative_path": "team_mission.jsonl",
+      "bytes": 10953595,
+      "sha256": "673e3c4aa2b179014ec8331ee1454fa95d9382ebb4ef12462de45894872cf842",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/team_mission.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/team_mission.jsonl"
+    },
+    {
+      "relative_path": "team_status.json",
+      "bytes": 4724,
+      "sha256": "93ded19841774b19dda31f0cf2fc32c13cbdeaaf5151ebd030a7a34113e792d2",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/team_status.json",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/team_status.json"
+    },
+    {
+      "relative_path": "truth_evaluation_only.jsonl",
+      "bytes": 3798868,
+      "sha256": "54f1d49da7005da0cc6a775a10b3c5a070c733c1c2250d78db6a77c09ae15f92",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/truth_evaluation_only.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/truth_evaluation_only.jsonl"
+    },
+    {
+      "relative_path": "truth_evaluation_only_contacts.jsonl",
+      "bytes": 1691669,
+      "sha256": "1ef22e1e047faf983e0e3d157ef6c5b4f8ac251fb76d6ce0248d191330c18566",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/truth_evaluation_only_contacts.jsonl",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/truth_evaluation_only_contacts.jsonl"
+    },
+    {
+      "relative_path": "world.sdf",
+      "bytes": 14540,
+      "sha256": "27484f31231e54808bdccc906624ab9aec6a31a1a9d2c2ba527f6fb0280dd684",
+      "source": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_005735/world.sdf",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/run_20261026_005735/world.sdf"
+    },
+    {
+      "relative_path": "px4_0/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_0/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_0/dataman"
+    },
+    {
+      "relative_path": "px4_0/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_0/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_0/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_0/log/2026-10-25/16_57_51.ulg",
+      "bytes": 25359716,
+      "sha256": "6f055f26a0e63b446b30349b622042195553af0ec7de52a0848dc8cd7bc211a1",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_0/log/2026-10-25/16_57_51.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_0/log/2026-10-25/16_57_51.ulg"
+    },
+    {
+      "relative_path": "px4_0/parameters.bson",
+      "bytes": 1467,
+      "sha256": "c8d08fafd91c221e27d457de8578801f61a786cda36a85f7b8548ff0586e4644",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_0/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_0/parameters.bson"
+    },
+    {
+      "relative_path": "px4_0/parameters_backup.bson",
+      "bytes": 1467,
+      "sha256": "c8d08fafd91c221e27d457de8578801f61a786cda36a85f7b8548ff0586e4644",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_0/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_0/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_1/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_1/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_1/dataman"
+    },
+    {
+      "relative_path": "px4_1/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_1/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_1/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_1/log/2026-10-25/16_57_51.ulg",
+      "bytes": 20759078,
+      "sha256": "52df03a20f5721286ebacee4257fa531c2ad90657a5d2d1640877e50577f65e0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_1/log/2026-10-25/16_57_51.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_1/log/2026-10-25/16_57_51.ulg"
+    },
+    {
+      "relative_path": "px4_1/parameters.bson",
+      "bytes": 1502,
+      "sha256": "558c8eeb8245c10a6bbb0574c343b9888107b789ff4e4ec89588af40c13da80d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_1/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_1/parameters.bson"
+    },
+    {
+      "relative_path": "px4_1/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "558c8eeb8245c10a6bbb0574c343b9888107b789ff4e4ec89588af40c13da80d",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_1/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_1/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_2/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_2/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_2/dataman"
+    },
+    {
+      "relative_path": "px4_2/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_2/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_2/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_2/log/2026-10-25/16_57_51.ulg",
+      "bytes": 19099147,
+      "sha256": "e0557525208d1f8babe1181aa3cca2acb519f0afcb39c72bf50e95a7e39ccaa8",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_2/log/2026-10-25/16_57_51.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_2/log/2026-10-25/16_57_51.ulg"
+    },
+    {
+      "relative_path": "px4_2/parameters.bson",
+      "bytes": 1502,
+      "sha256": "9527eb54a64872295aee30a2192fe0075f29555fc84a8db012ea9516c3103e58",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_2/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_2/parameters.bson"
+    },
+    {
+      "relative_path": "px4_2/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "9527eb54a64872295aee30a2192fe0075f29555fc84a8db012ea9516c3103e58",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_2/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_2/parameters_backup.bson"
+    },
+    {
+      "relative_path": "px4_3/dataman",
+      "bytes": 7872608,
+      "sha256": "2b395b854b7594bf5a29d96d81ad5bb6c1c274987331a8329e18f0a72aebe6f0",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_3/dataman",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_3/dataman"
+    },
+    {
+      "relative_path": "px4_3/hooks/px4-rc.params",
+      "bytes": 2353,
+      "sha256": "d2fcfc98347a02c0f01ea3fb76582b66809d6a14abc5d649b0a10146397f0128",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_3/hooks/px4-rc.params",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_3/hooks/px4-rc.params"
+    },
+    {
+      "relative_path": "px4_3/log/2026-10-25/16_57_51.ulg",
+      "bytes": 17602578,
+      "sha256": "0e3238753be1aca23f198cfec945fca5cebcfb72090f83f138513bc9c3f5eaef",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_3/log/2026-10-25/16_57_51.ulg",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_3/log/2026-10-25/16_57_51.ulg"
+    },
+    {
+      "relative_path": "px4_3/parameters.bson",
+      "bytes": 1502,
+      "sha256": "e14e245bff7d6edab0457db2c02d7e272e2f6cd00754dfab994d48f3f40a7c04",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_3/parameters.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_3/parameters.bson"
+    },
+    {
+      "relative_path": "px4_3/parameters_backup.bson",
+      "bytes": 1502,
+      "sha256": "e14e245bff7d6edab0457db2c02d7e272e2f6cd00754dfab994d48f3f40a7c04",
+      "source": "/home/devcontainers/drone-sim/runtime/run_20261026_005735/px4_3/parameters_backup.bson",
+      "destination": "/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/wsl-px4/run_20261026_005735/px4_3/parameters_backup.bson"
+    }
+  ]
+}

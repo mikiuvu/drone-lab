@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "root": "docs/research-20261026/results/landing-gyro-yaw-20261026",
+  "commit": "a1a764593aeefe49970c5c31cafb69b27b382b1a",
+  "run": "run_20261026_005735",
+  "host": "WSL Ubuntu-22.04, Gazebo + PX4 SITL, 4 vehicles, map simulation/maps/rmuc_2027.json, mission team_contact, 220 sim s bound",
+  "outcome": {
+    "bounded_trial_exit": 0,
+    "verify_shutdown_exit": 0,
+    "pgrep_exit": 1,
+    "physical_validation_exit": 1,
+    "collect_exit": 0,
+    "phase": "ABORTED",
+    "reason": "降落阶段超时，等待着地停机反馈",
+    "passed": false,
+    "failures": [
+      "mission_not_complete",
+      "vehicle_0_truth_home_not_confirmed"
+    ]
+  },
+  "raw_retained": {
+    "work_root": "work/landing-gyro-yaw-20261026",
+    "trees": [
+      {
+        "prefix": "run_20261026_005735",
+        "files": 33,
+        "bytes": 261707255
+      },
+      {
+        "prefix": "wsl-px4/run_20261026_005735",
+        "files": 652,
+        "bytes": 128135473,
+        "note": "px4_N/etc 与 px4_N/test_data 在源目录是符号链接目录，copytree 解引用后复制；含 4 份 ULog"
+      }
+    ],
+    "total_files": 685,
+    "total_bytes": 389842728,
+    "byte_listing": "raw-file-sha256.txt",
+    "verification": "raw-verify.txt: destination_files=685 source_files=685 missing=0 extra=0 sha256_mismatch=0 result=match",
+    "collect_manifest": "collect-manifest.json: 53 files (run dir 33 + PX4 dir 20 direct files); rglob 未覆盖解引用的符号链接目录"
+  },
+  "file_count": 24,
+  "total_bytes_excluding_manifest": 153615,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "path": "as-run-evidence.txt",
+      "bytes": 2333,
+      "sha256": "3276e205298688876939d746b0726e28d9ec6e4fe77376116e48dc2fb8e4af0f"
+    },
+    {
+      "path": "bounded_trial.json",
+      "bytes": 274,
+      "sha256": "453b7fc1eb62b5e18393e67324a38f25bc21ff98353563c2a99bcdce1704cee4"
+    },
+    {
+      "path": "collect-manifest.json",
+      "bytes": 21657,
+      "sha256": "ad2767f0c9d1110e79e6f4fd7030f4e46fb2962bbfcc76f77f22015cb10ab398"
+    },
+    {
+      "path": "logs/collect.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/collect.stdout.log",
+      "bytes": 161,
+      "sha256": "e8497d97e93ee005529a020b21928acf132d59209628e71fa082db828fea8182"
+    },
+    {
+      "path": "logs/exitcodes.txt",
+      "bytes": 104,
+      "sha256": "69f474fc36ad58c429efee43897f4978b58e4c76ad5c05baec3920e2f06adef3"
+    },
+    {
+      "path": "logs/pgrep.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/pgrep.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/physical-validation.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/physical-validation.stdout.log",
+      "bytes": 124,
+      "sha256": "ca99bda05cdfdc739e2451cef662cb3ccf9336ebb41c74c98eba266414d5a018"
+    },
+    {
+      "path": "logs/trial.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/trial.stdout.log",
+      "bytes": 257,
+      "sha256": "72be11a8bbc98433346edb4730d2229c7e463a94b2e5890f4e0c1cb9b1e9868a"
+    },
+    {
+      "path": "logs/verify-shutdown.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "logs/verify-shutdown.stdout.log",
+      "bytes": 69,
+      "sha256": "0a26343c089a9252a19bfa484ca58ccfd40ad3f1ecf416b174e5d8406fe96221"
+    },
+    {
+      "path": "raw-file-sha256.txt",
+      "bytes": 104569,
+      "sha256": "b77801e64b724bcba752b96cd16647fb472def66abd3ff2f16020ca6e6ebe8f6"
+    },
+    {
+      "path": "raw-verify.txt",
+      "bytes": 124,
+      "sha256": "35c56f529a13428fb6e4b9820399739adcb771cd7afc0e03b1441e7d56fe3a39"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2992,
+      "sha256": "99b5283fe08f640d8fb3c374213af1c28112e90a29e3e1791805b7a39bab874d"
+    },
+    {
+      "path": "scripts/collect_run.py",
+      "bytes": 3171,
+      "sha256": "348207119c93d1beb4ffcf56fac48ad729bfc6ee48800eb406f2f320bd073e36"
+    },
+    {
+      "path": "scripts/run-trial.ps1",
+      "bytes": 4190,
+      "sha256": "49a3a76341be5cf13746f1dcd69d5811012e6a7563385ce5d32abc6157261906"
+    },
+    {
+      "path": "scripts/verify-raw-bytes.ps1",
+      "bytes": 4625,
+      "sha256": "1b5efeb1f23de7ad7708613103ec71d30729afe66d514e8a5157a81f3c3bac64"
+    },
+    {
+      "path": "scripts/wsl-capture.ps1",
+      "bytes": 2321,
+      "sha256": "8f515dbe4ebf81556e0d8aadf47c3b4c50082fcba85b58aec9dc0c7b961e54b6"
+    },
+    {
+      "path": "team_status.json",
+      "bytes": 4724,
+      "sha256": "93ded19841774b19dda31f0cf2fc32c13cbdeaaf5151ebd030a7a34113e792d2"
+    },
+    {
+      "path": "team-physical-validation.json",
+      "bytes": 1247,
+      "sha256": "19c1b2b6001e675d78bc7c792823492c63b38269c670b9fcef54a7f2cfd00088"
+    }
+  ]
+}

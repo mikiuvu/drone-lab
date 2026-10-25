@@ -1,0 +1,7 @@
+# 真实退出码记录（追加式）。原始失败运行 host-ctest-all.stdout.txt / host-ctest-all.stderr.txt
+# 保留未改动（2026-10-26T00:05:50+08:00，当时未记录退出码）。
+
+2026-10-26T00:48:10+08:00  host-io-single-after-fixture  第 1 次  exit=0
+2026-10-26T00:49:13+08:00  host-io-single-after-fixture  第 2 次  exit=0
+2026-10-26T00:50:59+08:00  host-ctest-all-after-fixture  exit=0
+2026-10-26T00:51:39+08:00  rv-build                      exit=0

@@ -1,0 +1,42 @@
+date_local=2026-10-26T00:57:26+08:00
+git_head=a1a764593aeefe49970c5c31cafb69b27b382b1a
+commit=feat(companion): 陀螺仪 yaw 增量隔离 PX4 航向参考变化
+
+[dirty files tracked by git (as-run, 未提交，保持原状)]
+ M .vscode/settings.json
+ M simulation/contact_evaluation.py
+ M simulation/docs/drone-visual-mesh.md
+ M simulation/docs/visual-armor.html
+ M simulation/evaluate_linux.py
+ M simulation/launch_linux.py
+ M simulation/maps/rmuc_2026_sentry26.json
+ M simulation/moving_armor.py
+ M simulation/tests/test_moving_armor.py
+ M simulation/trial_report.py
+
+[source sha256]
+5a61de8dc5e676d0ca5395e2e7aaa6b69fe5728126b702a46e9eda840d6126c1  simulation/companion/include/companion/gyro_yaw_increment.hpp
+67fd42d6c7a6203697e7a23675a89f37537beea3534624ab8ffdb3d9b1c97f74  simulation/companion/src/runner.cpp
+78094354a40e17c6c9bb965d0ac2a8babbeecf18148a4f72bb58ddb60bc09e17  simulation/tests/test_imu_yaw.cpp
+581962eb318c7dceaf5acecd7a4b4e718489c11fac55c7b31db4571a0d659643  simulation/tests/test_flight_feedback_io.py
+
+[as-run binaries sha256]
+031d3f91b718a0d3b1ae2c22bc7d84b88e6ff272441ab99ed76b46eefb25bba1  /home/devcontainers/drone-sim/build-companion/drone_companion_runner
+e6b4fab91e97775f5b7a5f4fc2a8887f5c54463cc60d586717699155f2595765  /home/devcontainers/drone-sim/build-companion/team_coordinator
+ec820dbc836b65aea230182033d227d0a36c86628c67ebfb752b9f445ef0d311  /home/devcontainers/drone-sim/build-sensors/sensor_gateway
+
+[map sha256]
+ed82efe0e62317a063aa3adbcca8fc7c41f64fb767dd2f6abea08a299a8aa548  simulation/maps/rmuc_2027.json
+
+[trial command]
+wsl.exe -d Ubuntu-22.04 --exec /usr/bin/env DRONE_RECORD_LANDING_INPUT=1 DRONE_RECORD_IMU_INPUT=1 /usr/bin/python3 '/mnt/d/Robomaster code/drone/simulation/tests/bounded_trial.py' --map '/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json' --sim-seconds 220 --mission team_contact
+
+[shutdown check]
+wsl.exe -d Ubuntu-22.04 --exec /usr/bin/python3 '/mnt/d/Robomaster code/drone/build/rmuc2027/verify_shutdown.py'
+wsl.exe -d Ubuntu-22.04 --exec pgrep -a -f 'px4|gz sim|ruby|team_coordinator'
+
+[validation]
+wsl.exe -d Ubuntu-22.04 --exec /usr/bin/python3 '/mnt/d/Robomaster code/drone/simulation/tests/rmuc2027_team_validation.py' <run_dir> --output '/mnt/d/Robomaster code/drone/work/landing-gyro-yaw-20261026/team-physical-validation.json'
+
+[run outcome]
+

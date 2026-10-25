@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "root": "docs/research-20261026/results/gyro-yaw-integration-20261026",
+  "commit": "a1a764593aeefe49970c5c31cafb69b27b382b1a",
+  "commit_subject": "feat(companion): 陀螺仪 yaw 增量隔离 PX4 航向参考变化",
+  "host": "WSL Ubuntu-22.04, g++ 11.4.0, Eigen 3.4, cmake build-companion (RelWithDebInfo, COMPANION_BUILD_TESTS=ON)",
+  "host_runner_binary_sha256": "031d3f91b718a0d3b1ae2c22bc7d84b88e6ff272441ab99ed76b46eefb25bba1",
+  "source_blob_sha": {
+    "simulation/companion/include/companion/gyro_yaw_increment.hpp": "a3896608df3b79dd588983d18aab0646fd2efa3f",
+    "simulation/companion/src/runner.cpp": "8886e9fe852a5a22ac13f930902fb418f3f4e47f",
+    "simulation/tests/test_imu_yaw.cpp": "d56d2fe10184ebcecf982c410690b65b688a246e",
+    "simulation/tests/test_flight_feedback_io.py": "b9a798098f154acf5693bcb7d524868afcdaec81"
+  },
+  "verification": {
+    "full_ctest": "ctest --test-dir /home/devcontainers/drone-sim/build-companion --output-on-failure -> exit 0, 23/23 passed, 77.99 s",
+    "focused_test": "python3 simulation/tests/test_flight_feedback_io.py FlightFeedbackIOTest.test_attitude_and_acceleration_share_imu_epoch -> exit 0 twice, 9.950 s / 9.982 s, OK",
+    "rv_crossbuild": "cmake --build /home/devcontainers/drone-sim/build-companion-rv -j 2 -> exit 0",
+    "pre_fixture_full_ctest": "ctest same suite before the test fixture fix -> 22/23, flight_feedback_io failed at expect_yaw(-0.02, source + 20_000)",
+    "component_evidence": "docs/research-20261025/results/gyro-yaw-increment-20261025: standalone GyroYawIncrement program, checks=449 failures=0, not part of this CTest"
+  },
+  "file_count": 16,
+  "total_bytes_excluding_manifest": 196328,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "path": "raw/as-run.txt",
+      "bytes": 1450,
+      "sha256": "2a8a257dd875b55a46de1afae66f4cbc88dff291e3eb60dd2c25940818c2817e"
+    },
+    {
+      "path": "raw/ctest-full-before-fixture.stderr.log",
+      "bytes": 159,
+      "sha256": "333108e3587b6adee1655f044283560e09234878bc5f18923dcb7093b1b247cd"
+    },
+    {
+      "path": "raw/ctest-full-before-fixture.stdout.log",
+      "bytes": 4276,
+      "sha256": "a13f45529f56ee864e2725f2194073932b3168c92a84af9f2a45f163f6ab3f3e"
+    },
+    {
+      "path": "raw/ctest-full.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "raw/ctest-full.stdout.log",
+      "bytes": 2593,
+      "sha256": "31dac33eed14f057028f72aa383a0a825d3d067f1249e4d7f65c87bed81acfde"
+    },
+    {
+      "path": "raw/exitcodes.txt",
+      "bytes": 472,
+      "sha256": "50dd2bec0b9de3d9e6d5c78d4516f1e672a459916ddfbc7ba556e66f02cbb571"
+    },
+    {
+      "path": "raw/focused-io-single.stderr.log",
+      "bytes": 230,
+      "sha256": "6ad851d9c3832e7df55b7032474a442d8652cd36cb79605b10fc944b1260c48d"
+    },
+    {
+      "path": "raw/focused-io-single.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/rv-crossbuild.stderr.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "raw/rv-crossbuild.stdout.log",
+      "bytes": 754,
+      "sha256": "b40cef26dab403169ec0912c3e8279d2f09c8d1f580a89e41dddc5d728645a3b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4076,
+      "sha256": "bf2eba61f380622b8be74826a70bf47373430b4fc565c62634708ab40b9a9474"
+    },
+    {
+      "path": "sources/gyro_yaw_increment.hpp",
+      "bytes": 7438,
+      "sha256": "5a61de8dc5e676d0ca5395e2e7aaa6b69fe5728126b702a46e9eda840d6126c1"
+    },
+    {
+      "path": "sources/runner.cpp",
+      "bytes": 128312,
+      "sha256": "67fd42d6c7a6203697e7a23675a89f37537beea3534624ab8ffdb3d9b1c97f74"
+    },
+    {
+      "path": "sources/test_flight_feedback_io.py",
+      "bytes": 35871,
+      "sha256": "581962eb318c7dceaf5acecd7a4b4e718489c11fac55c7b31db4571a0d659643"
+    },
+    {
+      "path": "sources/test_imu_yaw.cpp",
+      "bytes": 10420,
+      "sha256": "78094354a40e17c6c9bb965d0ac2a8babbeecf18148a4f72bb58ddb60bc09e17"
+    }
+  ]
+}

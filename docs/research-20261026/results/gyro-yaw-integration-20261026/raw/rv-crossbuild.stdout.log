@@ -1,0 +1,15 @@
+[ 10%] Built target companion_periodic_worker
+[ 20%] Built target companion_camera_metadata
+Consolidate compiler generated dependencies of target team_mission
+[ 40%] Built target companion_core
+[ 50%] Built target team_mission
+[ 60%] Built target companion_vision_worker
+Consolidate compiler generated dependencies of target team_coordinator
+[ 70%] Built target team_coordinator
+[ 80%] Built target companion_protocol
+Consolidate compiler generated dependencies of target replay_prediction
+[ 85%] Linking CXX executable replay_prediction
+[ 90%] Built target replay_prediction
+[ 95%] Building CXX object CMakeFiles/drone_companion_runner.dir/src/runner.cpp.o
+[100%] Linking CXX executable drone_companion_runner
+[100%] Built target drone_companion_runner

@@ -1,0 +1,17 @@
+# 复现命令（Windows 侧 wsl.exe 入口，distro Ubuntu-22.04；参数按数组传递，未经 shell 拼接）。
+# 时间戳为对应 stdout/stderr 文件的本机修改时间（Asia/Shanghai）。
+# stderr 中的 WSL localhost/NAT 提示为 wsl.exe 输出，按原始字节保留。
+
+# 1. 唯一单测：文件尾 unittest.main 的 CLI，等价于 CTest flight_feedback_io 的运行环境。
+wsl.exe -d Ubuntu-22.04 --exec env DRONE_COMPANION_BIN=/home/devcontainers/drone-sim/build-companion/drone_companion_runner python3 "/mnt/d/Robomaster code/drone/simulation/tests/test_flight_feedback_io.py" FlightFeedbackIOTest.test_attitude_and_acceleration_share_imu_epoch
+  2026-10-26T00:48:10+08:00  第 1 次  exit=0  Ran 1 test in 9.950s  OK
+  2026-10-26T00:49:13+08:00  第 2 次  exit=0  Ran 1 test in 9.982s  OK
+  host-io-single-after-fixture.stdout.txt 为 0 字节：unittest 结果写 stderr，保留的字节来自第 2 次。
+
+# 2. host 全量 CTest（23 项，含完整 flight_feedback_io）。
+wsl.exe -d Ubuntu-22.04 --exec /usr/bin/ctest --test-dir /home/devcontainers/drone-sim/build-companion --output-on-failure
+  2026-10-26T00:50:59+08:00  exit=0  100% tests passed, 0 tests failed out of 23, 77.99 s
+
+# 3. RV 交叉构建（沿用 build-companion-rv 既有配置，未改动 CMake 选项）。
+wsl.exe -d Ubuntu-22.04 --exec cmake --build /home/devcontainers/drone-sim/build-companion-rv -j 2
+  2026-10-26T00:51:39+08:00  exit=0
