@@ -125,6 +125,11 @@ if(COMPANION_WITH_CVI_NPU)
 
   target_link_libraries(companion_vision_worker PUBLIC companion_npu_vision)
   target_compile_definitions(companion_vision_worker PUBLIC COMPANION_WITH_CVI_NPU=1)
+  # 回放压测程序启用 NPU 后端时走与主 runner 相同的 decode/PnP/world 链路。
+  if(COMPANION_BUILD_LOAD_TEST)
+    target_link_libraries(algorithm_load_test PRIVATE companion_npu_vision)
+    target_compile_definitions(algorithm_load_test PRIVATE COMPANION_WITH_CVI_NPU=1)
+  endif()
   if(COMPANION_BUILD_RUNNER)
     target_link_libraries(drone_companion_runner PRIVATE companion_npu_vision)
     target_compile_definitions(drone_companion_runner PRIVATE COMPANION_WITH_CVI_NPU=1)

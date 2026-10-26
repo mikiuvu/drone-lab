@@ -14,14 +14,19 @@
 #include <sys/resource.h>
 #include <sys/utsname.h>
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <csignal>
+#include <cstdlib>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <memory>
 #include <numeric>
+#include <optional>
 #include <thread>
 
 using Json = nlohmann::json;
@@ -48,13 +53,31 @@ struct Stats {
   }
 };
 
+// 相机帧率对应的单帧预算，只用于统计超出预算的帧数，不参与任何算法或安全门限。
+constexpr double kDeadline24FpsMs = 1000.0 / 24.0;
+constexpr double kDeadline15FpsMs = 1000.0 / 15.0;
+// 视觉曝光状态时效与主 runner 一致：最近快照距曝光时刻小于该值才视为有效。
+constexpr uint64_t kExposurePoseTimeoutUs = 80000;
+
+Json percentiles(std::vector<double> samples) {
+  if (samples.empty()) return {{"samples", 0}};
+  std::sort(samples.begin(), samples.end());
+  const auto percentile = [&](double p) { return samples[static_cast<size_t>(p * (samples.size() - 1))]; };
+  return {{"samples", samples.size()},
+      {"mean_ms", std::accumulate(samples.begin(), samples.end(), 0.0) / samples.size()},
+      {"p50_ms", percentile(.50)}, {"p95_ms", percentile(.95)}, {"p99_ms", percentile(.99)},
+      {"max_ms", samples.back()}};
+}
+
 struct Options {
   std::string image, guide_image, terrain, poses, output, mode = "paced";
+  std::string vision_backend = "cpu", npu_config, frames_dir;
   double seconds = 60;
   int camera_hz = 15, tof_hz = 15;
   bool periodic_async = true;
   bool vision_async = true, tof_bounded = true;
   bool tof_navigation_slot = true;
+  bool frames_preload = false, guide_branch_set = false, vision_async_set = false;
   GuideMode guide_mode = GuideMode::Always;
 };
 
@@ -79,21 +102,48 @@ Options options(int argc, char** argv) {
     }
     else if (key == "--vision-async" || key == "--tof-bounded" || key == "--tof-navigation-slot") {
       if (value != "0" && value != "1") throw std::runtime_error("Invalid scheduling value");
-      if (key == "--vision-async") o.vision_async = value == "1";
+      if (key == "--vision-async") { o.vision_async = value == "1"; o.vision_async_set = true; }
       else if(key=="--tof-bounded")o.tof_bounded = value == "1";
       else o.tof_navigation_slot=value=="1";
     }
     else if (key == "--vision-branches") {
+      o.guide_branch_set = true;
       if (value == "all") o.guide_mode = GuideMode::Always;
       else if (value == "fallback") o.guide_mode = GuideMode::Fallback;
       else throw std::runtime_error("Invalid vision branch policy");
     }
+    else if (key == "--vision-backend") {
+      if (value != "cpu" && value != "npu") throw std::runtime_error("Invalid vision backend");
+      o.vision_backend = value;
+    }
+    else if (key == "--npu-config") o.npu_config = value;
+    else if (key == "--frames-dir") o.frames_dir = value;
+    else if (key == "--frames-preload") {
+      if (value != "0" && value != "1") throw std::runtime_error("Invalid frames preload value");
+      o.frames_preload = value == "1";
+    }
     else throw std::runtime_error("Unknown option: " + key);
   }
-  if (o.image.empty() || o.terrain.empty() || o.poses.empty() || o.output.empty() ||
+  if (o.terrain.empty() || o.poses.empty() || o.output.empty() ||
       !std::isfinite(o.seconds) || o.seconds <= 0 || o.seconds > 600 ||
       o.camera_hz < 1 || o.camera_hz > 60 || o.tof_hz < 1 || o.tof_hz > 30 ||
       (o.mode != "paced" && o.mode != "micro")) throw std::runtime_error("Invalid load-test options");
+  if (o.vision_backend == "npu") {
+    if (o.frames_dir.empty() || o.npu_config.empty())
+      throw std::runtime_error("NPU backend requires --frames-dir and --npu-config");
+    if (!o.image.empty() || !o.guide_image.empty())
+      throw std::runtime_error("--image and --guide-image are not used with --vision-backend npu");
+    // 绿色引导依赖相机与机体对齐的像素假设，NPU 后端不提供该合同，主 runner 同样拒绝该组合。
+    if (o.guide_branch_set) throw std::runtime_error("NPU backend does not support --vision-branches");
+    // NPU 后端的 worker 固定异步推理，同步开关没有对应实现，不能静默忽略。
+    if (o.vision_async_set) throw std::runtime_error("NPU backend does not support --vision-async");
+    if (!visionNpuCompiled())
+      throw std::runtime_error("NPU backend requires a build with COMPANION_WITH_CVI_NPU=ON");
+  } else if (o.image.empty()) {
+    throw std::runtime_error("Invalid load-test options");
+  } else if (!o.frames_dir.empty() || !o.npu_config.empty() || o.frames_preload) {
+    throw std::runtime_error("--frames-dir, --npu-config and --frames-preload require --vision-backend npu");
+  }
   return o;
 }
 
@@ -135,19 +185,12 @@ struct PoseInput { uint64_t us; Eigen::Vector3d position; int vehicle; };
 class Workload {
  public:
   explicit Workload(const Options& o) : o_(o), terrain_(TerrainMap::load(o.terrain)),
-      config_(configuration()), estimator_(config_), mission_(missionConfig()), periodic_(o.periodic_async), vision_(o.vision_async, true) {
-    auto image = readPpm(o.image);
-    if (!image) throw std::runtime_error("Invalid PPM fixture");
-    image_ = std::make_shared<const PpmImage>(std::move(*image));
-    auto guide_image = readPpm(o.guide_image.empty() ? o.image : o.guide_image);
-    if (!guide_image || guide_image->width != image_->width || guide_image->height != image_->height)
-      throw std::runtime_error("Invalid guide PPM fixture");
-    guide_image_ = std::make_shared<const PpmImage>(std::move(*guide_image));
+      config_(configuration()), estimator_(config_), mission_(missionConfig()), periodic_(o.periodic_async) {
+    // NPU 后端在调用线程加载模型，相机几何取自同一份显式配置；CPU 后端保持原有回放路径。
+    if (o_.vision_backend == "npu") initNpuBackend();
+    else initCpuBackend();
     periodic_.setHorizonCap(.6);
     periodic_.setHorizonFraction(.25);
-    camera_.width = image_->width; camera_.height = image_->height;
-    camera_.fx_px = camera_.fy_px = image_->width * .5;
-    camera_.cx_px = (image_->width - 1) * .5; camera_.cy_px = (image_->height - 1) * .5;
     camera_.strip_center_separation_m = .18409;
     const auto recorded = readJson(o.poses);
     for (const auto& j : recorded.at("poses"))
@@ -195,23 +238,50 @@ class Workload {
         auto r = estimator_.fuseTof(frames_[sensor]); count("tof_frame", r.accepted); sink = r.inliers;
       });
     }
+    // NPU 后端与主 runner 一致：控制槽开始记录一次估计器快照，视觉曝光状态只从这些快照按时效规则选取。
+    if (o_.vision_backend == "npu" && navigation_due) {
+      pose_history_.push_back(estimator_.estimate());
+      while (pose_history_.size() > 120) pose_history_.pop_front();
+      ++exposure_snapshots_;
+    }
     if (due(o_.camera_hz)) {
       measure("vision_submit", [&] {
-        VisionRequest request; request.stamp = now; request.sequence = tick + 1;
-        request.image = image_; request.guide_image = guide_image_; request.verify_metadata = false;
+        VisionRequest request; request.stamp = now;
+        request.verify_metadata = false;
+        if (o_.vision_backend == "npu") {
+          request.sequence = ++vision_sequence_;
+          // 帧身份由本地序号给出；PPM 注释不是生产相机元数据，不参与匹配校验。
+          auto& frame = camera_frames_[frame_index_++ % camera_frames_.size()];
+          if (o_.frames_preload) request.image = frame.image; else request.image_path = frame.path;
+          request.guide_mode = GuideMode::Disabled;
+        } else {
+          request.sequence = tick + 1;
+          request.image = image_; request.guide_image = guide_image_;
+        }
         request.camera = camera_; request.detection.enemy_color = ArmorColor::Blue; request.detection.max_pair_aspect = 6;
         request.strip_height_m = .093427; request.bottom_separation_m = .108873;
-        request.exposure_pose = config_.initial_pose; request.pose_valid = true;
-        request.exposure_covariance = config_.initial_covariance.topLeftCorner<4,4>();
-        request.guide_mode = o_.guide_mode; request.guide_x_px = camera_.cx_px; request.guide_y_px = camera_.cy_px;
-        request.guide_radius_px = 100; request.guide_center.x() = 11.58; request.camera_forward_m = .05;
-        count("vision_submit", vision_.submit(std::move(request)));
+        if (o_.vision_backend == "npu") {
+          if (const auto exposure = exposureSnapshot(now)) {
+            request.exposure_pose = exposure->pose;
+            request.exposure_covariance = exposure->covariance.topLeftCorner<4,4>();
+            request.pose_valid = true; ++exposure_valid_;
+          } else ++exposure_invalid_;
+        } else {
+          request.exposure_pose = config_.initial_pose; request.pose_valid = true;
+          request.exposure_covariance = config_.initial_covariance.topLeftCorner<4,4>();
+          request.guide_mode = o_.guide_mode; request.guide_x_px = camera_.cx_px; request.guide_y_px = camera_.cy_px;
+          request.guide_radius_px = 100; request.guide_center.x() = 11.58; request.camera_forward_m = .05;
+        }
+        const bool accepted = vision_->submit(std::move(request));
+        count("vision_submit", accepted);
+        ++vision_submits_; accepted ? ++vision_submit_accepted_ : ++vision_submit_rejected_;
       });
     }
     measure("vision_poll", [&] {
-      if (auto done = vision_.poll(now, camera_.timeout_us)) {
+      if (auto done = vision_->poll(now, camera_.timeout_us)) {
         observation_ = done->pixel; camera_stamp_ = done->stamp; ++vision_used_;
         frame_ages_.milliseconds.push_back((now - done->stamp) * .001);
+        recordVisionResult(*done);
       }
     });
     if (navigation_due) {
@@ -282,25 +352,45 @@ class Workload {
   Json results() const {
     Json j;
     for (const auto& [name, stat] : stats_) j["stages"][name] = stat.json();
-    const auto vision = vision_.stats();
+    const auto vision = vision_->stats();
     const std::array<const char*, 3> names{{"vision_pixel", "vision_detect_pnp", "green_guide"}};
     for (int i = 0; i < 3; ++i) {
       Stats stat; stat.milliseconds = vision.stages[i].milliseconds;
       stat.accepted = vision.stages[i].accepted; stat.rejected = vision.stages[i].rejected;
       j["stages"][names[i]] = stat.json();
     }
-    j["vision_pipeline"] = {{"asynchronous", o_.vision_async}, {"submitted", vision.submitted},
+    j["vision_pipeline"] = {{"asynchronous", o_.vision_backend == "npu" || o_.vision_async},
+        {"attempted", vision_submits_}, {"accepted", vision_submit_accepted_},
+        {"rejected", vision_submit_rejected_}, {"observed", vision_observed_},
+        {"submitted", vision.submitted},
         {"completed", vision.completed}, {"used", vision_used_}, {"pending_replaced", vision.pending_replaced},
         {"result_replaced", vision.result_replaced}, {"stale", vision.stale}, {"future", vision.future},
         {"submit_invalid", vision.submit_invalid}, {"submit_busy", vision.submit_busy}, {"poll_busy", vision.poll_busy},
         {"failed", vision.failed}, {"nice", vision.worker_nice}, {"max_compute_ms", vision.max_compute_ms},
-        {"frame_age", frame_ages_.json()}, {"branches", o_.guide_mode == GuideMode::Always ? "all" : "fallback"}};
+        {"frame_age", frame_ages_.json()},
+        {"branches", o_.vision_backend == "npu" ? "disabled" : (o_.guide_mode == GuideMode::Always ? "all" : "fallback")}};
+    // 端到端帧龄 = poll 结果取回时刻 - 提交时刻。只有取回的结果进入该样本集，
+    // 被替换/过期/未来的帧单独计数，不能并入这里的 deadline 统计。
+    const auto age_over = [&](double budget) {
+      return static_cast<uint64_t>(std::count_if(frame_ages_.milliseconds.begin(), frame_ages_.milliseconds.end(),
+                                                 [&](double ms) { return ms > budget; }));
+    };
+    j["vision_pipeline"]["frame_age_budget"] = {
+        {"samples", frame_ages_.milliseconds.size()},
+        {"camera_hz", o_.camera_hz}, {"camera_deadline_ms", 1000.0 / o_.camera_hz},
+        {"frames_over_camera_deadline", age_over(1000.0 / o_.camera_hz)},
+        {"deadline_24fps_ms", kDeadline24FpsMs}, {"frames_over_24fps_deadline", age_over(kDeadline24FpsMs)},
+        {"deadline_15fps_ms", kDeadline15FpsMs}, {"frames_over_15fps_deadline", age_over(kDeadline15FpsMs)}};
+    j["vision_backend"] = visionBackendReport();
+    j["frame_input"] = frameInputReport();
+    j["npu_pipeline"] = npuPipelineReport(vision);
     j["tof_queue"] = {{"bounded", o_.tof_bounded}, {"submitted", tof_queue_.submitted},
         {"replaced", tof_queue_.replaced}, {"taken", tof_queue_.taken},
         {"navigation_slot",o_.tof_navigation_slot},{"start_since_navigation",tof_start_.json()},
         {"end_since_navigation",tof_end_.json()},{"frame_age",tof_frame_age_.json()}};
     j["navigation_intervals"] = navigation_intervals_.json();
-    j["terrain_storage_bytes"] = terrain_->storageBytes(); j["image_bytes"] = image_->rgb.size();
+    j["terrain_storage_bytes"] = terrain_->storageBytes();
+    j["image_bytes"] = image_ ? image_->rgb.size() : 0;
     j["periodic_model_ready"] = periodic_.ready(); j["periodic_samples"] = periodic_.sample_count();
     j["periodic_period_s"] = periodic_.period_estimate(); j["periodic_reject"] = periodic_.learn_reject();
     const auto& learning = periodic_.learningStats();
@@ -325,6 +415,167 @@ class Workload {
   }
 
  private:
+  struct FrameFile { std::string path; std::shared_ptr<const PpmImage> image; };
+
+  void initCpuBackend() {
+    vision_ = std::make_unique<VisionWorker>(o_.vision_async, true);
+    auto image = readPpm(o_.image);
+    if (!image) throw std::runtime_error("Invalid PPM fixture");
+    image_ = std::make_shared<const PpmImage>(std::move(*image));
+    auto guide_image = readPpm(o_.guide_image.empty() ? o_.image : o_.guide_image);
+    if (!guide_image || guide_image->width != image_->width || guide_image->height != image_->height)
+      throw std::runtime_error("Invalid guide PPM fixture");
+    guide_image_ = std::make_shared<const PpmImage>(std::move(*guide_image));
+    camera_.width = image_->width; camera_.height = image_->height;
+    camera_.fx_px = camera_.fy_px = image_->width * .5;
+    camera_.cx_px = (image_->width - 1) * .5; camera_.cy_px = (image_->height - 1) * .5;
+  }
+  void initNpuBackend() {
+#ifdef COMPANION_WITH_CVI_NPU
+    npu_config_ = parseNpuVisionConfig(npuConfigNode(readJson(o_.npu_config)));
+    camera_.width = npu_config_->width; camera_.height = npu_config_->height;
+    camera_.fx_px = npu_config_->fx_px; camera_.fy_px = npu_config_->fy_px;
+    camera_.cx_px = npu_config_->cx_px; camera_.cy_px = npu_config_->cy_px;
+    loadCameraFrames();
+    vision_ = std::make_unique<VisionWorker>(*npu_config_, true);
+#else
+    throw std::runtime_error("NPU backend requires a build with COMPANION_WITH_CVI_NPU=ON");
+#endif
+  }
+  // 配置文件可直接是 npu 节点，也可包在顶层 npu 键或 companion.vision.npu 下。
+  static Json npuConfigNode(const Json& document) {
+    if (document.contains("companion")) return document.at("companion").at("vision").at("npu");
+    if (document.contains("npu")) return document.at("npu");
+    return document;
+  }
+  void loadCameraFrames() {
+    for (const auto& entry : std::filesystem::directory_iterator(o_.frames_dir)) {
+      if (!entry.is_regular_file()) continue;
+      std::string extension = entry.path().extension().string();
+      std::transform(extension.begin(), extension.end(), extension.begin(),
+                     [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+      if (extension == ".ppm") camera_frames_.push_back({entry.path().string(), nullptr});
+    }
+    std::sort(camera_frames_.begin(), camera_frames_.end(),
+              [](const FrameFile& a, const FrameFile& b) { return a.path < b.path; });
+    if (camera_frames_.empty()) throw std::runtime_error("No PPM frames in " + o_.frames_dir);
+    const auto begin = Clock::now();
+    if (o_.frames_preload) {
+      for (auto& frame : camera_frames_) {
+        auto image = readPpm(frame.path);
+        if (!image || image->width != camera_.width || image->height != camera_.height)
+          throw std::runtime_error("Frame geometry does not match the NPU configuration: " + frame.path);
+        frames_bytes_ += image->rgb.size();
+        frame.image = std::make_shared<const PpmImage>(std::move(*image));
+      }
+      frames_preload_s_ = std::chrono::duration<double>(Clock::now() - begin).count();
+    } else {
+      // 运行期仍由 worker 逐帧读 PPM；启动时只探测首帧几何，避免尺寸不匹配的空转采样。
+      const auto image = readPpm(camera_frames_.front().path);
+      if (!image || image->width != camera_.width || image->height != camera_.height)
+        throw std::runtime_error(
+            "Frame geometry does not match the NPU configuration: " + camera_frames_.front().path);
+      frame_probe_s_ = std::chrono::duration<double>(Clock::now() - begin).count();
+    }
+  }
+  // 曝光状态取自已记录的估计器快照，取距曝光时刻最近且小于 80 ms 的快照，与主 runner 的最近匹配规则一致。
+  std::optional<Estimate> exposureSnapshot(uint64_t stamp) const {
+    if (pose_history_.empty()) return std::nullopt;
+    const auto distance = [&](const Estimate& estimate) {
+      return std::llabs(static_cast<int64_t>(estimate.sim_time_us) - static_cast<int64_t>(stamp));
+    };
+    const auto nearest = std::min_element(pose_history_.begin(), pose_history_.end(),
+        [&](const Estimate& a, const Estimate& b) { return distance(a) < distance(b); });
+    if (distance(*nearest) >= kExposurePoseTimeoutUs) return std::nullopt;
+    return *nearest;
+  }
+  void recordVisionResult(const VisionResult& result) {
+    ++vision_observed_; // 只统计 poll 取回的样本，worker 完成但被替换或过期的帧不计入
+    if (!result.npu) return; // CPU 后端的分阶段耗时由 vision_pipeline.stages 给出
+    const auto stage = [&](const char* name, double milliseconds) {
+      if (milliseconds >= 0) npu_stage_ms_[name].push_back(milliseconds);
+    };
+    stage("npu_preprocess_ms", result.npu_stage_ms[0]);
+    stage("npu_forward_ms", result.npu_stage_ms[1]);
+    stage("npu_output_copy_ms", result.npu_stage_ms[2]);
+    stage("npu_decode_ms", result.npu_stage_ms[3]);
+    stage("npu_pnp_ms", result.npu_pnp_ms);
+    stage("npu_world_ms", result.npu_world_ms);
+    if (result.compute_ms >= 0) frame_compute_ms_.push_back(result.compute_ms);
+    ++npu_polled_;
+    npu_candidates_ += static_cast<uint64_t>(result.npu_detections);
+    if (result.npu_detections > 0) ++npu_detected_;
+    // npu_pnp_ms/world_ms 为 -1 表示该帧未进入对应阶段；非负只证明阶段被调用，
+    // 是否真正完成 IPPE 解算与投影以 pnp_valid/world_valid 为准。
+    if (result.npu_pnp_ms >= 0) ++npu_pnp_stage_calls_;
+    if (result.pnp.valid) { ++npu_pnp_valid_; ++npu_pnp_valid_by_class_[result.npu_class_id]; }
+    // 有检测但无有效 PnP 的帧只按可观察事实计数；VisionResult 不携带选择/解算的拒绝细因。
+    else if (result.npu_detections > 0) ++npu_detected_without_pnp_;
+    if (result.npu_world_ms >= 0) ++npu_world_stage_calls_;
+    if (result.world_valid) ++npu_world_valid_;
+    else if (result.pnp.valid) ++npu_pnp_valid_without_world_;
+    if (!result.error.empty()) { ++npu_errors_; ++npu_error_reasons_[result.error]; }
+  }
+  Json visionBackendReport() const {
+    Json j{{"backend", o_.vision_backend}, {"npu_compiled", visionNpuCompiled()},
+        {"camera_width", camera_.width}, {"camera_height", camera_.height},
+        {"fx_px", camera_.fx_px}, {"fy_px", camera_.fy_px},
+        {"cx_px", camera_.cx_px}, {"cy_px", camera_.cy_px}};
+#ifdef COMPANION_WITH_CVI_NPU
+    if (npu_config_) j["npu_config"] = {
+        {"model_path", npu_config_->model_path}, {"library_path", npu_config_->library_path},
+        {"score_threshold", npu_config_->decode.score_threshold},
+        {"nms_threshold", npu_config_->decode.nms_threshold},
+        {"my_color", static_cast<int>(npu_config_->decode.my_color)},
+        {"allowed_class_ids", npu_config_->allowed_class_ids},
+        {"anchor_class_id", npu_config_->anchor_class_id},
+        {"position_variance_m2", npu_config_->position_variance_m2},
+        {"object_points_definition", npu_config_->object_points_definition}};
+#endif
+    return j;
+  }
+  Json frameInputReport() const {
+    if (o_.vision_backend != "npu") return {{"mode", "cpu_single_image_fixture"}};
+    Json j{{"directory", o_.frames_dir}, {"count", camera_frames_.size()},
+        {"mode", o_.frames_preload ? "preloaded" : "runtime_ppm_decode"}};
+    if (frames_preload_s_ >= 0) { j["preload_s"] = frames_preload_s_; j["preload_bytes"] = frames_bytes_; }
+    if (frame_probe_s_ >= 0) j["geometry_probe_s"] = frame_probe_s_;
+    return j;
+  }
+  // 复用 results() 已取得的 worker 快照，保证 vision_pipeline 与 npu_pipeline 的 worker 计数一致。
+  Json npuPipelineReport(const VisionWorkerStats& worker) const {
+    Json j{{"compiled", visionNpuCompiled()}, {"polled", npu_polled_},
+        {"worker_submitted", worker.submitted}, {"worker_completed", worker.completed},
+        {"pending_replaced", worker.pending_replaced}, {"result_replaced", worker.result_replaced},
+        {"stale", worker.stale}, {"future", worker.future}, {"failed", worker.failed},
+        {"submit_attempted", vision_submits_}, {"submit_accepted", vision_submit_accepted_},
+        {"submit_rejected", vision_submit_rejected_}, {"detected", npu_detected_},
+        {"decoded_candidates", npu_candidates_},
+        {"pnp_selector_calls", npu_pnp_stage_calls_}, {"pnp_valid", npu_pnp_valid_},
+        {"world_projection_calls", npu_world_stage_calls_}, {"world_valid", npu_world_valid_},
+        {"detected_without_valid_pnp", npu_detected_without_pnp_},
+        {"pnp_valid_without_world", npu_pnp_valid_without_world_},
+        {"errors", npu_errors_}, {"error_reasons", npu_error_reasons_}};
+    j["pnp_valid_by_class_id"] = npu_pnp_valid_by_class_;
+    // 阶段分位数只覆盖 poll 取回的样本；worker 完成但被替换或过期的帧不在样本集内，
+    // 尾延迟与总体分位数需结合上方 worker_completed/stale/result_replaced 计数解读。
+    j["stage_ms_scope"] = "polled_results";
+    for (const auto& [name, samples] : npu_stage_ms_) j["stage_ms"][name] = percentiles(samples);
+    j["stage_ms"]["frame_compute_ms"] = percentiles(frame_compute_ms_);
+    const auto over = [&](double budget) {
+      return static_cast<uint64_t>(std::count_if(frame_compute_ms_.begin(), frame_compute_ms_.end(),
+                                                 [&](double ms) { return ms > budget; }));
+    };
+    // compute_ms 是单帧服务时间，不含排队等待与帧龄；超限计数只描述 poll 取回样本。
+    j["compute_budget"] = {{"basis", "frame_compute_ms_service_time"},
+        {"camera_hz", o_.camera_hz}, {"camera_deadline_ms", 1000.0 / o_.camera_hz},
+        {"frames_over_camera_deadline", over(1000.0 / o_.camera_hz)},
+        {"deadline_24fps_ms", kDeadline24FpsMs}, {"frames_over_24fps_deadline", over(kDeadline24FpsMs)},
+        {"deadline_15fps_ms", kDeadline15FpsMs}, {"frames_over_15fps_deadline", over(kDeadline15FpsMs)}};
+    j["exposure_pose"] = {{"snapshots", exposure_snapshots_}, {"valid", exposure_valid_},
+        {"invalid", exposure_invalid_}, {"timeout_us", kExposurePoseTimeoutUs}};
+    return j;
+  }
   EstimatorConfig configuration() {
     EstimatorConfig cfg; cfg.terrain = terrain_; cfg.initial_pose = {10.6, 0, 1.44, 0, 0, 0};
     cfg.initial_covariance *= .01;
@@ -370,7 +621,26 @@ class Workload {
   ArmorTracker tracker_;
   ArmorTrack track_;
   PeriodicMotionWorker periodic_;
-  VisionWorker vision_;
+  std::unique_ptr<VisionWorker> vision_;
+#ifdef COMPANION_WITH_CVI_NPU
+  std::optional<NpuVisionConfig> npu_config_;
+#endif
+  std::vector<FrameFile> camera_frames_;
+  size_t frame_index_ = 0;
+  uint64_t vision_sequence_ = 0;
+  double frames_preload_s_ = -1, frame_probe_s_ = -1;
+  size_t frames_bytes_ = 0;
+  std::deque<Estimate> pose_history_;
+  uint64_t exposure_snapshots_ = 0, exposure_valid_ = 0, exposure_invalid_ = 0;
+  uint64_t vision_submits_ = 0, vision_submit_accepted_ = 0, vision_submit_rejected_ = 0, vision_observed_ = 0;
+  uint64_t npu_polled_ = 0, npu_candidates_ = 0, npu_detected_ = 0;
+  uint64_t npu_pnp_stage_calls_ = 0, npu_pnp_valid_ = 0, npu_world_stage_calls_ = 0, npu_world_valid_ = 0;
+  uint64_t npu_detected_without_pnp_ = 0, npu_pnp_valid_without_world_ = 0;
+  uint64_t npu_errors_ = 0;
+  std::map<std::string, std::vector<double>> npu_stage_ms_;
+  std::map<std::string, uint64_t> npu_error_reasons_;
+  std::map<int, uint64_t> npu_pnp_valid_by_class_;
+  std::vector<double> frame_compute_ms_;
   LatestTof tof_queue_;
   uint64_t vision_used_{0};
   Stats frame_ages_;
@@ -452,9 +722,10 @@ int main(int argc, char** argv) {
     output["skipped_ticks"] = skipped; output["deadline_misses"] = misses;
     output["tick_work"] = work_times.json(); output["tick_completion_lag"] = completion.json();
     output["resources"] = trace; output["stopped_early"] = !running;
-    output["inputs"] = {{"image", o.image}, {"guide_image", o.guide_image}, {"terrain", o.terrain}, {"poses", o.poses}};
+    output["inputs"] = {{"image", o.image}, {"guide_image", o.guide_image}, {"terrain", o.terrain},
+        {"poses", o.poses}, {"frames_dir", o.frames_dir}, {"npu_config", o.npu_config}};
     output["workload"] = "Single-vehicle algorithm kernels, three ToF streams, camera vision pipeline, four-vehicle mission schedule, recorded visual pose replay";
-    output["timing_scope"] = "Algorithm calls; camera capture, ToF hardware I/O, MAVLink transport and actuator execution are excluded";
+    output["timing_scope"] = "Algorithm calls and vision stages inside the worker; camera capture, ToF hardware I/O, MAVLink transport and actuator execution are excluded";
     std::ofstream file(o.output); file << output.dump(2) << '\n';
     if (!file) throw std::runtime_error("Cannot write result");
     std::cout << output.dump(2) << std::endl;
