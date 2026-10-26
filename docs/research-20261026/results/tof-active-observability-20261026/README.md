@@ -143,17 +143,38 @@
 
 ## 复现
 
-- 编译：`g++ -O2 -std=c++17 -I simulation/companion/include -I /usr/include/eigen3
-  sources/tof_observability_probe.cpp simulation/companion/src/terrain.cpp -o tof_observability_probe`
-- 运行：`tof_observability_probe terrain.sah.rmtmap inputs/points.csv terrain_triangles.f32 --sweep`；
-  `tof_observability_probe terrain.sah.rmtmap inputs/points-truthref.csv terrain_triangles.f32`
-- 派生：`python sources/derive-json.py <stdout> <jsonl>`；`python sources/summarize-sweep.py
-  raw/probe-output-v2.jsonl raw/sweep-summary-v2.json`
-- 命令与退出码见 `raw/execution-receipt.json`；逐文件 bytes 与 SHA-256 见 `manifest.json`。
+报告目录内 `reproduce.ps1` 是一键入口：脚本以自身位置定位仓库根（上四级）与报告根，用
+`wsl --exec` 的参数数组分别调用 `g++`、probe 与 `python3`，逐条检查退出码，生成物全部写入
+work 阶段目录，不改本报告目录。跑完会把重生成的 jsonl、summary 与 stdout 同本目录 `raw/` 下的
+已发布件逐行比对，并断言各点可行角数与 v0_t88 最佳 yaw。
+
+```powershell
+pwsh -File docs/research-20261026/results/tof-active-observability-20261026/reproduce.ps1
+```
+
+可选参数：`-RepoRoot <仓库根>`、`-Distro <WSL 发行版>`（默认 `Ubuntu-22.04`）、
+`-OutputDir <输出目录>`（默认 `<仓库根>/work/uwb-free-validation-20261026/observability/reproduce-<时间戳>`）。
+
+等价手工步骤（`<repo>` 为仓库根，`<report>` 为本报告目录，`<out>` 为输出目录）：
+
+- 编译（include 取仓库根，源码分别取仓库根与本报告目录）：`wsl -d Ubuntu-22.04 --exec /usr/bin/g++
+  -O2 -std=c++17 -I <repo>/simulation/companion/include -I /usr/include/eigen3
+  <report>/sources/tof_observability_probe.cpp <repo>/simulation/companion/src/terrain.cpp
+  -o <out>/tof_observability_probe`
+- 运行（地形取仓库根，点位取本报告目录）：`wsl -d Ubuntu-22.04 --exec <out>/tof_observability_probe
+  <repo>/simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap <report>/inputs/points.csv
+  <repo>/simulation/models/terrain/rmuc_2027/terrain_triangles.f32 --sweep`
+- 派生（脚本取本报告目录）：`wsl -d Ubuntu-22.04 --exec /usr/bin/python3
+  <report>/sources/derive-json.py <out>/probe-output-v2.stdout.txt <out>/probe-output-v2.jsonl`；
+  `wsl -d Ubuntu-22.04 --exec /usr/bin/python3 <report>/sources/summarize-sweep.py
+  <out>/probe-output-v2.jsonl <out>/sweep-summary-v2.json`
+
+命令与退出码见 `raw/execution-receipt.json`；逐文件 bytes 与 SHA-256 见 `manifest.json`。
 
 ## 文件
 
 - `README.md`：本报告。
+- `reproduce.ps1`：一键复现入口（见上）。
 - `sources/`：`tof_observability_probe.cpp`（probe）、`derive-json.py`、`summarize-sweep.py`、
   `extract-poses-v2.py`（位姿配对生成）。
 - `inputs/`：`points.csv`、`points-truthref.csv`、`matched-poses-v2.jsonl`。

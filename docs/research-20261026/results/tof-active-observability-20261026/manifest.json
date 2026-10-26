@@ -64,8 +64,8 @@
     },
     "history_not_published": "the earlier merged-stdout captures (probe-output.raw-mixed.txt, probe-truthref.raw-mixed.txt) and STALE-matched-poses.txt stay in work/uwb-free-validation-20261026/observability and are not part of this report"
   },
-  "file_count": 17,
-  "total_bytes_excluding_manifest": 108454,
+  "file_count": 18,
+  "total_bytes_excluding_manifest": 118022,
   "files": [
     {
       "path": ".gitattributes",
@@ -129,8 +129,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 11718,
-      "sha256": "4d31e5e3977928db81cbe4ae28d9238679f0378cf16febd6add74028b54ec6e8"
+      "bytes": 13052,
+      "sha256": "45cfafa4c735efb7e02b09d193b347dd3713f0fa2a05673efca1e33e4da966e3"
+    },
+    {
+      "path": "reproduce.ps1",
+      "bytes": 8234,
+      "sha256": "827e70ea41e38df537116e16fb3948745a3f9400121252cd4e988b50bf9a6da5"
     },
     {
       "path": "sources/derive-json.py",
