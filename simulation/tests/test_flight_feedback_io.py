@@ -50,8 +50,11 @@ class FlightFeedbackIOTest(unittest.TestCase):
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as reservation:
             reservation.bind(("127.0.0.1", 0))
             self.runner_port = reservation.getsockname()[1]
-        (self.root / "map.json").write_text(json.dumps({
-            "spawns": [{"id": 240, "x": 0, "y": 0, "z": 0.516}], "walls": []}), encoding="utf-8")
+        map_document = {"spawns": [{"id": 240, "x": 0, "y": 0, "z": 0.516}], "walls": []}
+        if self._testMethodName == "test_imu_acceleration_yaw_dependent_contract":
+            # 压力确认与本机测量扰动屏蔽只在视觉接触配置下启用。
+            map_document["team_mission"] = {"visual_contact": True}
+        (self.root / "map.json").write_text(json.dumps(map_document), encoding="utf-8")
         (self.root / "config.json").write_text(json.dumps({
             "mission": {"mode": "team_contact"}}), encoding="utf-8")
         self.errors = (self.root / "stderr.log").open("w", encoding="utf-8")
@@ -66,7 +69,8 @@ class FlightFeedbackIOTest(unittest.TestCase):
         ], stdout=subprocess.DEVNULL, stderr=self.errors,
             env={**os.environ, "DRONE_RECORD_IMU_INPUT":
                  "1" if self._testMethodName in ("test_attitude_and_acceleration_share_imu_epoch",
-                     "test_gazebo_imu_clock_preserves_source_epoch") else "0",
+                     "test_gazebo_imu_clock_preserves_source_epoch",
+                     "test_imu_acceleration_yaw_dependent_contract") else "0",
                  "DRONE_RECORD_FLOW_INPUT":
                  "1" if self._testMethodName == "test_flow_input_recording_opt_in" else "0"})
         self.addCleanup(self.stop_runner)
@@ -845,6 +849,113 @@ class FlightFeedbackIOTest(unittest.TestCase):
         for row in later:
             self.assertEqual(row["impulse_time_us"], 0)
             self.assertEqual(row["impulse_uncertainty_mps"], 0.0)
+
+    def test_imu_acceleration_yaw_dependent_contract(self):
+        """加速度随航向契约：仅当加速度有效时给出参考航向与随航向旋转的分量。"""
+        self.grounded()
+        started = time.monotonic()
+        armed = False
+
+        def current_stamp():
+            return 1_000_000 + int((time.monotonic() - started) * 1e6)
+
+        def pump():
+            self.send_heartbeat(armed=armed)
+            self.send_landed(on_ground=not armed)
+            self.send_sensors(current_stamp())
+            time.sleep(0.01)
+
+        def recorded(kind):
+            return [row for row in recorded_rows(self.root / "companion_240.jsonl")
+                    if row.get("kind") == kind]
+
+        # 未解锁静置：静态偏置需要 ≥80 个样本且经过 >0.8 s，陀螺航向源另有 8 s 暖机门。
+        deadline = time.monotonic() + 10.5
+        while time.monotonic() < deadline:
+            pump()
+        self.assertTrue(any(row.get("imu_bias_ready")
+                            for row in recorded_rows(self.root / "companion_240.jsonl")),
+                        "static IMU bias did not become ready during the unarmed warmup")
+        unarmed_until = current_stamp()
+
+        # 解锁后仍静置：比力只剩重力，去掉偏置后的平移加速度接近零。
+        armed = True
+        self.send_heartbeat(armed=True)
+        self.send_landed(on_ground=False)
+        self.receive_status(lambda row: row["armed"] and not row["landed"])
+        armed_from = current_stamp()
+        deadline = time.monotonic() + 0.6
+        while time.monotonic() < deadline:
+            pump()
+
+        # 合格压力确认命中当前撞击机：本机测量扰动在 400 ms 内屏蔽加速度。
+        contact_stamp = current_stamp()
+        self.mav.sendto(json.dumps({
+            "kind": "team_command", "vehicle": 240, "sequence": 1, "sim_time_us": contact_stamp,
+            "phase": "CONTACT", "mission_phase": "CONTACT", "active_vehicle": 240,
+            "target_x_m": 0.0, "target_y_m": 0.0, "target_z_m": 0.6, "target_yaw_rad": 0.0,
+            "contact_speed_mps": 0.18}).encode("utf-8"), ("127.0.0.1", 18240))
+        time.sleep(0.05)
+        mask_stamp = current_stamp()
+        self.mav.sendto(json.dumps({
+            "kind": "armor_pressure", "source": "SIM_ARMOR_PRESSURE_SENSOR", "vehicle": 240,
+            "sim_time_us": mask_stamp, "pressed": True, "qualified": True, "force_n": 300.0,
+            "sequence": 1}).encode("utf-8"), ("127.0.0.1", 19240))
+        deadline = time.monotonic() + 0.9
+        while time.monotonic() < deadline:
+            pump()
+
+        rows = recorded("gyro_yaw_input")
+        self.assertTrue(rows, "runner did not record gyro_yaw_input rows")
+
+        # 契约不变量：bool 与 optional 一致，null 只在加速度无效时出现。
+        for row in rows:
+            self.assertIn("acceleration_yaw_dependent", row)
+            self.assertEqual(row["acceleration_yaw_dependent"], row["acceleration_valid"])
+            if row["acceleration_valid"]:
+                reference = row["acceleration_reference_yaw_rad"]
+                self.assertIsInstance(reference, (int, float))
+                self.assertFalse(isinstance(reference, bool))
+                self.assertTrue(math.isfinite(reference))
+                self.assertEqual(len(row["acceleration_rotating_enu_mps2"]), 3)
+            else:
+                self.assertIsNone(row["acceleration_reference_yaw_rad"])
+                self.assertIsNone(row["acceleration_rotating_enu_mps2"])
+
+        # 未解锁：有行但不携带可选加速度分量。
+        unarmed_rows = [row for row in rows if row["mapped_us"] <= unarmed_until]
+        self.assertTrue(unarmed_rows, "no gyro_yaw_input rows before arming")
+        for row in unarmed_rows:
+            self.assertFalse(row["acceleration_valid"])
+
+        # 解锁且静置：参考航向下只剩重力，去掉偏置后的平移加速度接近零。
+        valid_rows = [row for row in rows if row["acceleration_valid"]
+                      and armed_from + 50_000 <= row["mapped_us"] <= mask_stamp - 50_000]
+        self.assertTrue(valid_rows, "no valid acceleration rows between arming and the contact")
+        for row in valid_rows:
+            rotating = row["acceleration_rotating_enu_mps2"]
+            self.assertAlmostEqual(rotating[0], 0.0, delta=1e-3)
+            self.assertAlmostEqual(rotating[1], 0.0, delta=1e-3)
+            self.assertAlmostEqual(rotating[2], 9.80665, delta=1e-3)
+            self.assertLess(math.sqrt(sum(value * value
+                                          for value in row["acceleration_enu_mps2"])), 1e-3)
+
+        # 命中后的 400 ms 屏蔽窗：加速度无效，可选分量必须为 null。
+        masked_rows = [row for row in rows
+                       if mask_stamp + 20_000 <= row["mapped_us"] <= mask_stamp + 380_000]
+        self.assertTrue(masked_rows, "no gyro_yaw_input rows inside the contact mask window")
+        for row in masked_rows:
+            self.assertFalse(row["acceleration_valid"])
+            self.assertFalse(row["acceleration_yaw_dependent"])
+            self.assertIsNone(row["acceleration_reference_yaw_rad"])
+            self.assertIsNone(row["acceleration_rotating_enu_mps2"])
+
+        # 屏蔽窗结束后恢复有效并重新携带可选分量。
+        recovered = [row for row in rows if row["mapped_us"] >= mask_stamp + 500_000]
+        self.assertTrue(recovered, "acceleration did not recover after the mask window")
+        for row in recovered:
+            self.assertTrue(row["acceleration_valid"])
+            self.assertTrue(row["acceleration_yaw_dependent"])
 
 
 if __name__ == "__main__":
