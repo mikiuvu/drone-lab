@@ -269,7 +269,7 @@ if ($LASTEXITCODE -ne 0) { throw "host-map-trace exit $LASTEXITCODE" }
 
 ## 12. 证据索引
 
-`manifest.json` 是证据清单：`files` 记录本目录内每个文件的字节数与 SHA-256，`copied_from` 给出原始路径并声明字节一致；`traceability.entries` 把主表每个数字对应到本目录内的文件和 JSON pointer；`external_sources` 记录未复制的 40 MB 级地图、模型、帧和二进制的位置与 SHA-256。原始 phase5/6/7 报告逐字节复制，未重写或重新取整。
+本目录按原始字节存储以便 SHA 核验，`.gitattributes` 内以 `* -text` 关闭换行转换。`manifest.json` 是证据清单：`files` 记录本目录内每个文件的字节数与 SHA-256，`copied_from` 给出原始路径并声明字节一致；`traceability.entries` 把主表每个数字对应到本目录内的文件和 JSON pointer；`external_sources` 记录未复制的 40 MB 级地图、模型、帧和二进制的位置与 SHA-256。原始 phase5/6/7 报告逐字节复制，未重写或重新取整。
 
 | 阶段 | 文件 | 内容 |
 | --- | --- | --- |

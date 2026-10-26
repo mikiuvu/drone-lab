@@ -923,6 +923,8 @@ trace("9", "map", "terrain_index_file", "sources/rmuc_2027.json", "terrain_index
 
 
 def role_for(relpath: str) -> str:
+    if relpath == ".gitattributes":
+        return "byte-preserving git attributes for this evidence bundle"
     if relpath == "README.md":
         return "report"
     if relpath == "reproduce.ps1":
