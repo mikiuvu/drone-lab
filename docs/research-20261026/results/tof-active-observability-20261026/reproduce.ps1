@@ -43,10 +43,13 @@ New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 function ConvertTo-WslPath {
     param([Parameter(Mandatory)][string]$Path)
     $full = [System.IO.Path]::GetFullPath($Path)
-    if ($full -notmatch '^([A-Za-z]):\\(.*)$') {
+    $regexMatches = [regex]::Match($full, '^([A-Za-z]):\\(.*)$')
+    if (-not $regexMatches.Success) {
         throw "Only local drive paths can be mapped into WSL: $full"
     }
-    return '/mnt/' + $Matches[1].ToLowerInvariant() + '/' + $Matches[2].Replace('\', '/')
+    $drive = $regexMatches.Groups[1].Value.ToLowerInvariant()
+    $rest = $regexMatches.Groups[2].Value.Replace('\', '/')
+    return '/mnt/' + $drive + '/' + $rest
 }
 
 function Invoke-Native {
@@ -70,7 +73,7 @@ function Invoke-Native {
 
 function Read-NormalizedText {
     param([Parameter(Mandatory)][string]$Path)
-    return ((Get-Content -LiteralPath $Path -Raw) -replace "`r`n", "`n")
+    return ((Get-Content -LiteralPath $Path -Raw -Encoding UTF8) -replace "`r`n", "`n")
 }
 
 $probeSrc    = Join-Path $reportRoot 'sources\tof_observability_probe.cpp'
