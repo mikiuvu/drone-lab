@@ -2,6 +2,7 @@
 // 合法加速、延迟姿态，并核对拒绝帧不刷新时效、超时失效与随后的正常恢复。
 #include <cassert>
 #include <cmath>
+#include <Eigen/Eigenvalues>
 #include <Eigen/Geometry>
 
 #include "companion/estimator.hpp"
@@ -32,7 +33,8 @@ void warmup(Estimator& e, uint64_t t0, int steps, double vx) {
     const uint64_t t = t0 + static_cast<uint64_t>(i) * 20000;
     stepImu(e, t, Eigen::Vector3d::Zero());
     e.fuseHeightAssist({t, 1.0, "SIM_HEIGHT_ASSIST"});
-    assert(e.fuseOpticalFlow({t, vx, 0.0, 0.95, 4e-4}).accepted);
+    const auto report = e.fuseOpticalFlow({t, vx, 0.0, 0.95, 4e-4});
+    assert(report.accepted && report.innovation_nis.has_value());
   }
 }
 
@@ -56,8 +58,9 @@ void singleFrameOutliersRejected() {
     assert((after.velocity_enu_mps - before.velocity_enu_mps).norm() == 0);
     assert((after.covariance - before.covariance).norm() == 0);
     assert(std::abs(wrapAngle(after.pose.yaw_rad - before.pose.yaw_rad)) == 0);
-    // 拒绝报告仍给出真实新息幅度，便于日志定位异常帧。
+    // 拒绝报告仍给出真实新息幅度与 NIS，便于日志定位异常帧。
     assert(std::abs(report.innovation_norm - delta.norm()) < 1e-6);
+    assert(report.innovation_nis.has_value() && *report.innovation_nis > 13.816);
     assert(after.xy_valid && after.flow_valid);
     // 紧随其后的正常帧仍被接受。
     const uint64_t next = t + 20000;
@@ -157,12 +160,238 @@ void rejectedFrameTimesOutThenRecovers() {
   assert(e.estimate().flow_valid);
 }
 
-}  // namespace
+// 已确认接触冲量事件：IMU 加速度不可信的 400 ms 窗口内，真实减速/反向仍应融合，位置相对真值
+// 不出现米级漂移；无事件时同样的减速会被门拒绝（对照）。
+void contactImpulseWindowFusesDeceleration() {
+  struct Outcome { int gated; double pos_error; };
+  const auto run = [](bool with_event) -> Outcome {
+    Estimator e(config(6));
+    const double dt = 0.02;
+    double truth_x = 0.0;  // 真值位置按采样时间定义：t0 为 0，之后对分段线性速度梯形积分
+    double v_prev = 1.5;
+    uint64_t t = 1000000;
+    // 1.5 m/s 稳态预热，建立速度与位置估计。
+    for (int i = 0; i < 200; ++i) {
+      if (i > 0) truth_x += 0.5 * (v_prev + 1.5) * dt;
+      v_prev = 1.5;
+      stepImu(e, t, Eigen::Vector3d::Zero());
+      e.fuseHeightAssist({t, 1.0, "SIM_HEIGHT_ASSIST"});
+      assert(e.fuseOpticalFlow({t, 1.5, 0.0, 0.95, 4e-4}).accepted);
+      t += 20000;
+    }
+    // 接触后 400 ms：加速度无效，真实速度在 100 ms 内由 1.5 降到 -0.3 并保持。
+    const uint64_t contact = t;
+    int gated = 0;
+    for (int i = 0; i < 20; ++i) {
+      const double k = static_cast<double>(i);
+      const double v = k < 5 ? 1.5 + (-0.3 - 1.5) * (k + 1) / 5.0 : -0.3;
+      truth_x += 0.5 * (v_prev + v) * dt;
+      v_prev = v;
+      ImuSample imu;
+      imu.sim_time_us = t;
+      imu.attitude_valid = true;
+      imu.acceleration_valid = false;
+      imu.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+      if (with_event) { imu.impulse_time_us = contact; imu.impulse_uncertainty_mps = 1.5; }
+      e.predict(imu);
+      e.fuseHeightAssist({t, 1.0, "SIM_HEIGHT_ASSIST"});
+      const auto r = e.fuseOpticalFlow({t, v, 0.0, 0.95, 4e-4});
+      assert(r.innovation_nis.has_value());
+      if (!r.accepted) ++gated;
+      t += 20000;
+    }
+    return Outcome{gated, std::abs(e.estimate().pose.x_m - truth_x)};
+  };
 
+  const Outcome with_event = run(true);
+  assert(with_event.gated == 0);        // 事件窗口内真实减速全部融合
+  assert(with_event.pos_error < 0.15);  // 位置相对真值无米级漂移
+  const Outcome without_event = run(false);
+  assert(without_event.gated > 0);      // 无事件时同样的减速被门拒绝
+  assert(without_event.pos_error > 0.3);// 且留下明显位置偏移
+}
+
+// 事件窗口的连续白加速度过程噪声必须与积分步长无关：同一时长按 10 ms 与 20 ms 推进（无观测），
+// 协方差近等，且保持对称半正定。
+void impulseWindowNoiseIsStepSizeInvariant() {
+  const auto covariance_after = [](uint64_t step_us) {
+    Estimator e(config(7));
+    ImuSample imu;
+    imu.sim_time_us = 1000000;
+    imu.attitude_valid = true;
+    imu.acceleration_valid = true;
+    imu.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+    imu.impulse_time_us = 1000000;
+    imu.impulse_uncertainty_mps = 3.0;
+    e.predict(imu);
+    for (uint64_t t = 1000000 + step_us; t <= 1000000 + 400000; t += step_us) e.advanceTo(t);
+    return e.estimate().covariance;
+  };
+  const auto c10 = covariance_after(10000);
+  const auto c20 = covariance_after(20000);
+  assert((c10 - c20).norm() < 1e-9);
+  for (const auto& c : {c10, c20}) {
+    assert((c - c.transpose()).norm() < 1e-12);
+    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 7, 7>> solver(c);
+    assert(solver.info() == Eigen::Success && solver.eigenvalues().minCoeff() > -1e-9);
+  }
+}
+
+// 事件消费校验：同一事件时间重复注解只消费一次，乱序（更旧）与未来事件不消费，
+// 事件窗口过期后不消费，reset 清空事件状态后同一事件时间可再次消费。
+void impulseEventValidation() {
+  const uint64_t t1 = 1000000;
+  const auto seed = []() {
+    Estimator e(config(8));
+    ImuSample s;
+    s.sim_time_us = 1000000;
+    s.attitude_valid = true;
+    s.acceleration_valid = true;
+    s.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+    e.predict(s);
+    return e;
+  };
+  const auto sample_at = [](uint64_t t) {
+    ImuSample s;
+    s.sim_time_us = t;
+    s.attitude_valid = true;
+    s.acceleration_valid = true;
+    s.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+    return s;
+  };
+
+  // 重复注解只消费一次；乱序（更旧）事件被忽略。
+  {
+    Estimator e = seed();
+    const double pvv0 = e.estimate().covariance(4, 4);
+    ImuSample first = sample_at(t1 + 20000);
+    first.impulse_time_us = t1; first.impulse_uncertainty_mps = 1.5;
+    e.predict(first);
+    const double pvv1 = e.estimate().covariance(4, 4);
+    assert(pvv1 - pvv0 > 2.0);                 // 首次消费：注入约 Δv²=2.25
+    ImuSample repeat = sample_at(t1 + 40000);
+    repeat.impulse_time_us = t1; repeat.impulse_uncertainty_mps = 1.5;
+    e.predict(repeat);
+    const double pvv2 = e.estimate().covariance(4, 4);
+    assert(pvv2 - pvv1 < 1.0);                 // 同一事件不重复注入冲量
+    ImuSample older = sample_at(t1 + 60000);
+    older.impulse_time_us = t1 - 1000; older.impulse_uncertainty_mps = 1.5;
+    e.predict(older);
+    assert(e.estimate().covariance(4, 4) - pvv2 < 1.0);  // 更旧事件被忽略
+  }
+
+  // 未来事件（事件时间晚于样本时间）不消费；到达该时间后同一事件可再处理。
+  {
+    Estimator e = seed();
+    const double pvv0 = e.estimate().covariance(4, 4);
+    ImuSample future = sample_at(t1 + 20000);
+    future.impulse_time_us = t1 + 40000; future.impulse_uncertainty_mps = 1.5;
+    e.predict(future);
+    const double pvv1 = e.estimate().covariance(4, 4);
+    assert(pvv1 - pvv0 < 1.0);                 // 未来事件未注入冲量
+    ImuSample arrives = sample_at(t1 + 40000);
+    arrives.impulse_time_us = t1 + 40000; arrives.impulse_uncertainty_mps = 1.5;
+    e.predict(arrives);
+    assert(e.estimate().covariance(4, 4) - pvv1 > 2.0);  // 到期后可消费
+  }
+
+  // 窗口过期事件不消费，且不锁死其后合法事件；reset 后同一事件时间可再次消费。
+  {
+    Estimator e = seed();
+    ImuSample stale = sample_at(t1 + 500000);
+    stale.impulse_time_us = t1; stale.impulse_uncertainty_mps = 1.5;
+    e.predict(stale);
+    const double pvv_stale = e.estimate().covariance(4, 4);
+    ImuSample fresh = sample_at(t1 + 520000);
+    fresh.impulse_time_us = t1 + 510000; fresh.impulse_uncertainty_mps = 1.5;
+    e.predict(fresh);
+    assert(e.estimate().covariance(4, 4) - pvv_stale > 2.0);  // 过期事件未锁死新事件
+    e.reset(t1 + 520000);
+    ImuSample again = sample_at(t1 + 520000);
+    again.impulse_time_us = t1 + 510000; again.impulse_uncertainty_mps = 1.5;
+    e.predict(again);
+    assert(e.estimate().covariance(4, 4) - 1.0 > 2.0);        // reset 后同一事件时间可再消费
+  }
+}
+
+// 事件窗在 20 ms 步中途结束时必须在窗口终点真实拆步：先推进 13 ms，再一次跨过 400 ms 终点，
+// 与显式在终点拆分的路径协方差一致（F、均值传播与 Q 都用拆后的 dt）。
+void impulseWindowSplitsAtEnd() {
+  const uint64_t t_e = 1000000;
+  const auto seed_event = []() {
+    Estimator e(config(9));
+    ImuSample s;
+    s.sim_time_us = 1000000;
+    s.attitude_valid = true;
+    s.acceleration_valid = true;
+    s.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+    s.impulse_time_us = 1000000;
+    s.impulse_uncertainty_mps = 1.5;
+    e.predict(s);
+    return e;
+  };
+  Estimator one = seed_event();    // 一次跨过窗口终点
+  one.advanceTo(t_e + 13000);
+  one.advanceTo(t_e + 407000);
+  Estimator split = seed_event();  // 显式在窗口终点拆分
+  split.advanceTo(t_e + 13000);
+  split.advanceTo(t_e + 400000);
+  split.advanceTo(t_e + 407000);
+  const auto c1 = one.estimate().covariance;
+  const auto c2 = split.estimate().covariance;
+  assert((c1 - c2).norm() < 1e-9);
+  for (const auto& c : {c1, c2}) {
+    assert((c - c.transpose()).norm() < 1e-12);
+    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 7, 7>> solver(c);
+    assert(solver.info() == Eigen::Success && solver.eigenvalues().minCoeff() > -1e-9);
+  }
+}
+
+// 晚到事件：无观测下“准时事件再推进 100 ms”与“100 ms 后同事件晚到”协方差一致，
+// 且事件引起的协方差增量对称半正定。
+void impulseLateEventMatchesOnTime() {
+  const uint64_t t_e = 1000000;
+  const auto seed = [](bool with_event) {
+    Estimator e(config(10));
+    ImuSample s;
+    s.sim_time_us = 1000000;
+    s.attitude_valid = true;
+    s.acceleration_valid = true;
+    s.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+    if (with_event) { s.impulse_time_us = 1000000; s.impulse_uncertainty_mps = 1.5; }
+    e.predict(s);
+    return e;
+  };
+  Estimator on_time = seed(true);
+  on_time.advanceTo(t_e + 100000);
+  Estimator late = seed(false);
+  late.advanceTo(t_e + 100000);
+  ImuSample s;
+  s.sim_time_us = t_e + 100000;
+  s.attitude_valid = true;
+  s.acceleration_valid = true;
+  s.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+  s.impulse_time_us = t_e;
+  s.impulse_uncertainty_mps = 1.5;
+  const auto before = late.estimate().covariance;
+  late.predict(s);
+  const auto after = late.estimate().covariance;
+  assert((on_time.estimate().covariance - after).norm() < 1e-9);
+  assert((after - after.transpose()).norm() < 1e-12);
+  Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 7, 7>> solver(after - before);
+  assert(solver.info() == Eigen::Success && solver.eigenvalues().minCoeff() > -1e-9);
+}
+
+}  // namespace
 int main() {
   singleFrameOutliersRejected();
   consistentDynamicsAccepted();
   delayedAttitudeAccepted();
   rejectedFrameTimesOutThenRecovers();
+  contactImpulseWindowFusesDeceleration();
+  impulseWindowNoiseIsStepSizeInvariant();
+  impulseEventValidation();
+  impulseWindowSplitsAtEnd();
+  impulseLateEventMatchesOnTime();
   return 0;
 }

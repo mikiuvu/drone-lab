@@ -34,6 +34,8 @@ class Estimator {
 /**
  * @brief 用上一份加速度推进，再接收 IMU 姿态增量和新加速度。
  * @param sample ENU 加速度与姿态样本，重复 IMU 时间戳被忽略。
+ * @note 样本携带本机测量扰动检测事件时，在事件时刻抬升速度方差，并在随后的
+ *       事件窗口内按未知加速度过程噪声继续传播位置与速度不确定度。
  */
   void predict(const ImuSample& sample);
   /** @brief 返回接收本条有效 IMU 后的地图航向，保留已有地图修正；不改变状态。
@@ -142,6 +144,11 @@ class Estimator {
   uint64_t last_local_tof_us_{0};
   uint64_t last_flow_us_{0};
   uint64_t last_landmark_us_{0};
+  // 本机测量扰动检测事件窗口：impulse_until_us_ 为窗口终点（事件时间+固定窗口），窗口内由
+  // advanceTo 叠加过程噪声；last_impulse_time_us_ 为已处理事件时间，用于按事件时间去重。
+  // impulse_sigma2_m2s2_ 为本窗口已注入的最大速度方差，impulse_q_m2s3_ 为窗口过程噪声谱密度。
+  uint64_t impulse_until_us_{0}, last_impulse_time_us_{0};
+  double impulse_sigma2_m2s2_{0.0}, impulse_q_m2s3_{0.0};
   Pose3 terrain_recovery_candidate_;
   uint64_t terrain_recovery_since_us_{0}, terrain_recovery_last_us_{0};
   bool flow_valid_{false};

@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <limits>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -106,6 +107,12 @@ struct ImuSample {
   double yaw_enu_rad{0.0};
   bool acceleration_valid{false};
   Eigen::Vector3d acceleration_enu_mps2{Eigen::Vector3d::Zero()};
+  // 本机测量扰动检测事件的速度变化尺度 Δv，单位 m/s；>0 表示本条样本带有该事件。
+  // 事件来自本机测量扰动检测（压力冲击确认、IMU 惯性碰撞候选或加速度冲击阈值），不使用真值。
+  double impulse_uncertainty_mps{0.0};
+  // 事件的真实时间 us，0 表示无事件。同一事件在后续样本重复注解时保持同一取值，
+  // 估计器按该时间对事件去重并忽略乱序注解。
+  uint64_t impulse_time_us{0};
   bool pressure_valid{false};
   double absolute_pressure_hpa{0.0};
 };
@@ -194,6 +201,7 @@ struct FusionReport {
   bool degenerate{false};
   int inliers{0};
   double innovation_norm{0.0}; // ToF 为残差 RMS m；其他来源按实现报告
+  std::optional<double> innovation_nis; // 新息归一化平方（NIS）；nullopt 表示未得到有限 NIS（未计算或计算结果非有限）
   int fit_rank{0}; // ToF 最后一次匹配的 [x,y,yaw] 信息秩
   double fit_translation_m{0.0}; // 截断前的 XY 匹配修正量
   double fit_yaw_rad{0.0}; // 截断前的有符号航向匹配修正量

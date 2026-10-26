@@ -6,6 +6,7 @@
 #include "companion/terrain.hpp"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <Eigen/Cholesky>
 #include <Eigen/Eigenvalues>
@@ -18,6 +19,18 @@ Eigen::Matrix3d rotation(double r,double p,double y) {
 }
 // Huber 权重：2.5σ 内保持二次代价，外侧按 1/|残差| 降权，使离群深度不主导匹配。
 double huber(double e,double s) { const double a=std::abs(e)/s; return a<=2.5?1.0:2.5/a; }
+// 本机测量扰动检测事件（ImuSample::impulse_time_us != 0 且 impulse_uncertainty_mps > 0）的建模。
+// 事件期间加速度计读数不再可信，估计器按事件速度变化尺度 σ（m/s，由调用方给出的本机接触机动
+// 速度尺度）传播不确定度，均值保持不变：
+//   1) 事件引起的速度变化不确定度 σ 加到三轴速度方差；事件晚到时用 G_age=[age·I;I] σ² G_ageᵀ，
+//      同时计入事件时间到当前状态时间之间已积累的位置与交叉不确定度（age 为该段时间）。
+//   2) 事件窗口内按连续白加速度过程注入，功率谱密度 q=σ²/W（m²/s³，W 为窗口时长），每轴
+//      Qpp=q·dt³/3、Qpv=q·dt²/2、Qvv=q·dt；该块 PSD，按真实 dt 分段推进与一次推进等价。晚到
+//      事件补记 [event_time,state] 段的过程噪声，重叠事件该段已由前一窗口覆盖，不重复计入。
+// 窗口时长与 runner 屏蔽加速度反馈的窗口一致（400 ms）。一个窗口表示同一个测量扰动 episode：
+// 同一事件时间的重复注解不重复注入；同一窗口内不同事件时间按 episode 合并、速度方差取较大者，
+// 这是同一次扰动的保守表示，不是独立多次冲量的统计上界；窗口外回到原模型。
+constexpr uint64_t kImpulseWindowUs = 400000;
 }
 
 /**
@@ -40,6 +53,7 @@ void Estimator::reset(uint64_t now) {
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   attitude_begin_=attitude_count_=0;
   last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero();
+  impulse_until_us_=last_impulse_time_us_=0; impulse_sigma2_m2s2_=impulse_q_m2s3_=0.0;
 }
 bool Estimator::fresh(uint64_t t,uint64_t timeout) const { return t&&t<=state_.sim_time_us&&state_.sim_time_us-t<=timeout; }
 Estimate Estimator::estimate() const {
@@ -71,11 +85,46 @@ void Estimator::advanceTo(uint64_t now) {
   // 预测步骤：p+=v*dt+0.5*a*dt²，v+=a*dt；F 的位置-速度块为 dt。
   // Q 每轴 [位置,速度] 块为 0.25*[[dt³/3,dt²/2],[dt²/2,dt]]，航向项为 0.003*dt。
   // 按不超过 20 ms 的小步长传播 P=FPFᵀ+Q；超过 2 s 时放弃旧加速度并扩大不确定度。
+  // 事件窗口内再叠加连续白加速度过程噪声（PSD q）；窗口终点在整步中途时真实拆步。
   if(!now||now<=state_.sim_time_us) return;
   if(state_.sim_time_us==0){state_.sim_time_us=now;if(!startup_sim_us_)startup_sim_us_=now;return;}
   double remain=(now-state_.sim_time_us)*1e-6;
   if(remain>2.0){ state_.covariance.diagonal().array()+=remain; state_.sim_time_us=now; held_acceleration_.setZero(); return; }
-  while(remain>1e-8){ double dt=std::min(remain,0.02); Eigen::Vector3d a=fresh(last_imu_us_,100000)?held_acceleration_:Eigen::Vector3d::Zero(); Eigen::Vector3d p(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m); p+=state_.velocity_enu_mps*dt+.5*a*dt*dt; state_.pose.x_m=p.x();state_.pose.y_m=p.y();state_.pose.z_m=p.z();state_.velocity_enu_mps+=a*dt; Eigen::Matrix<double,7,7> f=Eigen::Matrix<double,7,7>::Identity();f(0,4)=f(1,5)=f(2,6)=dt;Eigen::Matrix<double,7,7> q=Eigen::Matrix<double,7,7>::Zero();for(int i=0;i<3;i++){int v=4+i;q(i,i)=.25*dt*dt*dt/3;q(v,v)=.25*dt;q(i,v)=q(v,i)=.25*dt*dt/2;}q(3,3)=.003*dt;state_.covariance=f*state_.covariance*f.transpose()+q;remain-=dt;state_.sim_time_us+=static_cast<uint64_t>(std::llround(dt*1e6));} state_.sim_time_us=now;
+  while(remain>1e-8){
+    const bool impulse_active=state_.sim_time_us<impulse_until_us_;
+    double dt=std::min(remain,0.02);
+    // 事件窗在整步中途结束时，在窗口终点真实拆步：本步只到窗口终点，使 F、均值传播与 Q 都用
+    // 拆后的 dt，剩余时长留给下一步；这样与显式在终点分段推进等价。
+    if(impulse_active){const double until_s=(impulse_until_us_-state_.sim_time_us)*1e-6;if(until_s<dt)dt=until_s;}
+    const Eigen::Vector3d a=fresh(last_imu_us_,100000)?held_acceleration_:Eigen::Vector3d::Zero();
+    Eigen::Vector3d p(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m);
+    p+=state_.velocity_enu_mps*dt+.5*a*dt*dt;
+    state_.pose.x_m=p.x();state_.pose.y_m=p.y();state_.pose.z_m=p.z();
+    state_.velocity_enu_mps+=a*dt;
+    Eigen::Matrix<double,7,7> f=Eigen::Matrix<double,7,7>::Identity();
+    f(0,4)=f(1,5)=f(2,6)=dt;
+    Eigen::Matrix<double,7,7> q=Eigen::Matrix<double,7,7>::Zero();
+    for(int i=0;i<3;i++){
+      const int v=4+i;
+      q(i,i)=.25*dt*dt*dt/3;
+      q(v,v)=.25*dt;
+      q(i,v)=q(v,i)=.25*dt*dt/2;
+    }
+    if(impulse_active){
+      // 未知加速度过程噪声块：Qpp=q·dt³/3、Qpv=q·dt²/2、Qvv=q·dt，与积分步长无关。
+      for(int i=0;i<3;i++){
+        const int v=4+i;
+        q(i,i)+=impulse_q_m2s3_*dt*dt*dt/3;
+        q(v,v)+=impulse_q_m2s3_*dt;
+        q(i,v)=q(v,i)=q(i,v)+impulse_q_m2s3_*dt*dt/2;
+      }
+    }
+    q(3,3)=.003*dt;
+    state_.covariance=f*state_.covariance*f.transpose()+q;
+    remain-=dt;
+    state_.sim_time_us+=static_cast<uint64_t>(std::llround(dt*1e6));
+  }
+  state_.sim_time_us=now;
 }
 double Estimator::yawAfterImu(const ImuSample& s) const {
   if(!s.sim_time_us||s.sim_time_us<=last_imu_us_||!s.acceleration_enu_mps2.allFinite()||
@@ -93,6 +142,32 @@ void Estimator::predict(const ImuSample& s) {
   if(!s.sim_time_us||s.sim_time_us<=last_imu_us_||!s.acceleration_enu_mps2.allFinite()) return;
   const double yaw_after_imu=yawAfterImu(s);
   advanceTo(s.sim_time_us);
+  // 本机测量扰动检测事件：事件引起的速度变化不确定度 σ 抬升三轴速度方差；事件晚到时按
+  // G_age=[age·I;I] 一并计入已积累的位置/交叉项，并补记 [event_time,state] 段的未知加速度
+  // 过程噪声；随后窗口内由 advanceTo 继续传播。消费前校验 σ 有限为正、σ² 与 q=σ²/W 有限、
+  // 事件时间不晚于当前状态时间、严格晚于已处理事件、且状态时间仍在窗口（event_time+400 ms）
+  // 内，加法不溢出。无效或未来事件不推进 last_impulse_time_us_，其后到达仍可处理；重复事件
+  // 时间不重复注入；同一 episode 内的重叠注解按较大速度方差合并（非独立冲量上界）。
+  const uint64_t event_time=s.impulse_time_us;
+  if(event_time&&std::isfinite(s.impulse_uncertainty_mps)&&s.impulse_uncertainty_mps>0.0&&
+     event_time<=state_.sim_time_us&&event_time>last_impulse_time_us_&&
+     state_.sim_time_us-event_time<kImpulseWindowUs&&
+     event_time<=std::numeric_limits<uint64_t>::max()-kImpulseWindowUs){
+    const double sigma=s.impulse_uncertainty_mps,sigma2=sigma*sigma,q=sigma2/(kImpulseWindowUs*1e-6);
+    if(std::isfinite(sigma2)&&std::isfinite(q)){
+      last_impulse_time_us_=event_time;
+      const double age=(state_.sim_time_us-event_time)*1e-6;
+      const bool overlap=state_.sim_time_us<impulse_until_us_;
+      const double add=overlap?std::max(0.0,sigma2-impulse_sigma2_m2s2_):sigma2;
+      // G_age=[age·I;I]：同一速度变化给出位置(age²σ²)、交叉(age·σ²)与速度(σ²)不确定度。
+      if(add>0.0)for(int i=0;i<3;i++){const int v=4+i;state_.covariance(i,i)+=age*age*add;state_.covariance(i,v)=state_.covariance(v,i)=state_.covariance(i,v)+age*add;state_.covariance(v,v)+=add;}
+      // 晚到事件：补记 [event_time,state] 段未知加速度过程噪声；重叠段已由前一窗口覆盖。
+      if(!overlap)for(int i=0;i<3;i++){const int v=4+i;state_.covariance(i,i)+=q*age*age*age/3;state_.covariance(i,v)=state_.covariance(v,i)=state_.covariance(i,v)+q*age*age/2;state_.covariance(v,v)+=q*age;}
+      impulse_sigma2_m2s2_=overlap?std::max(impulse_sigma2_m2s2_,sigma2):sigma2;
+      impulse_q_m2s3_=overlap?std::max(impulse_q_m2s3_,q):q;
+      impulse_until_us_=std::max(impulse_until_us_,event_time+kImpulseWindowUs);
+    }
+  }
   if(s.attitude_valid && std::isfinite(s.yaw_enu_rad) && std::isfinite(s.roll_flu_rad) && std::isfinite(s.pitch_flu_rad)){
     state_.pose.yaw_rad=yaw_after_imu;
     last_imu_yaw_=s.yaw_enu_rad;state_.pose.roll_rad=s.roll_flu_rad;state_.pose.pitch_rad=s.pitch_flu_rad;
@@ -426,8 +501,10 @@ FusionReport Estimator::fuseOpticalFlow(const FlowSample& sample) {
   // 协方差感知新息门：S=HPHᵀ+R 归一化残差，与静态地标同一套判据，门限取 2 自由度卡方
   // 99.9% 分位（13.816）。拒绝时不执行测量更新，也不刷新最近有效光流时间与 flow_valid_；
   // advanceTo 已在门控前推进状态，故拒绝帧之后的状态时间是预测后的时间。
+  // 报告保留残差范数（m/s）；NIS 仅在有限时写入 innovation_nis，接受与拒绝帧都能定位异常幅度。
   const Eigen::Matrix2d innovation=h*state_.covariance*h.transpose()+noise;
   const double mahalanobis=residual.dot(innovation.ldlt().solve(residual));
+  if(std::isfinite(mahalanobis))report.innovation_nis=mahalanobis;
   if(!std::isfinite(mahalanobis)||mahalanobis>13.816){report.gated=true;report.reason="flow_innovation_gated";return report;}
   update(h,residual,noise);
   last_flow_us_=sample.sim_time_us; flow_valid_=true; state_.flow_valid=true;
@@ -460,6 +537,7 @@ FusionReport Estimator::fuseStaticLandmark(uint64_t stamp, const Eigen::Vector3d
   const Eigen::Matrix3d noise=Eigen::Matrix3d::Identity()*(variance+2.25*std::pow(age,4));
   const Eigen::Matrix3d innovation=h*state_.covariance*h.transpose()+noise;
   const double mahalanobis=residual.dot(innovation.ldlt().solve(residual));
+  if(std::isfinite(mahalanobis))report.innovation_nis=mahalanobis;
   if(!std::isfinite(mahalanobis)||mahalanobis>11.35||residual.norm()>1) {
     report.gated=true;report.reason="landmark_innovation_gated";return report;
   }
