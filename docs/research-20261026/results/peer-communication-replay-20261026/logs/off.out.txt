@@ -1,0 +1,13 @@
+loading log "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953/companion_3.jsonl"
+log rows 70907
+imu_input rows 8940 pressure keys 8940 flight events 6
+flight event t=0 armed=1 landed=0
+flight event t=1301000 armed=0 landed=1
+flight event t=4201000 armed=0 landed=0
+flight event t=4301000 armed=1 landed=0
+flight event t=90101000 armed=1 landed=1
+flight event t=90301000 armed=0 landed=1
+first accepted static armor us 60985000
+replay rows 19278 gyro 5920 flow 3053 height 3054 tof 2747 tof_suppressed 0 estimate 4504
+final state time 61073000 stop accepted_static_armor line 48218 us 60985000
+comparison records 37106 ideal 37106 over_1e-6 0 fields_over_1e-9 0

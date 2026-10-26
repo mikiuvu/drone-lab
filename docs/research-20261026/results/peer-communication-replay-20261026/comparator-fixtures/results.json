@@ -1,0 +1,238 @@
+{
+  "schema": "comm-pairing-comparator-fixtures/v1",
+  "label": "synthetic comparator self-check; not replay or localization data",
+  "compare_tool": "tools/compare_arms.py",
+  "compare_tool_sha256": "2635f7de51efc0476d3194e99a98f4b388782fc108d24ea3bf6ebfb7beea38bd",
+  "cases": {
+    "empty-on-injection": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": true,
+      "exact_field_mismatches_empty_on": true,
+      "on_failing_requirements": [
+        "cache_final_positive",
+        "fresh_peer_slots_positive",
+        "peer_delivered_positive",
+        "peer_messages_loaded_positive"
+      ],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "single-state-line-diff": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 1, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "",
+      "state_mismatches": 1,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": true,
+      "exact_field_mismatches_empty_on": true,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "nonempty-exact-mismatch": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": false,
+      "exact_field_mismatches_empty_on": false,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "missing-summary-field": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [
+        "on/summary.json missing records_ideal"
+      ],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "schema errors: on/summary.json missing records_ideal",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": false,
+      "exact_field_mismatches_empty_on": true,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "wrong-type-exact-mismatch": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [
+        "on/summary.json exact_field_mismatches must be a JSON object, got str"
+      ],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "schema errors: on/summary.json exact_field_mismatches must be a JSON object, got str",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": false,
+      "exact_field_mismatches_empty_on": false,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "records-not-fully-compared": {
+      "exit": 5,
+      "pass": false,
+      "schema_errors": [],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": false}",
+      "stderr": "",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": false,
+      "exact_field_mismatches_empty_on": true,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    },
+    "control-should-pass": {
+      "exit": 0,
+      "pass": true,
+      "schema_errors": [],
+      "stdout": "{\"state_records_compared\": 3, \"state_mismatches\": 0, \"local_input_checksum_equal\": true, \"control_slots\": 2, \"control_avoidance_on\": 0, \"control_intent_diff_unexpected\": 0, \"pass\": true}",
+      "stderr": "",
+      "state_mismatches": 0,
+      "local_input_checksum_equal": true,
+      "a_replay_gate_off_pass": true,
+      "a_replay_gate_on_pass": true,
+      "exact_field_mismatches_empty_on": true,
+      "on_failing_requirements": [],
+      "off_failing_requirements": [],
+      "control_intent_diff_unexpected": 0
+    }
+  },
+  "expectations_met": true,
+  "problems": [],
+  "fixture_files": {
+    "fixtures/empty-on-injection/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/empty-on-injection/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/empty-on-injection/on/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/empty-on-injection/on/summary.json": {
+      "sha256": "064ecba068b10c3b6e8111b5abc8eea406203891c1da27178c2237a10089f3df",
+      "bytes": 735
+    },
+    "fixtures/single-state-line-diff/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/single-state-line-diff/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/single-state-line-diff/on/state-trace.jsonl": {
+      "sha256": "5b5c8613041e731b6b4bb03cfd2446a9dd7992bc2737a294e33d6293f33e0fa5",
+      "bytes": 2639
+    },
+    "fixtures/single-state-line-diff/on/summary.json": {
+      "sha256": "6cb09daa4521d6c2d8b8e0685371ed5810ab8dd072f51767b08d41ba228f244e",
+      "bytes": 735
+    },
+    "fixtures/nonempty-exact-mismatch/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/nonempty-exact-mismatch/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/nonempty-exact-mismatch/on/state-trace.jsonl": {
+      "sha256": "2309454fdd89fa35baadf204de33d43ca5e26796e64a320efb976d5036c946d5",
+      "bytes": 2625
+    },
+    "fixtures/nonempty-exact-mismatch/on/summary.json": {
+      "sha256": "806b37aad440af8aa1f43470d75b2cef2db5006cd79a5e60d1efcd9a4f6a15ab",
+      "bytes": 753
+    },
+    "fixtures/missing-summary-field/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/missing-summary-field/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/missing-summary-field/on/state-trace.jsonl": {
+      "sha256": "2309454fdd89fa35baadf204de33d43ca5e26796e64a320efb976d5036c946d5",
+      "bytes": 2625
+    },
+    "fixtures/missing-summary-field/on/summary.json": {
+      "sha256": "6fda70ca8ca51dde9235f8d77349f15ba95ed57eecb043e82feef4c0702c0ae3",
+      "bytes": 712
+    },
+    "fixtures/wrong-type-exact-mismatch/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/wrong-type-exact-mismatch/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/wrong-type-exact-mismatch/on/state-trace.jsonl": {
+      "sha256": "2309454fdd89fa35baadf204de33d43ca5e26796e64a320efb976d5036c946d5",
+      "bytes": 2625
+    },
+    "fixtures/wrong-type-exact-mismatch/on/summary.json": {
+      "sha256": "6a34040a7589a9d57ae5c67c7e05544b32f23782555330b71f4bedbfac2bd562",
+      "bytes": 737
+    },
+    "fixtures/records-not-fully-compared/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/records-not-fully-compared/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/records-not-fully-compared/on/state-trace.jsonl": {
+      "sha256": "2309454fdd89fa35baadf204de33d43ca5e26796e64a320efb976d5036c946d5",
+      "bytes": 2625
+    },
+    "fixtures/records-not-fully-compared/on/summary.json": {
+      "sha256": "3d742731c28c1fa3267b69c0028e1188f54b68bea4debb30f8383636d0a64148",
+      "bytes": 735
+    },
+    "fixtures/control-should-pass/off/state-trace.jsonl": {
+      "sha256": "b69f5882f39256320e87fa549ce3d7cd6792c7fed844f8eacffa0bd5722b487f",
+      "bytes": 2627
+    },
+    "fixtures/control-should-pass/off/summary.json": {
+      "sha256": "e898dbb3aad085700ae1c6a413414e7b5d6cbf35cc258728992b8eb487bf5e5f",
+      "bytes": 736
+    },
+    "fixtures/control-should-pass/on/state-trace.jsonl": {
+      "sha256": "2309454fdd89fa35baadf204de33d43ca5e26796e64a320efb976d5036c946d5",
+      "bytes": 2625
+    },
+    "fixtures/control-should-pass/on/summary.json": {
+      "sha256": "6cb09daa4521d6c2d8b8e0685371ed5810ab8dd072f51767b08d41ba228f244e",
+      "bytes": 735
+    }
+  }
+}

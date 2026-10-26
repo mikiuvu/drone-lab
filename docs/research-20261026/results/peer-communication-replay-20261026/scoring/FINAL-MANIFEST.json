@@ -1,0 +1,211 @@
+{
+  "schema": "comm-metrics-final-manifest/v1",
+  "generated_utc": "2026-10-26T14:45:43.1810317Z",
+  "head": "bc5982dfe667fe61811dc53e29337d12e8c54d37",
+  "scope": {
+    "vehicle": 3,
+    "run_dir": "simulation/runtime/run_20261026_195953",
+    "primary_window_s": [
+      0.021,
+      61.053
+    ],
+    "stop": "before first accepted static_armor fusion; stop_line=48218; measurement_stamp_s=60.985",
+    "truth": "offline evaluation only; never fed to replay/estimator/control"
+  },
+  "runs": {
+    "primary": {
+      "exit": 0,
+      "summary": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary\\summary.json",
+        "sha256": "0b70d42b30d7b4665fc5a28e037988de1651d1826bb5b6151252f7a9cdf2980a",
+        "bytes": 11483
+      },
+      "pairs": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary\\pairs.csv",
+        "sha256": "488b8748ef36eeddd392bd0e3c7fbe54fd8eab2f7b0aa138943ffbd2332be5c4",
+        "bytes": 1965973
+      },
+      "receipt": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary\\run-receipt.json",
+        "sha256": "e44f044c08c55d271180fe3d156847318227609ffd97e3200422fb39b65e2cb6",
+        "bytes": 2027
+      }
+    },
+    "pair": {
+      "summary": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\pair\\summary.json",
+        "sha256": "13321f784143a6bd02f26bae8b02a99e07d173f34f58159cb1d8f6107b16e830",
+        "bytes": 11993
+      },
+      "pairs": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\pair\\pairs.csv",
+        "sha256": "488b8748ef36eeddd392bd0e3c7fbe54fd8eab2f7b0aa138943ffbd2332be5c4",
+        "bytes": 1965973
+      },
+      "receipt": {
+        "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\pair\\run-receipt.json",
+        "sha256": "1b663b1578cf4aaf2071c11bbd4142aca91ea80c21f2c8b71d34a89456143d1c",
+        "bytes": 1956
+      },
+      "exit": 4
+    }
+  },
+  "checks": {
+    "primary_exit": 0,
+    "pair_exit": 4,
+    "crosscheck_exit": 0,
+    "selftest_exit": 0,
+    "inspect_exit": 0,
+    "primary_gates": {
+      "arm_stamps_identical": true,
+      "truth_coverage_complete": true,
+      "frozen_local_inputs_identically_consumed": true
+    },
+    "pair_gates": {
+      "arm_stamps_identical": true,
+      "truth_coverage_complete": false,
+      "frozen_local_inputs_identically_consumed": true
+    },
+    "scored_samples": 4121,
+    "publish_rows_per_arm": 4504,
+    "window_excluded_samples": 383,
+    "excluded_uncovered_samples": 0,
+    "frozen_local_input_checksums": [
+      "859314fed1700b0c",
+      "859314fed1700b0c"
+    ],
+    "compare_r2": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\compare-r2.json",
+      "sha256": "6838f6e69a27e9f117af3519873b43ed51eadd4614ca90e4290d5b355bacf69c",
+      "bytes": 2221
+    }
+  },
+  "artifacts": {
+    "crosscheck": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\flight-log-crosscheck.json",
+      "sha256": "364a71fef47f1f488812114b7bfc82285bd873b992e35252eaed60039e6c7002",
+      "bytes": 1053
+    },
+    "selftest": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\selftest.json",
+      "sha256": "6fe4f44f2810774e9deb15008e747f855d272194531c7809dbfafca9e0efe93c",
+      "bytes": 3442
+    },
+    "truth_inspect": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\truth-inspect.json",
+      "sha256": "6f86e45442877dc74dc5e00049da4afad1f3ce8bb9d7bf7f2d74156cb564eefb",
+      "bytes": 1356
+    },
+    "primary_stdout": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary-stdout.json",
+      "sha256": "303ec7b6bb324a579b724bacaf7f50ac06978d1afc7012b77d84c1633f237895",
+      "bytes": 622
+    },
+    "pair_stdout": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\pair-stdout.json",
+      "sha256": "7220ffde631dd2ca688040343b289a07e055a70249f6f45ae6135bd2867c7fcc",
+      "bytes": 621
+    },
+    "method_md": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\method.md",
+      "sha256": "9c1792b7759d834bb39d7ee9d7354071c0d953b4a1b164021631f72bd32cfcb6",
+      "bytes": 9988
+    },
+    "results_md": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\results.md",
+      "sha256": "0644f57b02899f12b2ce85929148a5228adfc3608816e8e2dda2293817359959",
+      "bytes": 14304
+    },
+    "score_comm_pair_py": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\score_comm_pair.py",
+      "sha256": "e02d8357015369950bad9ec96db1bd912d59df333652d8982fec98dd773c8e59",
+      "bytes": 40744
+    },
+    "selftest_py": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\selftest.py",
+      "sha256": "13a4da6672db5d34f7ebdda1aa50131fbac244676421f4c7bfb60715140e8d32",
+      "bytes": 19759
+    },
+    "run_score_ps1": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\run-score.ps1",
+      "sha256": "091153c41f16709deda02e22cfc5b8997e1dba1d9db8f7c3fe9938c7c869cdb5",
+      "bytes": 2991
+    },
+    "profile_pairs_py": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\tools\\profile_pairs.py",
+      "sha256": "d6efaa4b3ec7de570e6e811ee98d968c54f1783bfeee712f87dcd4d0744d7219",
+      "bytes": 2913
+    },
+    "crosscheck_py": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\tools\\crosscheck_flight_log.py",
+      "sha256": "83e5b25f2d9d2f8b9ee14fbd09f39d18f6c66a34ce64e6ec17d169c9ca8b503b",
+      "bytes": 4336
+    }
+  },
+  "inputs": {
+    "truth": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\truth_evaluation_only.jsonl",
+      "sha256": "a92e67cae5d81aa196ebb86f973be7d334fcdb8add72d6c7082ac7fe35a28c87",
+      "bytes": 2281723
+    },
+    "companion_3": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\companion_3.jsonl",
+      "sha256": "13840b346df03ac19502a4249f6fb7806012c39992584a8adf7d62bb22965ccb",
+      "bytes": 78420005
+    },
+    "off_summary": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off\\summary.json",
+      "sha256": "fd8b416ee2fad2aa323aea8ee04e8e3b946bc11c7aa1dbf320f0af9f67b9cea9",
+      "bytes": 6520
+    },
+    "on_summary": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on\\summary.json",
+      "sha256": "0819d5cd0b300565247bdb4b920e346de18300e0c375dc1bb02af0f22253f414",
+      "bytes": 6784
+    },
+    "off_state_trace": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off\\state-trace.jsonl",
+      "sha256": "b84d82c36ddd1abc720518084b6435fda4d220ae9bcd037e3574b831e39b573b",
+      "bytes": 33274002
+    },
+    "on_state_trace": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on\\state-trace.jsonl",
+      "sha256": "76bb9e0592388a18edf532872f0f99e801a8b21f3a44c6bb16a49e72afba62fc",
+      "bytes": 33414843
+    },
+    "run_companion_config": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\companion_config.json",
+      "sha256": "8502fa60351c02570f7b595e82f8f4c5f505d33f849d5d82700c3d9b7fcb33e7",
+      "bytes": 2115
+    },
+    "run_world_sdf": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\world.sdf",
+      "sha256": "d9f096e381c1bd03896d2f0d2a21b40e022af82104d9ca24366ce1f456956d5f",
+      "bytes": 14361
+    },
+    "manager_json": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\manager.json",
+      "sha256": "fd8557bbcccce167224a785207ad45943798be78853daeecdad9fe5af23eb3db",
+      "bytes": 21349
+    },
+    "imu_model_sdf": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\models\\generated_micro_horizontal\\micro_3\\model.sdf",
+      "sha256": "6843970122c7788e0e5e0fa229a147cc0fadf436a9a28689235237f95cedba36",
+      "bytes": 16174
+    }
+  },
+  "archive_dependency": {
+    "return_flow_review_build_used": false,
+    "flow_review_build_used": false,
+    "reason": "score_comm_pair.py/selftest.py are pure Python stdlib readers; tools read trace/truth JSONL; no local static library or build object is referenced",
+    "note": "libpeer_height_system.so in results.md is the Gazebo simulator plugin filename, not a local review build artifact",
+    "return_flow_review_build_local_files": 0,
+    "flow_review_build_local_files": 0,
+    "local_build_check_utc": "2026-10-26T14:46:53.8762175Z"
+  },
+  "limitations": [
+    "simulation input fixture only: height SIM_HEIGHT_ASSIST, flow SIM_FLOW_MODULE; z sub-mm and XY 3.65 cm are not hardware accuracy",
+    "single vehicle 3, single run, prefix ending before first accepted static_armor; vehicle 3 physical armor contact at 69.224 s is outside the window",
+    "does not establish closed-loop communication benefit, PX4 timing, image delay, multi-vehicle localization, or other runs"
+  ]
+}

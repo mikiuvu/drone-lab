@@ -1,0 +1,702 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\fullinput-replay\\src\\fullinput_replay.cpp" "b/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\src\\comm_pairing.cpp"
+index 6d8b9d8..dcb074f 100644
+--- "a/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\fullinput-replay\\src\\fullinput_replay.cpp"	
++++ "b/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\src\\comm_pairing.cpp"	
+@@ -1,9 +1,13 @@
+ /**
+- * @file fullinput_replay.cpp
++ * @file comm_pairing.cpp
+  * @brief run_20261026_195953 车 3 的全输入估计器回放与逐帧比对。
+  * @note 只读取该次运行的伴随日志、地图、地形索引与伴随配置；真值不参与输入。
+  *       按 input_sequence 重建每次 Estimator 入口调用，并与日志记录的
+  *       调用前后状态、协方差、时效、决策、NIS 与 ToF 匹配量逐帧比较。
++ *       Layer A 扩展：同一回放可分别以邻机报文 off/on 运行。on 臂把同一次运行中
++ *       车 0–2 记录的 estimate 数据报经生产序列化/解析函数注入 peer_cache，并在每个
++ *       发布槽调用生产 makeControlIntention 记录控制意图；控制输出不回灌冻结的
++ *       传感器流，两臂估计器轨迹必须逐字段一致。
+  */
+ 
+ #include <nlohmann/json.hpp>
+@@ -11,14 +15,17 @@
+ #include <Eigen/Core>
+ 
+ #include "companion/estimator.hpp"
++#include "companion/protocol.hpp"
+ #include "companion/terrain.hpp"
+ #include "companion/terrain_index.hpp"
++#include "companion/vision.hpp"
+ 
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstring>
+ #include <filesystem>
+ #include <fstream>
+ #include <iomanip>
+@@ -811,10 +818,333 @@ FlightSample flight_at(const std::vector<FlightSample>& history, uint64_t sim_ti
+   return result;
+ }
+ 
++/** @brief 64 位 FNV-1a 指纹；用于独立核对两臂输入与注入报文，不承担密码学用途。 */
++struct Fnv1a64 {
++  uint64_t state{0xcbf29ce484222325ULL};
++  void bytes(const void* data, std::size_t size) {
++    const auto* text = static_cast<const unsigned char*>(data);
++    for (std::size_t index = 0; index < size; ++index) {
++      state ^= text[index];
++      state *= 0x100000001b3ULL;
++    }
++  }
++  void u64(uint64_t value) { bytes(&value, sizeof(value)); }
++  void i64(long long value) { u64(static_cast<uint64_t>(value)); }
++  void dbl(double value) { bytes(&value, sizeof(value)); }
++  void text(const std::string& value) {
++    u64(value.size());
++    bytes(value.data(), value.size());
++  }
++  std::string hex() const {
++    char buffer[17];
++    std::snprintf(buffer, sizeof(buffer), "%016llx", static_cast<unsigned long long>(state));
++    return std::string(buffer);
++  }
++};
++
++/** @brief 融合报告全字段文本；两臂逐字段比对以此为准。 */
++std::string dump_report(const companion::FusionReport& report) {
++  Obj object;
++  object.put_bool("accepted", report.accepted);
++  object.put_bool("stale", report.stale);
++  object.put_bool("gated", report.gated);
++  object.put_bool("degenerate", report.degenerate);
++  object.put_int("inliers", report.inliers);
++  object.put_num("innovation_norm", report.innovation_norm);
++  if (report.innovation_nis.has_value())
++    object.put_num("innovation_nis", *report.innovation_nis);
++  else
++    object.put("innovation_nis", "null");
++  object.put_int("fit_rank", report.fit_rank);
++  object.put_num("fit_translation_m", report.fit_translation_m);
++  object.put_num("fit_yaw_rad", report.fit_yaw_rad);
++  object.put_num("fit_dx_m", report.fit_dx_m);
++  object.put_num("fit_dy_m", report.fit_dy_m);
++  object.put_int("support_initial", report.support_initial);
++  object.put_int("support_retained", report.support_retained);
++  object.put_bool("bounded_recovery_requested", report.bounded_recovery_requested);
++  object.put_str("recovery_gate", report.recovery_gate);
++  object.put_str("reason", report.reason);
++  return object.str();
++}
++
++/** @brief 控制意图全字段文本。 */
++std::string dump_control(const companion::ControlIntention& intention) {
++  Obj object;
++  object.put_uint("sim_time_us", intention.sim_time_us);
++  object.put_str("mode", intention.mode);
++  object.put_num("vx", intention.velocity_flu_mps.x());
++  object.put_num("vy", intention.velocity_flu_mps.y());
++  object.put_num("vz", intention.velocity_flu_mps.z());
++  object.put_num("yaw_rate", intention.yaw_rate_ref_rad_s);
++  object.put_num("target_yaw_error", intention.target_yaw_error_rad);
++  object.put_num("target_range_m", intention.target_range_m);
++  object.put_bool("target_valid", intention.target_valid);
++  object.put_bool("avoidance_active", intention.avoidance_active);
++  object.put_bool("safe_to_arm", intention.safe_to_arm);
++  object.put_bool("waypoint_valid", intention.waypoint_valid);
++  object.put_int("waypoint_index", intention.waypoint_index);
++  object.put_str("source", intention.source);
++  return object.str();
++}
++
++/** @brief 由生产 estimate 数据报行构造估计快照；用于邻机报文往返与正控制夹具。 */
++companion::Estimate estimate_from_row(const json& row, int expected_vehicle, const std::string& where) {
++  companion::Estimate estimate;
++  estimate.sim_time_us = need_u64(row, "sim_time_us", where);
++  estimate.vehicle_id = static_cast<int>(need_i64(row, "vehicle", where));
++  if (estimate.vehicle_id != expected_vehicle) throw RowError(where + ": unexpected vehicle id");
++  estimate.pose.x_m = need_num(row, "x_m", where);
++  estimate.pose.y_m = need_num(row, "y_m", where);
++  estimate.pose.z_m = need_num(row, "z_m", where);
++  estimate.pose.yaw_rad = need_num(row, "yaw_rad", where);
++  estimate.velocity_enu_mps = Eigen::Vector3d(need_num(row, "vx_mps", where), need_num(row, "vy_mps", where),
++                                              need_num(row, "vz_mps", where));
++  const auto& covariance = need_array(row, "pose_covariance", 9, where);
++  for (int index = 0; index < 9; ++index)
++    estimate.covariance(index / 3, index % 3) = array_num(covariance, static_cast<std::size_t>(index), where);
++  estimate.initialized = true;
++  estimate.xy_valid = need_bool(row, "xy_valid", where);
++  estimate.xy_structural_valid = need_bool(row, "xy_structural_valid", where);
++  estimate.spawn_prior_valid = need_bool(row, "spawn_prior_valid", where);
++  estimate.z_valid = need_bool(row, "z_valid", where);
++  estimate.height_assisted = need_bool(row, "height_assisted", where);
++  estimate.vz_derived_from_height = need_bool(row, "vz_derived_from_height", where);
++  estimate.degenerate_geometry = need_bool(row, "degenerate_geometry", where);
++  estimate.flow_valid = need_bool(row, "flow_valid", where);
++  estimate.position_confidence = need_num(row, "position_confidence", where);
++  estimate.xy_uncertainty_m = need_num(row, "xy_uncertainty_m", where);
++  estimate.localization_mode = need_str(row, "localization_mode", where);
++  estimate.source = "ESTIMATE";
++  return estimate;
++}
++
++/** @brief 同一次运行中某台邻机发出的一条 estimate 数据报。 */
++struct PeerMessage {
++  uint64_t sim_time_us{0};
++  std::string payload;
++  int vehicle{-1};
++  long row{0};
++  std::string file;
++};
++
++struct PeerLoadResult {
++  std::vector<PeerMessage> messages;
++  long files{0};
++  long rows_scanned{0};
++  long estimate_rows{0};
++  long canonical_mismatch{0};
++  long canonical_byte_equal{0};
++  long canonical_json_equal{0};
++  long canonical_value_mismatch{0};
++  std::string first_canonical_note;
++  std::string files_json{"[]"};
++};
++
++/**
++ * @brief 读取同一次运行中其他车的 estimate 数据报，按原字段经生产序列化/解析往返。
++ * @note 只接受日志中实际发出的数据报行；位置来自该次运行的估计输出，不是真值。
++ */
++PeerLoadResult load_peer_messages(const fs::path& run_dir, int self_vehicle) {
++  PeerLoadResult result;
++  std::ostringstream files;
++  files << '[';
++  bool first_file = true;
++  for (int vehicle = 0; vehicle < 32; ++vehicle) {
++    if (vehicle == self_vehicle) continue;
++    const fs::path path = run_dir / ("companion_" + std::to_string(vehicle) + ".jsonl");
++    if (!fs::exists(path)) continue;
++    std::ifstream input(path, std::ios::binary);
++    if (!input) throw std::runtime_error("cannot read peer log: " + path.string());
++    ++result.files;
++    long rows = 0;
++    long estimates = 0;
++    std::string line;
++    while (std::getline(input, line)) {
++      ++rows;
++      if (!line.empty() && line.back() == '\r') line.pop_back();
++      if (line.empty()) continue;
++      if (line.find("\"kind\":\"estimate\"") == std::string::npos) continue;
++      const json row = json::parse(line);
++      if (row.value("kind", "") != "estimate") continue;
++      ++estimates;
++      const std::string where = path.filename().string() + " row " + std::to_string(rows);
++      const companion::Estimate estimate = estimate_from_row(row, vehicle, where);
++      const std::string payload = companion::serializeEstimateDatagram(estimate);
++      const auto parsed = companion::parsePeerEstimateDatagram(payload, self_vehicle);
++      if (!parsed || parsed->vehicle_id != vehicle)
++        throw RowError(where + ": serialized datagram does not parse back to the source vehicle");
++      if (payload == line) {
++        ++result.canonical_byte_equal;
++      } else {
++        ++result.canonical_mismatch;
++        const json rebuilt = json::parse(payload);
++        if (rebuilt == row) {
++          ++result.canonical_json_equal;
++          if (result.first_canonical_note.empty())
++            result.first_canonical_note = where + ": byte difference only, same JSON object (key order or formatting)";
++        } else {
++          ++result.canonical_value_mismatch;
++          std::string detail;
++          for (auto item = row.begin(); item != row.end(); ++item) {
++            const auto other = rebuilt.find(item.key());
++            if (other == rebuilt.end()) {
++              detail += " missing:" + item.key();
++            } else if (*other != item.value()) {
++              detail += " changed:" + item.key() + "=" + item.value().dump() + "->" + other->dump();
++            }
++          }
++          for (auto item = rebuilt.begin(); item != rebuilt.end(); ++item)
++            if (!row.contains(item.key())) detail += " extra:" + item.key() + "=" + item.value().dump();
++          if (result.first_canonical_note.empty() || result.canonical_value_mismatch == 1)
++            result.first_canonical_note = where + ":" + detail;
++        }
++      }
++      result.messages.push_back(PeerMessage{parsed->sim_time_us, payload, vehicle, rows, path.filename().string()});
++    }
++    result.rows_scanned += rows;
++    result.estimate_rows += estimates;
++    if (!first_file) files << ',';
++    first_file = false;
++    files << "{\"file\":" << quoted(path.filename().string()) << ",\"rows\":" << rows
++          << ",\"estimate_rows\":" << estimates << '}';
++  }
++  files << ']';
++  result.files_json = files.str();
++  if (result.canonical_value_mismatch != 0)
++    throw std::runtime_error("peer datagram round-trip changed fields: " + result.first_canonical_note);
++  std::stable_sort(result.messages.begin(), result.messages.end(),
++                   [](const PeerMessage& left, const PeerMessage& right) {
++                     if (left.sim_time_us != right.sim_time_us) return left.sim_time_us < right.sim_time_us;
++                     return left.vehicle < right.vehicle;
++                   });
++  return result;
++}
++
++/** @brief on 臂的邻机报文投递：按报文自带仿真时间推进，经生产解析器写入缓存。 */
++struct PeerFeed {
++  std::vector<PeerMessage> messages;
++  std::size_t cursor{0};
++  uint64_t delay_us{0};
++  int drop_every{0};
++  int self_vehicle{3};
++  long considered{0};
++  long delivered{0};
++  long dropped{0};
++  long parse_ok{0};
++  long parse_fail{0};
++  Fnv1a64 checksum;
++  std::map<int, companion::PeerEstimate> cache;
++
++  void deliver_until(uint64_t now_us) {
++    while (cursor < messages.size() && messages[cursor].sim_time_us + delay_us <= now_us) {
++      const PeerMessage& message = messages[cursor++];
++      ++considered;
++      if (drop_every > 0 && (considered % static_cast<long>(drop_every)) == 0) {
++        ++dropped;
++        continue;
++      }
++      const auto parsed = companion::parsePeerEstimateDatagram(message.payload, self_vehicle);
++      if (!parsed || parsed->vehicle_id == self_vehicle || parsed->vehicle_id < 0 || parsed->vehicle_id > 31) {
++        ++parse_fail;
++        continue;
++      }
++      cache[parsed->vehicle_id] = *parsed;
++      ++parse_ok;
++      ++delivered;
++      checksum.text(message.payload);
++    }
++  }
++};
++
++/** @brief 每个发布槽的控制探针；只产出意图，不回灌估计器输入。 */
++struct ControlProbe {
++  long slots{0};
++  long avoidance_slots{0};
++  long nonzero_slots{0};
++  long fresh_peer_slots{0};
++  long stale_entries{0};
++  uint64_t max_fresh_age_us{0};
++  double nearest_m{0.0};
++  bool have_nearest{false};
++  std::ofstream* out{nullptr};
++
++  void step(long line, uint64_t now_us, const companion::Estimate& estimate,
++            const std::map<int, companion::PeerEstimate>& cache, const std::vector<companion::Pose2>& waypoints,
++            int* waypoint_index, double waypoint_radius_m) {
++    ++slots;
++    std::vector<companion::PeerEstimate> peers;
++    long fresh = 0;
++    long stale = 0;
++    double nearest = 0.0;
++    bool have = false;
++    for (const auto& entry : cache) {
++      const companion::PeerEstimate& peer = entry.second;
++      peers.push_back(peer);
++      const bool usable = peer.sim_time_us != 0 && now_us >= peer.sim_time_us && now_us - peer.sim_time_us <= 400000;
++      if (!usable) {
++        ++stale;
++        continue;
++      }
++      ++fresh;
++      max_fresh_age_us = std::max(max_fresh_age_us, now_us - peer.sim_time_us);
++      const double distance = std::hypot(peer.pose.x_m - estimate.pose.x_m, peer.pose.y_m - estimate.pose.y_m);
++      if (!have || distance < nearest) {
++        nearest = distance;
++        have = true;
++      }
++    }
++    if (fresh) ++fresh_peer_slots;
++    stale_entries += stale;
++    if (have) {
++      nearest_m = have_nearest ? std::min(nearest_m, nearest) : nearest;
++      have_nearest = true;
++    }
++    const companion::ControlIntention intention = companion::makeControlIntention(
++        now_us, estimate, companion::ArmorObservation{}, companion::CameraConfig{}, peers, waypoints, waypoint_index,
++        waypoint_radius_m, false);
++    if (intention.avoidance_active) ++avoidance_slots;
++    if (intention.velocity_flu_mps.norm() > 0.0) ++nonzero_slots;
++    if (!out) return;
++    Obj record;
++    record.put_str("rec", "control");
++    record.put_int("line", line);
++    record.put_uint("t_us", now_us);
++    record.put_uint("state_time_us", estimate.sim_time_us);
++    record.put_int("cache", static_cast<long long>(cache.size()));
++    record.put_int("fresh", fresh);
++    record.put_int("stale", stale);
++    if (have)
++      record.put_num("nearest_m", nearest);
++    else
++      record.put("nearest_m", "null");
++    record.put("intention", dump_control(intention));
++    *out << record.str() << '\n';
++  }
++};
++
++/** @brief 逐次估计器调用的 17 位状态与融合报告；两臂同一行号一一对应。 */
++void write_state(std::ofstream& out, long line, long long seq, const std::string& kind, const std::string& phase,
++                 const companion::Estimate& estimate, const companion::FusionReport* report) {
++  Obj record;
++  record.put_str("rec", "state");
++  record.put_int("line", line);
++  record.put_int("seq", seq);
++  record.put_str("kind", kind);
++  record.put_str("phase", phase);
++  record.put("state", state_dump(estimate));
++  record.put("report", report ? dump_report(*report) : "null");
++  out << record.str() << '\n';
++}
++
+ struct Arguments {
+   fs::path run_dir;
+   int vehicle{3};
+   fs::path out_dir;
++  std::string arm{"off"};
++  uint64_t peer_delay_us{0};
++  int peer_drop_every{0};
++  bool positive_control{false};
+ };
+ 
+ Arguments parse_arguments(int argc, char** argv) {
+@@ -831,19 +1161,151 @@ Arguments parse_arguments(int argc, char** argv) {
+       arguments.vehicle = std::stoi(next("--vehicle"));
+     else if (flag == "--out")
+       arguments.out_dir = next("--out");
++    else if (flag == "--arm")
++      arguments.arm = next("--arm");
++    else if (flag == "--peer-delay-us")
++      arguments.peer_delay_us = std::stoull(next("--peer-delay-us"));
++    else if (flag == "--peer-drop-every")
++      arguments.peer_drop_every = std::stoi(next("--peer-drop-every"));
++    else if (flag == "--positive-control")
++      arguments.positive_control = true;
+     else
+       throw std::runtime_error("unknown option " + flag);
+   }
+   if (arguments.run_dir.empty() || arguments.out_dir.empty()) throw std::runtime_error("--run and --out are required");
++  if (arguments.arm != "on" && arguments.arm != "off") throw std::runtime_error("--arm must be on or off");
++  if (arguments.arm == "off" && (arguments.peer_delay_us != 0 || arguments.peer_drop_every != 0))
++    throw std::runtime_error("--peer-delay-us/--peer-drop-every require --arm on");
+   return arguments;
+ }
+ 
++/**
++ * @brief 生产避碰判据的正控制：夹具由本车已发布估计构造，不使用真值。
++ * @note 只证明 1.25 m / 400 ms 判据在该夹具上可触发与不触发，不代表真实链路或实机避碰效果。
++ */
++int run_positive_control(const Arguments& arguments) {
++  fs::create_directories(arguments.out_dir);
++  const fs::path log_path = arguments.run_dir / ("companion_" + std::to_string(arguments.vehicle) + ".jsonl");
++  std::ifstream input(log_path, std::ios::binary);
++  if (!input) throw std::runtime_error("cannot read companion log: " + log_path.string());
++  companion::Estimate local;
++  long source_row = 0;
++  bool found = false;
++  std::string line;
++  while (std::getline(input, line)) {
++    ++source_row;
++    if (!line.empty() && line.back() == '\r') line.pop_back();
++    if (line.empty() || line.find("\"kind\":\"estimate\"") == std::string::npos) continue;
++    const json row = json::parse(line);
++    if (row.value("kind", "") != "estimate") continue;
++    if (need_u64(row, "sim_time_us", "positive control") < 1000000) continue;
++    local = estimate_from_row(row, arguments.vehicle, "positive control row " + std::to_string(source_row));
++    found = true;
++    break;
++  }
++  if (!found) throw std::runtime_error("no estimate row at or after 1 s for positive control");
++  const uint64_t now_us = local.sim_time_us;
++  const std::vector<companion::Pose2> no_waypoints;
++  const std::vector<companion::PeerEstimate> no_peers;
++  const companion::ControlIntention baseline = companion::makeControlIntention(
++      now_us, local, companion::ArmorObservation{}, companion::CameraConfig{}, no_peers, no_waypoints, nullptr,
++      0.45, false);
++  struct Case {
++    const char* label;
++    double dx_m;
++    double dy_m;
++    uint64_t age_us;
++    bool expect_avoidance;
++  };
++  const Case cases[] = {
++      {"near_1_24m_age_399ms", 1.24, 0.0, 399000, true},
++      {"far_1_26m_age_399ms", 1.26, 0.0, 399000, false},
++      {"stale_0_5m_age_401ms", 0.5, 0.0, 401000, false},
++      {"boundary_0_5m_age_400ms", 0.5, 0.0, 400000, true},
++  };
++  std::ostringstream case_json;
++  case_json << '[';
++  bool all_pass = true;
++  bool first_case = true;
++  for (const Case& test : cases) {
++    companion::Estimate peer = local;
++    peer.vehicle_id = arguments.vehicle == 1 ? 2 : 1;
++    peer.sim_time_us = now_us - test.age_us;
++    peer.pose.x_m += test.dx_m;
++    peer.pose.y_m += test.dy_m;
++    const std::string payload = companion::serializeEstimateDatagram(peer);
++    const auto parsed = companion::parsePeerEstimateDatagram(payload, arguments.vehicle);
++    if (!parsed) throw std::runtime_error(std::string("positive control payload rejected: ") + test.label);
++    const std::vector<companion::PeerEstimate> peers{*parsed};
++    const companion::ControlIntention intention =
++        companion::makeControlIntention(now_us, local, companion::ArmorObservation{}, companion::CameraConfig{},
++                                        peers, no_waypoints, nullptr, 0.45, false);
++    const double velocity_delta = (intention.velocity_flu_mps - baseline.velocity_flu_mps).norm();
++    const bool velocity_changed = velocity_delta > 0.0;
++    const bool pass = intention.avoidance_active == test.expect_avoidance &&
++                      (test.expect_avoidance ? velocity_changed : !velocity_changed);
++    all_pass = all_pass && pass;
++    if (!first_case) case_json << ',';
++    first_case = false;
++    Obj entry;
++    entry.put_str("label", test.label);
++    entry.put_num("offset_m", std::hypot(test.dx_m, test.dy_m));
++    entry.put_uint("age_us", test.age_us);
++    entry.put_bool("expect_avoidance", test.expect_avoidance);
++    entry.put_bool("avoidance_active", intention.avoidance_active);
++    entry.put_num("velocity_delta_mps", velocity_delta);
++    entry.put_bool("pass", pass);
++    case_json << entry.str();
++  }
++  case_json << ']';
++  Obj summary;
++  summary.put_str("schema", "comm-pairing-positive-control/v1");
++  summary.put_str("fixture", "estimate-derived local pose with synthetic peer offsets; truth not used");
++  summary.put_str("run_dir", arguments.run_dir.string());
++  summary.put_int("vehicle", arguments.vehicle);
++  summary.put_int("source_row", source_row);
++  summary.put_uint("fixture_time_us", now_us);
++  summary.put_num("fixture_x_m", local.pose.x_m);
++  summary.put_num("fixture_y_m", local.pose.y_m);
++  summary.put("baseline", dump_control(baseline));
++  summary.put("cases", case_json.str());
++  summary.put_bool("pass", all_pass);
++  std::ofstream output(arguments.out_dir / "positive-control.json", std::ios::binary);
++  if (!output) throw std::runtime_error("cannot write positive-control.json");
++  output << summary.str() << '\n';
++  std::cout << "positive control pass " << (all_pass ? "true" : "false") << '\n';
++  return all_pass ? 0 : 4;
++}
++
+ int run(const Arguments& arguments) {
++  if (arguments.positive_control) return run_positive_control(arguments);
+   const fs::path log_path = arguments.run_dir / ("companion_" + std::to_string(arguments.vehicle) + ".jsonl");
+   const fs::path map_path = arguments.run_dir / "map.json";
+   const fs::path config_path = arguments.run_dir / "companion_config.json";
+   fs::create_directories(arguments.out_dir);
+ 
++  PeerLoadResult peer_load;
++  PeerFeed peers;
++  long peer_loaded = 0;
++  if (arguments.arm == "on") {
++    peer_load = load_peer_messages(arguments.run_dir, arguments.vehicle);
++    peer_loaded = static_cast<long>(peer_load.messages.size());
++    peers.messages = std::move(peer_load.messages);
++    peers.delay_us = arguments.peer_delay_us;
++    peers.drop_every = arguments.peer_drop_every;
++    peers.self_vehicle = arguments.vehicle;
++    std::cout << "peer messages " << peer_loaded << " files " << peer_load.files << " rows " << peer_load.rows_scanned
++              << " canonical_mismatch " << peer_load.canonical_mismatch << '\n'
++              << std::flush;
++  }
++  std::ofstream state_trace(arguments.out_dir / "state-trace.jsonl", std::ios::binary | std::ios::trunc);
++  if (!state_trace) throw std::runtime_error("cannot write state-trace.jsonl");
++  ControlProbe probe;
++  probe.out = &state_trace;
++  int waypoint_index = 0;
++  Fnv1a64 local_inputs;
++  long state_records = 0;
++
+   std::cout << "loading log " << log_path << '\n' << std::flush;
+   std::vector<std::string> lines;
+   {
+@@ -998,6 +1460,28 @@ int run(const Arguments& arguments) {
+         first_gyro_us = mapped_us;
+       }
+       const companion::ImuSample sample = build_imu(row, pressure->second, where);
++      local_inputs.u64(sample.sim_time_us);
++      local_inputs.u64(sample.attitude_valid ? 1 : 0);
++      local_inputs.dbl(sample.roll_flu_rad);
++      local_inputs.dbl(sample.pitch_flu_rad);
++      local_inputs.dbl(sample.yaw_enu_rad);
++      local_inputs.u64(sample.acceleration_valid ? 1 : 0);
++      local_inputs.dbl(sample.acceleration_enu_mps2.x());
++      local_inputs.dbl(sample.acceleration_enu_mps2.y());
++      local_inputs.dbl(sample.acceleration_enu_mps2.z());
++      if (sample.acceleration_yaw_dependence.has_value()) {
++        local_inputs.u64(1);
++        local_inputs.dbl(sample.acceleration_yaw_dependence->reference_yaw_rad);
++        local_inputs.dbl(sample.acceleration_yaw_dependence->rotating_enu_mps2.x());
++        local_inputs.dbl(sample.acceleration_yaw_dependence->rotating_enu_mps2.y());
++        local_inputs.dbl(sample.acceleration_yaw_dependence->rotating_enu_mps2.z());
++      } else {
++        local_inputs.u64(0);
++      }
++      local_inputs.u64(sample.impulse_time_us);
++      local_inputs.dbl(sample.impulse_uncertainty_mps);
++      local_inputs.u64(sample.pressure_valid ? 1 : 0);
++      local_inputs.dbl(sample.absolute_pressure_hpa);
+       const double yaw_before = estimator.estimate().pose.yaw_rad;
+       Ctx before_ctx{line_number, sequence, kind, "predict"};
+       session.begin(before_ctx);
+@@ -1024,6 +1508,8 @@ int run(const Arguments& arguments) {
+         tick.put_num("z_m", estimator.estimate().pose.z_m);
+         reset_ticks.push_back(tick.str());
+       }
++      write_state(state_trace, line_number, sequence, kind, "after_baro", estimator.estimate(), &baro);
++      ++state_records;
+       continue;
+     }
+ 
+@@ -1056,6 +1542,11 @@ int run(const Arguments& arguments) {
+         sample.vy_body_mps = need_num(row, "vy_body_mps", where);
+         sample.quality = need_num(row, "quality", where);
+         sample.variance_m2s2 = need_num(row, "variance_m2s2", where);
++        local_inputs.u64(sample.sim_time_us);
++        local_inputs.dbl(sample.vx_body_mps);
++        local_inputs.dbl(sample.vy_body_mps);
++        local_inputs.dbl(sample.quality);
++        local_inputs.dbl(sample.variance_m2s2);
+         report = estimator.fuseOpticalFlow(sample);
+         Ctx ctx{line_number, sequence, kind, "after"};
+         session.begin(ctx);
+@@ -1063,12 +1554,17 @@ int run(const Arguments& arguments) {
+         compare_state(session, current, after, where);
+         compare_report(session, report, row, where, ReportKind::Flow);
+         session.end(report.reason, need_str(row, "reason", where), &current, &after, "recorded");
++        write_state(state_trace, line_number, sequence, kind, "after", current, &report);
++        ++state_records;
+       } else if (kind == "height_input") {
+         ++height_calls;
+         companion::HeightAssistSample sample;
+         sample.sim_time_us = need_u64(row, "sim_time_us", where);
+         sample.z_world_m = need_num(row, "z_world_m", where);
+         sample.source = need_str(row, "measurement_source", where);
++        local_inputs.u64(sample.sim_time_us);
++        local_inputs.dbl(sample.z_world_m);
++        local_inputs.text(sample.source);
+         session.begin(Ctx{line_number, sequence, kind, "input"});
+         session.add_str("height.source", sample.source, "SIM_HEIGHT_ASSIST");
+         session.end("", "", nullptr, nullptr, "recorded");
+@@ -1079,6 +1575,8 @@ int run(const Arguments& arguments) {
+         compare_state(session, current, after, where);
+         compare_report(session, report, row, where, ReportKind::Height);
+         session.end(report.reason, need_str(row, "reason", where), &current, &after, "recorded");
++        write_state(state_trace, line_number, sequence, kind, "after", current, &report);
++        ++state_records;
+       } else {
+         const bool fusion_called = need_bool(row, "fusion_called", where);
+         if (!fusion_called) {
+@@ -1087,6 +1585,8 @@ int run(const Arguments& arguments) {
+           session.begin(ctx);
+           session.add_str("tof.reason", "sensor_disturbance_window", need_str(row, "reason", where));
+           session.end("", need_str(row, "reason", where), nullptr, nullptr, "recorded");
++          write_state(state_trace, line_number, sequence, kind, "suppressed", estimator.estimate(), nullptr);
++          ++state_records;
+           continue;
+         }
+         ++tof_calls;
+@@ -1100,6 +1600,13 @@ int run(const Arguments& arguments) {
+           frame.valid[cell] = array_flag(valid, static_cast<std::size_t>(cell), where) ? 1 : 0;
+         }
+         const bool bounded_recovery = need_bool(row, "bounded_recovery_requested", where);
++        local_inputs.u64(frame.sim_time_us);
++        local_inputs.i64(frame.sensor_index);
++        for (int cell = 0; cell < companion::kTofCellCount; ++cell) {
++          local_inputs.dbl(frame.distance_m[cell]);
++          local_inputs.u64(frame.valid[cell]);
++        }
++        local_inputs.u64(bounded_recovery ? 1 : 0);
+         report = estimator.fuseTof(frame, bounded_recovery);
+         Ctx ctx{line_number, sequence, kind, "after"};
+         session.begin(ctx);
+@@ -1107,6 +1614,8 @@ int run(const Arguments& arguments) {
+         compare_state(session, current, after, where);
+         compare_report(session, report, row, where, ReportKind::Tof);
+         session.end(report.reason, need_str(row, "reason", where), &current, &after, "recorded");
++        write_state(state_trace, line_number, sequence, kind, "after", current, &report);
++        ++state_records;
+       }
+       continue;
+     }
+@@ -1120,6 +1629,11 @@ int run(const Arguments& arguments) {
+     const companion::Estimate current = estimator.estimate();
+     compare_state(session, current, row, where);
+     session.end("", "", &current, &row, "estimate_row");
++    write_state(state_trace, line_number, -1, kind, "publish", current, nullptr);
++    ++state_records;
++    if (arguments.arm == "on") peers.deliver_until(current.sim_time_us);
++    probe.step(line_number, current.sim_time_us, current, peers.cache, config.safe_waypoints, &waypoint_index,
++               config.waypoint_radius_m);
+   }
+ 
+   std::cout << "replay rows " << processed_rows << " gyro " << gyro_calls << " flow " << flow_calls << " height "
+@@ -1257,6 +1771,57 @@ int run(const Arguments& arguments) {
+ 
+   summary.put_bool("detail_truncated", session.detail_truncated());
+   summary.put_int("detail_records", session.detail_written());
++  summary.put_str("layer", "A_peer_communication_on_off_localizer_invariance");
++  summary.put_str("arm", arguments.arm);
++  summary.put_str("peer_delivery", (arguments.peer_delay_us == 0 && arguments.peer_drop_every == 0)
++                                       ? "ideal_replay_zero_latency_no_loss"
++                                       : "synthetic_link_delay_drop");
++  summary.put_uint("peer_delay_us", arguments.peer_delay_us);
++  summary.put_int("peer_drop_every", arguments.peer_drop_every);
++  summary.put_int("peer_messages_loaded", peer_loaded);
++  summary.put_int("peer_files", peer_load.files);
++  summary.put_int("peer_rows_scanned", peer_load.rows_scanned);
++  summary.put_int("peer_canonical_mismatch", peer_load.canonical_mismatch);
++  summary.put_int("peer_canonical_byte_equal", peer_load.canonical_byte_equal);
++  summary.put_int("peer_canonical_json_equal", peer_load.canonical_json_equal);
++  summary.put_int("peer_canonical_value_mismatch", peer_load.canonical_value_mismatch);
++  summary.put_str("peer_canonical_note", peer_load.first_canonical_note);
++  summary.put_str("peer_source_files", peer_load.files_json);
++  summary.put_int("peer_considered", peers.considered);
++  summary.put_int("peer_delivered", peers.delivered);
++  summary.put_int("peer_dropped", peers.dropped);
++  summary.put_int("peer_parse_ok", peers.parse_ok);
++  summary.put_int("peer_parse_fail", peers.parse_fail);
++  summary.put_int("peer_cache_final", static_cast<long long>(peers.cache.size()));
++  summary.put_str("peer_checksum_fnv1a64", peers.checksum.hex());
++  summary.put_str("local_input_checksum_fnv1a64", local_inputs.hex());
++  summary.put_int("state_trace_records", state_records);
++  summary.put_int("control_slots", probe.slots);
++  summary.put_int("control_fresh_peer_slots", probe.fresh_peer_slots);
++  summary.put_int("control_stale_entries", probe.stale_entries);
++  summary.put_int("control_avoidance_slots", probe.avoidance_slots);
++  summary.put_int("control_nonzero_velocity_slots", probe.nonzero_slots);
++  summary.put_uint("control_max_fresh_peer_age_us", probe.max_fresh_age_us);
++  if (probe.have_nearest)
++    summary.put_num("control_nearest_peer_m", probe.nearest_m);
++  else
++    summary.put("control_nearest_peer_m", "null");
++
++  if (arguments.arm == "on") {
++    std::ofstream peer_source(arguments.out_dir / "peer_source.json", std::ios::binary);
++    if (!peer_source) throw std::runtime_error("cannot write peer_source.json");
++    Obj source;
++    source.put_str("run_dir", arguments.run_dir.string());
++    source.put_int("self_vehicle", arguments.vehicle);
++    source.put_int("messages", peer_loaded);
++    source.put_int("canonical_mismatch", peer_load.canonical_mismatch);
++    source.put_int("canonical_byte_equal", peer_load.canonical_byte_equal);
++    source.put_int("canonical_json_equal", peer_load.canonical_json_equal);
++    source.put_int("canonical_value_mismatch", peer_load.canonical_value_mismatch);
++    source.put_str("canonical_note", peer_load.first_canonical_note);
++    source.put("files", peer_load.files_json);
++    peer_source << source.str() << '\n';
++  }
+ 
+   {
+     std::ofstream summary_file(arguments.out_dir / "summary.json", std::ios::binary);

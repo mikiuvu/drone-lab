@@ -1,0 +1,57 @@
+{
+  "schema": "comm-metrics-run-receipt/v1",
+  "head": "bc5982dfe667fe61811dc53e29337d12e8c54d37",
+  "python": "Python 3.12.10",
+  "off": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off",
+  "on": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on",
+  "truth": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\truth_evaluation_only.jsonl",
+  "vehicle": 3,
+  "drop_uncovered": false,
+  "output": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary",
+  "started_utc": "2026-10-26T14:44:03.1760440Z",
+  "steps": [
+    {
+      "step": "git-rev-parse",
+      "argv": [
+        "git",
+        "-C",
+        "D:\\Robomaster code\\drone",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "python-version",
+      "argv": [
+        "python",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "score",
+      "argv": [
+        "python",
+        "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\score_comm_pair.py",
+        "score",
+        "--truth",
+        "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\truth_evaluation_only.jsonl",
+        "--vehicle",
+        "3",
+        "--off",
+        "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off",
+        "--on",
+        "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on",
+        "--out",
+        "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\comm-metrics-review\\out\\primary",
+        "--window-start-s",
+        "0.021",
+        "--window-end-s",
+        "61.053"
+      ],
+      "exit": 0
+    }
+  ],
+  "score_exit": 0
+}

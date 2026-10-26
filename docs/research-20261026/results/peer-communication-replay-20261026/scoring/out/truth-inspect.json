@@ -1,0 +1,43 @@
+{
+  "schema": "comm-metrics-inspect/v1",
+  "vehicle": 3,
+  "truth": {
+    "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\truth_evaluation_only.jsonl",
+    "bytes": 2281723,
+    "sha256": "a92e67cae5d81aa196ebb86f973be7d334fcdb8add72d6c7082ac7fe35a28c87"
+  },
+  "truth_profile": {
+    "vehicle_rows": 2803,
+    "duplicate_stamps_dropped": 0,
+    "span_us": [
+      21000,
+      90681000
+    ],
+    "span_s": [
+      0.021,
+      90.681
+    ],
+    "spacing_us": {
+      "min": 20000,
+      "median": 32000,
+      "max": 36000,
+      "distinct": 17
+    },
+    "interpolation": "linear in sim_time_us for x/y/z; shortest-arc for yaw; bracket gap asserted <= 0.1s; stamps outside the truth span are rejected instead of extrapolated"
+  },
+  "truth_profile_skips": {
+    "other_kind_rows_skipped": 0,
+    "other_vehicle_rows_skipped": 8409
+  },
+  "max_truth_bracket_gap_s": 0.1,
+  "companion": {
+    "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\companion_3.jsonl",
+    "bytes": 78420005,
+    "sha256": "13840b346df03ac19502a4249f6fb7806012c39992584a8adf7d62bb22965ccb",
+    "estimate_rows": 6443,
+    "first_estimate_us": 0,
+    "last_estimate_us": 90681000,
+    "estimate_rows_inside_truth_span": 6060,
+    "estimate_rows_outside_truth_span": 383
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "comm-metrics-selftest/v1",
+  "pass": true,
+  "cases": {
+    "analytic": {
+      "analytic_identical_arms": {
+        "off": {
+          "xy_rmse_m": 0.022360679774997904,
+          "yaw_mean_rad": 0.003000000000000105,
+          "z_mean_m": 0.004999999999999911,
+          "samples": 100
+        },
+        "on": {
+          "xy_rmse_m": 0.022360679774997904,
+          "yaw_mean_rad": 0.003000000000000105,
+          "z_mean_m": 0.004999999999999911,
+          "samples": 100
+        },
+        "paired_samples": 100,
+        "interpolated_hit_rate": 0.0
+      },
+      "analytic_negative_control": {
+        "samples_with_pose_difference": 1,
+        "deltas_on_minus_off": {
+          "xy_rmse_m": 0.0001781755641713928,
+          "xy_p95_m": 0.0,
+          "xy_max_m": 0.013694832979641847,
+          "yaw_rmse_rad": 0.00025576411921992767,
+          "yaw_max_abs_deg": 0.5729577951307856,
+          "z_rmse_m": 0.0
+        }
+      },
+      "analytic_exact_hits": {
+        "paired_samples": 101,
+        "truth_exact_hit_rate": 1.0,
+        "xy_rmse_m": 0.02236067977499791,
+        "yaw_mean_rad": 0.0029999999999999905
+      },
+      "analytic_window_filter": {
+        "window_s": [
+          0.505,
+          1.485
+        ],
+        "publish_rows_per_arm": 100,
+        "excluded_by_window": 50,
+        "scored_samples": 50,
+        "excluded_uncovered": 0,
+        "gates": {
+          "arm_stamps_identical": true,
+          "truth_coverage_complete": true,
+          "frozen_local_inputs_identically_consumed": true
+        }
+      },
+      "input_consistency_gate": {
+        "checksum-mismatch": {
+          "exit": 6,
+          "gate": false,
+          "reason": "off/on local_input_checksum_fnv1a64 differ (off=0123456789abcdef, on=ffffffffffffffff)",
+          "scored_samples": 100
+        },
+        "summary-missing": {
+          "exit": 6,
+          "gate": null,
+          "reason": "missing arm summary C:\\Users\\liu\\AppData\\Local\\Temp\\tmpnr52r122\\on-summary-missing\\summary.json",
+          "scored_samples": 100
+        },
+        "checksum-badtype": {
+          "exit": 6,
+          "gate": null,
+          "reason": "C:\\Users\\liu\\AppData\\Local\\Temp\\tmpnr52r122\\on-checksum-badtype\\summary.json: local_input_checksum_fnv1a64 missing or not a non-empty string",
+          "scored_samples": 100
+        }
+      }
+    },
+    "recorded": {
+      "publish_rows": 6443,
+      "paired_stamps": 5181,
+      "paired_samples": 6443,
+      "scored_samples": 6060,
+      "repeated_publish_rows": 1262,
+      "stamps_with_repeats": 854,
+      "max_publish_rows_per_stamp": 317,
+      "excluded_uncovered_stamps": 3,
+      "excluded_uncovered_samples": 383,
+      "excluded_reasons": {
+        "before_truth_span": 3
+      },
+      "truth_exact_hit_rate": 0.008878594865856012,
+      "truth_bracket_gap_max_s": 0.036,
+      "window_s": [
+        0.0,
+        90.681
+      ],
+      "gates": {
+        "arm_stamps_identical": true,
+        "truth_coverage_complete": false,
+        "frozen_local_inputs_identically_consumed": true
+      },
+      "xy_rmse_m": 0.35536791824212016,
+      "xy_p95_m": 1.0077162227696874,
+      "xy_max_m": 1.0856431830032205,
+      "yaw_rmse_rad": 0.07296351959071266,
+      "z_rmse_m": 0.000620307937758984,
+      "xy_valid_rate": 0.9998349834983499
+    }
+  }
+}

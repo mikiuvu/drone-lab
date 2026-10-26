@@ -1,0 +1,70 @@
+{
+  "schema": "comm-pairing-compare/v1",
+  "off_dir": "out\\off",
+  "on_dir": "out\\on",
+  "state_records_compared": 19278,
+  "state_mismatches": 0,
+  "state_mismatch_examples": [],
+  "local_input_checksum_off": "859314fed1700b0c",
+  "local_input_checksum_on": "859314fed1700b0c",
+  "local_input_checksum_equal": true,
+  "peer_checksum_on": "2cfe334ed19c75d8",
+  "peer_delivered_on": 13509,
+  "peer_parse_ok_on": 13509,
+  "peer_parse_fail_on": 0,
+  "peer_cache_final_on": 3,
+  "peer_canonical_byte_equal_on": 19329,
+  "peer_canonical_json_equal_on": 0,
+  "peer_canonical_value_mismatch_on": 0,
+  "on_requirements": {
+    "peer_messages_loaded_positive": true,
+    "peer_delivered_positive": true,
+    "parse_ok_equals_delivered": true,
+    "parse_fail_zero": true,
+    "cache_final_positive": true,
+    "fresh_peer_slots_positive": true,
+    "canonical_value_mismatch_zero": true
+  },
+  "off_requirements": {
+    "peer_delivered_zero": true,
+    "cache_final_zero": true,
+    "fresh_peer_slots_zero": true,
+    "avoidance_zero": true
+  },
+  "control_slots": 4504,
+  "control_avoidance_off": 0,
+  "control_avoidance_on": 3125,
+  "control_intent_diff_expected": 3125,
+  "control_intent_diff_unexpected": 0,
+  "control_intent_diff_unexpected_examples": [],
+  "counter_diffs": {},
+  "a_replay_gate": {
+    "off": {
+      "comparison_records": 37106,
+      "records_ideal": 37106,
+      "records_compared_equals_ideal_positive": true,
+      "exact_field_mismatches_empty_object": true,
+      "exact_field_mismatch_keys": [],
+      "records_over_1e-6_zero": true,
+      "fields_over_1e-9_zero": true,
+      "pass": true
+    },
+    "on": {
+      "comparison_records": 37106,
+      "records_ideal": 37106,
+      "records_compared_equals_ideal_positive": true,
+      "exact_field_mismatches_empty_object": true,
+      "exact_field_mismatch_keys": [],
+      "records_over_1e-6_zero": true,
+      "fields_over_1e-9_zero": true,
+      "pass": true
+    }
+  },
+  "a_replay_comparison_equal_both_arms": true,
+  "schema_errors": [],
+  "state_trace_sha256": {
+    "off": "b84d82c36ddd1abc720518084b6435fda4d220ae9bcd037e3574b831e39b573b",
+    "on": "76bb9e0592388a18edf532872f0f99e801a8b21f3a44c6bb16a49e72afba62fc"
+  },
+  "pass": true
+}

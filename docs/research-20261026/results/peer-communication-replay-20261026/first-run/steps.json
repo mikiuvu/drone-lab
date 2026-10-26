@@ -1,0 +1,259 @@
+[
+  {
+    "step": "compile-probe",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/pgrep",
+      "-c",
+      "-f",
+      "cc1plus|/usr/bin/c\\+\\+|/usr/bin/g\\+\\+"
+    ],
+    "exit": 1
+  },
+  {
+    "step": "compiler-version",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "--version"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compile-estimator",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-c",
+      "/mnt/d/Robomaster code/drone/simulation/companion/src/estimator.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/estimator.o"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compile-terrain",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-c",
+      "/mnt/d/Robomaster code/drone/simulation/companion/src/terrain.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/terrain.o"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compile-protocol",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-c",
+      "/mnt/d/Robomaster code/drone/simulation/companion/src/protocol.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/protocol.o"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compile-vision",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-c",
+      "/mnt/d/Robomaster code/drone/simulation/companion/src/vision.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/vision.o"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compile-comm_pairing",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-c",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/src/comm_pairing.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing.o"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "link",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-isystem",
+      "/usr/include/eigen3",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/estimator.o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/terrain.o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/protocol.o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/vision.o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing.o",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "positive-control",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing",
+      "--run",
+      "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953",
+      "--vehicle",
+      "3",
+      "--positive-control",
+      "--out",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/out/positive-control"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "positive-control-verify",
+    "argv": [],
+    "exit": 0
+  },
+  {
+    "step": "run-off",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing",
+      "--run",
+      "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953",
+      "--vehicle",
+      "3",
+      "--arm",
+      "off",
+      "--out",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/out/off"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "run-on",
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/cache-j2/comm_pairing",
+      "--run",
+      "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953",
+      "--vehicle",
+      "3",
+      "--arm",
+      "on",
+      "--out",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/out/on"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "compare-arms",
+    "argv": [
+      "python",
+      "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\tools\\compare_arms.py",
+      "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off",
+      "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on",
+      "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\compare.json"
+    ],
+    "exit": 5
+  }
+]

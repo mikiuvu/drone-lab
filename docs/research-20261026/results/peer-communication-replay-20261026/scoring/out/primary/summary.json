@@ -1,0 +1,342 @@
+{
+  "schema": "comm-metrics-score/v1",
+  "vehicle": 3,
+  "scope": {
+    "comparison": "peer message delivery off/on inside one frozen local-input estimator replay of a single recorded run; both arms replay the same sensor stream",
+    "truth_usage": "offline scoring only; truth is never an input to replay, estimator, or control",
+    "supports": [
+      "accuracy of the published estimate in each arm over the identical sample set",
+      "whether enabling peer parse/consumption changed the published estimate"
+    ],
+    "does_not_support": [
+      "closed-loop mission benefit of peer communication",
+      "effects of PX4 closed loop, sensor timing, or image delay",
+      "any claim about flight behaviour or landing accuracy"
+    ]
+  },
+  "inputs": {
+    "truth": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\truth_evaluation_only.jsonl",
+      "bytes": 2281723,
+      "sha256": "a92e67cae5d81aa196ebb86f973be7d334fcdb8add72d6c7082ac7fe35a28c87"
+    },
+    "off_trace": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off\\state-trace.jsonl",
+      "bytes": 33274002,
+      "sha256": "b84d82c36ddd1abc720518084b6435fda4d220ae9bcd037e3574b831e39b573b"
+    },
+    "on_trace": {
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on\\state-trace.jsonl",
+      "bytes": 33414843,
+      "sha256": "76bb9e0592388a18edf532872f0f99e801a8b21f3a44c6bb16a49e72afba62fc"
+    },
+    "off_summary": {
+      "present": true,
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\off\\summary.json",
+      "bytes": 6520,
+      "sha256": "fd8b416ee2fad2aa323aea8ee04e8e3b946bc11c7aa1dbf320f0af9f67b9cea9",
+      "fields": {
+        "layer": "A_peer_communication_on_off_localizer_invariance",
+        "arm": "off",
+        "vehicle": 3,
+        "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953",
+        "peer_delivery": "ideal_replay_zero_latency_no_loss",
+        "local_input_checksum_fnv1a64": "859314fed1700b0c",
+        "peer_checksum_fnv1a64": "cbf29ce484222325",
+        "peer_messages_loaded": 0,
+        "peer_delivered": 0,
+        "peer_parse_ok": 0,
+        "peer_parse_fail": 0,
+        "peer_cache_final": 0,
+        "state_trace_records": 19278,
+        "comparison_records": 37106,
+        "records_ideal": 37106,
+        "records_over_1e-6": 0,
+        "fields_over_1e-9": 0,
+        "exact_field_mismatches": {},
+        "estimate_rows": 4504,
+        "first_gyro_us": 1881000,
+        "final_state_time_us": 61073000,
+        "stop_reason": "accepted_static_armor",
+        "stop_line": 48218,
+        "control_slots": 4504,
+        "control_fresh_peer_slots": 0,
+        "control_avoidance_slots": 0
+      }
+    },
+    "on_summary": {
+      "present": true,
+      "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\research-scope-audit\\comm-pairing\\out\\on\\summary.json",
+      "bytes": 6784,
+      "sha256": "0819d5cd0b300565247bdb4b920e346de18300e0c375dc1bb02af0f22253f414",
+      "fields": {
+        "layer": "A_peer_communication_on_off_localizer_invariance",
+        "arm": "on",
+        "vehicle": 3,
+        "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953",
+        "peer_delivery": "ideal_replay_zero_latency_no_loss",
+        "local_input_checksum_fnv1a64": "859314fed1700b0c",
+        "peer_checksum_fnv1a64": "2cfe334ed19c75d8",
+        "peer_messages_loaded": 19329,
+        "peer_delivered": 13509,
+        "peer_parse_ok": 13509,
+        "peer_parse_fail": 0,
+        "peer_cache_final": 3,
+        "state_trace_records": 19278,
+        "comparison_records": 37106,
+        "records_ideal": 37106,
+        "records_over_1e-6": 0,
+        "fields_over_1e-9": 0,
+        "exact_field_mismatches": {},
+        "estimate_rows": 4504,
+        "first_gyro_us": 1881000,
+        "final_state_time_us": 61073000,
+        "stop_reason": "accepted_static_armor",
+        "stop_line": 48218,
+        "control_slots": 4504,
+        "control_fresh_peer_slots": 4439,
+        "control_avoidance_slots": 3125
+      }
+    }
+  },
+  "truth_profile": {
+    "vehicle_rows": 2803,
+    "duplicate_stamps_dropped": 0,
+    "span_us": [
+      21000,
+      90681000
+    ],
+    "span_s": [
+      0.021,
+      90.681
+    ],
+    "spacing_us": {
+      "min": 20000,
+      "median": 32000,
+      "max": 36000,
+      "distinct": 17
+    },
+    "interpolation": "linear in sim_time_us for x/y/z; shortest-arc for yaw; bracket gap asserted <= 0.1s; stamps outside the truth span are rejected instead of extrapolated"
+  },
+  "truth_profile_skips": {
+    "other_kind_rows_skipped": 0,
+    "other_vehicle_rows_skipped": 8409
+  },
+  "truth_span_us": [
+    21000,
+    90681000
+  ],
+  "time_alignment": {
+    "method": "identical publish sim_time_us values present in both arms; truth interpolated onto each stamp without extrapolation",
+    "window_us": [
+      21000,
+      61053000
+    ],
+    "window_s": [
+      0.021,
+      61.053
+    ],
+    "window_filter_provided": true,
+    "window_excluded_stamps": 3,
+    "window_excluded_samples": 383,
+    "window_excluded_examples": [
+      0,
+      1000,
+      2000
+    ],
+    "shared_stamps_before_window_filter": 3476,
+    "shared_samples_before_window_filter": 4504,
+    "paired_stamps": 3473,
+    "paired_samples": 4121,
+    "scored_samples": 4121,
+    "off_state_rows": 19278,
+    "on_state_rows": 19278,
+    "off_control_rows": 4504,
+    "on_control_rows": 4504,
+    "off_publish_rows": 4504,
+    "on_publish_rows": 4504,
+    "paired_fraction_of_off_publish": 0.9149644760213144,
+    "paired_fraction_of_on_publish": 0.9149644760213144,
+    "off_only_stamps": 0,
+    "on_only_stamps": 0,
+    "off_only_examples": [],
+    "on_only_examples": [],
+    "row_count_mismatched_stamps": 0,
+    "row_count_mismatch_examples": [],
+    "excluded_uncovered_stamps": 0,
+    "excluded_uncovered_samples": 0,
+    "excluded_examples": [],
+    "excluded_reasons": {},
+    "off_repeated_publish_rows": 1028,
+    "on_repeated_publish_rows": 1028,
+    "off_stamps_with_repeats": 627,
+    "on_stamps_with_repeats": 627,
+    "max_publish_rows_per_stamp": 317,
+    "truth_bracket_gap_s": {
+      "max": 0.035,
+      "limit": 0.1
+    },
+    "truth_exact_hit_rate": 0.007198387561186294,
+    "truth_lookahead_us_max": 34000
+  },
+  "coverage_definitions": {
+    "paired_samples": "publish stamps present in both arms inside the requested window",
+    "truth_match_rate": "paired samples scored against an interpolated truth pose; 1.0 required",
+    "xy_valid_rate": "share of paired samples whose published state has xy_valid true",
+    "xy_structural_valid_rate": "share with xy_structural_valid true",
+    "z_valid_rate": "share with z_valid true",
+    "flow_valid_rate": "share with flow_valid true",
+    "error_population": "every paired finite published estimate, including xy_valid false"
+  },
+  "estimator_isolation_evidence": {
+    "trace_sha256_equal": false,
+    "frozen_local_input_checksums": [
+      "859314fed1700b0c",
+      "859314fed1700b0c"
+    ],
+    "frozen_local_inputs_equal": true,
+    "frozen_local_inputs_reason": "off/on local_input_checksum_fnv1a64 equal (859314fed1700b0c)",
+    "state_identity": {
+      "samples_compared": 4121,
+      "samples_with_pose_difference": 0,
+      "samples_with_state_object_difference": 0,
+      "max_abs_pose_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "first_pose_difference": null
+    },
+    "note": "identical traces are evidence that peer consumption left the localizer untouched; accuracy below is still scored independently against truth for each arm"
+  },
+  "gates": {
+    "arm_stamps_identical": true,
+    "truth_coverage_complete": true,
+    "frozen_local_inputs_identically_consumed": true
+  },
+  "publish_row_reconciliation": {
+    "off_publish_rows": 4504,
+    "on_publish_rows": 4504,
+    "excluded_by_window": 383,
+    "paired_samples": 4121,
+    "excluded_uncovered": 0,
+    "scored_samples": 4121,
+    "off_balances": true,
+    "on_balances": true
+  },
+  "arms": {
+    "off": {
+      "n": 4121,
+      "xy_error_m": {
+        "n": 4121,
+        "mean": 0.03065380328695194,
+        "rmse": 0.03652786414800766,
+        "p95": 0.05289480544655099,
+        "max": 0.11393603139199308,
+        "median": 0.03156877689805244
+      },
+      "yaw_error_rad": {
+        "n": 4121,
+        "mean_signed": -0.055146201186836406,
+        "rmse": 0.07236370242188825,
+        "p95_abs": 0.1134561695993126,
+        "max_abs": 0.12673762822478496,
+        "median_abs": 0.07431060654306165
+      },
+      "yaw_error_deg": {
+        "n": 4121,
+        "mean_signed": -3.1596445841850573,
+        "rmse": 4.14613473871481,
+        "p95_abs": 6.500559677761088,
+        "max_abs": 7.261531202778278,
+        "median_abs": 4.257684127974673
+      },
+      "z_error_m": {
+        "n": 4121,
+        "mean_signed": 1.2039837445106379e-05,
+        "rmse": 0.0006853308630937227,
+        "p95_abs": 0.00026035278844016574,
+        "max_abs": 0.043001511852696295,
+        "median_abs": 7.198148677112215e-07
+      },
+      "validity": {
+        "xy_valid_rate": 0.9997573404513468,
+        "xy_structural_valid_rate": 0.11744722154816792,
+        "z_valid_rate": 0.9997573404513468,
+        "flow_valid_rate": 0.9997573404513468,
+        "counts": {
+          "xy_valid": 4120,
+          "xy_structural_valid": 484,
+          "z_valid": 4120,
+          "flow_valid": 4120
+        }
+      },
+      "localization_modes": {
+        "FLOW_DRIFT": 3636,
+        "STRUCTURAL": 484,
+        "INITIALIZING": 1
+      }
+    },
+    "on": {
+      "n": 4121,
+      "xy_error_m": {
+        "n": 4121,
+        "mean": 0.03065380328695194,
+        "rmse": 0.03652786414800766,
+        "p95": 0.05289480544655099,
+        "max": 0.11393603139199308,
+        "median": 0.03156877689805244
+      },
+      "yaw_error_rad": {
+        "n": 4121,
+        "mean_signed": -0.055146201186836406,
+        "rmse": 0.07236370242188825,
+        "p95_abs": 0.1134561695993126,
+        "max_abs": 0.12673762822478496,
+        "median_abs": 0.07431060654306165
+      },
+      "yaw_error_deg": {
+        "n": 4121,
+        "mean_signed": -3.1596445841850573,
+        "rmse": 4.14613473871481,
+        "p95_abs": 6.500559677761088,
+        "max_abs": 7.261531202778278,
+        "median_abs": 4.257684127974673
+      },
+      "z_error_m": {
+        "n": 4121,
+        "mean_signed": 1.2039837445106379e-05,
+        "rmse": 0.0006853308630937227,
+        "p95_abs": 0.00026035278844016574,
+        "max_abs": 0.043001511852696295,
+        "median_abs": 7.198148677112215e-07
+      },
+      "validity": {
+        "xy_valid_rate": 0.9997573404513468,
+        "xy_structural_valid_rate": 0.11744722154816792,
+        "z_valid_rate": 0.9997573404513468,
+        "flow_valid_rate": 0.9997573404513468,
+        "counts": {
+          "xy_valid": 4120,
+          "xy_structural_valid": 484,
+          "z_valid": 4120,
+          "flow_valid": 4120
+        }
+      },
+      "localization_modes": {
+        "FLOW_DRIFT": 3636,
+        "STRUCTURAL": 484,
+        "INITIALIZING": 1
+      }
+    }
+  },
+  "deltas_on_minus_off": {
+    "xy_rmse_m": 0.0,
+    "xy_p95_m": 0.0,
+    "xy_max_m": 0.0,
+    "yaw_rmse_rad": 0.0,
+    "yaw_max_abs_deg": 0.0,
+    "z_rmse_m": 0.0
+  }
+}

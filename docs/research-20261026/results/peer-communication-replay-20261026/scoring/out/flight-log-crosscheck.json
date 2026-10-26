@@ -1,0 +1,38 @@
+{
+  "schema": "comm-metrics-flight-log-crosscheck/v1",
+  "companion": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_195953\\companion_3.jsonl",
+  "window_end_s": 61.053,
+  "samples": 4121,
+  "xy_error_m": {
+    "n": 4121,
+    "mean": 0.03065380328695194,
+    "rmse": 0.03652786414800766,
+    "p95": 0.05289480544655099,
+    "max": 0.11393603139199308,
+    "median": 0.03156877689805244
+  },
+  "yaw_error_deg": {
+    "n": 4121,
+    "mean_signed": -3.1596445841850573,
+    "rmse": 4.14613473871481,
+    "p95_abs": 6.500559677761088,
+    "max_abs": 7.261531202778278,
+    "median_abs": 4.257684127974673
+  },
+  "z_error_m": {
+    "n": 4121,
+    "mean_signed": 1.2039837445106379e-05,
+    "rmse": 0.0006853308630937227,
+    "p95_abs": 0.00026035278844016574,
+    "max_abs": 0.043001511852696295,
+    "median_abs": 7.198148677112215e-07
+  },
+  "delta_vs_summary_off": {
+    "samples": 0,
+    "xy_rmse_m": 0.0,
+    "xy_p95_m": 0.0,
+    "xy_max_m": 0.0,
+    "yaw_rmse_deg": 0.0,
+    "z_rmse_m": 0.0
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "schema": "comm-pairing-receipt/v2",
+  "layer": "A_peer_communication_on_off_localizer_invariance",
+  "generated_utc": "2026-10-26T14:23:04Z",
+  "cpp_reused": true,
+  "rebuild_performed": false,
+  "replay_rerun": false,
+  "first_run": {
+    "compare_utc": "2026-10-26T14:13:08Z",
+    "steps_utc": "2026-10-26T14:13:08Z",
+    "compare": {
+      "path": "out/compare.json",
+      "sha256": "18d76df9ccf587ff6c722a674000057df2e7732f621490020e33b62935198ddb",
+      "bytes": 1730,
+      "exit": 5,
+      "pass": false
+    },
+    "steps": {
+      "path": "out/steps.json",
+      "sha256": "6041e96a06f50140ce30d71bfcf4db17a49aaa3f4bbe4eb2c3a525d5aa26a787",
+      "exit_by_step": {
+        "compile-probe": 1,
+        "compiler-version": 0,
+        "compile-estimator": 0,
+        "compile-terrain": 0,
+        "compile-protocol": 0,
+        "compile-vision": 0,
+        "compile-comm_pairing": 0,
+        "link": 0,
+        "positive-control": 0,
+        "positive-control-verify": 0,
+        "run-off": 0,
+        "run-on": 0,
+        "compare-arms": 5
+      }
+    },
+    "pre_fix_comparator_snapshot": {
+      "path": "out/first-run-evidence/compare_arms_pre_fix.py",
+      "sha256": "62fa62ca06bbfe6f32473091df1901466a073f6a613e8fe0b3da935d15db347e",
+      "bytes": 9216,
+      "note": "Reconstructed pre-fix comparator. Re-running it on the retained off/on outputs writes out/first-run-evidence/compare-reproduced.json, which is byte-identical to out/compare.json (exit 5).",
+      "reproduced_compare_sha256": "18d76df9ccf587ff6c722a674000057df2e7732f621490020e33b62935198ddb",
+      "reproduced_byte_identical": true,
+      "reproduced_exit": 5
+    },
+    "failure": {
+      "symptom": "a_replay_comparison_equal_both_arms=false while every other gate passed",
+      "cause": "both summaries store exact_field_mismatches as the empty JSON object {}; the comparator required the string \"{}\"",
+      "exact_field_mismatches_off": {},
+      "exact_field_mismatches_on": {},
+      "other_gates_passed": {
+        "state_mismatches": 0,
+        "local_input_checksum_equal": true,
+        "control_intent_diff_unexpected": 0,
+        "counter_diffs": {}
+      }
+    }
+  },
+  "rerun": {
+    "compare_utc": "2026-10-26T14:18:47Z",
+    "compare_tool": {
+      "path": "tools/compare_arms.py",
+      "sha256": "2635f7de51efc0476d3194e99a98f4b388782fc108d24ea3bf6ebfb7beea38bd",
+      "bytes": 11215
+    },
+    "compare": {
+      "path": "out/compare-r2.json",
+      "sha256": "6838f6e69a27e9f117af3519873b43ed51eadd4614ca90e4290d5b355bacf69c",
+      "bytes": 2221,
+      "exit": 0,
+      "pass": true
+    },
+    "schema_errors": [],
+    "reused_arms": {
+      "off": {
+        "summary": {
+          "path": "out/off/summary.json",
+          "sha256": "fd8b416ee2fad2aa323aea8ee04e8e3b946bc11c7aa1dbf320f0af9f67b9cea9",
+          "bytes": 6520
+        },
+        "state_trace_sha256": "b84d82c36ddd1abc720518084b6435fda4d220ae9bcd037e3574b831e39b573b"
+      },
+      "on": {
+        "summary": {
+          "path": "out/on/summary.json",
+          "sha256": "0819d5cd0b300565247bdb4b920e346de18300e0c375dc1bb02af0f22253f414",
+          "bytes": 6784
+        },
+        "state_trace_sha256": "76bb9e0592388a18edf532872f0f99e801a8b21f3a44c6bb16a49e72afba62fc"
+      }
+    }
+  },
+  "fix": {
+    "file": "tools/compare_arms.py",
+    "change": "Require summary schema fields; require exact_field_mismatches to be a JSON object and empty on both arms; require comparison_records == records_ideal > 0; keep the zero records_over_1e-6 / fields_over_1e-9 gates.",
+    "gates_unchanged": [
+      "state trace text compared exactly",
+      "local input checksum equal on both arms",
+      "counter diffs empty",
+      "on-arm peer delivery, parse and cache consumption requirements",
+      "off-arm zero delivery, zero cache and zero fresh peer slots",
+      "zero unexpected control intention diffs"
+    ]
+  },
+  "comparator_fixtures": {
+    "label": "synthetic comparator self-check; not replay or localization data",
+    "path": "negative-fixtures/results.json",
+    "sha256": "9ab48f78295ee77a3a7965a1008fe26805728579cb856dc66f135844c0255f88",
+    "expectations_met": true,
+    "problems": [],
+    "case_exits": {
+      "empty-on-injection": 5,
+      "single-state-line-diff": 5,
+      "nonempty-exact-mismatch": 5,
+      "missing-summary-field": 5,
+      "wrong-type-exact-mismatch": 5,
+      "records-not-fully-compared": 5,
+      "control-should-pass": 0
+    }
+  },
+  "binary": {
+    "path": "cache-j2/comm_pairing",
+    "sha256": "dbf99736c7693d73127476873cda1be7eca083fda0298361678f609657e8b213",
+    "bytes": 68047272,
+    "compiler": "c++ -std=c++17 -O2 -g -DNDEBUG -Wall -Wextra -Wpedantic"
+  },
+  "sources": {
+    "work/uwb-free-validation-20261026/research-scope-audit/comm-pairing/src/comm_pairing.cpp": "55d2ff76dd9c1ce844598cc4e1977481732d17afaff1b898e19e2aa2fea0cbea",
+    "simulation/companion/src/estimator.cpp": "6645c7de97e752a4d5a1a5e613cfb23b4f5215afa5b3de0763b06131137f2e0e",
+    "simulation/companion/src/terrain.cpp": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "simulation/companion/src/protocol.cpp": "c2220a78c392a7906489e4824ecaa4e8c9d80792d06a6c83b7df5e560c786c89",
+    "simulation/companion/src/vision.cpp": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee",
+    "simulation/companion/include (tree digest)": {
+      "sha256": "c49ad0dd74c05a7003edf8a8394f2d218019d1b96f1174891507903c9d10c3b6",
+      "files": 23
+    }
+  },
+  "inputs": {
+    "run_dir": "simulation/runtime/run_20261026_195953",
+    "self_vehicle": 3,
+    "self_log": {
+      "path": "../../../../simulation/runtime/run_20261026_195953/companion_3.jsonl",
+      "sha256": "13840b346df03ac19502a4249f6fb7806012c39992584a8adf7d62bb22965ccb",
+      "bytes": 78420005
+    },
+    "peer_logs": [
+      {
+        "path": "../../../../simulation/runtime/run_20261026_195953/companion_0.jsonl",
+        "sha256": "e45a1ff6b61bc2a6de4ed0fe375a8fa444e4a6849de2e0f02c227ed5689a41e7",
+        "bytes": 80286533
+      },
+      {
+        "path": "../../../../simulation/runtime/run_20261026_195953/companion_1.jsonl",
+        "sha256": "72a99088b9edcef9d554d080700db7633da78efd4c8a39e894263261b990429e",
+        "bytes": 77827139
+      },
+      {
+        "path": "../../../../simulation/runtime/run_20261026_195953/companion_2.jsonl",
+        "sha256": "a4b359372a0acf11b4e0e09db6cf04ffb03022715ae730420097671ecffcd4e2",
+        "bytes": 76910499
+      }
+    ],
+    "map_json": {
+      "path": "../../../../simulation/runtime/run_20261026_195953/map.json",
+      "sha256": "d4bbab7c4f431b02edddf0eeed5ccc06eafbe62f317e49f1aef2a1ae8164c45b",
+      "bytes": 12390
+    },
+    "local_input_checksum_fnv1a64": "859314fed1700b0c",
+    "local_input_checksum_equal_both_arms": true,
+    "peer_checksum_fnv1a64": "2cfe334ed19c75d8",
+    "peer_delivery": "ideal_replay_zero_latency_no_loss",
+    "peer_delay_us": 0,
+    "peer_drop_every": 0,
+    "peer_message_source": "companion_0/1/2 estimate rows from the same run, round-tripped through production serializeEstimateDatagram/parsePeerEstimateDatagram"
+  },
+  "results": {
+    "state_records_compared": 19278,
+    "state_text_mismatches": 0,
+    "a_replay_gate": {
+      "off": {
+        "comparison_records": 37106,
+        "records_ideal": 37106,
+        "records_compared_equals_ideal_positive": true,
+        "exact_field_mismatches_empty_object": true,
+        "exact_field_mismatch_keys": [],
+        "records_over_1e-6_zero": true,
+        "fields_over_1e-9_zero": true,
+        "pass": true
+      },
+      "on": {
+        "comparison_records": 37106,
+        "records_ideal": 37106,
+        "records_compared_equals_ideal_positive": true,
+        "exact_field_mismatches_empty_object": true,
+        "exact_field_mismatch_keys": [],
+        "records_over_1e-6_zero": true,
+        "fields_over_1e-9_zero": true,
+        "pass": true
+      }
+    },
+    "a_replay_comparison_equal_both_arms": true,
+    "peer_messages_loaded": 19329,
+    "peer_messages_delivered": 13509,
+    "peer_parse_ok": 13509,
+    "peer_parse_fail": 0,
+    "peer_cache_final": 3,
+    "peer_canonical_byte_equal": 19329,
+    "peer_canonical_value_mismatch": 0,
+    "control_slots": 4504,
+    "control_fresh_peer_slots_on": 4439,
+    "control_stale_entries_on": 195,
+    "control_max_fresh_peer_age_us_on": 52000,
+    "control_nearest_peer_m_on": 0.11359391673788456,
+    "control_avoidance_on": 3125,
+    "control_avoidance_off": 0,
+    "control_intent_diff_expected": 3125,
+    "control_intent_diff_unexpected": 0
+  },
+  "positive_control": {
+    "path": "out/positive-control/positive-control.json",
+    "sha256": "32e96a9f440e9f00f92b1ed6b8cffae98ef433ace874784fe1fde4b6af80f351",
+    "pass": true,
+    "fixture": "estimate-derived local pose with synthetic peer offsets; truth not used",
+    "cases": [
+      {
+        "label": "near_1_24m_age_399ms",
+        "expect_avoidance": true,
+        "avoidance_active": true,
+        "pass": true
+      },
+      {
+        "label": "far_1_26m_age_399ms",
+        "expect_avoidance": false,
+        "avoidance_active": false,
+        "pass": true
+      },
+      {
+        "label": "stale_0_5m_age_401ms",
+        "expect_avoidance": false,
+        "avoidance_active": false,
+        "pass": true
+      },
+      {
+        "label": "boundary_0_5m_age_400ms",
+        "expect_avoidance": true,
+        "avoidance_active": true,
+        "pass": true
+      }
+    ],
+    "scope": "synthetic estimate-derived boundary fixture; not measured avoidance precision"
+  },
+  "limits": [
+    "Peer delivery is an ideal replay of the same-run estimate rows with zero latency and zero loss; no measured network timing or packet loss.",
+    "Layer A covers localizer invariance with peer messages on versus off; command-intention changes are reported separately and the mission schedule stays frozen in both arms.",
+    "truth_evaluation_only files are not inputs to either arm."
+  ]
+}
