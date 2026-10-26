@@ -1,0 +1,118 @@
+{
+  "run": "run_20261027_035253",
+  "passed": false,
+  "failures": [
+    "mission_not_complete",
+    "vehicle_0_truth_home_not_confirmed",
+    "vehicle_1_truth_home_not_confirmed",
+    "vehicle_2_truth_home_not_confirmed",
+    "vehicle_3_truth_home_not_confirmed",
+    "unrecoverable_protection"
+  ],
+  "mission_phase": "ABORTED",
+  "flight_elapsed_s": 81.82,
+  "qualified_pressure_n": {
+    "0": [
+      301.9538
+    ],
+    "1": [
+      307.1374,
+      51.9465
+    ],
+    "2": [
+      310.4493
+    ],
+    "3": [
+      294.636
+    ]
+  },
+  "truth_home_xy_tolerance_m": 0.05,
+  "truth_home_z_tolerance_m": 0.035,
+  "truth_max_age_s": 0.2,
+  "landings": [
+    {
+      "vehicle": 0,
+      "xy_error_m": 0.7990234615774018,
+      "z_error_m": 1.2000001433942615,
+      "truth_age_s": 0.007,
+      "passed": false
+    },
+    {
+      "vehicle": 1,
+      "xy_error_m": 0.6863519405221954,
+      "z_error_m": 1.3489095517488583,
+      "truth_age_s": 0.007,
+      "passed": false
+    },
+    {
+      "vehicle": 2,
+      "xy_error_m": 0.8678955101181728,
+      "z_error_m": 1.3449443398172993,
+      "truth_age_s": 0.007,
+      "passed": false
+    },
+    {
+      "vehicle": 3,
+      "xy_error_m": 9.697394488705713,
+      "z_error_m": 1.639890747861948,
+      "truth_age_s": 0.007,
+      "passed": false
+    }
+  ],
+  "drone_contact_pair_samples": 0,
+  "drone_contacts": [],
+  "unrecoverable_events": [
+    {
+      "attitude_boot_time_us": 81501000,
+      "attitude_inverted_latched": false,
+      "heartbeat_gap_latched": false,
+      "kind": "unrecoverable",
+      "native_failsafe_latched": false,
+      "phase": "RETURN_ALL",
+      "reason": "OFFBOARD_STREAM_GAP",
+      "setpoint_gap_latched": true,
+      "sim_time_us": 81901000,
+      "source": "ESTIMATE",
+      "vehicle": 0
+    },
+    {
+      "attitude_boot_time_us": 81561000,
+      "attitude_inverted_latched": false,
+      "heartbeat_gap_latched": false,
+      "kind": "unrecoverable",
+      "native_failsafe_latched": false,
+      "phase": "RETURN_ALL",
+      "reason": "OFFBOARD_STREAM_GAP",
+      "setpoint_gap_latched": true,
+      "sim_time_us": 81901000,
+      "source": "ESTIMATE",
+      "vehicle": 1
+    },
+    {
+      "attitude_boot_time_us": 81521000,
+      "attitude_inverted_latched": false,
+      "heartbeat_gap_latched": false,
+      "kind": "unrecoverable",
+      "native_failsafe_latched": false,
+      "phase": "RETURN_ALL",
+      "reason": "OFFBOARD_STREAM_GAP",
+      "setpoint_gap_latched": true,
+      "sim_time_us": 81901000,
+      "source": "ESTIMATE",
+      "vehicle": 2
+    },
+    {
+      "attitude_boot_time_us": 72462000,
+      "attitude_inverted_latched": false,
+      "heartbeat_gap_latched": false,
+      "kind": "unrecoverable",
+      "native_failsafe_latched": false,
+      "phase": "RETURN_ALL",
+      "reason": "OFFBOARD_STREAM_GAP",
+      "setpoint_gap_latched": true,
+      "sim_time_us": 72681000,
+      "source": "ESTIMATE",
+      "vehicle": 3
+    }
+  ]
+}

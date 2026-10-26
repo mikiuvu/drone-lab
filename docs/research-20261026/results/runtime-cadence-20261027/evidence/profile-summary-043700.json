@@ -1,0 +1,410 @@
+{
+  "0": {
+    "navigation_timing_rows": 7398,
+    "navigation_timing_with_setpoint_submit": 7398,
+    "nav_tick_gap_ms": {
+      "count": 7397,
+      "p50": 20.0,
+      "p99": 21.1,
+      "max": 34.7,
+      "over_100ms": 0,
+      "over_500ms": 0
+    },
+    "setpoint_submit_gap_ms": {
+      "count": 7397,
+      "p50": 20.0,
+      "p99": 21.1,
+      "max": 34.7,
+      "over_500ms": 0
+    },
+    "worst_nav_gaps_ms": [
+      34.7,
+      32.9,
+      29.9,
+      29.8,
+      28.3,
+      26.9
+    ],
+    "unrecoverable": [],
+    "stages": {
+      "camera": {
+        "begin_sim_us": 70341000,
+        "end_sim_us": 70341000,
+        "max_wall_us": 224,
+        "over_100ms": 0,
+        "samples": 7398,
+        "thread_cpu_at_max_us": 225
+      },
+      "camera_request": {
+        "begin_sim_us": 25821000,
+        "end_sim_us": 25821000,
+        "max_wall_us": 114,
+        "over_100ms": 0,
+        "samples": 7397,
+        "thread_cpu_at_max_us": 115
+      },
+      "log_emit": {
+        "begin_sim_us": 39121000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 11092,
+        "over_100ms": 0,
+        "samples": 90728,
+        "thread_cpu_at_max_us": 45
+      },
+      "log_flush": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 9314,
+        "over_100ms": 0,
+        "samples": 7398,
+        "thread_cpu_at_max_us": 24
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 28466,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 1125
+      },
+      "mavlink": {
+        "begin_sim_us": 100761000,
+        "end_sim_us": 100761000,
+        "max_wall_us": 462,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 463
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18484,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 348
+      },
+      "sleep": {
+        "begin_sim_us": 54181000,
+        "end_sim_us": 54181000,
+        "max_wall_us": 6932,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 19001000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 8474,
+        "over_100ms": 0,
+        "samples": 5161,
+        "thread_cpu_at_max_us": 617
+      }
+    }
+  },
+  "1": {
+    "navigation_timing_rows": 6914,
+    "navigation_timing_with_setpoint_submit": 6914,
+    "nav_tick_gap_ms": {
+      "count": 6913,
+      "p50": 20.0,
+      "p99": 21.1,
+      "max": 32.2,
+      "over_100ms": 0,
+      "over_500ms": 0
+    },
+    "setpoint_submit_gap_ms": {
+      "count": 6913,
+      "p50": 20.0,
+      "p99": 21.2,
+      "max": 32.2,
+      "over_500ms": 0
+    },
+    "worst_nav_gaps_ms": [
+      32.2,
+      28.8,
+      28.4,
+      26.8,
+      25.9,
+      25.1
+    ],
+    "unrecoverable": [],
+    "stages": {
+      "camera": {
+        "begin_sim_us": 10281000,
+        "end_sim_us": 10281000,
+        "max_wall_us": 270,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 271
+      },
+      "camera_request": {
+        "begin_sim_us": 102661000,
+        "end_sim_us": 102661000,
+        "max_wall_us": 105,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 105
+      },
+      "log_emit": {
+        "begin_sim_us": 65081000,
+        "end_sim_us": 65081000,
+        "max_wall_us": 9611,
+        "over_100ms": 0,
+        "samples": 85057,
+        "thread_cpu_at_max_us": 34
+      },
+      "log_flush": {
+        "begin_sim_us": 19001000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 8576,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 16
+      },
+      "loop": {
+        "begin_sim_us": 18901000,
+        "end_sim_us": 18921000,
+        "max_wall_us": 26648,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 701
+      },
+      "mavlink": {
+        "begin_sim_us": 69461000,
+        "end_sim_us": 69461000,
+        "max_wall_us": 420,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 421
+      },
+      "observations": {
+        "begin_sim_us": 65061000,
+        "end_sim_us": 65081000,
+        "max_wall_us": 15180,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 514
+      },
+      "sleep": {
+        "begin_sim_us": 104241000,
+        "end_sim_us": 104241000,
+        "max_wall_us": 3275,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 9366,
+        "over_100ms": 0,
+        "samples": 4843,
+        "thread_cpu_at_max_us": 117
+      }
+    }
+  },
+  "2": {
+    "navigation_timing_rows": 6450,
+    "navigation_timing_with_setpoint_submit": 6450,
+    "nav_tick_gap_ms": {
+      "count": 6449,
+      "p50": 20.0,
+      "p99": 21.3,
+      "max": 34.7,
+      "over_100ms": 0,
+      "over_500ms": 0
+    },
+    "setpoint_submit_gap_ms": {
+      "count": 6449,
+      "p50": 20.0,
+      "p99": 21.3,
+      "max": 34.7,
+      "over_500ms": 0
+    },
+    "worst_nav_gaps_ms": [
+      34.7,
+      32.1,
+      31.0,
+      27.1,
+      26.9,
+      26.7
+    ],
+    "unrecoverable": [],
+    "stages": {
+      "camera": {
+        "begin_sim_us": 47641000,
+        "end_sim_us": 47641000,
+        "max_wall_us": 176,
+        "over_100ms": 0,
+        "samples": 6450,
+        "thread_cpu_at_max_us": 176
+      },
+      "camera_request": {
+        "begin_sim_us": 13261000,
+        "end_sim_us": 13261000,
+        "max_wall_us": 77,
+        "over_100ms": 0,
+        "samples": 6451,
+        "thread_cpu_at_max_us": 78
+      },
+      "log_emit": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 11391,
+        "over_100ms": 0,
+        "samples": 79449,
+        "thread_cpu_at_max_us": 73
+      },
+      "log_flush": {
+        "begin_sim_us": 39341000,
+        "end_sim_us": 39341000,
+        "max_wall_us": 8388,
+        "over_100ms": 0,
+        "samples": 6450,
+        "thread_cpu_at_max_us": 21
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 28457,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 814
+      },
+      "mavlink": {
+        "begin_sim_us": 27441000,
+        "end_sim_us": 27441000,
+        "max_wall_us": 573,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 575
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18035,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 270
+      },
+      "sleep": {
+        "begin_sim_us": 54181000,
+        "end_sim_us": 54181000,
+        "max_wall_us": 6559,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 4
+      },
+      "tof": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 11719,
+        "over_100ms": 0,
+        "samples": 4524,
+        "thread_cpu_at_max_us": 400
+      }
+    }
+  },
+  "3": {
+    "navigation_timing_rows": 5401,
+    "navigation_timing_with_setpoint_submit": 5401,
+    "nav_tick_gap_ms": {
+      "count": 5400,
+      "p50": 20.0,
+      "p99": 21.2,
+      "max": 30.0,
+      "over_100ms": 0,
+      "over_500ms": 0
+    },
+    "setpoint_submit_gap_ms": {
+      "count": 5400,
+      "p50": 20.0,
+      "p99": 21.3,
+      "max": 30.0,
+      "over_500ms": 0
+    },
+    "worst_nav_gaps_ms": [
+      30.0,
+      28.9,
+      27.9,
+      27.7,
+      27.6,
+      27.5
+    ],
+    "unrecoverable": [],
+    "stages": {
+      "camera": {
+        "begin_sim_us": 50761000,
+        "end_sim_us": 50761000,
+        "max_wall_us": 103,
+        "over_100ms": 0,
+        "samples": 5401,
+        "thread_cpu_at_max_us": 104
+      },
+      "camera_request": {
+        "begin_sim_us": 6461000,
+        "end_sim_us": 6461000,
+        "max_wall_us": 117,
+        "over_100ms": 0,
+        "samples": 5400,
+        "thread_cpu_at_max_us": 118
+      },
+      "log_emit": {
+        "begin_sim_us": 39121000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 10881,
+        "over_100ms": 0,
+        "samples": 66689,
+        "thread_cpu_at_max_us": 43
+      },
+      "log_flush": {
+        "begin_sim_us": 78481000,
+        "end_sim_us": 78481000,
+        "max_wall_us": 7835,
+        "over_100ms": 0,
+        "samples": 5401,
+        "thread_cpu_at_max_us": 18
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 25595,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 676
+      },
+      "mavlink": {
+        "begin_sim_us": 4361000,
+        "end_sim_us": 4361000,
+        "max_wall_us": 325,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 326
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18132,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 259
+      },
+      "sleep": {
+        "begin_sim_us": 51081000,
+        "end_sim_us": 51081000,
+        "max_wall_us": 3639,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 58921000,
+        "end_sim_us": 58921000,
+        "max_wall_us": 8679,
+        "over_100ms": 0,
+        "samples": 3794,
+        "thread_cpu_at_max_us": 321
+      }
+    }
+  }
+}

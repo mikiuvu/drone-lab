@@ -1,0 +1,186 @@
+{
+  "run": "run_20261027_043700",
+  "vehicle_count": 4,
+  "phases": [
+    {
+      "time_s": 0.0,
+      "phase": "WAIT_READY",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 1.761,
+      "phase": "TAKEOFF",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 5.601,
+      "phase": "TRANSIT",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 11.481,
+      "phase": "ASSEMBLE",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 13.181,
+      "phase": "APPROACH",
+      "active_vehicle": 0
+    },
+    {
+      "time_s": 20.021,
+      "phase": "CONTACT",
+      "active_vehicle": 0
+    },
+    {
+      "time_s": 21.121,
+      "phase": "RETREAT",
+      "active_vehicle": 0
+    },
+    {
+      "time_s": 25.921,
+      "phase": "APPROACH",
+      "active_vehicle": 1
+    },
+    {
+      "time_s": 34.821,
+      "phase": "CONTACT",
+      "active_vehicle": 1
+    },
+    {
+      "time_s": 35.901,
+      "phase": "RETREAT",
+      "active_vehicle": 1
+    },
+    {
+      "time_s": 40.461,
+      "phase": "APPROACH",
+      "active_vehicle": 2
+    },
+    {
+      "time_s": 48.261,
+      "phase": "CONTACT",
+      "active_vehicle": 2
+    },
+    {
+      "time_s": 49.381,
+      "phase": "RETREAT",
+      "active_vehicle": 2
+    },
+    {
+      "time_s": 54.361,
+      "phase": "APPROACH",
+      "active_vehicle": 3
+    },
+    {
+      "time_s": 62.841,
+      "phase": "CONTACT",
+      "active_vehicle": 3
+    },
+    {
+      "time_s": 64.001,
+      "phase": "RETREAT",
+      "active_vehicle": 3
+    },
+    {
+      "time_s": 69.161,
+      "phase": "RETURN_ALL",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 79.821,
+      "phase": "LAND_ALL",
+      "active_vehicle": -1
+    },
+    {
+      "time_s": 117.401,
+      "phase": "COMPLETE",
+      "active_vehicle": -1
+    }
+  ],
+  "physical_flight_s": 112.07700000000001,
+  "confirmed_mission_s": 113.307,
+  "complete": true,
+  "vehicles": [
+    {
+      "id": 0,
+      "takeoff_s": 4.128,
+      "landed_s": 116.171,
+      "impact_s": [
+        21.114
+      ],
+      "physical_contact_confirmed": true,
+      "pressure_events": [
+        {
+          "time_s": 21.114,
+          "force_n": 294.0534,
+          "qualified": true
+        }
+      ],
+      "qualified_impacts": 1,
+      "peak_force_n": 294.0534,
+      "home_error_m": 0.025731104257084577,
+      "armed_at_stop": false
+    },
+    {
+      "id": 1,
+      "takeoff_s": 4.094,
+      "landed_s": 106.911,
+      "impact_s": [
+        35.889
+      ],
+      "physical_contact_confirmed": true,
+      "pressure_events": [
+        {
+          "time_s": 35.889,
+          "force_n": 308.2487,
+          "qualified": true
+        }
+      ],
+      "qualified_impacts": 1,
+      "peak_force_n": 308.2487,
+      "home_error_m": 0.011741910128875797,
+      "armed_at_stop": false
+    },
+    {
+      "id": 2,
+      "takeoff_s": 4.094,
+      "landed_s": 102.78,
+      "impact_s": [
+        49.353
+      ],
+      "physical_contact_confirmed": true,
+      "pressure_events": [
+        {
+          "time_s": 49.353,
+          "force_n": 305.3396,
+          "qualified": true
+        }
+      ],
+      "qualified_impacts": 1,
+      "peak_force_n": 305.3396,
+      "home_error_m": 0.024047173489309695,
+      "armed_at_stop": false
+    },
+    {
+      "id": 3,
+      "takeoff_s": 4.094,
+      "landed_s": 86.71,
+      "impact_s": [
+        63.966
+      ],
+      "physical_contact_confirmed": true,
+      "pressure_events": [
+        {
+          "time_s": 63.966,
+          "force_n": 305.0439,
+          "qualified": true
+        }
+      ],
+      "qualified_impacts": 1,
+      "peak_force_n": 305.0439,
+      "home_error_m": 0.022713319213165366,
+      "armed_at_stop": false
+    }
+  ]
+}

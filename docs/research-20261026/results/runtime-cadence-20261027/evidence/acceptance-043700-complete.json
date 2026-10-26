@@ -1,0 +1,57 @@
+{
+  "run": "run_20261027_043700",
+  "passed": true,
+  "failures": [],
+  "mission_phase": "COMPLETE",
+  "flight_elapsed_s": 113.32,
+  "qualified_pressure_n": {
+    "0": [
+      294.0534
+    ],
+    "1": [
+      308.2487
+    ],
+    "2": [
+      305.3396
+    ],
+    "3": [
+      305.0439
+    ]
+  },
+  "truth_home_xy_tolerance_m": 0.05,
+  "truth_home_z_tolerance_m": 0.035,
+  "truth_max_age_s": 0.2,
+  "landings": [
+    {
+      "vehicle": 0,
+      "xy_error_m": 0.025731104257084577,
+      "z_error_m": 0.000993908203562821,
+      "truth_age_s": 0.031,
+      "passed": true
+    },
+    {
+      "vehicle": 1,
+      "xy_error_m": 0.011741910128875797,
+      "z_error_m": 0.0009994809593101284,
+      "truth_age_s": 0.031,
+      "passed": true
+    },
+    {
+      "vehicle": 2,
+      "xy_error_m": 0.024047173489309695,
+      "z_error_m": 0.0009994642890973626,
+      "truth_age_s": 0.031,
+      "passed": true
+    },
+    {
+      "vehicle": 3,
+      "xy_error_m": 0.022713319213165366,
+      "z_error_m": 0.0009994442017042804,
+      "truth_age_s": 0.031,
+      "passed": true
+    }
+  ],
+  "drone_contact_pair_samples": 0,
+  "drone_contacts": [],
+  "unrecoverable_events": []
+}

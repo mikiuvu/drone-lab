@@ -1,0 +1,131 @@
+{
+  "schema": "full-mission-profile-preflight/1",
+  "mode": "launch",
+  "checked_at_local": "2026-10-27T04:36:47.1185110+08:00",
+  "head": "97ea5b81a1129bdbb136de0987e9036988508d9a",
+  "changed_files_since_base": 46,
+  "checks": [
+    {
+      "name": "git_head",
+      "expected": "97ea5b81a1129bdbb136de0987e9036988508d9a",
+      "actual": "97ea5b81a1129bdbb136de0987e9036988508d9a",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "diff_scope_outside_allowed_prefix",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "diff_no_modified_or_deleted",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/launch_linux.py",
+      "expected": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+      "actual": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/tests/bounded_trial.py",
+      "expected": "f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb",
+      "actual": "f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/tests/rmuc2027_team_validation.py",
+      "expected": "9a68f364b39c5f4dbe7d8672c50f68cf16630dbb947441b036ac1a4fa6efa973",
+      "actual": "9a68f364b39c5f4dbe7d8672c50f68cf16630dbb947441b036ac1a4fa6efa973",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/trial_report.py",
+      "expected": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+      "actual": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:build/rmuc2027/verify_shutdown.py",
+      "expected": "bd9f1185442a1081915c13a852a983126cd6c6227cf6a65ad6de0d9cf866391b",
+      "actual": "bd9f1185442a1081915c13a852a983126cd6c6227cf6a65ad6de0d9cf866391b",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/maps/rmuc_2027.json",
+      "expected": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+      "actual": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/worlds/rmuc_2027.sdf",
+      "expected": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a",
+      "actual": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/config.json",
+      "expected": "9ddf3f8bf1f6a20932e79b23fbe66848e9b5721a579e42f4eadcf264c3b7429a",
+      "actual": "9ddf3f8bf1f6a20932e79b23fbe66848e9b5721a579e42f4eadcf264c3b7429a",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/models/terrain/rmuc_2027/terrain_triangles.f32",
+      "expected": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+      "actual": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "repo_input:simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "expected": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "actual": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "binary:/home/devcontainers/drone-sim/build-sensors/sensor_gateway",
+      "expected": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+      "actual": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "binary:/home/devcontainers/drone-sim/build-companion/drone_companion_runner",
+      "expected": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4",
+      "actual": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4",
+      "ok": true,
+      "required": true
+    },
+    {
+      "name": "model_tree_lock",
+      "expected": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+      "actual": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+      "ok": true,
+      "required": true
+    }
+  ],
+  "locks_ok": true,
+  "failed_checks": [],
+  "resources_clear": true,
+  "busy": [],
+  "model_lock": {
+    "root": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\imu-rate-comparison\\v2\\models\\run8-horizontal-1000-equal-density",
+    "file_count": 12,
+    "total_bytes": 5088534,
+    "lock_sha256": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b"
+  }
+}

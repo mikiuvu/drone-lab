@@ -1,0 +1,862 @@
+{
+  "schema": "runtime-cadence-manifest/1",
+  "runs": {
+    "035253": {
+      "run_dir": "simulation/runtime/run_20261027_035253",
+      "head": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+      "profile_enabled": false,
+      "mission_phase": "ABORTED",
+      "passed": false,
+      "failures": [
+        "mission_not_complete",
+        "vehicle_0_truth_home_not_confirmed",
+        "vehicle_1_truth_home_not_confirmed",
+        "vehicle_2_truth_home_not_confirmed",
+        "vehicle_3_truth_home_not_confirmed",
+        "unrecoverable_protection"
+      ],
+      "flight_elapsed_s": 81.82
+    },
+    "043700": {
+      "run_dir": "simulation/runtime/run_20261027_043700",
+      "head": "97ea5b81a1129bdbb136de0987e9036988508d9a",
+      "profile_enabled": true,
+      "mission_phase": "COMPLETE",
+      "passed": true,
+      "failures": [],
+      "flight_elapsed_s": 113.32,
+      "sim_seconds": 118.998,
+      "wall_seconds_approx": 179.3
+    }
+  },
+  "source_anchors": {
+    "runner_cpp_blob": "077b8dfe04fb708bd538e1e2e430da1a9ac12c53",
+    "runner_cpp_bytes": 138886,
+    "runner_cpp_line_map": {
+      "profile_switch": 75,
+      "profile_armed": 583,
+      "observation_drain_256_cap": 623,
+      "metric_fields": "69-70",
+      "metric_update": "91-93",
+      "metric_report": "100-106",
+      "navigation_wall_us": 917,
+      "navigation_block": "919-1544",
+      "control_intention_emit": 1492,
+      "setpoint_send_guard": "1495-1532",
+      "setpoint_sent_after_send": "1529-1532",
+      "setpoint_submit_wall_us": 1531,
+      "navigation_timing_emit": "1546-1548",
+      "log_flush_span": 1630,
+      "runtime_profile_emit": 1636,
+      "setpoint_sent_call_sites": [
+        1530
+      ]
+    },
+    "flight_feedback_hpp_blob": "b311b73bb714ac6700bfe42b70927ab922a850e1",
+    "flight_feedback_hpp_line_map": {
+      "steady_clock": 25,
+      "setpoint_sent": "46-50",
+      "armed_setpoint_gap_500ms": "124-127"
+    },
+    "protocol_cpp_blob": "2ebbd2bb8277c97bb087cb743d2e0ae255036a83",
+    "protocol_cpp_line_map": {
+      "control_intention_kind": 226
+    },
+    "identical_in_both_runs": "blob 与行号取自 784b4f6 与 97ea5b8，两提交的 runner.cpp、flight_feedback.hpp 相同"
+  },
+  "frozen_inputs": {
+    "repo_inputs": {
+      "simulation/launch_linux.py": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+      "simulation/tests/bounded_trial.py": "f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb",
+      "simulation/tests/rmuc2027_team_validation.py": "9a68f364b39c5f4dbe7d8672c50f68cf16630dbb947441b036ac1a4fa6efa973",
+      "simulation/trial_report.py": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+      "build/rmuc2027/verify_shutdown.py": "bd9f1185442a1081915c13a852a983126cd6c6227cf6a65ad6de0d9cf866391b",
+      "simulation/maps/rmuc_2027.json": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+      "simulation/worlds/rmuc_2027.sdf": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a",
+      "simulation/config.json": "9ddf3f8bf1f6a20932e79b23fbe66848e9b5721a579e42f4eadcf264c3b7429a",
+      "simulation/models/terrain/rmuc_2027/terrain_triangles.f32": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+      "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "wsl_binaries": {
+      "/home/devcontainers/drone-sim/build-sensors/sensor_gateway": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+      "/home/devcontainers/drone-sim/build-companion/drone_companion_runner": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4"
+    },
+    "model_lock_sha256": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+    "model_dir": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density",
+    "record_environment": {
+      "DRONE_PROFILE_RUNTIME": "1",
+      "DRONE_RECORD_IMU_INPUT": "1",
+      "DRONE_RECORD_FLOW_INPUT": "1",
+      "DRONE_RECORD_TOF_INPUT": "1",
+      "DRONE_RECORD_HEIGHT_INPUT": "1",
+      "DRONE_RECORD_LANDING_INPUT": "1",
+      "DRONE_RECORD_IMAGE_TIMING": "1",
+      "DRONE_IMAGE_TIMING_PATH": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/full-mission-1000-equal-density-next/gateway-image-timing.log"
+    },
+    "note": "035253 的 frozen-inputs.json 记录同值；两次 run 唯一差异是 DRONE_PROFILE_RUNTIME"
+  },
+  "exits": {
+    "043700_preflight_launch": 0,
+    "043700_bounded_trial": 0,
+    "043700_verify_shutdown": 0,
+    "043700_rmuc2027_team_validation": 0,
+    "043700_trial_report": 0
+  },
+  "measurement_conventions": {
+    "043700_direct": "navigation_wall_us 取导航槽入口 steady_clock，setpoint_submit_wall_us 取 sendMav 成功后 steady_clock（runner.cpp:917/1531）",
+    "035253_imu_attitude_spacing": "563.827 ms：3 号机 72.261→72.681 相邻 IMU/姿态 receive_wall_us 间距（收包侧）",
+    "035253_census_bracketed": "645.4 ms：缺口前后最近两条带 receive_wall_us 记录的差值，上界",
+    "not_interchangeable": "两种间接量取样边界不同，均非 setpoint 发送时刻，不能混用或取其一当精确值",
+    "certain_latch": "500 ms steady_clock 门（flight_feedback.hpp:124-127）在 72.681 s（3 号）与 81.901 s（0/1/2 号）锁存，窗口内无导航槽、无 setpoint 提交，原生 failsafe 与心跳缺口均为 false",
+    "sim_vs_wall": "同一缺口 sim 时基 420 ms 与 500 ms 墙钟门时间基准不同，不能直接比较",
+    "control_intention_observability": "control_intention 在 runner.cpp:1492 于导航块内、发送之前无条件写出（protocol.cpp:226），setpointSent 只有 1530 一个调用点且位于 sendMav 成功分支；emit 与发送之间线程可被调度切走，缺口内无新 control_intention 只说明该窗口未记录新的控制意图，不能证明窗内无提交；旧 run 无成功提交的直接墙钟打点，可确定的是 500 ms steady watchdog 锁存"
+  },
+  "navigation_direct_043700": {
+    "0": {
+      "navigation_timing_rows": 7398,
+      "setpoint_submit_rows": 7398,
+      "gap_p50_ms": 20.0,
+      "gap_p99_ms": 21.1,
+      "gap_max_ms": 34.7,
+      "gap_over_100ms": 0,
+      "gap_over_500ms": 0,
+      "setpoint_submit_gap_max_ms": 34.7,
+      "setpoint_submit_gap_over_500ms": 0,
+      "setpoint_gap_latched_rows": 0,
+      "control_intention_sim_gaps_over_100ms": 0,
+      "worst_nav_gaps_ms": [
+        34.7,
+        32.9,
+        29.9,
+        29.8,
+        28.3,
+        26.9
+      ],
+      "unrecoverable_rows": 0
+    },
+    "1": {
+      "navigation_timing_rows": 6914,
+      "setpoint_submit_rows": 6914,
+      "gap_p50_ms": 20.0,
+      "gap_p99_ms": 21.1,
+      "gap_max_ms": 32.2,
+      "gap_over_100ms": 0,
+      "gap_over_500ms": 0,
+      "setpoint_submit_gap_max_ms": 32.2,
+      "setpoint_submit_gap_over_500ms": 0,
+      "setpoint_gap_latched_rows": 0,
+      "control_intention_sim_gaps_over_100ms": 0,
+      "worst_nav_gaps_ms": [
+        32.2,
+        28.8,
+        28.4,
+        26.8,
+        25.9,
+        25.1
+      ],
+      "unrecoverable_rows": 0
+    },
+    "2": {
+      "navigation_timing_rows": 6450,
+      "setpoint_submit_rows": 6450,
+      "gap_p50_ms": 20.0,
+      "gap_p99_ms": 21.3,
+      "gap_max_ms": 34.7,
+      "gap_over_100ms": 0,
+      "gap_over_500ms": 0,
+      "setpoint_submit_gap_max_ms": 34.7,
+      "setpoint_submit_gap_over_500ms": 0,
+      "setpoint_gap_latched_rows": 0,
+      "control_intention_sim_gaps_over_100ms": 0,
+      "worst_nav_gaps_ms": [
+        34.7,
+        32.1,
+        31.0,
+        27.1,
+        26.9,
+        26.7
+      ],
+      "unrecoverable_rows": 0
+    },
+    "3": {
+      "navigation_timing_rows": 5401,
+      "setpoint_submit_rows": 5401,
+      "gap_p50_ms": 20.0,
+      "gap_p99_ms": 21.2,
+      "gap_max_ms": 30.0,
+      "gap_over_100ms": 0,
+      "gap_over_500ms": 0,
+      "setpoint_submit_gap_max_ms": 30.0,
+      "setpoint_submit_gap_over_500ms": 0,
+      "setpoint_gap_latched_rows": 0,
+      "control_intention_sim_gaps_over_100ms": 0,
+      "worst_nav_gaps_ms": [
+        30.0,
+        28.9,
+        27.9,
+        27.7,
+        27.6,
+        27.5
+      ],
+      "unrecoverable_rows": 0
+    }
+  },
+  "navigation_indirect_035253": {
+    "0": {
+      "nav_ticks": 6085,
+      "sim_gaps_over_100ms": 10,
+      "wall_gaps_at_or_over_500ms_bracketed": 1,
+      "top_gaps": [
+        {
+          "sim_start_s": 81.321,
+          "sim_end_s": 81.901,
+          "sim_gap_ms": 580.0,
+          "wall_gap_ms_lower_bound": 748.1
+        },
+        {
+          "sim_start_s": 72.321,
+          "sim_end_s": 72.661,
+          "sim_gap_ms": 340.0,
+          "wall_gap_ms_lower_bound": 448.2
+        },
+        {
+          "sim_start_s": 2.481,
+          "sim_end_s": 2.701,
+          "sim_gap_ms": 220.0,
+          "wall_gap_ms_lower_bound": 354.2
+        }
+      ]
+    },
+    "1": {
+      "nav_ticks": 6081,
+      "sim_gaps_over_100ms": 8,
+      "wall_gaps_at_or_over_500ms_bracketed": 1,
+      "top_gaps": [
+        {
+          "sim_start_s": 81.361,
+          "sim_end_s": 81.901,
+          "sim_gap_ms": 540.0,
+          "wall_gap_ms_lower_bound": 689.5
+        },
+        {
+          "sim_start_s": 72.321,
+          "sim_end_s": 72.661,
+          "sim_gap_ms": 340.0,
+          "wall_gap_ms_lower_bound": 440.2
+        },
+        {
+          "sim_start_s": 2.481,
+          "sim_end_s": 2.701,
+          "sim_gap_ms": 220.0,
+          "wall_gap_ms_lower_bound": 365.8
+        }
+      ]
+    },
+    "2": {
+      "nav_ticks": 6072,
+      "sim_gaps_over_100ms": 8,
+      "wall_gaps_at_or_over_500ms_bracketed": 1,
+      "top_gaps": [
+        {
+          "sim_start_s": 81.321,
+          "sim_end_s": 81.901,
+          "sim_gap_ms": 580.0,
+          "wall_gap_ms_lower_bound": 743.5
+        },
+        {
+          "sim_start_s": 72.361,
+          "sim_end_s": 72.681,
+          "sim_gap_ms": 320.0,
+          "wall_gap_ms_lower_bound": 399.7
+        },
+        {
+          "sim_start_s": 2.481,
+          "sim_end_s": 2.681,
+          "sim_gap_ms": 200.0,
+          "wall_gap_ms_lower_bound": 337.9
+        }
+      ]
+    },
+    "3": {
+      "nav_ticks": 6090,
+      "sim_gaps_over_100ms": 10,
+      "wall_gaps_at_or_over_500ms_bracketed": 2,
+      "top_gaps": [
+        {
+          "sim_start_s": 72.261,
+          "sim_end_s": 72.681,
+          "sim_gap_ms": 420.0,
+          "wall_gap_ms_lower_bound": 645.4
+        },
+        {
+          "sim_start_s": 81.441,
+          "sim_end_s": 81.901,
+          "sim_gap_ms": 460.0,
+          "wall_gap_ms_lower_bound": 602.5
+        },
+        {
+          "sim_start_s": 2.501,
+          "sim_end_s": 2.701,
+          "sim_gap_ms": 200.0,
+          "wall_gap_ms_lower_bound": 313.8
+        }
+      ]
+    }
+  },
+  "profile_stages_043700": {
+    "0": {
+      "camera": {
+        "begin_sim_us": 70341000,
+        "end_sim_us": 70341000,
+        "max_wall_us": 224,
+        "over_100ms": 0,
+        "samples": 7398,
+        "thread_cpu_at_max_us": 225
+      },
+      "camera_request": {
+        "begin_sim_us": 25821000,
+        "end_sim_us": 25821000,
+        "max_wall_us": 114,
+        "over_100ms": 0,
+        "samples": 7397,
+        "thread_cpu_at_max_us": 115
+      },
+      "log_emit": {
+        "begin_sim_us": 39121000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 11092,
+        "over_100ms": 0,
+        "samples": 90728,
+        "thread_cpu_at_max_us": 45
+      },
+      "log_flush": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 9314,
+        "over_100ms": 0,
+        "samples": 7398,
+        "thread_cpu_at_max_us": 24
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 28466,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 1125
+      },
+      "mavlink": {
+        "begin_sim_us": 100761000,
+        "end_sim_us": 100761000,
+        "max_wall_us": 462,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 463
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18484,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 348
+      },
+      "sleep": {
+        "begin_sim_us": 54181000,
+        "end_sim_us": 54181000,
+        "max_wall_us": 6932,
+        "over_100ms": 0,
+        "samples": 68988,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 19001000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 8474,
+        "over_100ms": 0,
+        "samples": 5161,
+        "thread_cpu_at_max_us": 617
+      }
+    },
+    "1": {
+      "camera": {
+        "begin_sim_us": 10281000,
+        "end_sim_us": 10281000,
+        "max_wall_us": 270,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 271
+      },
+      "camera_request": {
+        "begin_sim_us": 102661000,
+        "end_sim_us": 102661000,
+        "max_wall_us": 105,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 105
+      },
+      "log_emit": {
+        "begin_sim_us": 65081000,
+        "end_sim_us": 65081000,
+        "max_wall_us": 9611,
+        "over_100ms": 0,
+        "samples": 85057,
+        "thread_cpu_at_max_us": 34
+      },
+      "log_flush": {
+        "begin_sim_us": 19001000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 8576,
+        "over_100ms": 0,
+        "samples": 6915,
+        "thread_cpu_at_max_us": 16
+      },
+      "loop": {
+        "begin_sim_us": 18901000,
+        "end_sim_us": 18921000,
+        "max_wall_us": 26648,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 701
+      },
+      "mavlink": {
+        "begin_sim_us": 69461000,
+        "end_sim_us": 69461000,
+        "max_wall_us": 420,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 421
+      },
+      "observations": {
+        "begin_sim_us": 65061000,
+        "end_sim_us": 65081000,
+        "max_wall_us": 15180,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 514
+      },
+      "sleep": {
+        "begin_sim_us": 104241000,
+        "end_sim_us": 104241000,
+        "max_wall_us": 3275,
+        "over_100ms": 0,
+        "samples": 64571,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 9366,
+        "over_100ms": 0,
+        "samples": 4843,
+        "thread_cpu_at_max_us": 117
+      }
+    },
+    "2": {
+      "camera": {
+        "begin_sim_us": 47641000,
+        "end_sim_us": 47641000,
+        "max_wall_us": 176,
+        "over_100ms": 0,
+        "samples": 6450,
+        "thread_cpu_at_max_us": 176
+      },
+      "camera_request": {
+        "begin_sim_us": 13261000,
+        "end_sim_us": 13261000,
+        "max_wall_us": 77,
+        "over_100ms": 0,
+        "samples": 6451,
+        "thread_cpu_at_max_us": 78
+      },
+      "log_emit": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 11391,
+        "over_100ms": 0,
+        "samples": 79449,
+        "thread_cpu_at_max_us": 73
+      },
+      "log_flush": {
+        "begin_sim_us": 39341000,
+        "end_sim_us": 39341000,
+        "max_wall_us": 8388,
+        "over_100ms": 0,
+        "samples": 6450,
+        "thread_cpu_at_max_us": 21
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 28457,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 814
+      },
+      "mavlink": {
+        "begin_sim_us": 27441000,
+        "end_sim_us": 27441000,
+        "max_wall_us": 573,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 575
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18035,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 270
+      },
+      "sleep": {
+        "begin_sim_us": 54181000,
+        "end_sim_us": 54181000,
+        "max_wall_us": 6559,
+        "over_100ms": 0,
+        "samples": 59998,
+        "thread_cpu_at_max_us": 4
+      },
+      "tof": {
+        "begin_sim_us": 103081000,
+        "end_sim_us": 103081000,
+        "max_wall_us": 11719,
+        "over_100ms": 0,
+        "samples": 4524,
+        "thread_cpu_at_max_us": 400
+      }
+    },
+    "3": {
+      "camera": {
+        "begin_sim_us": 50761000,
+        "end_sim_us": 50761000,
+        "max_wall_us": 103,
+        "over_100ms": 0,
+        "samples": 5401,
+        "thread_cpu_at_max_us": 104
+      },
+      "camera_request": {
+        "begin_sim_us": 6461000,
+        "end_sim_us": 6461000,
+        "max_wall_us": 117,
+        "over_100ms": 0,
+        "samples": 5400,
+        "thread_cpu_at_max_us": 118
+      },
+      "log_emit": {
+        "begin_sim_us": 39121000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 10881,
+        "over_100ms": 0,
+        "samples": 66689,
+        "thread_cpu_at_max_us": 43
+      },
+      "log_flush": {
+        "begin_sim_us": 78481000,
+        "end_sim_us": 78481000,
+        "max_wall_us": 7835,
+        "over_100ms": 0,
+        "samples": 5401,
+        "thread_cpu_at_max_us": 18
+      },
+      "loop": {
+        "begin_sim_us": 18981000,
+        "end_sim_us": 19001000,
+        "max_wall_us": 25595,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 676
+      },
+      "mavlink": {
+        "begin_sim_us": 4361000,
+        "end_sim_us": 4361000,
+        "max_wall_us": 325,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 326
+      },
+      "observations": {
+        "begin_sim_us": 39101000,
+        "end_sim_us": 39121000,
+        "max_wall_us": 18132,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 259
+      },
+      "sleep": {
+        "begin_sim_us": 51081000,
+        "end_sim_us": 51081000,
+        "max_wall_us": 3639,
+        "over_100ms": 0,
+        "samples": 50240,
+        "thread_cpu_at_max_us": 7
+      },
+      "tof": {
+        "begin_sim_us": 58921000,
+        "end_sim_us": 58921000,
+        "max_wall_us": 8679,
+        "over_100ms": 0,
+        "samples": 3794,
+        "thread_cpu_at_max_us": 321
+      }
+    }
+  },
+  "profile_limits": [
+    "Metric 只有 samples/over_100ms/max_wall_us 及最大值所在 sim 窗口与该次线程 CPU",
+    "没有累计墙钟，不能给阶段占比，也不能把个别导航槽归到具体函数",
+    "计时只在 flight.armed && heartbeat_fresh 期间累计（runner.cpp:583）"
+  ],
+  "physical": {
+    "thresholds": {
+      "home_xy_m": 0.05,
+      "home_z_m": 0.035,
+      "truth_age_s": 0.2
+    },
+    "043700": {
+      "qualified_pressure_n": {
+        "0": [
+          294.0534
+        ],
+        "1": [
+          308.2487
+        ],
+        "2": [
+          305.3396
+        ],
+        "3": [
+          305.0439
+        ]
+      },
+      "landings": [
+        {
+          "vehicle": 0,
+          "xy_m": 0.025731104257084577,
+          "z_m": 0.000993908203562821,
+          "truth_age_s": 0.031
+        },
+        {
+          "vehicle": 1,
+          "xy_m": 0.011741910128875797,
+          "z_m": 0.0009994809593101284,
+          "truth_age_s": 0.031
+        },
+        {
+          "vehicle": 2,
+          "xy_m": 0.024047173489309695,
+          "z_m": 0.0009994642890973626,
+          "truth_age_s": 0.031
+        },
+        {
+          "vehicle": 3,
+          "xy_m": 0.022713319213165366,
+          "z_m": 0.0009994442017042804,
+          "truth_age_s": 0.031
+        }
+      ],
+      "drone_contact_pair_samples": 0,
+      "unrecoverable_events": []
+    },
+    "035253": {
+      "qualified_pressure_n": {
+        "0": [
+          301.9538
+        ],
+        "1": [
+          307.1374,
+          51.9465
+        ],
+        "2": [
+          310.4493
+        ],
+        "3": [
+          294.636
+        ]
+      },
+      "landings": [
+        {
+          "vehicle": 0,
+          "xy_m": 0.7990234615774018,
+          "z_m": 1.2000001433942615,
+          "truth_age_s": 0.007,
+          "passed": false
+        },
+        {
+          "vehicle": 1,
+          "xy_m": 0.6863519405221954,
+          "z_m": 1.3489095517488583,
+          "truth_age_s": 0.007,
+          "passed": false
+        },
+        {
+          "vehicle": 2,
+          "xy_m": 0.8678955101181728,
+          "z_m": 1.3449443398172993,
+          "truth_age_s": 0.007,
+          "passed": false
+        },
+        {
+          "vehicle": 3,
+          "xy_m": 9.697394488705713,
+          "z_m": 1.639890747861948,
+          "truth_age_s": 0.007,
+          "passed": false
+        }
+      ],
+      "drone_contact_pair_samples": 0,
+      "unrecoverable_events": [
+        {
+          "attitude_boot_time_us": 81501000,
+          "attitude_inverted_latched": false,
+          "heartbeat_gap_latched": false,
+          "kind": "unrecoverable",
+          "native_failsafe_latched": false,
+          "phase": "RETURN_ALL",
+          "reason": "OFFBOARD_STREAM_GAP",
+          "setpoint_gap_latched": true,
+          "sim_time_us": 81901000,
+          "source": "ESTIMATE",
+          "vehicle": 0
+        },
+        {
+          "attitude_boot_time_us": 81561000,
+          "attitude_inverted_latched": false,
+          "heartbeat_gap_latched": false,
+          "kind": "unrecoverable",
+          "native_failsafe_latched": false,
+          "phase": "RETURN_ALL",
+          "reason": "OFFBOARD_STREAM_GAP",
+          "setpoint_gap_latched": true,
+          "sim_time_us": 81901000,
+          "source": "ESTIMATE",
+          "vehicle": 1
+        },
+        {
+          "attitude_boot_time_us": 81521000,
+          "attitude_inverted_latched": false,
+          "heartbeat_gap_latched": false,
+          "kind": "unrecoverable",
+          "native_failsafe_latched": false,
+          "phase": "RETURN_ALL",
+          "reason": "OFFBOARD_STREAM_GAP",
+          "setpoint_gap_latched": true,
+          "sim_time_us": 81901000,
+          "source": "ESTIMATE",
+          "vehicle": 2
+        },
+        {
+          "attitude_boot_time_us": 72462000,
+          "attitude_inverted_latched": false,
+          "heartbeat_gap_latched": false,
+          "kind": "unrecoverable",
+          "native_failsafe_latched": false,
+          "phase": "RETURN_ALL",
+          "reason": "OFFBOARD_STREAM_GAP",
+          "setpoint_gap_latched": true,
+          "sim_time_us": 72681000,
+          "source": "ESTIMATE",
+          "vehicle": 3
+        }
+      ]
+    }
+  },
+  "large_files_not_copied": {
+    "043700_run_dir": {
+      "root": "simulation/runtime/run_20261027_043700",
+      "files": {
+        "companion_0.jsonl": {
+          "bytes": 107564549,
+          "sha256": "b5d7ed419b8e03648eceed5e20b39aed473bdd4b990ad1bdf72f5476ea9fa7ce"
+        },
+        "companion_1.jsonl": {
+          "bytes": 105135216,
+          "sha256": "896440f83ec023209778cb8d6e1752a8d936410026feda720c08b18738b4b4e9"
+        },
+        "companion_2.jsonl": {
+          "bytes": 105347587,
+          "sha256": "4f514d8adff84590161e32c9a36d57c757ad2bb0bb73a39c11fc8c8b21973b9f"
+        },
+        "companion_3.jsonl": {
+          "bytes": 104517545,
+          "sha256": "4425dd7c038e3602807e1c5577b22a5c78b4b85b391b509911c8cb192de5cab9"
+        },
+        "team_mission.jsonl": {
+          "bytes": 9342285,
+          "sha256": "b88f34e2156852f0f8bd7f8fd573f133f45e5334e94db8d01c6afd18dfa2328d"
+        },
+        "truth_evaluation_only.jsonl": {
+          "bytes": 3091920,
+          "sha256": "8712554dd23c3ab503ade8fa49b4155d13afc546ec69ff88ecbc7e187c4cf6ba"
+        },
+        "truth_evaluation_only_contacts.jsonl": {
+          "bytes": 649644,
+          "sha256": "abaccb5442f2a11da567e7ab5d80f9fe6ce4690740c7cac6f26279945b609837"
+        },
+        "armor_truth.jsonl": {
+          "bytes": 386687,
+          "sha256": "cec422872b7f8fec67bf84939b0ae5bc3123e2aabfd0f0bedf7326a9d7193557"
+        },
+        "team_status.json": {
+          "bytes": 4833,
+          "sha256": "451b0ffc1daa73840054e6f0ebf88d13b382a012f5341521bb8bb03636450ad7"
+        },
+        "map.json": {
+          "bytes": 12555,
+          "sha256": "ac4ef9f62b964cb102ff8eda32e584ca2c0975cfb3bbc9beb069501817742ca7"
+        },
+        "world.sdf": {
+          "bytes": 14361,
+          "sha256": "d9f096e381c1bd03896d2f0d2a21b40e022af82104d9ca24366ce1f456956d5f"
+        },
+        "sensors.log": {
+          "bytes": 350,
+          "sha256": "ce5a38ad02c9db6d43e7bd00b462514aaefb2f80119513960cf836d7162d558d"
+        }
+      }
+    },
+    "043700_ulogs": [
+      {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_043700/px4_0/log/2026-10-26/20_37_17.ulg",
+        "bytes": 33549960,
+        "sha256": "1f112388c90833c6065225e0a696888d849d925307599f77e01a4a7de51a133b"
+      },
+      {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_043700/px4_1/log/2026-10-26/20_37_16.ulg",
+        "bytes": 31406364,
+        "sha256": "a8ea5072181732b03d9c884b58be01865483d6c9fba7222b85ece0e947d778b8"
+      },
+      {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_043700/px4_2/log/2026-10-26/20_37_16.ulg",
+        "bytes": 29668563,
+        "sha256": "2048867a48688d5c37264db4b239234a5bab4a3d49627a7fe16715340001bb06"
+      },
+      {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_043700/px4_3/log/2026-10-26/20_37_16.ulg",
+        "bytes": 25052123,
+        "sha256": "3ffcb10216bff08c52d86d402a884276ef72a396a045d8588f003270a07b1298"
+      }
+    ],
+    "035253": {
+      "companion_3.jsonl": {
+        "bytes": 72684585,
+        "sha256": "e2eebe792bc3b442cecb66f5cb65b6b24e8daa4b9d8cb0129909250ff2f2404f"
+      },
+      "px4_3_ulog": {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_035253/px4_3/log/2026-10-26/19_53_12.ulg",
+        "bytes": 22008874,
+        "sha256": "53e8039c1517585f5b1a300bbf374c24502de5e81e60fbedce91246d6a38b0a6"
+      },
+      "note": "035253 的 companion_0/1/2 与 px4_0/1/2 ULog 当时未登记哈希，本目录不补算"
+    }
+  },
+  "limitations": [
+    "043700 未复现 035253 的导航槽卡顿：源码未改、单次运行，轨迹与接触时刻不同，不构成已修复",
+    "两次 run 都有 profiler 之外的差异（运行长度、接触时刻），不能作同条件 A/B",
+    "image timing 在两次 run 中都因父目录不存在而关闭，无该路数据",
+    "隔离 1000-equal-density 模型的 SITL，不等同 Nano 或实物板端"
+  ],
+  "sums_file": {
+    "name": "SHA256SUMS.txt",
+    "sha256": "2bcd4a833dab2d211aaa132d025f1c191d779ccbac4e197edf224f20abb1be38",
+    "lines": 18
+  }
+}

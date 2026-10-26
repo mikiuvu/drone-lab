@@ -1,0 +1,64 @@
+{
+  "schema": "full-mission-profile-plan/1",
+  "arm": "A-profile-only",
+  "baseline_run": "simulation/runtime/run_20261027_035253",
+  "expected_head": "97ea5b81a1129bdbb136de0987e9036988508d9a",
+  "previous_head": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+  "diff_base": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+  "allowed_diff_prefix": "docs/research-20261026/",
+  "single_change": {
+    "name": "DRONE_PROFILE_RUNTIME",
+    "value": "1",
+    "why": "runner.cpp:75 already implements the stage profiler; enabling it adds navigation_timing rows (runner.cpp:1545-1550) without touching control, filters or logging volume of other rows"
+  },
+  "mission": "team_contact",
+  "sim_seconds": 220,
+  "map": "/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json",
+  "model_dir": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density",
+  "model_lock_expected": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+  "repo_inputs": {
+    "simulation/launch_linux.py": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+    "simulation/tests/bounded_trial.py": "f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb",
+    "simulation/tests/rmuc2027_team_validation.py": "9a68f364b39c5f4dbe7d8672c50f68cf16630dbb947441b036ac1a4fa6efa973",
+    "simulation/trial_report.py": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+    "build/rmuc2027/verify_shutdown.py": "bd9f1185442a1081915c13a852a983126cd6c6227cf6a65ad6de0d9cf866391b",
+    "simulation/maps/rmuc_2027.json": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+    "simulation/worlds/rmuc_2027.sdf": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a",
+    "simulation/config.json": "9ddf3f8bf1f6a20932e79b23fbe66848e9b5721a579e42f4eadcf264c3b7429a",
+    "simulation/models/terrain/rmuc_2027/terrain_triangles.f32": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+    "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+  },
+  "known_tracked_dirty": {
+    "simulation/launch_linux.py": "工作区带既有 micro 模型 mtime 刷新 hunk；运行读的是磁盘文件，锁的是磁盘 SHA，与 run_20261027_035253 完全一致",
+    "simulation/trial_report.py": "工作区带既有压力事件报告 hunk；同上，磁盘 SHA 未变"
+  },
+  "wsl_binaries": {
+    "/home/devcontainers/drone-sim/build-sensors/sensor_gateway": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+    "/home/devcontainers/drone-sim/build-companion/drone_companion_runner": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4"
+  },
+  "record_environment": {
+    "DRONE_PROFILE_RUNTIME": "1",
+    "DRONE_RECORD_IMU_INPUT": "1",
+    "DRONE_RECORD_FLOW_INPUT": "1",
+    "DRONE_RECORD_TOF_INPUT": "1",
+    "DRONE_RECORD_HEIGHT_INPUT": "1",
+    "DRONE_RECORD_LANDING_INPUT": "1",
+    "DRONE_RECORD_IMAGE_TIMING": "1",
+    "DRONE_IMAGE_TIMING_PATH": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/full-mission-1000-equal-density-next/gateway-image-timing.log"
+  },
+  "image_timing_note": "路径与 run_20261027_035253 逐字相同且其父目录仍不存在，因此网关图像时序诊断保持关闭，本臂唯一变化仍是 DRONE_PROFILE_RUNTIME。要打开它是另一条独立臂。",
+  "runtime_root": {
+    "path": "/mnt/d/Robomaster code/drone/simulation/runtime/run_<ts>",
+    "source": "simulation/launch_linux.py:630 固定 ROOT/'runtime'/run_<时间戳>，无 CLI 选项"
+  },
+  "acceptance_thresholds": {
+    "armor_pressure_min_force_n": 50.0,
+    "truth_home_xy_m": 0.05,
+    "truth_home_z_m": 0.035,
+    "truth_max_age_s": 0.2,
+    "inter_drone_collision_allowed": false,
+    "unrecoverable_allowed": false,
+    "native_fresh_landed_disarmed": true
+  },
+  "global_state_side_effect": "simulation/runtime/manager.json 会被本次运行覆盖，运行前快照、运行后记录 SHA"
+}
