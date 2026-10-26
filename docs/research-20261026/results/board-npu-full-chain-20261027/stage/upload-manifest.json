@@ -1,0 +1,101 @@
+{
+  "board_dir": "/root/codex-bench/full-chain-20261026T200150Z",
+  "files": [
+    {
+      "name": "algorithm_load_test",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/algorithm_load_test",
+      "bytes": 690424,
+      "sha256": "02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8"
+    },
+    {
+      "name": "model.cvimodel",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/model.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "name": "poses.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+    },
+    {
+      "name": "terrain_fixed.f32",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/terrain_fixed.f32",
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742"
+    },
+    {
+      "name": "npu-vision.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/npu-vision.json",
+      "bytes": 2833,
+      "sha256": "eacd260ccc71b299dfb7d8cca65b6cd020be2266be29ed5faecb16135bcf8ea4"
+    },
+    {
+      "name": "frames-manifest.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames-manifest.json",
+      "bytes": 2931,
+      "sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e"
+    },
+    {
+      "name": "npu-vision-reference-source.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/npu-vision-reference-source.json",
+      "bytes": 2202,
+      "sha256": "095aff6ed7d0fba4cb759ad91c9791fe21d5d1979dda1c19c19b42d88c239cb2"
+    },
+    {
+      "name": "monitor.sh",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/monitor.sh",
+      "bytes": 1268,
+      "sha256": "343dc0cbf121b6e46b9a561d8f219588f36c3819c74a4b006b6619aeabfa975e"
+    },
+    {
+      "name": "baseline.sh",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/baseline.sh",
+      "bytes": 552,
+      "sha256": "581bd95a9167a8eb7d0d311f9835e2925288d610360955560c0849b769117205"
+    },
+    {
+      "name": "frame_000006.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "name": "frame_000300.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "name": "frame_000700.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "name": "frame_000842.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "name": "frame_001100.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "name": "frame_001400.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "name": "frame_001600.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200150Z/frames/frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"ok": false, "fatal": "FileNotFoundError: [Errno 2] No such file", "steps": ["ssh_connect", "board_identity", "runtime_libraries", "preflight_no_process", "board_dir_create", "sftp_upload", "board_sha_verify", "baseline_5s"]}

@@ -1,0 +1,1 @@
+cd /root/codex-bench/full-chain-20261026T200150Z && LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib ./algorithm_load_test --vision-backend npu --npu-config ./npu-vision.json --frames-dir ./frames --terrain ./terrain_fixed.f32 --poses ./poses.json --mode paced --seconds 20 --camera-hz 15 --tof-hz 15 --output ./out-npu-15hz-a.json

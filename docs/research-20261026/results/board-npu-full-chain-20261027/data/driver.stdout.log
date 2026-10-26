@@ -1,0 +1,1 @@
+{"ok": true, "board_dir": "/root/codex-bench/full-chain-20261026T200150Z", "runs": [{"case": "24hz-a", "exit": 0, "pnp_valid": 132, "world_valid": 132}, {"case": "24hz-b", "exit": 0, "pnp_valid": 133, "world_valid": 133}, {"case": "15hz-a", "exit": 0, "pnp_valid": 132, "world_valid": 132}]}

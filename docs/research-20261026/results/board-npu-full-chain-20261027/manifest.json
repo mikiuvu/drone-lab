@@ -1,0 +1,597 @@
+{
+  "schema": "board-npu-full-chain-report-manifest/v1",
+  "tag": "board-npu-full-chain-20261027",
+  "recorded_utc": "2026-10-26T20:47:44Z",
+  "report_root": "docs/research-20261026/results/board-npu-full-chain-20261027",
+  "source_run_dir": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z",
+  "board_dir": "/root/codex-bench/full-chain-20261026T200150Z",
+  "board": {
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "uptime_start_s": 50070.05,
+    "uptime_end_s": 50154.84
+  },
+  "artifacts": {
+    "algorithm_load_test": {
+      "bytes": 690424,
+      "sha256": "02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8"
+    },
+    "model_cvimodel": {
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "npu_vision_config": {
+      "bytes": 2833,
+      "sha256": "eacd260ccc71b299dfb7d8cca65b6cd020be2266be29ed5faecb16135bcf8ea4"
+    },
+    "poses_json": {
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+    },
+    "terrain_fixture": {
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742"
+    },
+    "frames_manifest": {
+      "bytes": 2931,
+      "sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e"
+    },
+    "frames_total_bytes": 6451418
+  },
+  "uint8_reference": {
+    "candidate": {
+      "path": "build/npu-normalization-isolation-20261024/infantry_v8n_cv181x_BF16_dwconv_fusedid.cvimodel",
+      "bytes": 7730328,
+      "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda"
+    },
+    "baseline": {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "evidence": "docs/research-20261024/results/npu-uint8-board-20261024/compare-report.json"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "role": "按原始字节保存副本",
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+      "copied_from": null,
+      "original_bytes": null,
+      "original_sha256": null,
+      "byte_identical_to_original": null
+    },
+    {
+      "path": "README.md",
+      "role": "正式报告",
+      "bytes": 35666,
+      "sha256": "336c1330b3eccc6ea003665cb80656aff6017482a5c2a2e3f4f83567fe4e0f1d",
+      "copied_from": null,
+      "original_bytes": null,
+      "original_sha256": null,
+      "byte_identical_to_original": null
+    },
+    {
+      "path": "attempts/20261026T200018Z/baseline.sh",
+      "role": "失败部署使用的 baseline 脚本（14 行 CRLF）",
+      "bytes": 566,
+      "sha256": "12d9699096d01dbf4ad2cfcd5b2256f00356c1a1ddc57a3e38ee6b9a8f5fc1a8",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200018Z/stage/baseline.sh",
+      "original_bytes": 566,
+      "original_sha256": "12d9699096d01dbf4ad2cfcd5b2256f00356c1a1ddc57a3e38ee6b9a8f5fc1a8",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200018Z/driver.stdout.log",
+      "role": "失败部署原始驱动输出",
+      "bytes": 295,
+      "sha256": "7fb69ec30fb3def5e0bf499ad1c361be7939570e928a1aa371c92ec7f51fe917",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200018Z/driver.stdout.log",
+      "original_bytes": 295,
+      "original_sha256": "7fb69ec30fb3def5e0bf499ad1c361be7939570e928a1aa371c92ec7f51fe917",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200018Z/receipt.json",
+      "role": "失败部署原始 receipt（baseline 脚本语法错误）",
+      "bytes": 7778,
+      "sha256": "f2e24c11fc49e5f4359ffdda6abe14a173ac22b68935cdbc03f3bf78abf1b37a",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200018Z/receipt.json",
+      "original_bytes": 7778,
+      "original_sha256": "f2e24c11fc49e5f4359ffdda6abe14a173ac22b68935cdbc03f3bf78abf1b37a",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200051Z/24hz-a.command.txt",
+      "role": "失败部署已下发的板端命令",
+      "bytes": 322,
+      "sha256": "2f090050dca9d7f9baf1860b43d98db1f2bfeea9c1990efe8c61d1c84d3579f6",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200051Z/24hz-a.command.txt",
+      "original_bytes": 322,
+      "original_sha256": "2f090050dca9d7f9baf1860b43d98db1f2bfeea9c1990efe8c61d1c84d3579f6",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200051Z/24hz-a.json",
+      "role": "失败部署的结果文件（0 字节）",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200051Z/24hz-a.json",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200051Z/driver.stdout.log",
+      "role": "失败部署原始驱动输出",
+      "bytes": 228,
+      "sha256": "2f48853c22f7ade6af203981375a8da6a3d1da8a82ef98b1decb83dc4c7ae0c4",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200051Z/driver.stdout.log",
+      "original_bytes": 228,
+      "original_sha256": "2f48853c22f7ade6af203981375a8da6a3d1da8a82ef98b1decb83dc4c7ae0c4",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "attempts/20261026T200051Z/receipt.json",
+      "role": "失败部署原始 receipt（未取得用例退出码）",
+      "bytes": 8152,
+      "sha256": "65d63916dd846959a9f88770ee13ac1c513665101580c4148458e949ab26eee1",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200051Z/receipt.json",
+      "original_bytes": 8152,
+      "original_sha256": "65d63916dd846959a9f88770ee13ac1c513665101580c4148458e949ab26eee1",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/baseline.tsv",
+      "role": "板端 5 s 只读基线，0.5 s 采样",
+      "bytes": 845,
+      "sha256": "fef5c298804c0c4e3e809ab39c0145fae55e6531faa897c06834bee248795446",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/baseline.tsv",
+      "original_bytes": 845,
+      "original_sha256": "fef5c298804c0c4e3e809ab39c0145fae55e6531faa897c06834bee248795446",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/driver.stdout.log",
+      "role": "部署驱动输出：三用例退出码与 PnP 计数",
+      "bytes": 293,
+      "sha256": "5f34995abb6898de045489bb9a359168533be2984d8d2b505b50d92e84896e7c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/driver.stdout.log",
+      "original_bytes": 293,
+      "original_sha256": "5f34995abb6898de045489bb9a359168533be2984d8d2b505b50d92e84896e7c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/evidence-manifest.json",
+      "role": "原始证据目录逐文件清单（含未复制大文件哈希）",
+      "bytes": 9877,
+      "sha256": "df3cf67f57a4cc146e4c3f56eff211e31d59a916986d0ecf56ca898d252b368c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/evidence-manifest.json",
+      "original_bytes": 9877,
+      "original_sha256": "df3cf67f57a4cc146e4c3f56eff211e31d59a916986d0ecf56ca898d252b368c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/postcheck.json",
+      "role": "运行结束后的只读占用核对与 boot_id / 温度 / 磁盘",
+      "bytes": 2803,
+      "sha256": "4016b04b0da2b135baf86ab508e11f6358ba85ff655b8890c0529ba3471eb10c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/postcheck.json",
+      "original_bytes": 2803,
+      "original_sha256": "4016b04b0da2b135baf86ab508e11f6358ba85ff655b8890c0529ba3471eb10c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/receipt.json",
+      "role": "板端执行 receipt：部署、命令、退出码、运行时与监视核对",
+      "bytes": 28308,
+      "sha256": "4c1ab3b9ca03124c855f67db7b6990a7014448091cf58f140666b31f3555d0a6",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/receipt.json",
+      "original_bytes": 28308,
+      "original_sha256": "4c1ab3b9ca03124c855f67db7b6990a7014448091cf58f140666b31f3555d0a6",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.command.txt",
+      "role": "15hz-a 板端命令",
+      "bytes": 322,
+      "sha256": "145d8303a42040f48093451a03d206a39503bcfcbd78acdf8604c3cd5135860c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.command.txt",
+      "original_bytes": 322,
+      "original_sha256": "145d8303a42040f48093451a03d206a39503bcfcbd78acdf8604c3cd5135860c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.exit.txt",
+      "role": "15hz-a 进程退出码",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.exit.txt",
+      "original_bytes": 2,
+      "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.json",
+      "role": "15hz-a 运行结果 JSON",
+      "bytes": 25074,
+      "sha256": "b41a7f70f53e98b74935459aed5303401251c24d7a156f5171bacb2295f001ca",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.json",
+      "original_bytes": 25074,
+      "original_sha256": "b41a7f70f53e98b74935459aed5303401251c24d7a156f5171bacb2295f001ca",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.maps.txt",
+      "role": "15hz-a 运行期 libcviruntime 映射",
+      "bytes": 492,
+      "sha256": "408696fd20a3004a23b2ef6d7e896deec457f6cc52f4d5d7eec33fca2dfac21c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.maps.txt",
+      "original_bytes": 492,
+      "original_sha256": "408696fd20a3004a23b2ef6d7e896deec457f6cc52f4d5d7eec33fca2dfac21c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.monitor.tsv",
+      "role": "15hz-a 外侧 0.5 s 资源采样",
+      "bytes": 3344,
+      "sha256": "1fabe28a6f5b99cc027b6f8cbfed96f7f606b7bbc5aff00bf78a1d6266a3e4aa",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.monitor.tsv",
+      "original_bytes": 3344,
+      "original_sha256": "1fabe28a6f5b99cc027b6f8cbfed96f7f606b7bbc5aff00bf78a1d6266a3e4aa",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.stderr.txt",
+      "role": "15hz-a 原始 stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.stderr.txt",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/15hz-a.stdout.txt",
+      "role": "15hz-a 原始 stdout",
+      "bytes": 25216,
+      "sha256": "0dddf37cebaf9b745e735dde86727544a7bc049b0918dace1cade014153a8104",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/15hz-a.stdout.txt",
+      "original_bytes": 25216,
+      "original_sha256": "0dddf37cebaf9b745e735dde86727544a7bc049b0918dace1cade014153a8104",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.command.txt",
+      "role": "24hz-a 板端命令",
+      "bytes": 322,
+      "sha256": "9a0ceee66727d6af34ed264ba97140f02d71a4bfccfca442ef71e5313fd4c89d",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.command.txt",
+      "original_bytes": 322,
+      "original_sha256": "9a0ceee66727d6af34ed264ba97140f02d71a4bfccfca442ef71e5313fd4c89d",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.exit.txt",
+      "role": "24hz-a 进程退出码",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.exit.txt",
+      "original_bytes": 2,
+      "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.json",
+      "role": "24hz-a 运行结果 JSON",
+      "bytes": 25084,
+      "sha256": "33b90913bd258da45f7faeeecd76b7d4c6878af18b20fdba7ddb5189283ca6fa",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.json",
+      "original_bytes": 25084,
+      "original_sha256": "33b90913bd258da45f7faeeecd76b7d4c6878af18b20fdba7ddb5189283ca6fa",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.maps.txt",
+      "role": "24hz-a 运行期 libcviruntime 映射",
+      "bytes": 492,
+      "sha256": "55f7eea97589465c80ae20d936b0688eab5ede031a022ef96d87634559f349bc",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.maps.txt",
+      "original_bytes": 492,
+      "original_sha256": "55f7eea97589465c80ae20d936b0688eab5ede031a022ef96d87634559f349bc",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.monitor.tsv",
+      "role": "24hz-a 外侧 0.5 s 资源采样",
+      "bytes": 3334,
+      "sha256": "0b4ab6e6a6fa2bf69779ce680e7f359dec0396554c5afd154aee60583225ecba",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.monitor.tsv",
+      "original_bytes": 3334,
+      "original_sha256": "0b4ab6e6a6fa2bf69779ce680e7f359dec0396554c5afd154aee60583225ecba",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.stderr.txt",
+      "role": "24hz-a 原始 stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.stderr.txt",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-a.stdout.txt",
+      "role": "24hz-a 原始 stdout",
+      "bytes": 25226,
+      "sha256": "0022ebcb123870eac51b938c4bec2e8fcddcfc9e469123c4cc7bff16a0b914f5",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-a.stdout.txt",
+      "original_bytes": 25226,
+      "original_sha256": "0022ebcb123870eac51b938c4bec2e8fcddcfc9e469123c4cc7bff16a0b914f5",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.command.txt",
+      "role": "24hz-b 板端命令",
+      "bytes": 322,
+      "sha256": "409d34ba9cfab6114ee6e43f2067d1f7324f3bdf409ca3f54874e81a88d71e28",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.command.txt",
+      "original_bytes": 322,
+      "original_sha256": "409d34ba9cfab6114ee6e43f2067d1f7324f3bdf409ca3f54874e81a88d71e28",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.exit.txt",
+      "role": "24hz-b 进程退出码",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.exit.txt",
+      "original_bytes": 2,
+      "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.json",
+      "role": "24hz-b 运行结果 JSON",
+      "bytes": 25090,
+      "sha256": "4097cc431fa6f5cb040420159f7d68f56d8c255892447fea4364ccdb5b6f1d87",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.json",
+      "original_bytes": 25090,
+      "original_sha256": "4097cc431fa6f5cb040420159f7d68f56d8c255892447fea4364ccdb5b6f1d87",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.maps.txt",
+      "role": "24hz-b 运行期 libcviruntime 映射",
+      "bytes": 492,
+      "sha256": "19e141c5d0c3bcc830d29a44bee0f9a5e19cf0654dd670aa4c997769d036d93b",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.maps.txt",
+      "original_bytes": 492,
+      "original_sha256": "19e141c5d0c3bcc830d29a44bee0f9a5e19cf0654dd670aa4c997769d036d93b",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.monitor.tsv",
+      "role": "24hz-b 外侧 0.5 s 资源采样",
+      "bytes": 3335,
+      "sha256": "14c04a2de195eea26d10152d0634203b4867284fc44fafd21b843082e7928161",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.monitor.tsv",
+      "original_bytes": 3335,
+      "original_sha256": "14c04a2de195eea26d10152d0634203b4867284fc44fafd21b843082e7928161",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.stderr.txt",
+      "role": "24hz-b 原始 stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.stderr.txt",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/runs/24hz-b.stdout.txt",
+      "role": "24hz-b 原始 stdout",
+      "bytes": 25232,
+      "sha256": "f22dfbf6f615c913901e7b82ed18b4ba70feaa514376b8c4b08152d12b70b18c",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/24hz-b.stdout.txt",
+      "original_bytes": 25232,
+      "original_sha256": "f22dfbf6f615c913901e7b82ed18b4ba70feaa514376b8c4b08152d12b70b18c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/summary.json",
+      "role": "三用例汇总：环境、阶段统计、调度、资源与重复性",
+      "bytes": 62071,
+      "sha256": "5476792121f7decdf85609a08b1150dbde8364ca135374cbce79db7fc1621576",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/summary.json",
+      "original_bytes": 62071,
+      "original_sha256": "5476792121f7decdf85609a08b1150dbde8364ca135374cbce79db7fc1621576",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "data/terrain-fixture-provenance.json",
+      "role": "地形与位姿夹具的来源、格式、几何范围",
+      "bytes": 5839,
+      "sha256": "608bf56c0de38e81710335c72e16e577af475240ef82602347709bb90655340a",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/terrain-fixture-provenance.json",
+      "original_bytes": 5839,
+      "original_sha256": "608bf56c0de38e81710335c72e16e577af475240ef82602347709bb90655340a",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/check_tables.py",
+      "role": "Markdown 表格列数检查脚本",
+      "bytes": 628,
+      "sha256": "aea5729a81a2c3241d28cafb2137f3381e0695fd6f5f791536e85bb3db0baeba",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/check_tables.py",
+      "original_bytes": 628,
+      "original_sha256": "aea5729a81a2c3241d28cafb2137f3381e0695fd6f5f791536e85bb3db0baeba",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/refresh_manifest.py",
+      "role": "原始证据目录清单生成脚本",
+      "bytes": 2099,
+      "sha256": "fa38506660d8d1899ad404fc3a0e89a252ebf262b89885f02b0b01fd36bcf086",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/refresh_manifest.py",
+      "original_bytes": 2099,
+      "original_sha256": "fa38506660d8d1899ad404fc3a0e89a252ebf262b89885f02b0b01fd36bcf086",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/summarize.py",
+      "role": "由原始 JSON 生成 summary.json 的脚本",
+      "bytes": 40374,
+      "sha256": "f1df5a15c8360c397f12a87ee3657b4e1fb5c2c27432dad0bfeba6b6f02c83bb",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/summarize.py",
+      "original_bytes": 40374,
+      "original_sha256": "f1df5a15c8360c397f12a87ee3657b4e1fb5c2c27432dad0bfeba6b6f02c83bb",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/terrain_provenance.py",
+      "role": "生成地形夹具来源记录的脚本",
+      "bytes": 6288,
+      "sha256": "f24813db3c1d7baf08e5f04074aea7eacaa8314c6ba88b307b5d195f186272a7",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/terrain_provenance.py",
+      "original_bytes": 6288,
+      "original_sha256": "f24813db3c1d7baf08e5f04074aea7eacaa8314c6ba88b307b5d195f186272a7",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/verify_report_numbers.py",
+      "role": "报告数值与原始 JSON 的逐项核对脚本",
+      "bytes": 6340,
+      "sha256": "c584d4a849310586830881d8be3cec957ddc83e3738616f988466767128b71ad",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/verify_report_numbers.py",
+      "original_bytes": 6340,
+      "original_sha256": "c584d4a849310586830881d8be3cec957ddc83e3738616f988466767128b71ad",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/baseline.sh",
+      "role": "板端 5 s 只读基线脚本",
+      "bytes": 552,
+      "sha256": "581bd95a9167a8eb7d0d311f9835e2925288d610360955560c0849b769117205",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/baseline.sh",
+      "original_bytes": 552,
+      "original_sha256": "581bd95a9167a8eb7d0d311f9835e2925288d610360955560c0849b769117205",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/frames-manifest.json",
+      "role": "7 张 PPM 的来源与像素哈希",
+      "bytes": 2931,
+      "sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/frames-manifest.json",
+      "original_bytes": 2931,
+      "original_sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/monitor.sh",
+      "role": "板端 0.5 s 资源采样脚本",
+      "bytes": 1268,
+      "sha256": "343dc0cbf121b6e46b9a561d8f219588f36c3819c74a4b006b6619aeabfa975e",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/monitor.sh",
+      "original_bytes": 1268,
+      "original_sha256": "343dc0cbf121b6e46b9a561d8f219588f36c3819c74a4b006b6619aeabfa975e",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/npu-vision-reference-source.json",
+      "role": "reference calibration 原始配置与数值来源",
+      "bytes": 2202,
+      "sha256": "095aff6ed7d0fba4cb759ad91c9791fe21d5d1979dda1c19c19b42d88c239cb2",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/npu-vision-reference-source.json",
+      "original_bytes": 2202,
+      "original_sha256": "095aff6ed7d0fba4cb759ad91c9791fe21d5d1979dda1c19c19b42d88c239cb2",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/npu-vision.json",
+      "role": "板端实际 NPU 视觉配置",
+      "bytes": 2833,
+      "sha256": "eacd260ccc71b299dfb7d8cca65b6cd020be2266be29ed5faecb16135bcf8ea4",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/npu-vision.json",
+      "original_bytes": 2833,
+      "original_sha256": "eacd260ccc71b299dfb7d8cca65b6cd020be2266be29ed5faecb16135bcf8ea4",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "stage/upload-manifest.json",
+      "role": "板端部署逐文件清单",
+      "bytes": 3860,
+      "sha256": "e67b61a4cccb313d97a7d3165055ee045001391ff698b87e8ad396057c43b9b0",
+      "copied_from": "work/uwb-free-validation-20261026/board/full-chain-next/new-real-runs/20261026T200150Z/stage/upload-manifest.json",
+      "original_bytes": 3860,
+      "original_sha256": "e67b61a4cccb313d97a7d3165055ee045001391ff698b87e8ad396057c43b9b0",
+      "byte_identical_to_original": true
+    }
+  ],
+  "excluded": [
+    {
+      "path": "stage/algorithm_load_test",
+      "bytes": 690424,
+      "sha256": "02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8"
+    },
+    {
+      "path": "stage/model.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "path": "stage/terrain_fixed.f32",
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742"
+    },
+    {
+      "path": "stage/poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+    },
+    {
+      "path": "stage/frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "path": "stage/frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "path": "stage/frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "path": "stage/frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "path": "stage/frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "path": "stage/frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "path": "stage/frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ],
+  "totals": {
+    "files": 48,
+    "bytes": 395830,
+    "scope": "manifest.json 与 SHA256SUMS 之外的收录文件"
+  }
+}

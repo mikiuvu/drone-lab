@@ -1,0 +1,195 @@
+{
+  "tag": "20261026T200018Z",
+  "board_host": "10.132.85.1",
+  "board_dir": "/root/codex-bench/full-chain-20261026T200018Z",
+  "host_utc_start": "2026-10-26T20:00:22.106459+00:00",
+  "known_hosts": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+  "known_hosts_sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1",
+  "steps": [
+    {
+      "name": "ssh_connect",
+      "ok": true,
+      "detail": "strict known_hosts, paramiko RejectPolicy",
+      "host_utc": "2026-10-26T20:00:22.473276+00:00"
+    },
+    {
+      "name": "board_identity",
+      "ok": true,
+      "detail": {
+        "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+        "uptime_start_s": 49977.47,
+        "df_root": "/dev/mmcblk0p2        15190520   2563060  11987272  18% /"
+      },
+      "host_utc": "2026-10-26T20:00:22.566475+00:00"
+    },
+    {
+      "name": "runtime_libraries",
+      "ok": true,
+      "detail": {
+        "libcviruntime_path": "/usr/bin/lib/libcviruntime.so",
+        "libcviruntime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+        "clk_tck": 100,
+        "libatomic": "lrwxrwxrwx    1 root     root            18 Jan 14  2026 /usr/lib/libatomic.so.1 -> libatomic.so.1.2.0",
+        "npu_usage_counter": "unavailable: /proc/tpu/usage_profiling disabled"
+      },
+      "host_utc": "2026-10-26T20:00:22.740052+00:00"
+    },
+    {
+      "name": "preflight_no_process",
+      "ok": true,
+      "detail": "clean",
+      "host_utc": "2026-10-26T20:00:22.764343+00:00"
+    },
+    {
+      "name": "board_dir_create",
+      "ok": true,
+      "detail": "/root/codex-bench/full-chain-20261026T200018Z",
+      "host_utc": "2026-10-26T20:00:22.826410+00:00"
+    },
+    {
+      "name": "sftp_upload",
+      "ok": true,
+      "detail": "16 files",
+      "host_utc": "2026-10-26T20:00:30.099312+00:00"
+    },
+    {
+      "name": "board_sha_verify",
+      "ok": true,
+      "detail": "16 files matched",
+      "host_utc": "2026-10-26T20:00:32.104477+00:00"
+    }
+  ],
+  "uploads": [
+    {
+      "name": "algorithm_load_test",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/algorithm_load_test",
+      "bytes": 690424,
+      "sha256": "02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8",
+      "host_utc": "2026-10-26T20:00:23.131494+00:00"
+    },
+    {
+      "name": "model.cvimodel",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/model.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "host_utc": "2026-10-26T20:00:26.319260+00:00"
+    },
+    {
+      "name": "poses.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f",
+      "host_utc": "2026-10-26T20:00:26.459747+00:00"
+    },
+    {
+      "name": "terrain_fixed.f32",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/terrain_fixed.f32",
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742",
+      "host_utc": "2026-10-26T20:00:27.819180+00:00"
+    },
+    {
+      "name": "npu-vision.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/npu-vision.json",
+      "bytes": 2937,
+      "sha256": "6cfb836530aa5492a0ea094b1717f42c3d1828e3da34bbd0b2f39403e1a0b8ae",
+      "host_utc": "2026-10-26T20:00:27.847833+00:00"
+    },
+    {
+      "name": "frames-manifest.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frames-manifest.json",
+      "bytes": 2931,
+      "sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e",
+      "host_utc": "2026-10-26T20:00:27.876882+00:00"
+    },
+    {
+      "name": "npu-vision-reference-source.json",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/npu-vision-reference-source.json",
+      "bytes": 2202,
+      "sha256": "095aff6ed7d0fba4cb759ad91c9791fe21d5d1979dda1c19c19b42d88c239cb2",
+      "host_utc": "2026-10-26T20:00:27.906348+00:00"
+    },
+    {
+      "name": "monitor.sh",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/monitor.sh",
+      "bytes": 1299,
+      "sha256": "c1a0f09121451e7ab9e3eadcdee758c7cca1004d5a769655d205b1e4dda5da15",
+      "host_utc": "2026-10-26T20:00:27.935314+00:00"
+    },
+    {
+      "name": "baseline.sh",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/baseline.sh",
+      "bytes": 566,
+      "sha256": "12d9699096d01dbf4ad2cfcd5b2256f00356c1a1ddc57a3e38ee6b9a8f5fc1a8",
+      "host_utc": "2026-10-26T20:00:27.963011+00:00"
+    },
+    {
+      "name": "frame_000006.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+      "host_utc": "2026-10-26T20:00:28.267199+00:00"
+    },
+    {
+      "name": "frame_000300.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+      "host_utc": "2026-10-26T20:00:28.571145+00:00"
+    },
+    {
+      "name": "frame_000700.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+      "host_utc": "2026-10-26T20:00:28.874888+00:00"
+    },
+    {
+      "name": "frame_000842.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+      "host_utc": "2026-10-26T20:00:29.186357+00:00"
+    },
+    {
+      "name": "frame_001100.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+      "host_utc": "2026-10-26T20:00:29.495231+00:00"
+    },
+    {
+      "name": "frame_001400.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+      "host_utc": "2026-10-26T20:00:29.795482+00:00"
+    },
+    {
+      "name": "frame_001600.ppm",
+      "dest": "/root/codex-bench/full-chain-20261026T200018Z/frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+      "host_utc": "2026-10-26T20:00:30.099312+00:00"
+    }
+  ],
+  "runs": [],
+  "baseline": null,
+  "failures": [
+    "baseline sampler failed rc=2: baseline.sh: line 15: syntax error: unexpected end of file (expecting \"do\")\n"
+  ],
+  "board": {
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "uptime_start_s": 49977.47,
+    "df_root": "/dev/mmcblk0p2        15190520   2563060  11987272  18% /"
+  },
+  "runtime": {
+    "libcviruntime_path": "/usr/bin/lib/libcviruntime.so",
+    "libcviruntime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "clk_tck": 100,
+    "libatomic": "lrwxrwxrwx    1 root     root            18 Jan 14  2026 /usr/lib/libatomic.so.1 -> libatomic.so.1.2.0",
+    "npu_usage_counter": "unavailable: /proc/tpu/usage_profiling disabled"
+  },
+  "fatal": "RuntimeError: baseline sampler failed rc=2: baseline.sh: line 15: syntax error: unexpected end of file (expecting \"do\")\n",
+  "host_utc_end": "2026-10-26T20:00:32.129387+00:00"
+}
