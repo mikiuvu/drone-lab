@@ -30,13 +30,97 @@ GAZEBO_ENV_KEYS = (
     "GZ_SIM_RESOURCE_PATH",
     "GZ_SIM_SYSTEM_PLUGIN_PATH",
 )
+MICRO_CONTRACT_KEYS = (
+    "tof_origins_body_m",
+    "tof_yaw_rad",
+    "tof_pitch_down_rad",
+    "tof_hfov_rad",
+    "tof_vfov_rad",
+)
+
+
+# @brief 核对显式 micro 模型目录的启动输入，缺项在启动进程前失败。
+# @param model_root 显式模型目录的绝对路径。
+# @param count 本次运行的机体数量，逐机检查 model.sdf 与 model.config。
+# @return 已解析的传感器契约。
+# @note 该目录按只读输入使用，这里只读取，不复制或刷新四机模型。
+def read_model_inputs(model_root, count):
+    required = [
+        model_root / "sensor_contract.json",
+        model_root / "px4_micro_reference.params",
+    ]
+    for i in range(count):
+        required += [
+            model_root / f"micro_{i}" / "model.sdf",
+            model_root / f"micro_{i}" / "model.config",
+        ]
+    missing = [str(path) for path in required if not path.is_file()]
+    if missing:
+        raise SystemExit("--model-dir missing inputs: " + ", ".join(missing))
+    try:
+        params_text = (model_root / "px4_micro_reference.params").read_text(
+            encoding="utf-8"
+        )
+        contract = json.loads(
+            (model_root / "sensor_contract.json").read_text(encoding="utf-8")
+        )
+    except (OSError, ValueError) as error:
+        raise SystemExit("--model-dir unreadable input: " + str(error)) from error
+    if not params_text.strip():
+        raise SystemExit("--model-dir px4_micro_reference.params is empty")
+    if not isinstance(contract, dict):
+        raise SystemExit("--model-dir sensor_contract.json is not an object")
+    absent = [key for key in MICRO_CONTRACT_KEYS if key not in contract]
+    if absent:
+        raise SystemExit(
+            "--model-dir sensor_contract.json missing keys: " + ", ".join(absent)
+        )
+    for i in range(count):
+        directory = model_root / f"micro_{i}"
+        try:
+            tree = ET.parse(directory / "model.sdf")
+        except (OSError, ET.ParseError) as error:
+            raise SystemExit(
+                "--model-dir SDF unreadable: " + str(directory / "model.sdf")
+            ) from error
+        for element in tree.getroot().iter("uri"):
+            uri = (element.text or "").strip()
+            if uri and "://" not in uri and not (directory / uri).is_file():
+                raise SystemExit(
+                    "--model-dir missing mesh for micro_"
+                    + str(i)
+                    + ": "
+                    + str(directory / uri)
+                )
+    return contract
+
+
+# @brief 返回本次运行的 PX4 参考参数路径：显式目录取自带参数，默认沿用 generated_micro。
+# @param model_root 当前模型目录。
+# @param explicit 是否由 --model-dir 显式指定。
+# @return 参考参数文件路径。
+def px4_reference_params(model_root, explicit):
+    return (
+        model_root / "px4_micro_reference.params"
+        if explicit
+        else ROOT / "models" / "generated_micro" / "px4_micro_reference.params"
+    )
+
+
+# @brief 返回需要按 micro_0 模板复制或刷新的机体编号；显式目录是只读输入。
+# @param count 本次运行的机体数量。
+# @param explicit 是否由 --model-dir 显式指定。
+# @return 机体编号序列；显式目录返回空序列，四机模型保持原文件。
+def micro_variants_to_materialize(count, explicit):
+    return () if explicit else range(count)
 
 
 # @brief 为同一次运行的所有进程提供一致的 Gazebo 通信与资源搜索环境。
 # @param dynamics micro 或 x500，决定模型资源目录。
 # @param horizontal 是否使用水平 ToF 的 micro 模型。
+# @param model_dir 显式 micro 模型目录；提供时替代按 dynamics 推导的目录。
 # @return 当前环境的副本，设置 Gazebo 分区、资源路径、插件路径和 Python 工具路径。
-def environment(dynamics="micro", horizontal=False):
+def environment(dynamics="micro", horizontal=False, model_dir=None):
     env = dict(os.environ)
     env["GZ_PARTITION"] = "drone-lab-four"
     model_folder = (
@@ -44,8 +128,13 @@ def environment(dynamics="micro", horizontal=False):
         if dynamics == "micro"
         else "generated"
     )
+    model_root = (
+        Path(model_dir).resolve()
+        if model_dir is not None
+        else ROOT / "models" / model_folder
+    )
     env["GZ_SIM_RESOURCE_PATH"] = (
-        str(ROOT / "models" / model_folder)
+        str(model_root)
         + ":"
         + str(PX4 / "Tools/simulation/gz/models")
         + ":"
@@ -468,6 +557,11 @@ def main():
     parser.add_argument("--actuation-log", action="store_true",
                         help="记录现有转子关节速度和命令，用于执行链路诊断")
     parser.add_argument("--horizontal-tof", action="store_true")
+    parser.add_argument(
+        "--model-dir",
+        type=Path,
+        help="从指定目录读取四机 micro 模型、传感器契约与 PX4 参考参数（只读）",
+    )
     parser.add_argument("--imu-clock", choices=["arrival", "gazebo"], default="arrival",
                         help="Companion IMU clock mapping for PX4 SITL")
     parser.add_argument("--vehicle-count", type=int)
@@ -495,6 +589,8 @@ def main():
         parser.error("--fly requires --companions and full estimated horizontal fusion")
     if args.mission == "team_contact" and args.dynamics != "micro":
         parser.error("team_contact requires the micro vehicle model")
+    if args.model_dir is not None and args.dynamics != "micro":
+        parser.error("--model-dir requires --dynamics micro")
     if args.action == "stop":
         stop()
         return
@@ -508,7 +604,7 @@ def main():
             item["alive"] = alive(item)
         print(json.dumps(state, ensure_ascii=False))
         return
-    env = environment(args.dynamics, args.horizontal_tof)
+    env = environment(args.dynamics, args.horizontal_tof, args.model_dir)
     if args.action == "gui":
         state = json.loads(ACTIVE.read_text(encoding="utf-8")) if ACTIVE.exists() else {}
         open_gui(state)
@@ -543,6 +639,12 @@ def main():
     count = len(config["spawns"])
     if count > 245:
         raise SystemExit("PX4 MAVLink system IDs permit at most 245 local instances")
+    # 显式模型目录只读：合同、四机 SDF 与参考参数缺项时在启动进程前失败。
+    explicit_contract = (
+        read_model_inputs(args.model_dir.resolve(), count)
+        if args.model_dir is not None
+        else None
+    )
     for name, value in [
         ("visual_lateral_gate_m", args.visual_lateral_gate),
         ("visual_vertical_gate_m", args.visual_vertical_gate),
@@ -565,10 +667,17 @@ def main():
         if args.dynamics == "micro"
         else "generated"
     )
+    model_root = (
+        args.model_dir.resolve()
+        if args.model_dir is not None
+        else ROOT / "models" / model_folder
+    )
     # 从模型契约同步传感器安装外参，保证模拟深度、伴随端投影和射线可视化使用同一几何。
-    contract = json.loads(
-        (ROOT / "models" / model_folder / "sensor_contract.json").read_text(
-            encoding="utf-8"
+    contract = (
+        explicit_contract
+        if explicit_contract is not None
+        else json.loads(
+            (model_root / "sensor_contract.json").read_text(encoding="utf-8")
         )
     )
     world_name, config = prepare_world(
@@ -591,8 +700,8 @@ def main():
     tof_noise_flags = research_tof_flags(research)
     if args.mission == "team_contact" and "team_mission" not in config:
         raise SystemExit("Selected map has no team_mission configuration")
-    source_model = ROOT / "models" / model_folder / "micro_0/model.sdf"
-    for i in range(count):
+    source_model = model_root / "micro_0/model.sdf"
+    for i in micro_variants_to_materialize(count, args.model_dir is not None):
         destination = ROOT / "models" / model_folder / f"micro_{i}"
         if not (destination / "model.sdf").exists():
             destination.mkdir(parents=True, exist_ok=True)
@@ -626,6 +735,8 @@ def main():
     # 保存启动模式供界面显示；它表示飞行请求，不代表飞控已经解锁。
     config["fly_requested"] = bool(args.fly)
     config["source_map"] = str(args.map.resolve())
+    if args.model_dir is not None:
+        config["model_dir"] = str(model_root)
     run_map = run_dir / "map.json"
     run_map.write_text(
         json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -722,8 +833,8 @@ def main():
                 ]
             )
             if args.dynamics == "micro":
-                params += (
-                    ROOT / "models" / "generated_micro" / "px4_micro_reference.params"
+                params += px4_reference_params(
+                    model_root, args.model_dir is not None
                 ).read_text(encoding="utf-8")
             for name, value in config.get("px4_parameters", {}).items():
                 if (

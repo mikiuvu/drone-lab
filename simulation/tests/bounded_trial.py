@@ -23,6 +23,7 @@ parser.add_argument("--vision-delay-ms", type=float, default=0)
 parser.add_argument("--visual-lateral-gate", type=float)
 parser.add_argument("--visual-vertical-gate", type=float)
 parser.add_argument("--flow-disable", action="store_true")
+parser.add_argument("--model-dir", type=Path)
 parser.add_argument(
     "--mission", choices=["hover", "survey", "team_contact"], default="hover"
 )
@@ -53,6 +54,8 @@ if args.vehicle_count is not None:
     command += ["--vehicle-count", str(args.vehicle_count)]
 if args.flow_disable:
     command += ["--flow-disable"]
+if args.model_dir is not None:
+    command += ["--model-dir", str(args.model_dir)]
 subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
 state = json.loads((root / "runtime/manager.json").read_text(encoding="utf-8"))
 server = next(item for item in state["processes"] if item["name"] == "gazebo")
