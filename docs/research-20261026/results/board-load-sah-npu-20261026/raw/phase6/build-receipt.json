@@ -1,0 +1,168 @@
+{
+  "schema": "npu-runner-build-receipt/v1",
+  "recorded_utc": "2026-10-26T11:17:22.348Z",
+  "independent_cache": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild",
+  "build": {
+    "started_utc": "2026-10-26T11:14:09.525Z",
+    "finished_utc": "2026-10-26T11:14:16.723Z",
+    "exit_status": 0,
+    "outer_argv": [
+      ".venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/build_npu_runner.py",
+      "--output-dir",
+      "work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild",
+      "--include-dir",
+      "work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\include"
+    ],
+    "compiler_argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-I/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include",
+      "-I/mnt/d/Robomaster code/drone/simulation/research",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_forward_runner.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_runtime.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/board/phase6-npu-rebuild/npu_forward_runner",
+      "-Wl,-rpath,/usr/bin/lib"
+    ],
+    "argv_source": "scripts/build_npu_runner.py lines 72-74 plus the recorded outer invocation; no rebuild performed for receipt generation"
+  },
+  "toolchain": {
+    "name": "Xuantie-900 linux-5.10.4 musl gcc Toolchain V2.6.1 B-20220906",
+    "compiler": "riscv64-unknown-linux-musl-g++ 10.2.0",
+    "evidence": "evidence/compiler-version.txt"
+  },
+  "source_revision": {
+    "git_head": "ec058584f7c29b7df6200a6149641b539e15f2be",
+    "build_inputs_clean_at_head": true,
+    "files": [
+      {
+        "path": "simulation/research/npu_forward_runner.cpp",
+        "bytes": 33014,
+        "sha256": "8e1418b312ae0c9b07e8684483d48d3d9a2a1b2f2758dd7d329266136287a216"
+      },
+      {
+        "path": "simulation/research/npu_runtime.cpp",
+        "bytes": 13769,
+        "sha256": "048effcd43b6aecba203ab0473b32c751ff18bcc8a15759430104d95d8448d7c"
+      },
+      {
+        "path": "simulation/research/npu_runtime.hpp",
+        "bytes": 4289,
+        "sha256": "9653dca4c05ab6ea6dc7c33a650d942cd46c0fc941e0e9c729e4f74949566ffe"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.cpp",
+        "bytes": 18964,
+        "sha256": "671b98572251295938d74c4e6a6aac732429660a60b2a7b163f089dbdc13ebb6"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.hpp",
+        "bytes": 13160,
+        "sha256": "7408637ffa700fead9f8c71a589ff4ab76f0fd08eea36ca0a2de33eb3a32241d"
+      },
+      {
+        "path": "scripts/build_npu_runner.py",
+        "bytes": 3216,
+        "sha256": "ab57600e8b2ecab8e4595e638bcb493ec199ee3f3b234b724e1790790d850585"
+      },
+      {
+        "path": "config/toolchain.json",
+        "bytes": 139,
+        "sha256": "98994c86f6c27a43635848e3ff92da35b06c56b70e40a4ffe10195832aaa6db8"
+      }
+    ],
+    "sdk_header_origin": {
+      "repository": "sophgo/tpu-mlir",
+      "commit": "ecc9dd6c32e79517807610c51a9bbfdd66c41029",
+      "files": [
+        {
+          "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include/cviruntime.h",
+          "bytes": 8880,
+          "sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1"
+        },
+        {
+          "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include/cvitpu_debug.h",
+          "bytes": 7577,
+          "sha256": "7a32bb7298a0ff7998b9e6d08c62ef9539a18838dbf1400fbc8264a63a7be212"
+        }
+      ]
+    }
+  },
+  "output": {
+    "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/npu_forward_runner",
+    "bytes": 114384,
+    "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+    "elf": "ELF64 little-endian UCB RISC-V EXEC, RVC, double-float ABI",
+    "interpreter": "/lib/ld-musl-riscv64xthead.so.1",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so"
+    ],
+    "rpath": "/usr/bin/lib",
+    "cvi_symbol_strings": [
+      "CVI_NN_CleanupModel",
+      "CVI_NN_Forward",
+      "CVI_NN_GetInputOutputTensors",
+      "CVI_NN_GetModelTarget",
+      "CVI_NN_GetModelVersion",
+      "CVI_NN_RegisterModel",
+      "CVI_NN_TensorPtr"
+    ],
+    "runtime_library": "libcviruntime.so, resolved with dlopen at runtime",
+    "forward_failure_policy": "non-zero CVI_NN_Forward throws and exits non-zero; no CPU inference fallback in npu_runtime.cpp"
+  },
+  "evidence_files": [
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/build-npu-runner.log",
+      "bytes": 457,
+      "sha256": "ad5d3ae5f0928903f2c1f64420375d17fbde16dbcc4c056f23c65bc32d4940d3"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/compiler-version.txt",
+      "bytes": 309,
+      "sha256": "f530c477b1abf4e5a337e886c64971f829a6542e2425a35cac6c120cd55e31c8"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/readelf-header.txt",
+      "bytes": 980,
+      "sha256": "f3414ac04fa6f7c1f0b1dba74f15101ce5c17fbb8e74e69efc01f5dc77c2520f"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/readelf-dynamic.txt",
+      "bytes": 1609,
+      "sha256": "a9458cb44747710345910c3f3c17c8881768c0f0e1670e299803c2db0d6e676d"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/readelf-program-headers.txt",
+      "bytes": 1934,
+      "sha256": "2b3b111effa9d76ccdbe0e76a7a35dd74d7b697415b7e555d6f34a8b821fba9a"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/evidence/readelf-debug-info.txt",
+      "bytes": 5417,
+      "sha256": "befdfc32902f7808aa99afc37f01e5bfbde1f71b48c4b646c3306de26c39a83f"
+    }
+  ],
+  "identity_with_prior_clean_source_build": {
+    "path": "work/npu-runtime-20261025/riscv-runner/npu_forward_runner",
+    "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+    "byte_identical": true
+  },
+  "version_separation": {
+    "ec05858_operational_artifacts": "Algorithm/localization binaries from the operational receipt, including 7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd, are separate from this runner.",
+    "stage5_old_npu_runner": "55bb42cd5fd2b37a567cbe466e92edc1457e4106a6e8d3d905cd921be7c24666 retains its original stage5 evidence label and is not attributed to ec05858 source.",
+    "phase6_npu_runner": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4 was built from clean source at ec058584f7c29b7df6200a6149641b539e15f2be."
+  }
+}

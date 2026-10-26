@@ -1,0 +1,1230 @@
+{
+  "schema": "board-load-sah-npu-research/v1",
+  "title": "LicheeRV Nano 定位 SAH 与 NPU 单模型负载预研",
+  "source_revision": "ec058584f7c29b7df6200a6149641b539e15f2be",
+  "scope": {
+    "camera_connected": false,
+    "tof_connected": false,
+    "inputs": "file replay and one offline NPU timing frame",
+    "algorithm_replay": "CPU vision/PnP algorithm suite over recorded camera, terrain and poses",
+    "localization": "ToF file replay through the board localization binary",
+    "npu": "single armor-detection model repeated on one offline RGB frame",
+    "npu_runner_pnp_ran": false,
+    "truth_control_usage": "trajectory truth generates the replay fixture and offline evaluation only; flight control does not read evaluator truth"
+  },
+  "platform": {
+    "host": "10.132.85.1",
+    "hostname": "licheervnano-8455",
+    "arch": "riscv64",
+    "kernel": "Linux 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026",
+    "os": "Buildroot 2023.11.2",
+    "cpu_isa": "rv64imafdvcsu",
+    "mem_total_kib": 130868,
+    "model": "LicheeRv Nano",
+    "compatible": "cvitek,cv181x",
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "ssh_host_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+    "host_key_policy": "project known_hosts with RejectPolicy",
+    "identity_evidence": "raw/phase5/board-auth-identity.json"
+  },
+  "build": {
+    "source_revision": "ec058584f7c29b7df6200a6149641b539e15f2be",
+    "started_utc": "2026-10-26T11:14:09.525Z",
+    "finished_utc": "2026-10-26T11:14:16.723Z",
+    "exit_status": 0,
+    "outer_argv": [
+      ".venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/build_npu_runner.py",
+      "--output-dir",
+      "work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild",
+      "--include-dir",
+      "work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\include"
+    ],
+    "compiler_argv": [
+      "wsl",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-I/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include",
+      "-I/mnt/d/Robomaster code/drone/simulation/research",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_forward_runner.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_runtime.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/board/phase6-npu-rebuild/npu_forward_runner",
+      "-Wl,-rpath,/usr/bin/lib"
+    ],
+    "toolchain": {
+      "name": "Xuantie-900 linux-5.10.4 musl gcc Toolchain V2.6.1 B-20220906",
+      "compiler": "riscv64-unknown-linux-musl-g++ 10.2.0",
+      "evidence": "evidence/compiler-version.txt"
+    },
+    "output": {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/npu_forward_runner",
+      "bytes": 114384,
+      "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+      "elf": "ELF64 little-endian UCB RISC-V EXEC, RVC, double-float ABI",
+      "interpreter": "/lib/ld-musl-riscv64xthead.so.1",
+      "needed": [
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so"
+      ],
+      "rpath": "/usr/bin/lib",
+      "cvi_symbol_strings": [
+        "CVI_NN_CleanupModel",
+        "CVI_NN_Forward",
+        "CVI_NN_GetInputOutputTensors",
+        "CVI_NN_GetModelTarget",
+        "CVI_NN_GetModelVersion",
+        "CVI_NN_RegisterModel",
+        "CVI_NN_TensorPtr"
+      ],
+      "runtime_library": "libcviruntime.so, resolved with dlopen at runtime",
+      "forward_failure_policy": "non-zero CVI_NN_Forward throws and exits non-zero; no CPU inference fallback in npu_runtime.cpp"
+    },
+    "source_files": [
+      {
+        "path": "simulation/research/npu_forward_runner.cpp",
+        "bytes": 33014,
+        "sha256": "8e1418b312ae0c9b07e8684483d48d3d9a2a1b2f2758dd7d329266136287a216"
+      },
+      {
+        "path": "simulation/research/npu_runtime.cpp",
+        "bytes": 13769,
+        "sha256": "048effcd43b6aecba203ab0473b32c751ff18bcc8a15759430104d95d8448d7c"
+      },
+      {
+        "path": "simulation/research/npu_runtime.hpp",
+        "bytes": 4289,
+        "sha256": "9653dca4c05ab6ea6dc7c33a650d942cd46c0fc941e0e9c729e4f74949566ffe"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.cpp",
+        "bytes": 18964,
+        "sha256": "671b98572251295938d74c4e6a6aac732429660a60b2a7b163f089dbdc13ebb6"
+      },
+      {
+        "path": "simulation/research/npu_armor_decode.hpp",
+        "bytes": 13160,
+        "sha256": "7408637ffa700fead9f8c71a589ff4ab76f0fd08eea36ca0a2de33eb3a32241d"
+      },
+      {
+        "path": "scripts/build_npu_runner.py",
+        "bytes": 3216,
+        "sha256": "ab57600e8b2ecab8e4595e638bcb493ec199ee3f3b234b724e1790790d850585"
+      },
+      {
+        "path": "config/toolchain.json",
+        "bytes": 139,
+        "sha256": "98994c86f6c27a43635848e3ff92da35b06c56b70e40a4ffe10195832aaa6db8"
+      }
+    ],
+    "sdk_header_origin": {
+      "repository": "sophgo/tpu-mlir",
+      "commit": "ecc9dd6c32e79517807610c51a9bbfdd66c41029",
+      "files": [
+        {
+          "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include/cviruntime.h",
+          "bytes": 8880,
+          "sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1"
+        },
+        {
+          "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/include/cvitpu_debug.h",
+          "bytes": 7577,
+          "sha256": "7a32bb7298a0ff7998b9e6d08c62ef9539a18838dbf1400fbc8264a63a7be212"
+        }
+      ]
+    },
+    "build_receipt": "raw/phase6/build-receipt.json"
+  },
+  "algorithm_replay": {
+    "suite_exit_status": 0,
+    "measurement_scope": "File replay of camera frames, three ToF streams and recorded visual poses. No camera or ToF sensor was connected or read.",
+    "profiles": [
+      {
+        "profile": "camera-5hz",
+        "profile_file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "requested_camera_hz": 5,
+        "elapsed_s": 60.00009236,
+        "achieved_camera_hz": 4.999992303345182,
+        "completed_ticks": 6000,
+        "skipped_ticks": 0,
+        "deadline_misses": 50,
+        "process_cpu_percent": 30.16110857200021,
+        "process_cpu_seconds": 18.096693000000002,
+        "peak_rss_kib": 21828,
+        "tick_work_mean_ms": 1.4889240266666672,
+        "tick_work_p99_ms": 9.7166,
+        "tick_work_max_ms": 18.2146,
+        "vision_submitted": 300,
+        "vision_completed": 300,
+        "vision_pending_replaced": 0,
+        "vision_detect_pnp_mean_ms": 10.50037586666667,
+        "vision_detect_pnp_p99_ms": 35.83476,
+        "periodic_model_ready": false,
+        "periodic_samples": 529,
+        "periodic_event_count": 3,
+        "periodic_reject": "观测窗太短",
+        "temp_first_c": 57.73,
+        "temp_last_c": 57.38,
+        "available_mem_kib_min": 68712.0,
+        "stopped_early": false
+      },
+      {
+        "profile": "camera-15hz",
+        "profile_file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "requested_camera_hz": 15,
+        "elapsed_s": 60.00009092,
+        "achieved_camera_hz": 14.999977270034444,
+        "completed_ticks": 5998,
+        "skipped_ticks": 2,
+        "deadline_misses": 119,
+        "process_cpu_percent": 57.216666631011165,
+        "process_cpu_seconds": 34.330052,
+        "peak_rss_kib": 21612,
+        "tick_work_mean_ms": 1.5249521773924626,
+        "tick_work_p99_ms": 12.8284,
+        "tick_work_max_ms": 30.2134,
+        "vision_submitted": 900,
+        "vision_completed": 900,
+        "vision_pending_replaced": 0,
+        "vision_detect_pnp_mean_ms": 10.712742844444442,
+        "vision_detect_pnp_p99_ms": 36.04408,
+        "periodic_model_ready": false,
+        "periodic_samples": 529,
+        "periodic_event_count": 3,
+        "periodic_reject": "观测窗太短",
+        "temp_first_c": 57.73,
+        "temp_last_c": 58.08,
+        "available_mem_kib_min": 72512.0,
+        "stopped_early": false
+      },
+      {
+        "profile": "camera-30hz",
+        "profile_file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "requested_camera_hz": 30,
+        "elapsed_s": 60.00011008,
+        "achieved_camera_hz": 27.066617008446663,
+        "completed_ticks": 5999,
+        "skipped_ticks": 1,
+        "deadline_misses": 10,
+        "process_cpu_percent": 89.89837173312067,
+        "process_cpu_seconds": 53.939122000000005,
+        "peak_rss_kib": 21664,
+        "tick_work_mean_ms": 1.306965007501248,
+        "tick_work_p99_ms": 5.87936,
+        "tick_work_max_ms": 17.59004,
+        "vision_submitted": 1799,
+        "vision_completed": 1624,
+        "vision_pending_replaced": 174,
+        "vision_detect_pnp_mean_ms": 11.184798571428557,
+        "vision_detect_pnp_p99_ms": 43.18436,
+        "periodic_model_ready": false,
+        "periodic_samples": 529,
+        "periodic_event_count": 3,
+        "periodic_reject": "观测窗太短",
+        "temp_first_c": 58.429,
+        "temp_last_c": 59.128,
+        "available_mem_kib_min": 72644.0,
+        "stopped_early": false
+      },
+      {
+        "profile": "sustained-15hz",
+        "profile_file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "requested_camera_hz": 15,
+        "elapsed_s": 180.00017304,
+        "achieved_camera_hz": 14.994430029799043,
+        "completed_ticks": 17999,
+        "skipped_ticks": 1,
+        "deadline_misses": 393,
+        "process_cpu_percent": 58.360185007519924,
+        "process_cpu_seconds": 105.048434,
+        "peak_rss_kib": 21828,
+        "tick_work_mean_ms": 1.5531400922273464,
+        "tick_work_p99_ms": 13.36096,
+        "tick_work_max_ms": 21.0936,
+        "vision_submitted": 2700,
+        "vision_completed": 2699,
+        "vision_pending_replaced": 0,
+        "vision_detect_pnp_mean_ms": 10.903140822526847,
+        "vision_detect_pnp_p99_ms": 37.97184,
+        "periodic_model_ready": true,
+        "periodic_samples": 1412,
+        "periodic_event_count": 10,
+        "periodic_reject": "",
+        "temp_first_c": 59.128,
+        "temp_last_c": 60.177,
+        "available_mem_kib_min": 71388.0,
+        "stopped_early": false
+      }
+    ],
+    "resource_range": {
+      "thermal_millideg_c_min": 57031.0,
+      "thermal_millideg_c_max": 60177.0,
+      "memavailable_kib_min": 67792.0,
+      "stop_reason": "suite_finished",
+      "kill_actions": [],
+      "stop_rules": {
+        "thermal_millideg_c_ge": 85000,
+        "thermal_consecutive_samples": 3,
+        "memavailable_kib_le": 15000,
+        "memavailable_consecutive_samples": 3,
+        "rationale": "Idle 56.0-56.3 C and 84.6 MB available; 10/24 NPU load peaked 66.5 C."
+      }
+    },
+    "periodic_ready_explanation": {
+      "summary": "periodic_model_ready is false for the three 60 s profiles because the replay mission changes motion at mission time 48.092 s, which resets the periodic target learner; after the reset it needs an observation span of min_span_ = 12.0 s and the 60 s profiles end 11.76 s after the reset. The 180 s profile crosses the threshold and reports ready again at 62.26 s.",
+      "reset_evidence": {
+        "reset_event_time_us": 48092000,
+        "reset_error_m": -0.2628604036735043,
+        "reject_text": "运动变化，重新积累观测",
+        "identical_across_5_15_30_hz": true,
+        "reason_identical": "The mission timeline and ToF replay (3 streams at 15 Hz) are shared by all profiles; only camera submission rate differs."
+      },
+      "learner_constraints": {
+        "source": "simulation/companion/include/companion/periodic_motion.hpp",
+        "default_min_span_s": 12.0,
+        "min_span_line": 507,
+        "min_span_override_line": 75,
+        "min_samples": 200,
+        "max_gap_s": 0.25,
+        "learn_retry_s": 1.0,
+        "min_cycles": 2.0,
+        "reject_line": 345
+      },
+      "sample_rate_check": {
+        "final_periodic_samples": 529,
+        "post_reset_span_s": 11.76,
+        "implied_sample_rate_hz": 44.98,
+        "note": "Three ToF streams at 15 Hz give 45 samples/s, which matches 529 samples over 11.76 s."
+      },
+      "thread_health": {
+        "periodic_async": true,
+        "camera_5hz_background": "submitted 39, completed 38, failed 0, publication_rejected 0",
+        "camera_15hz_background": "submitted 39, completed 38, failed 0, publication_rejected 0",
+        "camera_30hz_background": "submitted 39, completed 38, failed 0, publication_rejected 0",
+        "sustained_15hz_background": "submitted 101, completed 101, failed 0, publication_rejected 0",
+        "conclusion": "No worker failure, timeout or rejected publication. The only rejection is the explicit observation-window guard, not a thread or CPU fault."
+      },
+      "what_this_does_not_claim": [
+        "It does not show the full algorithm suite passed at every profile: camera-30hz reached 27.07 Hz with 174 replaced pending vision frames.",
+        "It does not measure real camera or ToF sensors; inputs were replayed files."
+      ]
+    }
+  },
+  "localization_runs": [
+    {
+      "name": "phase5_old_map_solo_no_npu",
+      "report": "raw/phase5/coexistence/solo-loc.json",
+      "exit_status": 0,
+      "wall_s": 10.304677080000001,
+      "ticks": 1001,
+      "ticks_per_second": 97.14035599842396,
+      "process_cpu_fraction_of_wall": 0.8480450121975099,
+      "process_cpu_user_plus_sys_s": 8.738830000000002,
+      "peak_rss_kib": 41464,
+      "compute_budget_ms": 10.0,
+      "compute_over_budget_ticks": 151,
+      "schedule_deadline_misses": 936,
+      "max_schedule_lag_ms": 1459.16236,
+      "tof_tick_mean_ms": 9.702269330669328,
+      "tof_tick_p50_ms": 0.0,
+      "tof_tick_p95_ms": 77.18992,
+      "tof_tick_p99_ms": 117.35752,
+      "tof_total_fusion_ms": 9711.972,
+      "tof_attempted_frames": 453,
+      "tof_accepted_frames": 269,
+      "tof_attempted_mean_ms": 21.439,
+      "tof_percentile_scope": "per-tick aggregation including ticks with zero ToF work; per-call percentiles are not available from this report",
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "map_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+      "map_load_s": 4.16476036,
+      "map_triangles": 728933,
+      "temp_millideg_c_range": [
+        58080,
+        61576
+      ],
+      "temp_millideg_c_scope": "coexistence session sampler covering the solo and concurrent localization runs"
+    },
+    {
+      "name": "phase5_old_map_coexistence",
+      "report": "raw/phase5/coexistence/co-loc.json",
+      "exit_status": 0,
+      "wall_s": 12.53773612,
+      "ticks": 1001,
+      "ticks_per_second": 79.83897494885225,
+      "process_cpu_fraction_of_wall": 0.7291159195333264,
+      "process_cpu_user_plus_sys_s": 9.141463,
+      "peak_rss_kib": 42312,
+      "compute_budget_ms": 10.0,
+      "compute_over_budget_ticks": 151,
+      "schedule_deadline_misses": 1001,
+      "max_schedule_lag_ms": 3745.47048,
+      "tof_tick_mean_ms": 12.4708392007992,
+      "tof_tick_p50_ms": 0.0,
+      "tof_tick_p95_ms": 103.09447999999999,
+      "tof_tick_p99_ms": 174.68336000000002,
+      "tof_total_fusion_ms": 12483.31,
+      "tof_attempted_frames": 453,
+      "tof_accepted_frames": 269,
+      "tof_attempted_mean_ms": 27.557,
+      "tof_percentile_scope": "per-tick aggregation including ticks with zero ToF work; per-call percentiles are not available from this report",
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "map_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+      "map_load_s": 2.99029248,
+      "map_triangles": 728933,
+      "temp_millideg_c_range": [
+        58080,
+        61576
+      ],
+      "temp_millideg_c_scope": "coexistence session sampler covering the solo and concurrent localization runs"
+    },
+    {
+      "name": "phase6_new_helper_old_map_coexistence",
+      "report": "raw/phase6/runs/20261026-192141/co-loc.json",
+      "exit_status": 0,
+      "wall_s": 11.1174244,
+      "ticks": 1001,
+      "ticks_per_second": 90.03884029110195,
+      "process_cpu_fraction_of_wall": 0.8099867987409026,
+      "process_cpu_user_plus_sys_s": 9.004967,
+      "peak_rss_kib": 42168,
+      "compute_budget_ms": 10.0,
+      "compute_over_budget_ticks": 151,
+      "schedule_deadline_misses": 1001,
+      "max_schedule_lag_ms": 2906.6105599999996,
+      "tof_tick_mean_ms": 11.052941378621378,
+      "tof_tick_p50_ms": 0.0,
+      "tof_tick_p95_ms": 81.28936,
+      "tof_tick_p99_ms": 158.83199999999997,
+      "tof_total_fusion_ms": 11063.99432,
+      "tof_attempted_frames": 453,
+      "tof_accepted_frames": 269,
+      "tof_attempted_mean_ms": 24.423828520971302,
+      "tof_percentile_scope": "per-tick aggregation including ticks with zero ToF work; per-call percentiles are not available from this report",
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "map_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+      "map_load_s": 1.00478192,
+      "map_triangles": 728933,
+      "temp_millideg_c_range": [
+        59828,
+        63324
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the coexistence run (0.5 s interval)"
+    },
+    {
+      "name": "phase7_new_helper_sah_solo",
+      "report": "raw/phase7/solo/solo-loc.json",
+      "exit_status": 0,
+      "wall_s": 10.010132,
+      "ticks": 1001,
+      "ticks_per_second": 99.99868133607029,
+      "process_cpu_fraction_of_wall": 0.120269443000352,
+      "process_cpu_user_plus_sys_s": 1.2039129999999996,
+      "peak_rss_kib": 42616,
+      "compute_budget_ms": 10.0,
+      "compute_over_budget_ticks": 41,
+      "schedule_deadline_misses": 44,
+      "max_schedule_lag_ms": 22.15696,
+      "tof_tick_mean_ms": 1.1727561238761242,
+      "tof_tick_p50_ms": 0.0,
+      "tof_tick_p95_ms": 8.8074,
+      "tof_tick_p99_ms": 14.0172,
+      "tof_total_fusion_ms": 1173.9288800000004,
+      "tof_attempted_frames": 453,
+      "tof_accepted_frames": 269,
+      "tof_attempted_mean_ms": 2.591454481236204,
+      "tof_percentile_scope": "per-tick aggregation including ticks with zero ToF work; per-call percentiles are not available from this report",
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "map_path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+      "map_load_s": 4.53252616,
+      "map_triangles": 728933,
+      "temp_millideg_c_range": [
+        59128,
+        59478
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the solo localization run (0.5 s interval)"
+    },
+    {
+      "name": "phase7_new_helper_sah_coexistence",
+      "report": "raw/phase7/co/co-loc.json",
+      "exit_status": 0,
+      "wall_s": 10.01011104,
+      "ticks": 1001,
+      "ticks_per_second": 99.99889072159583,
+      "process_cpu_fraction_of_wall": 0.12209544880333317,
+      "process_cpu_user_plus_sys_s": 1.2221890000000002,
+      "peak_rss_kib": 42624,
+      "compute_budget_ms": 10.0,
+      "compute_over_budget_ticks": 54,
+      "schedule_deadline_misses": 64,
+      "max_schedule_lag_ms": 36.332879999999996,
+      "tof_tick_mean_ms": 1.3535295904095903,
+      "tof_tick_p50_ms": 0.0,
+      "tof_tick_p95_ms": 10.079839999999999,
+      "tof_tick_p99_ms": 18.68,
+      "tof_total_fusion_ms": 1354.88312,
+      "tof_attempted_frames": 453,
+      "tof_accepted_frames": 269,
+      "tof_attempted_mean_ms": 2.9909119646799116,
+      "tof_percentile_scope": "per-tick aggregation including ticks with zero ToF work; per-call percentiles are not available from this report",
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "map_path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+      "map_load_s": 3.95432412,
+      "map_triangles": 728933,
+      "temp_millideg_c_range": [
+        59828,
+        63324
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the coexistence run (0.5 s interval)"
+    }
+  ],
+  "npu_runs": [
+    {
+      "name": "phase5_old_helper_solo",
+      "report": "raw/phase5/coexistence/solo-output.bin.json",
+      "process_exit_status": 0,
+      "model_target": "cv181x",
+      "model_version": [
+        1,
+        4
+      ],
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "measured_forward_success_count": 40,
+      "per_call_return_codes": "runner JSON does not record per-call return codes; a non-zero CVI_NN_Forward throws inside npu_runtime.cpp, so completion of all calls plus process exit 0 is the available success evidence",
+      "forward_ms": {
+        "mean": 112.1896,
+        "median": 112.031,
+        "min": 111.7869,
+        "max": 113.5173,
+        "p95": 112.9219,
+        "p99": 113.5173,
+        "stdev": 0.4623
+      },
+      "preprocess_ms": {
+        "mean": 14.4208,
+        "median": 12.7103,
+        "min": 12.655,
+        "max": 32.2598,
+        "p95": 24.1835,
+        "p99": 32.2598,
+        "stdev": 4.4345
+      },
+      "decode_ms": {
+        "mean": 1.504,
+        "median": 1.4738,
+        "min": 1.4707,
+        "max": 1.9807,
+        "p95": 1.5476,
+        "p99": 1.9807,
+        "stdev": 0.0806
+      },
+      "output_copy_ms": {
+        "mean": 0.5485,
+        "median": 0.5239,
+        "min": 0.5187,
+        "max": 1.0363,
+        "p95": 0.6216,
+        "p99": 1.0363,
+        "stdev": 0.0851
+      },
+      "stage_sum_mean_ms": 128.6629,
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.147,
+        "hz": 7.7715,
+        "mean_frame_ms": 128.6756,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 17873852487640,
+        "end_ns": 17878999508120,
+        "elapsed_s": 5.147
+      },
+      "process_cpu_percent_of_wall": 11.7315,
+      "peak_rss_kb": 4780,
+      "machine_cpu_busy_percent_during_run": 24.7059,
+      "temp_millideg_c_range": [
+        58429,
+        60177
+      ],
+      "temp_millideg_c_scope": "inside-run sampler points recorded by the NPU process itself",
+      "detection_count": 3,
+      "pnp_ran": false
+    },
+    {
+      "name": "phase5_old_helper_coexistence",
+      "report": "raw/phase5/coexistence/co-output.bin.json",
+      "process_exit_status": 0,
+      "model_target": "cv181x",
+      "model_version": [
+        1,
+        4
+      ],
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "measured_forward_success_count": 40,
+      "per_call_return_codes": "runner JSON does not record per-call return codes; a non-zero CVI_NN_Forward throws inside npu_runtime.cpp, so completion of all calls plus process exit 0 is the available success evidence",
+      "forward_ms": {
+        "mean": 113.4712,
+        "median": 113.2198,
+        "min": 112.7422,
+        "max": 117.2257,
+        "p95": 116.7791,
+        "p99": 117.2257,
+        "stdev": 1.0953
+      },
+      "preprocess_ms": {
+        "mean": 29.2226,
+        "median": 24.7899,
+        "min": 20.6936,
+        "max": 55.3092,
+        "p95": 43.5687,
+        "p99": 55.3092,
+        "stdev": 7.9309
+      },
+      "decode_ms": {
+        "mean": 1.491,
+        "median": 1.4712,
+        "min": 1.4688,
+        "max": 1.651,
+        "p95": 1.5808,
+        "p99": 1.651,
+        "stdev": 0.0393
+      },
+      "output_copy_ms": {
+        "mean": 0.5396,
+        "median": 0.5258,
+        "min": 0.5241,
+        "max": 0.7858,
+        "p95": 0.6172,
+        "p99": 0.7858,
+        "stdev": 0.0455
+      },
+      "stage_sum_mean_ms": 144.7244,
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.7895,
+        "hz": 6.9091,
+        "mean_frame_ms": 144.7376,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 17887915207440,
+        "end_ns": 17893704708440,
+        "elapsed_s": 5.7895
+      },
+      "process_cpu_percent_of_wall": 10.5087,
+      "peak_rss_kb": 4764,
+      "machine_cpu_busy_percent_during_run": 100.0,
+      "temp_millideg_c_range": [
+        58779,
+        61226
+      ],
+      "temp_millideg_c_scope": "inside-run sampler points recorded by the NPU process itself",
+      "detection_count": 3,
+      "pnp_ran": false
+    },
+    {
+      "name": "phase6_new_helper_solo",
+      "report": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+      "process_exit_status": 0,
+      "model_target": "cv181x",
+      "model_version": [
+        1,
+        4
+      ],
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "measured_forward_success_count": 40,
+      "per_call_return_codes": "runner JSON does not record per-call return codes; a non-zero CVI_NN_Forward throws inside npu_runtime.cpp, so completion of all calls plus process exit 0 is the available success evidence",
+      "forward_ms": {
+        "mean": 112.0454,
+        "median": 111.8321,
+        "min": 111.7857,
+        "max": 113.0686,
+        "p95": 112.7227,
+        "p99": 113.0686,
+        "stdev": 0.3708
+      },
+      "preprocess_ms": {
+        "mean": 13.8948,
+        "median": 12.6925,
+        "min": 12.6547,
+        "max": 25.3288,
+        "p95": 24.6155,
+        "p99": 25.3288,
+        "stdev": 3.3875
+      },
+      "decode_ms": {
+        "mean": 1.4929,
+        "median": 1.4691,
+        "min": 1.4659,
+        "max": 1.5702,
+        "p95": 1.5612,
+        "p99": 1.5702,
+        "stdev": 0.0329
+      },
+      "output_copy_ms": {
+        "mean": 0.5815,
+        "median": 0.5242,
+        "min": 0.5213,
+        "max": 2.3082,
+        "p95": 0.5941,
+        "p99": 2.3082,
+        "stdev": 0.2775
+      },
+      "stage_sum_mean_ms": 128.0145,
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.1211,
+        "hz": 7.8109,
+        "mean_frame_ms": 128.0269,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 18862406371320,
+        "end_ns": 18867527445200,
+        "elapsed_s": 5.1211
+      },
+      "process_cpu_percent_of_wall": 11.7927,
+      "peak_rss_kb": 4808,
+      "machine_cpu_busy_percent_during_run": 21.4145,
+      "temp_millideg_c_range": [
+        58779,
+        62275
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the solo NPU run (0.5 s interval)",
+      "detection_count": 3,
+      "pnp_ran": false
+    },
+    {
+      "name": "phase6_new_helper_old_map_coexistence",
+      "report": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+      "process_exit_status": 0,
+      "model_target": "cv181x",
+      "model_version": [
+        1,
+        4
+      ],
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "measured_forward_success_count": 40,
+      "per_call_return_codes": "runner JSON does not record per-call return codes; a non-zero CVI_NN_Forward throws inside npu_runtime.cpp, so completion of all calls plus process exit 0 is the available success evidence",
+      "forward_ms": {
+        "mean": 112.9965,
+        "median": 112.8307,
+        "min": 112.5734,
+        "max": 116.7706,
+        "p95": 113.3239,
+        "p99": 116.7706,
+        "stdev": 0.6407
+      },
+      "preprocess_ms": {
+        "mean": 27.5943,
+        "median": 24.7378,
+        "min": 20.6621,
+        "max": 41.2717,
+        "p95": 38.7311,
+        "p99": 41.2717,
+        "stdev": 5.5089
+      },
+      "decode_ms": {
+        "mean": 1.5044,
+        "median": 1.4731,
+        "min": 1.4694,
+        "max": 1.685,
+        "p95": 1.6321,
+        "p99": 1.685,
+        "stdev": 0.0531
+      },
+      "output_copy_ms": {
+        "mean": 0.5348,
+        "median": 0.522,
+        "min": 0.5212,
+        "max": 0.8632,
+        "p95": 0.5732,
+        "p99": 0.8632,
+        "stdev": 0.0545
+      },
+      "stage_sum_mean_ms": 142.6301,
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.7058,
+        "hz": 7.0104,
+        "mean_frame_ms": 142.6445,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 18874660188520,
+        "end_ns": 18880365964640,
+        "elapsed_s": 5.7058
+      },
+      "process_cpu_percent_of_wall": 10.622,
+      "peak_rss_kb": 4708,
+      "machine_cpu_busy_percent_during_run": 100.0,
+      "temp_millideg_c_range": [
+        60527,
+        63673
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the coexistence run (0.5 s interval)",
+      "detection_count": 3,
+      "pnp_ran": false
+    },
+    {
+      "name": "phase7_new_helper_sah_coexistence",
+      "report": "raw/phase7/co/co-output.bin.json",
+      "process_exit_status": 0,
+      "model_target": "cv181x",
+      "model_version": [
+        1,
+        4
+      ],
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "measured_forward_success_count": 40,
+      "per_call_return_codes": "runner JSON does not record per-call return codes; a non-zero CVI_NN_Forward throws inside npu_runtime.cpp, so completion of all calls plus process exit 0 is the available success evidence",
+      "forward_ms": {
+        "mean": 112.1976,
+        "median": 111.9884,
+        "min": 111.8331,
+        "max": 113.3167,
+        "p95": 113.0515,
+        "p99": 113.3167,
+        "stdev": 0.4438
+      },
+      "preprocess_ms": {
+        "mean": 17.4863,
+        "median": 16.1071,
+        "min": 12.7749,
+        "max": 34.8465,
+        "p95": 30.5386,
+        "p99": 34.8465,
+        "stdev": 5.7798
+      },
+      "decode_ms": {
+        "mean": 1.56,
+        "median": 1.507,
+        "min": 1.4669,
+        "max": 2.6175,
+        "p95": 1.6764,
+        "p99": 2.6175,
+        "stdev": 0.2158
+      },
+      "output_copy_ms": {
+        "mean": 0.5466,
+        "median": 0.525,
+        "min": 0.5225,
+        "max": 0.8708,
+        "p95": 0.6104,
+        "p99": 0.8708,
+        "stdev": 0.0585
+      },
+      "stage_sum_mean_ms": 131.7905,
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.2721,
+        "hz": 7.5871,
+        "mean_frame_ms": 131.8035,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 19180729569880,
+        "end_ns": 19186001705840,
+        "elapsed_s": 5.2721
+      },
+      "process_cpu_percent_of_wall": 11.556,
+      "peak_rss_kb": 4668,
+      "machine_cpu_busy_percent_during_run": 34.0385,
+      "temp_millideg_c_range": [
+        60527,
+        63324
+      ],
+      "temp_millideg_c_scope": "resource sampler range during the coexistence run (0.5 s interval)",
+      "detection_count": 3,
+      "pnp_ran": false
+    }
+  ],
+  "coexistence_overlap": {
+    "phase5_old_helper_old_map": {
+      "localization_run": "phase5_old_map_coexistence",
+      "npu_run": "phase5_old_helper_coexistence",
+      "localization_loop_s": 12.53773612,
+      "npu_measured_loop_s": 5.7895,
+      "measured_overlap_s": 5.789501,
+      "npu_window_inside_localization_window": true,
+      "localization_process_cpu_percent_of_wall": 72.91159195333265,
+      "npu_process_cpu_percent_of_wall": 10.5087,
+      "machine_busy_percent": 98.4775641025641,
+      "machine_busy_percent_scope": "whole-run sampling window recorded in the coexistence analysis",
+      "interpretation": "each process percentage is measured over its own loop window; machine CPU is /proc/stat sampling around the NPU run only and is not NPU utilization"
+    },
+    "phase6_new_helper_old_map": {
+      "localization_run": "phase6_new_helper_old_map_coexistence",
+      "npu_run": "phase6_new_helper_old_map_coexistence",
+      "localization_loop_s": 11.1174244,
+      "npu_measured_loop_s": 5.7058,
+      "measured_overlap_s": 5.70577612,
+      "npu_window_inside_localization_window": true,
+      "localization_process_cpu_percent_of_wall": 80.99867987409026,
+      "npu_process_cpu_percent_of_wall": 10.622,
+      "machine_busy_percent": 100.0,
+      "machine_busy_percent_scope": "/proc/stat sampling window recorded with the NPU process report",
+      "interpretation": "each process percentage is measured over its own loop window; machine CPU is /proc/stat sampling around the NPU run only and is not NPU utilization"
+    },
+    "phase7_new_helper_sah": {
+      "localization_run": "phase7_new_helper_sah_coexistence",
+      "npu_run": "phase7_new_helper_sah_coexistence",
+      "localization_loop_s": 10.01011104,
+      "npu_measured_loop_s": 5.2721,
+      "measured_overlap_s": 5.27213596,
+      "npu_window_inside_localization_window": true,
+      "localization_process_cpu_percent_of_wall": 12.209544880333317,
+      "npu_process_cpu_percent_of_wall": 11.556,
+      "machine_busy_percent": 34.0385,
+      "machine_busy_percent_scope": "/proc/stat sampling window recorded with the NPU process report",
+      "interpretation": "each process percentage is measured over its own loop window; machine CPU is /proc/stat sampling around the NPU run only and is not NPU utilization"
+    }
+  },
+  "map_causality": {
+    "fixed_inputs": {
+      "localization_binary_sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+      "npu_helper_sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+      "model_sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "timing_frame_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "truth_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "measurements_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "parameters": {
+        "start": 7.0,
+        "seconds": 10.0,
+        "eval_start": 3.0,
+        "tof_hz": 15.0,
+        "seed": 2027,
+        "vehicles": 1,
+        "paced": 1,
+        "npu_iters": 40,
+        "npu_warmup": 5,
+        "image_width": 640,
+        "image_height": 480,
+        "my_color": 2,
+        "input_write": "direct",
+        "sample_interval_s": 0.5
+      }
+    },
+    "solo_old_map_phase5_no_npu": {
+      "report": "raw/phase5/coexistence/solo-loc.json",
+      "wall_s": 10.304677080000001,
+      "ticks_per_second": 97.14035599842396,
+      "process_cpu_fraction_of_wall": 0.8480450121975099,
+      "compute_over_budget_ticks": 151,
+      "schedule_deadline_misses": 936,
+      "max_schedule_lag_ms": 1459.16236,
+      "tof_tick_mean_ms": 9.702269330669328,
+      "tof_tick_p95_ms": 77.18992,
+      "tof_attempted_mean_ms": 21.439,
+      "peak_rss_kib": 41464,
+      "map_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "map_load_s": 4.16476036,
+      "accepted_frames": "269/453",
+      "branch": "phase5 solo, no NPU"
+    },
+    "solo_sah_phase7": {
+      "report": "raw/phase7/solo/solo-loc.json",
+      "wall_s": 10.010132,
+      "ticks_per_second": 99.99868133607029,
+      "process_cpu_fraction_of_wall": 0.120269443000352,
+      "compute_over_budget_ticks": 41,
+      "schedule_deadline_misses": 44,
+      "max_schedule_lag_ms": 22.15696,
+      "tof_tick_mean_ms": 1.1727561238761242,
+      "tof_tick_p95_ms": 8.8074,
+      "tof_attempted_mean_ms": 2.591454481236204,
+      "peak_rss_kib": 42616,
+      "map_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "map_load_s": 4.53252616,
+      "accepted_frames": "269/453",
+      "branch": "phase7 solo"
+    },
+    "coexistence_old_map_phase6": {
+      "report": "raw/phase6/runs/20261026-192141/co-loc.json",
+      "wall_s": 11.1174244,
+      "ticks_per_second": 90.03884029110195,
+      "process_cpu_fraction_of_wall": 0.8099867987409026,
+      "compute_over_budget_ticks": 151,
+      "schedule_deadline_misses": 1001,
+      "max_schedule_lag_ms": 2906.6105599999996,
+      "tof_tick_mean_ms": 11.052941378621378,
+      "tof_tick_p95_ms": 81.28936,
+      "tof_attempted_mean_ms": 24.423828520971302,
+      "peak_rss_kib": 42168,
+      "map_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "map_load_s": 1.00478192,
+      "accepted_frames": "269/453",
+      "branch": "phase6 coexistence"
+    },
+    "coexistence_sah_phase7": {
+      "report": "raw/phase7/co/co-loc.json",
+      "wall_s": 10.01011104,
+      "ticks_per_second": 99.99889072159583,
+      "process_cpu_fraction_of_wall": 0.12209544880333317,
+      "compute_over_budget_ticks": 54,
+      "schedule_deadline_misses": 64,
+      "max_schedule_lag_ms": 36.332879999999996,
+      "tof_tick_mean_ms": 1.3535295904095903,
+      "tof_tick_p95_ms": 10.079839999999999,
+      "tof_attempted_mean_ms": 2.9909119646799116,
+      "peak_rss_kib": 42624,
+      "map_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "map_load_s": 3.95432412,
+      "accepted_frames": "269/453",
+      "branch": "phase7 coexistence"
+    },
+    "core_projection_equal_to_phase6_old_map": true,
+    "core_projection_sha256": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974",
+    "realtime_pass": false,
+    "not_established": [
+      "100 Hz real-time operation without deadline misses",
+      "per-call ToF fusion percentiles"
+    ]
+  },
+  "host_map_equivalence": {
+    "receipt": "raw/host/equivalence-receipt.json",
+    "receipt_bytes": 11378,
+    "receipt_sha256": "ed2a87f36ea71bbba07b8b1d834e7dcd7edff943562d64284a7724c43281a875",
+    "host_build_source_revision": "ec058584f7c29b7df6200a6149641b539e15f2be",
+    "scope": {
+      "kind": "host map-only index equivalence with per-call/per-tick traces",
+      "estimator_parameters_changed": false,
+      "production_sources_modified": false,
+      "board_connected": false,
+      "purpose": "simulated-input computation and index-equivalence benchmark; not cold-start accuracy or physical sensor validation",
+      "truth_usage": "replay start pose initialized from trajectory truth plus fixed offsets; IMU and height synthesized from the same trajectory and fed to Estimator; flight control truth constraint unchanged"
+    },
+    "trace_binary_sha256": "e7ebad173161ecb29589b86054cbdf94e6614cdda0b97508b38bad8a2f6fab90",
+    "trace_rows": 1454,
+    "tof_call_rows": 453,
+    "tick_rows": 1001,
+    "median_trace_sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+    "sah_trace_sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+    "trace_bytes_each": 2172201,
+    "compare_exit": 0,
+    "compare_stdout": "lines 1454 1454 / identical",
+    "cmp_exit": 0,
+    "first_difference": "none",
+    "trace_byte_identical": true,
+    "summary_fields_equal": [
+      "xy_rmse_m",
+      "max_xy_error_m",
+      "xy_valid_fraction",
+      "samples",
+      "tof.frames",
+      "tof.fused_accepted",
+      "tof.cells",
+      "tof.cells_valid",
+      "tof.order_violations",
+      "tof.consumer_order"
+    ],
+    "summary_fields_differing": [
+      "map.path",
+      "map.load_s",
+      "loop",
+      "timing"
+    ],
+    "board_cross_check": {
+      "board_binary_sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+      "equal_counts": {
+        "frames": 453,
+        "fused_accepted": 269,
+        "cells": 28992,
+        "cells_valid": 7907,
+        "order_violations": 0
+      },
+      "equal_flags": {
+        "xy_valid_fraction": 1.0
+      },
+      "numeric_deltas": {
+        "xy_rmse_m": {
+          "board": 0.0246305711206283,
+          "host": 0.02463057112062826,
+          "delta": -3.816e-17,
+          "approx_ulp": 11
+        },
+        "max_xy_error_m": {
+          "board": 0.0671267294224596,
+          "host": 0.06712672942246067,
+          "delta": 1.069e-15,
+          "approx_ulp": 77
+        }
+      },
+      "scope": "board reports summary fields only; the per-call and per-tick trace is host-only"
+    },
+    "limitations": [
+      "wall-clock timings excluded from equality; host run overlapped another WSL link, so timings are not performance evidence",
+      "board binary has no per-sample export; per-sample evidence is host-only, board cross-check is summary-level",
+      "equivalence proven between two runs of one host build; host-vs-RV64 last-bit differences remain",
+      "no function-level profiling; no measurement, filter or safety threshold was changed"
+    ]
+  },
+  "npu_execution_evidence": {
+    "model_target": "cv181x",
+    "model_version": [
+      1,
+      4
+    ],
+    "runtime_library": "/usr/bin/lib/libcviruntime.so",
+    "runtime_library_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "device_node": "/dev/cvi-tpu0",
+    "device_major_minor": "246:0",
+    "device_driver": "soph_tpu",
+    "cvi_symbols": [
+      "CVI_NN_CleanupModel",
+      "CVI_NN_Forward",
+      "CVI_NN_GetInputOutputTensors",
+      "CVI_NN_GetModelTarget",
+      "CVI_NN_GetModelVersion",
+      "CVI_NN_RegisterModel",
+      "CVI_NN_TensorPtr"
+    ],
+    "forward_failure_policy": "non-zero CVI_NN_Forward throws and exits non-zero; no CPU inference fallback in npu_runtime.cpp",
+    "cpu_fallback": false,
+    "call_evidence": "45 total calls completed per run with process exit 0; a non-zero CVI_NN_Forward throws",
+    "per_call_return_codes_available": false,
+    "utilization_measurable": false,
+    "utilization_evidence": "/proc/tpu/usage_profiling reports 'profiling is disabled'; /sys/class/cvi-tpu/cvi-tpu0 exposes device identity only",
+    "pnp_ran": false,
+    "input_frame_reused": true,
+    "runtime_library_evidence": "raw/phase6/test-receipt.json",
+    "utilization_evidence_files": [
+      "raw/phase5/npu-util-probe.json",
+      "raw/phase7/summary.json"
+    ]
+  },
+  "helper_version_comparison": {
+    "old_helper": {
+      "sha256": "55bb42cd5fd2b37a567cbe466e92edc1457e4106a6e8d3d905cd921be7c24666",
+      "version_label": "stage5 legacy runner",
+      "source_attribution": "no source build receipt; not attributable to ec05858",
+      "solo_forward_mean_ms": 112.1896,
+      "solo_e2e_hz": 7.7715,
+      "concurrent_forward_mean_ms": 113.4712,
+      "concurrent_e2e_hz": 6.9091,
+      "output_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    "new_helper": {
+      "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+      "version_label": "clean-source build at ec05858",
+      "build_exit_status": 0,
+      "source_revision": "ec058584f7c29b7df6200a6149641b539e15f2be",
+      "solo_forward_mean_ms": 112.0454,
+      "solo_e2e_hz": 7.8109,
+      "concurrent_forward_mean_ms": 112.9965,
+      "concurrent_e2e_hz": 7.0104
+    },
+    "output_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+    "output_bytes": 529200,
+    "output_element_count": 132300,
+    "output_all_finite": true,
+    "output_changed_elements": 0,
+    "output_bitwise_equal": true,
+    "detections_equal": true
+  },
+  "wrapper_diagnostics": {
+    "phase5_algorithm_suite": {
+      "suite_exit_status": 0,
+      "stop_reason": "suite_finished"
+    },
+    "phase5_coexistence": {
+      "exit_statuses": {
+        "solo_localization": 0,
+        "solo_npu": 0,
+        "concurrent_localization": 0,
+        "concurrent_npu": 0
+      },
+      "manifest": "raw/phase5/coexistence/manifest.json"
+    },
+    "phase6": {
+      "raw_manifest_declared_status": "failed",
+      "raw_manifest_error": "RuntimeError: remote command exit 1: ps -eo pid,comm,args 2>/dev/null | grep /root/phase6-npu-rebuild/20261026-192141 | grep -v grep || true; for pid in 621 781; do test -d /proc/$pid && echo \"alive:$pid\"; done\n",
+      "actual_solver_exit_codes": {
+        "solo_npu": 0,
+        "coexistence_localization": 0,
+        "coexistence_npu": 0
+      },
+      "effective_status": "passed",
+      "cause": "The cleanup shell probe ended with the false final test(1) result and the wrapper classified the manifest as failed. Both stress processes had already exited 0; the later exact-PID and path recheck found no remaining process.",
+      "cleanup_recheck": {
+        "no_matching_phase6_process": true,
+        "pids_gone": [
+          "gone:621",
+          "gone:781",
+          "gone:4077"
+        ],
+        "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+        "remote_runner_sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+      }
+    },
+    "phase7": {
+      "status": "passed",
+      "solo_localization_exit": 0,
+      "coexistence_localization_exit": 0,
+      "coexistence_npu_exit": 0,
+      "cleanup": {
+        "exact_pid_check": "gone:1046\ngone:1296\ngone:1412\n",
+        "clean": true
+      }
+    }
+  },
+  "map_integration": {
+    "config": "sources/rmuc_2027.json",
+    "config_sha256": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+    "terrain_index_file": "terrain.sah.rmtmap",
+    "sah_map_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "localization_entry_resolves_default": true,
+    "coexistence_map_argument": "required; no default value; reproduction passes the SAH path explicitly",
+    "example_commit": "2ae5cf47dce703a8021751a63c4cbf77815f350a"
+  },
+  "facts": [
+    "All listed board runs used one physical board and boot ID ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b.",
+    "The new NPU helper 849391... was built from clean ec05858 sources with compiler exit 0.",
+    "SAH improved the phase6-to-phase7 map-only coexistence localization result but retained 54 over-budget ticks and 64 deadline misses.",
+    "The host trace proves per-call and per-tick equivalence between the two maps for one host build and the current inputs.",
+    "The two NPU helpers produced bitwise-identical output and identical detections in the recorded runs."
+  ],
+  "not_established": [
+    "Live camera or ToF behaviour: both unconnected, all inputs are file replays",
+    "PnP inside the NPU runner did not run",
+    "NPU utilization percentage is not measurable",
+    "100 Hz real-time operation without deadline or compute-budget misses",
+    "Per-call CVI_NN_Forward return codes",
+    "Median/SAH per-call and per-tick equivalence beyond one host build, the current inputs and scheduling window"
+  ]
+}

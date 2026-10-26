@@ -1,0 +1,51 @@
+{
+  "schema": "board-npu-util-probe/v1",
+  "started_utc": "2026-10-26T11:06:31.056Z",
+  "host": "10.132.85.1",
+  "results": [
+    {
+      "command": "ls -l /sys/class/devfreq 2>&1; ls -d /sys/devices/platform/*tpu* /sys/devices/platform/*npu* 2>&1",
+      "exit_status": 1,
+      "stdout": "ls: /sys/class/devfreq: No such file or directory\nls: /sys/devices/platform/*npu*: No such file or directory\n/sys/devices/platform/c100000.tpu\n",
+      "stderr": ""
+    },
+    {
+      "command": "find /sys -maxdepth 6 \\( -iname '*tpu*' -o -iname '*npu*' \\) 2>/dev/null | head -n 60",
+      "exit_status": 0,
+      "stdout": "/sys/kernel/debug/clk/clk_tpu\n/sys/kernel/debug/clk/clk_tpu_fab\n/sys/class/misc/uinput\n/sys/class/cvi-tpu\n/sys/class/cvi-tpu/cvi-tpu0\n/sys/class/input\n/sys/class/input/input0\n/sys/devices/platform/gpio-keys/input\n/sys/devices/platform/gpio-keys/input/input0\n/sys/devices/platform/c100000.tpu\n/sys/devices/platform/c100000.tpu/cvi-tpu\n/sys/devices/platform/c100000.tpu/cvi-tpu/cvi-tpu0\n/sys/devices/virtual/misc/uinput\n/sys/bus/platform/devices/c100000.tpu\n/sys/bus/platform/drivers/cvi-tpu\n/sys/bus/platform/drivers/cvi-tpu/c100000.tpu\n/sys/firmware/devicetree/base/tpu\n/sys/firmware/devicetree/base/eth_csrclk/clock-output-names\n/sys/firmware/devicetree/base/oscillator/clock-output-names\n/sys/firmware/devicetree/base/eth_ptpclk/clock-output-names\n/sys/firmware/devicetree/base/i2s_mclk/clock-output-names\n/sys/module/soph_tpu\n/sys/module/soph_tpu/drivers/platform:cvi-tpu\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -l /proc/cvitek 2>&1; ls -l /proc/ | grep -i -E 'tpu|npu|cvi' 2>&1",
+      "exit_status": 0,
+      "stdout": "total 0\n-rw-r--r--    1 root     root             0 Jan  1 04:58 codec\n-rw-r--r--    1 root     root             0 Jan  1 04:58 gdc\n-rw-r--r--    1 root     root             0 Jan  1 04:58 h264e\n-rw-r--r--    1 root     root             0 Jan  1 04:58 h265e\n-rw-r--r--    1 root     root             0 Jan  1 04:58 isp\n-rw-r--r--    1 root     root             0 Jan  1 04:58 jpege\n-rw-r--r--    1 root     root             0 Jan  1 04:58 log\ndr-xr-xr-x    4 root     root             0 Jan  1 04:58 mon\n-rw-r--r--    1 root     root             0 Jan  1 04:58 power\n-rw-r--r--    1 root     root             0 Jan  1 04:58 rc\n-rw-r--r--    1 root     root             0 Jan  1 04:58 rgn\n-rw-r--r--    1 root     root             0 Jan  1 04:58 sys\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vb\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vdec\n-rw-r--r--    1 root     root             0 Jan  1 04:58 venc\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vi\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vi_dbg\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vo\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vo_disp\n-rw-r--r--    1 root     root             0 Jan  1 04:58 vpss\ndr-xr-xr-x    3 root     root             0 Jan  1 04:58 cvi\ndr-xr-xr-x   22 root     root             0 Jan  1 04:58 cvitek\ndr-xr-xr-x    4 root     root             0 Jan  1 04:58 cviusb\ndr-xr-xr-x    3 root     root             0 Jan  1 04:58 tpu\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -l /sys/kernel/debug 2>&1 | head -n 20",
+      "exit_status": 0,
+      "stdout": "total 0\ndrwxr-xr-x    4 root     root             0 Jan  1 00:00 asoc\ndrwxr-xr-x   12 root     root             0 Jan  1 00:00 bdi\ndrwxr-xr-x   11 root     root             0 Jan  1 00:00 block\ndrwxr-xr-x    3 root     root             0 Jan  1 00:00 bluetooth\ndrwxr-xr-x  169 root     root             0 Jan  1 00:00 clk\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 device_component\n-r--r--r--    1 root     root             0 Jan  1 00:00 devices_deferred\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dma_buf\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dma_pools\ndrwxr-xr-x    3 root     root             0 Jan  1 00:00 dmaengine\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dw_spi0\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dw_spi1\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dw_spi2\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dw_spi3\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 dynamic_debug\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 extfrag\n-rw-r--r--    1 root     root             0 Jan  1 00:00 fault_around_bytes\n-r--r--r--    1 root     root             0 Jan  1 00:00 gpio\ndrwxr-xr-x    2 root     root             0 Jan  1 00:00 hid\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls /sys/class/thermal/ 2>&1; cat /sys/class/thermal/thermal_zone0/type 2>&1",
+      "exit_status": 0,
+      "stdout": "cooling_device0\nthermal_zone0\nsoc_thermal_0\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -la /proc/tpu 2>&1; for f in /proc/tpu/*; do echo \"[$f]\"; cat \"$f\" 2>&1 | head -n 20; done 2>&1",
+      "exit_status": 0,
+      "stdout": "total 0\ndr-xr-xr-x    3 root     root             0 Jan  1 04:58 .\ndr-xr-xr-x  143 root     root             0 Jan  1 00:00 ..\n-rw-r--r--    1 root     root             0 Jan  1 04:59 usage_profiling\n[/proc/tpu/usage_profiling]\nprofiling is disabled\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -la /sys/class/cvi-tpu/cvi-tpu0 2>&1; for f in /sys/class/cvi-tpu/cvi-tpu0/*; do echo \"[$f]\"; cat \"$f\" 2>&1 | head -n 5; done 2>&1",
+      "exit_status": 0,
+      "stdout": "lrwxrwxrwx    1 root     root             0 Jan  1 04:58 /sys/class/cvi-tpu/cvi-tpu0 -> ../../devices/platform/c100000.tpu/cvi-tpu/cvi-tpu0\n[/sys/class/cvi-tpu/cvi-tpu0/dev]\n246:0\n[/sys/class/cvi-tpu/cvi-tpu0/device]\ncat: read error: Is a directory\n[/sys/class/cvi-tpu/cvi-tpu0/subsystem]\ncat: read error: Is a directory\n[/sys/class/cvi-tpu/cvi-tpu0/uevent]\nMAJOR=246\nMINOR=0\nDEVNAME=cvi-tpu0\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "finished_utc": "2026-10-26T11:06:32.393Z"
+}

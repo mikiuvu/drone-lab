@@ -1,0 +1,278 @@
+{
+  "schema": "phase7-map-only-summary/v1",
+  "recorded_utc": "2026-10-26T11:28:00.371Z",
+  "phase7_receipt": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\phase7-receipt.json",
+  "phase7_receipt_sha256": "38174ad1bbb69d73ab631711e77f3eb871270a504c0688f08471543ab2ffa78f",
+  "status": "passed",
+  "map": {
+    "new_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "new_local_path": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap",
+    "new_local_bytes": 40881892,
+    "new_remote_path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+    "old_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "old_remote_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+    "old_preserved": true
+  },
+  "solo_localization": {
+    "exit_status": 0,
+    "pid": 1046,
+    "started_utc": "2026-10-26T11:26:41.252Z",
+    "finished_utc": "2026-10-26T11:26:58.548Z",
+    "report": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\solo\\solo-loc.json",
+    "report_sha256": "b1bccf934fa7b1de90d6b5b0846487ca5e8476a2e36faaa784b1484e63a58f5d",
+    "ticks_per_second": 99.99868133607029,
+    "cpu_fraction_of_wall": 0.120269443000352,
+    "cpu_user_plus_sys_s": 1.2039129999999996,
+    "compute_over_budget_ticks": 41,
+    "deadline_misses": 44,
+    "max_schedule_lag_ms": 22.15696,
+    "tof_fuse_ms": {
+      "max": 21.9272,
+      "mean": 1.1727561238761242,
+      "p50": 0.0,
+      "p95": 8.8074,
+      "p99": 14.0172
+    },
+    "peak_rss_kib": 42616,
+    "tof_frames": 453,
+    "tof_fused_accepted": 269,
+    "input_fingerprint_fnv1a64": "2042c5553cb39432",
+    "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+    "core_projection_sha256": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974",
+    "core_projection_equal_to_stage5_old_map": true,
+    "old_map_baseline": {
+      "source": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/solo-loc.json",
+      "ticks_per_second": 97.14035599842396,
+      "cpu_fraction_of_wall": 0.8480450121975099,
+      "compute_over_budget_ticks": 151,
+      "deadline_misses": 936,
+      "max_schedule_lag_ms": 1459.16236,
+      "tof_fuse_ms": {
+        "max": 169.93252,
+        "mean": 9.702269330669328,
+        "p50": 0.0,
+        "p95": 77.18992,
+        "p99": 117.35752
+      },
+      "peak_rss_kib": 41464,
+      "tof_frames": 453,
+      "tof_fused_accepted": 269
+    },
+    "safety": {
+      "interval_requested_s": 0.5,
+      "sample_count": 30,
+      "stop_rules": {
+        "thermal_millideg_c_ge": 85000,
+        "memavailable_kib_le": 15000,
+        "consecutive_samples": 3
+      },
+      "stop_action": null
+    },
+    "stop_action": null
+  },
+  "coexistence": {
+    "localization_exit_status": 0,
+    "localization_pid": 1296,
+    "npu_exit_status": 0,
+    "npu_pid": 1412,
+    "started_utc": "2026-10-26T11:26:58.804Z",
+    "finished_utc": "2026-10-26T11:27:15.701Z",
+    "localization_report": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\co\\co-loc.json",
+    "localization_report_sha256": "7d1a8dce4cc6b0f225bff9eb65c771ab19491dc455b05ea9bd1f3fee489ec2f4",
+    "npu_report": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\co\\co-output.bin.json",
+    "npu_report_sha256": "1ac0fbfe9baed6de0b092275677dcc56500cfcdb7cfbb477c3614c8ac00f97b5",
+    "npu_output": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\co\\co-output.bin",
+    "npu_output_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+    "localization": {
+      "ticks_per_second": 99.99889072159583,
+      "cpu_fraction_of_wall": 0.12209544880333317,
+      "cpu_user_plus_sys_s": 1.2221890000000002,
+      "compute_over_budget_ticks": 54,
+      "deadline_misses": 64,
+      "max_schedule_lag_ms": 36.332879999999996,
+      "tof_fuse_ms": {
+        "max": 36.14764,
+        "mean": 1.3535295904095903,
+        "p50": 0.0,
+        "p95": 10.079839999999999,
+        "p99": 18.68
+      },
+      "peak_rss_kib": 42624,
+      "tof_frames": 453,
+      "tof_fused_accepted": 269,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "core_projection_sha256": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974",
+      "core_projection_equal_to_phase5_old_map": true,
+      "core_projection_equal_to_phase6_old_map": true,
+      "old_map_phase6_baseline": {
+        "source": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/runs/20261026-192141/co-loc.json",
+        "ticks_per_second": 90.03884029110195,
+        "cpu_fraction_of_wall": 0.8099867987409026,
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 1001,
+        "max_schedule_lag_ms": 2906.6105599999996,
+        "tof_fuse_ms": {
+          "max": 259.18996,
+          "mean": 11.052941378621378,
+          "p50": 0.0,
+          "p95": 81.28936,
+          "p99": 158.83199999999997
+        },
+        "peak_rss_kib": 42168,
+        "tof_frames": 453,
+        "tof_fused_accepted": 269
+      }
+    },
+    "npu": {
+      "model_target": "cv181x",
+      "runtime_library": "libcviruntime.so",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "per_call_return_codes": "Not exposed in JSON. CVI_NN_Forward non-zero throws; the process completed with exit 0.",
+      "forward_ms": {
+        "mean": 112.1976,
+        "median": 111.9884,
+        "min": 111.8331,
+        "max": 113.3167,
+        "p95": 113.0515,
+        "p99": 113.3167,
+        "stdev": 0.4438
+      },
+      "preprocess_ms": {
+        "mean": 17.4863,
+        "median": 16.1071,
+        "min": 12.7749,
+        "max": 34.8465,
+        "p95": 30.5386,
+        "p99": 34.8465,
+        "stdev": 5.7798
+      },
+      "decode_ms": {
+        "mean": 1.56,
+        "median": 1.507,
+        "min": 1.4669,
+        "max": 2.6175,
+        "p95": 1.6764,
+        "p99": 2.6175,
+        "stdev": 0.2158
+      },
+      "end_to_end": {
+        "iterations": 40,
+        "loop_wall_s": 5.2721,
+        "hz": 7.5871,
+        "mean_frame_ms": 131.8035,
+        "clockid": "CLOCK_MONOTONIC",
+        "begin_ns": 19180729569880,
+        "end_ns": 19186001705840,
+        "elapsed_s": 5.2721
+      },
+      "process_cpu": {
+        "user_s": 0.6093,
+        "sys_s": 0.0,
+        "total_s": 0.6093,
+        "percent_of_wall": 11.556
+      },
+      "machine_cpu": {
+        "busy_ticks": 177,
+        "total_ticks": 520,
+        "busy_percent": 34.0385
+      },
+      "rss_kb": {
+        "before": 2288,
+        "after": 4284,
+        "peak": 4668
+      },
+      "pnp_ran": false,
+      "output_comparison_to_phase6": {
+        "new_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "old_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "new_bytes": 529200,
+        "old_bytes": 529200,
+        "bitwise_equal": true,
+        "numeric_comparison": {
+          "element_count": 132300,
+          "all_finite": true,
+          "changed_element_count": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0,
+          "max_relative_delta_above_1e-12_denominator": 0.0
+        }
+      },
+      "output_comparison_to_stage5_55bb": {
+        "new_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "old_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "new_bytes": 529200,
+        "old_bytes": 529200,
+        "bitwise_equal": true,
+        "numeric_comparison": {
+          "element_count": 132300,
+          "all_finite": true,
+          "changed_element_count": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0,
+          "max_relative_delta_above_1e-12_denominator": 0.0
+        }
+      },
+      "detections_equal_to_phase6": true
+    },
+    "overlap": {
+      "localization_loop_ns": [
+        19178278320600,
+        19188288431640
+      ],
+      "npu_loop_ns": [
+        19180729569880,
+        19186001705840
+      ],
+      "localization_begin_before_npu_begin": true,
+      "npu_end_before_localization_end": true
+    },
+    "safety": {
+      "interval_requested_s": 0.5,
+      "sample_count": 12,
+      "stop_rules": {
+        "thermal_millideg_c_ge": 85000,
+        "memavailable_kib_le": 15000,
+        "consecutive_samples": 3
+      },
+      "stop_action": null
+    },
+    "stop_action": null
+  },
+  "invariants": {
+    "binary_localization_unchanged": true,
+    "binary_npu_unchanged": true,
+    "model_unchanged": true,
+    "frame_unchanged": true,
+    "trajectory_unchanged": true,
+    "measurements_unchanged": true,
+    "only_map_changed": true
+  },
+  "npu_utilization": {
+    "exit_status": 0,
+    "stdout": "profiling is disabled\n[/sys/class/cvi-tpu/cvi-tpu0/dev]\n246:0\n[/sys/class/cvi-tpu/cvi-tpu0/uevent]\nMAJOR=246\nMINOR=0\nDEVNAME=cvi-tpu0\n",
+    "stderr": "",
+    "interpretation": "NPU utilization is not measurable from these interfaces; no profile or utilization counter is enabled."
+  },
+  "cleanup": {
+    "exact_pid_check": "gone:1046\ngone:1296\ngone:1412\n",
+    "clean": true
+  },
+  "conclusions": {
+    "map_only": true,
+    "performance_improved": true,
+    "available_core_metrics_equal": true,
+    "full_per_tick_state_bitwise_equivalence": "not established by board-side JSON; host-side comparison pending",
+    "realtime_pass": false
+  },
+  "limitations": [
+    "Camera and ToF are not connected; localization is a file replay and the NPU input is an offline frame.",
+    "The localization report exposes aggregate error, ToF counts/fingerprints and timing, but not every per-tick state, covariance and FusionReport. D provides the host-side full equivalence evidence; this receipt does not claim full bitwise state equivalence.",
+    "NPU per-call CVI_NN_Forward return codes are not logged. Completion of 45 calls and process exit 0, with a source path that throws on non-zero, are the available success evidence.",
+    "Pnp ran=false.",
+    "NPU utilization cannot be measured because profiling is disabled and no utilization counter is exposed.",
+    "The run has nonzero deadline misses and compute-over-budget ticks; it is not a real-time pass despite the improved 100 Hz pacing."
+  ]
+}

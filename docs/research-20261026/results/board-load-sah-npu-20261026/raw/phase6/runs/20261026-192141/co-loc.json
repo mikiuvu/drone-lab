@@ -1,0 +1,139 @@
+{
+  "generator": "simulation/research/board_localization_replay.cpp",
+  "input_model": {
+    "fusion": "ToF + IMU + 高度辅助，无光流",
+    "height_source": "SIM_HEIGHT_ASSIST",
+    "imu_bias": {
+      "accel_bias_mps2": 0.008,
+      "yaw_bias_rad": 0.01
+    },
+    "noise_draw_order": "named_yaw_accel_x_accel_y_height",
+    "profile": "nominal"
+  },
+  "loop": {
+    "begin_ns": 18872005158280,
+    "clockid": "CLOCK_MONOTONIC",
+    "compute_over_budget_ticks": 151,
+    "deadline_misses": 1001,
+    "elapsed_s": 11.1174244,
+    "end_ns": 18883122582680,
+    "estimator_s": 11.075483320000018,
+    "estimator_ticks_per_second": 90.3798029466039,
+    "paced": true,
+    "seed": 2027,
+    "sensor_generation_hz": 29766.75480604955,
+    "sensor_generation_s": 0.01521832,
+    "step_s": 0.01,
+    "ticks_per_second": 90.03884029110195,
+    "tof_hz": 15.0,
+    "vehicles": 1,
+    "wall_s": 11.1174244
+  },
+  "map": {
+    "load_s": 1.00478192,
+    "path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+    "storage_bytes": 40461628,
+    "triangles": 728933
+  },
+  "max_xy_error_m": 0.06712672942245958,
+  "measurement": {
+    "carries": "tof_only",
+    "frames": 453,
+    "input_fingerprint_fnv1a64": "2042c5553cb39432",
+    "kind": "file",
+    "path": "/root/board-coexistence/20261026-190436/measurements.jsonl",
+    "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+  },
+  "memory": {
+    "peak_rss_after_map_load_kib": 41636,
+    "peak_rss_kib": 42168,
+    "rss_after_map_load_kib": 41636,
+    "steady_rss_kib": 42120
+  },
+  "samples": 1001,
+  "schema": 2,
+  "timing": {
+    "budget_ms": 10.0,
+    "cpu_fraction_of_wall": 0.8099867987409026,
+    "cpu_user_plus_sys_s": 9.004967,
+    "estimator_ms": {
+      "max": 259.19696000000005,
+      "mean": 11.064418901098906,
+      "p50": 0.01144,
+      "p95": 81.30056,
+      "p99": 158.84312
+    },
+    "final_schedule_lag_ms": 1117.40996,
+    "over_budget_fraction": 0.15084915084915085,
+    "over_budget_ticks": 151,
+    "schedule_deadline_misses": 1001,
+    "schedule_lag_ms": {
+      "max": 2906.6105599999996,
+      "mean": 1772.356456383617,
+      "p50": 1734.58408,
+      "p95": 2776.66792,
+      "p99": 2877.0082399999997
+    },
+    "sensor_synthesis_ms": {
+      "max": 2.06236,
+      "mean": 0.015203116883116884,
+      "p50": 0.010360000000000001,
+      "p95": 0.02208,
+      "p99": 0.03372
+    },
+    "tick_compute_ms": {
+      "max": 259.2852,
+      "mean": 11.097308931068932,
+      "p50": 0.026520000000000002,
+      "p95": 81.3884,
+      "p99": 158.92976000000002
+    },
+    "tof_fuse_ms": {
+      "max": 259.18996,
+      "mean": 11.052941378621378,
+      "p50": 0.0,
+      "p95": 81.28936,
+      "p99": 158.83199999999997
+    }
+  },
+  "tof": {
+    "cells": 28992,
+    "cells_valid": 7907,
+    "consumer_order": "predict_then_due_exposures",
+    "frames": 453,
+    "fused_accepted": 269,
+    "order_violations": 0
+  },
+  "trajectory": {
+    "differencing_margin_s": 0.05,
+    "path": "/root/board-coexistence/20261026-190436/truth.jsonl",
+    "span_max_s": 104.002,
+    "span_min_s": 0.020999999999999998,
+    "vehicles": [
+      {
+        "samples": 3332,
+        "span_max_s": 104.002,
+        "span_min_s": 0.020999999999999998,
+        "vehicle": 0
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "max_xy_error_m": 0.06712672942245958,
+      "samples": 1001,
+      "vehicle": 0,
+      "xy_rmse_m": 0.02463057112062829,
+      "xy_structural_fraction": 1.0,
+      "xy_valid_fraction": 1.0
+    }
+  ],
+  "window": {
+    "evaluation_start_s": 3.0,
+    "seconds": 10.0,
+    "start_s": 7.0,
+    "steps": 1001
+  },
+  "xy_rmse_m": 0.02463057112062829,
+  "xy_valid_fraction": 1.0
+}

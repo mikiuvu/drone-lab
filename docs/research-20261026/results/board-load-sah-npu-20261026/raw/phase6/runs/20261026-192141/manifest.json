@@ -1,0 +1,676 @@
+{
+  "schema": "phase6-npu-rebuild-board-run/v1",
+  "started_utc": "2026-10-26T11:21:41.637Z",
+  "host": "10.132.85.1",
+  "authentication": {
+    "authenticated": true,
+    "host_key_policy": "RejectPolicy with project known_hosts",
+    "server_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+    "expected_server_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+  },
+  "binary": {
+    "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\npu_forward_runner",
+    "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+    "bytes": 114384,
+    "build_receipt": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\build-receipt.json",
+    "build_receipt_sha256": "2927822ab6dc3ab19eaaee3ad0de9483f94e944cf28253e7ba92d27425f3901d",
+    "source_git_head": "ec058584f7c29b7df6200a6149641b539e15f2be",
+    "remote_sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+  },
+  "stage5_reference": {
+    "manifest": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase5-ssh-auth-20261026\\runs\\coexistence\\manifest.json",
+    "manifest_sha256": "88ff7c908025bd19e0949e0af93afb5b562241196c38a0fc86c2436ff7a30f1f",
+    "old_npu_runner_sha256": "55bb42cd5fd2b37a567cbe466e92edc1457e4106a6e8d3d905cd921be7c24666",
+    "localization_sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+    "note": "Stage5 inputs are reused read-only; stage5 reports and outputs are not overwritten."
+  },
+  "remote": {
+    "root": "/root/phase6-npu-rebuild/20261026-192141",
+    "runner": "/root/phase6-npu-rebuild/20261026-192141/npu_forward_runner"
+  },
+  "inputs": {
+    "local": {
+      "board_localization_replay": {
+        "path": "D:\\Robomaster code\\drone\\build\\board-coexistence-riscv64\\loc\\board_localization_replay",
+        "sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+        "bytes": 385296
+      },
+      "npu_forward_runner": {
+        "path": "D:\\Robomaster code\\drone\\build\\board-coexistence-riscv64\\npu_forward_runner",
+        "sha256": "55bb42cd5fd2b37a567cbe466e92edc1457e4106a6e8d3d905cd921be7c24666",
+        "bytes": 89448
+      },
+      "terrain.rmtmap": {
+        "path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+        "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+        "bytes": 40461668
+      },
+      "truth.jsonl": {
+        "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261016_215504\\truth_evaluation_only.jsonl",
+        "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+        "bytes": 2722432
+      },
+      "measurements.jsonl": {
+        "path": "D:\\Robomaster code\\drone\\build\\localization-realtime-host\\recompute\\frames.jsonl",
+        "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+        "bytes": 325222
+      },
+      "model.cvimodel": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+        "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+        "bytes": 7664408
+      },
+      "timing_frame.bin": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir\\armor_frame_rgb.bin",
+        "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+        "bytes": 921600
+      }
+    },
+    "remote": {
+      "board_localization_replay": {
+        "remote_path": "/root/board-coexistence/20261026-190436/board_localization_replay",
+        "sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0"
+      },
+      "terrain.rmtmap": {
+        "remote_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+        "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+      },
+      "truth.jsonl": {
+        "remote_path": "/root/board-coexistence/20261026-190436/truth.jsonl",
+        "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+      },
+      "measurements.jsonl": {
+        "remote_path": "/root/board-coexistence/20261026-190436/measurements.jsonl",
+        "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+      },
+      "model.cvimodel": {
+        "remote_path": "/root/board-coexistence/20261026-190436/model.cvimodel",
+        "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+      },
+      "timing_frame.bin": {
+        "remote_path": "/root/board-coexistence/20261026-190436/timing_frame.bin",
+        "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+      }
+    },
+    "unchanged_against_stage5_manifest": true
+  },
+  "device_identity": {
+    "snapshot": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nriscv64\nlicheervnano-8455\nba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b\nLicheeRv Nano\ncvitek,cv181x\n",
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "same_boot_as_stage5": true,
+    "arch": "riscv64"
+  },
+  "idle_baseline": {
+    "started_utc": "2026-10-26T11:21:47.506Z",
+    "finished_utc": "2026-10-26T11:21:48.543Z",
+    "snapshot": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nriscv64\nlicheervnano-8455\nba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b\n18859.90 18449.49\n3.28 3.16 3.19 1/84 596\nLicheeRv Nano\ncvitek,cv181x\nMemTotal:         130868 kB\nMemFree:           22960 kB\nMemAvailable:      84196 kB\n58779\nMem: 107924K used, 22944K free, 432K shrd, 516K buff, 61060K cached\nCPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq\nLoad average: 3.28 3.16 3.19 1/85 602\n  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND\n  601   590 root     R     1524   1%   9% top -b -n 1\n  260     1 root     S    14752  11%   0% /sbin/udevd -d\n  438     1 root     S     7512   6%   0% wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  574   480 root     S     5776   4%   0% sshd: root@notty\n  463     1 root     S     5480   4%   0% /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  480     1 root     S     5412   4%   0% sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  486     1 root     S     4300   3%   0% /usr/sbin/vsftpd\n  452     1 root     S     3548   3%   0% /usr/libexec/bluetooth/bluetoothd -n\n  470     1 avahi    S     1720   1%   0% avahi-daemon: running [licheervnano-8455.local]\n  590   574 root     S     1520   1%   0% sh -c uname -a; uname -m; hostname; cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; cat /proc/loadavg; tr -d '\\000' </proc/device-tree/model; printf '\\n'; tr '\\000' '\\n' </proc/device-tree/compatible; awk '/^Mem(Total|Available|Free):/' /proc/meminfo; cat /sys/class/thermal/thermal_zone0/temp; top -b -n 1 2>&1 | head -n 30; ps -eo pid,ppid,user,stat,rss,comm,args 2>&1 | head -n 60\n  198     1 root     S     1512   1%   0% /sbin/syslogd -n\n  429     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb1.conf\n  390     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb0.conf\n  529     1 root     S     1508   1%   0% udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n  220     1 root     S     1508   1%   0% /sbin/klogd -n\n  527     1 root     S     1508   1%   0% udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  582     1 root     S     1508   1%   0% /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n  602   590 root     S     1508   1%   0% head -n 30\n  517     1 root     S     1508   1%   0% /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  312   310 root     S     1488   1%   0% /usr/sbin/haveged -w 1024 -r 0\n  337     1 dbus     S     1356   1%   0% dbus-daemon --system\n  310     1 root     S      856   1%   0% /usr/sbin/haveged -w 1024 -r 0\n    1     0 root     S      764   1%   0% init [3]\n  475     1 nobody   S      764   1%   0% ssdpd\n   10     2 root     IW       0   0%   0% [rcu_preempt]\n  324     2 root     SW       0   0%   0% [aicwf_busrx_thr]\nPID   PPID  USER     STAT RSS  COMMAND          COMMAND\n    1     0 root     S     500 init             init [3]\n    2     0 root     SW      0 kthreadd         [kthreadd]\n    3     2 root     IW<     0 rcu_gp           [rcu_gp]\n    4     2 root     IW<     0 rcu_par_gp       [rcu_par_gp]\n    8     2 root     IW<     0 mm_percpu_wq     [mm_percpu_wq]\n    9     2 root     SW      0 ksoftirqd/0      [ksoftirqd/0]\n   10     2 root     IW      0 rcu_preempt      [rcu_preempt]\n   11     2 root     SW      0 kdevtmpfs        [kdevtmpfs]\n   12     2 root     IW<     0 netns            [netns]\n   13     2 root     SW      0 rcu_tasks_kthre  [rcu_tasks_kthre]\n   15     2 root     SW      0 oom_reaper       [oom_reaper]\n   16     2 root     IW<     0 writeback        [writeback]\n   17     2 root     SW      0 kcompactd0       [kcompactd0]\n   45     2 root     IW<     0 kblockd          [kblockd]\n   46     2 root     SW      0 watchdogd        [watchdogd]\n   47     2 root     IW<     0 kworker/0:1H-mm  [kworker/0:1H-mm]\n   48     2 root     IW<     0 rpciod           [rpciod]\n   49     2 root     IW<     0 kworker/u3:0-hc  [kworker/u3:0-hc]\n   50     2 root     IW<     0 xprtiod          [xprtiod]\n   51     2 root     SW      0 kswapd0          [kswapd0]\n   52     2 root     IW<     0 nfsiod           [nfsiod]\n   54     2 root     IW      0 kworker/u2:1-ex  [kworker/u2:1-ex]\n   55     2 root     SW      0 spi0             [spi0]\n   56     2 root     SW      0 spi1             [spi1]\n   57     2 root     SW      0 spi2             [spi2]\n   58     2 root     SW      0 spi3             [spi3]\n   59     2 root     IW<     0 stmmac_wq        [stmmac_wq]\n   92     2 root     SW      0 irq/49-cviusb-o  [irq/49-cviusb-o]\n   93     2 root     SW      0 irq/50-cd-gpio-  [irq/50-cd-gpio-]\n   94     2 root     IW<     0 sdhci            [sdhci]\n   95     2 root     SW      0 irq/26-mmc0      [irq/26-mmc0]\n   96     2 root     IW<     0 sdhci            [sdhci]\n   97     2 root     SW      0 irq/27-mmc1      [irq/27-mmc1]\n   99     2 root     SWN     0 ion_system_heap  [ion_system_heap]\n  104     2 root     IW<     0 ipv6_addrconf    [ipv6_addrconf]\n  105     2 root     SW<     0 krfcommd         [krfcommd]\n  106     2 root     IW<     0 mmc_complete     [mmc_complete]\n  119     2 root     SW      0 jbd2/mmcblk0p2-  [jbd2/mmcblk0p2-]\n  120     2 root     IW<     0 ext4-rsv-conver  [ext4-rsv-conver]\n  168     2 root     DW      0 cvitask_isp_pre  [cvitask_isp_pre]\n  169     2 root     DW      0 cvitask_isp_bla  [cvitask_isp_bla]\n  170     2 root     DW      0 cvitask_isp_err  [cvitask_isp_err]\n  172     2 root     SW      0 cvitask_vpss_0   [cvitask_vpss_0]\n  173     2 root     SW      0 cvitask_vpss_1   [cvitask_vpss_1]\n  175     2 root     SW      0 gdc_work         [gdc_work]\n  179     2 root     SW      0 cvitask_tpu_wor  [cvitask_tpu_wor]\n  198     1 root     S     820 syslogd          /sbin/syslogd -n\n  220     1 root     S     852 klogd            /sbin/klogd -n\n  244     2 root     SW      0 cvi_mon_work     [cvi_mon_work]\n  260     1 root     S    1020 udevd            /sbin/udevd -d\n  310     1 root     S     516 haveged          /usr/sbin/haveged -w 1024 -r 0\n  312   310 root     S    1064 haveged          /usr/sbin/haveged -w 1024 -r 0\n  318     2 root     IW<     0 cfg80211         [cfg80211]\n  321     2 root     SW      0 aicwf_bustx_thr  [aicwf_bustx_thr]\n  322     2 root     SW      0 aicwf_busrx_thr  [aicwf_busrx_thr]\n  323     2 root     SW      0 aicwf_bustx_thr  [aicwf_bustx_thr]\n  324     2 root     SW      0 aicwf_busrx_thr  [aicwf_busrx_thr]\n  325     2 root     IW<     0 cmd_wq           [cmd_wq]\n  326     2 root     IW<     0 apmStaloss_wq    [apmStaloss_wq]\n",
+    "sample_a": {
+      "utc": "2026-10-26T11:21:47.506Z",
+      "uptime_s": 18860.11,
+      "loadavg": "3.42 3.19 3.20 1/84 607",
+      "memavailable_kib": 84224,
+      "thermal_millideg_c": 58779,
+      "procstat": {
+        "busy_ticks": 40504,
+        "total_ticks": 1882796
+      },
+      "processes": {}
+    },
+    "sample_b": {
+      "utc": "2026-10-26T11:21:48.543Z",
+      "uptime_s": 18861.15,
+      "loadavg": "3.42 3.19 3.20 1/84 612",
+      "memavailable_kib": 84168,
+      "thermal_millideg_c": 58779,
+      "procstat": {
+        "busy_ticks": 40507,
+        "total_ticks": 1882899
+      },
+      "processes": {}
+    },
+    "procstat_tick_delta_over_requested_1s": {
+      "busy_ticks": 3,
+      "total_ticks": 103
+    },
+    "clock_ticks_note": "CLK_TCK is unavailable on the board image; raw tick deltas and the top snapshot are recorded without converting tick deltas to a percentage."
+  },
+  "npu_utilization_probe": {
+    "exit_status": 0,
+    "stdout": "profiling is disabled\n[/sys/class/cvi-tpu/cvi-tpu0/dev]\n246:0\n[/sys/class/cvi-tpu/cvi-tpu0/uevent]\nMAJOR=246\nMINOR=0\nDEVNAME=cvi-tpu0\n",
+    "stderr": "",
+    "interpretation": "The driver reports profiling disabled and exposes device identity only; NPU utilization is not measurable from these interfaces.",
+    "stage5_reference": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/board-phase5-npu-util-probe.json"
+  },
+  "solo": {
+    "run": {
+      "command": "/root/phase6-npu-rebuild/20261026-192141/npu_forward_runner --model /root/board-coexistence/20261026-190436/model.cvimodel --image-rgb /root/board-coexistence/20261026-190436/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/phase6-npu-rebuild/20261026-192141/solo-output.bin --report /root/phase6-npu-rebuild/20261026-192141/solo-output.bin.json --loop-events /root/phase6-npu-rebuild/20261026-192141/solo-npu-events.jsonl",
+      "pid": 621,
+      "started_utc": "2026-10-26T11:21:48.932Z",
+      "finished_utc": "2026-10-26T11:21:55.240Z",
+      "exit_status": 0,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-10-24 15:49:47 For platform cv181x\nMax SharedMem size:4915200\nmodel_file=/root/board-coexistence/20261026-190436/model.cvimodel\nmodel_target=cv181x\nmodel_version=1.4\nregister_ms=56.274\ninput[0] name=images shape=1,3,480,640 fmt=bf16 count=921600 mem_size=1843200 qscale=1 zero_point=0 pixel_format=tensor\noutput[0] name=graph_output_cast_0_Concat_f32 shape=1,21,6300,1 fmt=fp32 count=132300 mem_size=529200\noutput_dump=/root/phase6-npu-rebuild/20261026-192141/solo-output.bin bytes=529200\n{\n  \"model\": \"/root/board-coexistence/20261026-190436/model.cvimodel\",\n  \"runtime_library\": \"libcviruntime.so\",\n  \"model_target\": \"cv181x\",\n  \"model_version_major\": 1,\n  \"model_version_minor\": 4,\n  \"register_ms\": 56.2744,\n  \"input_tensors\": [\n    {\"name\": \"images\", \"shape\": \"1,3,480,640\", \"fmt\": \"bf16\", \"count\": 921600, \"mem_size\": 1843200}\n  ],\n  \"output_tensors\": [\n    {\"name\": \"graph_output_cast_0_Concat_f32\", \"shape\": \"1,21,6300,1\", \"fmt\": \"fp32\", \"count\": 132300, \"mem_size\": 529200}\n  ],\n  \"input_mode\": \"offline-frame-replay\",\n  \"input_tensor_fmt\": \"bf16\",\n  \"input_tensor_count\": 921600,\n  \"input_tensor_mem_size\": 1843200,\n  \"input_tensor_quant\": {\"qscale\": 1, \"zero_point\": 0, \"pixel_format\": \"tensor\", \"pixel_format_id\": 100, \"identity\": true},\n  \"input_write\": \"direct\",\n  \"letterbox\": {\"origin_width\": 640, \"origin_height\": 480, \"resized_width\": 640, \"resized_height\": 480, \"scale\": 1.0000, \"pad_x\": 0, \"pad_y\": 0, \"fill\": 124},\n  \"warmup\": 5,\n  \"iterations\": 40,\n  \"stage_ms\": {\n    \"input_prepare\": {\"mean\": 13.8948, \"median\": 12.6925, \"min\": 12.6547, \"max\": 25.3288, \"p95\": 24.6155, \"p99\": 25.3288, \"stdev\": 3.3875},\n    \"preprocess\": {\"mean\": 13.8948, \"median\": 12.6925, \"min\": 12.6547, \"max\": 25.3288, \"p95\": 24.6155, \"p99\": 25.3288, \"stdev\": 3.3875},\n    \"forward\": {\"mean\": 112.0454, \"median\": 111.8321, \"min\": 111.7857, \"max\": 113.0686, \"p95\": 112.7227, \"p99\": 113.0686, \"stdev\": 0.3708},\n    \"decode\": {\"mean\": 1.4929, \"median\": 1.4691, \"min\": 1.4659, \"max\": 1.5702, \"p95\": 1.5612, \"p99\": 1.5702, \"stdev\": 0.0329},\n    \"output_copy\": {\"mean\": 0.5815, \"median\": 0.5242, \"min\": 0.5213, \"max\": 2.3082, \"p95\": 0.5941, \"p99\": 2.3082, \"stdev\": 0.2775}\n  },\n  \"stage_sum_mean_ms\": 128.0145,\n  \"other_overhead_ms\": 0.0124,\n  \"forward_hz_mean\": 8.9250,\n  \"detection_count\": 3,\n  \"decode_ok\": true,\n  \"decode_error\": \"\",\n  \"detections\": [\n    {\"class_id\": 3, \"color_id\": 0, \"size\": 0, \"score\": 0.9648, \"points\": [[312.0000, 320.0000], [314.0000, 342.0000], [370.0000, 340.0000], [368.0000, 318.0000]]},\n    {\"class_id\": 4, \"color_id\": 0, \"size\": 0, \"score\": 0.9531, \"points\": [[410.0000, 318.0000], [412.0000, 340.0000], [466.0000, 338.0000], [466.0000, 318.0000]]},\n    {\"class_id\": 1, \"color_id\": 0, \"size\": 1, \"score\": 0.9219, \"points\": [[520.0000, 310.0000], [516.0000, 330.0000], [600.0000, 346.0000], [604.0000, 326.0000]]}\n  ],\n  \"pnp\": {\"ran\": false, \"reason\": \"模型训练物理点定义及其与既有模型的匹配关系尚未核实，未接入 PnP\"},\n  \"end_to_end\": {\"iterations\": 40, \"loop_wall_s\": 5.1211, \"hz\": 7.8109, \"mean_frame_ms\": 128.0269, \"clockid\": \"CLOCK_MONOTONIC\", \"begin_ns\": 18862406371320, \"end_ns\": 18867527445200, \"elapsed_s\": 5.1211},\n  \"process_cpu\": {\"user_s\": 0.5914, \"sys_s\": 0.0126, \"total_s\": 0.6039, \"percent_of_wall\": 11.7927},\n  \"machine_cpu\": {\"busy_ticks\": 109, \"total_ticks\": 509, \"busy_percent\": 21.4145},\n  \"sampled_points_not_peaks\": {\"thermal_millideg_c\": [58779, 62275], \"loadavg\": [\"3.42 3.19 3.20 1/84 639\", \"3.63 3.24 3.21 1/84 712\"], \"ion_carveout_alloc_bytes_wm\": [14794752, 14794752]},\n  \"rss_kb\": {\"before\": 2308, \"after\": 4424, \"peak\": 4808}\n}\n",
+      "stderr": "",
+      "sampling": {
+        "interval_requested_s": 0.5,
+        "sample_count": 11,
+        "stop_rules": {
+          "thermal_millideg_c_ge": 85000,
+          "memavailable_kib_le": 15000,
+          "consecutive_samples": 3
+        },
+        "stop_action": null
+      }
+    },
+    "resource_summary": {
+      "thermal_millideg_c": [
+        58779,
+        58779,
+        60876,
+        60876,
+        61226,
+        61226,
+        61576,
+        61925,
+        61925,
+        62275,
+        62275
+      ],
+      "memavailable_kib": [
+        81900,
+        80780,
+        80752,
+        80784,
+        80816,
+        80784,
+        80764,
+        80764,
+        80792,
+        80792,
+        80792
+      ],
+      "process_rss_kib": [
+        3824,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420,
+        4420
+      ]
+    },
+    "report": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/solo-output.bin.json",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\solo-output.bin.json",
+      "bytes": 3120,
+      "sha256": "ba05e8039d61e2a89fe0e21928d4d666edad8a7ef7b6283c0a00ccfcbe10e8fb"
+    },
+    "output": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/solo-output.bin",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\solo-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    "events": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/solo-npu-events.jsonl",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\solo-npu-events.jsonl",
+      "bytes": 140,
+      "sha256": "b7d96a4fe089fb0c13a0702220efc4a16c979b1b3051a9742b1d4505b2af7c5f"
+    },
+    "forward_evidence": {
+      "runtime_library": "libcviruntime.so",
+      "model_target": "cv181x",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "per_call_return_codes": "not logged by the runner; CVI_NN_Forward non-zero raises and exits non-zero, and this process exited 0",
+      "forward_mean_ms": 112.0454,
+      "forward_p95_ms": 112.7227,
+      "preprocess_mean_ms": 13.8948,
+      "decode_mean_ms": 1.4929,
+      "end_to_end_hz": 7.8109,
+      "detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ]
+    },
+    "comparison_to_stage5_55bb": {
+      "output": {
+        "new_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "old_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "new_bytes": 529200,
+        "old_bytes": 529200,
+        "bitwise_equal": true,
+        "numeric_comparison": {
+          "element_count": 132300,
+          "all_finite": true,
+          "changed_element_count": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0,
+          "max_relative_delta_above_1e-12_denominator": 0.0
+        }
+      },
+      "detections_equal": true,
+      "model_target_equal": true,
+      "old_forward_mean_ms": 112.1896,
+      "new_forward_mean_ms": 112.0454
+    }
+  },
+  "coexistence": {
+    "localization_run": {
+      "command": "/root/board-coexistence/20261026-190436/board_localization_replay --map /root/board-coexistence/20261026-190436/terrain.rmtmap --trajectory /root/board-coexistence/20261026-190436/truth.jsonl --output /root/phase6-npu-rebuild/20261026-192141/co-loc.json --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/board-coexistence/20261026-190436/measurements.jsonl --loop-events /root/phase6-npu-rebuild/20261026-192141/co-loc-events.jsonl",
+      "started_utc": "2026-10-26T11:21:55.542Z",
+      "finished_utc": "2026-10-26T11:22:10.538Z",
+      "exit_status": 0,
+      "stdout": "{\n  \"generator\": \"simulation/research/board_localization_replay.cpp\",\n  \"input_model\": {\n    \"fusion\": \"ToF + IMU + 高度辅助，无光流\",\n    \"height_source\": \"SIM_HEIGHT_ASSIST\",\n    \"imu_bias\": {\n      \"accel_bias_mps2\": 0.008,\n      \"yaw_bias_rad\": 0.01\n    },\n    \"noise_draw_order\": \"named_yaw_accel_x_accel_y_height\",\n    \"profile\": \"nominal\"\n  },\n  \"loop\": {\n    \"begin_ns\": 18872005158280,\n    \"clockid\": \"CLOCK_MONOTONIC\",\n    \"compute_over_budget_ticks\": 151,\n    \"deadline_misses\": 1001,\n    \"elapsed_s\": 11.1174244,\n    \"end_ns\": 18883122582680,\n    \"estimator_s\": 11.075483320000018,\n    \"estimator_ticks_per_second\": 90.3798029466039,\n    \"paced\": true,\n    \"seed\": 2027,\n    \"sensor_generation_hz\": 29766.75480604955,\n    \"sensor_generation_s\": 0.01521832,\n    \"step_s\": 0.01,\n    \"ticks_per_second\": 90.03884029110195,\n    \"tof_hz\": 15.0,\n    \"vehicles\": 1,\n    \"wall_s\": 11.1174244\n  },\n  \"map\": {\n    \"load_s\": 1.00478192,\n    \"path\": \"/root/board-coexistence/20261026-190436/terrain.rmtmap\",\n    \"storage_bytes\": 40461628,\n    \"triangles\": 728933\n  },\n  \"max_xy_error_m\": 0.06712672942245958,\n  \"measurement\": {\n    \"carries\": \"tof_only\",\n    \"frames\": 453,\n    \"input_fingerprint_fnv1a64\": \"2042c5553cb39432\",\n    \"kind\": \"file\",\n    \"path\": \"/root/board-coexistence/20261026-190436/measurements.jsonl\",\n    \"tof_fingerprint_fnv1a64\": \"df613bc18183bcbf\"\n  },\n  \"memory\": {\n    \"peak_rss_after_map_load_kib\": 41636,\n    \"peak_rss_kib\": 42168,\n    \"rss_after_map_load_kib\": 41636,\n    \"steady_rss_kib\": 42120\n  },\n  \"samples\": 1001,\n  \"schema\": 2,\n  \"timing\": {\n    \"budget_ms\": 10.0,\n    \"cpu_fraction_of_wall\": 0.8099867987409026,\n    \"cpu_user_plus_sys_s\": 9.004967,\n    \"estimator_ms\": {\n      \"max\": 259.19696000000005,\n      \"mean\": 11.064418901098906,\n      \"p50\": 0.01144,\n      \"p95\": 81.30056,\n      \"p99\": 158.84312\n    },\n    \"final_schedule_lag_ms\": 1117.40996,\n    \"over_budget_fraction\": 0.15084915084915085,\n    \"over_budget_ticks\": 151,\n    \"schedule_deadline_misses\": 1001,\n    \"schedule_lag_ms\": {\n      \"max\": 2906.6105599999996,\n      \"mean\": 1772.356456383617,\n      \"p50\": 1734.58408,\n      \"p95\": 2776.66792,\n      \"p99\": 2877.0082399999997\n    },\n    \"sensor_synthesis_ms\": {\n      \"max\": 2.06236,\n      \"mean\": 0.015203116883116884,\n      \"p50\": 0.010360000000000001,\n      \"p95\": 0.02208,\n      \"p99\": 0.03372\n    },\n    \"tick_compute_ms\": {\n      \"max\": 259.2852,\n      \"mean\": 11.097308931068932,\n      \"p50\": 0.026520000000000002,\n      \"p95\": 81.3884,\n      \"p99\": 158.92976000000002\n    },\n    \"tof_fuse_ms\": {\n      \"max\": 259.18996,\n      \"mean\": 11.052941378621378,\n      \"p50\": 0.0,\n      \"p95\": 81.28936,\n      \"p99\": 158.83199999999997\n    }\n  },\n  \"tof\": {\n    \"cells\": 28992,\n    \"cells_valid\": 7907,\n    \"consumer_order\": \"predict_then_due_exposures\",\n    \"frames\": 453,\n    \"fused_accepted\": 269,\n    \"order_violations\": 0\n  },\n  \"trajectory\": {\n    \"differencing_margin_s\": 0.05,\n    \"path\": \"/root/board-coexistence/20261026-190436/truth.jsonl\",\n    \"span_max_s\": 104.002,\n    \"span_min_s\": 0.020999999999999998,\n    \"vehicles\": [\n      {\n        \"samples\": 3332,\n        \"span_max_s\": 104.002,\n        \"span_min_s\": 0.020999999999999998,\n        \"vehicle\": 0\n      }\n    ]\n  },\n  \"vehicles\": [\n    {\n      \"max_xy_error_m\": 0.06712672942245958,\n      \"samples\": 1001,\n      \"vehicle\": 0,\n      \"xy_rmse_m\": 0.02463057112062829,\n      \"xy_structural_fraction\": 1.0,\n      \"xy_valid_fraction\": 1.0\n    }\n  ],\n  \"window\": {\n    \"evaluation_start_s\": 3.0,\n    \"seconds\": 10.0,\n    \"start_s\": 7.0,\n    \"steps\": 1001\n  },\n  \"xy_rmse_m\": 0.02463057112062829,\n  \"xy_valid_fraction\": 1.0\n}\n",
+      "stderr": "",
+      "begin_event_observed_before_npu_launch": true
+    },
+    "npu_run": {
+      "command": "/root/phase6-npu-rebuild/20261026-192141/npu_forward_runner --model /root/board-coexistence/20261026-190436/model.cvimodel --image-rgb /root/board-coexistence/20261026-190436/timing_frame.bin --image-width 640 --image-height 480 --my-color 2 --input-write direct --iters 40 --warmup 5 --dump-output /root/phase6-npu-rebuild/20261026-192141/co-output.bin --report /root/phase6-npu-rebuild/20261026-192141/co-output.bin.json --loop-events /root/phase6-npu-rebuild/20261026-192141/co-npu-events.jsonl",
+      "pid": 781,
+      "started_utc": "2026-10-26T11:22:00.266Z",
+      "finished_utc": "2026-10-26T11:22:08.208Z",
+      "exit_status": 0,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-10-24 15:49:47 For platform cv181x\nMax SharedMem size:4915200\nmodel_file=/root/board-coexistence/20261026-190436/model.cvimodel\nmodel_target=cv181x\nmodel_version=1.4\nregister_ms=739.760\ninput[0] name=images shape=1,3,480,640 fmt=bf16 count=921600 mem_size=1843200 qscale=1 zero_point=0 pixel_format=tensor\noutput[0] name=graph_output_cast_0_Concat_f32 shape=1,21,6300,1 fmt=fp32 count=132300 mem_size=529200\noutput_dump=/root/phase6-npu-rebuild/20261026-192141/co-output.bin bytes=529200\n{\n  \"model\": \"/root/board-coexistence/20261026-190436/model.cvimodel\",\n  \"runtime_library\": \"libcviruntime.so\",\n  \"model_target\": \"cv181x\",\n  \"model_version_major\": 1,\n  \"model_version_minor\": 4,\n  \"register_ms\": 739.7596,\n  \"input_tensors\": [\n    {\"name\": \"images\", \"shape\": \"1,3,480,640\", \"fmt\": \"bf16\", \"count\": 921600, \"mem_size\": 1843200}\n  ],\n  \"output_tensors\": [\n    {\"name\": \"graph_output_cast_0_Concat_f32\", \"shape\": \"1,21,6300,1\", \"fmt\": \"fp32\", \"count\": 132300, \"mem_size\": 529200}\n  ],\n  \"input_mode\": \"offline-frame-replay\",\n  \"input_tensor_fmt\": \"bf16\",\n  \"input_tensor_count\": 921600,\n  \"input_tensor_mem_size\": 1843200,\n  \"input_tensor_quant\": {\"qscale\": 1, \"zero_point\": 0, \"pixel_format\": \"tensor\", \"pixel_format_id\": 100, \"identity\": true},\n  \"input_write\": \"direct\",\n  \"letterbox\": {\"origin_width\": 640, \"origin_height\": 480, \"resized_width\": 640, \"resized_height\": 480, \"scale\": 1.0000, \"pad_x\": 0, \"pad_y\": 0, \"fill\": 124},\n  \"warmup\": 5,\n  \"iterations\": 40,\n  \"stage_ms\": {\n    \"input_prepare\": {\"mean\": 27.5943, \"median\": 24.7378, \"min\": 20.6621, \"max\": 41.2717, \"p95\": 38.7311, \"p99\": 41.2717, \"stdev\": 5.5089},\n    \"preprocess\": {\"mean\": 27.5943, \"median\": 24.7378, \"min\": 20.6621, \"max\": 41.2717, \"p95\": 38.7311, \"p99\": 41.2717, \"stdev\": 5.5089},\n    \"forward\": {\"mean\": 112.9965, \"median\": 112.8307, \"min\": 112.5734, \"max\": 116.7706, \"p95\": 113.3239, \"p99\": 116.7706, \"stdev\": 0.6407},\n    \"decode\": {\"mean\": 1.5044, \"median\": 1.4731, \"min\": 1.4694, \"max\": 1.6850, \"p95\": 1.6321, \"p99\": 1.6850, \"stdev\": 0.0531},\n    \"output_copy\": {\"mean\": 0.5348, \"median\": 0.5220, \"min\": 0.5212, \"max\": 0.8632, \"p95\": 0.5732, \"p99\": 0.8632, \"stdev\": 0.0545}\n  },\n  \"stage_sum_mean_ms\": 142.6301,\n  \"other_overhead_ms\": 0.0144,\n  \"forward_hz_mean\": 8.8498,\n  \"detection_count\": 3,\n  \"decode_ok\": true,\n  \"decode_error\": \"\",\n  \"detections\": [\n    {\"class_id\": 3, \"color_id\": 0, \"size\": 0, \"score\": 0.9648, \"points\": [[312.0000, 320.0000], [314.0000, 342.0000], [370.0000, 340.0000], [368.0000, 318.0000]]},\n    {\"class_id\": 4, \"color_id\": 0, \"size\": 0, \"score\": 0.9531, \"points\": [[410.0000, 318.0000], [412.0000, 340.0000], [466.0000, 338.0000], [466.0000, 318.0000]]},\n    {\"class_id\": 1, \"color_id\": 0, \"size\": 1, \"score\": 0.9219, \"points\": [[520.0000, 310.0000], [516.0000, 330.0000], [600.0000, 346.0000], [604.0000, 326.0000]]}\n  ],\n  \"pnp\": {\"ran\": false, \"reason\": \"模型训练物理点定义及其与既有模型的匹配关系尚未核实，未接入 PnP\"},\n  \"end_to_end\": {\"iterations\": 40, \"loop_wall_s\": 5.7058, \"hz\": 7.0104, \"mean_frame_ms\": 142.6445, \"clockid\": \"CLOCK_MONOTONIC\", \"begin_ns\": 18874660188520, \"end_ns\": 18880365964640, \"elapsed_s\": 5.7058},\n  \"process_cpu\": {\"user_s\": 0.5926, \"sys_s\": 0.0134, \"total_s\": 0.6061, \"percent_of_wall\": 10.6220},\n  \"machine_cpu\": {\"busy_ticks\": 571, \"total_ticks\": 571, \"busy_percent\": 100.0000},\n  \"sampled_points_not_peaks\": {\"thermal_millideg_c\": [60527, 63673], \"loadavg\": [\"3.74 3.27 3.22 2/85 813\", \"4.01 3.34 3.25 2/85 905\"], \"ion_carveout_alloc_bytes_wm\": [14794752, 14794752]},\n  \"rss_kb\": {\"before\": 2328, \"after\": 4324, \"peak\": 4708}\n}\n",
+      "stderr": "",
+      "sampling": {
+        "interval_requested_s": 0.5,
+        "sample_count": 12,
+        "stop_rules": {
+          "thermal_millideg_c_ge": 85000,
+          "memavailable_kib_le": 15000,
+          "consecutive_samples": 3
+        },
+        "stop_action": null
+      }
+    },
+    "npu_resource_summary": {
+      "thermal_millideg_c": [
+        59828,
+        59828,
+        60527,
+        62275,
+        62275,
+        62275,
+        62275,
+        62974,
+        63324,
+        63324,
+        63324,
+        63324
+      ],
+      "memavailable_kib": [
+        42368,
+        42084,
+        40460,
+        40444,
+        40472,
+        40472,
+        40416,
+        40448,
+        40448,
+        40448,
+        40448,
+        40420
+      ],
+      "process_rss_kib": [
+        2464,
+        42168,
+        3252,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072,
+        4320,
+        42072
+      ]
+    },
+    "localization_report": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/co-loc.json",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\co-loc.json",
+      "bytes": 3649,
+      "sha256": "306f11e46d96a8317708aa2ea268001491f6c7a2551e1e10d57eb5c343d3892a"
+    },
+    "localization_events": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/co-loc-events.jsonl",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\co-loc-events.jsonl",
+      "bytes": 130,
+      "sha256": "ac952adf77e38744aa267302a35f0ccfdfdef29015e6f4cebf34207ff48bc1ca"
+    },
+    "npu_report": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/co-output.bin.json",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\co-output.bin.json",
+      "bytes": 3122,
+      "sha256": "ef7b8fab9eb1c0bc62ca0b0af8f0feea184437008fb0388d6387f83b7aead583"
+    },
+    "npu_output": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/co-output.bin",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\co-output.bin",
+      "bytes": 529200,
+      "sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+    },
+    "npu_events": {
+      "remote_path": "/root/phase6-npu-rebuild/20261026-192141/co-npu-events.jsonl",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\co-npu-events.jsonl",
+      "bytes": 140,
+      "sha256": "4fc13619b93fbad895253de860403afe71df98d861d339399f6ec06b6c35317c"
+    },
+    "npu_forward_evidence": {
+      "runtime_library": "libcviruntime.so",
+      "model_target": "cv181x",
+      "warmup_calls_completed": 5,
+      "measured_calls_completed": 40,
+      "total_calls_completed": 45,
+      "per_call_return_codes": "not logged by the runner; CVI_NN_Forward non-zero raises and exits non-zero, and this process exited 0",
+      "forward_mean_ms": 112.9965,
+      "forward_p95_ms": 113.3239,
+      "preprocess_mean_ms": 27.5943,
+      "decode_mean_ms": 1.5044,
+      "end_to_end_hz": 7.0104,
+      "detections": [
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9648,
+          "points": [
+            [
+              312.0,
+              320.0
+            ],
+            [
+              314.0,
+              342.0
+            ],
+            [
+              370.0,
+              340.0
+            ],
+            [
+              368.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9531,
+          "points": [
+            [
+              410.0,
+              318.0
+            ],
+            [
+              412.0,
+              340.0
+            ],
+            [
+              466.0,
+              338.0
+            ],
+            [
+              466.0,
+              318.0
+            ]
+          ]
+        },
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9219,
+          "points": [
+            [
+              520.0,
+              310.0
+            ],
+            [
+              516.0,
+              330.0
+            ],
+            [
+              600.0,
+              346.0
+            ],
+            [
+              604.0,
+              326.0
+            ]
+          ]
+        }
+      ]
+    },
+    "comparison_to_stage5_55bb": {
+      "output": {
+        "new_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "old_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+        "new_bytes": 529200,
+        "old_bytes": 529200,
+        "bitwise_equal": true,
+        "numeric_comparison": {
+          "element_count": 132300,
+          "all_finite": true,
+          "changed_element_count": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0,
+          "max_relative_delta_above_1e-12_denominator": 0.0
+        }
+      },
+      "detections_equal": true,
+      "model_target_equal": true
+    },
+    "localization_comparison_to_stage5": {
+      "xy_rmse_m": {
+        "new": 0.02463057112062829,
+        "old": 0.02463057112062829,
+        "equal": true
+      },
+      "max_xy_error_m": {
+        "new": 0.06712672942245958,
+        "old": 0.06712672942245958,
+        "equal": true
+      },
+      "xy_valid_fraction": {
+        "new": 1.0,
+        "old": 1.0,
+        "equal": true
+      },
+      "samples": {
+        "new": 1001,
+        "old": 1001,
+        "equal": true
+      },
+      "tof_fused_accepted": {
+        "new": 269,
+        "old": 269,
+        "equal": true
+      },
+      "tof_frames": {
+        "new": 453,
+        "old": 453,
+        "equal": true
+      },
+      "input_fingerprint_fnv1a64": {
+        "new": "2042c5553cb39432",
+        "old": "2042c5553cb39432",
+        "equal": true
+      },
+      "tof_fingerprint_fnv1a64": {
+        "new": "df613bc18183bcbf",
+        "old": "df613bc18183bcbf",
+        "equal": true
+      },
+      "map_path": {
+        "new": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+        "old": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+        "equal": true
+      },
+      "trajectory_path": {
+        "new": "/root/board-coexistence/20261026-190436/truth.jsonl",
+        "old": "/root/board-coexistence/20261026-190436/truth.jsonl",
+        "equal": true
+      },
+      "window": {
+        "new": {
+          "evaluation_start_s": 3.0,
+          "seconds": 10.0,
+          "start_s": 7.0,
+          "steps": 1001
+        },
+        "old": {
+          "evaluation_start_s": 3.0,
+          "seconds": 10.0,
+          "start_s": 7.0,
+          "steps": 1001
+        },
+        "equal": true
+      },
+      "loop": {
+        "new": {
+          "begin_ns": 18872005158280,
+          "clockid": "CLOCK_MONOTONIC",
+          "compute_over_budget_ticks": 151,
+          "deadline_misses": 1001,
+          "elapsed_s": 11.1174244,
+          "end_ns": 18883122582680,
+          "estimator_s": 11.075483320000018,
+          "estimator_ticks_per_second": 90.3798029466039,
+          "paced": true,
+          "seed": 2027,
+          "sensor_generation_hz": 29766.75480604955,
+          "sensor_generation_s": 0.01521832,
+          "step_s": 0.01,
+          "ticks_per_second": 90.03884029110195,
+          "tof_hz": 15.0,
+          "vehicles": 1,
+          "wall_s": 11.1174244
+        },
+        "old": {
+          "begin_ns": 17886111285840,
+          "clockid": "CLOCK_MONOTONIC",
+          "compute_over_budget_ticks": 151,
+          "deadline_misses": 1001,
+          "elapsed_s": 12.53773612,
+          "end_ns": 17898649021960,
+          "estimator_s": 12.494302519999994,
+          "estimator_ticks_per_second": 80.11651698025321,
+          "paced": true,
+          "seed": 2027,
+          "sensor_generation_hz": 22252.831464029976,
+          "sensor_generation_s": 0.020356960000000014,
+          "step_s": 0.01,
+          "ticks_per_second": 79.83897494885225,
+          "tof_hz": 15.0,
+          "vehicles": 1,
+          "wall_s": 12.53773612
+        }
+      }
+    },
+    "overlap": {
+      "localization_loop_ns": [
+        18872005158280,
+        18883122582680
+      ],
+      "npu_loop_ns": [
+        18874660188520,
+        18880365964640
+      ],
+      "localization_begin_before_npu_begin": true,
+      "npu_end_before_localization_end": true
+    }
+  },
+  "finished_utc": "2026-10-26T11:22:10.968Z",
+  "status": "failed",
+  "error": "RuntimeError: remote command exit 1: ps -eo pid,comm,args 2>/dev/null | grep /root/phase6-npu-rebuild/20261026-192141 | grep -v grep || true; for pid in 621 781; do test -d /proc/$pid && echo \"alive:$pid\"; done\n"
+}

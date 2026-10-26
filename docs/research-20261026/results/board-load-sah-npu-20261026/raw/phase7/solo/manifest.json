@@ -1,0 +1,498 @@
+{
+  "schema": "phase7-map-only-solo/v1",
+  "started_utc": "2026-10-26T11:26:41.252Z",
+  "finished_utc": "2026-10-26T11:26:58.548Z",
+  "command": "/root/phase7-sah-map/20261026-192612/inputs/board_localization_replay --map /root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap --trajectory /root/phase7-sah-map/20261026-192612/inputs/truth.jsonl --start 7.0 --seconds 10.0 --eval-start 3.0 --tof-hz 15.0 --seed 2027 --vehicles 1 --paced 1 --measurements /root/phase7-sah-map/20261026-192612/inputs/measurements.jsonl --output /root/phase7-sah-map/20261026-192612/solo/solo-loc.json --loop-events /root/phase7-sah-map/20261026-192612/solo/solo-loc-events.jsonl",
+  "exit_status": 0,
+  "pid": 1046,
+  "sampling": {
+    "interval_requested_s": 0.5,
+    "sample_count": 30,
+    "stop_rules": {
+      "thermal_millideg_c_ge": 85000,
+      "memavailable_kib_le": 15000,
+      "consecutive_samples": 3
+    },
+    "stop_action": null
+  },
+  "resource_summary": {
+    "thermal_millideg_c": [
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59128,
+      59128,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59478,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128,
+      59128
+    ],
+    "memavailable_kib": [
+      66892,
+      57236,
+      57224,
+      57224,
+      57236,
+      48604,
+      48596,
+      42920,
+      42860,
+      42856,
+      42828,
+      42760,
+      42448,
+      42420,
+      42448,
+      42428,
+      42440,
+      42412,
+      42440,
+      42412,
+      42440,
+      42440,
+      42440,
+      42440,
+      42420,
+      42420,
+      42392,
+      42420,
+      42420,
+      42420
+    ],
+    "process_rss_kib": [
+      27764,
+      27764,
+      27764,
+      27764,
+      27764,
+      36368,
+      36368,
+      42064,
+      42148,
+      42184,
+      42220,
+      42252,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596,
+      42596
+    ]
+  },
+  "downloads": {
+    "report": {
+      "remote_path": "/root/phase7-sah-map/20261026-192612/solo/solo-loc.json",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\solo\\solo-loc.json",
+      "bytes": 3647,
+      "sha256": "b1bccf934fa7b1de90d6b5b0846487ca5e8476a2e36faaa784b1484e63a58f5d",
+      "remote_sha256": "b1bccf934fa7b1de90d6b5b0846487ca5e8476a2e36faaa784b1484e63a58f5d",
+      "sha256_verified": true
+    },
+    "events": {
+      "remote_path": "/root/phase7-sah-map/20261026-192612/solo/solo-loc-events.jsonl",
+      "local_path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\solo\\solo-loc-events.jsonl",
+      "bytes": 130,
+      "sha256": "2eb1b0e1afe1bb01a0d03875d72e138a74fe1e84a8b1fcae32dafd303b9d0d59",
+      "remote_sha256": "2eb1b0e1afe1bb01a0d03875d72e138a74fe1e84a8b1fcae32dafd303b9d0d59",
+      "sha256_verified": true
+    }
+  },
+  "map_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+  "localization": {
+    "generator": "simulation/research/board_localization_replay.cpp",
+    "input_model": {
+      "fusion": "ToF + IMU + 高度辅助，无光流",
+      "height_source": "SIM_HEIGHT_ASSIST",
+      "imu_bias": {
+        "accel_bias_mps2": 0.008,
+        "yaw_bias_rad": 0.01
+      },
+      "noise_draw_order": "named_yaw_accel_x_accel_y_height",
+      "profile": "nominal"
+    },
+    "loop": {
+      "begin_ns": 19161064094520,
+      "clockid": "CLOCK_MONOTONIC",
+      "compute_over_budget_ticks": 41,
+      "deadline_misses": 44,
+      "elapsed_s": 10.010132,
+      "end_ns": 19171074226520,
+      "estimator_s": 1.1912980399999997,
+      "estimator_ticks_per_second": 840.2599235368508,
+      "paced": true,
+      "seed": 2027,
+      "sensor_generation_hz": 23200.929266358995,
+      "sensor_generation_s": 0.01952507999999997,
+      "step_s": 0.01,
+      "ticks_per_second": 99.99868133607029,
+      "tof_hz": 15.0,
+      "vehicles": 1,
+      "wall_s": 10.010132
+    },
+    "map": {
+      "load_s": 4.53252616,
+      "path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+      "storage_bytes": 40881852,
+      "triangles": 728933
+    },
+    "max_xy_error_m": 0.06712672942245958,
+    "measurement": {
+      "carries": "tof_only",
+      "frames": 453,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "kind": "file",
+      "path": "/root/phase7-sah-map/20261026-192612/inputs/measurements.jsonl",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf"
+    },
+    "memory": {
+      "peak_rss_after_map_load_kib": 42064,
+      "peak_rss_kib": 42616,
+      "rss_after_map_load_kib": 42064,
+      "steady_rss_kib": 42616
+    },
+    "samples": 1001,
+    "schema": 2,
+    "timing": {
+      "budget_ms": 10.0,
+      "cpu_fraction_of_wall": 0.120269443000352,
+      "cpu_user_plus_sys_s": 1.2039129999999996,
+      "estimator_ms": {
+        "max": 21.9464,
+        "mean": 1.1901079320679324,
+        "p50": 0.01924,
+        "p95": 8.826239999999999,
+        "p99": 14.04812
+      },
+      "final_schedule_lag_ms": 10.11836,
+      "over_budget_fraction": 0.04095904095904096,
+      "over_budget_ticks": 41,
+      "schedule_deadline_misses": 44,
+      "schedule_lag_ms": {
+        "max": 22.15696,
+        "mean": 1.4505727072927066,
+        "p50": 0.12999999999999998,
+        "p95": 9.28388,
+        "p99": 14.246879999999999
+      },
+      "sensor_synthesis_ms": {
+        "max": 0.11688000000000001,
+        "mean": 0.01950557442557441,
+        "p50": 0.01692,
+        "p95": 0.02816,
+        "p99": 0.03676
+      },
+      "tick_compute_ms": {
+        "max": 22.047520000000002,
+        "mean": 1.225316163836164,
+        "p50": 0.0416,
+        "p95": 8.91584,
+        "p99": 14.150920000000001
+      },
+      "tof_fuse_ms": {
+        "max": 21.9272,
+        "mean": 1.1727561238761242,
+        "p50": 0.0,
+        "p95": 8.8074,
+        "p99": 14.0172
+      }
+    },
+    "tof": {
+      "cells": 28992,
+      "cells_valid": 7907,
+      "consumer_order": "predict_then_due_exposures",
+      "frames": 453,
+      "fused_accepted": 269,
+      "order_violations": 0
+    },
+    "trajectory": {
+      "differencing_margin_s": 0.05,
+      "path": "/root/phase7-sah-map/20261026-192612/inputs/truth.jsonl",
+      "span_max_s": 104.002,
+      "span_min_s": 0.020999999999999998,
+      "vehicles": [
+        {
+          "samples": 3332,
+          "span_max_s": 104.002,
+          "span_min_s": 0.020999999999999998,
+          "vehicle": 0
+        }
+      ]
+    },
+    "vehicles": [
+      {
+        "max_xy_error_m": 0.06712672942245958,
+        "samples": 1001,
+        "vehicle": 0,
+        "xy_rmse_m": 0.02463057112062829,
+        "xy_structural_fraction": 1.0,
+        "xy_valid_fraction": 1.0
+      }
+    ],
+    "window": {
+      "evaluation_start_s": 3.0,
+      "seconds": 10.0,
+      "start_s": 7.0,
+      "steps": 1001
+    },
+    "xy_rmse_m": 0.02463057112062829,
+    "xy_valid_fraction": 1.0
+  },
+  "comparison_to_stage5_old_map": {
+    "core_projection": {
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_frames": 453,
+      "tof_fused_accepted": 269,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": 0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "window": {
+        "evaluation_start_s": 3.0,
+        "seconds": 10.0,
+        "start_s": 7.0,
+        "steps": 1001
+      },
+      "vehicles": [
+        {
+          "max_xy_error_m": 0.06712672942245958,
+          "samples": 1001,
+          "vehicle": 0,
+          "xy_rmse_m": 0.02463057112062829,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ]
+    },
+    "core_projection_sha256": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974",
+    "old_core_projection": {
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "samples": 1001,
+      "tof_frames": 453,
+      "tof_fused_accepted": 269,
+      "tof_cells": 28992,
+      "tof_cells_valid": 7907,
+      "tof_order_violations": 0,
+      "input_fingerprint_fnv1a64": "2042c5553cb39432",
+      "tof_fingerprint_fnv1a64": "df613bc18183bcbf",
+      "window": {
+        "evaluation_start_s": 3.0,
+        "seconds": 10.0,
+        "start_s": 7.0,
+        "steps": 1001
+      },
+      "vehicles": [
+        {
+          "max_xy_error_m": 0.06712672942245958,
+          "samples": 1001,
+          "vehicle": 0,
+          "xy_rmse_m": 0.02463057112062829,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ]
+    },
+    "old_core_projection_sha256": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974",
+    "core_projection_equal": true,
+    "differing_fields": {},
+    "full_per_tick_state_comparison": "Not available from these JSON summaries; full state/P/Report comparison belongs to the host-side evidence.",
+    "timing": {
+      "new": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.120269443000352,
+        "cpu_user_plus_sys_s": 1.2039129999999996,
+        "estimator_ms": {
+          "max": 21.9464,
+          "mean": 1.1901079320679324,
+          "p50": 0.01924,
+          "p95": 8.826239999999999,
+          "p99": 14.04812
+        },
+        "final_schedule_lag_ms": 10.11836,
+        "over_budget_fraction": 0.04095904095904096,
+        "over_budget_ticks": 41,
+        "schedule_deadline_misses": 44,
+        "schedule_lag_ms": {
+          "max": 22.15696,
+          "mean": 1.4505727072927066,
+          "p50": 0.12999999999999998,
+          "p95": 9.28388,
+          "p99": 14.246879999999999
+        },
+        "sensor_synthesis_ms": {
+          "max": 0.11688000000000001,
+          "mean": 0.01950557442557441,
+          "p50": 0.01692,
+          "p95": 0.02816,
+          "p99": 0.03676
+        },
+        "tick_compute_ms": {
+          "max": 22.047520000000002,
+          "mean": 1.225316163836164,
+          "p50": 0.0416,
+          "p95": 8.91584,
+          "p99": 14.150920000000001
+        },
+        "tof_fuse_ms": {
+          "max": 21.9272,
+          "mean": 1.1727561238761242,
+          "p50": 0.0,
+          "p95": 8.8074,
+          "p99": 14.0172
+        }
+      },
+      "old": {
+        "budget_ms": 10.0,
+        "cpu_fraction_of_wall": 0.8480450121975099,
+        "cpu_user_plus_sys_s": 8.738830000000002,
+        "estimator_ms": {
+          "max": 169.95424,
+          "mean": 9.713228411588409,
+          "p50": 0.01144,
+          "p95": 77.1972,
+          "p99": 117.36884
+        },
+        "final_schedule_lag_ms": 304.66256000000004,
+        "over_budget_fraction": 0.15084915084915085,
+        "over_budget_ticks": 151,
+        "schedule_deadline_misses": 936,
+        "schedule_lag_ms": {
+          "max": 1459.16236,
+          "mean": 601.8429667132871,
+          "p50": 601.94376,
+          "p95": 1363.63596,
+          "p99": 1420.115
+        },
+        "sensor_synthesis_ms": {
+          "max": 0.72148,
+          "mean": 0.015260779220779227,
+          "p50": 0.010879999999999999,
+          "p95": 0.02276,
+          "p99": 0.03548
+        },
+        "tick_compute_ms": {
+          "max": 170.04987999999997,
+          "mean": 9.741721678321676,
+          "p50": 0.02564,
+          "p95": 77.28135999999999,
+          "p99": 117.45352000000001
+        },
+        "tof_fuse_ms": {
+          "max": 169.93252,
+          "mean": 9.702269330669328,
+          "p50": 0.0,
+          "p95": 77.18992,
+          "p99": 117.35752
+        }
+      }
+    },
+    "loop": {
+      "new": {
+        "begin_ns": 19161064094520,
+        "clockid": "CLOCK_MONOTONIC",
+        "compute_over_budget_ticks": 41,
+        "deadline_misses": 44,
+        "elapsed_s": 10.010132,
+        "end_ns": 19171074226520,
+        "estimator_s": 1.1912980399999997,
+        "estimator_ticks_per_second": 840.2599235368508,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 23200.929266358995,
+        "sensor_generation_s": 0.01952507999999997,
+        "step_s": 0.01,
+        "ticks_per_second": 99.99868133607029,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 10.010132
+      },
+      "old": {
+        "begin_ns": 17860584458880,
+        "clockid": "CLOCK_MONOTONIC",
+        "compute_over_budget_ticks": 151,
+        "deadline_misses": 936,
+        "elapsed_s": 10.304677080000001,
+        "end_ns": 17870889135960,
+        "estimator_s": 9.722941639999988,
+        "estimator_ticks_per_second": 102.95238180613015,
+        "paced": true,
+        "seed": 2027,
+        "sensor_generation_hz": 29654.282130709285,
+        "sensor_generation_s": 0.01527603999999999,
+        "step_s": 0.01,
+        "ticks_per_second": 97.14035599842396,
+        "tof_hz": 15.0,
+        "vehicles": 1,
+        "wall_s": 10.304677080000001
+      }
+    },
+    "memory": {
+      "new": {
+        "peak_rss_after_map_load_kib": 42064,
+        "peak_rss_kib": 42616,
+        "rss_after_map_load_kib": 42064,
+        "steady_rss_kib": 42616
+      },
+      "old": {
+        "peak_rss_after_map_load_kib": 41440,
+        "peak_rss_kib": 41464,
+        "rss_after_map_load_kib": 40528,
+        "steady_rss_kib": 41464
+      }
+    },
+    "map": {
+      "new": {
+        "load_s": 4.53252616,
+        "path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+        "storage_bytes": 40881852,
+        "triangles": 728933
+      },
+      "old": {
+        "load_s": 4.16476036,
+        "path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+        "storage_bytes": 40461628,
+        "triangles": 728933
+      }
+    }
+  },
+  "npu": "not run in this map-only solo comparison"
+}

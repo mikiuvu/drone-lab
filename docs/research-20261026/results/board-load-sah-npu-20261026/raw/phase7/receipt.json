@@ -1,0 +1,142 @@
+{
+  "schema": "phase7-map-only-board-run/v2",
+  "started_utc": "2026-10-26T11:26:13.222Z",
+  "host": "10.132.85.1",
+  "authentication": {
+    "authenticated": true,
+    "host_key_policy": "RejectPolicy with project known_hosts",
+    "server_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+  },
+  "experiment": {
+    "change": "map path only: old median BVH to current SAH BVH",
+    "old_map": {
+      "local_path": "D:\\Robomaster code\\drone\\build\\board-localization-20261024\\terrain_rmuc2027.rmtmap",
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "bytes": 40461668
+    },
+    "new_map": {
+      "local_path": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "bytes": 40881892
+    },
+    "unchanged_parameters": {
+      "start": 7.0,
+      "seconds": 10.0,
+      "eval_start": 3.0,
+      "tof_hz": 15.0,
+      "seed": 2027,
+      "vehicles": 1,
+      "paced": 1,
+      "npu_iters": 40,
+      "npu_warmup": 5,
+      "image_width": 640,
+      "image_height": 480,
+      "my_color": 2,
+      "input_write": "direct",
+      "sample_interval_s": 0.5
+    },
+    "phase5_old_map_run": {
+      "manifest": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase5-ssh-auth-20261026\\runs\\coexistence\\manifest.json",
+      "sha256": "88ff7c908025bd19e0949e0af93afb5b562241196c38a0fc86c2436ff7a30f1f"
+    },
+    "phase6_old_map_coexistence": {
+      "receipt": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\phase6-test-receipt.json",
+      "sha256": "7a505495898471f8fccf7a18228eccc5050dd09b211464790195d87567c31825",
+      "run_manifest": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase6-npu-rebuild\\runs\\20261026-192141\\manifest.json"
+    }
+  },
+  "device": {
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "same_boot_as_phase5_and_phase6": true,
+    "identity": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nriscv64\nlicheervnano-8455\nLicheeRv Nano\ncvitek,cv181x\nFilesystem           1K-blocks      Used Available Use% Mounted on\n/dev/mmcblk0p2        15190520   2562500  11987832  18% /\ntmpfs                    65432       276     65156   0% /tmp\n"
+  },
+  "remote": {
+    "root": "/root/phase7-sah-map/20261026-192612",
+    "inputs": "/root/phase7-sah-map/20261026-192612/inputs",
+    "solo": "/root/phase7-sah-map/20261026-192612/solo",
+    "coexistence": "/root/phase7-sah-map/20261026-192612/co",
+    "input_sha256": {
+      "board_localization_replay": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+      "npu_forward_runner": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+      "model.cvimodel": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "timing_frame.bin": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "truth.jsonl": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "measurements.jsonl": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "terrain.sah.rmtmap": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "old_map_remote_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+    "old_map_sha256_before": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+  },
+  "idle_baseline": {
+    "started_utc": "2026-10-26T11:26:39.796Z",
+    "finished_utc": "2026-10-26T11:26:40.843Z",
+    "snapshot": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\nriscv64\nlicheervnano-8455\nba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b\n19152.16 18696.28\n3.42 3.23 3.21 1/82 1021\nLicheeRv Nano\ncvitek,cv181x\nMemTotal:         130868 kB\nMemFree:            4376 kB\nMemAvailable:      84368 kB\n59828\nMem: 126608K used, 4260K free, 436K shrd, 1392K buff, 80800K cached\nCPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq\nLoad average: 3.42 3.23 3.21 1/83 1027\n  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND\n 1026  1015 root     R     1528   1%   9% top -b -n 1\n  260     1 root     S    14752  11%   0% /sbin/udevd -d\n  438     1 root     S     7512   6%   0% wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  974   480 root     S     5788   4%   0% sshd: root@notty\n  463     1 root     S     5480   4%   0% /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  480     1 root     S     5412   4%   0% sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  486     1 root     S     4300   3%   0% /usr/sbin/vsftpd\n  452     1 root     S     3548   3%   0% /usr/libexec/bluetooth/bluetoothd -n\n  470     1 avahi    S     1720   1%   0% avahi-daemon: running [licheervnano-8455.local]\n 1015   974 root     S     1520   1%   0% sh -c uname -a; uname -m; hostname; cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; cat /proc/loadavg; tr -d '\\000' </proc/device-tree/model; printf '\\n'; tr '\\000' '\\n' </proc/device-tree/compatible; awk '/^Mem(Total|Available|Free):/' /proc/meminfo; cat /sys/class/thermal/thermal_zone0/temp; top -b -n 1 2>&1 | head -n 30; ps -eo pid,ppid,user,stat,rss,comm,args 2>&1 | head -n 60\n  198     1 root     S     1512   1%   0% /sbin/syslogd -n\n  429     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb1.conf\n  390     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb0.conf\n  529     1 root     D     1508   1%   0% udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n  220     1 root     S     1508   1%   0% /sbin/klogd -n\n  527     1 root     S     1508   1%   0% udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  517     1 root     S     1508   1%   0% /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n 1027  1015 root     S     1508   1%   0% head -n 30\n  312   310 root     S     1488   1%   0% /usr/sbin/haveged -w 1024 -r 0\n  337     1 dbus     S     1356   1%   0% dbus-daemon --system\n  310     1 root     S      856   1%   0% /usr/sbin/haveged -w 1024 -r 0\n    1     0 root     S      764   1%   0% init [3]\n  475     1 nobody   S      764   1%   0% ssdpd\n   10     2 root     IW       0   0%   0% [rcu_preempt]\n  324     2 root     SW       0   0%   0% [aicwf_busrx_thr]\n   17     2 root     SW       0   0%   0% [kcompactd0]\nPID   PPID  USER     STAT RSS  COMMAND          COMMAND\n    1     0 root     S     500 init             init [3]\n    2     0 root     SW      0 kthreadd         [kthreadd]\n    3     2 root     IW<     0 rcu_gp           [rcu_gp]\n    4     2 root     IW<     0 rcu_par_gp       [rcu_par_gp]\n    8     2 root     IW<     0 mm_percpu_wq     [mm_percpu_wq]\n    9     2 root     SW      0 ksoftirqd/0      [ksoftirqd/0]\n   10     2 root     IW      0 rcu_preempt      [rcu_preempt]\n   11     2 root     SW      0 kdevtmpfs        [kdevtmpfs]\n   12     2 root     IW<     0 netns            [netns]\n   13     2 root     SW      0 rcu_tasks_kthre  [rcu_tasks_kthre]\n   15     2 root     SW      0 oom_reaper       [oom_reaper]\n   16     2 root     IW<     0 writeback        [writeback]\n   17     2 root     SW      0 kcompactd0       [kcompactd0]\n   45     2 root     IW<     0 kblockd          [kblockd]\n   46     2 root     SW      0 watchdogd        [watchdogd]\n   47     2 root     IW<     0 kworker/0:1H-mm  [kworker/0:1H-mm]\n   48     2 root     IW<     0 rpciod           [rpciod]\n   49     2 root     IW<     0 kworker/u3:0-hc  [kworker/u3:0-hc]\n   50     2 root     IW<     0 xprtiod          [xprtiod]\n   51     2 root     SW      0 kswapd0          [kswapd0]\n   52     2 root     IW<     0 nfsiod           [nfsiod]\n   55     2 root     SW      0 spi0             [spi0]\n   56     2 root     SW      0 spi1             [spi1]\n   57     2 root     SW      0 spi2             [spi2]\n   58     2 root     SW      0 spi3             [spi3]\n   59     2 root     IW<     0 stmmac_wq        [stmmac_wq]\n   92     2 root     SW      0 irq/49-cviusb-o  [irq/49-cviusb-o]\n   93     2 root     SW      0 irq/50-cd-gpio-  [irq/50-cd-gpio-]\n   94     2 root     IW<     0 sdhci            [sdhci]\n   95     2 root     SW      0 irq/26-mmc0      [irq/26-mmc0]\n   96     2 root     IW<     0 sdhci            [sdhci]\n   97     2 root     SW      0 irq/27-mmc1      [irq/27-mmc1]\n   99     2 root     SWN     0 ion_system_heap  [ion_system_heap]\n  104     2 root     IW<     0 ipv6_addrconf    [ipv6_addrconf]\n  105     2 root     SW<     0 krfcommd         [krfcommd]\n  106     2 root     IW<     0 mmc_complete     [mmc_complete]\n  119     2 root     SW      0 jbd2/mmcblk0p2-  [jbd2/mmcblk0p2-]\n  120     2 root     IW<     0 ext4-rsv-conver  [ext4-rsv-conver]\n  168     2 root     DW      0 cvitask_isp_pre  [cvitask_isp_pre]\n  169     2 root     DW      0 cvitask_isp_bla  [cvitask_isp_bla]\n  170     2 root     DW      0 cvitask_isp_err  [cvitask_isp_err]\n  172     2 root     SW      0 cvitask_vpss_0   [cvitask_vpss_0]\n  173     2 root     SW      0 cvitask_vpss_1   [cvitask_vpss_1]\n  175     2 root     SW      0 gdc_work         [gdc_work]\n  179     2 root     SW      0 cvitask_tpu_wor  [cvitask_tpu_wor]\n  198     1 root     S     820 syslogd          /sbin/syslogd -n\n  220     1 root     S     848 klogd            /sbin/klogd -n\n  244     2 root     SW      0 cvi_mon_work     [cvi_mon_work]\n  260     1 root     S    1020 udevd            /sbin/udevd -d\n  310     1 root     S     448 haveged          /usr/sbin/haveged -w 1024 -r 0\n  312   310 root     S    1000 haveged          /usr/sbin/haveged -w 1024 -r 0\n  318     2 root     IW<     0 cfg80211         [cfg80211]\n  321     2 root     SW      0 aicwf_bustx_thr  [aicwf_bustx_thr]\n  322     2 root     SW      0 aicwf_busrx_thr  [aicwf_busrx_thr]\n  323     2 root     SW      0 aicwf_bustx_thr  [aicwf_bustx_thr]\n  324     2 root     SW      0 aicwf_busrx_thr  [aicwf_busrx_thr]\n  325     2 root     IW<     0 cmd_wq           [cmd_wq]\n  326     2 root     IW<     0 apmStaloss_wq    [apmStaloss_wq]\n  331     2 root     IW<     0 kworker/u3:2-hc  [kworker/u3:2-hc]\n",
+    "sample_a": {
+      "utc": "2026-10-26T11:26:39.796Z",
+      "uptime_s": 19152.43,
+      "loadavg": "3.42 3.23 3.21 1/82 1032",
+      "memavailable_kib": 84396,
+      "thermal_millideg_c": 59828,
+      "procstat": {
+        "busy_ticks": 44969,
+        "total_ticks": 1911972
+      },
+      "processes": {}
+    },
+    "sample_b": {
+      "utc": "2026-10-26T11:26:40.843Z",
+      "uptime_s": 19153.47,
+      "loadavg": "3.42 3.23 3.21 1/82 1037",
+      "memavailable_kib": 84396,
+      "thermal_millideg_c": 59478,
+      "procstat": {
+        "busy_ticks": 44973,
+        "total_ticks": 1912077
+      },
+      "processes": {}
+    },
+    "procstat_tick_delta_over_requested_1s": {
+      "busy_ticks": 4,
+      "total_ticks": 105
+    },
+    "clock_ticks_note": "CLK_TCK is unavailable on the board image; raw tick deltas and the top snapshot are recorded without converting tick deltas to a percentage."
+  },
+  "npu_utilization_probe": {
+    "exit_status": 0,
+    "stdout": "profiling is disabled\n[/sys/class/cvi-tpu/cvi-tpu0/dev]\n246:0\n[/sys/class/cvi-tpu/cvi-tpu0/uevent]\nMAJOR=246\nMINOR=0\nDEVNAME=cvi-tpu0\n",
+    "stderr": "",
+    "interpretation": "NPU utilization is not measurable from these interfaces; no profile or utilization counter is enabled."
+  },
+  "invariants": {
+    "binary_localization_unchanged": true,
+    "binary_npu_unchanged": true,
+    "model_unchanged": true,
+    "frame_unchanged": true,
+    "trajectory_unchanged": true,
+    "measurements_unchanged": true,
+    "only_map_changed": true
+  },
+  "runs": {
+    "solo_directory": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\solo",
+    "solo_manifest": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\solo\\manifest.json",
+    "solo_manifest_sha256": "7955afded851ad4afcc8f425a2976fdc98435d9f7d900d83d43a5a7972d3cee7",
+    "coexistence_directory": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\co",
+    "coexistence_manifest": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\phase7-sah-map\\runs\\20261026-192612\\co\\manifest.json",
+    "coexistence_manifest_sha256": "d389c7eb3569601fa1361d320f65526ad37a547a255cc8b3ff0d8a7c4a5a300a"
+  },
+  "map_upload": {
+    "remote_path": "/root/phase7-sah-map/20261026-192612/inputs/terrain.sah.rmtmap",
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "bytes": 40881892,
+    "old_map_remote_path": "/root/board-coexistence/20261026-190436/terrain.rmtmap",
+    "old_map_sha256_before": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "old_map_sha256_after": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+    "old_map_unchanged": true
+  },
+  "cleanup": {
+    "exact_pid_check": "gone:1046\ngone:1296\ngone:1412\n",
+    "clean": true
+  },
+  "finished_utc": "2026-10-26T11:27:20.509Z",
+  "status": "passed"
+}

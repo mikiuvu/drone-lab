@@ -1,0 +1,297 @@
+{
+  "schema": "board-coexistence-phase5-analysis/v1",
+  "generated_utc": "2026-10-26T11:07:43.397Z",
+  "source_manifest": "work\\uwb-free-validation-20261026\\board\\phase5-ssh-auth-20261026\\runs\\coexistence\\manifest.json",
+  "source_manifest_sha256": "88ff7c908025bd19e0949e0af93afb5b562241196c38a0fc86c2436ff7a30f1f",
+  "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+  "arch": "riscv64",
+  "checks": {
+    "clockid_match": true,
+    "localization_window_closes": true,
+    "npu_clock_fields_close": true,
+    "npu_window_strictly_inside_localization": true,
+    "events_match_report_fields": true,
+    "localization_matches_solo": true,
+    "npu_detections_match_solo": true,
+    "npu_output_bin_matches_solo": true,
+    "npu_model_and_write_mode_fixed": true,
+    "artifacts_complete": true,
+    "valid": true
+  },
+  "cleanup_verified": true,
+  "inputs": [
+    {
+      "path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+      "bytes": 385296,
+      "sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0"
+    },
+    {
+      "path": "build/board-coexistence-riscv64/npu_forward_runner",
+      "bytes": 89448,
+      "sha256": "55bb42cd5fd2b37a567cbe466e92edc1457e4106a6e8d3d905cd921be7c24666"
+    },
+    {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "bytes": 40461668,
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "bytes": 2722432,
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "bytes": 325222,
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir/armor_frame_rgb.bin",
+      "bytes": 921600,
+      "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    }
+  ],
+  "measurement_scope": "File replay inputs for both tools: terrain map, recorded visual measurements and truth trajectory, plus one 640x480 RGB timing frame. No camera or ToF sensor was connected. PnP ran=false: the model physical point definition was not verified against the existing model.",
+  "localization": {
+    "solo": {
+      "ticks_per_second": 97.14035599842396,
+      "wall_s": 10.304677080000001,
+      "samples": 1001,
+      "budget_ms": 10.0,
+      "over_budget_ticks": 151,
+      "over_budget_fraction": 0.15084915084915085,
+      "schedule_deadline_misses": 936,
+      "schedule_lag_ms": {
+        "max": 1459.16236,
+        "mean": 601.8429667132871,
+        "p50": 601.94376,
+        "p95": 1363.63596,
+        "p99": 1420.115
+      },
+      "estimator_ms": {
+        "max": 169.95424,
+        "mean": 9.713228411588409,
+        "p50": 0.01144,
+        "p95": 77.1972,
+        "p99": 117.36884
+      },
+      "cpu_fraction_of_wall": 0.8480450121975099,
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "peak_rss_kib": 41464,
+      "tof": null
+    },
+    "concurrent": {
+      "ticks_per_second": 79.83897494885225,
+      "wall_s": 12.53773612,
+      "samples": 1001,
+      "over_budget_ticks": 151,
+      "over_budget_fraction": 0.15084915084915085,
+      "schedule_deadline_misses": 1001,
+      "schedule_lag_ms": {
+        "max": 3745.47048,
+        "mean": 2489.8110876723263,
+        "p50": 2495.47104,
+        "p95": 3654.63936,
+        "p99": 3722.96432
+      },
+      "estimator_ms": {
+        "max": 341.57068000000004,
+        "mean": 12.481820699300696,
+        "p50": 0.011559999999999999,
+        "p95": 103.10184,
+        "p99": 174.69432
+      },
+      "cpu_fraction_of_wall": 0.7291159195333264,
+      "xy_rmse_m": 0.02463057112062829,
+      "max_xy_error_m": 0.06712672942245958,
+      "xy_valid_fraction": 1.0,
+      "peak_rss_kib": 42312,
+      "tof": null
+    },
+    "interpretation": "Not a 100 Hz real-time pass. 97.14 Hz solo and 79.84 Hz concurrent averages hide 151 of 1001 ticks over the 10 ms compute budget in both runs, 936 (solo) and 1001 (concurrent) schedule deadline misses, and a 1459 ms (solo) to 3745 ms (concurrent) maximum schedule lag. ToF fusion p95 of 77 ms (solo) and 103 ms (concurrent) is per tick and includes ticks with no fusion."
+  },
+  "tof_fusion": {
+    "frames_attempted": 453,
+    "attempted_call_source": "board_localization_replay.cpp calls estimators[vehicle]->fuseTof(record.frame) once per frame record and increments tof_frames for every frame, so attempted calls equal frames (line 893 and 904).",
+    "frames_accepted": 269,
+    "acceptance_rate": 0.5938,
+    "acceptance_note": "Acceptance rate is a separate metric from timing: every frame is attempted, and the boolean only says whether the fusion was accepted.",
+    "tick_level_mean_ms_including_ticks_without_frames": 9.702269330669328,
+    "tick_level_p95_ms_including_ticks_without_frames": 77.18992,
+    "tick_level_note": "The report aggregates fused ToF work per 100 ms tick; ticks with no frame contribute zeros, so p50 = 0 and p95 covers the tail of ticks that did fuse. Per-call percentiles cannot be derived from this aggregate.",
+    "solo_tick_count": 1001,
+    "solo_total_fusion_ms": 9711.972,
+    "solo_mean_per_attempted_frame_ms": 21.439,
+    "concurrent_tick_count": 1001,
+    "concurrent_total_fusion_ms": 12483.31,
+    "concurrent_mean_per_attempted_frame_ms": 27.557,
+    "per_call_percentiles": "unavailable: the report has no per-call distribution; total over attempted frames is the only exact per-call average",
+    "tof_queue_counters": "unavailable in this run: the localization report has no queue submit/take/replace counters",
+    "correction_note": "An earlier draft divided total fusion time by accepted frames only (269). Rejected frames also call fuseTof and consume time, so the per-call average must divide by attempted frames (453)."
+  },
+  "npu": {
+    "runtime_library": "libcviruntime.so",
+    "model_target": "cv181x",
+    "model_version_major": 1,
+    "model_version_minor": 4,
+    "forward_implementation": "dlopen(libcviruntime.so) plus dlsym of CVI_NN_RegisterModel, CVI_NN_Forward, CVI_NN_GetInputOutputTensors, CVI_NN_GetModelTarget; a non-zero CVI_NN_Forward return throws and exits non-zero. No CPU fallback path exists in the runner.",
+    "device_utilization_measurable": false,
+    "device_utilization_evidence": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/board-phase5-npu-util-probe.json",
+    "device_utilization_detail": "/proc/tpu/usage_profiling reports profiling is disabled; /sys/class/cvi-tpu/cvi-tpu0 exposes only dev/uevent. No utilization counter is readable without enabling TPU profiling, which was not changed.",
+    "solo": {
+      "iterations": 40,
+      "warmup": 5,
+      "forward_success_count": 40,
+      "forward_success_basis": "Process exit 0 with all 40 measured iterations; any non-zero CVI_NN_Forward return throws inside the runner.",
+      "forward_ms": {
+        "mean": 112.1896,
+        "median": 112.031,
+        "min": 111.7869,
+        "max": 113.5173,
+        "p95": 112.9219,
+        "p99": 113.5173,
+        "stdev": 0.4623
+      },
+      "preprocess_ms": {
+        "mean": 14.4208,
+        "median": 12.7103,
+        "min": 12.655,
+        "max": 32.2598,
+        "p95": 24.1835,
+        "p99": 32.2598,
+        "stdev": 4.4345
+      },
+      "decode_ms": {
+        "mean": 1.504,
+        "median": 1.4738,
+        "min": 1.4707,
+        "max": 1.9807,
+        "p95": 1.5476,
+        "p99": 1.9807,
+        "stdev": 0.0806
+      },
+      "output_copy_ms": {
+        "mean": 0.5485,
+        "median": 0.5239,
+        "min": 0.5187,
+        "max": 1.0363,
+        "p95": 0.6216,
+        "p99": 1.0363,
+        "stdev": 0.0851
+      },
+      "forward_only_hz": 8.9135,
+      "end_to_end_hz": 7.7715,
+      "end_to_end_mean_frame_ms": 128.6756,
+      "process_cpu_percent_of_wall": 11.7315,
+      "peak_rss_kb": 4780,
+      "detection_count": 3,
+      "decode_ok": true,
+      "pnp_ran": false
+    },
+    "concurrent": {
+      "iterations": 40,
+      "warmup": 5,
+      "forward_success_count": 40,
+      "forward_success_basis": "Process exit 0 with all 40 measured iterations; any non-zero CVI_NN_Forward return throws inside the runner.",
+      "forward_ms": {
+        "mean": 113.4712,
+        "median": 113.2198,
+        "min": 112.7422,
+        "max": 117.2257,
+        "p95": 116.7791,
+        "p99": 117.2257,
+        "stdev": 1.0953
+      },
+      "preprocess_ms": {
+        "mean": 29.2226,
+        "median": 24.7899,
+        "min": 20.6936,
+        "max": 55.3092,
+        "p95": 43.5687,
+        "p99": 55.3092,
+        "stdev": 7.9309
+      },
+      "decode_ms": {
+        "mean": 1.491,
+        "median": 1.4712,
+        "min": 1.4688,
+        "max": 1.651,
+        "p95": 1.5808,
+        "p99": 1.651,
+        "stdev": 0.0393
+      },
+      "output_copy_ms": {
+        "mean": 0.5396,
+        "median": 0.5258,
+        "min": 0.5241,
+        "max": 0.7858,
+        "p95": 0.6172,
+        "p99": 0.7858,
+        "stdev": 0.0455
+      },
+      "forward_only_hz": 8.8128,
+      "end_to_end_hz": 6.9091,
+      "end_to_end_mean_frame_ms": 144.7376,
+      "process_cpu_percent_of_wall": 10.5087,
+      "peak_rss_kb": 4764,
+      "detection_count": 3,
+      "decode_ok": true,
+      "pnp_ran": false
+    },
+    "output_equivalence": {
+      "solo_output_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "concurrent_output_sha256": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7",
+      "equal": true,
+      "detections_equal": true
+    }
+  },
+  "cpu_and_memory": {
+    "whole_run": {
+      "localization_process_cpu_fraction_of_wall": 0.7291159195333264,
+      "npu_process_cpu_percent_of_wall": 10.5087,
+      "machine_busy_percent_over_sampling_window": 98.4775641025641,
+      "machine_window_s": 12.479999999999563
+    },
+    "overlap_window": {
+      "npu_steady_window_s": 5.7895,
+      "sample_bounded_window": {
+        "first_uptime_s": 17887.9,
+        "last_uptime_s": 17893.95,
+        "span_s": 6.05,
+        "sample_count": 9
+      },
+      "localization_cpu_ticks_delta": 420,
+      "localization_ticks_per_s": 69.42,
+      "npu_cpu_ticks_delta": -21,
+      "npu_ticks_per_s": -3.47,
+      "machine_busy_ticks": 606,
+      "machine_total_ticks": 606,
+      "machine_busy_percent": 100.0,
+      "unit_note": "CLK_TCK is not reported by getconf on this image, so tick deltas are kept raw; percent conversion assumes USER_HZ=100, which the whole-run report figures corroborate (872 ticks over 11.81 s v 72.9 percent)."
+    },
+    "thermal_millideg_c_min": 58080.0,
+    "thermal_millideg_c_max": 61576.0,
+    "memavailable_kib_min": 40284.0
+  },
+  "claims_not_made": [
+    "NPU utilization percentage: no readable counter on this image; only forward latency, iteration count and process CPU are measured.",
+    "Live camera or ToF sensor throughput: all inputs were files.",
+    "PnP or armor point solve: runner reports pnp.ran = false.",
+    "Real-time 100 Hz localization: 151 over-budget ticks and up to 3.7 s schedule lag occurred."
+  ],
+  "truth_usage_in_replay_tool": {
+    "tool": "simulation/research/board_localization_replay.cpp",
+    "initial_pose_from_truth": "config.initial_pose = truth(start_s) + (kInitOffsetX=0.08, kInitOffsetY=-0.06, yaw +0.02), initial covariance 0.02 * I (lines 82-85, 715-722)",
+    "per_tick_imu_and_height_from_truth": "imu yaw/acc and height assist are synthesized from the truth trajectory each tick (lines 796-813) even when ToF frames come from --measurements file mode",
+    "tof_measurements_source": "file: build/localization-realtime-host/recompute/frames.jsonl, 453 frames, kind=file",
+    "window_validation": "Trajectory::ValidateWindow throws if the requested window plus +/-5 ms margin is not covered, so exit 0 confirms axis coverage (sim_time_us sorted ascending)",
+    "implication": "XY RMSE is a warm-start replay metric with simulated IMU from truth, not a cold-start or live-sensor result."
+  }
+}

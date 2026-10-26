@@ -1,0 +1,47 @@
+{
+  "schema": "phase6-npu-cleanup-recheck/v1",
+  "recorded_utc": "2026-10-26T11:23:30.175Z",
+  "run_id": "20261026-192141",
+  "checks": [
+    {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "stdout": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b\n",
+      "stderr": ""
+    },
+    {
+      "command": "sha256sum /root/phase6-npu-rebuild/20261026-192141/npu_forward_runner",
+      "exit_status": 0,
+      "stdout": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4  /root/phase6-npu-rebuild/20261026-192141/npu_forward_runner\n",
+      "stderr": ""
+    },
+    {
+      "command": "ps -eo pid,comm,args 2>/dev/null | grep /root/phase6-npu-rebuild | grep -v grep; true",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "for pid in 621 781 4077; do if test -d /proc/$pid; then echo alive:$pid; else echo gone:$pid; fi; done; true",
+      "exit_status": 0,
+      "stdout": "gone:621\ngone:781\ngone:4077\n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /proc/uptime; cat /proc/loadavg; cat /sys/class/thermal/thermal_zone0/temp; awk '/^MemAvailable:/{print $2}' /proc/meminfo",
+      "exit_status": 0,
+      "stdout": "18962.80 18533.15\n3.29 3.27 3.23 1/83 961\n58779\n84348\n",
+      "stderr": ""
+    }
+  ],
+  "result": {
+    "no_matching_phase6_process": true,
+    "pids_gone": [
+      "gone:621",
+      "gone:781",
+      "gone:4077"
+    ],
+    "boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+    "remote_runner_sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+  }
+}

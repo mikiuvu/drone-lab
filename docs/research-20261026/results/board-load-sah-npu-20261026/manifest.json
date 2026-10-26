@@ -1,0 +1,3809 @@
+{
+  "schema": "board-load-sah-npu-report-manifest/v2",
+  "recorded_utc": "2026-10-26T12:09:40.583Z",
+  "source_revision": "ec058584f7c29b7df6200a6149641b539e15f2be",
+  "report_root": "docs/research-20261026/results/board-load-sah-npu-20261026",
+  "files": [
+    {
+      "path": "raw/host/equivalence-receipt.json",
+      "role": "host map-only trace or equivalence receipt",
+      "bytes": 11378,
+      "sha256": "ed2a87f36ea71bbba07b8b1d834e7dcd7edff943562d64284a7724c43281a875",
+      "copied_from": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/equivalence-receipt.json",
+      "original_sha256": "ed2a87f36ea71bbba07b8b1d834e7dcd7edff943562d64284a7724c43281a875",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/host/median.trace.jsonl",
+      "role": "host map-only trace or equivalence receipt",
+      "bytes": 2172201,
+      "sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+      "copied_from": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/median.trace.jsonl",
+      "original_sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/host/RESULTS.md",
+      "role": "host map-only trace or equivalence receipt",
+      "bytes": 4684,
+      "sha256": "10f8e30a9fafdffac3c61edf2f26d77fa395fbf80bb36c5408371de865365045",
+      "copied_from": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/RESULTS.md",
+      "original_sha256": "10f8e30a9fafdffac3c61edf2f26d77fa395fbf80bb36c5408371de865365045",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/host/sah.trace.jsonl",
+      "role": "host map-only trace or equivalence receipt",
+      "bytes": 2172201,
+      "sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+      "copied_from": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/sah.trace.jsonl",
+      "original_sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 10249,
+      "sha256": "f5fc75a1ed0e4bf9e58ead71595950a9cd0473aa650ef95d28c75fd67e8b440c",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full-analysis.json",
+      "original_sha256": "f5fc75a1ed0e4bf9e58ead71595950a9cd0473aa650ef95d28c75fd67e8b440c",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/camera-15hz.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 69995,
+      "sha256": "4345584e2ed91b1a8c022c52616d8382023112be0ef1d02868c8ed5cb19fb3f2",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full/camera-15hz.json",
+      "original_sha256": "4345584e2ed91b1a8c022c52616d8382023112be0ef1d02868c8ed5cb19fb3f2",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/camera-30hz.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 69186,
+      "sha256": "aa0c8f150457555bff98cb4774bd72d3e70274912f5286dd30bb8935b57147f1",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full/camera-30hz.json",
+      "original_sha256": "aa0c8f150457555bff98cb4774bd72d3e70274912f5286dd30bb8935b57147f1",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/camera-5hz.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 70306,
+      "sha256": "a11311d733159ecdf82e4392bc1a43ef960418f09c59bce23d11415cb9412fa6",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full/camera-5hz.json",
+      "original_sha256": "a11311d733159ecdf82e4392bc1a43ef960418f09c59bce23d11415cb9412fa6",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/manifest.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 12402,
+      "sha256": "b0056c2c62e79f8aec176c4d918a951e0d6ae28a3aeb5c4f6cac11e5fd356cd8",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full/manifest.json",
+      "original_sha256": "b0056c2c62e79f8aec176c4d918a951e0d6ae28a3aeb5c4f6cac11e5fd356cd8",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/algorithm-full/sustained-15hz.json",
+      "role": "phase5 algorithm run raw report",
+      "bytes": 229199,
+      "sha256": "88c15ed194cf8c62b9e782e0a64e70e27700f25599d8b7d72894a1f7f66d3fe8",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/algorithm-full/sustained-15hz.json",
+      "original_sha256": "88c15ed194cf8c62b9e782e0a64e70e27700f25599d8b7d72894a1f7f66d3fe8",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/board-auth-identity.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 13499,
+      "sha256": "8a1a94106ea22af69590114bc14cd89bff9fa13c2f048bff0c6d6e1ca6f2fe37",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/phase5-board-auth-identity.json",
+      "original_sha256": "8a1a94106ea22af69590114bc14cd89bff9fa13c2f048bff0c6d6e1ca6f2fe37",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence/co-loc.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 3650,
+      "sha256": "5b513536ec95e587dba3babb0f91d35b3cacc16aafb1e184e5dc071443ad95d6",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/co-loc.json",
+      "original_sha256": "5b513536ec95e587dba3babb0f91d35b3cacc16aafb1e184e5dc071443ad95d6",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence/co-output.bin.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 3000,
+      "sha256": "9133f35c2908a1ac0ed101e1e530f3fbe435c7e41d748097719e66c5eb7338be",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/co-output.bin.json",
+      "original_sha256": "9133f35c2908a1ac0ed101e1e530f3fbe435c7e41d748097719e66c5eb7338be",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence/manifest.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 43552,
+      "sha256": "88ff7c908025bd19e0949e0af93afb5b562241196c38a0fc86c2436ff7a30f1f",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/manifest.json",
+      "original_sha256": "88ff7c908025bd19e0949e0af93afb5b562241196c38a0fc86c2436ff7a30f1f",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence/solo-loc.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 3657,
+      "sha256": "bdb92c2c32d36496151ea28cad30de9605b14b18b6c81539438c1a7371ca3e04",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/solo-loc.json",
+      "original_sha256": "bdb92c2c32d36496151ea28cad30de9605b14b18b6c81539438c1a7371ca3e04",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence/solo-output.bin.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 2999,
+      "sha256": "a24d7a52dc7cd95caf578d01079bf634c0236ae9d8148d4de0a25fddccdc2e41",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/solo-output.bin.json",
+      "original_sha256": "a24d7a52dc7cd95caf578d01079bf634c0236ae9d8148d4de0a25fddccdc2e41",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/coexistence-analysis.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 12705,
+      "sha256": "d0a6d32c47228119389d753c55ca15ee6ff44644df4c9e8d3d48b509cdaa8352",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence-analysis.json",
+      "original_sha256": "d0a6d32c47228119389d753c55ca15ee6ff44644df4c9e8d3d48b509cdaa8352",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase5/npu-util-probe.json",
+      "role": "phase5 raw analysis, report or manifest",
+      "bytes": 6086,
+      "sha256": "f13ab1df2aa0554b8c8b14d4043d2542a79f52c4ad439c8747b005fdb7a20a36",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/board-phase5-npu-util-probe.json",
+      "original_sha256": "f13ab1df2aa0554b8c8b14d4043d2542a79f52c4ad439c8747b005fdb7a20a36",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/build-receipt.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 7113,
+      "sha256": "2927822ab6dc3ab19eaaee3ad0de9483f94e944cf28253e7ba92d27425f3901d",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/build-receipt.json",
+      "original_sha256": "2927822ab6dc3ab19eaaee3ad0de9483f94e944cf28253e7ba92d27425f3901d",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/cleanup-recheck.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 1641,
+      "sha256": "3a16945ab931cea539607333aa9ba9d137b45d2bab0c8862e79f8915171aee31",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/cleanup-recheck.json",
+      "original_sha256": "3a16945ab931cea539607333aa9ba9d137b45d2bab0c8862e79f8915171aee31",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/runs/20261026-192141/co-loc.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 3649,
+      "sha256": "306f11e46d96a8317708aa2ea268001491f6c7a2551e1e10d57eb5c343d3892a",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/runs/20261026-192141/co-loc.json",
+      "original_sha256": "306f11e46d96a8317708aa2ea268001491f6c7a2551e1e10d57eb5c343d3892a",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 3122,
+      "sha256": "ef7b8fab9eb1c0bc62ca0b0af8f0feea184437008fb0388d6387f83b7aead583",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/runs/20261026-192141/co-output.bin.json",
+      "original_sha256": "ef7b8fab9eb1c0bc62ca0b0af8f0feea184437008fb0388d6387f83b7aead583",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/runs/20261026-192141/manifest.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 42192,
+      "sha256": "7a505495898471f8fccf7a18228eccc5050dd09b211464790195d87567c31825",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/runs/20261026-192141/manifest.json",
+      "original_sha256": "7a505495898471f8fccf7a18228eccc5050dd09b211464790195d87567c31825",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 3120,
+      "sha256": "ba05e8039d61e2a89fe0e21928d4d666edad8a7ef7b6283c0a00ccfcbe10e8fb",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/runs/20261026-192141/solo-output.bin.json",
+      "original_sha256": "ba05e8039d61e2a89fe0e21928d4d666edad8a7ef7b6283c0a00ccfcbe10e8fb",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase6/test-receipt.json",
+      "role": "phase6 raw build receipt, report or manifest",
+      "bytes": 21942,
+      "sha256": "1d22beab327c4f27b2ca92738b4ba11b317d52930be0730c8b9fd0cc0d23f3b2",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/phase6-test-receipt.json",
+      "original_sha256": "1d22beab327c4f27b2ca92738b4ba11b317d52930be0730c8b9fd0cc0d23f3b2",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/co/co-loc.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 3664,
+      "sha256": "7d1a8dce4cc6b0f225bff9eb65c771ab19491dc455b05ea9bd1f3fee489ec2f4",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/co/co-loc.json",
+      "original_sha256": "7d1a8dce4cc6b0f225bff9eb65c771ab19491dc455b05ea9bd1f3fee489ec2f4",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/co/co-output.bin.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 3127,
+      "sha256": "1ac0fbfe9baed6de0b092275677dcc56500cfcdb7cfbb477c3614c8ac00f97b5",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/co/co-output.bin.json",
+      "original_sha256": "1ac0fbfe9baed6de0b092275677dcc56500cfcdb7cfbb477c3614c8ac00f97b5",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/co/co-samples.jsonl",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 5314,
+      "sha256": "bc0c3df6c5d6adaadbcdbec4971dece647727a907265de3eef00c4aa3b3acf39",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/co/co-samples.jsonl",
+      "original_sha256": "bc0c3df6c5d6adaadbcdbec4971dece647727a907265de3eef00c4aa3b3acf39",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/co/manifest.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 36064,
+      "sha256": "d389c7eb3569601fa1361d320f65526ad37a547a255cc8b3ff0d8a7c4a5a300a",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/co/manifest.json",
+      "original_sha256": "d389c7eb3569601fa1361d320f65526ad37a547a255cc8b3ff0d8a7c4a5a300a",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/receipt.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 13435,
+      "sha256": "38174ad1bbb69d73ab631711e77f3eb871270a504c0688f08471543ab2ffa78f",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/phase7-receipt.json",
+      "original_sha256": "38174ad1bbb69d73ab631711e77f3eb871270a504c0688f08471543ab2ffa78f",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/solo/manifest.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 14606,
+      "sha256": "7955afded851ad4afcc8f425a2976fdc98435d9f7d900d83d43a5a7972d3cee7",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/solo/manifest.json",
+      "original_sha256": "7955afded851ad4afcc8f425a2976fdc98435d9f7d900d83d43a5a7972d3cee7",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/solo/solo-loc.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 3647,
+      "sha256": "b1bccf934fa7b1de90d6b5b0846487ca5e8476a2e36faaa784b1484e63a58f5d",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/solo/solo-loc.json",
+      "original_sha256": "b1bccf934fa7b1de90d6b5b0846487ca5e8476a2e36faaa784b1484e63a58f5d",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/solo/solo-samples.jsonl",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 10084,
+      "sha256": "a6d1c3a011b58542b5488f0f298aa0b3177073bd7ee563a0bb63199b7ed94b36",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/runs/20261026-192612/solo/solo-samples.jsonl",
+      "original_sha256": "a6d1c3a011b58542b5488f0f298aa0b3177073bd7ee563a0bb63199b7ed94b36",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "raw/phase7/summary.json",
+      "role": "phase7 raw receipt, report, manifest or sampler log",
+      "bytes": 10850,
+      "sha256": "f8f3c26a10913a34d41ad11267669048900427e7b54bae9b4d5a2a4ee5c9df7b",
+      "copied_from": "work/uwb-free-validation-20261026/board/phase7-sah-map/phase7-summary.json",
+      "original_sha256": "f8f3c26a10913a34d41ad11267669048900427e7b54bae9b4d5a2a4ee5c9df7b",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "README.md",
+      "role": "report",
+      "bytes": 27737,
+      "sha256": "d47b856ec2ae6109645da1cb75466ae26be32f0a0342e9e1e235336bbc9d8e10"
+    },
+    {
+      "path": "reproduce.ps1",
+      "role": "reproduction script",
+      "bytes": 28603,
+      "sha256": "2b0da1a609911be283b7ed7103ed72aaea1929e61214c44e4e835b7a9ad466a4"
+    },
+    {
+      "path": "sources/build_report.py",
+      "role": "generator for summary.json and this manifest",
+      "bytes": 54038,
+      "sha256": "4a9f6bddbe9bb0a32c651cfea821147b89ff20e5d0f62d27a0abad29fa5a8d47"
+    },
+    {
+      "path": "sources/rmuc_2027.json",
+      "role": "source parameter file",
+      "bytes": 11945,
+      "sha256": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+      "copied_from": "simulation/maps/rmuc_2027.json",
+      "original_sha256": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/terrain.sah.rmtmap.manifest.json",
+      "role": "source parameter file",
+      "bytes": 1667,
+      "sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34",
+      "copied_from": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap.manifest.json",
+      "original_sha256": "91e44cbb0b77adaab5e88d0b2dca02c8e3cae20855089a7fc619f4591e21fd34",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "sources/toolchain.json",
+      "role": "source parameter file",
+      "bytes": 139,
+      "sha256": "98994c86f6c27a43635848e3ff92da35b06c56b70e40a4ffe10195832aaa6db8",
+      "copied_from": "config/toolchain.json",
+      "original_sha256": "98994c86f6c27a43635848e3ff92da35b06c56b70e40a4ffe10195832aaa6db8",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "summary.json",
+      "role": "curated summary",
+      "bytes": 48207,
+      "sha256": "060d0fabff3bd1b907f9e1fdf9eb1dbb8ee9e0ff03ff6630b18fdd53118d601a"
+    }
+  ],
+  "external_sources": [
+    {
+      "path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+      "sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+      "note": "localization binary used by every board localization run",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 385296,
+      "present_sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0"
+    },
+    {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "note": "old median BVH map; 40 MB, not copied",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 40461668,
+      "present_sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+    },
+    {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "note": "current SAH BVH map; 40 MB, not copied",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 40881892,
+      "present_sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "note": "ToF measurement replay input",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 325222,
+      "present_sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+    },
+    {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "note": "trajectory fixture and offline evaluation truth",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 2722432,
+      "present_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "note": "BF16 model; 7.6 MB, not copied",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 7664408,
+      "present_sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "path": "build/npu-handoff/tpumlir/armor_frame_rgb.bin",
+      "sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "note": "offline RGB frame replayed 40 times",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 921600,
+      "present_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+    },
+    {
+      "path": "build/nano-algorithms/algorithm_load_test",
+      "sha256": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd",
+      "note": "algorithm replay binary",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 526056,
+      "present_sha256": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd"
+    },
+    {
+      "path": "work/uwb-free-validation-20261026/board/phase6-npu-rebuild/npu_forward_runner",
+      "sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4",
+      "note": "clean-source NPU runner built at ec05858",
+      "copied": false,
+      "present_locally": true,
+      "bytes": 114384,
+      "present_sha256": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+    }
+  ],
+  "traceability": {
+    "instructions": "Every main-table value maps to a file inside this report and to a dotted JSON pointer. Pointer segments accept an optional [index]; a negative index counts from the end. Entries marked derived state their formula in note.",
+    "entries": [
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "requested_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "camera_hz",
+        "value": 5
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "achieved_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 300,
+        "note": "derived: completed vision frames divided by elapsed_s"
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "elapsed_s",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "elapsed_s",
+        "value": 60.00009236
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "completed_ticks",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "completed_ticks",
+        "value": 6000
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "process_cpu_percent",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "process_cpu_percent",
+        "value": 30.16110857200021
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "peak_rss_kib",
+        "value": 21828
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "tick_work_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "tick_work.p99_ms",
+        "value": 9.7166
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "tick_work_max_ms",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "tick_work.max_ms",
+        "value": 18.2146
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "deadline_misses",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "deadline_misses",
+        "value": 50
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "skipped_ticks",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "skipped_ticks",
+        "value": 0
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "vision_pending_replaced",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "vision_pipeline.pending_replaced",
+        "value": 0
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "vision_submitted",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "vision_pipeline.submitted",
+        "value": 300
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "vision_completed",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 300
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "vision_detect_pnp_mean_ms",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "stages.vision_detect_pnp.mean_ms",
+        "value": 10.50037586666667
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "vision_detect_pnp_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "stages.vision_detect_pnp.p99_ms",
+        "value": 35.83476
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "temp_first_c",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "resources[0].temperatures_c.thermal_zone0",
+        "value": 57.73
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "temp_last_c",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "resources[-1].temperatures_c.thermal_zone0",
+        "value": 57.38
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "periodic_model_ready",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_model_ready",
+        "value": false
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "periodic_samples",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_samples",
+        "value": 529
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "periodic_reject",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_reject",
+        "value": "观测窗太短"
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "periodic_background_completed",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_background.completed",
+        "value": 38
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "periodic_background_submitted",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_background.submitted",
+        "value": 39
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "motion_reset_error_m",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_events[-1].reset_error_m",
+        "value": -0.2628604036735043
+      },
+      {
+        "table": "5",
+        "row": "5 Hz",
+        "metric": "motion_reset_us",
+        "file": "raw/phase5/algorithm-full/camera-5hz.json",
+        "pointer": "periodic_events[-1].reset_boundary_us",
+        "value": 48092000
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "requested_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "camera_hz",
+        "value": 15
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "achieved_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 900,
+        "note": "derived: completed vision frames divided by elapsed_s"
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "elapsed_s",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "elapsed_s",
+        "value": 60.00009092
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "completed_ticks",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "completed_ticks",
+        "value": 5998
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "process_cpu_percent",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "process_cpu_percent",
+        "value": 57.216666631011165
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "peak_rss_kib",
+        "value": 21612
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "tick_work_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "tick_work.p99_ms",
+        "value": 12.8284
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "tick_work_max_ms",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "tick_work.max_ms",
+        "value": 30.2134
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "deadline_misses",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "deadline_misses",
+        "value": 119
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "skipped_ticks",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "skipped_ticks",
+        "value": 2
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "vision_pending_replaced",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "vision_pipeline.pending_replaced",
+        "value": 0
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "vision_submitted",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "vision_pipeline.submitted",
+        "value": 900
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "vision_completed",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 900
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "vision_detect_pnp_mean_ms",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "stages.vision_detect_pnp.mean_ms",
+        "value": 10.712742844444442
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "vision_detect_pnp_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "stages.vision_detect_pnp.p99_ms",
+        "value": 36.04408
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "temp_first_c",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "resources[0].temperatures_c.thermal_zone0",
+        "value": 57.73
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "temp_last_c",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "resources[-1].temperatures_c.thermal_zone0",
+        "value": 58.08
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "periodic_model_ready",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_model_ready",
+        "value": false
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "periodic_samples",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_samples",
+        "value": 529
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "periodic_reject",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_reject",
+        "value": "观测窗太短"
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "periodic_background_completed",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_background.completed",
+        "value": 38
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "periodic_background_submitted",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_background.submitted",
+        "value": 39
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "motion_reset_error_m",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_events[-1].reset_error_m",
+        "value": -0.2628604036735043
+      },
+      {
+        "table": "5",
+        "row": "15 Hz",
+        "metric": "motion_reset_us",
+        "file": "raw/phase5/algorithm-full/camera-15hz.json",
+        "pointer": "periodic_events[-1].reset_boundary_us",
+        "value": 48092000
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "requested_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "camera_hz",
+        "value": 30
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "achieved_camera_hz",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 1624,
+        "note": "derived: completed vision frames divided by elapsed_s"
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "elapsed_s",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "elapsed_s",
+        "value": 60.00011008
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "completed_ticks",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "completed_ticks",
+        "value": 5999
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "process_cpu_percent",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "process_cpu_percent",
+        "value": 89.89837173312067
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "peak_rss_kib",
+        "value": 21664
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "tick_work_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "tick_work.p99_ms",
+        "value": 5.87936
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "tick_work_max_ms",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "tick_work.max_ms",
+        "value": 17.59004
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "deadline_misses",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "deadline_misses",
+        "value": 10
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "skipped_ticks",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "skipped_ticks",
+        "value": 1
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "vision_pending_replaced",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "vision_pipeline.pending_replaced",
+        "value": 174
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "vision_submitted",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "vision_pipeline.submitted",
+        "value": 1799
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "vision_completed",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 1624
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "vision_detect_pnp_mean_ms",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "stages.vision_detect_pnp.mean_ms",
+        "value": 11.184798571428557
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "vision_detect_pnp_p99_ms",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "stages.vision_detect_pnp.p99_ms",
+        "value": 43.18436
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "temp_first_c",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "resources[0].temperatures_c.thermal_zone0",
+        "value": 58.429
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "temp_last_c",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "resources[-1].temperatures_c.thermal_zone0",
+        "value": 59.128
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "periodic_model_ready",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_model_ready",
+        "value": false
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "periodic_samples",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_samples",
+        "value": 529
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "periodic_reject",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_reject",
+        "value": "观测窗太短"
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "periodic_background_completed",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_background.completed",
+        "value": 38
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "periodic_background_submitted",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_background.submitted",
+        "value": 39
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "motion_reset_error_m",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_events[-1].reset_error_m",
+        "value": -0.2628604036735043
+      },
+      {
+        "table": "5",
+        "row": "30 Hz",
+        "metric": "motion_reset_us",
+        "file": "raw/phase5/algorithm-full/camera-30hz.json",
+        "pointer": "periodic_events[-1].reset_boundary_us",
+        "value": 48092000
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "requested_camera_hz",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "camera_hz",
+        "value": 15
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "achieved_camera_hz",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 2699,
+        "note": "derived: completed vision frames divided by elapsed_s"
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "elapsed_s",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "elapsed_s",
+        "value": 180.00017304
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "completed_ticks",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "completed_ticks",
+        "value": 17999
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "process_cpu_percent",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "process_cpu_percent",
+        "value": 58.360185007519924
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "peak_rss_kib",
+        "value": 21828
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "tick_work_p99_ms",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "tick_work.p99_ms",
+        "value": 13.36096
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "tick_work_max_ms",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "tick_work.max_ms",
+        "value": 21.0936
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "deadline_misses",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "deadline_misses",
+        "value": 393
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "skipped_ticks",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "skipped_ticks",
+        "value": 1
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "vision_pending_replaced",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "vision_pipeline.pending_replaced",
+        "value": 0
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "vision_submitted",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "vision_pipeline.submitted",
+        "value": 2700
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "vision_completed",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "vision_pipeline.completed",
+        "value": 2699
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "vision_detect_pnp_mean_ms",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "stages.vision_detect_pnp.mean_ms",
+        "value": 10.903140822526847
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "vision_detect_pnp_p99_ms",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "stages.vision_detect_pnp.p99_ms",
+        "value": 37.97184
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "temp_first_c",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "resources[0].temperatures_c.thermal_zone0",
+        "value": 59.128
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "temp_last_c",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "resources[-1].temperatures_c.thermal_zone0",
+        "value": 60.177
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "periodic_model_ready",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_model_ready",
+        "value": true
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "periodic_samples",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_samples",
+        "value": 1412
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "periodic_reject",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_reject",
+        "value": ""
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "periodic_background_completed",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_background.completed",
+        "value": 101
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "periodic_background_submitted",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_background.submitted",
+        "value": 101
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "motion_reset_error_m",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_events[-1].reset_error_m",
+        "value": -0.2628604036735043
+      },
+      {
+        "table": "5",
+        "row": "sustained 15 Hz",
+        "metric": "motion_reset_us",
+        "file": "raw/phase5/algorithm-full/sustained-15hz.json",
+        "pointer": "periodic_events[-1].reset_boundary_us",
+        "value": 142276000
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "suite_exit_status",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.suite_exit",
+        "value": 0
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "thermal_millideg_c_min",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.thermal_millideg_c_min",
+        "value": 57031.0
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "thermal_millideg_c_max",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.thermal_millideg_c_max",
+        "value": 60177.0
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "memavailable_kib_min",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.memavailable_kib_min",
+        "value": 67792.0
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "stop_reason",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.stop_reason",
+        "value": "suite_finished"
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "thermal_stop_rule",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.stop_rules.thermal_millideg_c_ge",
+        "value": 85000
+      },
+      {
+        "table": "5",
+        "row": "suite",
+        "metric": "mem_stop_rule",
+        "file": "raw/phase5/algorithm-full/algorithm-full-analysis.json",
+        "pointer": "watch.stop_rules.memavailable_kib_le",
+        "value": 15000
+      },
+      {
+        "table": "5",
+        "row": "inputs",
+        "metric": "armor_ppm_sha256",
+        "file": "raw/phase5/algorithm-full/manifest.json",
+        "pointer": "inputs[0].sha256",
+        "value": "9e43dd96682fe51c502447b32440cfcd3bb22620c23e137d3e93516cb7a14072"
+      },
+      {
+        "table": "5",
+        "row": "inputs",
+        "metric": "guide_ppm_sha256",
+        "file": "raw/phase5/algorithm-full/manifest.json",
+        "pointer": "inputs[1].sha256",
+        "value": "2c435779df3e94ceebf779770c219ca26bb81023b059694336c357aeaef9dcc3"
+      },
+      {
+        "table": "5",
+        "row": "inputs",
+        "metric": "terrain_f32_sha256",
+        "file": "raw/phase5/algorithm-full/manifest.json",
+        "pointer": "inputs[2].sha256",
+        "value": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742"
+      },
+      {
+        "table": "5",
+        "row": "inputs",
+        "metric": "poses_json_sha256",
+        "file": "raw/phase5/algorithm-full/manifest.json",
+        "pointer": "inputs[3].sha256",
+        "value": "c524f2bc54e83d0204cdefd5fc2918522d6dd61b9f47a5779bb8f4aa1baf1ba4"
+      },
+      {
+        "table": "5",
+        "row": "inputs",
+        "metric": "algorithm_binary_sha256",
+        "file": "raw/phase5/algorithm-full/manifest.json",
+        "pointer": "inputs[4].sha256",
+        "value": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5",
+        "metric": "temp_min_millideg_c",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "cpu_and_memory.thermal_millideg_c_min",
+        "value": 58080.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase5",
+        "metric": "temp_max_millideg_c",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "cpu_and_memory.thermal_millideg_c_max",
+        "value": 61576.0
+      },
+      {
+        "table": "6.2",
+        "row": "phase5",
+        "metric": "machine_busy_percent",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "cpu_and_memory.whole_run.machine_busy_percent_over_sampling_window",
+        "value": 98.4775641025641
+      },
+      {
+        "table": "6.1",
+        "row": "phase6",
+        "metric": "temp_min_millideg_c",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "resource_sampling.co_thermal_millideg_c.min",
+        "value": 59828
+      },
+      {
+        "table": "6.1",
+        "row": "phase6",
+        "metric": "temp_max_millideg_c",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "resource_sampling.co_thermal_millideg_c.max",
+        "value": 63324
+      },
+      {
+        "table": "6.1",
+        "row": "phase7-solo",
+        "metric": "temp_range_millideg_c",
+        "file": "raw/phase7/solo/manifest.json",
+        "pointer": "resource_summary.thermal_millideg_c",
+        "value": [
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59128,
+          59128,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59478,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128,
+          59128
+        ],
+        "note": "range is min/max of this sampler array"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7-co",
+        "metric": "temp_range_millideg_c",
+        "file": "raw/phase7/co/manifest.json",
+        "pointer": "npu_resource_summary.thermal_millideg_c",
+        "value": [
+          59828,
+          59828,
+          60527,
+          60527,
+          61925,
+          61925,
+          62275,
+          62625,
+          62625,
+          62974,
+          62974,
+          63324
+        ],
+        "note": "range is min/max of this sampler array"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5-solo",
+        "metric": "tof_total_fusion_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "tof_fusion.solo_total_fusion_ms",
+        "value": 9711.972
+      },
+      {
+        "table": "6.1",
+        "row": "phase5-solo",
+        "metric": "tof_attempted_mean_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "tof_fusion.solo_mean_per_attempted_frame_ms",
+        "value": 21.439,
+        "note": "total divided by attempted frames"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5-co",
+        "metric": "tof_total_fusion_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "tof_fusion.concurrent_total_fusion_ms",
+        "value": 12483.31
+      },
+      {
+        "table": "6.1",
+        "row": "phase5-co",
+        "metric": "tof_attempted_mean_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "tof_fusion.concurrent_mean_per_attempted_frame_ms",
+        "value": 27.557,
+        "note": "total divided by attempted frames"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "wall_s",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 10.304677080000001
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "samples",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "samples",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "ticks_per_second",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 97.14035599842396
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "process_cpu_fraction_of_wall",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.8480450121975099
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 41464
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 151
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 936
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 1459.16236
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_tick_p50_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p50",
+        "value": 0.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 9.702269330669328
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 77.18992
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_attempted_frames",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "tof.frames",
+        "value": 453
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_accepted_frames",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "tof.fused_accepted",
+        "value": 269
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "xy_rmse_m",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "xy_rmse_m",
+        "value": 0.02463057112062829
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "max_xy_error_m",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "max_xy_error_m",
+        "value": 0.06712672942245958
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "xy_valid_fraction",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "xy_valid_fraction",
+        "value": 1.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "input_fingerprint_fnv1a64",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "measurement.input_fingerprint_fnv1a64",
+        "value": "2042c5553cb39432"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_fingerprint_fnv1a64",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "measurement.tof_fingerprint_fnv1a64",
+        "value": "df613bc18183bcbf"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "map_load_s",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "map.load_s",
+        "value": 4.16476036
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "wall_s",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 12.53773612
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "samples",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "samples",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "ticks_per_second",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 79.83897494885225
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "process_cpu_fraction_of_wall",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.7291159195333264
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42312
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 151
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 3745.47048
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_tick_p50_ms",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p50",
+        "value": 0.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 12.4708392007992
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 103.09447999999999
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_attempted_frames",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "tof.frames",
+        "value": 453
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_accepted_frames",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "tof.fused_accepted",
+        "value": 269
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "xy_rmse_m",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "xy_rmse_m",
+        "value": 0.02463057112062829
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "max_xy_error_m",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "max_xy_error_m",
+        "value": 0.06712672942245958
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "xy_valid_fraction",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "xy_valid_fraction",
+        "value": 1.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "input_fingerprint_fnv1a64",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "measurement.input_fingerprint_fnv1a64",
+        "value": "2042c5553cb39432"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "tof_fingerprint_fnv1a64",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "measurement.tof_fingerprint_fnv1a64",
+        "value": "df613bc18183bcbf"
+      },
+      {
+        "table": "6.1",
+        "row": "phase5_old_map_coexistence",
+        "metric": "map_load_s",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "map.load_s",
+        "value": 2.99029248
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "wall_s",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 11.1174244
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "samples",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "samples",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "ticks_per_second",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 90.03884029110195
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "process_cpu_fraction_of_wall",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.8099867987409026
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42168
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 151
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 2906.6105599999996
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_tick_p50_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p50",
+        "value": 0.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 11.052941378621378
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 81.28936
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_attempted_frames",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "tof.frames",
+        "value": 453
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_accepted_frames",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "tof.fused_accepted",
+        "value": 269
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "xy_rmse_m",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "xy_rmse_m",
+        "value": 0.02463057112062829
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "max_xy_error_m",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "max_xy_error_m",
+        "value": 0.06712672942245958
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "xy_valid_fraction",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "xy_valid_fraction",
+        "value": 1.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "input_fingerprint_fnv1a64",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "measurement.input_fingerprint_fnv1a64",
+        "value": "2042c5553cb39432"
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_fingerprint_fnv1a64",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "measurement.tof_fingerprint_fnv1a64",
+        "value": "df613bc18183bcbf"
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "map_load_s",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "map.load_s",
+        "value": 1.00478192
+      },
+      {
+        "table": "6.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_total_fusion_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 11.052941378621378,
+        "note": "derived: per-tick mean multiplied by samples"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "wall_s",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 10.010132
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "samples",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "samples",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "ticks_per_second",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 99.99868133607029
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "process_cpu_fraction_of_wall",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.120269443000352
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42616
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 41
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 44
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 22.15696
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_tick_p50_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p50",
+        "value": 0.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.1727561238761242
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 8.8074
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_attempted_frames",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "tof.frames",
+        "value": 453
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_accepted_frames",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "tof.fused_accepted",
+        "value": 269
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "xy_rmse_m",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "xy_rmse_m",
+        "value": 0.02463057112062829
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "max_xy_error_m",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "max_xy_error_m",
+        "value": 0.06712672942245958
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "xy_valid_fraction",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "xy_valid_fraction",
+        "value": 1.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "input_fingerprint_fnv1a64",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "measurement.input_fingerprint_fnv1a64",
+        "value": "2042c5553cb39432"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_fingerprint_fnv1a64",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "measurement.tof_fingerprint_fnv1a64",
+        "value": "df613bc18183bcbf"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "map_load_s",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "map.load_s",
+        "value": 4.53252616
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_total_fusion_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.1727561238761242,
+        "note": "derived: per-tick mean multiplied by samples"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "wall_s",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 10.01011104
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "samples",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "samples",
+        "value": 1001
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "ticks_per_second",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 99.99889072159583
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "process_cpu_fraction_of_wall",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.12209544880333317
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42624
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 54
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 64
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 36.332879999999996
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_tick_p50_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p50",
+        "value": 0.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.3535295904095903
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 10.079839999999999
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_attempted_frames",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "tof.frames",
+        "value": 453
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_accepted_frames",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "tof.fused_accepted",
+        "value": 269
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "xy_rmse_m",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "xy_rmse_m",
+        "value": 0.02463057112062829
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "max_xy_error_m",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "max_xy_error_m",
+        "value": 0.06712672942245958
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "xy_valid_fraction",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "xy_valid_fraction",
+        "value": 1.0
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "input_fingerprint_fnv1a64",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "measurement.input_fingerprint_fnv1a64",
+        "value": "2042c5553cb39432"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_fingerprint_fnv1a64",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "measurement.tof_fingerprint_fnv1a64",
+        "value": "df613bc18183bcbf"
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "map_load_s",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "map.load_s",
+        "value": 3.95432412
+      },
+      {
+        "table": "6.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_total_fusion_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.3535295904095903,
+        "note": "derived: per-tick mean multiplied by samples"
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "forward_ms_mean",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "stage_ms.forward.mean",
+        "value": 112.1896
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "forward_ms_p95",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "stage_ms.forward.p95",
+        "value": 112.9219
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "preprocess_ms_mean",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "stage_ms.preprocess.mean",
+        "value": 14.4208
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "decode_ms_mean",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "stage_ms.decode.mean",
+        "value": 1.504
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "output_copy_ms_mean",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "stage_ms.output_copy.mean",
+        "value": 0.5485
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "end_to_end_hz",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "end_to_end.hz",
+        "value": 7.7715
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "process_cpu_percent_of_wall",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 11.7315
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "peak_rss_kb",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "rss_kb.peak",
+        "value": 4780
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "thermal_millideg_c",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "sampled_points_not_peaks.thermal_millideg_c",
+        "value": [
+          58429,
+          60177
+        ]
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "warmup",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "warmup",
+        "value": 5
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_solo",
+        "metric": "iterations",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "iterations",
+        "value": 40
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_solo",
+        "metric": "model_target",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "model_target",
+        "value": "cv181x"
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_solo",
+        "metric": "pnp_ran",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "pnp.ran",
+        "value": false
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_solo",
+        "metric": "detection_count",
+        "file": "raw/phase5/coexistence/solo-output.bin.json",
+        "pointer": "detection_count",
+        "value": 3
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "forward_ms_mean",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "stage_ms.forward.mean",
+        "value": 113.4712
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "forward_ms_p95",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "stage_ms.forward.p95",
+        "value": 116.7791
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "preprocess_ms_mean",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "stage_ms.preprocess.mean",
+        "value": 29.2226
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "decode_ms_mean",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "stage_ms.decode.mean",
+        "value": 1.491
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "output_copy_ms_mean",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "stage_ms.output_copy.mean",
+        "value": 0.5396
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "end_to_end_hz",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "end_to_end.hz",
+        "value": 6.9091
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "process_cpu_percent_of_wall",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 10.5087
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "peak_rss_kb",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "rss_kb.peak",
+        "value": 4764
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "thermal_millideg_c",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "sampled_points_not_peaks.thermal_millideg_c",
+        "value": [
+          58779,
+          61226
+        ]
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "warmup",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "warmup",
+        "value": 5
+      },
+      {
+        "table": "6.2",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "iterations",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "iterations",
+        "value": 40
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "model_target",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "model_target",
+        "value": "cv181x"
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "pnp_ran",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "pnp.ran",
+        "value": false
+      },
+      {
+        "table": "6.3",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "detection_count",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "detection_count",
+        "value": 3
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "forward_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "stage_ms.forward.mean",
+        "value": 112.0454
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "forward_ms_p95",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "stage_ms.forward.p95",
+        "value": 112.7227
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "preprocess_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "stage_ms.preprocess.mean",
+        "value": 13.8948
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "decode_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "stage_ms.decode.mean",
+        "value": 1.4929
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "output_copy_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "stage_ms.output_copy.mean",
+        "value": 0.5815
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "end_to_end_hz",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "end_to_end.hz",
+        "value": 7.8109
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "process_cpu_percent_of_wall",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 11.7927
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "peak_rss_kb",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "rss_kb.peak",
+        "value": 4808
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "thermal_millideg_c",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "sampled_points_not_peaks.thermal_millideg_c",
+        "value": [
+          58779,
+          62275
+        ]
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "warmup",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "warmup",
+        "value": 5
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_solo",
+        "metric": "iterations",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "iterations",
+        "value": 40
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_solo",
+        "metric": "model_target",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "model_target",
+        "value": "cv181x"
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_solo",
+        "metric": "pnp_ran",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "pnp.ran",
+        "value": false
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_solo",
+        "metric": "detection_count",
+        "file": "raw/phase6/runs/20261026-192141/solo-output.bin.json",
+        "pointer": "detection_count",
+        "value": 3
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "forward_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "stage_ms.forward.mean",
+        "value": 112.9965
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "forward_ms_p95",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "stage_ms.forward.p95",
+        "value": 113.3239
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "preprocess_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "stage_ms.preprocess.mean",
+        "value": 27.5943
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "decode_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "stage_ms.decode.mean",
+        "value": 1.5044
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "output_copy_ms_mean",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "stage_ms.output_copy.mean",
+        "value": 0.5348
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "end_to_end_hz",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "end_to_end.hz",
+        "value": 7.0104
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "process_cpu_percent_of_wall",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 10.622
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "peak_rss_kb",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "rss_kb.peak",
+        "value": 4708
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "thermal_millideg_c",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "sampled_points_not_peaks.thermal_millideg_c",
+        "value": [
+          60527,
+          63673
+        ]
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "warmup",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "warmup",
+        "value": 5
+      },
+      {
+        "table": "6.2",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "iterations",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "iterations",
+        "value": 40
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "model_target",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "model_target",
+        "value": "cv181x"
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "pnp_ran",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "pnp.ran",
+        "value": false
+      },
+      {
+        "table": "6.3",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "detection_count",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "detection_count",
+        "value": 3
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "forward_ms_mean",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "stage_ms.forward.mean",
+        "value": 112.1976
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "forward_ms_p95",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "stage_ms.forward.p95",
+        "value": 113.0515
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "preprocess_ms_mean",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "stage_ms.preprocess.mean",
+        "value": 17.4863
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "decode_ms_mean",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "stage_ms.decode.mean",
+        "value": 1.56
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "output_copy_ms_mean",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "stage_ms.output_copy.mean",
+        "value": 0.5466
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "end_to_end_hz",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "end_to_end.hz",
+        "value": 7.5871
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "process_cpu_percent_of_wall",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 11.556
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "peak_rss_kb",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "rss_kb.peak",
+        "value": 4668
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "thermal_millideg_c",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "sampled_points_not_peaks.thermal_millideg_c",
+        "value": [
+          60527,
+          63324
+        ]
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "warmup",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "warmup",
+        "value": 5
+      },
+      {
+        "table": "6.2",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "iterations",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "iterations",
+        "value": 40
+      },
+      {
+        "table": "6.3",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "model_target",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "model_target",
+        "value": "cv181x"
+      },
+      {
+        "table": "6.3",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "pnp_ran",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "pnp.ran",
+        "value": false
+      },
+      {
+        "table": "6.3",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "detection_count",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "detection_count",
+        "value": 3
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "localization_loop_s",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 12.53773612
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "npu_measured_loop_s",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "end_to_end.loop_wall_s",
+        "value": 5.7895
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "localization_begin_ns",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "loop.begin_ns",
+        "value": 17886111285840
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "localization_end_ns",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "loop.end_ns",
+        "value": 17898649021960
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "npu_begin_ns",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "end_to_end.begin_ns",
+        "value": 17887915207440
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "npu_end_ns",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "end_to_end.end_ns",
+        "value": 17893704708440
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "localization_process_cpu_percent",
+        "file": "raw/phase5/coexistence/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.7291159195333264
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase5_old_helper_coexistence",
+        "metric": "npu_process_cpu_percent",
+        "file": "raw/phase5/coexistence/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 10.5087
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "localization_loop_s",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 11.1174244
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "npu_measured_loop_s",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "end_to_end.loop_wall_s",
+        "value": 5.7058
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "localization_begin_ns",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.begin_ns",
+        "value": 18872005158280
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "localization_end_ns",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.end_ns",
+        "value": 18883122582680
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "npu_begin_ns",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "end_to_end.begin_ns",
+        "value": 18874660188520
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "npu_end_ns",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "end_to_end.end_ns",
+        "value": 18880365964640
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "localization_process_cpu_percent",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.8099867987409026
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "npu_process_cpu_percent",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 10.622
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "machine_busy_percent",
+        "file": "raw/phase6/runs/20261026-192141/co-output.bin.json",
+        "pointer": "machine_cpu.busy_percent",
+        "value": 100.0
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "localization_loop_s",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.wall_s",
+        "value": 10.01011104
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "npu_measured_loop_s",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "end_to_end.loop_wall_s",
+        "value": 5.2721
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "localization_begin_ns",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.begin_ns",
+        "value": 19178278320600
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "localization_end_ns",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.end_ns",
+        "value": 19188288431640
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "npu_begin_ns",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "end_to_end.begin_ns",
+        "value": 19180729569880
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "npu_end_ns",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "end_to_end.end_ns",
+        "value": 19186001705840
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "localization_process_cpu_percent",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.12209544880333317
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "npu_process_cpu_percent",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "process_cpu.percent_of_wall",
+        "value": 11.556
+      },
+      {
+        "table": "6.2-overlap",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "machine_busy_percent",
+        "file": "raw/phase7/co/co-output.bin.json",
+        "pointer": "machine_cpu.busy_percent",
+        "value": 34.0385
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "ticks_per_second",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 97.14035599842396
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "cpu_fraction_of_wall",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.8480450121975099
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 151
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 936
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 1459.16236
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 9.702269330669328
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 77.18992
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 41464
+      },
+      {
+        "table": "8.1",
+        "row": "phase5_old_map_solo_no_npu",
+        "metric": "map_load_s",
+        "file": "raw/phase5/coexistence/solo-loc.json",
+        "pointer": "map.load_s",
+        "value": 4.16476036
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "ticks_per_second",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 99.99868133607029
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "cpu_fraction_of_wall",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.120269443000352
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 41
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 44
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 22.15696
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.1727561238761242
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 8.8074
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42616
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_solo",
+        "metric": "map_load_s",
+        "file": "raw/phase7/solo/solo-loc.json",
+        "pointer": "map.load_s",
+        "value": 4.53252616
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "ticks_per_second",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 90.03884029110195
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "cpu_fraction_of_wall",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.8099867987409026
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 151
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 1001
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 2906.6105599999996
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 11.052941378621378
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 81.28936
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42168
+      },
+      {
+        "table": "8.1",
+        "row": "phase6_new_helper_old_map_coexistence",
+        "metric": "map_load_s",
+        "file": "raw/phase6/runs/20261026-192141/co-loc.json",
+        "pointer": "map.load_s",
+        "value": 1.00478192
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "ticks_per_second",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "loop.ticks_per_second",
+        "value": 99.99889072159583
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "cpu_fraction_of_wall",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.cpu_fraction_of_wall",
+        "value": 0.12209544880333317
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "compute_over_budget_ticks",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.over_budget_ticks",
+        "value": 54
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "schedule_deadline_misses",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.schedule_deadline_misses",
+        "value": 64
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "max_schedule_lag_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.schedule_lag_ms.max",
+        "value": 36.332879999999996
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_tick_mean_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.mean",
+        "value": 1.3535295904095903
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "tof_tick_p95_ms",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "timing.tof_fuse_ms.p95",
+        "value": 10.079839999999999
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "peak_rss_kib",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "memory.peak_rss_kib",
+        "value": 42624
+      },
+      {
+        "table": "8.1",
+        "row": "phase7_new_helper_sah_coexistence",
+        "metric": "map_load_s",
+        "file": "raw/phase7/co/co-loc.json",
+        "pointer": "map.load_s",
+        "value": 3.95432412
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_model_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"model.cvimodel\"].sha256",
+        "value": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_frame_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"timing_frame.bin\"].sha256",
+        "value": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_truth_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"truth.jsonl\"].sha256",
+        "value": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_measurements_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"measurements.jsonl\"].sha256",
+        "value": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_old_map_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"terrain.rmtmap\"].sha256",
+        "value": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_localization_binary_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "inputs.local[\"board_localization_replay\"].sha256",
+        "value": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0"
+      },
+      {
+        "table": "8.1-fixed-inputs",
+        "row": "phase6",
+        "metric": "phase6_npu_helper_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "build.binary_sha256",
+        "value": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+      },
+      {
+        "table": "8",
+        "row": "phase7",
+        "metric": "map_sha256",
+        "file": "raw/phase7/summary.json",
+        "pointer": "map.new_sha256",
+        "value": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+      },
+      {
+        "table": "8",
+        "row": "phase7",
+        "metric": "old_map_sha256",
+        "file": "raw/phase7/summary.json",
+        "pointer": "map.old_sha256",
+        "value": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb"
+      },
+      {
+        "table": "8",
+        "row": "phase7",
+        "metric": "core_projection_equal",
+        "file": "raw/phase7/co/manifest.json",
+        "pointer": "localization_core_equal_to_phase6_old_map",
+        "value": true
+      },
+      {
+        "table": "8",
+        "row": "phase7",
+        "metric": "core_projection_sha256",
+        "file": "raw/phase7/co/manifest.json",
+        "pointer": "localization_comparison_to_phase6_old_map.core_projection_sha256",
+        "value": "3396f0a1091875b55cd98b6084867d65e6c49c42587f0c2828ff5e588d934974"
+      },
+      {
+        "table": "8",
+        "row": "phase7",
+        "metric": "coexistence_npu_output_sha256",
+        "file": "raw/phase7/summary.json",
+        "pointer": "coexistence.npu_output_sha256",
+        "value": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "trace_rows",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "trace_coverage.rows",
+        "value": 1454
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "tof_call_rows",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "trace_coverage.tof_call_rows",
+        "value": 453
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "tick_rows",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "trace_coverage.tick_rows",
+        "value": 1001
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "median_trace_sha256",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "runs[0].trace.sha256",
+        "value": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12"
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "sah_trace_sha256",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "runs[1].trace.sha256",
+        "value": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12"
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "trace_bytes_each",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "runs[0].trace.bytes",
+        "value": 2172201
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "compare_exit",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "compare.exit",
+        "value": 0
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "cmp_exit",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "cmp.exit",
+        "value": 0
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "trace_byte_identical",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "equivalence.trace_byte_identical",
+        "value": true
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "first_difference",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "equivalence.first_difference",
+        "value": "none"
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "host_build_revision",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "repo_head",
+        "value": "ec058584f7c29b7df6200a6149641b539e15f2be"
+      },
+      {
+        "table": "8.2",
+        "row": "host",
+        "metric": "board_cross_check_binary_sha256",
+        "file": "raw/host/equivalence-receipt.json",
+        "pointer": "calibration_vs_board.board_binary_sha256",
+        "value": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "git_head",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "source_revision.git_head",
+        "value": "ec058584f7c29b7df6200a6149641b539e15f2be"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "started_utc",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "build.started_utc",
+        "value": "2026-10-26T11:14:09.525Z"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "finished_utc",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "build.finished_utc",
+        "value": "2026-10-26T11:14:16.723Z"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "exit_status",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "build.exit_status",
+        "value": 0
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "compiler",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "toolchain.compiler",
+        "value": "riscv64-unknown-linux-musl-g++ 10.2.0"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "runner_sha256",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "output.sha256",
+        "value": "849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "runner_elf",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "output.elf",
+        "value": "ELF64 little-endian UCB RISC-V EXEC, RVC, double-float ABI"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "runner_interpreter",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "output.interpreter",
+        "value": "/lib/ld-musl-riscv64xthead.so.1"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "runner_bytes",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "output.bytes",
+        "value": 114384
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "forward_failure_policy",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "output.forward_failure_policy",
+        "value": "non-zero CVI_NN_Forward throws and exits non-zero; no CPU inference fallback in npu_runtime.cpp"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "source_file_sha256",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "source_revision.files[0].sha256",
+        "value": "8e1418b312ae0c9b07e8684483d48d3d9a2a1b2f2758dd7d329266136287a216"
+      },
+      {
+        "table": "3",
+        "row": "build",
+        "metric": "sdk_header_sha256",
+        "file": "raw/phase6/build-receipt.json",
+        "pointer": "source_revision.sdk_header_origin.files[0].sha256",
+        "value": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1"
+      },
+      {
+        "table": "6.3",
+        "row": "runtime",
+        "metric": "libcviruntime_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "board.libcviruntime.sha256",
+        "value": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f"
+      },
+      {
+        "table": "6.3",
+        "row": "runtime",
+        "metric": "utilization_probe_stdout",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "resource_sampling.npu_utilization.stdout",
+        "value": "profiling is disabled\n[/sys/class/cvi-tpu/cvi-tpu0/dev]\n246:0\n[/sys/class/cvi-tpu/cvi-tpu0/uevent]\nMAJOR=246\nMINOR=0\nDEVNAME=cvi-tpu0\n"
+      },
+      {
+        "table": "7",
+        "row": "old_helper",
+        "metric": "solo_forward_mean_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "npu.solo.forward_ms.mean",
+        "value": 112.1896
+      },
+      {
+        "table": "7",
+        "row": "old_helper",
+        "metric": "co_forward_mean_ms",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "npu.concurrent.forward_ms.mean",
+        "value": 113.4712
+      },
+      {
+        "table": "7",
+        "row": "old_helper",
+        "metric": "output_sha256",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "npu.output_equivalence.solo_output_sha256",
+        "value": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "solo_forward_mean_ms",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.forward_ms.mean",
+        "value": 112.0454
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "co_forward_mean_ms",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "coexistence.npu.forward_ms.mean",
+        "value": 112.9965
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "output_sha256",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.output.new_sha256",
+        "value": "5389ec02e763e824540a6b92f67776ab37ca8f3dc99d417d1c8fe42d90ab25d7"
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "changed_element_count",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.output.numeric_comparison.changed_element_count",
+        "value": 0
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "bitwise_equal",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.output.bitwise_equal",
+        "value": true
+      },
+      {
+        "table": "7",
+        "row": "new_helper",
+        "metric": "detections_equal",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.detections_equal_to_stage5_55bb",
+        "value": true
+      },
+      {
+        "table": "wrapper",
+        "row": "phase6",
+        "metric": "declared_status",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "raw_run.declared_status",
+        "value": "failed"
+      },
+      {
+        "table": "wrapper",
+        "row": "phase6",
+        "metric": "effective_status",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "raw_run.effective_run_status",
+        "value": "passed"
+      },
+      {
+        "table": "wrapper",
+        "row": "phase6",
+        "metric": "solo_npu_exit",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "solo_npu.exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase6",
+        "metric": "co_localization_exit",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "coexistence.localization_exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase6",
+        "metric": "co_npu_exit",
+        "file": "raw/phase6/test-receipt.json",
+        "pointer": "coexistence.npu_exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase7",
+        "metric": "status",
+        "file": "raw/phase7/receipt.json",
+        "pointer": "status",
+        "value": "passed"
+      },
+      {
+        "table": "wrapper",
+        "row": "phase5",
+        "metric": "solo_localization_exit",
+        "file": "raw/phase5/coexistence/manifest.json",
+        "pointer": "runs.solo_localization.exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase5",
+        "metric": "solo_npu_exit",
+        "file": "raw/phase5/coexistence/manifest.json",
+        "pointer": "runs.solo_npu.exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase5",
+        "metric": "concurrent_localization_exit",
+        "file": "raw/phase5/coexistence/manifest.json",
+        "pointer": "runs.concurrent_localization.exit_status",
+        "value": 0
+      },
+      {
+        "table": "wrapper",
+        "row": "phase5",
+        "metric": "concurrent_npu_exit",
+        "file": "raw/phase5/coexistence/manifest.json",
+        "pointer": "runs.concurrent_npu.exit_status",
+        "value": 0
+      },
+      {
+        "table": "2",
+        "row": "board",
+        "metric": "boot_id",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "boot_id",
+        "value": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b"
+      },
+      {
+        "table": "2",
+        "row": "board",
+        "metric": "arch",
+        "file": "raw/phase5/coexistence-analysis.json",
+        "pointer": "arch",
+        "value": "riscv64"
+      },
+      {
+        "table": "2",
+        "row": "board",
+        "metric": "server_key_fingerprint",
+        "file": "raw/phase5/board-auth-identity.json",
+        "pointer": "server_key_fingerprint",
+        "value": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+      },
+      {
+        "table": "9",
+        "row": "map",
+        "metric": "terrain_index_file",
+        "file": "sources/rmuc_2027.json",
+        "pointer": "terrain_index_file",
+        "value": "terrain.sah.rmtmap"
+      }
+    ]
+  },
+  "precision": {
+    "summary_json": "full source precision",
+    "readme_tables": "Hz 3 decimals, percent and milliseconds 2 decimals, RMSE 4 decimals",
+    "raw_copies": "byte-identical to the original work files; no rounding"
+  },
+  "manifest_self_hash": "excluded because a file cannot contain its own SHA-256"
+}

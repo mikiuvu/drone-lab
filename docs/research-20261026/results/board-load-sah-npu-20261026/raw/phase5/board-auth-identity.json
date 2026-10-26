@@ -1,0 +1,194 @@
+{
+  "schema": "board-ssh-identity-and-readonly-facts/v1",
+  "started_utc": "2026-10-26T10:41:51.511Z",
+  "host": "10.132.85.1",
+  "port": 22,
+  "known_hosts": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+  "host_key_policy": "RejectPolicy with project known_hosts only",
+  "authentication_source": "documented local default",
+  "authenticated": true,
+  "username": "root",
+  "server_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+  "expected_host_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+  "host_key_matches_historical_inspection": true,
+  "commands": [
+    {
+      "command": "uname -a",
+      "started_utc": "2026-10-26T10:41:51.952Z",
+      "finished_utc": "2026-10-26T10:41:52.015Z",
+      "exit_status": 0,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "command": "uname -m",
+      "started_utc": "2026-10-26T10:41:52.015Z",
+      "finished_utc": "2026-10-26T10:41:52.030Z",
+      "exit_status": 0,
+      "stdout": "riscv64\n",
+      "stderr": ""
+    },
+    {
+      "command": "getconf LONG_BIT",
+      "started_utc": "2026-10-26T10:41:52.030Z",
+      "finished_utc": "2026-10-26T10:41:52.045Z",
+      "exit_status": 127,
+      "stdout": "",
+      "stderr": "sh: getconf: not found\n"
+    },
+    {
+      "command": "id -u",
+      "started_utc": "2026-10-26T10:41:52.045Z",
+      "finished_utc": "2026-10-26T10:41:52.061Z",
+      "exit_status": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "command": "id -un",
+      "started_utc": "2026-10-26T10:41:52.061Z",
+      "finished_utc": "2026-10-26T10:41:52.119Z",
+      "exit_status": 0,
+      "stdout": "root\n",
+      "stderr": ""
+    },
+    {
+      "command": "hostname",
+      "started_utc": "2026-10-26T10:41:52.119Z",
+      "finished_utc": "2026-10-26T10:41:52.134Z",
+      "exit_status": 0,
+      "stdout": "licheervnano-8455\n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /etc/machine-id 2>/dev/null",
+      "started_utc": "2026-10-26T10:41:52.134Z",
+      "finished_utc": "2026-10-26T10:41:52.149Z",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "started_utc": "2026-10-26T10:41:52.149Z",
+      "finished_utc": "2026-10-26T10:41:52.205Z",
+      "exit_status": 0,
+      "stdout": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b\n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /proc/uptime",
+      "started_utc": "2026-10-26T10:41:52.205Z",
+      "finished_utc": "2026-10-26T10:41:52.221Z",
+      "exit_status": 0,
+      "stdout": "16464.67 16440.37\n",
+      "stderr": ""
+    },
+    {
+      "command": "uptime",
+      "started_utc": "2026-10-26T10:41:52.222Z",
+      "finished_utc": "2026-10-26T10:41:52.237Z",
+      "exit_status": 0,
+      "stdout": " 04:34:24 up  4:34,  load average: 3.02, 3.01, 3.00\n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /etc/os-release",
+      "started_utc": "2026-10-26T10:41:52.237Z",
+      "finished_utc": "2026-10-26T10:41:52.253Z",
+      "exit_status": 0,
+      "stdout": "NAME=Buildroot\nVERSION=-gd4003f15b\nID=buildroot\nVERSION_ID=2023.11.2\nPRETTY_NAME=\"Buildroot 2023.11.2\"\n",
+      "stderr": ""
+    },
+    {
+      "command": "head -n 80 /proc/cpuinfo",
+      "started_utc": "2026-10-26T10:41:52.253Z",
+      "finished_utc": "2026-10-26T10:41:52.270Z",
+      "exit_status": 0,
+      "stdout": "processor\t: 0\nhart\t\t: 0\nisa\t\t: rv64imafdvcsu\nmmu\t\t: sv39\n\n",
+      "stderr": ""
+    },
+    {
+      "command": "head -n 40 /proc/meminfo",
+      "started_utc": "2026-10-26T10:41:52.270Z",
+      "finished_utc": "2026-10-26T10:41:52.287Z",
+      "exit_status": 0,
+      "stdout": "MemTotal:         130868 kB\nMemFree:           49980 kB\nMemAvailable:      84540 kB\nBuffers:            4264 kB\nCached:            31420 kB\nSwapCached:            0 kB\nActive:            13484 kB\nInactive:          29148 kB\nActive(anon):        332 kB\nInactive(anon):     7036 kB\nActive(file):      13152 kB\nInactive(file):    22112 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:                48 kB\nWriteback:             0 kB\nAnonPages:          6968 kB\nMapped:            10264 kB\nShmem:               424 kB\nKReclaimable:       5016 kB\nSlab:              20536 kB\nSReclaimable:       5016 kB\nSUnreclaim:        15520 kB\nKernelStack:        1296 kB\nPageTables:          580 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:       65432 kB\nCommitted_AS:      10760 kB\nVmallocTotal:   67108863 kB\nVmallocUsed:        8260 kB\nVmallocChunk:          0 kB\nPercpu:               64 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\n",
+      "stderr": ""
+    },
+    {
+      "command": "df -k /root /tmp",
+      "started_utc": "2026-10-26T10:41:52.287Z",
+      "finished_utc": "2026-10-26T10:41:52.304Z",
+      "exit_status": 0,
+      "stdout": "Filesystem           1K-blocks      Used Available Use% Mounted on\n/dev/mmcblk0p2        15190520   2442636  12107696  17% /\ntmpfs                    65432       264     65168   0% /tmp\n",
+      "stderr": ""
+    },
+    {
+      "command": "printf 'model='; tr -d '\\000' </proc/device-tree/model 2>/dev/null; printf '\\ncompatible='; tr '\\000' '\\n' </proc/device-tree/compatible 2>/dev/null",
+      "started_utc": "2026-10-26T10:41:52.304Z",
+      "finished_utc": "2026-10-26T10:41:52.368Z",
+      "exit_status": 0,
+      "stdout": "model=LicheeRv Nano\ncompatible=cvitek,cv181x\n",
+      "stderr": ""
+    },
+    {
+      "command": "for zone in /sys/class/thermal/thermal_zone*; do [ -d \"$zone\" ] || continue; printf '%s type=' \"$zone\"; cat \"$zone/type\" 2>/dev/null; printf '%s temp=' \"$zone\"; cat \"$zone/temp\" 2>/dev/null; done",
+      "started_utc": "2026-10-26T10:41:52.368Z",
+      "finished_utc": "2026-10-26T10:41:52.390Z",
+      "exit_status": 0,
+      "stdout": "/sys/class/thermal/thermal_zone0 type=soc_thermal_0\n/sys/class/thermal/thermal_zone0 temp=55632\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -la /dev | grep -E 'tpu|npu|cvi|venc|vin'",
+      "started_utc": "2026-10-26T10:41:52.390Z",
+      "finished_utc": "2026-10-26T10:41:52.430Z",
+      "exit_status": 0,
+      "stdout": "crw-------    1 root     root       10,  57 Jan  1 00:00 cvi-base\ncrw-------    1 root     root       10,  52 Jan  1 00:00 cvi-dwa\ncrw-------    1 root     root       10,  55 Jan  1 00:00 cvi-fast-image\ncrw-------    1 root     root      241,   0 Jan  1 00:00 cvi-ive\ncrw-------    1 root     root       10,  54 Jan  1 00:00 cvi-mipi-rx\ncrw-------    1 root     root      239,   0 Jan  1 00:00 cvi-mon0\ncrw-------    1 root     root       10,  51 Jan  1 00:00 cvi-rgn\ncrw-------    1 root     root       10,  56 Jan  1 00:00 cvi-rtos-cmdqu\ncrw-------    1 root     root      240,   0 Jan  1 00:00 cvi-saradc0\ncrw-------    1 root     root       10,  58 Jan  1 00:00 cvi-sys\ncrw-------    1 root     root      246,   0 Jan  1 00:00 cvi-tpu0\ncrw-------    1 root     root      248,   0 Jan  1 00:00 cvi-vi\ncrw-------    1 root     root      247,   0 Jan  1 00:00 cvi-vo\ncrw-------    1 root     root       10,  53 Jan  1 00:00 cvi-vpss\ncrw-------    1 root     root      242,   0 Jan  1 00:00 cvi_vc_dec0\ncrw-------    1 root     root      242,   1 Jan  1 00:00 cvi_vc_dec1\ncrw-------    1 root     root      242,   2 Jan  1 00:00 cvi_vc_dec2\ncrw-------    1 root     root      242,   3 Jan  1 00:00 cvi_vc_dec3\ncrw-------    1 root     root      242,   4 Jan  1 00:00 cvi_vc_dec4\ncrw-------    1 root     root      242,   5 Jan  1 00:00 cvi_vc_dec5\ncrw-------    1 root     root      242,   6 Jan  1 00:00 cvi_vc_dec6\ncrw-------    1 root     root      242,   7 Jan  1 00:00 cvi_vc_dec7\ncrw-------    1 root     root      242,   8 Jan  1 00:00 cvi_vc_dec8\ncrw-------    1 root     root      243,   0 Jan  1 00:00 cvi_vc_enc0\ncrw-------    1 root     root      243,   1 Jan  1 00:00 cvi_vc_enc1\ncrw-------    1 root     root      243,   2 Jan  1 00:00 cvi_vc_enc2\ncrw-------    1 root     root      243,   3 Jan  1 00:00 cvi_vc_enc3\ncrw-------    1 root     root      243,   4 Jan  1 00:00 cvi_vc_enc4\ncrw-------    1 root     root      243,   5 Jan  1 00:00 cvi_vc_enc5\ncrw-------    1 root     root      243,   6 Jan  1 00:00 cvi_vc_enc6\ncrw-------    1 root     root      243,   7 Jan  1 00:00 cvi_vc_enc7\ncrw-------    1 root     root      243,   8 Jan  1 00:00 cvi_vc_enc8\ncrw-------    1 root     root       10,  61 Jan  1 00:00 cvitekaadc\ncrw-------    1 root     root       10,  60 Jan  1 00:00 cvitekadac\ndrwxr-xr-x    3 root     root            80 Jan  1 00:00 input\ncrw-------    1 root     root       10, 223 Jan  1 00:00 uinput\n",
+      "stderr": ""
+    },
+    {
+      "command": "ls -l /lib/ld-musl-riscv64xthead.so.1 /lib/ld-musl-riscv64.so.1 2>&1",
+      "started_utc": "2026-10-26T10:41:52.430Z",
+      "finished_utc": "2026-10-26T10:41:52.447Z",
+      "exit_status": 0,
+      "stdout": "-rwxr-xr-x    1 root     root        705816 Jan 14  2026 /lib/ld-musl-riscv64.so.1\n-rwxr-xr-x    1 root     root        741800 Jan 14  2026 /lib/ld-musl-riscv64xthead.so.1\n",
+      "stderr": ""
+    },
+    {
+      "command": "lsmod 2>/dev/null | grep -E 'tpu|npu|cvi'",
+      "started_utc": "2026-10-26T10:41:52.447Z",
+      "finished_utc": "2026-10-26T10:41:52.468Z",
+      "exit_status": 0,
+      "stdout": "soph_tpu               31977  0 \n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /proc/loadavg",
+      "started_utc": "2026-10-26T10:41:52.468Z",
+      "finished_utc": "2026-10-26T10:41:52.526Z",
+      "exit_status": 0,
+      "stdout": "3.02 3.02 3.00 1/81 2268\n",
+      "stderr": ""
+    },
+    {
+      "command": "ps -eo pid,ppid,user,stat,rss,etime,comm,args 2>&1 | head -n 80",
+      "started_utc": "2026-10-26T10:41:52.526Z",
+      "finished_utc": "2026-10-26T10:41:52.546Z",
+      "exit_status": 0,
+      "stdout": "ps: bad -o argument 'etime', supported arguments: user,group,comm,args,pid,ppid,pgid,tty,vsz,sid,stat,rss\n",
+      "stderr": ""
+    },
+    {
+      "command": "top -b -n 1 2>&1 | head -n 40",
+      "started_utc": "2026-10-26T10:41:52.546Z",
+      "finished_utc": "2026-10-26T10:41:52.703Z",
+      "exit_status": 0,
+      "stdout": "Mem: 81100K used, 49768K free, 424K shrd, 4264K buff, 31420K cached\nCPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq\nLoad average: 3.02 3.02 3.00 1/83 2274\n  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND\n 2273  2272 root     R     1528   1%   9% top -b -n 1\n  260     1 root     S    14752  11%   0% /sbin/udevd -d\n  438     1 root     S     7512   6%   0% wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n 2240   480 root     S     5724   4%   0% sshd: root@notty\n  463     1 root     S     5480   4%   0% /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  480     1 root     S     5412   4%   0% sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  486     1 root     S     4300   3%   0% /usr/sbin/vsftpd\n  452     1 root     S     3548   3%   0% /usr/libexec/bluetooth/bluetoothd -n\n  470     1 avahi    S     1720   1%   0% avahi-daemon: running [licheervnano-8455.local]\n 2272  2240 root     S     1516   1%   0% sh -c top -b -n 1 2>&1 | head -n 40\n  198     1 root     S     1512   1%   0% /sbin/syslogd -n\n  390     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb0.conf\n  429     1 root     S     1512   1%   0% udhcpd -S /etc/udhcpd.usb1.conf\n  529     1 root     S     1508   1%   0% udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n  220     1 root     S     1508   1%   0% /sbin/klogd -n\n  527     1 root     S     1508   1%   0% udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  517     1 root     S     1508   1%   0% /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n 2239     1 root     S     1508   1%   0% /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2274  2272 root     S     1508   1%   0% head -n 40\n  312   310 root     S     1488   1%   0% /usr/sbin/haveged -w 1024 -r 0\n  337     1 dbus     S     1356   1%   0% dbus-daemon --system\n  310     1 root     S      856   1%   0% /usr/sbin/haveged -w 1024 -r 0\n    1     0 root     S      764   1%   0% init [3]\n  475     1 nobody   S      764   1%   0% ssdpd\n 1820     2 root     IW       0   0%   0% [kworker/0:0-eve]\n   10     2 root     IW       0   0%   0% [rcu_preempt]\n  324     2 root     SW       0   0%   0% [aicwf_busrx_thr]\n   17     2 root     SW       0   0%   0% [kcompactd0]\n  323     2 root     SW       0   0%   0% [aicwf_bustx_thr]\n    9     2 root     SW       0   0%   0% [ksoftirqd/0]\n   47     2 root     IW<      0   0%   0% [kworker/0:1H-kb]\n  321     2 root     SW       0   0%   0% [aicwf_bustx_thr]\n   54     2 root     IW       0   0%   0% [kworker/u2:1-fl]\n  172     2 root     SW       0   0%   0% [cvitask_vpss_0]\n  173     2 root     SW       0   0%   0% [cvitask_vpss_1]\n  322     2 root     SW       0   0%   0% [aicwf_busrx_thr]\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "finished_utc": "2026-10-26T10:41:52.703Z"
+}

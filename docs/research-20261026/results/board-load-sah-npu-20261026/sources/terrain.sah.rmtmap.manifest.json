@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "builder": "simulation/build_terrain_index.py",
+  "map": "simulation/maps/rmuc_2027.json",
+  "source": {
+    "name": "terrain_triangles.f32",
+    "bytes": 27967968,
+    "sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+    "fnv1a64": "afba4bb110633f1b"
+  },
+  "index": {
+    "name": "terrain.sah.rmtmap",
+    "bytes": 40881892,
+    "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+    "fnv1a64": "38e2f0ab849610b7",
+    "format": "RMTMAP1",
+    "version": 1,
+    "triangles": 728933,
+    "nodes": 275275,
+    "leaf_limit": 8
+  },
+  "tools": {
+    "simulation/research/terrain_compact_tool.cpp": "1c3939f693f916d5457c89fadac1663cc91fb6a4145ad727d28b42ce37c3c5e0",
+    "simulation/research/terrain_sah_tool.cpp": "e0d311518adaa2cf240e52348d152408b446eb134b5d61cfa6a9e21a474b4b68",
+    "simulation/companion/src/terrain.cpp": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "simulation/companion/include/companion/terrain.hpp": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b",
+    "simulation/companion/include/companion/terrain_index.hpp": "cacc98e88734f120a4420d2e6180e3745e459aad4645b304a1bd83bb259ba9a0",
+    "simulation/build_terrain_index.py": "fa772b4b6bf26889b426f5cbd7558594b5baac9d28e90f961f0f5916afb493bc"
+  },
+  "build": {
+    "distro": "Ubuntu-22.04",
+    "tools_dir": "/mnt/d/Robomaster code/drone/work/sah-production-20261025/build",
+    "sah_splits": 137637,
+    "median_splits": 0,
+    "max_internal_depth": 35,
+    "max_leaf_depth": 36,
+    "bijection": true,
+    "record_mismatches": 0
+  }
+}

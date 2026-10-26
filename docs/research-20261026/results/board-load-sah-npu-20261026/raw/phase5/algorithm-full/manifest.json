@@ -1,0 +1,312 @@
+{
+  "date": "2026-10-26T18:56:19.326916+08:00",
+  "host": "10.132.85.1",
+  "remote": "/root/algorithm-load/20261026-185615-012933",
+  "periodic_async_argument": null,
+  "vision_async_argument": null,
+  "tof_bounded_argument": null,
+  "tof_navigation_slot_argument": null,
+  "vision_branches_argument": null,
+  "inputs": [
+    {
+      "name": "armor.ppm",
+      "path": "D:\\Robomaster code\\drone\\simulation\\runtime\\benchmark-armor.ppm",
+      "bytes": 691215,
+      "sha256": "9e43dd96682fe51c502447b32440cfcd3bb22620c23e137d3e93516cb7a14072"
+    },
+    {
+      "name": "guide.ppm",
+      "path": "simulation\\runtime\\run_20261010_201647\\camera\\camera_0.ppm",
+      "bytes": 691253,
+      "sha256": "2c435779df3e94ceebf779770c219ca26bb81023b059694336c357aeaef9dcc3"
+    },
+    {
+      "name": "terrain.f32",
+      "path": "simulation\\runtime\\run_20261010_201647\\original_base\\terrain_fixed.f32",
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742"
+    },
+    {
+      "name": "poses.json",
+      "path": "work\\uwb-free-validation-20261026\\board\\phase5-ssh-auth-20261026\\runs\\algorithm-full\\poses.json",
+      "bytes": 356954,
+      "sha256": "c524f2bc54e83d0204cdefd5fc2918522d6dd61b9f47a5779bb8f4aa1baf1ba4"
+    },
+    {
+      "name": "algorithm_load_test",
+      "path": "build\\nano-algorithms\\algorithm_load_test",
+      "bytes": 526056,
+      "sha256": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd"
+    }
+  ],
+  "sources": [
+    {
+      "path": "simulation\\companion\\build_codex_review\\CMakeFiles\\4.3.1\\CompilerIdCXX\\CMakeCXXCompilerId.cpp",
+      "sha256": "9e26b0f20786a2d59935f5dddb7dbeceb54e40f39ffd6996b2fc0e339431808d"
+    },
+    {
+      "path": "simulation\\companion\\build_codex_review_gxx\\CMakeFiles\\4.3.1\\CompilerIdCXX\\CMakeCXXCompilerId.cpp",
+      "sha256": "9e26b0f20786a2d59935f5dddb7dbeceb54e40f39ffd6996b2fc0e339431808d"
+    },
+    {
+      "path": "simulation\\companion\\build_codex_review_mingw\\CMakeFiles\\4.3.1\\CompilerIdCXX\\CMakeCXXCompilerId.cpp",
+      "sha256": "9e26b0f20786a2d59935f5dddb7dbeceb54e40f39ffd6996b2fc0e339431808d"
+    },
+    {
+      "path": "simulation\\companion\\build_codex_review_wsl\\CMakeFiles\\3.22.1\\CompilerIdCXX\\CMakeCXXCompilerId.cpp",
+      "sha256": "bd1f2250416e16ed26d6db1890f822a01d487df29d20e87407ef4ce72c314ba0"
+    },
+    {
+      "path": "simulation\\companion\\build_codex_temp\\CMakeFiles\\4.3.1\\CompilerIdCXX\\CMakeCXXCompilerId.cpp",
+      "sha256": "9e26b0f20786a2d59935f5dddb7dbeceb54e40f39ffd6996b2fc0e339431808d"
+    },
+    {
+      "path": "simulation\\companion\\src\\algorithm_load_test.cpp",
+      "sha256": "3b860b716709df21369335060c285004f6388712413f5f339db36221d9a8f23b"
+    },
+    {
+      "path": "simulation\\companion\\src\\benchmark.cpp",
+      "sha256": "f48da821f0b246222e2137dac50aef5cf2fe9bc30f0e647baeed2027d2f87da9"
+    },
+    {
+      "path": "simulation\\companion\\src\\camera_metadata_worker.cpp",
+      "sha256": "1893f162e3ee4429dc8bfac0d6c6c92af39b3ce297041ee334e442851d0a01d2"
+    },
+    {
+      "path": "simulation\\companion\\src\\estimator.cpp",
+      "sha256": "6645c7de97e752a4d5a1a5e613cfb23b4f5215afa5b3de0763b06131137f2e0e"
+    },
+    {
+      "path": "simulation\\companion\\src\\npu_vision.cpp",
+      "sha256": "14eb8ea4441e0b9cb9e8ea185ee69b19047510a6477b53f55c6cbc116fb7eef7"
+    },
+    {
+      "path": "simulation\\companion\\src\\periodic_motion_worker.cpp",
+      "sha256": "b12f2e086152ac344c7025e73e599113a87394bcaf0f60580eda6b0bdd1701f0"
+    },
+    {
+      "path": "simulation\\companion\\src\\protocol.cpp",
+      "sha256": "c2220a78c392a7906489e4824ecaa4e8c9d80792d06a6c83b7df5e560c786c89"
+    },
+    {
+      "path": "simulation\\companion\\src\\replay_prediction.cpp",
+      "sha256": "cef1509e919a2079c65d767ef6f5c4080c72890c42b0aa0bf20606d702767563"
+    },
+    {
+      "path": "simulation\\companion\\src\\rm_auto_aim.cpp",
+      "sha256": "8786d9e69482c17ec44c4c0e867725016b15d99101e061617f13d68298059b33"
+    },
+    {
+      "path": "simulation\\companion\\src\\runner.cpp",
+      "sha256": "e72ae0de9067aa7533598b1c896590ce838e949c62d69a5f7878bc3df07bbb59"
+    },
+    {
+      "path": "simulation\\companion\\src\\team_coordinator.cpp",
+      "sha256": "3b3ef1a7170ac20b527d9716dee2e615bb7933fb0f25cb5e8fdaccd13763e402"
+    },
+    {
+      "path": "simulation\\companion\\src\\team_mission.cpp",
+      "sha256": "0573103077de1c2398dbb943ad9857c96563d9adf56686292269d22ef6875a56"
+    },
+    {
+      "path": "simulation\\companion\\src\\terrain.cpp",
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    {
+      "path": "simulation\\companion\\src\\vision.cpp",
+      "sha256": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee"
+    },
+    {
+      "path": "simulation\\companion\\src\\vision_worker.cpp",
+      "sha256": "f38e9386086c81dcc416022bd1870dba4f969d21ff042583c3d6ea44ac296089"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\armor_tracker.hpp",
+      "sha256": "03002ec242021e3a1620368a8f5d7c097dd20bc67d5cb4671f6426d2e379d297"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\camera_metadata_worker.hpp",
+      "sha256": "f43cec3b169f87734a58b53709293a5dc83a10954ec74e2f3c6fc308ec77167a"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\color_threshold.hpp",
+      "sha256": "8882412228b52ef24742a1a01ce1b7b5cd74176a2c24a6b7d7f364eb9897a50f"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\estimator.hpp",
+      "sha256": "98105731d318e3faebcc02c6130dc97a503d027bcabff69d3877f0adc6e3fb4f"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\flight_feedback.hpp",
+      "sha256": "89b231499df3ce33712c75806c443081a1ad8561ddd07c5a6bb0945adeaf0a42"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\gyro_yaw_increment.hpp",
+      "sha256": "5a61de8dc5e676d0ca5395e2e7aaa6b69fe5728126b702a46e9eda840d6126c1"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\imu_attitude.hpp",
+      "sha256": "1bbf1f00508878bcbd814f1912906a73365fb26d1eba40f2be9c9e4a1ade8312"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\imu_clock.hpp",
+      "sha256": "63b1973e92f6b762e536b820d5df3f64d04f4442150035366f953aacc14754f1"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\intercept.hpp",
+      "sha256": "3e496fcecb359eba27db5eeff98cf727acaac6d0afcc780c8c6dd50a49777f35"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\latest_tof.hpp",
+      "sha256": "2405c90ce6f6dcdbc854bacbb33315de1a81df85921bc1373ba6e2379108b91b"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\npu_vision.hpp",
+      "sha256": "6d5cea6d1a3f8d52751908c36927dbb04be003c6b024cc4f2fee053dc7e3ed47"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\periodic_motion.hpp",
+      "sha256": "6124cea700feef1ea9e1f2ca9da845cc7414f79d46fd8bc92f3525e0bfe0de15"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\periodic_motion_worker.hpp",
+      "sha256": "6c3038f5d9e3d1991920b2acc0e983c48ecd676fc4ecf76ed3502d33e7448cd0"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\protocol.hpp",
+      "sha256": "077ce5b9019a6599df1453852af75f6a5adee956d0e672a1897e0bb187b7297a"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\rail_motion.hpp",
+      "sha256": "569134041a40d3c9598da82797064297c9d5ee97b7c791055c6bb9a26bcf10db"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\rm_auto_aim.hpp",
+      "sha256": "636051977c7479a84316683ae13410f38c775c3b40bfb61cbac75b382bb2bb6f"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\team_mission.hpp",
+      "sha256": "1757187e836b85eca46caff2121124f5c82a3d468becda4fcf076ee30332f601"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\terrain.hpp",
+      "sha256": "5b2751057f77c9a15a41cc8fa1fe6b7a25fdc23a1efe7cae263260c7fc280c9b"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\terrain_index.hpp",
+      "sha256": "cacc98e88734f120a4420d2e6180e3745e459aad4645b304a1bd83bb259ba9a0"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\types.hpp",
+      "sha256": "9c500d91988670e5a8754b7d4d7180972581d7db274d06cae9597beb5c9cefeb"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\vision.hpp",
+      "sha256": "6fa1383117860e8a40a0ff8fd7c1fc481c3a1b45d5b8cfb1a9bfbb16f0589236"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\vision_delay.hpp",
+      "sha256": "5a5f421fee7660699d79b28dc640f18355f8b99bd3d36094bfd7fca5181bde08"
+    },
+    {
+      "path": "simulation\\companion\\include\\companion\\vision_worker.hpp",
+      "sha256": "d42f1bf5d5320c38cc9c5449c226a0ac76d2615b7ed54d85d31e4007324d5481"
+    }
+  ],
+  "build": {
+    "compiler": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+    "cpu": "generic",
+    "cxx_flags": "-I/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers",
+    "binary_sha256": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd"
+  },
+  "commands": [
+    {
+      "profile": "camera-5hz",
+      "argv": [
+        "/root/algorithm-load/20261026-185615-012933/algorithm_load_test",
+        "--image",
+        "/root/algorithm-load/20261026-185615-012933/armor.ppm",
+        "--guide-image",
+        "/root/algorithm-load/20261026-185615-012933/guide.ppm",
+        "--terrain",
+        "/root/algorithm-load/20261026-185615-012933/terrain.f32",
+        "--poses",
+        "/root/algorithm-load/20261026-185615-012933/poses.json",
+        "--output",
+        "/root/algorithm-load/20261026-185615-012933/camera-5hz.json",
+        "--seconds",
+        "60",
+        "--camera-hz",
+        "5",
+        "--tof-hz",
+        "15"
+      ]
+    },
+    {
+      "profile": "camera-15hz",
+      "argv": [
+        "/root/algorithm-load/20261026-185615-012933/algorithm_load_test",
+        "--image",
+        "/root/algorithm-load/20261026-185615-012933/armor.ppm",
+        "--guide-image",
+        "/root/algorithm-load/20261026-185615-012933/guide.ppm",
+        "--terrain",
+        "/root/algorithm-load/20261026-185615-012933/terrain.f32",
+        "--poses",
+        "/root/algorithm-load/20261026-185615-012933/poses.json",
+        "--output",
+        "/root/algorithm-load/20261026-185615-012933/camera-15hz.json",
+        "--seconds",
+        "60",
+        "--camera-hz",
+        "15",
+        "--tof-hz",
+        "15"
+      ]
+    },
+    {
+      "profile": "camera-30hz",
+      "argv": [
+        "/root/algorithm-load/20261026-185615-012933/algorithm_load_test",
+        "--image",
+        "/root/algorithm-load/20261026-185615-012933/armor.ppm",
+        "--guide-image",
+        "/root/algorithm-load/20261026-185615-012933/guide.ppm",
+        "--terrain",
+        "/root/algorithm-load/20261026-185615-012933/terrain.f32",
+        "--poses",
+        "/root/algorithm-load/20261026-185615-012933/poses.json",
+        "--output",
+        "/root/algorithm-load/20261026-185615-012933/camera-30hz.json",
+        "--seconds",
+        "60",
+        "--camera-hz",
+        "30",
+        "--tof-hz",
+        "15"
+      ]
+    },
+    {
+      "profile": "sustained-15hz",
+      "argv": [
+        "/root/algorithm-load/20261026-185615-012933/algorithm_load_test",
+        "--image",
+        "/root/algorithm-load/20261026-185615-012933/armor.ppm",
+        "--guide-image",
+        "/root/algorithm-load/20261026-185615-012933/guide.ppm",
+        "--terrain",
+        "/root/algorithm-load/20261026-185615-012933/terrain.f32",
+        "--poses",
+        "/root/algorithm-load/20261026-185615-012933/poses.json",
+        "--output",
+        "/root/algorithm-load/20261026-185615-012933/sustained-15hz.json",
+        "--seconds",
+        "180",
+        "--camera-hz",
+        "15",
+        "--tof-hz",
+        "15"
+      ]
+    }
+  ]
+}

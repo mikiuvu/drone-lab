@@ -1,0 +1,3 @@
+{
+  "compiler": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-gcc"
+}

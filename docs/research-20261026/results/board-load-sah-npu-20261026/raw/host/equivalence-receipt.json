@@ -1,0 +1,309 @@
+{
+  "schema": "map-only-equivalence-receipt/1",
+  "created_local": "2026-10-26T19:34:55+08:00",
+  "repo_root": "D:\\Robomaster code\\drone",
+  "repo_head": "ec058584f7c29b7df6200a6149641b539e15f2be",
+  "scope": {
+    "kind": "host map-only index equivalence with per-call/per-tick traces",
+    "estimator_parameters_changed": false,
+    "production_sources_modified": false,
+    "board_connected": false,
+    "purpose": "simulated-input computation and index-equivalence benchmark; not cold-start accuracy or physical sensor validation",
+    "truth_usage": "replay start pose initialized from trajectory truth plus fixed offsets; IMU and height synthesized from the same trajectory and fed to Estimator; flight control truth constraint unchanged"
+  },
+  "source": {
+    "production": {
+      "path": "simulation/research/board_localization_replay.cpp",
+      "sha256": "5449f8390b5c43e576f9224343ddee97259abe9460bc7cfee54b4873daca107c",
+      "bytes": 46304
+    },
+    "generated": {
+      "path": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/board_localization_replay_trace.cpp",
+      "sha256": "52a60489862ce0c89f85902b8b739d19796e7fa455c68d935c94e01d8c0c0cdb",
+      "bytes": 52679
+    },
+    "generator": {
+      "path": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/make_trace_variant.py",
+      "sha256": "e879188198d0cac3cd7d2a68b98342804c0940ec420b79770fa9c5987bfc9dc2",
+      "bytes": 9967
+    },
+    "patch": {
+      "added_lines": 115,
+      "replaced_lines": 2,
+      "replaced": [
+        "usage string",
+        "bind fuseTof result to local FusionReport"
+      ],
+      "call_order_changed": false,
+      "inputs_changed": false
+    }
+  },
+  "core": {
+    "simulation/companion/src/estimator.cpp": "6645c7de97e752a4d5a1a5e613cfb23b4f5215afa5b3de0763b06131137f2e0e",
+    "simulation/companion/src/terrain.cpp": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "simulation/companion/src/vision.cpp": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee",
+    "simulation/companion/include/companion/types.hpp": "9c500d91988670e5a8754b7d4d7180972581d7db274d06cae9597beb5c9cefeb"
+  },
+  "binary": {
+    "path": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build/board_localization_replay_trace",
+    "sha256": "e7ebad173161ecb29589b86054cbdf94e6614cdda0b97508b38bad8a2f6fab90",
+    "bytes": 544432
+  },
+  "inputs": {
+    "map_median": {
+      "path": "build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+      "sha256": "fe0c3b9dc13444feefa8c2a75ad630d33314f4fe715b1835cd1c999bef03dceb",
+      "bytes": 40461668
+    },
+    "map_sah": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6",
+      "bytes": 40881892
+    },
+    "measurements": {
+      "path": "build/localization-realtime-host/recompute/frames.jsonl",
+      "sha256": "ee7ca242a004e7aff7e6f44b8d071e29db85511e6680fd8e72a5a4a1e94729f5",
+      "bytes": 325222
+    },
+    "trajectory": {
+      "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+      "sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+      "bytes": 2722432
+    }
+  },
+  "build": {
+    "cache_dir": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build",
+    "configure_argv": [
+      "wsl",
+      "--exec",
+      "cmake",
+      "-S",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe",
+      "-B",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DREPO_ROOT=/mnt/d/Robomaster code/drone",
+      "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG"
+    ],
+    "configure_exit": 0,
+    "build_argv": [
+      "wsl",
+      "--exec",
+      "cmake",
+      "--build",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build",
+      "-j",
+      "2"
+    ],
+    "build_exit": 0,
+    "compiler": "GNU 11.4.0 (WSL)"
+  },
+  "runs": [
+    {
+      "name": "median",
+      "attempt1_exit": 1,
+      "attempt1_error": "cannot open trace samples: runs directory absent",
+      "argv": [
+        "wsl",
+        "--exec",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build/board_localization_replay_trace",
+        "--map",
+        "/mnt/d/Robomaster code/drone/build/board-localization-20261024/terrain_rmuc2027.rmtmap",
+        "--trajectory",
+        "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+        "--measurements",
+        "/mnt/d/Robomaster code/drone/build/localization-realtime-host/recompute/frames.jsonl",
+        "--start",
+        "7",
+        "--seconds",
+        "10",
+        "--eval-start",
+        "3",
+        "--tof-hz",
+        "15",
+        "--seed",
+        "2027",
+        "--vehicles",
+        "1",
+        "--paced",
+        "0",
+        "--output",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/median.json",
+        "--trace-samples",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/median.trace.jsonl"
+      ],
+      "exit": 0,
+      "summary": {
+        "path": "runs/median.json",
+        "sha256": "be65e4e6596c9cc5d9620835cc96eb890cdb6f15c72b4bf2443c54c8fb2defc8",
+        "bytes": 3457
+      },
+      "trace": {
+        "path": "runs/median.trace.jsonl",
+        "sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+        "bytes": 2172201
+      },
+      "timing": {
+        "path": "runs/median.trace.jsonl.timing.csv",
+        "sha256": "9f7de971222fe523e0461bffe2601943a54bba1ce722d93dfa73c62a66af248e",
+        "bytes": 12275
+      }
+    },
+    {
+      "name": "sah",
+      "argv": [
+        "wsl",
+        "--exec",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/build/board_localization_replay_trace",
+        "--map",
+        "/mnt/d/Robomaster code/drone/simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+        "--trajectory",
+        "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+        "--measurements",
+        "/mnt/d/Robomaster code/drone/build/localization-realtime-host/recompute/frames.jsonl",
+        "--start",
+        "7",
+        "--seconds",
+        "10",
+        "--eval-start",
+        "3",
+        "--tof-hz",
+        "15",
+        "--seed",
+        "2027",
+        "--vehicles",
+        "1",
+        "--paced",
+        "0",
+        "--output",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/sah.json",
+        "--trace-samples",
+        "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/sah.trace.jsonl"
+      ],
+      "exit": 0,
+      "summary": {
+        "path": "runs/sah.json",
+        "sha256": "2bdbcfe79a5f950af9b77b81965bae27fff905d1de50769f4cd6f58f28d33674",
+        "bytes": 3487
+      },
+      "trace": {
+        "path": "runs/sah.trace.jsonl",
+        "sha256": "7d17b90140ec982a1d5d47055118c196150045f080aaea3443bc4927206c2c12",
+        "bytes": 2172201
+      },
+      "timing": {
+        "path": "runs/sah.trace.jsonl.timing.csv",
+        "sha256": "1bbe24102af4a972b19b6d22811fc944a41eaec4ccedb76c1dfa7b0e8378eb43",
+        "bytes": 11935
+      }
+    }
+  ],
+  "compare": {
+    "tool": {
+      "path": "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/compare_trace.py",
+      "sha256": "d34eafe4e59a18764fc22d7a8922d252760cba04387bbe67331a121d4b994cee",
+      "bytes": 1976
+    },
+    "argv": [
+      "python",
+      "work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/compare_trace.py",
+      "runs/median.trace.jsonl",
+      "runs/sah.trace.jsonl"
+    ],
+    "exit": 0,
+    "stdout": [
+      "lines 1454 1454",
+      "identical"
+    ]
+  },
+  "cmp": {
+    "argv": [
+      "wsl",
+      "--exec",
+      "cmp",
+      "-s",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/median.trace.jsonl",
+      "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/tof-performance-review/map-only-probe/runs/sah.trace.jsonl"
+    ],
+    "exit": 0
+  },
+  "trace_coverage": {
+    "rows": 1454,
+    "tof_call_rows": 453,
+    "tick_rows": 1001,
+    "per_call_fields": [
+      "FusionReport full field set",
+      "post-call pose x/y/z/roll/pitch/yaw",
+      "velocity",
+      "49-element covariance",
+      "validity flags",
+      "localization_mode",
+      "source"
+    ],
+    "per_tick_fields": [
+      "post-predict pose and covariance",
+      "velocity",
+      "IMU yaw and acceleration",
+      "height input",
+      "validity flags"
+    ]
+  },
+  "equivalence": {
+    "trace_byte_identical": true,
+    "summary_fields_equal": [
+      "xy_rmse_m",
+      "max_xy_error_m",
+      "xy_valid_fraction",
+      "samples",
+      "tof.frames",
+      "tof.fused_accepted",
+      "tof.cells",
+      "tof.cells_valid",
+      "tof.order_violations",
+      "tof.consumer_order"
+    ],
+    "summary_fields_differing": [
+      "map.path",
+      "map.load_s",
+      "loop",
+      "timing"
+    ],
+    "first_difference": "none"
+  },
+  "calibration_vs_board": {
+    "board_receipt": "work/uwb-free-validation-20261026/board/phase5-ssh-auth-20261026/runs/coexistence/solo-loc.json",
+    "board_receipt_sha256": "bdb92c2c32d36496151ea28cad30de9605b14b18b6c81539438c1a7371ca3e04",
+    "board_binary_sha256": "db3146a0caca4e01e16426bba04f449e58696ea08c40415fe64488c31c13d0f0",
+    "equal_counts": {
+      "frames": 453,
+      "fused_accepted": 269,
+      "cells": 28992,
+      "cells_valid": 7907,
+      "order_violations": 0
+    },
+    "equal_flags": {
+      "xy_valid_fraction": 1.0
+    },
+    "numeric_deltas": {
+      "xy_rmse_m": {
+        "board": 0.0246305711206283,
+        "host": 0.02463057112062826,
+        "delta": -3.816E-17,
+        "approx_ulp": 11
+      },
+      "max_xy_error_m": {
+        "board": 0.0671267294224596,
+        "host": 0.06712672942246067,
+        "delta": 1.069E-15,
+        "approx_ulp": 77
+      }
+    },
+    "note": "decision and count fields identical; last-bit differences are host x86-64 vs RV64 floating point and were not adjusted"
+  },
+  "limits": [
+    "wall-clock timings excluded from equality; host run overlapped another WSL link, so timings are not performance evidence",
+    "board binary has no per-sample export; per-sample evidence is host-only, board cross-check is summary-level",
+    "equivalence proven between two runs of one host build; host-vs-RV64 last-bit differences remain",
+    "no function-level profiling; no measurement, filter or safety threshold was changed"
+  ]
+}
