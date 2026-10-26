@@ -66,7 +66,9 @@ class FlightFeedbackIOTest(unittest.TestCase):
         ], stdout=subprocess.DEVNULL, stderr=self.errors,
             env={**os.environ, "DRONE_RECORD_IMU_INPUT":
                  "1" if self._testMethodName in ("test_attitude_and_acceleration_share_imu_epoch",
-                     "test_gazebo_imu_clock_preserves_source_epoch") else "0"})
+                     "test_gazebo_imu_clock_preserves_source_epoch") else "0",
+                 "DRONE_RECORD_FLOW_INPUT":
+                 "1" if self._testMethodName == "test_flow_input_recording_opt_in" else "0"})
         self.addCleanup(self.stop_runner)
         self.receive_status()
 
@@ -99,17 +101,24 @@ class FlightFeedbackIOTest(unittest.TestCase):
         self.send_landed()
         return self.receive_status(lambda row: row["landed"] and not row["armed"])
 
-    def send_sensors(self, stamp, observation_stamp=None):
+    def send_imu_attitude(self, stamp):
         attitude = struct.pack("<Iffffff", stamp // 1000, 0, 0, 0, 0, 0, 0)
         self.mav.sendto(mavlink_packet(30, attitude, 39), ("127.0.0.1", self.runner_port))
         imu = struct.pack("<Q13fH", stamp, 0, 0, -9.80665, 0, 0, 0, 0, 0, 0, 1013.25, 0, 0, 20, 0xFFFF)
         self.mav.sendto(mavlink_packet(105, imu, 93), ("127.0.0.1", self.runner_port))
-        for sample in [
-            {"schema": 1, "kind": "height_assist", "source": "SIM_HEIGHT_ASSIST",
-             "vehicle": 240, "sim_time_us": observation_stamp or stamp, "z_world_m": 0.516},
-            {"schema": 1, "kind": "optical_flow", "vehicle": 240, "sim_time_us": observation_stamp or stamp,
-             "vx_body_mps": 0, "vy_body_mps": 0, "quality": 1, "variance_m2s2": 0.001}]:
-            self.mav.sendto(json.dumps(sample).encode("utf-8"), ("127.0.0.1", 16240))
+
+    def send_flow(self, stamp, vx=0.0, vy=0.0, quality=1.0, variance=0.001):
+        self.mav.sendto(json.dumps({
+            "schema": 1, "kind": "optical_flow", "vehicle": 240, "sim_time_us": stamp,
+            "vx_body_mps": vx, "vy_body_mps": vy, "quality": quality,
+            "variance_m2s2": variance}).encode("utf-8"), ("127.0.0.1", 16240))
+
+    def send_sensors(self, stamp, observation_stamp=None):
+        self.send_imu_attitude(stamp)
+        self.mav.sendto(json.dumps({"schema": 1, "kind": "height_assist", "source": "SIM_HEIGHT_ASSIST",
+            "vehicle": 240, "sim_time_us": observation_stamp or stamp, "z_world_m": 0.516}).encode("utf-8"),
+            ("127.0.0.1", 16240))
+        self.send_flow(observation_stamp or stamp)
 
     def test_landing_alignment_near_platform_does_not_latch_airborne_stranding(self):
         started = time.monotonic()
@@ -325,6 +334,14 @@ class FlightFeedbackIOTest(unittest.TestCase):
         attitudes = [row for row in recorded_rows(self.root / "companion_240.jsonl")
                      if row.get("kind") == "attitude_input" and row["time_boot_ms"] == source // 1000]
         self.assertEqual(attitudes[-1]["rpy_frd_rad"], [0, 0, 0])
+        yaw_inputs = [row for row in recorded_rows(self.root / "companion_240.jsonl")
+                      if row.get("kind") == "gyro_yaw_input"]
+        self.assertTrue(yaw_inputs)
+        for row in yaw_inputs:
+            self.assertIn("acceleration_valid", row)
+            self.assertEqual(len(row["acceleration_enu_mps2"]), 3)
+            self.assertGreaterEqual(row["impulse_time_us"], 0)
+            self.assertGreaterEqual(row["impulse_uncertainty_mps"], 0.0)
         # 后半段角速度归零：梯形积分把 1→0 的过渡段算成 -0.005，世界航向停在 -0.045，
         # 之后的 PX4 绝对航向重置或渐变都不再带动它。
         send_sample(source + 50_000, source + 50_000, 0, yaw_rate=0)
@@ -693,6 +710,141 @@ class FlightFeedbackIOTest(unittest.TestCase):
         rows = recorded_rows(path)
         arms = [row for row in rows if row.get("kind") == "command_request" and row.get("command") == "ARM"]
         self.assertEqual(len(arms), baseline)
+
+    def test_flow_input_recording_default_off(self):
+        self.grounded()
+        started = time.monotonic()
+        stamp = 1_000_000
+        while time.monotonic() - started < 0.5:
+            self.send_sensors(stamp)
+            stamp += 20000
+            time.sleep(0.01)
+        rows = recorded_rows(self.root / "companion_240.jsonl")
+        fusion_rows = [row for row in rows if row.get("kind") == "fusion"
+                       and row.get("sensor_kind") == "optical_flow"]
+        self.assertTrue(fusion_rows)
+        # 光流融合事件始终携带新息幅度；未计算 NIS 时写 null。
+        for row in fusion_rows:
+            self.assertIn("norm_mps", row)
+            self.assertIn("nis", row)
+        self.assertFalse(any(row.get("kind") == "flow_input" for row in rows))
+
+    def test_flow_input_recording_opt_in(self):
+        self.grounded()
+        started = time.monotonic()
+        stamp = 1_000_000
+        zero_stamps = []
+        while time.monotonic() - started < 0.4:
+            zero_stamps.append(stamp)
+            self.send_sensors(stamp)
+            stamp += 20000
+            time.sleep(0.01)
+        time.sleep(0.05)
+        large_stamp = stamp
+        self.send_imu_attitude(large_stamp)
+        time.sleep(0.05)
+        self.send_flow(large_stamp, vx=4.0)
+        time.sleep(0.1)
+        rows = recorded_rows(self.root / "companion_240.jsonl")
+        flow_rows = [row for row in rows if row.get("kind") == "flow_input"]
+        self.assertTrue(flow_rows)
+        for row in flow_rows:
+            self.assertEqual(row["sensor_kind"], "optical_flow")
+            self.assertGreater(row["receive_wall_us"], 0)
+            self.assertEqual(row["raw"]["kind"], "optical_flow")
+            self.assertEqual(row["raw"]["schema"], 1)
+            self.assertEqual(row["raw"]["vehicle"], 240)
+            self.assertEqual(row["raw"]["sim_time_us"], row["sim_time_us"])
+            self.assertEqual(row["raw"]["vx_body_mps"], row["vx_body_mps"])
+            self.assertEqual(row["raw"]["quality"], row["quality"])
+            for side in ("before", "after"):
+                self.assertEqual(len(row[side]["covariance"]), 49)
+                self.assertEqual(len(row[side]["pose_m_rad"]), 6)
+                self.assertEqual(len(row[side]["velocity_enu_mps"]), 3)
+                for key in ("xy_valid", "flow_valid", "xy_structural_valid", "z_valid"):
+                    self.assertIn(key, row[side])
+            for key in ("accepted", "gated", "stale", "reason", "innovation_norm_mps", "innovation_nis"):
+                self.assertIn(key, row)
+        zero_rows = [row for row in flow_rows if row["sim_time_us"] in set(zero_stamps)]
+        self.assertTrue(zero_rows)
+        for row in zero_rows:
+            self.assertEqual(row["vx_body_mps"], 0)
+            self.assertEqual(row["variance_m2s2"], 0.001)
+            self.assertLess(row["innovation_norm_mps"], 0.5)
+        # 注入的单帧 4 m/s 光流相对零速预测应被门控拒绝，日志须保留真实新息幅度。
+        large_rows = [row for row in flow_rows if row["sim_time_us"] == large_stamp]
+        self.assertEqual(len(large_rows), 1)
+        large = large_rows[0]
+        self.assertTrue(large["gated"])
+        self.assertFalse(large["accepted"])
+        self.assertEqual(large["reason"], "flow_innovation_gated")
+        self.assertGreater(large["innovation_norm_mps"], 3.0)
+        self.assertLess(large["innovation_norm_mps"], 4.5)
+        # 诊断行与既有融合事件必须描述同一帧。
+        fusion_by_stamp = {row["sim_time_us"]: row for row in rows
+                           if row.get("kind") == "fusion" and row.get("sensor_kind") == "optical_flow"}
+        for row in flow_rows:
+            paired = fusion_by_stamp.get(row["sim_time_us"])
+            self.assertIsNotNone(paired)
+            self.assertEqual(paired["reason"], row["reason"])
+            self.assertEqual(paired["gated"], row["gated"])
+            self.assertEqual(paired["norm_mps"], row["innovation_norm_mps"])
+            self.assertEqual(paired["nis"], row["innovation_nis"])
+
+    def test_imu_impulse_annotation_uses_stable_event_stamp(self):
+        self.stop_runner()
+        path = self.root / "map.json"
+        config = json.loads(path.read_text(encoding="utf-8"))
+        config["team_mission"] = {"visual_contact": True}
+        path.write_text(json.dumps(config), encoding="utf-8")
+        self.process = subprocess.Popen([
+            str(BINARY), "--offboard", "--arm", "--vehicle", "240", "--map", str(path),
+            "--config", str(self.root / "config.json"), "--runtime", str(self.root),
+            "--mavlink-local-port", str(self.runner_port),
+            "--mavlink-remote-port", str(self.mav.getsockname()[1])],
+            stdout=subprocess.DEVNULL, stderr=self.errors,
+            env={**os.environ, "DRONE_RECORD_IMU_INPUT": "1", "DRONE_RECORD_FLOW_INPUT": "0"})
+        started = time.monotonic()
+
+        def pump():
+            self.send_heartbeat()
+            self.send_landed()
+            self.send_sensors(1_000_000 + int((time.monotonic() - started) * 1e6))
+            time.sleep(0.01)
+
+        # 陀螺航向源在前 8 s 内不输出 gyro_yaw_input，先暖机。
+        while time.monotonic() - started < 9.2:
+            pump()
+        impact_stamp = 1_000_000 + int((time.monotonic() - started) * 1e6)
+        command = {"kind": "team_command", "vehicle": 240, "sequence": 1,
+                   "sim_time_us": impact_stamp, "phase": "CONTACT", "mission_phase": "CONTACT",
+                   "active_vehicle": 240, "target_x_m": 1.0, "target_y_m": 0.0, "target_z_m": 0.6,
+                   "target_yaw_rad": 0.0, "contact_speed_mps": 0.18}
+        self.mav.sendto(json.dumps(command).encode("utf-8"), ("127.0.0.1", 18240))
+        pressure = {"kind": "armor_pressure", "source": "SIM_ARMOR_PRESSURE_SENSOR", "vehicle": 240,
+                    "sim_time_us": impact_stamp, "pressed": True, "qualified": True,
+                    "force_n": 300.0, "sequence": 1}
+        self.mav.sendto(json.dumps(pressure).encode("utf-8"), ("127.0.0.1", 19240))
+        time.sleep(0.1)
+        while time.monotonic() - started < 10.3:
+            pump()
+        rows = recorded_rows(self.root / "companion_240.jsonl")
+        impacts = [row for row in rows if row.get("kind") == "impact"]
+        self.assertTrue(impacts)
+        self.assertEqual(impacts[0]["sim_time_us"], impact_stamp)
+        yaw_rows = [row for row in rows if row.get("kind") == "gyro_yaw_input"]
+        # 附加窗口按本 IMU 样本时间判定，行内的 mapped_us 即 sample.sim_time_us。
+        inside = [row for row in yaw_rows
+                  if impact_stamp <= row["mapped_us"] <= impact_stamp + 400_000]
+        later = [row for row in yaw_rows if row["mapped_us"] > impact_stamp + 600_000]
+        self.assertTrue(inside)
+        for row in inside:
+            self.assertEqual(row["impulse_time_us"], impact_stamp)
+            self.assertEqual(row["impulse_uncertainty_mps"], 0.18)
+        self.assertTrue(later)
+        for row in later:
+            self.assertEqual(row["impulse_time_us"], 0)
+            self.assertEqual(row["impulse_uncertainty_mps"], 0.0)
 
 
 if __name__ == "__main__":

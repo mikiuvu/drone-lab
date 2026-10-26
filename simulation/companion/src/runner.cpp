@@ -474,6 +474,14 @@ int main(int argc,char**argv){try{
   json team_command=json::object();Clock::time_point team_rx{};uint64_t team_sequence=0,impact_seq=0,last_impact_us=0,last_collision_us=0,contact_enter_us=0;
   companion::PendingInertialContact pending_collision;
   const auto sensor_disturbance=[&](){return std::max({last_impact_us,last_collision_us,pending_collision.since_us});};
+  // 本机测量扰动检测事件的冲量尺度：取当前接触机动的本机速度配置，作为未知速度变化尺度
+  // （配置值，非统计上界；不是定位精度，也不改变控制速度本身）。俯冲用 dive_impact_speed；
+  // 视觉接触用视觉前向速度上限；legacy 接触用该路径实际使用的指令 contact_speed_mps。
+  const auto impulse_dv_scale=[&](){
+    if(dive_enabled)return dive_impact_speed;
+    if(visual_contact)return visual_config.max_forward_speed_mps;
+    return team_command.value("contact_speed_mps",visual_config.max_forward_speed_mps);
+  };
   bool team_disarm=false,team_complete=false,team_restart_blocked=false,landing_recorded=false;
   // 趴窝判定：任务要求在空中飞行的阶段里持续落地超过 stranded_s 即认定无法复飞。
   // 一旦置位就不再清除——落在基地结构上的机体不会自己飞起来，而反复置位/清除只会
@@ -507,6 +515,8 @@ int main(int argc,char**argv){try{
   const bool record_imu_input=imu_record_env&&std::strcmp(imu_record_env,"1")==0;
   const char* landing_record_env=std::getenv("DRONE_RECORD_LANDING_INPUT");
   const bool record_landing_input=landing_record_env&&std::strcmp(landing_record_env,"1")==0;
+  const char* flow_record_env=std::getenv("DRONE_RECORD_FLOW_INPUT");
+  const bool record_flow_input=flow_record_env&&std::strcmp(flow_record_env,"1")==0;
   const auto landing_recording=[&](){
     if(!record_landing_input||!team_enabled)return false;
     const auto phase=team_command.value("mission_phase",std::string{});
@@ -519,7 +529,9 @@ int main(int argc,char**argv){try{
     return json{{"sim_time_us",e.sim_time_us},
         {"pose_m_rad",{e.pose.x_m,e.pose.y_m,e.pose.z_m,e.pose.roll_rad,e.pose.pitch_rad,e.pose.yaw_rad}},
         {"velocity_enu_mps",{e.velocity_enu_mps.x(),e.velocity_enu_mps.y(),e.velocity_enu_mps.z()}},
-        {"covariance",covariance},{"localization_mode",e.localization_mode}};
+        {"covariance",covariance},{"localization_mode",e.localization_mode},
+        {"xy_valid",e.xy_valid},{"flow_valid",e.flow_valid},
+        {"xy_structural_valid",e.xy_structural_valid},{"z_valid",e.z_valid}};
   };
   emit({{"kind","startup"},{"simulation_only",true},{"height_assist_allowed",true},{"map",o.map.string()},{"gnss_position_ignored",true},{"mavlink_local_port",o.local},{"mavlink_remote_port",o.remote}});
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
@@ -544,6 +556,11 @@ int main(int argc,char**argv){try{
       entry["fit_dx_m"]=r.fit_dx_m;entry["fit_dy_m"]=r.fit_dy_m;
       entry["support_initial"]=r.support_initial;entry["support_retained"]=r.support_retained;
       entry["bounded_recovery_requested"]=r.bounded_recovery_requested;entry["recovery_gate"]=r.recovery_gate;
+    }
+    // 光流新息幅度与新息归一化平方：门控帧也保留门控前的真实残差，便于回放判断拒绝幅度。
+    if(std::string(kind)=="optical_flow"){
+      entry["norm_mps"]=r.innovation_norm;
+      if(r.innovation_nis)entry["nis"]=*r.innovation_nis;else entry["nis"]=nullptr;
     }
     emit(entry);
   };
@@ -594,7 +611,25 @@ int main(int argc,char**argv){try{
       auto j=json::parse(s);uint64_t stamp=j.value("sim_time_us",uint64_t(0));
       if(j.value("vehicle",-1)!=o.vehicle||!stamp)continue;
       sim_us=std::max(sim_us,stamp);profile_sim_us=sim_us;obs_rx=Clock::now();
-      if(auto flow=companion::parseOpticalFlowDatagram(s,o.vehicle))fusion(estimator.fuseOpticalFlow(*flow),"optical_flow",stamp);
+      if(auto flow=companion::parseOpticalFlowDatagram(s,o.vehicle)){
+        // 诊断开关：记录原始光流与融合前后的估计，用于离线核对门控拒绝的是否为真实动态。
+        if(record_flow_input){
+          json entry={{"kind","flow_input"},{"sensor_kind","optical_flow"},
+              {"raw",j},
+              {"sim_time_us",flow->sim_time_us},{"receive_wall_us",wallUs(Clock::now())},
+              {"vx_body_mps",flow->vx_body_mps},{"vy_body_mps",flow->vy_body_mps},
+              {"quality",flow->quality},{"variance_m2s2",flow->variance_m2s2},
+              {"before",recorded_estimate(estimator.estimate())}};
+          const auto report=estimator.fuseOpticalFlow(*flow);
+          entry["after"]=recorded_estimate(estimator.estimate());
+          entry["accepted"]=report.accepted;entry["gated"]=report.gated;entry["stale"]=report.stale;
+          entry["degenerate"]=report.degenerate;entry["inliers"]=report.inliers;entry["reason"]=report.reason;
+          entry["innovation_norm_mps"]=report.innovation_norm;
+          if(report.innovation_nis)entry["innovation_nis"]=*report.innovation_nis;else entry["innovation_nis"]=nullptr;
+          emit(std::move(entry));
+          fusion(report,"optical_flow",stamp);
+        }else fusion(estimator.fuseOpticalFlow(*flow),"optical_flow",stamp);
+      }
       else if(auto t=companion::parseTofDatagram(s,o.vehicle)){
         const auto disturbance=sensor_disturbance();
         if(!team_enabled||!disturbance||stamp>disturbance+400000)tof_queue.submit(*t);
@@ -746,6 +781,14 @@ int main(int argc,char**argv){try{
         sample.pressure_valid=i.fields_updated&(1<<9); sample.absolute_pressure_hpa=i.abs_pressure;
         const auto disturbance=sensor_disturbance();
         if(!flight.armed||(team_enabled&&disturbance&&sim_us<disturbance+400000))sample.acceleration_valid=false;
+        // 本机测量扰动检测事件（压力确认命中、IMU 碰撞候选或已确认碰撞，均为本机检测）：在既有
+        // 400 ms 屏蔽窗内把稳定的事件时间戳附到该 IMU 样本，供估计器按事件时间去重；同一样本之后
+        // 重复注解同一时间戳不产生新事件。窗口按本 IMU 样本时间判定（sample.sim_time_us 可能落后
+        // 循环 sim_us），事件时间晚于本样本时不提前消费；加速度屏蔽仍按循环时间。
+        if(team_enabled&&disturbance&&sample.sim_time_us>=disturbance&&sample.sim_time_us<disturbance+400000){
+          sample.impulse_time_us=disturbance;
+          sample.impulse_uncertainty_mps=impulse_dv_scale();
+        }
         const bool record_yaw_input=record_imu_input||landing_recording();
         const double map_yaw_before=record_yaw_input?estimator.estimate().pose.yaw_rad:0.0;
         estimator.predict(sample); estimator.fuseBaroPressure(sample);
@@ -756,7 +799,11 @@ int main(int argc,char**argv){try{
             {"rate_valid",body_rate.has_value()},{"attitude_valid",sample.attitude_valid},
             {"roll_flu_rad",roll_flu},{"pitch_flu_rad",pitch_flu},
             {"gyro_flu_radps",{body_rate?(*body_rate).x():0.0,body_rate?(*body_rate).y():0.0,body_rate?(*body_rate).z():0.0}},
-            {"map_yaw_before_rad",map_yaw_before},{"map_yaw_after_rad",estimator.estimate().pose.yaw_rad}});
+            {"map_yaw_before_rad",map_yaw_before},{"map_yaw_after_rad",estimator.estimate().pose.yaw_rad},
+            {"acceleration_valid",sample.acceleration_valid},
+            {"acceleration_enu_mps2",{sample.acceleration_enu_mps2.x(),sample.acceleration_enu_mps2.y(),sample.acceleration_enu_mps2.z()}},
+            {"impulse_time_us",sample.impulse_time_us},
+            {"impulse_uncertainty_mps",sample.impulse_uncertainty_mps}});
         if(!flight.armed&&flight.landed&&std::abs(estimator.estimate().pose.z_m-team_settings.value("home_ground_z_m",config.initial_pose.z_m-.0375)-team_settings.value("body_clearance_m",.0125))<.08)estimator.resetInertialVelocityWhileLanded(sample.sim_time_us);
         imu_rx=Clock::now();
       }      else if(msg.msgid==MAVLINK_MSG_ID_COMMAND_ACK){mavlink_command_ack_t a;mavlink_msg_command_ack_decode(&msg,&a);emit({{"kind","command_ack"},{"command",a.command},{"result",a.result},{"sim_time_us",sim_us}});}
