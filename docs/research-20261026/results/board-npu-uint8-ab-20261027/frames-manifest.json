@@ -1,0 +1,70 @@
+{
+  "ppm_layout": "P6, 8 bit per channel, header line '# frame_seq=<video frame index>'",
+  "width": 640,
+  "height": 480,
+  "frames": [
+    {
+      "video_frame_index": 6,
+      "source": "build/npu-handoff/tpumlir/validation/frame_000006_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+      "ppm": "frame_000006.ppm",
+      "ppm_bytes": 921629,
+      "ppm_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "video_frame_index": 300,
+      "source": "build/npu-handoff/tpumlir/validation/frame_000300_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+      "ppm": "frame_000300.ppm",
+      "ppm_bytes": 921631,
+      "ppm_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "video_frame_index": 700,
+      "source": "build/npu-handoff/tpumlir/validation/frame_000700_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+      "ppm": "frame_000700.ppm",
+      "ppm_bytes": 921631,
+      "ppm_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "video_frame_index": 842,
+      "source": "build/npu-handoff/tpumlir/armor_frame_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "ppm": "frame_000842.ppm",
+      "ppm_bytes": 921631,
+      "ppm_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "video_frame_index": 1100,
+      "source": "build/npu-handoff/tpumlir/validation/frame_001100_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+      "ppm": "frame_001100.ppm",
+      "ppm_bytes": 921632,
+      "ppm_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "video_frame_index": 1400,
+      "source": "build/npu-handoff/tpumlir/validation/frame_001400_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+      "ppm": "frame_001400.ppm",
+      "ppm_bytes": 921632,
+      "ppm_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "video_frame_index": 1600,
+      "source": "build/npu-handoff/tpumlir/validation/frame_001600_rgb.bin",
+      "source_bytes": 921600,
+      "source_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+      "ppm": "frame_001600.ppm",
+      "ppm_bytes": 921632,
+      "ppm_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ]
+}

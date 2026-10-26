@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Robomaster code\drone\work\uwb-free-validation-20261026\board\full-chain-next\uint8-input-ab-next\run_ab.py", line 820, in <module>
+    "deadline": {case: {"compute_budget": metrics[case]["npu"]["compute_budget"],
+                                          ~~~~~~~^^^^^^
+KeyError: 'A'

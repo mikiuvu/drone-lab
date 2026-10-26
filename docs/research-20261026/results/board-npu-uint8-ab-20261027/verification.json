@@ -1,0 +1,96 @@
+{
+  "tag": "20261026T210334Z",
+  "board_dir": "/root/codex-bench/uint8-input-ab-20261026T210334Z",
+  "host_utc": "2026-10-27T05:04:41+08:00 .. 2026-10-27T05:05:47+08:00",
+  "board_boot_id": "ba9d0ef2-8154-4b4e-bfaa-fa662bb9c73b",
+  "exits": {
+    "run_ab.py (bundled python, no paramiko)": 1,
+    "run_ab.py (scoop python 3.13, postprocessing KeyError after receipt.json)": 1,
+    "summarize_ab.py": 0,
+    "A board process": 0,
+    "B board process": 0
+  },
+  "config_diff": "npu-vision-A.json vs npu-vision-B.json: 1 line (model_path)",
+  "uploads_verified": "18/18 sha256+bytes match receipt uploads (staged copies)",
+  "json_parse": "all non-empty *.json parsed",
+  "script_hashes": {
+    "run_ab.py": {
+      "sha256": "8662fa41ff880f0bedc7ea4e565a3f96508db7d59291027442b26edaebad726d",
+      "bytes": 35725
+    },
+    "summarize_ab.py": {
+      "sha256": "6278c834c6163200f866e3834b4ed28f0de3f036df9b67b4958ede59d12c8e76",
+      "bytes": 5274
+    }
+  },
+  "evidence_hashes": {
+    "B.monitor.tsv": {
+      "sha256": "755ec33a3aa3b674f2f35ce2664b563d5c332ac3a76185eae9882905cf68f1f8",
+      "bytes": 3140
+    },
+    "run.stderr.log": {
+      "sha256": "895b5e0b2c0e33849b2437fc2c0527dd2541e9be1165211634294d1e45d486c6",
+      "bytes": 249
+    },
+    "B.command.txt": {
+      "sha256": "3044b3dbd9e5a69bf1374bc5112abeb695ee613238540ce37c048592f88923ba",
+      "bytes": 318
+    },
+    "A.command.txt": {
+      "sha256": "a86c1e8fe3349e0e876ce1df01d5787d13a8eb620cbbf7ab07375a84e61921b8",
+      "bytes": 318
+    },
+    "compare.json": {
+      "sha256": "c272acb39f2fd99e4f98271e0a71fcb57d59530c22ed62b43922dd51ddd07574",
+      "bytes": 21392
+    },
+    "B.metrics.json": {
+      "sha256": "27dba1af0cbf353bbab560518a107ca626f2ca3cda932752953921c7d8b39418",
+      "bytes": 8447
+    },
+    "A.json": {
+      "sha256": "8f392bff9b0dc62c5e8745c9832f2a7a8ccb5f8c291f173858ad8e73bb8557b2",
+      "bytes": 25104
+    },
+    "B.exit.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "A.monitor.tsv": {
+      "sha256": "73f41a2866025a9b1ff0a2618f02d67ff58e39fed0412f1964fc4415ad9ce349",
+      "bytes": 3135
+    },
+    "receipt.json": {
+      "sha256": "2f738b482a84a439d89703f948b180945e8e60b5a37e355bbe950fb38d7aefaf",
+      "bytes": 24241
+    },
+    "A.metrics.json": {
+      "sha256": "fc8592f7ab9063998681b31267ff40ee4be7313f47d010c90ccc7730836dec2c",
+      "bytes": 8469
+    },
+    "A.maps.txt": {
+      "sha256": "ab0887bc509135f21dcb06587b7fae3c3df6a806541949fb5b1567a433ae6431",
+      "bytes": 489
+    },
+    "run2.stderr.log": {
+      "sha256": "0e57188824cbb84e3303c9c791aaf48977df3b5103a1b55a0637be8f8ad46470",
+      "bytes": 335
+    },
+    "baseline.tsv": {
+      "sha256": "bc7c4a538c28b6cc1a919b606052f1c7f417b1c2c58396db44ee7474045a4175",
+      "bytes": 845
+    },
+    "B.maps.txt": {
+      "sha256": "4ee44c81f8b2bb9a6c0e2384799c3d75af02a3247ba581bbb0f5bad81c688c9e",
+      "bytes": 489
+    },
+    "A.exit.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "B.json": {
+      "sha256": "824f6d0e351a02dbb5bd3a30609f2f2d81766f56b722e0d701a3d4e4899fb672",
+      "bytes": 25092
+    }
+  }
+}

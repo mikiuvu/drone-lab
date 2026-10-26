@@ -1,0 +1,352 @@
+{
+  "case": "B",
+  "label": "uint8-input",
+  "elapsed_s": 20.00009936,
+  "stopped_early": false,
+  "completed_ticks": 2000,
+  "skipped_ticks": 0,
+  "deadline_misses": 9,
+  "process_cpu_percent": 27.06451054351162,
+  "process_cpu_seconds": 5.412929,
+  "peak_rss_kib": 21368,
+  "model_path": "/root/codex-bench/uint8-input-ab-20261026T210334Z/model-B.cvimodel",
+  "frame_input": {
+    "count": 7,
+    "directory": "./frames",
+    "geometry_probe_s": 0.008163,
+    "mode": "runtime_ppm_decode"
+  },
+  "npu": {
+    "polled": 138,
+    "worker_submitted": 480,
+    "worker_completed": 138,
+    "pending_replaced": 340,
+    "result_replaced": 0,
+    "stale": 0,
+    "future": 0,
+    "failed": 0,
+    "submit_attempted": 480,
+    "submit_accepted": 480,
+    "submit_rejected": 0,
+    "detected": 138,
+    "decoded_candidates": 400,
+    "pnp_selector_calls": 138,
+    "pnp_valid": 138,
+    "pnp_valid_by_class_id": [
+      [
+        3,
+        122
+      ],
+      [
+        4,
+        16
+      ]
+    ],
+    "world_projection_calls": 138,
+    "world_valid": 138,
+    "detected_without_valid_pnp": 0,
+    "pnp_valid_without_world": 0,
+    "errors": 0,
+    "error_reasons": {},
+    "compiled": true,
+    "stage_ms_scope": "polled_results",
+    "compute_budget": {
+      "basis": "frame_compute_ms_service_time",
+      "camera_deadline_ms": 41.666666666666664,
+      "camera_hz": 24,
+      "deadline_15fps_ms": 66.66666666666667,
+      "deadline_24fps_ms": 41.666666666666664,
+      "frames_over_15fps_deadline": 138,
+      "frames_over_24fps_deadline": 138,
+      "frames_over_camera_deadline": 138
+    },
+    "exposure_pose": {
+      "invalid": 0,
+      "snapshots": 1000,
+      "timeout_us": 80000,
+      "valid": 480
+    },
+    "stage_ms": {
+      "frame_compute_ms": {
+        "samples": 138,
+        "mean_ms": 144.0349904347826,
+        "p50_ms": 137.1794,
+        "p90_ms": null,
+        "p95_ms": 187.24148,
+        "p99_ms": 189.84332,
+        "max_ms": 194.1504
+      },
+      "npu_decode_ms": {
+        "samples": 138,
+        "mean_ms": 1.591228115942029,
+        "p50_ms": 1.32448,
+        "p90_ms": null,
+        "p95_ms": 3.68088,
+        "p99_ms": 5.63988,
+        "max_ms": 7.31124
+      },
+      "npu_forward_ms": {
+        "samples": 138,
+        "mean_ms": 117.03911014492749,
+        "p50_ms": 116.77636,
+        "p90_ms": null,
+        "p95_ms": 117.97132,
+        "p99_ms": 118.60276,
+        "max_ms": 118.72028
+      },
+      "npu_output_copy_ms": {
+        "samples": 138,
+        "mean_ms": 0.5344759420289855,
+        "p50_ms": 0.52248,
+        "p90_ms": null,
+        "p95_ms": 0.58456,
+        "p99_ms": 0.60684,
+        "max_ms": 0.6254
+      },
+      "npu_pnp_ms": {
+        "samples": 138,
+        "mean_ms": 2.016817681159421,
+        "p50_ms": 1.42368,
+        "p90_ms": null,
+        "p95_ms": 6.4108,
+        "p99_ms": 7.645,
+        "max_ms": 12.14612
+      },
+      "npu_preprocess_ms": {
+        "samples": 138,
+        "mean_ms": 11.533273913043478,
+        "p50_ms": 8.2516,
+        "p90_ms": null,
+        "p95_ms": 33.13828,
+        "p99_ms": 36.8982,
+        "max_ms": 37.68756
+      },
+      "npu_world_ms": {
+        "samples": 138,
+        "mean_ms": 0.01308405797101449,
+        "p50_ms": 0.01304,
+        "p90_ms": null,
+        "p95_ms": 0.0134,
+        "p99_ms": 0.01372,
+        "max_ms": 0.01392
+      }
+    }
+  },
+  "kernel_stages": {
+    "flow_height": {
+      "samples": 1000,
+      "accepted": 1000,
+      "rejected": 0,
+      "mean_ms": 0.10039535999999985,
+      "p50_ms": 0.09368,
+      "p95_ms": 0.14268,
+      "p99_ms": 0.16608,
+      "max_ms": 2.94632,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "green_guide": {
+      "samples": 0,
+      "accepted": null,
+      "rejected": null,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_10ms": null,
+      "over_20ms": null
+    },
+    "imu_predict": {
+      "samples": 2000,
+      "accepted": 0,
+      "rejected": 0,
+      "mean_ms": 0.025405680000000014,
+      "p50_ms": 0.02288,
+      "p95_ms": 0.04096,
+      "p99_ms": 0.05148,
+      "max_ms": 0.08672,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "intercept_guidance": {
+      "samples": 1000,
+      "accepted": 643,
+      "rejected": 357,
+      "mean_ms": 0.023290639999999946,
+      "p50_ms": 0.02212,
+      "p95_ms": 0.0298,
+      "p99_ms": 0.0364,
+      "max_ms": 0.04568,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "navigation": {
+      "samples": 1000,
+      "accepted": 0,
+      "rejected": 0,
+      "mean_ms": 0.014904240000000006,
+      "p50_ms": 0.01336,
+      "p95_ms": 0.02292,
+      "p99_ms": 0.03232,
+      "max_ms": 0.04236,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "periodic_learning": {
+      "samples": 1000,
+      "accepted": 284,
+      "rejected": 716,
+      "mean_ms": 0.010366239999999999,
+      "p50_ms": 0.0094,
+      "p95_ms": 0.01736,
+      "p99_ms": 0.0262,
+      "max_ms": 0.081,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "periodic_service": {
+      "samples": 1000,
+      "accepted": 0,
+      "rejected": 0,
+      "mean_ms": 0.010526279999999992,
+      "p50_ms": 0.00504,
+      "p95_ms": 0.01988,
+      "p99_ms": 0.14944,
+      "max_ms": 0.25844,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "target_tracking": {
+      "samples": 1000,
+      "accepted": 643,
+      "rejected": 357,
+      "mean_ms": 0.05150964,
+      "p50_ms": 0.00624,
+      "p95_ms": 0.2432,
+      "p99_ms": 0.30576,
+      "max_ms": 0.5022,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "team_impact_schedule": {
+      "samples": 200,
+      "accepted": 0,
+      "rejected": 0,
+      "mean_ms": 0.03565979999999999,
+      "p50_ms": 0.0332,
+      "p95_ms": 0.05092,
+      "p99_ms": 0.05988,
+      "max_ms": 0.09196,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "tof_frame": {
+      "samples": 901,
+      "accepted": 901,
+      "rejected": 0,
+      "mean_ms": 2.686015094339623,
+      "p50_ms": 1.13784,
+      "p95_ms": 6.85516,
+      "p99_ms": 9.40328,
+      "max_ms": 10.0342,
+      "over_10ms": 2,
+      "over_20ms": 0
+    },
+    "vision_detect_pnp": {
+      "samples": 0,
+      "accepted": null,
+      "rejected": null,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_10ms": null,
+      "over_20ms": null
+    },
+    "vision_pixel": {
+      "samples": 0,
+      "accepted": null,
+      "rejected": null,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null,
+      "over_10ms": null,
+      "over_20ms": null
+    },
+    "vision_poll": {
+      "samples": 2000,
+      "accepted": 0,
+      "rejected": 0,
+      "mean_ms": 0.011547460000000008,
+      "p50_ms": 0.005,
+      "p95_ms": 0.0288,
+      "p99_ms": 0.03676,
+      "max_ms": 8.55664,
+      "over_10ms": 0,
+      "over_20ms": 0
+    },
+    "vision_submit": {
+      "samples": 480,
+      "accepted": 480,
+      "rejected": 0,
+      "mean_ms": 0.052776166666666686,
+      "p50_ms": 0.05048,
+      "p95_ms": 0.07396,
+      "p99_ms": 0.09144,
+      "max_ms": 0.15088,
+      "over_10ms": 0,
+      "over_20ms": 0
+    }
+  },
+  "vision": {
+    "frame_age": {
+      "accepted": 0,
+      "max_ms": 240.0,
+      "mean_ms": 169.92753623188406,
+      "over_10ms": 138,
+      "over_20ms": 138,
+      "p50_ms": 170.0,
+      "p95_ms": 220.0,
+      "p99_ms": 230.0,
+      "rejected": 0,
+      "samples": 138
+    },
+    "frame_age_budget": {
+      "camera_deadline_ms": 41.666666666666664,
+      "camera_hz": 24,
+      "deadline_15fps_ms": 66.66666666666667,
+      "deadline_24fps_ms": 41.666666666666664,
+      "frames_over_15fps_deadline": 138,
+      "frames_over_24fps_deadline": 138,
+      "frames_over_camera_deadline": 138,
+      "samples": 138
+    },
+    "observed": 138,
+    "completed": 138,
+    "stale": 0,
+    "future": 0,
+    "failed": 0,
+    "pending_replaced": 340,
+    "result_replaced": 0
+  },
+  "monitor": {
+    "usable": true,
+    "samples": 35,
+    "window_s": 20.5,
+    "first_uptime_s": 53880.92,
+    "last_uptime_s": 53901.42,
+    "process_cpu_seconds": 5.99,
+    "process_cpu_percent_of_window": 29.21951219512195,
+    "machine_cpu_busy_percent": 38.44559585492228,
+    "machine_cpu_ticks_total": 1930,
+    "statm_rss_peak_kb": 16720,
+    "vmhwm_peak_kb": 21368,
+    "memavailable_min_kb": 72956,
+    "thermal0_max_mdeg": 68917,
+    "loadavg1_max": 3.65
+  }
+}

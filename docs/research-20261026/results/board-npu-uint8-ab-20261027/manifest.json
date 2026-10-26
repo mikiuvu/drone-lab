@@ -1,0 +1,306 @@
+{
+  "report": "board-npu-uint8-ab-20261027",
+  "collected": "2026-10-27",
+  "board_dir": "/root/codex-bench/uint8-input-ab-20261026T210334Z",
+  "host_evidence_dir": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z",
+  "file_count": 26,
+  "files": [
+    {
+      "name": ".gitattributes",
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+      "source": "authored for this report",
+      "byte_identical_to_source": false
+    },
+    {
+      "name": "README.md",
+      "bytes": 14629,
+      "sha256": "0c4166c3dc64765e875e9c268518b3c65f32ebf77a309324337e573abb6f4fcc",
+      "source": "authored for this report",
+      "byte_identical_to_source": false
+    },
+    {
+      "name": "A.command.txt",
+      "bytes": 318,
+      "sha256": "a86c1e8fe3349e0e876ce1df01d5787d13a8eb620cbbf7ab07375a84e61921b8",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.command.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "A.exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.exit.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "A.json",
+      "bytes": 25104,
+      "sha256": "8f392bff9b0dc62c5e8745c9832f2a7a8ccb5f8c291f173858ad8e73bb8557b2",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "A.maps.txt",
+      "bytes": 489,
+      "sha256": "ab0887bc509135f21dcb06587b7fae3c3df6a806541949fb5b1567a433ae6431",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.maps.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "A.metrics.json",
+      "bytes": 8469,
+      "sha256": "fc8592f7ab9063998681b31267ff40ee4be7313f47d010c90ccc7730836dec2c",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.metrics.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "A.monitor.tsv",
+      "bytes": 3135,
+      "sha256": "73f41a2866025a9b1ff0a2618f02d67ff58e39fed0412f1964fc4415ad9ce349",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.monitor.tsv",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.command.txt",
+      "bytes": 318,
+      "sha256": "3044b3dbd9e5a69bf1374bc5112abeb695ee613238540ce37c048592f88923ba",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.command.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.exit.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.json",
+      "bytes": 25092,
+      "sha256": "824f6d0e351a02dbb5bd3a30609f2f2d81766f56b722e0d701a3d4e4899fb672",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.maps.txt",
+      "bytes": 489,
+      "sha256": "4ee44c81f8b2bb9a6c0e2384799c3d75af02a3247ba581bbb0f5bad81c688c9e",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.maps.txt",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.metrics.json",
+      "bytes": 8447,
+      "sha256": "27dba1af0cbf353bbab560518a107ca626f2ca3cda932752953921c7d8b39418",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.metrics.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "B.monitor.tsv",
+      "bytes": 3140,
+      "sha256": "755ec33a3aa3b674f2f35ce2664b563d5c332ac3a76185eae9882905cf68f1f8",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.monitor.tsv",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "baseline.tsv",
+      "bytes": 845,
+      "sha256": "bc7c4a538c28b6cc1a919b606052f1c7f417b1c2c58396db44ee7474045a4175",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\baseline.tsv",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "compare.json",
+      "bytes": 21392,
+      "sha256": "c272acb39f2fd99e4f98271e0a71fcb57d59530c22ed62b43922dd51ddd07574",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\compare.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "frames-manifest.json",
+      "bytes": 2931,
+      "sha256": "d6d69ff6831311753bbb048b124e83f4f9f6bb0f40f395c6945e6928fb7e380e",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frames-manifest.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "npu-vision-A.json",
+      "bytes": 2839,
+      "sha256": "9eaf3f3d02284048223c7ced6cf7da098ca60a053c51dff0f6fee5eeff67c098",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\npu-vision-A.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "npu-vision-B.json",
+      "bytes": 2839,
+      "sha256": "6e80cd5ca128e713a331538f47e22d6662528c0872a4535bc82cf5b675fc96df",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\npu-vision-B.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "npu-vision-reference-source.json",
+      "bytes": 2202,
+      "sha256": "095aff6ed7d0fba4cb759ad91c9791fe21d5d1979dda1c19c19b42d88c239cb2",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\npu-vision-reference-source.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "receipt.json",
+      "bytes": 24241,
+      "sha256": "2f738b482a84a439d89703f948b180945e8e60b5a37e355bbe950fb38d7aefaf",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\receipt.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "run.stderr.log",
+      "bytes": 249,
+      "sha256": "895b5e0b2c0e33849b2437fc2c0527dd2541e9be1165211634294d1e45d486c6",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\run.stderr.log",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "run2.stderr.log",
+      "bytes": 335,
+      "sha256": "0e57188824cbb84e3303c9c791aaf48977df3b5103a1b55a0637be8f8ad46470",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\run2.stderr.log",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "summarize_ab.py",
+      "bytes": 5274,
+      "sha256": "6278c834c6163200f866e3834b4ed28f0de3f036df9b67b4958ede59d12c8e76",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\summarize_ab.py",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "upload-manifest.json",
+      "bytes": 4411,
+      "sha256": "8c576a069dc604b77dde6b5b00fdb1afa3c547835b96fc22c8450c5a57391181",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\upload-manifest.json",
+      "byte_identical_to_source": true
+    },
+    {
+      "name": "verification.json",
+      "bytes": 3328,
+      "sha256": "04617df5f0a2da5fcc2984bc5414eda0b165e4dac172d3c86b9449daeabfed09",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\verification.json",
+      "byte_identical_to_source": true
+    }
+  ],
+  "index_only_count": 16,
+  "index_only": [
+    {
+      "name": "run_ab.py",
+      "bytes": 35725,
+      "sha256": "8662fa41ff880f0bedc7ea4e565a3f96508db7d59291027442b26edaebad726d",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\run_ab.py",
+      "copied": false
+    },
+    {
+      "name": "algorithm_load_test",
+      "bytes": 690424,
+      "sha256": "02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\algorithm_load_test",
+      "copied": false
+    },
+    {
+      "name": "model-A.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\model-A.cvimodel",
+      "copied": false
+    },
+    {
+      "name": "model-B.cvimodel",
+      "bytes": 7730328,
+      "sha256": "cc6010734f6c9d636671f75d9585f1ea9d4100d42e4fa405cf898af8af68adda",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\model-B.cvimodel",
+      "copied": false
+    },
+    {
+      "name": "terrain_fixed.f32",
+      "bytes": 4460508,
+      "sha256": "06a8d137e7f78831a339144f720cbb2b97404b2edbb3bb2ba1f9759a22920742",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\terrain_fixed.f32",
+      "copied": false
+    },
+    {
+      "name": "poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\poses.json",
+      "copied": false
+    },
+    {
+      "name": "frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_000006.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_000300.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_000700.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_000842.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_001100.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_001400.ppm",
+      "copied": false
+    },
+    {
+      "name": "frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\stage\\frame_001600.ppm",
+      "copied": false
+    },
+    {
+      "name": "A.stdout.txt",
+      "bytes": 25246,
+      "sha256": "f6176387471ba64a99eae0e5d0577d2a30c9583f543c751ff14dafc9fc20768d",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\A.stdout.txt",
+      "copied": false
+    },
+    {
+      "name": "B.stdout.txt",
+      "bytes": 25249,
+      "sha256": "2faee3f70a565bd4c9cf4783b1818be09ca2c69ba912a8dfe40579cf00037d9a",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\20261026T210334Z\\B.stdout.txt",
+      "copied": false
+    },
+    {
+      "name": "wrapper-stderr-capture/run2.stderr.log",
+      "bytes": 335,
+      "sha256": "0e57188824cbb84e3303c9c791aaf48977df3b5103a1b55a0637be8f8ad46470",
+      "source": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\board\\full-chain-next\\uint8-input-ab-next\\wrapper-stderr-20261027\\run2.stderr.log",
+      "copied": false
+    }
+  ]
+}

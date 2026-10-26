@@ -1,0 +1,7 @@
+--- /proc maps libcviruntime ---
+3fda9e6000-3fdaa5f000 r-xp 00000000 b3:02 953                            /usr/bin/lib/libcviruntime.so
+3fdaa5f000-3fdaa61000 r--p 00078000 b3:02 953                            /usr/bin/lib/libcviruntime.so
+3fdaa61000-3fdaa62000 rw-p 0007a000 b3:02 953                            /usr/bin/lib/libcviruntime.so
+--- exe ---
+/root/codex-bench/uint8-input-ab-20261026T210334Z/algorithm_load_test
+02b9057c0ec6aacb029dc5e9291efda016c1826ca657435e96e41c3630ce38f8
