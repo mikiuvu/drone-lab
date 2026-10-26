@@ -1,0 +1,69 @@
+=== (a) truth/estimate XY deviation, 74-92 s ===
+v0 t= 74 truth=(  8.54,  0.87) est=(  8.17,  1.01) err=0.396 mode=STRUCTURAL
+v0 t= 76 truth=(  7.97, -2.69) est=(  7.85, -2.68) err=0.121 mode=FLOW_DRIFT
+v0 t= 78 truth=(  4.35, -2.68) est=(  4.35, -2.74) err=0.061 mode=FLOW_DRIFT
+v0 t= 80 truth=(  2.45, -2.62) est=(  2.27, -2.68) err=0.189 mode=STRUCTURAL
+v0 t= 82 truth=( -0.29, -2.73) est=( -0.29, -2.73) err=0.004 mode=STRUCTURAL
+v0 t= 84 truth=( -2.01, -2.05) est=( -2.07, -2.11) err=0.092 mode=FLOW_DRIFT
+v0 t= 86 truth=( -2.04, -2.06) est=( -2.11, -2.14) err=0.102 mode=FLOW_DRIFT
+v0 t= 88 truth=( -2.05, -2.07) est=( -2.12, -2.15) err=0.105 mode=FLOW_DRIFT
+v0 t= 90 truth=( -2.05, -2.07) est=( -2.12, -2.15) err=0.105 mode=FLOW_DRIFT
+v0 t= 92 truth=( -2.05, -2.07) est=( -2.12, -2.15) err=0.111 mode=FLOW_DRIFT
+v1 t= 74 truth=(  9.05,  0.83) est=(  8.81,  1.06) err=0.335 mode=FLOW_DRIFT
+v1 t= 76 truth=(  9.36, -2.92) est=(  8.59, -2.69) err=0.810 mode=FLOW_DRIFT
+v1 t= 78 truth=(  5.92, -3.50) est=(  5.12, -2.73) err=1.110 mode=FLOW_DRIFT
+v1 t= 80 truth=(  3.94, -3.86) est=(  3.10, -2.73) err=1.408 mode=FLOW_DRIFT
+v1 t= 82 truth=(  1.32, -4.49) est=(  0.41, -2.73) err=1.984 mode=FLOW_DRIFT
+v1 t= 84 truth=( -0.54, -4.33) est=( -1.37, -2.11) err=2.373 mode=FLOW_DRIFT
+v1 t= 86 truth=( -0.57, -4.37) est=( -1.41, -2.15) err=2.379 mode=FLOW_DRIFT
+v1 t= 88 truth=( -0.58, -4.37) est=( -1.42, -2.15) err=2.371 mode=FLOW_DRIFT
+v1 t= 90 truth=( -0.59, -4.37) est=( -1.43, -2.15) err=2.366 mode=FLOW_DRIFT
+v1 t= 92 truth=( -0.58, -4.37) est=( -1.43, -2.15) err=2.380 mode=FLOW_DRIFT
+v2 t= 74 truth=(  8.63,  1.65) est=(  8.41,  1.70) err=0.221 mode=FLOW_DRIFT
+v2 t= 76 truth=(  7.80, -1.94) est=(  7.84, -1.93) err=0.040 mode=STRUCTURAL
+v2 t= 78 truth=(  4.26, -1.97) est=(  4.30, -2.02) err=0.066 mode=FLOW_DRIFT
+v2 t= 80 truth=(  2.32, -2.04) est=(  2.27, -2.03) err=0.050 mode=STRUCTURAL
+v2 t= 82 truth=( -0.31, -2.03) est=( -0.30, -2.03) err=0.007 mode=STRUCTURAL
+v2 t= 84 truth=( -2.03, -1.40) est=( -2.05, -1.43) err=0.039 mode=FLOW_DRIFT
+v2 t= 86 truth=( -2.09, -1.41) est=( -2.12, -1.45) err=0.044 mode=FLOW_DRIFT
+v2 t= 88 truth=( -2.09, -1.41) est=( -2.12, -1.45) err=0.050 mode=FLOW_DRIFT
+v2 t= 90 truth=( -2.10, -1.41) est=( -2.12, -1.45) err=0.047 mode=FLOW_DRIFT
+v2 t= 92 truth=( -2.10, -1.41) est=( -2.13, -1.45) err=0.046 mode=FLOW_DRIFT
+v3 t= 74 truth=(  8.95,  1.66) est=(  9.03,  1.71) err=0.091 mode=FLOW_DRIFT
+v3 t= 76 truth=(  8.76, -2.24) est=(  8.56, -2.00) err=0.314 mode=FLOW_DRIFT
+v3 t= 78 truth=(  5.15, -2.58) est=(  4.99, -2.06) err=0.546 mode=FLOW_DRIFT
+v3 t= 80 truth=(  3.24, -2.73) est=(  3.05, -2.02) err=0.732 mode=FLOW_DRIFT
+v3 t= 82 truth=(  0.64, -3.26) est=(  0.40, -2.05) err=1.233 mode=FLOW_DRIFT
+v3 t= 84 truth=( -1.20, -2.98) est=( -1.35, -1.43) err=1.561 mode=FLOW_DRIFT
+v3 t= 86 truth=( -0.79, -2.51) est=( -0.85, -1.05) err=1.467 mode=FLOW_DRIFT
+v3 t= 88 truth=( -0.79, -2.50) est=( -0.85, -1.04) err=1.464 mode=FLOW_DRIFT
+v3 t= 90 truth=( -0.79, -2.48) est=( -0.85, -1.03) err=1.452 mode=FLOW_DRIFT
+v3 t= 92 truth=( -0.79, -2.48) est=( -0.85, -1.03) err=1.446 mode=FLOW_DRIFT
+=== (b) predicted XY sigma vs actual error ===
+v0 t=  83.8 sigma_xy=0.055 m (xy_uncertainty=0.055) actual_err=0.094 mode=FLOW_DRIFT xy_valid=True
+v0 t= 100.0 sigma_xy=0.437 m (xy_uncertainty=0.437) actual_err=0.103 mode=FLOW_DRIFT xy_valid=True
+v0 t= 120.0 sigma_xy=1.083 m (xy_uncertainty=1.083) actual_err=0.132 mode=FLOW_DRIFT xy_valid=True
+v1 t=  83.8 sigma_xy=0.413 m (xy_uncertainty=0.413) actual_err=2.372 mode=FLOW_DRIFT xy_valid=True
+v1 t= 100.0 sigma_xy=0.458 m (xy_uncertainty=0.458) actual_err=2.400 mode=FLOW_DRIFT xy_valid=True
+v1 t= 120.0 sigma_xy=0.886 m (xy_uncertainty=0.886) actual_err=2.438 mode=FLOW_DRIFT xy_valid=True
+v2 t=  83.8 sigma_xy=0.034 m (xy_uncertainty=0.034) actual_err=0.040 mode=FLOW_DRIFT xy_valid=True
+v2 t= 100.0 sigma_xy=0.334 m (xy_uncertainty=0.334) actual_err=0.038 mode=FLOW_DRIFT xy_valid=True
+v2 t= 120.0 sigma_xy=1.028 m (xy_uncertainty=1.028) actual_err=0.058 mode=FLOW_DRIFT xy_valid=True
+v3 t=  83.8 sigma_xy=0.250 m (xy_uncertainty=0.250) actual_err=1.565 mode=FLOW_DRIFT xy_valid=True
+v3 t= 100.0 sigma_xy=0.394 m (xy_uncertainty=0.394) actual_err=1.448 mode=FLOW_DRIFT xy_valid=True
+v3 t= 120.0 sigma_xy=1.103 m (xy_uncertainty=1.103) actual_err=1.429 mode=FLOW_DRIFT xy_valid=True
+=== (c) first physical contact during landing (truth) ===
+v0 first_contact t= 127.75 z=0.279 home_err=1.378 pairs=['micro_0::base_link::body_collision|rmuc_2027::terrain::terrain_collision']
+v1 first_contact t= 128.55 z=0.229 home_err=3.258 pairs=['micro_1::base_link::body_collision|rmuc_2027::terrain::terrain_collision']
+v2 first_contact t= 128.75 z=0.298 home_err=1.167 pairs=['micro_2::base_link::body_collision|rmuc_2027::terrain::terrain_collision']
+v3 first_contact t= 125.61 z=0.280 home_err=1.376 pairs=['micro_3::base_link::body_collision|rmuc_2027::terrain::terrain_collision']
+=== (d) ToF structural acceptance 84-124 s ===
+v0 tof_rows=1817 accepted=0 gated=0 degenerate=1809 ranks={0: 1817} top_reasons=[('too_few_structural_returns', 1809), ('tof_stale', 8)]
+v1 tof_rows=1817 accepted=0 gated=0 degenerate=1809 ranks={0: 1817} top_reasons=[('too_few_structural_returns', 1809), ('tof_stale', 8)]
+v2 tof_rows=1817 accepted=0 gated=0 degenerate=1809 ranks={0: 1817} top_reasons=[('too_few_structural_returns', 1809), ('tof_stale', 8)]
+v3 tof_rows=1818 accepted=0 gated=3 degenerate=1808 ranks={3: 3, 0: 1815} top_reasons=[('too_few_structural_returns', 1805), ('tof_stale', 10), ('terrain_update_trust_region', 3)]
+=== (e) fusion sensor kinds 84-124 s ===
+v0 {'height_assist': 2000, 'optical_flow': 2000, 'tof': 1817}
+v1 {'height_assist': 2000, 'optical_flow': 2000, 'tof': 1817}
+v2 {'height_assist': 2000, 'optical_flow': 2000, 'tof': 1817}
+v3 {'height_assist': 2000, 'optical_flow': 2000, 'tof': 1818}

@@ -1,0 +1,710 @@
+{
+  "scope": "full streamed log (file sizes captured on opening)",
+  "folder": "D:\\Robomaster code\\drone\\simulation\\runtime\\run_20261026_135852",
+  "started_unix": 1792994563.761556,
+  "alignment_tolerance_us": 100000,
+  "vehicles": [
+    {
+      "vehicle": 0,
+      "status": "stopped",
+      "ages_s": {
+        "truth": 40.25598978996277,
+        "estimate": 40.232187271118164
+      },
+      "match": {
+        "stamp": 132393000.0,
+        "truth_stamp": 132396000.0,
+        "estimate": [
+          -2.2164479985260463,
+          -2.0163187588823
+        ],
+        "truth": [
+          -2.0916433536162624,
+          -2.0770079744276386
+        ],
+        "truth_z_m": 0.2616135544083485,
+        "truth_landed": true,
+        "delta": [
+          -0.12480464490978393,
+          0.06068921554533846
+        ],
+        "error": 0.13877816930110373,
+        "valid": true
+      },
+      "samples": 7592,
+      "validity": {
+        "valid": 0.9994731296101159,
+        "structural": 0.21140674394099052
+      },
+      "flow_validity": 0.9994731296101159,
+      "position_confidence": 0.8225384094034419,
+      "localization_mode": "STRUCTURAL",
+      "latest": {
+        "xy_valid": true,
+        "flow_valid": true,
+        "position_confidence": 0.9961932334394223,
+        "xy_uncertainty_m": 0.08733877417976542,
+        "localization_mode": "STRUCTURAL"
+      },
+      "fusion": {
+        "tof_accepted": 427,
+        "tof_rejected": 5564,
+        "optical_flow_accepted": 6483,
+        "optical_flow_rejected": 136
+      },
+      "matched_samples": 7592,
+      "rmse_m": 0.09201841005191362,
+      "max_error_m": 0.4656086813251289,
+      "truth_path_m": 38.341754390383535,
+      "truth_excursion_m": 12.344909757605796,
+      "trajectory": "traveled",
+      "home_error": {
+        "home": [
+          -1.1923819999999998,
+          -1.032375,
+          1.66
+        ],
+        "label": "realtime_home_offset",
+        "estimate": {
+          "dx_m": -1.0240659985260465,
+          "dy_m": -0.9839437588823001,
+          "xy_m": 1.4201607268124896
+        },
+        "estimate_stamp_us": 132393000.0,
+        "truth": {
+          "dx_m": -0.8992613536162626,
+          "dy_m": -1.0446329744276386,
+          "xy_m": 1.3783791326660775
+        },
+        "truth_stamp_us": 132396000.0,
+        "truth_z_m": 0.2616135544083485,
+        "landing": null
+      },
+      "unmatched_samples": 0
+    },
+    {
+      "vehicle": 1,
+      "status": "stopped",
+      "ages_s": {
+        "truth": 40.25598978996277,
+        "estimate": 40.2331657409668
+      },
+      "match": {
+        "stamp": 132389000.0,
+        "truth_stamp": 132396000.0,
+        "estimate": [
+          -1.5045651436054468,
+          -2.0826012406034202
+        ],
+        "truth": [
+          -0.5485426673261733,
+          -4.4134942898057234
+        ],
+        "truth_z_m": 0.20043413888348743,
+        "truth_landed": true,
+        "delta": [
+          -0.9560224762792735,
+          2.3308930492023032
+        ],
+        "error": 2.5193335193996775,
+        "valid": true
+      },
+      "samples": 7459,
+      "validity": {
+        "valid": 0.9994637350851321,
+        "structural": 0.11972114224426866
+      },
+      "flow_validity": 0.9994637350851321,
+      "position_confidence": 0.9149267187902572,
+      "localization_mode": "FLOW_DRIFT",
+      "latest": {
+        "xy_valid": true,
+        "flow_valid": true,
+        "position_confidence": 0.7756181208307393,
+        "xy_uncertainty_m": 0.7128744521407028,
+        "localization_mode": "FLOW_DRIFT"
+      },
+      "fusion": {
+        "tof_accepted": 332,
+        "tof_rejected": 5659,
+        "optical_flow_accepted": 6456,
+        "optical_flow_rejected": 163
+      },
+      "matched_samples": 7459,
+      "rmse_m": 1.5158580420620902,
+      "max_error_m": 2.535178441246264,
+      "truth_path_m": 37.492456869726894,
+      "truth_excursion_m": 12.213892226306541,
+      "trajectory": "traveled",
+      "home_error": {
+        "home": [
+          -1.032382,
+          -1.192375,
+          1.66
+        ],
+        "label": "realtime_home_offset",
+        "estimate": {
+          "dx_m": -0.4721831436054469,
+          "dy_m": -0.8902262406034203,
+          "xy_m": 1.00770019378981
+        },
+        "estimate_stamp_us": 132389000.0,
+        "truth": {
+          "dx_m": 0.4838393326738266,
+          "dy_m": -3.2211192898057233,
+          "xy_m": 3.2572549760497385
+        },
+        "truth_stamp_us": 132396000.0,
+        "truth_z_m": 0.20043413888348743,
+        "landing": null
+      },
+      "unmatched_samples": 0
+    },
+    {
+      "vehicle": 2,
+      "status": "stopped",
+      "ages_s": {
+        "truth": 40.25598978996277,
+        "estimate": 40.2331657409668
+      },
+      "match": {
+        "stamp": 132389000.0,
+        "truth_stamp": 132396000.0,
+        "estimate": [
+          -2.300352800826105,
+          -1.312798582682548
+        ],
+        "truth": [
+          -2.0623399900121835,
+          -1.4198208561877212
+        ],
+        "truth_z_m": 0.27882623023183123,
+        "truth_landed": true,
+        "delta": [
+          -0.23801281081392167,
+          0.10702227350517335
+        ],
+        "error": 0.2609671725289597,
+        "valid": true
+      },
+      "samples": 7478,
+      "validity": {
+        "valid": 0.9994650976196844,
+        "structural": 0.19430328964963894
+      },
+      "flow_validity": 0.9994650976196844,
+      "position_confidence": 0.9391193179867888,
+      "localization_mode": "FLOW_DRIFT",
+      "latest": {
+        "xy_valid": true,
+        "flow_valid": true,
+        "position_confidence": 0.9972510595266515,
+        "xy_uncertainty_m": 0.07419872975733353,
+        "localization_mode": "FLOW_DRIFT"
+      },
+      "fusion": {
+        "tof_accepted": 507,
+        "tof_rejected": 5484,
+        "optical_flow_accepted": 6463,
+        "optical_flow_rejected": 156
+      },
+      "matched_samples": 7478,
+      "rmse_m": 0.08920068028469014,
+      "max_error_m": 0.2926784329425226,
+      "truth_path_m": 36.09875050060493,
+      "truth_excursion_m": 12.182716483172607,
+      "trajectory": "traveled",
+      "home_error": {
+        "home": [
+          -1.032382,
+          -0.872375,
+          1.66
+        ],
+        "label": "realtime_home_offset",
+        "estimate": {
+          "dx_m": -1.2679708008261052,
+          "dy_m": -0.4404235826825479,
+          "xy_m": 1.3422827138611768
+        },
+        "estimate_stamp_us": 132389000.0,
+        "truth": {
+          "dx_m": -1.0299579900121836,
+          "dy_m": -0.5474458561877212,
+          "xy_m": 1.1664092020586276
+        },
+        "truth_stamp_us": 132396000.0,
+        "truth_z_m": 0.27882623023183123,
+        "landing": null
+      },
+      "unmatched_samples": 0
+    },
+    {
+      "vehicle": 3,
+      "status": "stopped",
+      "ages_s": {
+        "truth": 40.25598978996277,
+        "estimate": 40.23120617866516
+      },
+      "match": {
+        "stamp": 132389000.0,
+        "truth_stamp": 132396000.0,
+        "estimate": [
+          -1.017016672897143,
+          -0.9269761232223491
+        ],
+        "truth": [
+          -0.8822024111182769,
+          -2.4080961464248962
+        ],
+        "truth_z_m": 0.2529456640413532,
+        "truth_landed": true,
+        "delta": [
+          -0.13481426177886613,
+          1.4811200232025472
+        ],
+        "error": 1.4872428881357929,
+        "valid": true
+      },
+      "samples": 7509,
+      "validity": {
+        "valid": 0.9994673058995872,
+        "structural": 0.13929950725795712
+      },
+      "flow_validity": 0.9994673058995872,
+      "position_confidence": 0.9129748393147269,
+      "localization_mode": "FLOW_DRIFT",
+      "latest": {
+        "xy_valid": true,
+        "flow_valid": true,
+        "position_confidence": 0.9986605203318777,
+        "xy_uncertainty_m": 0.05177600936571623,
+        "localization_mode": "FLOW_DRIFT"
+      },
+      "fusion": {
+        "tof_accepted": 350,
+        "tof_rejected": 5641,
+        "optical_flow_accepted": 6445,
+        "optical_flow_rejected": 174
+      },
+      "matched_samples": 7509,
+      "rmse_m": 0.9087613649162775,
+      "max_error_m": 1.5714419034117697,
+      "truth_path_m": 37.07845568348714,
+      "truth_excursion_m": 12.028381211225982,
+      "trajectory": "traveled",
+      "home_error": {
+        "home": [
+          -0.8723819999999999,
+          -1.032375,
+          1.66
+        ],
+        "label": "realtime_home_offset",
+        "estimate": {
+          "dx_m": -0.14463467289714316,
+          "dy_m": 0.10539887677765092,
+          "xy_m": 0.17896399590435513
+        },
+        "estimate_stamp_us": 132389000.0,
+        "truth": {
+          "dx_m": -0.009820411118277028,
+          "dy_m": -1.3757211464248962,
+          "xy_m": 1.3757561968587175
+        },
+        "truth_stamp_us": 132396000.0,
+        "truth_z_m": 0.2529456640413532,
+        "landing": null
+      },
+      "unmatched_samples": 0
+    }
+  ],
+  "team_status": {
+    "aborted": true,
+    "active_vehicle": -1,
+    "commands": [
+      {
+        "active_vehicle": -1,
+        "complete": false,
+        "contact_deadline_us": 0,
+        "contact_speed_mps": 0.0,
+        "degraded": false,
+        "degraded_reason": "",
+        "disarm": true,
+        "kind": "team_command",
+        "mission_phase": "ABORTED",
+        "paused": false,
+        "phase": "ABORTED",
+        "schema": 1,
+        "sequence": 3245,
+        "sim_time_us": 132381000,
+        "skipped": false,
+        "target_x_m": -1.1923819999999998,
+        "target_y_m": -1.032375,
+        "target_yaw_rad": 0.0,
+        "target_z_m": 1.616000023841858,
+        "vehicle": 0
+      },
+      {
+        "active_vehicle": -1,
+        "complete": false,
+        "contact_deadline_us": 0,
+        "contact_speed_mps": 0.0,
+        "degraded": false,
+        "degraded_reason": "",
+        "disarm": true,
+        "kind": "team_command",
+        "mission_phase": "ABORTED",
+        "paused": false,
+        "phase": "ABORTED",
+        "schema": 1,
+        "sequence": 3245,
+        "sim_time_us": 132381000,
+        "skipped": false,
+        "target_x_m": -1.032382,
+        "target_y_m": -1.192375,
+        "target_yaw_rad": 0.0,
+        "target_z_m": 1.616000023841858,
+        "vehicle": 1
+      },
+      {
+        "active_vehicle": -1,
+        "complete": false,
+        "contact_deadline_us": 0,
+        "contact_speed_mps": 0.0,
+        "degraded": false,
+        "degraded_reason": "",
+        "disarm": true,
+        "kind": "team_command",
+        "mission_phase": "ABORTED",
+        "paused": false,
+        "phase": "ABORTED",
+        "schema": 1,
+        "sequence": 3245,
+        "sim_time_us": 132381000,
+        "skipped": false,
+        "target_x_m": -1.032382,
+        "target_y_m": -0.872375,
+        "target_yaw_rad": 0.0,
+        "target_z_m": 1.616000023841858,
+        "vehicle": 2
+      },
+      {
+        "active_vehicle": -1,
+        "complete": false,
+        "contact_deadline_us": 0,
+        "contact_speed_mps": 0.0,
+        "degraded": false,
+        "degraded_reason": "",
+        "disarm": true,
+        "kind": "team_command",
+        "mission_phase": "ABORTED",
+        "paused": false,
+        "phase": "ABORTED",
+        "schema": 1,
+        "sequence": 3245,
+        "sim_time_us": 132381000,
+        "skipped": false,
+        "target_x_m": -0.8723819999999999,
+        "target_y_m": -1.032375,
+        "target_yaw_rad": 0.0,
+        "target_z_m": 1.616000023841858,
+        "vehicle": 3
+      }
+    ],
+    "complete": false,
+    "completed": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "flight_elapsed_s": 127.96,
+    "mission_phase": "ABORTED",
+    "partial": false,
+    "paused": false,
+    "phase": "ABORTED",
+    "reason": "����׶γ�ʱ���ȴ��ŵ�ͣ������",
+    "rejected_datagrams": 12118,
+    "schema": 1,
+    "send_errors": 0,
+    "sequence": 3245,
+    "sim_time_us": 132381000,
+    "skipped": [],
+    "telemetry_errors": 0,
+    "vehicles": [
+      {
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 132361000,
+        "unrecoverable": false,
+        "vehicle": 0,
+        "vx_mps": 0.0006546499102895531,
+        "vy_mps": -7.112211300234345e-05,
+        "vz_mps": 2.8899999998666104e-05,
+        "x_m": -2.2171744345479514,
+        "xy_valid": true,
+        "y_m": -2.016729152352521,
+        "z_m": 0.261617165,
+        "z_valid": true
+      },
+      {
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 132381000,
+        "unrecoverable": false,
+        "vehicle": 1,
+        "vx_mps": -0.01598986220792774,
+        "vy_mps": -0.01829118591747212,
+        "vz_mps": 9.503714884092275e-05,
+        "x_m": -1.5044372247077833,
+        "xy_valid": true,
+        "y_m": -2.0824549111160806,
+        "z_m": 0.200434076,
+        "z_valid": true
+      },
+      {
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 132361000,
+        "unrecoverable": false,
+        "vehicle": 2,
+        "vx_mps": -0.01580212538664469,
+        "vy_mps": 0.013610575135007763,
+        "vz_mps": 0.0032932598779897575,
+        "x_m": -2.299948938261941,
+        "xy_valid": true,
+        "y_m": -1.3130029388335394,
+        "z_m": 0.278825889,
+        "z_valid": true
+      },
+      {
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 132361000,
+        "unrecoverable": false,
+        "vehicle": 3,
+        "vx_mps": 0.032573207107707516,
+        "vy_mps": 0.005308545242959931,
+        "vz_mps": -0.0001983708586523523,
+        "x_m": -1.0170514984887469,
+        "xy_valid": true,
+        "y_m": -0.9270369056394271,
+        "z_m": 0.252947134,
+        "z_valid": true
+      }
+    ]
+  },
+  "homes": [
+    {
+      "id": 0,
+      "x": -1.1923819999999998,
+      "y": -1.032375,
+      "z": 1.66
+    },
+    {
+      "id": 1,
+      "x": -1.032382,
+      "y": -1.192375,
+      "z": 1.66
+    },
+    {
+      "id": 2,
+      "x": -1.032382,
+      "y": -0.872375,
+      "z": 1.66
+    },
+    {
+      "id": 3,
+      "x": -0.8723819999999999,
+      "y": -1.032375,
+      "z": 1.66
+    }
+  ],
+  "home_error_reference": "configured_spawn_world_xy",
+  "home_marker": {
+    "size_m": 0.1,
+    "line_width_m": 0.004,
+    "ground_z_m": 1.600000023841858,
+    "color": [
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "pairs": [
+    {
+      "vehicles": [
+        0,
+        1
+      ],
+      "distance_error_m": 2.085096642557914,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132393000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    {
+      "vehicles": [
+        0,
+        2
+      ],
+      "distance_error_m": 0.050665832202897665,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132393000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    {
+      "vehicles": [
+        0,
+        3
+      ],
+      "distance_error_m": 0.3663381461540183,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132393000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    {
+      "vehicles": [
+        1,
+        2
+      ],
+      "distance_error_m": 2.2474559626413324,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132389000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    {
+      "vehicles": [
+        1,
+        3
+      ],
+      "distance_error_m": 0.7787040423693361,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132389000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    {
+      "vehicles": [
+        2,
+        3
+      ],
+      "distance_error_m": 0.19921111640611033,
+      "valid": true,
+      "estimate_validity": [
+        true,
+        true
+      ],
+      "sim_time_us": [
+        132389000.0,
+        132389000.0
+      ],
+      "status": [
+        "stopped",
+        "stopped"
+      ]
+    }
+  ],
+  "common_translation": {
+    "x_m": -0.3634135484454613,
+    "y_m": 0.9949311403638406,
+    "magnitude_m": 1.059224896449953,
+    "valid": true,
+    "estimate_validity": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "sim_time_us": [
+      132393000.0,
+      132389000.0,
+      132389000.0,
+      132389000.0
+    ],
+    "status": [
+      "stopped",
+      "stopped",
+      "stopped",
+      "stopped"
+    ]
+  },
+  "skipped_bytes": 0,
+  "backlog": false,
+  "mission_success": "not assessed",
+  "manager_stopped": true,
+  "pid_status": {},
+  "error_population": "all aligned finite estimates, including invalid; no frame fitting"
+}

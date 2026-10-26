@@ -1,0 +1,13 @@
+transit ideal 2027 tof_imu_height rmse=0.033872 valid=0.997502
+transit ideal 2027 tof_flow_imu_height rmse=0.0215944 valid=1
+transit noise 2027 tof_imu_height rmse=0.0397556 valid=1
+transit noise 2027 tof_flow_imu_height rmse=0.0281406 valid=1
+transit occluders 2027 tof_imu_height rmse=0.0272884 valid=0.996461
+transit occluders 2027 tof_flow_imu_height rmse=0.0227321 valid=1
+transit combined 2027 tof_imu_height rmse=0.0497202 valid=0.995004
+transit combined 2027 tof_flow_imu_height rmse=0.0278003 valid=1
+transit adverse 2027 tof_imu_height rmse=1.20425 valid=0.753122
+transit adverse 2027 tof_flow_imu_height rmse=0.0376829 valid=1
+transit blackout 2027 tof_imu_height rmse=0.0552586 valid=0.925687
+transit blackout 2027 tof_flow_imu_height rmse=0.0298194 valid=1
+runs=12 output=/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flight/evidence/study-after/localization-study.json trace=/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flight/evidence/study-after/localization-study.trace.jsonl

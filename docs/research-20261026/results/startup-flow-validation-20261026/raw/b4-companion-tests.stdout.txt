@@ -1,0 +1,8 @@
+[0/1] Re-running CMake...
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/d/Robomaster code/drone/build/companion-tests
+[1/4] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[2/4] Linking CXX static library libcompanion_core.a
+[3/4] Linking CXX executable test_companion
+[4/4] Linking CXX executable drone_companion_runner

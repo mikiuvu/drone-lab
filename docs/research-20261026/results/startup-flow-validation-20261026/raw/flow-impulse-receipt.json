@@ -1,0 +1,228 @@
+{
+  "commit": "44fc223",
+  "commit_subject": "fix(companion): 测量扰动事件窗口内按事件尺度传播不确定度",
+  "base_rev": "059a5766eb3320c09d5f220d94c81d8c0556740a",
+  "source_sha256": {
+    "simulation/companion/src/estimator.cpp": "66c21203324e7d5e595fff8b78f89987e2733a9f526f729ecfdfc5bba3a141c7",
+    "simulation/companion/include/companion/estimator.hpp": "2ab08fa396ee75be7b4eb46e780011524a3c201476a4370568ad0df74f1a08bc",
+    "simulation/companion/include/companion/types.hpp": "a785c79afe533e06a6a0f91e3bd9979c88675088830668a9b9491ad15db922f8",
+    "simulation/tests/test_flow_outliers.cpp": "efc171afd087239e3f9aaadac832241567e43564ee0a181da44a1e9208339df5"
+  },
+  "built_lib_sha256": "ecab2cf776147b1ecc8f095bee7bbe04e27c7ddb9cf1c0c3cd0a95209763cc04",
+  "independent_cache": "work/uwb-free-validation-20261026/flow-review/build",
+  "model": "本机测量扰动检测事件（压力冲击确认/IMU 惯性碰撞候选/加速度冲击阈值）：事件速度变化尺度 σ 由调用方给出（本图 1.5 m/s）；q=σ²/400 ms；晚到事件用 G_age=[age·I;I]σ²G_ageᵀ 并补记 [event_time,state] 段过程噪声；窗口终点在整步中途真实拆步；无硬 cap、无 NIS 放宽",
+  "steps": [
+    {
+      "step": "final-cmake-configure",
+      "exit": 0
+    },
+    {
+      "step": "final-cmake-build",
+      "exit": 0
+    },
+    {
+      "step": "final-test_flow_outliers",
+      "exit": 0
+    },
+    {
+      "step": "final-test_flow_cooperation",
+      "exit": 0
+    },
+    {
+      "step": "final-test_static_landmark",
+      "exit": 0
+    },
+    {
+      "step": "final-test_estimator_stability",
+      "exit": 0
+    },
+    {
+      "step": "anomaly2-compile",
+      "exit": 0
+    },
+    {
+      "step": "anomaly2-run",
+      "exit": 0
+    },
+    {
+      "step": "contact-before-v2-compile",
+      "exit": 0
+    },
+    {
+      "step": "contact-before-v2-run",
+      "exit": 0
+    },
+    {
+      "step": "contact-after-v2-compile",
+      "exit": 0
+    },
+    {
+      "step": "contact-after-v2-run",
+      "exit": 0
+    }
+  ],
+  "negative_control": {
+    "purpose": "证明两条新回归能抓到被修的缺陷（当前测试链接旧变体应失败）",
+    "current": "exit 0",
+    "nosplit": "exit 134（旧 overlap-Q 不拆步）",
+    "oldlate": "exit 134（旧 late-event 只加 Pvv）",
+    "steps": [
+      {
+        "step": "obj-terrain",
+        "exit": 0
+      },
+      {
+        "step": "obj-vision",
+        "exit": 0
+      },
+      {
+        "step": "obj-estimator-current",
+        "exit": 0
+      },
+      {
+        "step": "ar-current",
+        "exit": 0
+      },
+      {
+        "step": "link-test-current",
+        "exit": 0
+      },
+      {
+        "step": "run-test-current",
+        "exit": 0
+      },
+      {
+        "step": "obj-estimator-nosplit",
+        "exit": 0
+      },
+      {
+        "step": "ar-nosplit",
+        "exit": 0
+      },
+      {
+        "step": "link-test-nosplit",
+        "exit": 0
+      },
+      {
+        "step": "run-test-nosplit",
+        "exit": 134
+      },
+      {
+        "step": "obj-estimator-oldlate",
+        "exit": 0
+      },
+      {
+        "step": "ar-oldlate",
+        "exit": 0
+      },
+      {
+        "step": "link-test-oldlate",
+        "exit": 0
+      },
+      {
+        "step": "run-test-oldlate",
+        "exit": 134
+      }
+    ]
+  },
+  "contact_probe_v2": {
+    "harness": "flow_contact_probe_v2.cpp",
+    "truth_position": "sample-time defined; x(t0)=0; trapezoidal over piecewise-linear velocity",
+    "residual_interpretation": "after 接触用例约 3e-3 m 的残余是该无噪声离散回放的实际估计误差（含积分/模型近似），不从结果中扣除，也不代表实物精度",
+    "before": [
+      {
+        "name": "control_1p2",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 2.2E-05,
+        "final_pos_error_m": 2.2E-05
+      },
+      {
+        "name": "contact_stop_1p2",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 0.000209,
+        "final_pos_error_m": 2.2E-05
+      },
+      {
+        "name": "contact_reverse_1p2",
+        "accepted": 218,
+        "gated_innovation": 32,
+        "max_pos_error_m": 0.884978,
+        "final_pos_error_m": -0.419978
+      },
+      {
+        "name": "contact_stop_1p5",
+        "accepted": 218,
+        "gated_innovation": 32,
+        "max_pos_error_m": 0.884973,
+        "final_pos_error_m": -0.419973
+      },
+      {
+        "name": "single_bad_frame_1p2",
+        "accepted": 249,
+        "gated_innovation": 1,
+        "max_pos_error_m": 2.2E-05,
+        "final_pos_error_m": 2.2E-05
+      }
+    ],
+    "after": [
+      {
+        "name": "control_1p2",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 2.2E-05,
+        "final_pos_error_m": 2.2E-05
+      },
+      {
+        "name": "contact_stop_1p2",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 0.002382,
+        "final_pos_error_m": -0.002382
+      },
+      {
+        "name": "contact_reverse_1p2",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 0.002983,
+        "final_pos_error_m": -0.002983
+      },
+      {
+        "name": "contact_stop_1p5",
+        "accepted": 250,
+        "gated_innovation": 0,
+        "max_pos_error_m": 0.002976,
+        "final_pos_error_m": -0.002976
+      },
+      {
+        "name": "single_bad_frame_1p2",
+        "accepted": 249,
+        "gated_innovation": 1,
+        "max_pos_error_m": 2.2E-05,
+        "final_pos_error_m": 2.2E-05
+      }
+    ]
+  },
+  "anomaly_probe_gate_outcome": {
+    "before": {
+      "control_gated": 0,
+      "plus3_gated": 1,
+      "plus5_gated": 1,
+      "stationary_plus3_gated": 1
+    },
+    "after": {
+      "control_gated": 0,
+      "plus3_gated": 1,
+      "plus5_gated": 1,
+      "stationary_plus3_gated": 1
+    }
+  },
+  "overlap_episode_note": "一个 400 ms 窗口按同一个测量扰动 episode 处理，同一窗口内不同事件时间按较大速度方差合并；这是同一次扰动的保守表示，不是独立多次冲量的统计上界或误拒/误接率校准。",
+  "evidence_notes": {
+    "abi": "before 用 059a576 include 快照 + 重建 NIS-only 库；after 用提交 44fc223 的头/库；非同一二进制、不声称 ABI 混用。",
+    "input": "物理轨迹与观测相同；after 仅对接触用例额外注入同一本机测量扰动事件的 ImuSample.impulse_time_us/impulse_uncertainty_mps。",
+    "fingerprints": "work/uwb-free-validation-20261026/flow-review/evidence-fingerprints.json",
+    "v1": "v1 接触结果（右端累加真值，control 含 0.024 m 时间原点偏置）保留原名并另存 .v1 别名，不作为最终数字。"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "harness": "flow_anomaly_probe",
+  "estimator": "companion::Estimator fuseOpticalFlow (current source)",
+  "config": {"rate_hz": 50, "dt_us": 20000, "warmup_steps": 200, "inject_step": 200, "total_steps": 500,
+    "flow_quality": 0.950, "flow_variance_m2s2": 0.000400, "height_assist": true,
+    "imu": "attitude_valid, acceleration=0, yaw=0", "baseline_body_vx_mps": 0.5},
+  "pre_injection_state": {"step": 199,
+    "x_m": 1.989991, "y_m": 0.000000, "yaw_rad": 0.000000000, "vx_mps": 0.500000, "vy_mps": 0.000000, "vz_mps": 0.000000,
+    "Pxx": 0.250066592, "Pyy": 0.349516040, "Pyaw": 0.033163878, "Pvxvx": 0.000390547, "Pvyvy": 0.008679259, "Pxvx": 0.000004516, "Pyvy": 0.027022992,
+    "xy_valid": true, "flow_valid": true, "mode": "FLOW_DRIFT"},
+  "comparison": {
+  "anomaly_plus3_on_0p5": {
+    "peak_velocity_error_mps": 0.000000,
+    "velocity_recovery_steps": 0,
+    "velocity_recovery_ms": 0,
+    "peak_yaw_error_rad": 0.000000000,
+    "yaw_recovery_steps": 0,
+    "peak_pxx_ratio_vs_control": 1.000005,
+    "position_offset_at_inject_m": 0.000000,
+    "position_offset_at_end_m": 0.000000,
+    "any_xy_valid_drop": false,
+    "any_flow_valid_drop": false,
+    "max_innovation_norm_mps": 3.000000
+  },
+  "anomaly_plus5_on_0p5": {
+    "peak_velocity_error_mps": 0.000000,
+    "velocity_recovery_steps": 0,
+    "velocity_recovery_ms": 0,
+    "peak_yaw_error_rad": 0.000000000,
+    "yaw_recovery_steps": 0,
+    "peak_pxx_ratio_vs_control": 1.000005,
+    "position_offset_at_inject_m": 0.000000,
+    "position_offset_at_end_m": 0.000000,
+    "any_xy_valid_drop": false,
+    "any_flow_valid_drop": false,
+    "max_innovation_norm_mps": 5.000000
+  },
+  "anomaly_plus3_stationary": {
+    "peak_velocity_error_mps": 0.000000,
+    "velocity_recovery_steps": 0,
+    "velocity_recovery_ms": 0,
+    "peak_yaw_error_rad": 0.000000000,
+    "yaw_recovery_steps": 0,
+    "peak_pxx_ratio_vs_control": 1.000005,
+    "position_offset_at_inject_m": 0.000000,
+    "position_offset_at_end_m": 0.000000,
+    "any_xy_valid_drop": false,
+    "any_flow_valid_drop": false,
+    "max_innovation_norm_mps": 3.000000
+  }
+  },
+  "mahalanobis": {
+    "note": "外部按 S=HPHᵀ+R 复算（yaw 恒 0、姿态增量为单位阵），仅用于核对门限余量",
+    "gate_threshold": 13.816,
+    "control_max": 0.000121, "control_p50": 0.000000, "control_p95": 0.000000, "control_p99": 0.000000,
+    "injection_plus3": 1548.626927, "injection_plus5": 4301.741464, "injection_stationary_plus3": 1548.626927
+  },
+  "gate_outcome": {"control_gated": 0, "plus3_gated": 1, "plus5_gated": 1, "stationary_plus3_gated": 1},
+  "input_schedule": [
+    {"step": 0, "order": "predict->height->flow", "t_us": 1000000, "imu_us": 1000000, "height_us": 1000000, "flow_us": 1000000, "flow_vx_mps": 0.5000},
+    {"step": 1, "order": "predict->height->flow", "t_us": 1020000, "imu_us": 1020000, "height_us": 1020000, "flow_us": 1020000, "flow_vx_mps": 0.5000},
+    {"step": 199, "order": "predict->height->flow", "t_us": 4980000, "imu_us": 4980000, "height_us": 4980000, "flow_us": 4980000, "flow_vx_mps": 0.5000},
+    {"step": 200, "order": "predict->height->flow", "t_us": 5000000, "imu_us": 5000000, "height_us": 5000000, "flow_us": 5000000, "flow_vx_mps": 0.5000},
+    {"step": 201, "order": "predict->height->flow", "t_us": 5020000, "imu_us": 5020000, "height_us": 5020000, "flow_us": 5020000, "flow_vx_mps": 0.5000},
+    {"step": 499, "order": "predict->height->flow", "t_us": 10980000, "imu_us": 10980000, "height_us": 10980000, "flow_us": 10980000, "flow_vx_mps": 0.5000}
+  ],
+  "injection_trace": {
+    "note": "step/inject 后逐帧 vx、x 与对照的差值；单位 m/s、m、rad",
+    "anomaly_plus3_on_0p5": [
+      {"step": 199, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 200, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 3.000000, "mahalanobis": 1548.6269, "accepted": false, "gated": true, "reason": "flow_innovation_gated"},
+      {"step": 201, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 202, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 203, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 204, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 205, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 206, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 207, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 208, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"}
+    ],
+    "anomaly_plus5_on_0p5": [
+      {"step": 199, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 200, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 5.000000, "mahalanobis": 4301.7415, "accepted": false, "gated": true, "reason": "flow_innovation_gated"},
+      {"step": 201, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 202, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 203, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 204, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 205, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 206, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 207, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"},
+      {"step": 208, "vx_mps": 0.500000, "dvx_vs_control": 0.000000, "dx_vs_control": 0.000000, "dyaw_vs_control": 0.000000000, "innovation": 0.000000, "mahalanobis": 0.0000, "accepted": true, "gated": false, "reason": "optical_flow_velocity"}
+    ]
+  }
+}

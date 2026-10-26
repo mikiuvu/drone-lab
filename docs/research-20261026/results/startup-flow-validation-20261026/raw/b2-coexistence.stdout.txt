@@ -1,0 +1,7 @@
+[0/1] Re-running CMake...
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/d/Robomaster code/drone/build/board-coexistence-riscv64/loc
+[1/3] Building CXX object companion/CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[2/3] Linking CXX static library companion/libcompanion_core.a
+[3/3] Linking CXX executable board_localization_replay

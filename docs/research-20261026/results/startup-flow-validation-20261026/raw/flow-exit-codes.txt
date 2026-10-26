@@ -1,0 +1,13 @@
+head=239e56f2de7c105e27a8e0f2ac4ebff2593fae8e
+estimator.cpp_sha256=db8414efcc7ba969b41e484662662df9a91b2528013d3bb10733b0f5114fefb0
+libcompanion_core.a_sha256=1ac36e830c1097cea1b36d39ef248c06c18d00b4bcf9129972f64beb7e4115b1
+toolchain=/usr/bin/g++ 11.4.0 (Ubuntu-22.04), /usr/bin/cmake + Ninja
+steps:
+  step=cmake-configure exit=0
+  step=cmake-build exit=0
+  step=test_flow_outliers exit=0
+  step=test_flow_cooperation exit=0
+  step=test_static_landmark exit=0
+  step=test_estimator_stability exit=0
+  step=probe-compile exit=0
+  step=probe-run exit=0

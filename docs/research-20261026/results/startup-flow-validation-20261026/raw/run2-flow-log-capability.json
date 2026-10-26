@@ -1,0 +1,39 @@
+{
+  "run": "run_20261026_122520",
+  "question": "现有飞行日志与 ULog 能否重构 1 号原始光流测量与光流预测残差",
+  "answer": "no",
+  "available": {
+    "flow_fusion_records": "companion_1.jsonl 中 kind=fusion, sensor_kind=optical_flow：accepted/gated/stale/degenerate/inliers/reason/sim_time_us（无 innovation_norm，无原始光流）",
+    "estimate_records": "kind=estimate：位姿、速度、位姿协方差子块、xy_valid/flow_valid/localization_mode（无原始光流，无新息）",
+    "phase_timeline": "team_status.json / run2-fixed-loss-analysis.json 的阶段与 skipped 序列"
+  },
+  "missing": [
+    "光流原始测量（vx_body_mps、vy_body_mps、quality、variance_m2s2）：日志无 flow_input 记录",
+    "光流新息 innovation_norm：runner.cpp 的 fusion lambda 只对 ToF 写 residual_rms_m",
+    "光流 NIS/mahalanobis 统计量：FusionReport 未携带该字段"
+  ],
+  "uls": {
+    "found": false,
+    "note": "run 目录与 logs 下无 .ulg；px4_*.log 是 PX4 文本启动日志（约 5.5 KB），不含光流主题"
+  },
+  "window_vehicle1_36_41s": {
+    "flow_fusion_records": 250,
+    "accepted": 172,
+    "flow_innovation_gated": 61,
+    "flow_quality_gate": 17,
+    "first_flow_innovation_gated_s": 36.981,
+    "last_flow_innovation_gated_s": 39.901
+  },
+  "interpretation_limit": "gated=true 只表示该帧被新息门拒绝，不能据此判定测量错误；该窗口位于 1 号真实碰撞后的动态段，需原始光流与残差才能区分",
+  "minimal_opt_in_recording": {
+    "goal": "在不改默认行为的前提下，按需记录原始光流与光流新息，供后续复现该窗口",
+    "flag": "DRONE_RECORD_FLOW_INPUT=1（与既有 DRONE_RECORD_IMU_INPUT 同风格）",
+    "records": [
+      "flow_input: sim_time_us、vx_body_mps、vy_body_mps、quality、variance_m2s2（原始测量）",
+      "fusion(sensor_kind=optical_flow) 增加 innovation_norm（FusionReport 已有该值，runner 侧直接写入）"
+    ],
+    "optional": "若需精确复现门限判定，在 FusionReport 增加一个 NIS 字段并由 estimator 赋值；否则可离线用 estimate 的协方差与 attitude 历史重算",
+    "scope": "仅 runner.cpp 记录点；可选一处 estimator.cpp 字段",
+    "status": "方案草案，未改生产源码，未开新仿真"
+  }
+}

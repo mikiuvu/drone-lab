@@ -1,0 +1,24 @@
+{
+  "head": "059a5766eb3320c09d5f220d94c81d8c0556740a",
+  "command": "/home/devcontainers/drone-sim/build-research-uwb-free/localization_study --terrain simulation/models/terrain/rmuc_2027/terrain_triangles.f32 --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --scenarios simulation/research/scenarios.json --output work/uwb-free-validation-20261026/flight/evidence/study-after/localization-study.json --trace .../localization-study.trace.jsonl --start 7 --seconds 12 --eval-start 3 --no-landing --seeds 2027 --jobs 2",
+  "study_exit": 0,
+  "build_exit": 0,
+  "runs": 12,
+  "input_checksum_all_equal": true,
+  "regressions": 0,
+  "max_abs_delta_over_rmse_p50_p95_valid": 0.0,
+  "inputs": {
+    "terrain_sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6",
+    "trajectory_sha256": "245328ffa0a9c9afd68b72ca09754f258128549fae1f7e4138cd335d66cd54aa",
+    "scenarios_sha256": "b08e28a61735b55ba434e81429823bfd3ad638e485e996037ef46427fc18d86b",
+    "before_study_sha256": "1e2a009a35b9e5031ad7d586a3501378ff5dde14d2f3b1b44aa7809a68236410"
+  },
+  "artifacts": {
+    "json_sha256": "1e2a009a35b9e5031ad7d586a3501378ff5dde14d2f3b1b44aa7809a68236410",
+    "json_bytes": 52495,
+    "trace_sha256": "6ff977c5ce6d5b5d12dac5115a28af459a0062fc45a3ff64171a6390de20dab7",
+    "trace_bytes": 1111047,
+    "stdout_log": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\flight\\evidence\\study-after\\localization-study.stdout.log"
+  },
+  "note": "离线 study 不输出 flow gate 计数；B 的 gate 效果由 test_flow_outliers 覆盖，本窗口 12 组融合输出与改动前逐位一致，无回退。"
+}

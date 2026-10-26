@@ -1,0 +1,95 @@
+{
+  "task": "uwb-free-validation-20261026/phase2",
+  "head": "059a5766eb3320c09d5f220d94c81d8c0556740a",
+  "rebuilt_utc": "2026-10-26T04:10Z..04:13Z (local 12:10..12:13)",
+  "build_exits": {
+    "nano_algorithms": 0,
+    "coexistence": 0,
+    "localization_realtime": 0,
+    "companion_tests": 0
+  },
+  "old_lib_preserved": {
+    "path": "work/uwb-free-validation-20261026/flow-review/before-libcompanion_core.a",
+    "sha256": "9279892d2d8a60b65e3a3d0cb7ebde0cd2563809b0a76b88e61b73064e2007f1"
+  },
+  "nano_build_manifest_binary_sha256": "6b99947af471e324988dd77632b189af976d48ef0d5d4183621868dcdad6de16",
+  "uwb_negative_pattern": "fuseUwb|fuseAnchorRange|parseUwbDatagram|parseAnchorRangeDatagram|UwbPeerSample|uwb_anchor|uwb_range|uwb_bearing|uwb_xy|uwb_innovation|uwb_geometry|uwb_or_peer|last_uwb_us_|last_anchor_us_",
+  "false_positive_note": "drone_companion_runner 的 companion::GyroYawSource::breakAnchor 是陀螺仪 yaw 连续性锚点，不是 UWB",
+  "binaries": [
+    {
+      "name": "algorithm_load_test",
+      "path": "build/nano-algorithms/algorithm_load_test",
+      "arch": "riscv64-musl",
+      "cache": "build/nano-algorithms",
+      "target": "algorithm_load_test",
+      "bytes": 521792,
+      "mtime": "2026-10-26 12:10:02",
+      "sha256": "6b99947af471e324988dd77632b189af976d48ef0d5d4183621868dcdad6de16",
+      "file_arch": "ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64xthead.so.1, with debug_info, not stripped",
+      "nm_exit": 0,
+      "nm_uwb_symbol_hits": 0,
+      "precise_uwb_byte_hits": 0,
+      "gate_string_flow_innovation_gated_present": true
+    },
+    {
+      "name": "coexistence_replay",
+      "path": "build/board-coexistence-riscv64/loc/board_localization_replay",
+      "arch": "riscv64-musl",
+      "cache": "build/board-coexistence-riscv64/loc",
+      "target": "board_localization_replay",
+      "bytes": 381040,
+      "mtime": "2026-10-26 12:10:38",
+      "sha256": "3cb31b4a1daa6174bf104f0ba6f45a3fc52d202fc76bf34ec3849df5c0d059b5",
+      "file_arch": "ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64xthead.so.1, with debug_info, not stripped",
+      "nm_exit": 0,
+      "nm_uwb_symbol_hits": 0,
+      "precise_uwb_byte_hits": 0,
+      "gate_string_flow_innovation_gated_present": true
+    },
+    {
+      "name": "localization_replay",
+      "path": "build/localization-realtime-riscv64/board_localization_replay",
+      "arch": "riscv64-musl",
+      "cache": "build/localization-realtime-riscv64",
+      "target": "board_localization_replay",
+      "bytes": 381040,
+      "mtime": "2026-10-26 12:11:21",
+      "sha256": "3cb31b4a1daa6174bf104f0ba6f45a3fc52d202fc76bf34ec3849df5c0d059b5",
+      "file_arch": "ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64xthead.so.1, with debug_info, not stripped",
+      "nm_exit": 0,
+      "nm_uwb_symbol_hits": 0,
+      "precise_uwb_byte_hits": 0,
+      "gate_string_flow_innovation_gated_present": true
+    },
+    {
+      "name": "drone_companion_runner",
+      "path": "build/companion-tests/drone_companion_runner",
+      "arch": "x86-64",
+      "cache": "build/companion-tests",
+      "target": "drone_companion_runner",
+      "bytes": 90001192,
+      "mtime": "2026-10-26 12:12:37",
+      "sha256": "0d17ed62b04aa89bda57a074e2d9e77fb5b571fdad7a0f1caea77ea3443de7a5",
+      "file_arch": "ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=c73902ac7e66052cb1058c3643690596e280fae8, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "nm_exit": 0,
+      "nm_uwb_symbol_hits": 0,
+      "precise_uwb_byte_hits": 0,
+      "gate_string_flow_innovation_gated_present": true
+    },
+    {
+      "name": "test_companion",
+      "path": "build/companion-tests/test_companion",
+      "arch": "x86-64",
+      "cache": "build/companion-tests",
+      "target": "test_companion",
+      "bytes": 66738696,
+      "mtime": "2026-10-26 12:12:36",
+      "sha256": "8b37a63e8059552bc06ba91333f49af9d47c576e5dd5ed579c31490491beb768",
+      "file_arch": "ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8695dbdaaf309526f1b4a5e60a10e541379c4478, for GNU/Linux 3.2.0, with debug_info, not stripped",
+      "nm_exit": 0,
+      "nm_uwb_symbol_hits": 0,
+      "precise_uwb_byte_hits": 0,
+      "gate_string_flow_innovation_gated_present": true
+    }
+  ]
+}

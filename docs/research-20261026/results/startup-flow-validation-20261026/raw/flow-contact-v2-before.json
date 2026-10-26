@@ -1,0 +1,29 @@
+{
+  "probe": "flow_contact_probe_v2",
+  "event_annotation": false,
+  "truth_position": "sample-time defined; x(t0)=0; trapezoidal over piecewise-linear velocity",
+  "estimator_position_integration": "zero-order hold of state velocity per step",
+  "config": {"rate_hz": 50, "dt_us": 20000, "steps": 250, "contact_step": 100, "imu_invalid_steps": 20, "flow_quality": 0.95, "flow_variance_m2s2": 0.0004},
+  "cases": [
+    {"name": "control_1p2", "v0_mps": 1.20, "imu_invalid_400ms": false, "single_bad_frame": false,
+     "accepted": 250, "gated_innovation": 0, "gated_quality": 0, "stale": 0,
+     "flow_valid_steps": 250, "xy_valid_steps": 250, "steps": 250,
+     "max_pos_error_m": 0.000022, "final_pos_error_m": 0.000022, "final_est_vx_mps": 1.200000, "final_truth_v_mps": 1.200000},
+    {"name": "contact_stop_1p2", "v0_mps": 1.20, "imu_invalid_400ms": true, "single_bad_frame": false,
+     "accepted": 250, "gated_innovation": 0, "gated_quality": 0, "stale": 0,
+     "flow_valid_steps": 250, "xy_valid_steps": 250, "steps": 250,
+     "max_pos_error_m": 0.000209, "final_pos_error_m": 0.000022, "final_est_vx_mps": 0.000000, "final_truth_v_mps": 0.000000},
+    {"name": "contact_reverse_1p2", "v0_mps": 1.20, "imu_invalid_400ms": true, "single_bad_frame": false,
+     "accepted": 218, "gated_innovation": 32, "gated_quality": 0, "stale": 0,
+     "flow_valid_steps": 243, "xy_valid_steps": 243, "steps": 250,
+     "max_pos_error_m": 0.884978, "final_pos_error_m": -0.419978, "final_est_vx_mps": -0.300000, "final_truth_v_mps": -0.300000},
+    {"name": "contact_stop_1p5", "v0_mps": 1.50, "imu_invalid_400ms": true, "single_bad_frame": false,
+     "accepted": 218, "gated_innovation": 32, "gated_quality": 0, "stale": 0,
+     "flow_valid_steps": 243, "xy_valid_steps": 243, "steps": 250,
+     "max_pos_error_m": 0.884973, "final_pos_error_m": -0.419973, "final_est_vx_mps": 0.000000, "final_truth_v_mps": 0.000000},
+    {"name": "single_bad_frame_1p2", "v0_mps": 1.20, "imu_invalid_400ms": false, "single_bad_frame": true,
+     "accepted": 249, "gated_innovation": 1, "gated_quality": 0, "stale": 0,
+     "flow_valid_steps": 250, "xy_valid_steps": 250, "steps": 250,
+     "max_pos_error_m": 0.000022, "final_pos_error_m": 0.000022, "final_est_vx_mps": 1.200000, "final_truth_v_mps": 1.200000}
+  ]
+}

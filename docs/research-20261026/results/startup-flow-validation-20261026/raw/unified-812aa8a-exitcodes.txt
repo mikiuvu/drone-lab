@@ -1,0 +1,10 @@
+unified_preflight_pgrep exit=1
+build_host exit=0
+build_rv exit=0
+ctest exit=0
+preflight_pgrep exit=1
+bounded_trial exit=0
+verify_shutdown exit=0
+pgrep exit=1
+physical_validation exit=1
+localization_metrics exit=0

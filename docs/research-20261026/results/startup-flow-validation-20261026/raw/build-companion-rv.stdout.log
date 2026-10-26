@@ -1,0 +1,28 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/devcontainers/drone-sim/build-companion-rv
+Consolidate compiler generated dependencies of target companion_periodic_worker
+Consolidate compiler generated dependencies of target companion_core
+[ 10%] Built target companion_periodic_worker
+[ 15%] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+Consolidate compiler generated dependencies of target companion_camera_metadata
+[ 25%] Built target companion_camera_metadata
+Consolidate compiler generated dependencies of target team_mission
+[ 30%] Building CXX object CMakeFiles/team_mission.dir/src/team_mission.cpp.o
+[ 35%] Linking CXX static library libteam_mission.a
+[ 35%] Built target team_mission
+Consolidate compiler generated dependencies of target team_coordinator
+[ 40%] Linking CXX executable team_coordinator
+[ 45%] Built target team_coordinator
+[ 50%] Linking CXX static library libcompanion_core.a
+[ 60%] Built target companion_core
+Consolidate compiler generated dependencies of target companion_protocol
+Consolidate compiler generated dependencies of target companion_vision_worker
+[ 70%] Built target companion_protocol
+[ 80%] Built target companion_vision_worker
+Consolidate compiler generated dependencies of target replay_prediction
+Consolidate compiler generated dependencies of target drone_companion_runner
+[ 85%] Linking CXX executable replay_prediction
+[ 90%] Linking CXX executable drone_companion_runner
+[ 95%] Built target replay_prediction
+[100%] Built target drone_companion_runner

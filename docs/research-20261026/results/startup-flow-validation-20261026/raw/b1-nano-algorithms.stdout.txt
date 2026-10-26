@@ -1,0 +1,17 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/d/Robomaster code/drone/build/nano-algorithms
+Consolidate compiler generated dependencies of target companion_periodic_worker
+[ 15%] Built target companion_periodic_worker
+Consolidate compiler generated dependencies of target companion_core
+[ 23%] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[ 30%] Linking CXX static library libcompanion_core.a
+[ 46%] Built target companion_core
+Consolidate compiler generated dependencies of target companion_rm_auto_aim
+[ 61%] Built target companion_rm_auto_aim
+Consolidate compiler generated dependencies of target companion_vision_worker
+[ 76%] Built target companion_vision_worker
+Consolidate compiler generated dependencies of target algorithm_load_test
+[ 84%] Building CXX object CMakeFiles/algorithm_load_test.dir/src/team_mission.cpp.o
+[ 92%] Linking CXX executable algorithm_load_test
+[100%] Built target algorithm_load_test

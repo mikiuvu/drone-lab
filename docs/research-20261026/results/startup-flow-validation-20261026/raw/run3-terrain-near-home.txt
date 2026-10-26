@@ -1,0 +1,9 @@
+mesh triangles=776888 bounds=[-14.000003    -8.001565    -0.29999992] .. [14.        8.001565  3.499   ]
+v0 r=2.0m: band_triangles=35908 vertical(|nz|<0.3)=17312 horizontal(|nz|>0.9)=6015 other=12581 z_range=(0.38,2.86)
+v0 r=4.0m: band_triangles=53262 vertical(|nz|<0.3)=26225 horizontal(|nz|>0.9)=9266 other=17771 z_range=(0.38,2.86)
+v1 r=2.0m: band_triangles=35950 vertical(|nz|<0.3)=17363 horizontal(|nz|>0.9)=6004 other=12583 z_range=(0.38,2.86)
+v1 r=4.0m: band_triangles=53262 vertical(|nz|<0.3)=26225 horizontal(|nz|>0.9)=9266 other=17771 z_range=(0.38,2.86)
+v2 r=2.0m: band_triangles=39792 vertical(|nz|<0.3)=19301 horizontal(|nz|>0.9)=6707 other=13784 z_range=(0.38,2.86)
+v2 r=4.0m: band_triangles=53262 vertical(|nz|<0.3)=26225 horizontal(|nz|>0.9)=9266 other=17771 z_range=(0.38,2.86)
+v3 r=2.0m: band_triangles=39775 vertical(|nz|<0.3)=19291 horizontal(|nz|>0.9)=6707 other=13777 z_range=(0.38,2.86)
+v3 r=4.0m: band_triangles=53262 vertical(|nz|<0.3)=26225 horizontal(|nz|>0.9)=9266 other=17771 z_range=(0.38,2.86)

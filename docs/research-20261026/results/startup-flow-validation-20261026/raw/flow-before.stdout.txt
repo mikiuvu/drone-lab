@@ -1,0 +1,4 @@
+control final: x=4.9900 vx=0.5000
+anomaly+3: peak_dv=2.7826 recovery_steps=2 pos_offset_end=0.0600 peak_dyaw=0.000e+00
+anomaly+5: peak_dv=4.6377 recovery_steps=2 pos_offset_end=0.1000 peak_dyaw=0.000e+00
+stationary+3: peak_dv=2.7826 recovery_steps=2 pos_offset_end=0.0600

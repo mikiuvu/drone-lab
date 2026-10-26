@@ -1,0 +1,52 @@
+{
+  "task": "uwb-free-validation-20261026/flow-review",
+  "head": "239e56f2de7c105e27a8e0f2ac4ebff2593fae8e",
+  "harness_source": "flow_anomaly_probe.cpp",
+  "harness_source_sha256": "cef5507f7c97cb8f8f5b511dd8cbae47476e36c10c6706fe29c1a320af72f141",
+  "harness_build": "wsl --exec /usr/bin/g++ -std=c++17 -O2 -I simulation/companion/include -I /usr/include/eigen3",
+  "inputs": "50 Hz；每步 predict(IMU: attitude_valid, accel=0, yaw=0) -> fuseHeightAssist(z=1.0) -> fuseOpticalFlow(0.5 m/s, quality 0.95, variance 4e-4)；第 200 步单帧替换为 3.5 / 5.5 / 3.0 m/s",
+  "before": {
+    "label": "pre-fix",
+    "libcompanion_core_a": "build/companion-tests/libcompanion_core.a",
+    "lib_sha256": "9279892d2d8a60b65e3a3d0cb7ebde0cd2563809b0a76b88e61b73064e2007f1",
+    "lib_mtime": "2026-10-26 02:33:24",
+    "artifacts": {
+      "before-result.json": "7b082ba52b36855eb22d85047b5d175884717335e4668b39faa61d0927e8a4a1",
+      "before.stdout.txt": "1e767b14a7dd8d1f072b0a7d5636076f2b1435ef1c7008aad6e996842ec51cb9",
+      "before.stderr.txt": "e816706cd44ce0c6c65a7a7938be8103514f7c899694c8240d844f74319b7f98"
+    },
+    "gate_outcome": { "control_gated": 0, "plus3_gated": 0, "plus5_gated": 0, "stationary_plus3_gated": 0 },
+    "injection_mahalanobis": { "plus3": 1548.626927, "plus5": 4301.741464 },
+    "peak_velocity_error_mps": { "plus3": 2.782649, "plus5": 4.637748 },
+    "position_offset_at_end_m": { "plus3": 0.060000, "plus5": 0.100000 }
+  },
+  "after": {
+    "label": "post-fix",
+    "libcompanion_core_a": "work/uwb-free-validation-20261026/flow-review/build/libcompanion_core.a",
+    "lib_sha256": "1ac36e830c1097cea1b36d39ef248c06c18d00b4bcf9129972f64beb7e4115b1",
+    "estimator_source_sha256": "db8414efcc7ba969b41e484662662df9a91b2528013d3bb10733b0f5114fefb0",
+    "artifacts": {
+      "after-result.json": "b367f0b5462aa7dd581978b78ecd644a575e02b4ff954a0630f77aec7e35ac8a",
+      "after.stdout.txt": "13392874d202cc93668867cd7afca6ef0b3ef73cd6471ebc25752d7928d64672",
+      "after.stderr.txt": "e816706cd44ce0c6c65a7a7938be8103514f7c899694c8240d844f74319b7f98"
+    },
+    "gate_outcome": { "control_gated": 0, "plus3_gated": 1, "plus5_gated": 1, "stationary_plus3_gated": 1 },
+    "injection_mahalanobis": { "plus3": 1548.626927, "plus5": 4301.741464 },
+    "peak_velocity_error_mps": { "plus3": 0.0, "plus5": 0.0 },
+    "position_offset_at_end_m": { "plus3": 0.0, "plus5": 0.0 },
+    "rejected_report": {
+      "accepted": false,
+      "gated": true,
+      "reason": "flow_innovation_gated",
+      "innovation_norm_mps": { "plus3": 3.0, "plus5": 5.0 }
+    }
+  },
+  "gate": {
+    "criterion": "NIS = rᵀ(HPHᵀ+R)⁻¹r",
+    "threshold": 13.816,
+    "dof": 2,
+    "quantile": "chi-square 99.9%",
+    "control_max_mahalanobis": 0.000121,
+    "control_gated_frames": 0
+  }
+}

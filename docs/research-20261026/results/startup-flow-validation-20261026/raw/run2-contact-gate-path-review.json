@@ -1,0 +1,37 @@
+{
+  "run": "run_20261026_122520",
+  "scope": "只读评审接触后光流门限的模型假设；未改生产源码，未开新仿真",
+  "excluded_hypothesis": {
+    "hypothesis": "fuseMapContact 的零法向速度伪观测（noise 0.0025）与真实反弹不一致",
+    "status": "本 run 不在该路径上",
+    "evidence": "runner.cpp:737 的 fuseMapContact 调用由 !visual_contact 保护；本 run visual_contact=true、impact confirmation=armor_pressure，该调用未执行"
+  },
+  "executed_path": {
+    "pressure_confirmation": "runner.cpp:574-589：armor_pressure(qualified) -> last_impact_us=stamp 并 emit impact(confirmation=armor_pressure)；压力只作命中反馈，不写入估计器",
+    "sensor_disturbance": "runner.cpp:476：sensor_disturbance()=max(last_impact_us,last_collision_us,pending_collision.since_us)",
+    "effects_400ms": [
+      "runner.cpp:748：IMU acceleration_valid=false，predict 用零加速度，速度被冻结",
+      "runner.cpp:599 与 1445：ToF 提交与融合暂停 400 ms",
+      "runner.cpp:1359：任务速度参考置零（impact_settle_s 默认 0.4 s）",
+      "runner.cpp:1390：impact_recovery 姿态保持"
+    ],
+    "flow_not_suppressed": "runner.cpp:597：光流无条件融合，不受 sensor_disturbance 影响"
+  },
+  "flow_time_domain": {
+    "generation": "peer_height_system.cc:225-231：相邻两次位姿差除以间隔得到速度（后向差分平均），实测间隔 20000 us",
+    "estimator": "fuseOpticalFlow 只把姿态回退到曝光时刻，速度与当前状态速度比较，不回滚过去的速度（estimator.hpp 注）",
+    "mismatch": "撞击后估计器速度被冻结而真实速度在变，且光流是 20 ms 平均；两者时域口径不同"
+  },
+  "gate": "NIS 13.816 用 S=HPHᵀ+R，不含扰动信息，无法区分“模型被冻结”与“测量错误”",
+  "evidence": {
+    "pressure_s": 36.968,
+    "pressure_force_n": 303.0741,
+    "first_flow_innovation_gated_s": 36.981,
+    "last_flow_innovation_gated_s": 39.901,
+    "flow_innovation_gated_count_36_41s": 61,
+    "flow_interval_us": 20000
+  },
+  "open_question": "400 ms 抑制只覆盖约 36.97-37.37 s，而 gate 持续到 39.90 s；被拒绝的帧不修正状态，可能延长不一致，需原始光流与残差确认",
+  "missing_inputs": ["原始光流 vx_body_mps/vy_body_mps/quality/variance_m2s2", "光流 innovation_norm", "光流 NIS"],
+  "not_concluded": "不判定光流测量错误；不放宽固定 NIS 门限"
+}

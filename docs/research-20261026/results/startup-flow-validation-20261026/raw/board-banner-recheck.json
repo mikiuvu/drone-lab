@@ -1,0 +1,28 @@
+[
+  {
+    "target": "10.132.85.1",
+    "icmp_status": "Success",
+    "icmp_latency_ms": 0,
+    "connect": "ok",
+    "read": "eof",
+    "bytes": 0,
+    "banner": null,
+    "error": null,
+    "started_utc": "2026-10-26T04:17:47.911Z",
+    "finished_utc": "2026-10-26T04:17:47.946Z",
+    "elapsed_ms": 27
+  },
+  {
+    "target": "10.132.86.1",
+    "icmp_status": "Success",
+    "icmp_latency_ms": 0,
+    "connect": "ok",
+    "read": "eof",
+    "bytes": 0,
+    "banner": null,
+    "error": null,
+    "started_utc": "2026-10-26T04:17:47.968Z",
+    "finished_utc": "2026-10-26T04:17:47.974Z",
+    "elapsed_ms": 5
+  }
+]

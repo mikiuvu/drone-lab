@@ -1,0 +1,13 @@
+{
+  "tag": "run2-fixed",
+  "run": "run_20261026_122520",
+  "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_122520",
+  "map": "/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json",
+  "sim_seconds": 220,
+  "mission": "team_contact",
+  "bounded_trial_exit": 0,
+  "verify_shutdown_exit": 0,
+  "pgrep_exit": 1,
+  "physical_validation_exit": 1,
+  "localization_metrics_exit": 0
+}

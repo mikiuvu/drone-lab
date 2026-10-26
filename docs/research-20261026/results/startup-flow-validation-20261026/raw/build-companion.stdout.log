@@ -1,0 +1,91 @@
+Consolidate compiler generated dependencies of target companion_periodic_worker
+Consolidate compiler generated dependencies of target companion_core
+[  2%] Built target companion_periodic_worker
+[  4%] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+Consolidate compiler generated dependencies of target companion_camera_metadata
+[  6%] Built target companion_camera_metadata
+[  9%] Built target team_mission
+Consolidate compiler generated dependencies of target test_camera_metadata
+[ 12%] Built target test_camera_metadata
+Consolidate compiler generated dependencies of target test_flight_feedback
+[ 15%] Built target test_flight_feedback
+Consolidate compiler generated dependencies of target test_imu_clock
+[ 17%] Built target test_imu_clock
+Consolidate compiler generated dependencies of target test_periodic_worker
+[ 20%] Built target test_periodic_worker
+[ 23%] Built target test_team_mission
+[ 26%] Built target test_variable_team
+Consolidate compiler generated dependencies of target team_coordinator
+[ 28%] Built target team_coordinator
+[ 30%] Linking CXX static library libcompanion_core.a
+[ 32%] Built target companion_core
+Consolidate compiler generated dependencies of target companion_rm_auto_aim
+Consolidate compiler generated dependencies of target companion_protocol
+[ 35%] Built target companion_protocol
+[ 38%] Built target companion_rm_auto_aim
+Consolidate compiler generated dependencies of target test_imu_attitude
+Consolidate compiler generated dependencies of target test_imu_yaw
+[ 39%] Linking CXX executable test_imu_attitude
+[ 41%] Linking CXX executable test_imu_yaw
+[ 42%] Built target test_imu_attitude
+Consolidate compiler generated dependencies of target test_intercept
+[ 43%] Linking CXX executable test_intercept
+[ 45%] Built target test_imu_yaw
+Consolidate compiler generated dependencies of target test_vision_delay
+[ 46%] Linking CXX executable test_vision_delay
+[ 47%] Built target test_intercept
+Consolidate compiler generated dependencies of target test_periodic_motion
+[ 49%] Linking CXX executable test_periodic_motion
+[ 50%] Built target test_vision_delay
+Consolidate compiler generated dependencies of target test_visual_guidance
+[ 52%] Linking CXX executable test_visual_guidance
+[ 53%] Built target test_periodic_motion
+Consolidate compiler generated dependencies of target test_companion
+[ 54%] Built target test_visual_guidance
+Consolidate compiler generated dependencies of target test_estimator_stability
+[ 56%] Linking CXX executable test_estimator_stability
+[ 57%] Linking CXX executable test_companion
+[ 58%] Built target test_estimator_stability
+Consolidate compiler generated dependencies of target test_flow_cooperation
+[ 60%] Linking CXX executable test_flow_cooperation
+[ 61%] Built target test_companion
+[ 63%] Building CXX object CMakeFiles/test_flow_outliers.dir/mnt/d/Robomaster_code/drone/simulation/tests/test_flow_outliers.cpp.o
+[ 64%] Built target test_flow_cooperation
+Consolidate compiler generated dependencies of target test_static_landmark
+[ 65%] Linking CXX executable test_static_landmark
+[ 67%] Built target test_static_landmark
+Consolidate compiler generated dependencies of target test_tof_bounded_recovery
+[ 68%] Linking CXX executable test_tof_bounded_recovery
+[ 69%] Linking CXX executable test_flow_outliers
+[ 71%] Built target test_tof_bounded_recovery
+Consolidate compiler generated dependencies of target test_armor_tracker
+[ 72%] Linking CXX executable test_armor_tracker
+[ 73%] Built target test_armor_tracker
+Consolidate compiler generated dependencies of target test_rm_auto_aim
+[ 75%] Linking CXX executable test_rm_auto_aim
+[ 75%] Built target test_flow_outliers
+Consolidate compiler generated dependencies of target test_armor_corner_pnp
+[ 76%] Linking CXX executable test_armor_corner_pnp
+[ 78%] Built target test_armor_corner_pnp
+Consolidate compiler generated dependencies of target companion_vision_worker
+[ 80%] Built target companion_vision_worker
+Consolidate compiler generated dependencies of target companion_benchmark
+[ 82%] Linking CXX executable companion_benchmark
+[ 83%] Built target test_rm_auto_aim
+Consolidate compiler generated dependencies of target algorithm_load_test
+[ 84%] Building CXX object CMakeFiles/algorithm_load_test.dir/src/team_mission.cpp.o
+[ 86%] Built target companion_benchmark
+Consolidate compiler generated dependencies of target replay_prediction
+[ 87%] Linking CXX executable replay_prediction
+[ 89%] Linking CXX executable algorithm_load_test
+[ 90%] Built target replay_prediction
+Consolidate compiler generated dependencies of target drone_companion_runner
+[ 91%] Linking CXX executable drone_companion_runner
+[ 93%] Built target algorithm_load_test
+Consolidate compiler generated dependencies of target test_vision_worker
+[ 94%] Linking CXX executable test_vision_worker
+[ 95%] Built target test_vision_worker
+Consolidate compiler generated dependencies of target test_odometry_height
+[ 97%] Built target drone_companion_runner
+[ 98%] Linking CXX executable test_odometry_height
+[100%] Built target test_odometry_height

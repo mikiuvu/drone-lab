@@ -1,0 +1,10 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/devcontainers/drone-sim/build-research-uwb-free
+Consolidate compiler generated dependencies of target companion_core
+[ 16%] Building CXX object companion/CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[ 33%] Linking CXX static library libcompanion_core.a
+[ 66%] Built target companion_core
+Consolidate compiler generated dependencies of target localization_study
+[ 83%] Linking CXX executable localization_study
+[100%] Built target localization_study

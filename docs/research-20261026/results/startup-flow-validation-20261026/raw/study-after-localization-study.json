@@ -1,0 +1,1908 @@
+{
+  "fusion_modes": {
+    "tof_flow_imu_height": "ToF + IMU + 高度辅助 + 光流",
+    "tof_imu_height": "ToF + IMU + 高度辅助，不启用光流"
+  },
+  "generator": "simulation/research/localization_study.cpp",
+  "initialization": {
+    "covariance_diagonal": 0.02,
+    "offset_m": [
+      0.08,
+      -0.06
+    ],
+    "per_frame_truth_reset": false,
+    "yaw_offset_rad": 0.02
+  },
+  "input_diagnostics": [
+    {
+      "blackout_frames": 61,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "window": "transit"
+    }
+  ],
+  "limitations": [
+    "真值日志只提供位置与 yaw，roll/pitch 固定为 0，属于仅 yaw 姿态重建",
+    "传感器与估计器先验共用同一静态地形网格，结构定位精度不代表真实建图误差",
+    "高度辅助使用带噪真值高度，不是真实高度传感器；两种融合模式均为 ToF+IMU+高度辅助",
+    "机器人以 AABB 射线交点只进入传感器模型，不进入估计器先验；高空飞行时地面机器人遮挡比例可能为 0",
+    "共享 schema 中的 tray_pressure 组是托盘平台上的非比赛站位，未纳入六个场景；其遮挡压力不代表正式比赛",
+    "初始位置与航向偏移固定，若门控不收敛即为该配置下的实际结果"
+  ],
+  "profiles": {
+    "adverse": {
+      "bias_bound_m": 0.03,
+      "drop_probability": 0.1,
+      "frame_bias_std_m": 0.015,
+      "noise_std_m": 0.025,
+      "range_sigma_per_m": 0.015,
+      "scale_bound": 0.01
+    },
+    "ideal": {
+      "bias_bound_m": 0.0,
+      "drop_probability": 0.0,
+      "frame_bias_std_m": 0.0,
+      "noise_std_m": 0.0,
+      "range_sigma_per_m": 0.0,
+      "scale_bound": 0.0
+    },
+    "nominal": {
+      "bias_bound_m": 0.015,
+      "drop_probability": 0.03,
+      "frame_bias_std_m": 0.005,
+      "noise_std_m": 0.01,
+      "range_sigma_per_m": 0.005,
+      "scale_bound": 0.005
+    }
+  },
+  "rates_hz": {
+    "height_assist": 50.0,
+    "imu": 100.0,
+    "optical_flow": 50.0,
+    "tof": 15.0,
+    "tof_sensors": 3
+  },
+  "runs": [
+    {
+      "common_drift_rmse_m": 0.017950322348751217,
+      "false_valid_fraction": 0.026436303080766027,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x2553e41734353408",
+      "max_xy_error_m": 0.20940437224481132,
+      "pair_relative_rmse_m": 0.03438842367722146,
+      "profile": "ideal",
+      "samples": 4804,
+      "scenario": "ideal",
+      "seed": 2027,
+      "tof_accept_fraction": 0.677255985267035,
+      "tof_accepted": 1471,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06418658348281156,
+          "vehicle": 0,
+          "xy_p50_m": 0.006148281037852361,
+          "xy_p95_m": 0.036320781883053224,
+          "xy_rmse_m": 0.014380809797322083,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.11491428240140988,
+          "vehicle": 1,
+          "xy_p50_m": 0.018140495184084223,
+          "xy_p95_m": 0.07211424611456675,
+          "xy_rmse_m": 0.035217765987416674,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.09,
+          "max_xy_error_m": 0.07239430042566379,
+          "vehicle": 2,
+          "xy_p50_m": 0.010677656065967127,
+          "xy_p95_m": 0.041869938324696016,
+          "xy_rmse_m": 0.018533029793727854,
+          "xy_structural_fraction": 0.9925062447960034,
+          "xy_valid_fraction": 0.9925062447960034
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.03,
+          "max_xy_error_m": 0.20940437224481132,
+          "vehicle": 3,
+          "xy_p50_m": 0.011188649448518467,
+          "xy_p95_m": 0.15174228400569026,
+          "xy_rmse_m": 0.052902467458225584,
+          "xy_structural_fraction": 0.9975020815986678,
+          "xy_valid_fraction": 0.9975020815986678
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.010187055039751619,
+      "xy_p95_m": 0.06498863878027587,
+      "xy_rmse_m": 0.0338719758357666,
+      "xy_structural_fraction": 0.9975020815986678,
+      "xy_valid_fraction": 0.9975020815986678
+    },
+    {
+      "common_drift_rmse_m": 0.01866165704559138,
+      "false_valid_fraction": 0.0,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x2553e41734353408",
+      "max_xy_error_m": 0.0731989083782359,
+      "pair_relative_rmse_m": 0.013593627376984552,
+      "profile": "ideal",
+      "samples": 4804,
+      "scenario": "ideal",
+      "seed": 2027,
+      "tof_accept_fraction": 0.6731123388581952,
+      "tof_accepted": 1462,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.059523880161143815,
+          "vehicle": 0,
+          "xy_p50_m": 0.015140686627680516,
+          "xy_p95_m": 0.0336466214009706,
+          "xy_rmse_m": 0.020098063944714632,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06790822365579338,
+          "vehicle": 1,
+          "xy_p50_m": 0.027358080246154683,
+          "xy_p95_m": 0.053977135741640134,
+          "xy_rmse_m": 0.029897021348492567,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.0731989083782359,
+          "vehicle": 2,
+          "xy_p50_m": 0.01108990048787266,
+          "xy_p95_m": 0.025025156902947997,
+          "xy_rmse_m": 0.01584193471355709,
+          "xy_structural_fraction": 0.9700249791840133,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.03142743142041413,
+          "vehicle": 3,
+          "xy_p50_m": 0.009353746643370336,
+          "xy_p95_m": 0.029077246969504828,
+          "xy_rmse_m": 0.017791542064543444,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.015918870417022318,
+      "xy_p95_m": 0.03605426473024943,
+      "xy_rmse_m": 0.021594385406518757,
+      "xy_structural_fraction": 0.9925062447960034,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.0198124874859025,
+      "false_valid_fraction": 0.020191507077435472,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x4454fb23bb03ee1",
+      "max_xy_error_m": 0.1705861337372144,
+      "pair_relative_rmse_m": 0.039299649801827714,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "noise",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5897790055248618,
+      "tof_accepted": 1281,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.0764113152564774,
+          "vehicle": 0,
+          "xy_p50_m": 0.017848350711358225,
+          "xy_p95_m": 0.05133579507927124,
+          "xy_rmse_m": 0.025653987002824778,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.12909534447613355,
+          "vehicle": 1,
+          "xy_p50_m": 0.043715293765291666,
+          "xy_p95_m": 0.09753976498290118,
+          "xy_rmse_m": 0.05325548769655973,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.1705861337372144,
+          "vehicle": 2,
+          "xy_p50_m": 0.019252055492194272,
+          "xy_p95_m": 0.06457886442394266,
+          "xy_rmse_m": 0.03504524756264471,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.1264907474192319,
+          "vehicle": 3,
+          "xy_p50_m": 0.028728482417093956,
+          "xy_p95_m": 0.07493094601986726,
+          "xy_rmse_m": 0.03999491234164941,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.02545175611928529,
+      "xy_p95_m": 0.0816473565656056,
+      "xy_rmse_m": 0.03975561724109812,
+      "xy_structural_fraction": 1.0,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.023576971587832556,
+      "false_valid_fraction": 0.0,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x4454fb23bb03ee1",
+      "max_xy_error_m": 0.0860590890919501,
+      "pair_relative_rmse_m": 0.01615261689804911,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "noise",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5805709023941068,
+      "tof_accepted": 1261,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.044446837937261445,
+          "vehicle": 0,
+          "xy_p50_m": 0.021855434281240205,
+          "xy_p95_m": 0.039967779693399035,
+          "xy_rmse_m": 0.025239139685589555,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.0687999199376205,
+          "vehicle": 1,
+          "xy_p50_m": 0.031266587356860366,
+          "xy_p95_m": 0.05917301112808904,
+          "xy_rmse_m": 0.039032124623933864,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06306214168911765,
+          "vehicle": 2,
+          "xy_p50_m": 0.013527596969558724,
+          "xy_p95_m": 0.025510515163111553,
+          "xy_rmse_m": 0.01687307417718237,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.0860590890919501,
+          "vehicle": 3,
+          "xy_p50_m": 0.02216972376657778,
+          "xy_p95_m": 0.04459894964833551,
+          "xy_rmse_m": 0.026876726780924374,
+          "xy_structural_fraction": 0.9925062447960034,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.022957070728781066,
+      "xy_p95_m": 0.0507236881766948,
+      "xy_rmse_m": 0.028140628988049313,
+      "xy_structural_fraction": 0.9981265611990008,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.0137979390910683,
+      "false_valid_fraction": 0.00749375520399667,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x50ee4784e26974a1",
+      "max_xy_error_m": 0.1242869718938587,
+      "pair_relative_rmse_m": 0.027641057518712965,
+      "profile": "ideal",
+      "samples": 4804,
+      "scenario": "occluders",
+      "seed": 2027,
+      "tof_accept_fraction": 0.6606813996316758,
+      "tof_accepted": 1435,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.17,
+          "max_xy_error_m": 0.05910170360064079,
+          "vehicle": 0,
+          "xy_p50_m": 0.0072472763838219816,
+          "xy_p95_m": 0.03340076468763177,
+          "xy_rmse_m": 0.013819218281865992,
+          "xy_structural_fraction": 0.9858451290591174,
+          "xy_valid_fraction": 0.9858451290591174
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.11439565200300912,
+          "vehicle": 1,
+          "xy_p50_m": 0.017330452300916507,
+          "xy_p95_m": 0.07211500829022623,
+          "xy_rmse_m": 0.03510536884657715,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.09040344697999984,
+          "vehicle": 2,
+          "xy_p50_m": 0.013180006092180093,
+          "xy_p95_m": 0.04954887631470174,
+          "xy_rmse_m": 0.022744977957838832,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.1242869718938587,
+          "vehicle": 3,
+          "xy_p50_m": 0.01203066335152797,
+          "xy_p95_m": 0.0715382305125734,
+          "xy_rmse_m": 0.032216998250890055,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.011670831547723044,
+      "xy_p95_m": 0.06197486822050555,
+      "xy_rmse_m": 0.02728839824163611,
+      "xy_structural_fraction": 0.9964612822647794,
+      "xy_valid_fraction": 0.9964612822647794
+    },
+    {
+      "common_drift_rmse_m": 0.020594832954764143,
+      "false_valid_fraction": 0.0,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x50ee4784e26974a1",
+      "max_xy_error_m": 0.06923045381439298,
+      "pair_relative_rmse_m": 0.01158016984725281,
+      "profile": "ideal",
+      "samples": 4804,
+      "scenario": "occluders",
+      "seed": 2027,
+      "tof_accept_fraction": 0.6523941068139963,
+      "tof_accepted": 1417,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.058551523284497795,
+          "vehicle": 0,
+          "xy_p50_m": 0.014066752656520725,
+          "xy_p95_m": 0.030677754395286867,
+          "xy_rmse_m": 0.017938242222448154,
+          "xy_structural_fraction": 0.9858451290591174,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06923045381439298,
+          "vehicle": 1,
+          "xy_p50_m": 0.023706561067634777,
+          "xy_p95_m": 0.05478525209809471,
+          "xy_rmse_m": 0.027935560180000908,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06872154331957113,
+          "vehicle": 2,
+          "xy_p50_m": 0.020566561976342358,
+          "xy_p95_m": 0.048033498196797496,
+          "xy_rmse_m": 0.02499577551896185,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.03230863990567754,
+          "vehicle": 3,
+          "xy_p50_m": 0.011409096676765115,
+          "xy_p95_m": 0.030031669536274806,
+          "xy_rmse_m": 0.018440035911947636,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.017034950956088764,
+      "xy_p95_m": 0.03601601470759439,
+      "xy_rmse_m": 0.022732134605168118,
+      "xy_structural_fraction": 0.9964612822647794,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.0273779549054843,
+      "false_valid_fraction": 0.054954204829308906,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x3424646238efa4d1",
+      "max_xy_error_m": 0.24532095835241102,
+      "pair_relative_rmse_m": 0.04981919198676391,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "combined",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5732044198895028,
+      "tof_accepted": 1245,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.24,
+          "max_xy_error_m": 0.15997187677195387,
+          "vehicle": 0,
+          "xy_p50_m": 0.022041452036636905,
+          "xy_p95_m": 0.07576531561932547,
+          "xy_rmse_m": 0.03760778420429427,
+          "xy_structural_fraction": 0.9800166527893422,
+          "xy_valid_fraction": 0.9800166527893422
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.12703190669751557,
+          "vehicle": 1,
+          "xy_p50_m": 0.043617299847651086,
+          "xy_p95_m": 0.09918704419498996,
+          "xy_rmse_m": 0.053692055441353775,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.24532095835241102,
+          "vehicle": 2,
+          "xy_p50_m": 0.022510191779622084,
+          "xy_p95_m": 0.15388779477201922,
+          "xy_rmse_m": 0.058161325609515216,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.18067092458174489,
+          "vehicle": 3,
+          "xy_p50_m": 0.02826183104763641,
+          "xy_p95_m": 0.10646746120204682,
+          "xy_rmse_m": 0.0469943172698317,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.027775386356568687,
+      "xy_p95_m": 0.1037490916315771,
+      "xy_rmse_m": 0.049720186802213046,
+      "xy_structural_fraction": 0.9950041631973355,
+      "xy_valid_fraction": 0.9950041631973355
+    },
+    {
+      "common_drift_rmse_m": 0.020748408861541532,
+      "false_valid_fraction": 0.0,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x3424646238efa4d1",
+      "max_xy_error_m": 0.07661143893403476,
+      "pair_relative_rmse_m": 0.022335958388849393,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "combined",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5695211786372008,
+      "tof_accepted": 1237,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07274730847300544,
+          "vehicle": 0,
+          "xy_p50_m": 0.012299640730543881,
+          "xy_p95_m": 0.05116212035174033,
+          "xy_rmse_m": 0.0215150297198753,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07661143893403476,
+          "vehicle": 1,
+          "xy_p50_m": 0.03157575226402737,
+          "xy_p95_m": 0.06107641644268715,
+          "xy_rmse_m": 0.03934011060677365,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06806203068948832,
+          "vehicle": 2,
+          "xy_p50_m": 0.01931067968598509,
+          "xy_p95_m": 0.03445707500231094,
+          "xy_rmse_m": 0.022193919182859748,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07137851335819596,
+          "vehicle": 3,
+          "xy_p50_m": 0.02243801933169125,
+          "xy_p95_m": 0.03782527177731727,
+          "xy_rmse_m": 0.024255374052731937,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.02204833093251786,
+      "xy_p95_m": 0.05439897659077738,
+      "xy_rmse_m": 0.027800332846629527,
+      "xy_structural_fraction": 1.0,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.3384439851678761,
+      "false_valid_fraction": 0.4065362198168193,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x58e8f152f0c60724",
+      "max_xy_error_m": 4.500569960600356,
+      "pair_relative_rmse_m": 1.734334476001769,
+      "profile": "adverse",
+      "samples": 4804,
+      "scenario": "adverse",
+      "seed": 2027,
+      "tof_accept_fraction": 0.2007366482504604,
+      "tof_accepted": 436,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 5.37,
+          "max_xy_error_m": 1.3494652641303213,
+          "vehicle": 0,
+          "xy_p50_m": 0.9417498940306746,
+          "xy_p95_m": 1.2216038515504062,
+          "xy_rmse_m": 0.8710365090294492,
+          "xy_structural_fraction": 0.33139050791007496,
+          "xy_valid_fraction": 0.3755203996669442
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 2.77,
+          "max_xy_error_m": 4.500569960600356,
+          "vehicle": 1,
+          "xy_p50_m": 1.473898357608954,
+          "xy_p95_m": 3.9756063294519013,
+          "xy_rmse_m": 2.1150731337572326,
+          "xy_structural_fraction": 0.6736053288925895,
+          "xy_valid_fraction": 0.6869275603663614
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.5,
+          "max_xy_error_m": 1.4885667304616732,
+          "vehicle": 2,
+          "xy_p50_m": 0.1119175390970317,
+          "xy_p95_m": 1.3944070935184056,
+          "xy_rmse_m": 0.747692044101956,
+          "xy_structural_fraction": 0.9500416319733556,
+          "xy_valid_fraction": 0.9500416319733556
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.25431593612615133,
+          "vehicle": 3,
+          "xy_p50_m": 0.06860349697591395,
+          "xy_p95_m": 0.1813219838122859,
+          "xy_rmse_m": 0.09769517998653605,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.30929286697468883,
+      "xy_p95_m": 3.0686837876381725,
+      "xy_rmse_m": 1.2042452721735937,
+      "xy_structural_fraction": 0.738759367194005,
+      "xy_valid_fraction": 0.7531223980016652
+    },
+    {
+      "common_drift_rmse_m": 0.028418907724378304,
+      "false_valid_fraction": 0.0029142381348875937,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x58e8f152f0c60724",
+      "max_xy_error_m": 0.1254987320867232,
+      "pair_relative_rmse_m": 0.02246629436478812,
+      "profile": "adverse",
+      "samples": 4804,
+      "scenario": "adverse",
+      "seed": 2027,
+      "tof_accept_fraction": 0.4129834254143646,
+      "tof_accepted": 897,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06267361724867856,
+          "vehicle": 0,
+          "xy_p50_m": 0.03689299286723283,
+          "xy_p95_m": 0.05620937330535356,
+          "xy_rmse_m": 0.03857056810799832,
+          "xy_structural_fraction": 0.9833472106577852,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07620200375887731,
+          "vehicle": 1,
+          "xy_p50_m": 0.04838990737592987,
+          "xy_p95_m": 0.07108534877193531,
+          "xy_rmse_m": 0.04667730398117892,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06589776556799928,
+          "vehicle": 2,
+          "xy_p50_m": 0.016078017103564584,
+          "xy_p95_m": 0.03485598113963815,
+          "xy_rmse_m": 0.019996039453405435,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.1254987320867232,
+          "vehicle": 3,
+          "xy_p50_m": 0.036554293431519454,
+          "xy_p95_m": 0.06448214773590556,
+          "xy_rmse_m": 0.040170831177576624,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.0342418177199599,
+      "xy_p95_m": 0.0588580714520649,
+      "xy_rmse_m": 0.037682876424327764,
+      "xy_structural_fraction": 0.9958368026644463,
+      "xy_valid_fraction": 1.0
+    },
+    {
+      "common_drift_rmse_m": 0.033282258707776104,
+      "false_valid_fraction": 0.054954204829308906,
+      "fusion": "tof_imu_height",
+      "input_checksum": "0x2e5eb581c4a6bf3a",
+      "max_xy_error_m": 0.24532095835241102,
+      "pair_relative_rmse_m": 0.056009761880871596,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "blackout",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5165745856353591,
+      "tof_accepted": 1122,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 3.5700000000000003,
+          "max_xy_error_m": 0.15997187677195387,
+          "vehicle": 0,
+          "xy_p50_m": 0.03598041094771625,
+          "xy_p95_m": 0.11835389934151735,
+          "xy_rmse_m": 0.061155440964289584,
+          "xy_structural_fraction": 0.7027477102414654,
+          "xy_valid_fraction": 0.7027477102414654
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.12703190669751557,
+          "vehicle": 1,
+          "xy_p50_m": 0.043617299847651086,
+          "xy_p95_m": 0.09918704419498996,
+          "xy_rmse_m": 0.053692055441353775,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.24532095835241102,
+          "vehicle": 2,
+          "xy_p50_m": 0.022510191779622084,
+          "xy_p95_m": 0.15388779477201922,
+          "xy_rmse_m": 0.058161325609515216,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.18067092458174489,
+          "vehicle": 3,
+          "xy_p50_m": 0.02826183104763641,
+          "xy_p95_m": 0.10646746120204682,
+          "xy_rmse_m": 0.0469943172698317,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.030649218272159523,
+      "xy_p95_m": 0.11393830011773756,
+      "xy_rmse_m": 0.0552585523456953,
+      "xy_structural_fraction": 0.9256869275603664,
+      "xy_valid_fraction": 0.9256869275603664
+    },
+    {
+      "common_drift_rmse_m": 0.0223037886701086,
+      "false_valid_fraction": 0.0,
+      "fusion": "tof_flow_imu_height",
+      "input_checksum": "0x2e5eb581c4a6bf3a",
+      "max_xy_error_m": 0.07661143893403476,
+      "pair_relative_rmse_m": 0.022337134691979343,
+      "profile": "nominal",
+      "samples": 4804,
+      "scenario": "blackout",
+      "seed": 2027,
+      "tof_accept_fraction": 0.5124309392265194,
+      "tof_accepted": 1113,
+      "tof_calls": 2172,
+      "vehicles": [
+        {
+          "init_offset_m": 0.10000000000000009,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07274730847300544,
+          "vehicle": 0,
+          "xy_p50_m": 0.02120133202716799,
+          "xy_p95_m": 0.05116212035174033,
+          "xy_rmse_m": 0.03046719312221266,
+          "xy_structural_fraction": 0.7027477102414654,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07661143893403476,
+          "vehicle": 1,
+          "xy_p50_m": 0.03157575226402737,
+          "xy_p95_m": 0.06107641644268715,
+          "xy_rmse_m": 0.03934011060677365,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.09999999999999994,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.06806203068948832,
+          "vehicle": 2,
+          "xy_p50_m": 0.01931067968598509,
+          "xy_p95_m": 0.03445707500231094,
+          "xy_rmse_m": 0.022193919182859748,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        },
+        {
+          "init_offset_m": 0.1,
+          "init_yaw_offset_rad": 0.02,
+          "longest_invalid_s": 0.0,
+          "max_xy_error_m": 0.07137851335819596,
+          "vehicle": 3,
+          "xy_p50_m": 0.02243801933169125,
+          "xy_p95_m": 0.03782527177731727,
+          "xy_rmse_m": 0.024255374052731937,
+          "xy_structural_fraction": 1.0,
+          "xy_valid_fraction": 1.0
+        }
+      ],
+      "window": "transit",
+      "xy_p50_m": 0.023620804331708593,
+      "xy_p95_m": 0.05439897659077738,
+      "xy_rmse_m": 0.029819403827175343,
+      "xy_structural_fraction": 0.9256869275603664,
+      "xy_valid_fraction": 1.0
+    }
+  ],
+  "scenario_groups_available": [
+    "contact_near",
+    "route",
+    "tray_near",
+    "tray_pressure"
+  ],
+  "scenario_groups_excluded": [
+    "tray_pressure"
+  ],
+  "scenarios": [
+    {
+      "name": "ideal",
+      "profile": "ideal",
+      "robots": [],
+      "vehicle0_tof_blackout": false
+    },
+    {
+      "name": "noise",
+      "profile": "nominal",
+      "robots": [],
+      "vehicle0_tof_blackout": false
+    },
+    {
+      "name": "occluders",
+      "profile": "ideal",
+      "robots": [
+        {
+          "center_m": [
+            10.8,
+            -0.2,
+            0.5
+          ],
+          "id": "contact_sentry_8",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            3.6,
+            -2.4,
+            0.6971
+          ],
+          "id": "route_engineer_2",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            9.0,
+            -2.4,
+            0.3371
+          ],
+          "id": "route_engineer_6",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            0.6,
+            -2.4,
+            0.5371
+          ],
+          "id": "route_hero_0",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            8.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_hero_5",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            2.2,
+            -2.4,
+            0.4631
+          ],
+          "id": "route_infantry_1",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            6.8,
+            -2.4,
+            0.1621
+          ],
+          "id": "route_infantry_4",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            5.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_sentry_3",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            -1.5,
+            -1.0,
+            0.4988
+          ],
+          "id": "tray_infantry_7",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "vehicle0_tof_blackout": false
+    },
+    {
+      "name": "combined",
+      "profile": "nominal",
+      "robots": [
+        {
+          "center_m": [
+            10.8,
+            -0.2,
+            0.5
+          ],
+          "id": "contact_sentry_8",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            3.6,
+            -2.4,
+            0.6971
+          ],
+          "id": "route_engineer_2",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            9.0,
+            -2.4,
+            0.3371
+          ],
+          "id": "route_engineer_6",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            0.6,
+            -2.4,
+            0.5371
+          ],
+          "id": "route_hero_0",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            8.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_hero_5",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            2.2,
+            -2.4,
+            0.4631
+          ],
+          "id": "route_infantry_1",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            6.8,
+            -2.4,
+            0.1621
+          ],
+          "id": "route_infantry_4",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            5.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_sentry_3",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            -1.5,
+            -1.0,
+            0.4988
+          ],
+          "id": "tray_infantry_7",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "vehicle0_tof_blackout": false
+    },
+    {
+      "name": "adverse",
+      "profile": "adverse",
+      "robots": [
+        {
+          "center_m": [
+            10.8,
+            -0.2,
+            0.5
+          ],
+          "id": "contact_sentry_8",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            3.6,
+            -2.4,
+            0.6971
+          ],
+          "id": "route_engineer_2",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            9.0,
+            -2.4,
+            0.3371
+          ],
+          "id": "route_engineer_6",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            0.6,
+            -2.4,
+            0.5371
+          ],
+          "id": "route_hero_0",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            8.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_hero_5",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            2.2,
+            -2.4,
+            0.4631
+          ],
+          "id": "route_infantry_1",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            6.8,
+            -2.4,
+            0.1621
+          ],
+          "id": "route_infantry_4",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            5.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_sentry_3",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            -1.5,
+            -1.0,
+            0.4988
+          ],
+          "id": "tray_infantry_7",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "vehicle0_tof_blackout": false
+    },
+    {
+      "name": "blackout",
+      "profile": "nominal",
+      "robots": [
+        {
+          "center_m": [
+            10.8,
+            -0.2,
+            0.5
+          ],
+          "id": "contact_sentry_8",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            3.6,
+            -2.4,
+            0.6971
+          ],
+          "id": "route_engineer_2",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            9.0,
+            -2.4,
+            0.3371
+          ],
+          "id": "route_engineer_6",
+          "moving": false,
+          "role": "engineer",
+          "size_m": [
+            0.65,
+            0.55,
+            0.8
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            0.6,
+            -2.4,
+            0.5371
+          ],
+          "id": "route_hero_0",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            8.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_hero_5",
+          "moving": false,
+          "role": "hero",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            2.2,
+            -2.4,
+            0.4631
+          ],
+          "id": "route_infantry_1",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            6.8,
+            -2.4,
+            0.1621
+          ],
+          "id": "route_infantry_4",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            5.2,
+            -2.4,
+            0.2371
+          ],
+          "id": "route_sentry_3",
+          "moving": false,
+          "role": "sentry",
+          "size_m": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "center_m": [
+            -1.5,
+            -1.0,
+            0.4988
+          ],
+          "id": "tray_infantry_7",
+          "moving": false,
+          "role": "infantry",
+          "size_m": [
+            0.45,
+            0.4,
+            0.45
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "vehicle0_tof_blackout": true
+    }
+  ],
+  "scenarios_source": {
+    "path": "simulation/research/scenarios.json",
+    "used_builtin_defaults": false
+  },
+  "schema": 1,
+  "sensor_model": [
+    {
+      "blackout_frames": 0,
+      "dropped": 0,
+      "input_checksum": "0x2553e41734353408",
+      "no_return": 99000,
+      "out_of_range": 0,
+      "profile": "ideal",
+      "rays": 139008,
+      "robot_count": 0,
+      "robot_occluded_fraction": 0.0,
+      "robot_occluded_rays": 0,
+      "scenario": "ideal",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.0,
+      "terrain_error_mean_m": 0.0,
+      "terrain_error_p50_m": 0.0,
+      "terrain_error_p95_m": 0.0,
+      "terrain_error_std_m": 0.0,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 40008,
+      "vehicle0_blackout": 0,
+      "window": "transit"
+    },
+    {
+      "blackout_frames": 0,
+      "dropped": 1232,
+      "input_checksum": "0x4454fb23bb03ee1",
+      "no_return": 99000,
+      "out_of_range": 440,
+      "profile": "nominal",
+      "rays": 139008,
+      "robot_count": 0,
+      "robot_occluded_fraction": 0.0,
+      "robot_occluded_rays": 0,
+      "scenario": "noise",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.11675907671451569,
+      "terrain_error_mean_m": 0.000345190716526392,
+      "terrain_error_p50_m": 0.0007056155300233513,
+      "terrain_error_p95_m": 0.046234166249632835,
+      "terrain_error_std_m": 0.028016855399913606,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 38336,
+      "vehicle0_blackout": 0,
+      "window": "transit"
+    },
+    {
+      "blackout_frames": 0,
+      "dropped": 0,
+      "input_checksum": "0x50ee4784e26974a1",
+      "no_return": 98027,
+      "out_of_range": 640,
+      "profile": "ideal",
+      "rays": 139008,
+      "robot_count": 9,
+      "robot_occluded_fraction": 0.0246388697053407,
+      "robot_occluded_rays": 3425,
+      "scenario": "occluders",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.0,
+      "terrain_error_mean_m": 0.0,
+      "terrain_error_p50_m": 0.0,
+      "terrain_error_p95_m": 0.0,
+      "terrain_error_std_m": 0.0,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 40341,
+      "vehicle0_blackout": 0,
+      "window": "transit"
+    },
+    {
+      "blackout_frames": 0,
+      "dropped": 1260,
+      "input_checksum": "0x3424646238efa4d1",
+      "no_return": 98027,
+      "out_of_range": 1044,
+      "profile": "nominal",
+      "rays": 139008,
+      "robot_count": 9,
+      "robot_occluded_fraction": 0.0246388697053407,
+      "robot_occluded_rays": 3425,
+      "scenario": "combined",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.11675907671451569,
+      "terrain_error_mean_m": 0.0003629594900641764,
+      "terrain_error_p50_m": 0.0007506030960939825,
+      "terrain_error_p95_m": 0.04656591713428497,
+      "terrain_error_std_m": 0.02823948800859136,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 38677,
+      "vehicle0_blackout": 0,
+      "window": "transit"
+    },
+    {
+      "blackout_frames": 0,
+      "dropped": 4101,
+      "input_checksum": "0x58e8f152f0c60724",
+      "no_return": 98027,
+      "out_of_range": 1586,
+      "profile": "adverse",
+      "rays": 139008,
+      "robot_count": 9,
+      "robot_occluded_fraction": 0.0246388697053407,
+      "robot_occluded_rays": 3425,
+      "scenario": "adverse",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.33476704359054565,
+      "terrain_error_mean_m": -0.002069495859753368,
+      "terrain_error_p50_m": -0.0008112106588669121,
+      "terrain_error_p95_m": 0.12129516974091528,
+      "terrain_error_std_m": 0.07552762765235907,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 35294,
+      "vehicle0_blackout": 0,
+      "window": "transit"
+    },
+    {
+      "blackout_frames": 61,
+      "dropped": 1059,
+      "input_checksum": "0x2e5eb581c4a6bf3a",
+      "no_return": 98027,
+      "out_of_range": 419,
+      "profile": "nominal",
+      "rays": 139008,
+      "robot_count": 9,
+      "robot_occluded_fraction": 0.0246388697053407,
+      "robot_occluded_rays": 3425,
+      "scenario": "blackout",
+      "seed": 2027,
+      "terrain_error_absmax_m": 0.11298590153455734,
+      "terrain_error_mean_m": -2.6990750678562867e-05,
+      "terrain_error_p50_m": 0.00031844127806834877,
+      "terrain_error_p95_m": 0.047515543177723885,
+      "terrain_error_std_m": 0.028917836897236985,
+      "tof_frames": 181,
+      "tof_geometry_time_offset_max_s": 3.3333333604446125e-07,
+      "valid_returns": 33204,
+      "vehicle0_blackout": 6299,
+      "window": "transit"
+    }
+  ],
+  "sensor_noise": {
+    "flow_scale": 1.005,
+    "flow_white_mps": 0.015,
+    "height_white_m": 0.01,
+    "imu_accel_bias_mps2": 0.008,
+    "imu_accel_white_mps2": 0.02,
+    "imu_yaw_bias_rad": 0.01,
+    "imu_yaw_white_rad": 0.002
+  },
+  "terrain": {
+    "path": "simulation/models/terrain/rmuc_2027/terrain_triangles.f32",
+    "storage_bytes": 40461628,
+    "triangles": 728933
+  },
+  "tof_error_model": {
+    "edge_model_enabled": false,
+    "header": "simulation/research/tof_error_model.hpp",
+    "range_policy": "kMarkInvalid",
+    "shared_with_gateway": true
+  },
+  "tof_geometry": {
+    "cells": 64,
+    "horizontal_fov_rad": 0.7853981633974483,
+    "max_range_m": 4.0,
+    "min_range_m": 0.02,
+    "pitch_down_rad": 0.3490658503988659,
+    "radius_m": 0.055,
+    "vertical_fov_rad": 0.7853981633974483,
+    "yaw_mounts_rad": [
+      0.0,
+      2.0943951023931953,
+      -2.0943951023931953
+    ]
+  },
+  "tof_timing": {
+    "blackout_reference": "窗口内相对秒，超出窗口时截断",
+    "exposure_hz": 15.0,
+    "geometry_sampled_at": "帧曝光时刻的轨迹位置与 yaw"
+  },
+  "trajectory": {
+    "interpolation_step_s": 0.01,
+    "kinematics_smoothing_span_s": 0.1,
+    "path": "simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl",
+    "span_s": 103.981,
+    "t_max_s": 104.002,
+    "t_min_s": 0.020999999999999998,
+    "vehicles": 4
+  },
+  "vehicle0_tof_blackout_s": {
+    "clipped_to_window": true,
+    "end_s": 16.0,
+    "reference": "窗口内相对秒",
+    "start_s": 8.0
+  },
+  "windows": [
+    {
+      "clamped_to_record": false,
+      "evaluation_start_s": 3.0,
+      "name": "transit",
+      "seconds": 12.0,
+      "start_s": 7.0,
+      "vehicle0_blackout_effective_s": {
+        "end_s": 12.0,
+        "start_s": 8.0
+      }
+    }
+  ]
+}

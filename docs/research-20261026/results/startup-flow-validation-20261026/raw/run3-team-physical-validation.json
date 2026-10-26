@@ -1,0 +1,63 @@
+{
+  "run": "run_20261026_135852",
+  "passed": false,
+  "failures": [
+    "mission_not_complete",
+    "vehicle_0_truth_home_not_confirmed",
+    "vehicle_1_truth_home_not_confirmed",
+    "vehicle_2_truth_home_not_confirmed",
+    "vehicle_3_truth_home_not_confirmed"
+  ],
+  "mission_phase": "ABORTED",
+  "flight_elapsed_s": 127.96,
+  "qualified_pressure_n": {
+    "0": [
+      307.0757
+    ],
+    "1": [
+      302.9285
+    ],
+    "2": [
+      310.6644
+    ],
+    "3": [
+      309.1431
+    ]
+  },
+  "truth_home_xy_tolerance_m": 0.05,
+  "truth_home_z_tolerance_m": 0.035,
+  "truth_max_age_s": 0.2,
+  "landings": [
+    {
+      "vehicle": 0,
+      "xy_error_m": 1.3783791326660775,
+      "z_error_m": 1.3543864694335095,
+      "truth_age_s": 0.015,
+      "passed": false
+    },
+    {
+      "vehicle": 1,
+      "xy_error_m": 3.2572549760497385,
+      "z_error_m": 1.4155658849583705,
+      "truth_age_s": 0.015,
+      "passed": false
+    },
+    {
+      "vehicle": 2,
+      "xy_error_m": 1.1664092020586276,
+      "z_error_m": 1.3371737936100268,
+      "truth_age_s": 0.015,
+      "passed": false
+    },
+    {
+      "vehicle": 3,
+      "xy_error_m": 1.3757561968587175,
+      "z_error_m": 1.3630543598005047,
+      "truth_age_s": 0.015,
+      "passed": false
+    }
+  ],
+  "drone_contact_pair_samples": 0,
+  "drone_contacts": [],
+  "unrecoverable_events": []
+}

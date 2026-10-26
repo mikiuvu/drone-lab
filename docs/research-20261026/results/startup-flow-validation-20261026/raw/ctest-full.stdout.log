@@ -1,0 +1,54 @@
+Internal ctest changing into directory: /home/devcontainers/drone-sim/build-companion
+Test project /home/devcontainers/drone-sim/build-companion
+      Start  1: camera_metadata
+ 1/24 Test  #1: camera_metadata ..................   Passed    0.01 sec
+      Start  2: flight_feedback
+ 2/24 Test  #2: flight_feedback ..................   Passed    0.00 sec
+      Start  3: imu_attitude
+ 3/24 Test  #3: imu_attitude .....................   Passed    0.00 sec
+      Start  4: imu_clock
+ 4/24 Test  #4: imu_clock ........................   Passed    0.00 sec
+      Start  5: imu_yaw
+ 5/24 Test  #5: imu_yaw ..........................   Passed    0.00 sec
+      Start  6: flight_feedback_io
+ 6/24 Test  #6: flight_feedback_io ...............   Passed   77.58 sec
+      Start  7: intercept
+ 7/24 Test  #7: intercept ........................   Passed    0.00 sec
+      Start  8: vision_delay
+ 8/24 Test  #8: vision_delay .....................   Passed    0.00 sec
+      Start  9: periodic_motion
+ 9/24 Test  #9: periodic_motion ..................   Passed    0.03 sec
+      Start 10: periodic_worker
+10/24 Test #10: periodic_worker ..................   Passed    0.08 sec
+      Start 11: vision_worker
+11/24 Test #11: vision_worker ....................   Passed    0.02 sec
+      Start 12: visual_guidance
+12/24 Test #12: visual_guidance ..................   Passed    0.14 sec
+      Start 13: companion_core
+13/24 Test #13: companion_core ...................   Passed    0.01 sec
+      Start 14: team_mission
+14/24 Test #14: team_mission .....................   Passed    0.00 sec
+      Start 15: estimator_stability
+15/24 Test #15: estimator_stability ..............   Passed    0.00 sec
+      Start 16: flow_cooperation
+16/24 Test #16: flow_cooperation .................   Passed    0.00 sec
+      Start 17: flow_outliers
+17/24 Test #17: flow_outliers ....................   Passed    0.00 sec
+      Start 18: static_landmark
+18/24 Test #18: static_landmark ..................   Passed    0.00 sec
+      Start 19: tof_bounded_recovery
+19/24 Test #19: tof_bounded_recovery .............   Passed    0.00 sec
+      Start 20: armor_tracker
+20/24 Test #20: armor_tracker ....................   Passed    0.00 sec
+      Start 21: rm_auto_aim
+21/24 Test #21: rm_auto_aim ......................   Passed    0.16 sec
+      Start 22: armor_corner_pnp
+22/24 Test #22: armor_corner_pnp .................   Passed    0.00 sec
+      Start 23: variable_team
+23/24 Test #23: variable_team ....................   Passed    0.00 sec
+      Start 24: odometry_height
+24/24 Test #24: odometry_height ..................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) =  78.08 sec

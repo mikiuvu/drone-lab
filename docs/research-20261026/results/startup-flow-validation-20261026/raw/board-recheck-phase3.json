@@ -1,0 +1,47 @@
+{
+  "host_time_utc": "2026-10-26T05:55:21.304Z",
+  "host_time_local": "2026-10-26T13:55:21+08:00",
+  "method": "read-only: adapters/IPv4 + neighbor MAC + single ICMP + single TCP22 per address, no retry",
+  "adapters": [
+    {
+      "name": "以太网 8",
+      "ifIndex": 6,
+      "description": "Remote NDIS based Internet Sharing Device #5",
+      "status": "Up",
+      "mac": "F2-B0-77-4B-B0-D1",
+      "ipv4": "10.132.86.100"
+    },
+    {
+      "name": "以太网 7",
+      "ifIndex": 17,
+      "description": "UsbNcm Host Device #2",
+      "status": "Up",
+      "mac": "AE-0C-4E-B9-44-48",
+      "ipv4": "10.132.85.100"
+    }
+  ],
+  "targets": [
+    {
+      "target": "10.132.85.1",
+      "neighbor_mac": "48-DA-35-6E-84-55",
+      "neighbor_state": "Reachable",
+      "icmp": "Success",
+      "tcp22_connect": "ok",
+      "tcp22_read": "eof",
+      "tcp22_bytes": 0,
+      "tcp22_banner": null,
+      "tcp22_started_utc": "2026-10-26T05:54:43.13Z"
+    },
+    {
+      "target": "10.132.86.1",
+      "neighbor_mac": "48-DA-35-6F-84-55",
+      "neighbor_state": "Reachable",
+      "icmp": "Success",
+      "tcp22_connect": "ok",
+      "tcp22_read": "eof",
+      "tcp22_bytes": 0,
+      "tcp22_banner": null,
+      "tcp22_started_utc": "2026-10-26T05:54:44.037Z"
+    }
+  ]
+}

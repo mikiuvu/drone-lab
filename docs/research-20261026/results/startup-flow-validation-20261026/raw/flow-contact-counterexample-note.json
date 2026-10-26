@@ -1,0 +1,23 @@
+{
+  "probe": "flow_contact_probe",
+  "estimator": "companion::Estimator（当前 HEAD 实现，链接 work/uwb-free-validation-20261026/flow-review/build/libcompanion_core.a）",
+  "purpose": "离线最小反例：已知接触 + runner.cpp:747-748 的 400 ms IMU 加速度无效 + 光流给出真实减速/反弹速度，观察新息门行为；与“单帧错误光流”区分",
+  "cases": [
+    { "name": "control_1p2", "v0": 1.2, "accepted": 250, "gated_innovation": 0, "max_pos_error_m": 0.024022, "final_pos_error_m": 0.024022 },
+    { "name": "contact_stop_1p2", "v0": 1.2, "imu_invalid_400ms": true, "accepted": 250, "gated_innovation": 0, "max_pos_error_m": 0.024022, "final_pos_error_m": 0.012022 },
+    { "name": "contact_stop_1p5", "v0": 1.5, "imu_invalid_400ms": true, "accepted": 218, "gated_innovation": 32, "max_pos_error_m": 0.869973, "final_pos_error_m": -0.404973 },
+    { "name": "contact_reverse_1p2", "v0": 1.2, "imu_invalid_400ms": true, "accepted": 218, "gated_innovation": 32, "max_pos_error_m": 0.875978, "final_pos_error_m": -0.410978 },
+    { "name": "single_bad_frame_1p2", "v0": 1.2, "single_bad_frame": true, "accepted": 249, "gated_innovation": 1, "max_pos_error_m": 0.024022, "final_pos_error_m": 0.024022 }
+  ],
+  "mechanism": "IMU 加速度被置无效后 predict 用零加速度，估计器速度被冻结；光流给出真实减速速度，残差超过固定 NIS 门限；被拒绝的帧不修正状态，形成锁死，估计位置越过真实停点",
+  "sensitivity": "1.2 m/s 停止首帧 NIS ≈ 9.9 < 13.816，接受，光流带走减速，位置误差 0.012 m；1.5 m/s 停止首帧 NIS ≈ 15.5 > 13.816，拒绝，锁死，位置误差最大 0.870 m、最终 0.405 m。结论对减速幅值敏感",
+  "contrast_with_single_bad_frame": "单帧错误光流（+3 m/s）在 IMU 正常时被正确拒绝，位置与对照一致（0.024 m）",
+  "caveat": "合成复现：真实飞行日志不含原始光流与光流新息（见 run2-flow-log-capability.json），该反例只证明机制可能，不证明本次飞行由该机制导致",
+  "minimal_scheme": {
+    "problem": "扰动窗口内 acceleration_valid=false 被当成“零加速度且过程噪声正常”，即把未知冲量当成确定加速度",
+    "option": "把扰动作为已知信息送入估计器：扰动窗口内按未知比力膨胀过程噪声（例如每步 σ_v ≈ 0.2–0.6 m/s，对应 10–30 m/s² 的冲量加速度），S=HPHᵀ+R 随之增大，合法动态的新息落入门内，而真正的大离群仍被拒绝",
+    "avoid": ["不放宽全局 NIS 门限", "不把 IMU 加速度=0 当作确定加速度"],
+    "scope": "仅估计器协方差传播；需 FusionReport/接口暴露扰动窗口或不确定度输入",
+    "status": "方案草案，未改生产源码，未开新仿真"
+  }
+}

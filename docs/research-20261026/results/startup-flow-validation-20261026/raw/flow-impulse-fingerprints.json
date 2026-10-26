@@ -1,0 +1,184 @@
+{
+  "note": "before = git 059a576 提交内容（匹配 include 快照 + 重建 NIS-only 库）；after = 提交 44fc223（本机测量扰动事件模型）。两者非同一二进制、不声称 ABI 混用；物理轨迹与观测相同，after 仅对接触用例额外注入同一本机测量扰动事件的注解。",
+  "git": {
+    "before_rev": "059a5766eb3320c09d5f220d94c81d8c0556740a",
+    "after_commit": "44fc223",
+    "after_commit_subject": "fix(companion): 测量扰动事件窗口内按事件尺度传播不确定度",
+    "other_worktree_changes_not_part_of_this_evidence": "采证以提交 44fc223 的这 4 个文件为准；工作树中的其它改动（含 runner.cpp）不属于本组对照。"
+  },
+  "before_ref": {
+    "include_snapshot_dir": "work/uwb-free-validation-20261026/flow-review/before-ref/simulation/companion/include/companion",
+    "include_snapshot_combined_sha256": "c63bc25c2dd1e8fe6996bc40e5b05a1c5e12b3c4c91cedd314f3212842a8d417",
+    "estimator_hpp_sha256": "a0749ad7fa6fe2f8386b141452ca0822a2fd24d1264a13eee52714612972cca0",
+    "types_hpp_sha256": "d3862e202e5f27c541991f81f507d67e060dbd31e9762af19d7e134e827a73f0",
+    "estimator_cpp_sha256": "db8414efcc7ba969b41e484662662df9a91b2528013d3bb10733b0f5114fefb0",
+    "terrain_cpp_sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a",
+    "vision_cpp_sha256": "4718aa5cf5915a6cc332563f2b9006bd21649e244e8ec0657fb8208c8023ceee",
+    "nis_only_lib": "work/uwb-free-validation-20261026/flow-review/before-ref/libcompanion_core_nis.a",
+    "nis_only_lib_sha256": "ddc0cfe58e543de6ada6b3d8b59aa18b804a9c7290391371d09ef085779c9a78",
+    "rebuilt_lib_note": "重建库由 059a576 的 estimator/terrain/vision.cpp 以 -std=c++17 -O2 -DNDEBUG 编译并 ar 归档；归档字节与原始 CMake 产物 1ac36e83…（-g、不同归档顺序）不同，行为经冻结结果逐字节复现验证一致。",
+    "probe_source": "work/uwb-free-validation-20261026/flow-review/before-ref/flow_contact_probe_baseline.cpp",
+    "probe_source_sha256": "b133945e4665750a1d9cb7fb4bd716aa9fd841ef191c5eb34da4aa80f318a0a5",
+    "probe_result": "work/uwb-free-validation-20261026/flow-review/before-ref/contact-before-repro-result.json",
+    "probe_result_sha256": "56ef87d1be5b6cd0153217f4e1d80e3a9f02243fb7e7533d699b7b54853a4a88",
+    "frozen_result": "work/uwb-free-validation-20261026/flow-review/contact-before-result.json",
+    "frozen_result_sha256": "56ef87d1be5b6cd0153217f4e1d80e3a9f02243fb7e7533d699b7b54853a4a88",
+    "reproduces_frozen_result": true
+  },
+  "after_current": {
+    "commit": "44fc223",
+    "estimator_hpp_sha256": "2ab08fa396ee75be7b4eb46e780011524a3c201476a4370568ad0df74f1a08bc",
+    "types_hpp_sha256": "a785c79afe533e06a6a0f91e3bd9979c88675088830668a9b9491ad15db922f8",
+    "estimator_cpp_sha256": "66c21203324e7d5e595fff8b78f89987e2733a9f526f729ecfdfc5bba3a141c7",
+    "test_flow_outliers_cpp_sha256": "efc171afd087239e3f9aaadac832241567e43564ee0a181da44a1e9208339df5",
+    "lib": "work/uwb-free-validation-20261026/flow-review/build/libcompanion_core.a",
+    "lib_sha256": "ecab2cf776147b1ecc8f095bee7bbe04e27c7ddb9cf1c0c3cd0a95209763cc04",
+    "probe_source": "work/uwb-free-validation-20261026/flow-review/flow_contact_probe_v2.cpp",
+    "probe_source_sha256": "24c8731761edcac85599dedd1c74aecfe23dd4d6beea679a80da36762ef20136",
+    "probe_result": "work/uwb-free-validation-20261026/flow-review/contact-after-v2-result.json",
+    "probe_result_sha256": "7b4583a81ffa6d75a65c9bcac41ad99fb6712fc90c443995ca0eb22c7cdcaa52"
+  },
+  "contact_probe_harness": {
+    "v1": {
+      "truth_position": "right-endpoint accumulation (truth_x += v*dt 每步之后)，比滤波状态超前一个采样步",
+      "artifact_note": "control_1p2 的固定 0.024022 m 主要是该时间原点/右端积分偏置，不是绝对定位精度；保留为历史记录，不作为最终数字",
+      "source": "after: flow_contact_probe.cpp；before: before-ref/flow_contact_probe_baseline.cpp",
+      "results": {
+        "before": "contact-before-result.json",
+        "after": "contact-after-result.json"
+      },
+      "v1_alias": {
+        "before": "contact-before-result.v1.json",
+        "after": "contact-after-result.v1.json"
+      }
+    },
+    "v2": {
+      "truth_position": "sample-time defined; x(t0)=0; trapezoidal over piecewise-linear velocity",
+      "estimator_position_integration": "zero-order hold of state velocity per step；斜坡段残余属该无噪声离散回放的实际估计误差的一部分（含积分/模型近似）",
+      "source": "flow_contact_probe_v2.cpp",
+      "source_sha256": "24c8731761edcac85599dedd1c74aecfe23dd4d6beea679a80da36762ef20136",
+      "runner": "build-and-run-final.ps1",
+      "before": {
+        "header": "059a576 include snapshot",
+        "lib": "before-ref/libcompanion_core_nis.a",
+        "macro": "IMPULSE_EVENT undefined",
+        "event_annotation": false,
+        "result": "before-ref/contact-before-v2-result.json",
+        "result_sha256": "6280553d88026bafc86432eb77d1b25d4854a2d0ca3cfe1cf434c86013dc1d6d"
+      },
+      "after": {
+        "header": "commit 44fc223",
+        "lib": "build/libcompanion_core.a",
+        "macro": "-DIMPULSE_EVENT",
+        "event_annotation": true,
+        "result": "contact-after-v2-result.json",
+        "result_sha256": "7b4583a81ffa6d75a65c9bcac41ad99fb6712fc90c443995ca0eb22c7cdcaa52"
+      },
+      "before_cases": [
+        {
+          "name": "control_1p2",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 2.2E-05,
+          "final_pos_error_m": 2.2E-05
+        },
+        {
+          "name": "contact_stop_1p2",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 0.000209,
+          "final_pos_error_m": 2.2E-05
+        },
+        {
+          "name": "contact_reverse_1p2",
+          "accepted": 218,
+          "gated_innovation": 32,
+          "max_pos_error_m": 0.884978,
+          "final_pos_error_m": -0.419978
+        },
+        {
+          "name": "contact_stop_1p5",
+          "accepted": 218,
+          "gated_innovation": 32,
+          "max_pos_error_m": 0.884973,
+          "final_pos_error_m": -0.419973
+        },
+        {
+          "name": "single_bad_frame_1p2",
+          "accepted": 249,
+          "gated_innovation": 1,
+          "max_pos_error_m": 2.2E-05,
+          "final_pos_error_m": 2.2E-05
+        }
+      ],
+      "after_cases": [
+        {
+          "name": "control_1p2",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 2.2E-05,
+          "final_pos_error_m": 2.2E-05
+        },
+        {
+          "name": "contact_stop_1p2",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 0.002382,
+          "final_pos_error_m": -0.002382
+        },
+        {
+          "name": "contact_reverse_1p2",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 0.002983,
+          "final_pos_error_m": -0.002983
+        },
+        {
+          "name": "contact_stop_1p5",
+          "accepted": 250,
+          "gated_innovation": 0,
+          "max_pos_error_m": 0.002976,
+          "final_pos_error_m": -0.002976
+        },
+        {
+          "name": "single_bad_frame_1p2",
+          "accepted": 249,
+          "gated_innovation": 1,
+          "max_pos_error_m": 2.2E-05,
+          "final_pos_error_m": 2.2E-05
+        }
+      ]
+    }
+  },
+  "residual_interpretation": "v2 中 after 接触用例约 3e-3 m 的残余是该无噪声离散回放的实际估计误差（含积分/模型近似），不从结果中扣除，也不代表实物精度；control 与 single_bad_frame 残余 2.2e-5 m。",
+  "overlap_episode_note": "一个 400 ms 窗口按同一个测量扰动 episode 处理，同一窗口内不同事件时间按较大速度方差合并；这是同一次扰动的保守表示，不是独立多次冲量的统计上界或误拒/误接率校准。",
+  "negative_control": {
+    "purpose": "当前测试分别链接当前 estimator、旧 overlap-Q 变体、旧 late-event 变体；只有当前实现应通过",
+    "variants_dir": "work/uwb-free-validation-20261026/flow-review/regression-check/",
+    "runner": "build-regression-check.ps1",
+    "current": "exit 0",
+    "nosplit": "exit 134；impulseWindowSplitsAtEnd 断言 (c1-c2).norm() < 1e-9 失败",
+    "oldlate": "exit 134；impulseLateEventMatchesOnTime 断言 (on_time.covariance-after).norm() < 1e-9 失败"
+  },
+  "anomaly_probe_gate_outcome": {
+    "before": {
+      "control_gated": 0,
+      "plus3_gated": 1,
+      "plus5_gated": 1,
+      "stationary_plus3_gated": 1
+    },
+    "after": {
+      "control_gated": 0,
+      "plus3_gated": 1,
+      "plus5_gated": 1,
+      "stationary_plus3_gated": 1
+    }
+  },
+  "unrelated_lib_warning": "before-libcompanion_core.a（sha 9279892d…）是更早的无 NIS 门库，属 NIS 门对照的 before，不是本次扰动事件对照的 before；本次 before 为 before-ref/libcompanion_core_nis.a。",
+  "input_relationship": {
+    "same_physical_trajectory": true,
+    "same_observation": true,
+    "after_extra_input": "仅 suppress_imu 为真的接触用例额外设置 ImuSample.impulse_time_us/impulse_uncertainty_mps（同一本机测量扰动事件）；control_1p2 与 single_bad_frame_1p2 无该注解，输入与 before 相同。",
+    "abi_compatibility_claimed": false
+  }
+}

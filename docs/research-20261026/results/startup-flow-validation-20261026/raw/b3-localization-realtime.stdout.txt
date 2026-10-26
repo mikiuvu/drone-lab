@@ -1,0 +1,10 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/d/Robomaster code/drone/build/localization-realtime-riscv64
+Consolidate compiler generated dependencies of target companion_core
+[ 16%] Building CXX object companion/CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[ 33%] Linking CXX static library libcompanion_core.a
+[ 66%] Built target companion_core
+Consolidate compiler generated dependencies of target board_localization_replay
+[ 83%] Linking CXX executable board_localization_replay
+[100%] Built target board_localization_replay

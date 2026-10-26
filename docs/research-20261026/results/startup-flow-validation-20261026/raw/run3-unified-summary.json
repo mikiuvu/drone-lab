@@ -1,0 +1,20 @@
+{
+  "tag": "run3-unified",
+  "build_host_exit": 0,
+  "build_rv_exit": 0,
+  "ctest_exit": 0,
+  "ctest_discovered": 24,
+  "flight": {
+    "tag": "run3-unified",
+    "run": "run_20261026_135852",
+    "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_135852",
+    "map": "/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json",
+    "sim_seconds": 220,
+    "mission": "team_contact",
+    "bounded_trial_exit": 0,
+    "verify_shutdown_exit": 0,
+    "pgrep_exit": 1,
+    "physical_validation_exit": 1,
+    "localization_metrics_exit": 0
+  }
+}

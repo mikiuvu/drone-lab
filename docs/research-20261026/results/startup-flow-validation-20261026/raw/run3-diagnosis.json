@@ -1,0 +1,664 @@
+{
+  "run": "run_20261026_135852",
+  "phase_timeline": [
+    {
+      "sim_s": 0.0,
+      "phase": "WAIT_READY",
+      "mission_phase": "WAIT_READY",
+      "active_vehicle": -1,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 2.001,
+      "phase": "TAKEOFF",
+      "mission_phase": "TAKEOFF",
+      "active_vehicle": -1,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 5.921,
+      "phase": "TRANSIT",
+      "mission_phase": "TRANSIT",
+      "active_vehicle": -1,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 11.741,
+      "phase": "ASSEMBLE",
+      "mission_phase": "ASSEMBLE",
+      "active_vehicle": -1,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 13.541,
+      "phase": "APPROACH",
+      "mission_phase": "APPROACH",
+      "active_vehicle": 0,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 20.781,
+      "phase": "CONTACT",
+      "mission_phase": "CONTACT",
+      "active_vehicle": 0,
+      "completed": [],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 21.961,
+      "phase": "RETREAT",
+      "mission_phase": "RETREAT",
+      "active_vehicle": 0,
+      "completed": [
+        0
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 27.981,
+      "phase": "APPROACH",
+      "mission_phase": "APPROACH",
+      "active_vehicle": 1,
+      "completed": [
+        0
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 35.761,
+      "phase": "CONTACT",
+      "mission_phase": "CONTACT",
+      "active_vehicle": 1,
+      "completed": [
+        0
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 36.821,
+      "phase": "RETREAT",
+      "mission_phase": "RETREAT",
+      "active_vehicle": 1,
+      "completed": [
+        0,
+        1
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 42.421,
+      "phase": "APPROACH",
+      "mission_phase": "APPROACH",
+      "active_vehicle": 2,
+      "completed": [
+        0,
+        1
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 51.621,
+      "phase": "CONTACT",
+      "mission_phase": "CONTACT",
+      "active_vehicle": 2,
+      "completed": [
+        0,
+        1
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 52.721,
+      "phase": "RETREAT",
+      "mission_phase": "RETREAT",
+      "active_vehicle": 2,
+      "completed": [
+        0,
+        1,
+        2
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 58.181,
+      "phase": "APPROACH",
+      "mission_phase": "APPROACH",
+      "active_vehicle": 3,
+      "completed": [
+        0,
+        1,
+        2
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 67.181,
+      "phase": "CONTACT",
+      "mission_phase": "CONTACT",
+      "active_vehicle": 3,
+      "completed": [
+        0,
+        1,
+        2
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 68.301,
+      "phase": "RETREAT",
+      "mission_phase": "RETREAT",
+      "active_vehicle": 3,
+      "completed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 73.501,
+      "phase": "RETURN_ALL",
+      "mission_phase": "RETURN_ALL",
+      "active_vehicle": -1,
+      "completed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 83.761,
+      "phase": "LAND_ALL",
+      "mission_phase": "LAND_ALL",
+      "active_vehicle": -1,
+      "completed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "skipped": [],
+      "reason": ""
+    },
+    {
+      "sim_s": 132.381,
+      "phase": "ABORTED",
+      "mission_phase": "ABORTED",
+      "active_vehicle": -1,
+      "completed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "skipped": [],
+      "reason": "降落阶段超时，等待着地停机反馈"
+    }
+  ],
+  "landing_timeline": {
+    "0": [
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": false,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.001,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.041,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.341,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.921,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.141,
+        "landed": false,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.341,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 130.741,
+        "landed": true,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 131.341,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      }
+    ],
+    "1": [
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": false,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.001,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.041,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.281,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.881,
+        "landed": true,
+        "armed": false,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.921,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.101,
+        "landed": false,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.281,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 130.281,
+        "landed": true,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 131.281,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      }
+    ],
+    "2": [
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": false,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.001,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.041,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.281,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.921,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.101,
+        "landed": false,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.281,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 131.401,
+        "landed": true,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 132.321,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      }
+    ],
+    "3": [
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": false,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.0,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": false,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.001,
+        "landed": false,
+        "armed": true,
+        "xy_valid": false,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 0.041,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.281,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": false
+      },
+      {
+        "sim_s": 1.921,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.101,
+        "landed": false,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 4.281,
+        "landed": false,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 128.621,
+        "landed": true,
+        "armed": true,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      },
+      {
+        "sim_s": 129.281,
+        "landed": true,
+        "armed": false,
+        "xy_valid": true,
+        "z_valid": true,
+        "unrecoverable": false,
+        "ready": true
+      }
+    ]
+  },
+  "flow_gate": {
+    "0": {
+      "impact_s": 21.907,
+      "flow_frames_after_contact": 5524,
+      "gated_frames_after_contact": 98,
+      "gated_runs": 50,
+      "longest_gated_frames": 11,
+      "longest_gated_span_s": 0.2,
+      "longest_gated_reason": "flow_quality_gate",
+      "longest_gated_max_innovation_mps": 0.0,
+      "longest_gated_start_s": 73.801,
+      "longest_gated_end_s": 74.001,
+      "gated_frames_without_flow_valid_after": 0,
+      "recovery_velocity_mps": 2.3964,
+      "recovery_s": 74.021
+    },
+    "1": {
+      "impact_s": 36.811,
+      "flow_frames_after_contact": 4779,
+      "gated_frames_after_contact": 123,
+      "gated_runs": 56,
+      "longest_gated_frames": 19,
+      "longest_gated_span_s": 0.36,
+      "longest_gated_reason": "flow_quality_gate",
+      "longest_gated_max_innovation_mps": 0.0,
+      "longest_gated_start_s": 38.321,
+      "longest_gated_end_s": 38.681,
+      "gated_frames_without_flow_valid_after": 0,
+      "recovery_velocity_mps": 2.8847,
+      "recovery_s": 38.701
+    },
+    "2": {
+      "impact_s": 52.721,
+      "flow_frames_after_contact": 3984,
+      "gated_frames_after_contact": 102,
+      "gated_runs": 49,
+      "longest_gated_frames": 12,
+      "longest_gated_span_s": 0.22,
+      "longest_gated_reason": "flow_quality_gate",
+      "longest_gated_max_innovation_mps": 0.0,
+      "longest_gated_start_s": 77.441,
+      "longest_gated_end_s": 77.661,
+      "gated_frames_without_flow_valid_after": 0,
+      "recovery_velocity_mps": 2.2954,
+      "recovery_s": 77.681
+    },
+    "3": {
+      "impact_s": 68.253,
+      "flow_frames_after_contact": 3207,
+      "gated_frames_after_contact": 114,
+      "gated_runs": 50,
+      "longest_gated_frames": 20,
+      "longest_gated_span_s": 0.38,
+      "longest_gated_reason": "flow_quality_gate",
+      "longest_gated_max_innovation_mps": 0.0,
+      "longest_gated_start_s": 69.821,
+      "longest_gated_end_s": 70.201,
+      "gated_frames_without_flow_valid_after": 0,
+      "recovery_velocity_mps": 2.9394,
+      "recovery_s": 70.221
+    }
+  }
+}

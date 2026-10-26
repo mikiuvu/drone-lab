@@ -1,0 +1,67 @@
+=== v0 STRUCTURAL intervals (>=0.5 s) ===
+     0.00-   1.88s span= 1.88 at ( -1.19, -1.03, 1.66)
+     2.02-   6.91s span= 4.89 at ( -1.19, -1.03, 1.62)
+     7.01-  10.42s span= 3.41 at ( -2.03, -2.04, 2.32)
+    13.87-  14.43s span= 0.56 at (  8.66, -2.11, 2.30)
+    16.18-  20.50s span= 4.32 at ( 10.50, -0.28, 1.61)
+    20.92-  22.30s span= 1.38 at ( 10.50, -0.27, 0.64)
+    22.38-  23.14s span= 0.76 at ( 10.97, -0.29, 0.83)
+    23.45-  24.13s span= 0.68 at (  9.57,  0.32, 2.43)
+    73.80-  74.63s span= 0.83 at (  8.18,  1.31, 2.41)
+    78.73-  79.64s span= 0.91 at (  2.75, -2.81, 2.24)
+    79.76-  81.04s span= 1.28 at (  2.62, -2.71, 2.32)
+    81.28-  82.81s span= 1.53 at ( -0.23, -2.75, 2.21)
+   128.16- 130.46s span= 2.30 at ( -2.19, -2.02, 0.26)
+   130.77- 131.71s span= 0.94 at ( -2.22, -2.01, 0.26)
+=== v0 ToF by distance to home ===
+    <1m n=  309 accepted= 114 rank_max=3 inliers_max=148 support_max=148
+   1-2m n= 2399 accepted=  62 rank_max=3 inliers_max= 94 support_max= 93
+   2-4m n=   95 accepted=  23 rank_max=3 inliers_max= 41 support_max= 41
+    >4m n= 3188 accepted= 228 rank_max=3 inliers_max= 56 support_max= 56
+=== v1 STRUCTURAL intervals (>=0.5 s) ===
+     2.02-   5.06s span= 3.04 at ( -1.04, -1.19, 1.62)
+     6.18-   6.84s span= 0.66 at ( -1.05, -1.24, 2.31)
+     7.07-  10.34s span= 3.27 at ( -1.40, -2.10, 2.33)
+    12.04-  12.66s span= 0.62 at (  8.73, -2.65, 2.30)
+    31.42-  32.26s span= 0.84 at ( 10.47, -0.26, 1.61)
+    32.39-  37.20s span= 4.81 at ( 10.51, -0.26, 1.38)
+    37.30-  38.13s span= 0.83 at ( 10.93, -0.20, 0.73)
+    38.28-  39.12s span= 0.84 at (  9.42,  0.63, 2.39)
+=== v1 ToF by distance to home ===
+    <1m n=  360 accepted=  83 rank_max=3 inliers_max=138 support_max=135
+   1-2m n= 2288 accepted=  10 rank_max=3 inliers_max= 50 support_max= 38
+   2-4m n=  131 accepted=  15 rank_max=3 inliers_max= 48 support_max= 48
+    >4m n= 3212 accepted= 224 rank_max=3 inliers_max= 62 support_max= 62
+=== v2 STRUCTURAL intervals (>=0.5 s) ===
+     0.24-   1.88s span= 1.64 at ( -1.03, -0.88, 1.62)
+     2.02-   4.81s span= 2.79 at ( -1.04, -0.88, 1.62)
+     6.08-   6.98s span= 0.90 at ( -1.05, -0.88, 2.29)
+     7.11-  10.35s span= 3.24 at ( -2.02, -1.42, 2.34)
+    42.78-  43.42s span= 0.64 at (  8.70, -1.38, 2.41)
+    46.74-  53.12s span= 6.38 at ( 10.48, -0.28, 1.59)
+    53.21-  54.56s span= 1.35 at ( 10.97, -0.23, 0.56)
+    75.94-  76.54s span= 0.60 at (  7.92, -1.94, 2.40)
+    78.78-  83.48s span= 4.70 at (  2.72, -2.02, 2.26)
+   125.80- 126.44s span= 0.64 at ( -2.31, -1.35, 1.94)
+   127.79- 128.74s span= 0.95 at ( -2.24, -1.33, 1.28)
+=== v2 ToF by distance to home ===
+    <1m n=  348 accepted= 141 rank_max=3 inliers_max=147 support_max=147
+   1-2m n= 2396 accepted=  63 rank_max=3 inliers_max=103 support_max= 54
+   2-4m n=  131 accepted=  37 rank_max=3 inliers_max= 41 support_max= 41
+    >4m n= 3116 accepted= 266 rank_max=3 inliers_max= 63 support_max= 63
+=== v3 STRUCTURAL intervals (>=0.5 s) ===
+     0.12-   0.64s span= 0.52 at ( -0.90, -0.97, 1.62)
+     2.02-   5.00s span= 2.98 at ( -0.88, -1.03, 1.62)
+     7.07-  10.35s span= 3.28 at ( -1.40, -1.46, 2.33)
+    11.99-  12.52s span= 0.53 at (  8.71, -1.97, 2.31)
+    58.52-  59.32s span= 0.80 at (  8.68, -0.81, 2.39)
+    62.38-  68.63s span= 6.25 at ( 10.49, -0.27, 1.53)
+    68.78-  69.69s span= 0.91 at ( 10.92, -0.20, 0.64)
+    69.77-  70.60s span= 0.83 at (  9.32,  0.65, 2.44)
+    74.88-  75.68s span= 0.80 at (  8.82, -1.35, 2.32)
+   130.91- 131.72s span= 0.81 at ( -1.01, -0.93, 0.25)
+=== v3 ToF by distance to home ===
+    <1m n= 2616 accepted=  68 rank_max=3 inliers_max=131 support_max=127
+   1-2m n=  114 accepted=  14 rank_max=3 inliers_max= 52 support_max= 52
+   2-4m n=   62 accepted=  13 rank_max=3 inliers_max= 31 support_max= 31
+    >4m n= 3199 accepted= 255 rank_max=3 inliers_max= 59 support_max= 59

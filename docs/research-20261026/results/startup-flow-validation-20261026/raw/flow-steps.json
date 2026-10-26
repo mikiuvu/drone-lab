@@ -1,0 +1,42 @@
+[
+  {
+    "step": "cmake-configure",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /usr/bin/cmake -S /mnt/d/Robomaster code/drone/simulation/companion -B /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCOMPANION_BUILD_RUNNER=OFF -DCOMPANION_WITH_OPENCV=OFF -DCOMPANION_BUILD_TESTS=ON -DCOMPANION_BUILD_LOAD_TEST=OFF"
+  },
+  {
+    "step": "cmake-build",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /usr/bin/cmake --build /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build --target companion_core test_flow_outliers test_flow_cooperation test_static_landmark test_estimator_stability"
+  },
+  {
+    "step": "test_flow_outliers",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build/test_flow_outliers"
+  },
+  {
+    "step": "test_flow_cooperation",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build/test_flow_cooperation"
+  },
+  {
+    "step": "test_static_landmark",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build/test_static_landmark"
+  },
+  {
+    "step": "test_estimator_stability",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build/test_estimator_stability"
+  },
+  {
+    "step": "probe-compile",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /usr/bin/g++ -std=c++17 -O2 -I /mnt/d/Robomaster code/drone/simulation/companion/include -I /usr/include/eigen3 /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/flow_anomaly_probe.cpp /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/build/libcompanion_core.a -o /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/flow_anomaly_probe"
+  },
+  {
+    "step": "probe-run",
+    "exit": 0,
+    "argv": "-d Ubuntu-22.04 --exec /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/flow_anomaly_probe /mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flow-review/result.json"
+  }
+]

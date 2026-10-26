@@ -1,0 +1,522 @@
+{
+  "run": "run_20261026_122520",
+  "snapshot_count": 2068,
+  "first_sim_us": 0,
+  "last_sim_us": 90481000,
+  "phase_timeline": [
+    {
+      "sim_s": 0.0,
+      "phase": "WAIT_READY",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 2.001,
+      "phase": "TAKEOFF",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 5.921,
+      "phase": "TRANSIT",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 11.861,
+      "phase": "ASSEMBLE",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 13.561,
+      "phase": "APPROACH",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 0
+    },
+    {
+      "sim_s": 19.941,
+      "phase": "CONTACT",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 0
+    },
+    {
+      "sim_s": 20.961,
+      "phase": "RETREAT",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 0
+    },
+    {
+      "sim_s": 27.921,
+      "phase": "APPROACH",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 1
+    },
+    {
+      "sim_s": 35.861,
+      "phase": "CONTACT",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 1
+    },
+    {
+      "sim_s": 37.021,
+      "phase": "RETREAT",
+      "reason": "",
+      "skipped": [],
+      "active_vehicle": 1
+    },
+    {
+      "sim_s": 40.801,
+      "phase": "APPROACH",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 2
+    },
+    {
+      "sim_s": 48.561,
+      "phase": "CONTACT",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 2
+    },
+    {
+      "sim_s": 49.681,
+      "phase": "RETREAT",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 2
+    },
+    {
+      "sim_s": 56.041,
+      "phase": "APPROACH",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 3
+    },
+    {
+      "sim_s": 64.001,
+      "phase": "CONTACT",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 3
+    },
+    {
+      "sim_s": 65.141,
+      "phase": "RETREAT",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": 3
+    },
+    {
+      "sim_s": 71.661,
+      "phase": "RETURN_ALL",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 83.161,
+      "phase": "LAND_ALL",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": -1
+    },
+    {
+      "sim_s": 90.421,
+      "phase": "ABORTED",
+      "reason": "成员已落地且无法复飞，任务以部分结果继续",
+      "skipped": [
+        1
+      ],
+      "active_vehicle": -1
+    }
+  ],
+  "vehicles": {
+    "0": {
+      "samples": 2068,
+      "first_stale_s": 0.0,
+      "stale_samples": 145,
+      "first_not_ready_s": 0.0,
+      "not_ready_samples": 246,
+      "max_state_lag_s": 0.020000000000010232,
+      "z_min_m": 0.0,
+      "z_max_m": 2.4221168,
+      "last": {
+        "sim_s": 90.481,
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 90461000,
+        "unrecoverable": false,
+        "vehicle": 0,
+        "vx_mps": -0.010816605824912695,
+        "vy_mps": 0.018277034772355878,
+        "vz_mps": 0.0005555891589052843,
+        "x_m": -1.023799766151226,
+        "xy_valid": true,
+        "y_m": -1.0965843340019967,
+        "z_m": 0.283309844,
+        "z_valid": true
+      },
+      "first_stale_row": {
+        "sim_s": 0.0,
+        "armed": false,
+        "degraded": true,
+        "degraded_reason": "等待车辆上线",
+        "fresh": false,
+        "landed": false,
+        "ready": false,
+        "seen": false,
+        "skipped": false,
+        "state_time_us": 0,
+        "unrecoverable": false,
+        "vehicle": 0,
+        "vx_mps": 0.0,
+        "vy_mps": 0.0,
+        "vz_mps": 0.0,
+        "x_m": 0.0,
+        "xy_valid": false,
+        "y_m": 0.0,
+        "z_m": 0.0,
+        "z_valid": false
+      }
+    },
+    "1": {
+      "samples": 2068,
+      "first_stale_s": 0.0,
+      "stale_samples": 145,
+      "first_not_ready_s": 0.0,
+      "not_ready_samples": 1279,
+      "max_state_lag_s": 0.020000000000010232,
+      "z_min_m": -0.0931492035,
+      "z_max_m": 2.43510427,
+      "last": {
+        "sim_s": 90.481,
+        "armed": false,
+        "degraded": true,
+        "degraded_reason": "飞控连接恢复中",
+        "fresh": true,
+        "landed": true,
+        "ready": false,
+        "seen": true,
+        "skipped": true,
+        "state_time_us": 90461000,
+        "unrecoverable": true,
+        "vehicle": 1,
+        "vx_mps": -9.351423308117876e-05,
+        "vy_mps": -0.008228491069006557,
+        "vz_mps": -0.0015276899089896035,
+        "x_m": 6.91142988106395,
+        "xy_valid": true,
+        "y_m": 2.042797650100359,
+        "z_m": -0.0350571911,
+        "z_valid": true
+      },
+      "first_stale_row": {
+        "sim_s": 0.0,
+        "armed": false,
+        "degraded": true,
+        "degraded_reason": "等待车辆上线",
+        "fresh": false,
+        "landed": false,
+        "ready": false,
+        "seen": false,
+        "skipped": false,
+        "state_time_us": 0,
+        "unrecoverable": false,
+        "vehicle": 1,
+        "vx_mps": 0.0,
+        "vy_mps": 0.0,
+        "vz_mps": 0.0,
+        "x_m": 0.0,
+        "xy_valid": false,
+        "y_m": 0.0,
+        "z_m": 0.0,
+        "z_valid": false
+      }
+    },
+    "2": {
+      "samples": 2068,
+      "first_stale_s": 0.0,
+      "stale_samples": 144,
+      "first_not_ready_s": 0.0,
+      "not_ready_samples": 235,
+      "max_state_lag_s": 0.0,
+      "z_min_m": 0.0,
+      "z_max_m": 2.4333862,
+      "last": {
+        "sim_s": 90.481,
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 90481000,
+        "unrecoverable": false,
+        "vehicle": 2,
+        "vx_mps": 0.002522830745411845,
+        "vy_mps": 0.001459032976096551,
+        "vz_mps": 1.5184297991918048e-05,
+        "x_m": -0.9518144880568525,
+        "xy_valid": true,
+        "y_m": -0.9131838647200919,
+        "z_m": 1.61699721,
+        "z_valid": true
+      },
+      "first_stale_row": {
+        "sim_s": 0.0,
+        "armed": false,
+        "degraded": true,
+        "degraded_reason": "等待车辆上线",
+        "fresh": false,
+        "landed": false,
+        "ready": false,
+        "seen": false,
+        "skipped": false,
+        "state_time_us": 0,
+        "unrecoverable": false,
+        "vehicle": 2,
+        "vx_mps": 0.0,
+        "vy_mps": 0.0,
+        "vz_mps": 0.0,
+        "x_m": 0.0,
+        "xy_valid": false,
+        "y_m": 0.0,
+        "z_m": 0.0,
+        "z_valid": false
+      }
+    },
+    "3": {
+      "samples": 2068,
+      "first_stale_s": 0.0,
+      "stale_samples": 145,
+      "first_not_ready_s": 0.0,
+      "not_ready_samples": 237,
+      "max_state_lag_s": 0.020000000000010232,
+      "z_min_m": 0.0,
+      "z_max_m": 2.43271009,
+      "last": {
+        "sim_s": 90.481,
+        "armed": false,
+        "degraded": false,
+        "degraded_reason": "",
+        "fresh": true,
+        "landed": true,
+        "ready": true,
+        "seen": true,
+        "skipped": false,
+        "state_time_us": 90461000,
+        "unrecoverable": false,
+        "vehicle": 3,
+        "vx_mps": 0.00860463863823379,
+        "vy_mps": 0.013892175282878737,
+        "vz_mps": -0.00018332670792785456,
+        "x_m": -0.6309085058439491,
+        "xy_valid": true,
+        "y_m": -1.0592778548475335,
+        "z_m": 0.261620953,
+        "z_valid": true
+      },
+      "first_stale_row": {
+        "sim_s": 0.0,
+        "armed": false,
+        "degraded": true,
+        "degraded_reason": "等待车辆上线",
+        "fresh": false,
+        "landed": false,
+        "ready": false,
+        "seen": false,
+        "skipped": false,
+        "state_time_us": 0,
+        "unrecoverable": false,
+        "vehicle": 3,
+        "vx_mps": 0.0,
+        "vy_mps": 0.0,
+        "vz_mps": 0.0,
+        "x_m": 0.0,
+        "xy_valid": false,
+        "y_m": 0.0,
+        "z_m": 0.0,
+        "z_valid": false
+      }
+    }
+  },
+  "companions": {
+    "0": {
+      "records": 58270,
+      "kinds": {
+        "startup": 1,
+        "visual_gate": 6148,
+        "estimate": 6148,
+        "control_intention": 6148,
+        "fusion": 13153,
+        "vision": 1335,
+        "vision_timing": 1335,
+        "vision_service": 1335,
+        "periodic_learn": 88,
+        "command_ack": 7,
+        "imu_input": 8921,
+        "attitude_input": 4431,
+        "imu_clock_alignment": 1,
+        "gyro_yaw_input": 8860,
+        "command_request": 4,
+        "dive_commit_gate": 1,
+        "dive_aim": 2,
+        "visual_pose": 18,
+        "impact": 1,
+        "tof_input": 331,
+        "contact_final": 1,
+        "stop": 1
+      },
+      "sim_first_s": 0.0,
+      "sim_last_s": 90.481,
+      "max_imu_arrival_gap_s": 0.046677,
+      "flagged_events": [],
+      "flagged_event_count": 0
+    },
+    "1": {
+      "records": 58268,
+      "kinds": {
+        "startup": 1,
+        "visual_gate": 6149,
+        "estimate": 6149,
+        "control_intention": 6149,
+        "fusion": 13151,
+        "vision": 1333,
+        "vision_timing": 1333,
+        "vision_service": 1333,
+        "periodic_learn": 88,
+        "command_ack": 8,
+        "imu_input": 8921,
+        "attitude_input": 4431,
+        "imu_clock_alignment": 1,
+        "gyro_yaw_input": 8860,
+        "command_request": 5,
+        "dive_commit_gate": 2,
+        "dive_aim": 2,
+        "visual_pose": 18,
+        "impact": 1,
+        "unrecoverable": 1,
+        "tof_input": 331,
+        "stop": 1
+      },
+      "sim_first_s": 0.0,
+      "sim_last_s": 90.481,
+      "max_imu_arrival_gap_s": 0.048599,
+      "flagged_events": [
+        {
+          "ceiling_m": 0.006876094237373509,
+          "down": true,
+          "kind": "unrecoverable",
+          "landed_s": 1.0,
+          "phase": "RETREAT",
+          "pinned": false,
+          "sim_time_us": 40761000,
+          "source": "ESTIMATE",
+          "speed_mps": 0.9757818708861057,
+          "target_range_m": 3.046718136483261,
+          "vehicle": 1,
+          "z_m": -0.0797478071
+        }
+      ],
+      "flagged_event_count": 1
+    },
+    "2": {
+      "records": 58230,
+      "kinds": {
+        "startup": 1,
+        "visual_gate": 6149,
+        "estimate": 6149,
+        "control_intention": 6149,
+        "fusion": 13145,
+        "vision": 1326,
+        "vision_timing": 1326,
+        "vision_service": 1326,
+        "periodic_learn": 88,
+        "command_ack": 7,
+        "imu_input": 8918,
+        "attitude_input": 4431,
+        "imu_clock_alignment": 1,
+        "gyro_yaw_input": 8860,
+        "command_request": 4,
+        "dive_commit_gate": 2,
+        "dive_aim": 2,
+        "visual_pose": 13,
+        "impact": 1,
+        "tof_input": 330,
+        "contact_final": 1,
+        "stop": 1
+      },
+      "sim_first_s": 0.0,
+      "sim_last_s": 90.481,
+      "max_imu_arrival_gap_s": 0.046977,
+      "flagged_events": [],
+      "flagged_event_count": 0
+    },
+    "3": {
+      "records": 58218,
+      "kinds": {
+        "startup": 1,
+        "visual_gate": 6149,
+        "estimate": 6149,
+        "control_intention": 6149,
+        "fusion": 13143,
+        "vision": 1323,
+        "vision_timing": 1323,
+        "vision_service": 1323,
+        "periodic_learn": 88,
+        "imu_input": 8918,
+        "command_ack": 7,
+        "attitude_input": 4431,
+        "imu_clock_alignment": 1,
+        "gyro_yaw_input": 8860,
+        "command_request": 4,
+        "dive_commit_gate": 2,
+        "dive_aim": 2,
+        "visual_pose": 12,
+        "impact": 1,
+        "tof_input": 330,
+        "contact_final": 1,
+        "stop": 1
+      },
+      "sim_first_s": 0.0,
+      "sim_last_s": 90.481,
+      "max_imu_arrival_gap_s": 0.0467,
+      "flagged_events": [],
+      "flagged_event_count": 0
+    }
+  }
+}

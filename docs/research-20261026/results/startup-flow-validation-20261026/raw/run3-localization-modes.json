@@ -1,0 +1,141 @@
+{
+  "0": {
+    "buckets": {
+      "0-20s": {
+        "INITIALIZING": 443,
+        "STRUCTURAL": 1022,
+        "FLOW_DRIFT": 373
+      },
+      "20-40s": {
+        "STRUCTURAL": 246,
+        "FLOW_DRIFT": 1136
+      },
+      "40-60s": {
+        "FLOW_DRIFT": 1368
+      },
+      "60-74s": {
+        "FLOW_DRIFT": 942,
+        "STRUCTURAL": 14
+      },
+      "74-84s": {
+        "STRUCTURAL": 296,
+        "FLOW_DRIFT": 398
+      },
+      "84-124s": {
+        "FLOW_DRIFT": 2793
+      },
+      "124-133s": {
+        "FLOW_DRIFT": 274,
+        "STRUCTURAL": 332
+      }
+    },
+    "est_home_dist_88_123": [
+      1.444,
+      1.485
+    ]
+  },
+  "1": {
+    "buckets": {
+      "0-20s": {
+        "INITIALIZING": 443,
+        "SPAWN_PRIOR": 2,
+        "FLOW_DRIFT": 861,
+        "STRUCTURAL": 532
+      },
+      "20-40s": {
+        "FLOW_DRIFT": 878,
+        "STRUCTURAL": 504
+      },
+      "40-60s": {
+        "FLOW_DRIFT": 1342,
+        "STRUCTURAL": 26
+      },
+      "60-74s": {
+        "FLOW_DRIFT": 956
+      },
+      "74-84s": {
+        "FLOW_DRIFT": 694
+      },
+      "84-124s": {
+        "FLOW_DRIFT": 2792
+      },
+      "124-133s": {
+        "FLOW_DRIFT": 606
+      }
+    },
+    "est_home_dist_88_123": [
+      1.023,
+      1.052
+    ]
+  },
+  "2": {
+    "buckets": {
+      "0-20s": {
+        "INITIALIZING": 444,
+        "SPAWN_PRIOR": 1,
+        "FLOW_DRIFT": 719,
+        "STRUCTURAL": 674
+      },
+      "20-40s": {
+        "FLOW_DRIFT": 1382
+      },
+      "40-60s": {
+        "FLOW_DRIFT": 794,
+        "STRUCTURAL": 574
+      },
+      "60-74s": {
+        "FLOW_DRIFT": 956
+      },
+      "74-84s": {
+        "FLOW_DRIFT": 271,
+        "STRUCTURAL": 423
+      },
+      "84-124s": {
+        "FLOW_DRIFT": 2793
+      },
+      "124-133s": {
+        "FLOW_DRIFT": 490,
+        "STRUCTURAL": 116
+      }
+    },
+    "est_home_dist_88_123": [
+      1.231,
+      1.278
+    ]
+  },
+  "3": {
+    "buckets": {
+      "0-20s": {
+        "INITIALIZING": 445,
+        "FLOW_DRIFT": 872,
+        "STRUCTURAL": 521
+      },
+      "20-40s": {
+        "FLOW_DRIFT": 1382
+      },
+      "40-60s": {
+        "FLOW_DRIFT": 1313,
+        "STRUCTURAL": 55
+      },
+      "60-74s": {
+        "FLOW_DRIFT": 419,
+        "STRUCTURAL": 537
+      },
+      "74-84s": {
+        "FLOW_DRIFT": 610,
+        "STRUCTURAL": 84
+      },
+      "84-124s": {
+        "FLOW_DRIFT": 2793
+      },
+      "124-133s": {
+        "FLOW_DRIFT": 548,
+        "STRUCTURAL": 58
+      }
+    },
+    "est_home_dist_88_123": [
+      0.0,
+      0.071
+    ]
+  }
+}

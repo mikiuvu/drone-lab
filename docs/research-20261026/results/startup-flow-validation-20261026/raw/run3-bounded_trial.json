@@ -1,0 +1,9 @@
+{
+  "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_135852",
+  "sim_seconds": 132.397,
+  "mission": "team_contact",
+  "vehicle_count": 4,
+  "real_physics": true,
+  "height_assisted": true,
+  "stopped_on_team_failure": true
+}
