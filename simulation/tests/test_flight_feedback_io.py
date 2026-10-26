@@ -903,7 +903,11 @@ class FlightFeedbackIOTest(unittest.TestCase):
             self.assertEqual(row["distance_m"], row["raw"]["distance_m"])
             self.assertEqual(row["valid"], [1] * 64)
             self.assertAlmostEqual(row["distance_m"][0], 1.0 + 0.1 * row["sensor"])
+            self.assertTrue(row["recv_wall_us"])
+            self.assertLessEqual(row["recv_wall_us"], row["receive_wall_us"])
             self.assertTrue(row["receive_wall_us"])
+            self.assertLessEqual(row["receive_wall_us"], row["submit_wall_us"])
+            self.assertLessEqual(row["submit_wall_us"], row["processing_wall_us"])
             self.assertGreaterEqual(row["processing_wall_us"], row["receive_wall_us"])
             for side in ("estimate_before", "estimate_after"):
                 self.assertEqual(len(row[side]["covariance"]), 49)

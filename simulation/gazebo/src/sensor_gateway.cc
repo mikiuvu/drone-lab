@@ -2,14 +2,19 @@
  * @file sensor_gateway.cc
  * @brief 将 Gazebo 深度图转为 ToF UDP 观测，将彩色图发布为带时间戳的最新 PPM 文件。
  */
+#include <algorithm>
 #include <array>
 #include <atomic>
+#include <cerrno>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -73,6 +78,211 @@ bool FiniteInRange(double _value, double _min, double _max)
 {
   return std::isfinite(_value) && _value >= _min && _value <= _max;
 }
+
+/**
+ * @brief 可选的图像链路时序日志，默认关闭。
+ * @note 需要 DRONE_RECORD_IMAGE_TIMING=1 且 DRONE_IMAGE_TIMING_PATH 指向本次运行的新文件；
+ *       以独占方式创建，路径已存在时诊断关闭，避免多次运行混写同一证据。
+ *       各阶段时间戳在阶段实际发生时读取，逐行 flush，锁只覆盖单行写入。
+ *       时间戳来自本机 steady_clock，不能与消息头里的仿真时间直接相减。
+ *       序号与失败计数只在本日志启用时分配；写日志失败不改变图像流水线。
+ */
+class ImageTimingLog
+{
+  public: explicit ImageTimingLog(int _vehicleCount)
+  {
+    const char *record = std::getenv("DRONE_RECORD_IMAGE_TIMING");
+    if (!record || std::strcmp(record, "1") != 0)
+      return;
+    const char *path = std::getenv("DRONE_IMAGE_TIMING_PATH");
+    if (!path || !*path)
+    {
+      std::cerr << "sensor_gateway: DRONE_RECORD_IMAGE_TIMING=1 缺少 "
+                   "DRONE_IMAGE_TIMING_PATH，图像时序日志关闭\n";
+      return;
+    }
+    file_ = std::fopen(path, "wx");
+    if (!file_)
+    {
+      const int open_errno = errno;
+      if (open_errno == EEXIST)
+        std::cerr << "sensor_gateway: 图像时序日志路径已存在，拒绝覆盖或追加，诊断关闭: "
+                  << path << '\n';
+      else
+        std::cerr << "sensor_gateway: 无法创建图像时序日志 " << path << ": "
+                  << std::strerror(open_errno) << "，诊断关闭\n";
+      return;
+    }
+    const int vehicles = std::max(1, _vehicleCount);
+    tofSequence_ = std::make_unique<std::atomic<uint64_t>[]>(
+        static_cast<size_t>(vehicles) * 3U);
+    cameraSequence_ = std::make_unique<std::atomic<uint64_t>[]>(
+        static_cast<size_t>(vehicles));
+    for (int i = 0; i < vehicles * 3; ++i)
+      tofSequence_[i] = 0;
+    for (int i = 0; i < vehicles; ++i)
+      cameraSequence_[i] = 0;
+    const std::string header =
+        "# image_timing clock=steady_clock_us created=exclusive flush=per_line path=" +
+        std::string(path) + " start_us=" + std::to_string(NowUs()) + "\n";
+    Write(header.data(), static_cast<int>(header.size()), header.size() + 1U);
+  }
+
+  public: ~ImageTimingLog()
+  {
+    if (!file_)
+      return;
+    const bool flushed = std::fflush(file_) == 0;
+    const bool closed = std::fclose(file_) == 0;
+    file_ = nullptr;
+    std::cerr << "sensor_gateway: 图像时序日志关闭 lines=" << lines_
+              << " write_failures=" << write_failures_ << " status="
+              << ((flushed && closed && write_failures_ == 0) ? "ok" : "incomplete")
+              << '\n';
+  }
+
+  public: bool enabled() const { return file_ != nullptr; }
+
+  /**
+   * @brief 返回该车辆/方向的诊断回调序号；诊断关闭时不分配也不递增计数。
+   */
+  public: uint64_t NextTofSequence(int _vehicle, int _sensor)
+  {
+    if (!file_)
+      return 0;
+    return ++tofSequence_[static_cast<size_t>(_vehicle) * 3U +
+                          static_cast<size_t>(_sensor)];
+  }
+
+  /**
+   * @brief 返回该车辆的诊断相机回调序号；诊断关闭时返回 0。
+   */
+  public: uint64_t NextCameraSequence(int _vehicle)
+  {
+    if (!file_)
+      return 0;
+    return ++cameraSequence_[static_cast<size_t>(_vehicle)];
+  }
+
+  public: static uint64_t NowUs()
+  {
+    return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+  }
+
+  public: static uint64_t ThreadId()
+  {
+    return static_cast<uint64_t>(
+        std::hash<std::thread::id>{}(std::this_thread::get_id()));
+  }
+
+  /**
+   * @brief 记录一次深度回调：入口、转换完成、sendto 前后与结果。
+   * @note callback_seq 按 vehicle/sensor 在诊断开启时递增，覆盖早退与失败回调；
+   *       未走到的阶段写 0；rc 为 Send() 的真假（1 成功、0 失败）。
+   */
+  public: void Depth(int _vehicle, int _sensor, uint64_t _headerSimUs,
+                     uint64_t _callbackSequence, uint64_t _threadId, uint64_t _entryUs,
+                     uint64_t _convertedUs, uint64_t _sendBeginUs,
+                     uint64_t _sendEndUs, long _rc, const char *_reason)
+  {
+    if (!file_)
+      return;
+    char line[384];
+    const int length = std::snprintf(line, sizeof(line),
+        "tof veh=%d sen=%d hdr_sim_us=%llu callback_seq=%llu tid=%llu ev=frame "
+        "t_entry=%llu t_conv=%llu t_send0=%llu t_send1=%llu rc=%ld reason=%s\n",
+        _vehicle, _sensor, static_cast<unsigned long long>(_headerSimUs),
+        static_cast<unsigned long long>(_callbackSequence),
+        static_cast<unsigned long long>(_threadId),
+        static_cast<unsigned long long>(_entryUs),
+        static_cast<unsigned long long>(_convertedUs),
+        static_cast<unsigned long long>(_sendBeginUs),
+        static_cast<unsigned long long>(_sendEndUs), _rc, _reason);
+    if (length > 0)
+      Write(line, length, sizeof(line));
+  }
+
+  /**
+   * @brief 记录一次彩色回调：入口、取得互斥锁、转换与两次写文件的起止。
+   * @note callback_seq 在诊断开启时按回调递增；frame_seq 是生产 metadata 的帧序号，
+   *       转换失败或尚未分配时为 0；未走到的阶段写 0；rc 为最终是否写出 PPM 与 JSON。
+   */
+  public: void Camera(int _vehicle, uint64_t _headerSimUs, uint64_t _callbackSequence,
+                      uint64_t _frameSequence, uint64_t _threadId, uint64_t _entryUs,
+                      uint64_t _lockUs,
+                      uint64_t _convertBeginUs, uint64_t _convertEndUs,
+                      uint64_t _ppmBeginUs, uint64_t _ppmEndUs,
+                      uint64_t _jsonBeginUs, uint64_t _jsonEndUs, long _rc,
+                      const char *_reason)
+  {
+    if (!file_)
+      return;
+    char line[640];
+    const int length = std::snprintf(line, sizeof(line),
+        "cam veh=%d hdr_sim_us=%llu callback_seq=%llu frame_seq=%llu tid=%llu "
+        "ev=frame t_entry=%llu "
+        "t_lock=%llu t_conv0=%llu t_conv1=%llu t_ppm0=%llu t_ppm1=%llu "
+        "t_json0=%llu t_json1=%llu rc=%ld reason=%s\n",
+        _vehicle, static_cast<unsigned long long>(_headerSimUs),
+        static_cast<unsigned long long>(_callbackSequence),
+        static_cast<unsigned long long>(_frameSequence),
+        static_cast<unsigned long long>(_threadId),
+        static_cast<unsigned long long>(_entryUs),
+        static_cast<unsigned long long>(_lockUs),
+        static_cast<unsigned long long>(_convertBeginUs),
+        static_cast<unsigned long long>(_convertEndUs),
+        static_cast<unsigned long long>(_ppmBeginUs),
+        static_cast<unsigned long long>(_ppmEndUs),
+        static_cast<unsigned long long>(_jsonBeginUs),
+        static_cast<unsigned long long>(_jsonEndUs), _rc, _reason);
+    if (length > 0)
+      Write(line, length, sizeof(line));
+  }
+
+  /**
+   * @brief 追加一行并逐行 flush；flush 结果决定这一行是否算写入成功。
+   * @note 短写会丢字节，缓冲写失败也只在 flush 时暴露，两者都计入失败；
+   *       失败只累计计数并报告一次，不影响图像流水线。
+   */
+  private: void Write(const char *_line, int _length, size_t _capacity)
+  {
+    const size_t count = std::min<size_t>(static_cast<size_t>(_length), _capacity - 1U);
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!file_)
+      return;
+    errno = 0;
+    const size_t written = std::fwrite(_line, 1, count, file_);
+    const int fwrite_errno = errno;
+    const bool flushed = std::fflush(file_) == 0;
+    const int flush_errno = errno;
+    if (written == count && flushed)
+    {
+      ++lines_;
+      return;
+    }
+    // flush 失败时优先报告 flush 的 errno；它未设置时保留 fwrite 的错误码。
+    const int write_errno = !flushed && flush_errno ? flush_errno : fwrite_errno;
+    ++write_failures_;
+    if (!failure_reported_)
+    {
+      failure_reported_ = true;
+      std::cerr << "sensor_gateway: 图像时序日志写入失败 written=" << written
+                << '/' << count << " flushed=" << (flushed ? "yes" : "no")
+                << " errno=" << write_errno << " ("
+                << std::strerror(write_errno) << ")，后续只累计计数\n";
+    }
+  }
+
+  private: FILE *file_{nullptr};
+  private: std::mutex mutex_;
+  private: uint64_t lines_{0};
+  private: uint64_t write_failures_{0};
+  private: bool failure_reported_{false};
+  // 诊断序号只在日志启用时分配和递增。
+  private: std::unique_ptr<std::atomic<uint64_t>[]> tofSequence_;
+  private: std::unique_ptr<std::atomic<uint64_t>[]> cameraSequence_;
+};
 
 /**
  * @brief 持有图像订阅、UDP 套接字和各机相机发布状态。
@@ -242,6 +452,8 @@ class SensorGateway final
     cameraMutex_=std::make_unique<std::mutex[]>(vehicleCount_);
     cameraSequence_=std::make_unique<std::atomic<uint64_t>[]>(vehicleCount_);
     for(int i=0;i<vehicleCount_;++i)cameraSequence_[i]=0;
+    // 图像时序日志独占创建；诊断序号和计数器由日志对象持有，默认关闭时不分配。
+    timing_=std::make_shared<ImageTimingLog>(vehicleCount_);
     for (int vehicle = 0; vehicle < vehicleCount_; ++vehicle)
     {
       for (int sensor = 0; sensor < 3; ++sensor)
@@ -251,9 +463,9 @@ class SensorGateway final
             "{s}", std::to_string(sensor));
         const bool subscribed = node_.Subscribe<gz::msgs::Image>(
             topic,
-            [this, vehicle, sensor](const gz::msgs::Image &_msg)
+            [this, vehicle, sensor, timing = timing_](const gz::msgs::Image &_msg)
             {
-              OnDepth(vehicle, sensor, _msg);
+              OnDepth(vehicle, sensor, _msg, timing);
             });
         if (!subscribed)
         {
@@ -266,9 +478,9 @@ class SensorGateway final
           cameraTopicTemplate_, "{i}", std::to_string(vehicle));
       const bool subscribed = node_.Subscribe<gz::msgs::Image>(
           cameraTopic,
-          [this, vehicle](const gz::msgs::Image &_msg)
+          [this, vehicle, timing = timing_](const gz::msgs::Image &_msg)
           {
-            OnCamera(vehicle, _msg);
+            OnCamera(vehicle, _msg, timing);
           });
       if (!subscribed)
       {
@@ -316,10 +528,13 @@ class SensorGateway final
    * @brief 将一条 JSON 观测作为一个 UDP 数据报发送到指定车辆。
    * @param _vehicle 已配置的车辆编号。
    * @param _json 完整报文文本。
+   * @param _sendto_errno 可选；仅 sendto 结果异常时写入 errno，其余失败写 0。
    * @return sendto 接受全部字节时为 true；不表示接收方已处理。
    */
-  private: bool Send(int _vehicle, const std::string &_json)
+  private: bool Send(int _vehicle, const std::string &_json, int *_sendto_errno = nullptr)
   {
+    if (_sendto_errno)
+      *_sendto_errno = 0;
     if (socketFd_ < 0)
       return false;
     sockaddr_in destination{};
@@ -327,9 +542,14 @@ class SensorGateway final
     destination.sin_port = htons(static_cast<uint16_t>(udpBasePort_ + _vehicle));
     if (::inet_pton(AF_INET, udpHost_.c_str(), &destination.sin_addr) != 1)
       return false;
+    errno = 0;
     const auto result = ::sendto(socketFd_, _json.data(), _json.size(), 0,
         reinterpret_cast<const sockaddr *>(&destination), sizeof(destination));
-    return result == static_cast<ssize_t>(_json.size());
+    if (result == static_cast<ssize_t>(_json.size()))
+      return true;
+    if (_sendto_errno)
+      *_sendto_errno = errno;
+    return false;
   }
 
   /**
@@ -378,12 +598,27 @@ class SensorGateway final
    * @param _vehicle 车辆编号。
    * @param _sensor 三向 ToF 编号 0..2。
    * @param _msg transport 提供的原始深度图；非 8×8 图像直接忽略。
+   * @param _timing 订阅时捕获的图像时序日志；回调生命周期内保持有效。
    * @note distance_m 为轴向深度；无效像素输出 0，消费者须同时检查 valid 掩码。
    */
-  private: void OnDepth(int _vehicle, int _sensor, const gz::msgs::Image &_msg)
+  private: void OnDepth(int _vehicle, int _sensor, const gz::msgs::Image &_msg,
+                        const std::shared_ptr<ImageTimingLog> &_timing)
   {
+    // 诊断默认关闭；关闭时不取序号、不读时钟，回调行为与原来一致。
+    const bool timing = _timing && _timing->enabled();
+    const uint64_t entry_us = timing ? ImageTimingLog::NowUs() : 0;
+    const uint64_t header_sim_us = timing
+        ? static_cast<uint64_t>(std::max<int64_t>(0, SimTimeUs(_msg))) : 0;
+    const uint64_t callback_seq = timing ? _timing->NextTofSequence(_vehicle, _sensor) : 0;
+    const uint64_t thread_id = timing ? ImageTimingLog::ThreadId() : 0;
+
     if (_msg.width() != 8 || _msg.height() != 8)
+    {
+      if (timing)
+        _timing->Depth(_vehicle, _sensor, header_sim_us, callback_seq, thread_id,
+                       entry_us, 0, 0, 0, 0, "not_8x8");
       return;
+    }
 
     // 1. 先保存原始深度和有效性，边缘判定始终使用未加噪的邻域。
     const auto simUs = SimTimeUs(_msg);
@@ -403,6 +638,7 @@ class SensorGateway final
     const auto frame = drone_sim::research::ApplyTofFrame(
         profile_, edgePolicy_, seed_, _vehicle, _sensor, simUs, depth, sourceValid,
         tofMinM_, tofMaxM_, rangePolicy_);
+    const uint64_t converted_us = timing ? ImageTimingLog::NowUs() : 0;
 
     std::ostringstream json;
     json << std::setprecision(9)
@@ -423,7 +659,23 @@ class SensorGateway final
       json << (frame.valid[index] ? "true" : "false");
     }
     json << "]}\n";
-    Send(_vehicle, json.str());
+    const uint64_t send_begin_us = timing ? ImageTimingLog::NowUs() : 0;
+    int send_errno = 0;
+    const bool sent = Send(_vehicle, json.str(), &send_errno);
+    if (timing)
+    {
+      const uint64_t send_end_us = ImageTimingLog::NowUs();
+      char reason[48];
+      if (sent)
+        std::snprintf(reason, sizeof(reason), "ok");
+      else if (send_errno)
+        std::snprintf(reason, sizeof(reason), "send_fail_errno=%d", send_errno);
+      else
+        std::snprintf(reason, sizeof(reason), "send_fail");
+      _timing->Depth(_vehicle, _sensor, header_sim_us, callback_seq, thread_id,
+                     entry_us, converted_us, send_begin_us, send_end_us,
+                     sent ? 1 : 0, reason);
+    }
   }
 
   /**
@@ -532,15 +784,45 @@ class SensorGateway final
    * @brief 串行发布该车辆的最新 PPM 图像，随后更新配套 JSON 元数据。
    * @param _vehicle 车辆编号，索引对应的互斥锁和帧序号。
    * @param _msg transport 彩色图像消息。
+   * @param _timing 订阅时捕获的图像时序日志；回调生命周期内保持有效。
    * @note 图像头和 JSON 均携带 frame_seq 与 sim_time_us；两个文件分别替换，
    *       消费者应核对帧标识，不能把两次替换视为一个文件事务。
    */
-  private: void OnCamera(int _vehicle, const gz::msgs::Image &_msg)
+  private: void OnCamera(int _vehicle, const gz::msgs::Image &_msg,
+                         const std::shared_ptr<ImageTimingLog> &_timing)
   {
-    std::lock_guard<std::mutex> lock(cameraMutex_[_vehicle]);
+    const bool timing = _timing && _timing->enabled();
+    const uint64_t entry_us = timing ? ImageTimingLog::NowUs() : 0;
+    const uint64_t header_sim_us = timing
+        ? static_cast<uint64_t>(std::max<int64_t>(0, SimTimeUs(_msg))) : 0;
+    const uint64_t callback_seq = timing ? _timing->NextCameraSequence(_vehicle) : 0;
+    const uint64_t thread_id = timing ? ImageTimingLog::ThreadId() : 0;
+    uint64_t lock_us = 0, convert_begin_us = 0, convert_end_us = 0;
+    uint64_t ppm_begin_us = 0, ppm_end_us = 0, json_begin_us = 0, json_end_us = 0;
+    const auto log_camera = [&](uint64_t _frameSequence, long _rc, const char *_reason)
+    {
+      if (timing)
+        _timing->Camera(_vehicle, header_sim_us, callback_seq, _frameSequence,
+                        thread_id, entry_us, lock_us, convert_begin_us,
+                        convert_end_us, ppm_begin_us, ppm_end_us, json_begin_us,
+                        json_end_us, _rc, _reason);
+    };
+
+    std::unique_lock<std::mutex> lock(cameraMutex_[_vehicle]);
+    if (timing)
+      lock_us = ImageTimingLog::NowUs();
     std::vector<uint8_t> rgb;
-    if (!ConvertToPpm(_msg, rgb))
+    if (timing)
+      convert_begin_us = ImageTimingLog::NowUs();
+    const bool converted = ConvertToPpm(_msg, rgb);
+    if (timing)
+      convert_end_us = ImageTimingLog::NowUs();
+    if (!converted)
+    {
+      // 诊断回调序号已递增；生产帧序号尚未分配，记 0。
+      log_camera(0, 0, "convert_fail");
       return;
+    }
     const auto sequence = ++cameraSequence_[_vehicle];
     const auto width = _msg.width();
     const auto height = _msg.height();
@@ -556,11 +838,22 @@ class SensorGateway final
     std::error_code error;
     std::filesystem::create_directories(runtimeDir_, error);
     if (error)
+    {
+      log_camera(sequence, 0, "runtime_dir_fail");
       return;
+    }
     const auto base = std::filesystem::path(runtimeDir_) /
                       ("camera_" + std::to_string(_vehicle));
-    if (!AtomicWrite(base.string() + ".ppm", ppm))
+    if (timing)
+      ppm_begin_us = ImageTimingLog::NowUs();
+    const bool ppm_written = AtomicWrite(base.string() + ".ppm", ppm);
+    if (timing)
+      ppm_end_us = ImageTimingLog::NowUs();
+    if (!ppm_written)
+    {
+      log_camera(sequence, 0, "ppm_write_fail");
       return;
+    }
 
     std::ostringstream metadata;
     metadata << "{\"schema\":1,\"kind\":\"camera_frame\",\"vehicle\":"
@@ -572,9 +865,17 @@ class SensorGateway final
              << "\",\"source_bytes\":" << _msg.data().size()
              << ",\"frame_bytes\":" << ppm.size()
              << ",\"path\":\"camera_" << _vehicle << ".ppm\"}\n";
-    AtomicWrite(base.string() + ".json", metadata.str(), std::ios::out);
+    if (timing)
+      json_begin_us = ImageTimingLog::NowUs();
+    const bool json_written = AtomicWrite(base.string() + ".json", metadata.str(), std::ios::out);
+    if (timing)
+      json_end_us = ImageTimingLog::NowUs();
+    log_camera(sequence, json_written ? 1 : 0,
+               json_written ? "ok" : "json_write_fail");
   }
 
+  // 诊断日志先于 transport 声明，成员析构时最后释放；回调另持 shared_ptr 副本。
+  private: std::shared_ptr<ImageTimingLog> timing_;
   private: gz::transport::Node node_;
   private: int socketFd_{-1};
   private: std::string runtimeDir_{"simulation/runtime"};

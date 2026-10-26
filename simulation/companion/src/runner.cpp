@@ -122,7 +122,8 @@ struct Udp {
   int last_send_errno{0};
   explicit Udp(int port){fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)throw std::runtime_error("socket failed");sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);a.sin_port=htons(port);if(bind(fd,reinterpret_cast<sockaddr*>(&a),sizeof(a)))throw std::runtime_error("loopback port bind failed: "+std::to_string(port));if(fcntl(fd,F_SETFL,O_NONBLOCK)<0)throw std::runtime_error("nonblocking failed");}
   ~Udp(){if(fd>=0)close(fd);}
-  std::string receive(){std::array<char,65536>b{};sockaddr_in a{};socklen_t n=sizeof(a);auto count=recvfrom(fd,b.data(),b.size(),0,reinterpret_cast<sockaddr*>(&a),&n);if(count<0)return {};if(a.sin_addr.s_addr!=htonl(INADDR_LOOPBACK))return {};return {b.data(),static_cast<size_t>(count)};}
+  // recv_wall_us 非空时在 recvfrom 返回后立即取同机 steady_clock；仅诊断使用，读取策略不变。
+  std::string receive(uint64_t*recv_wall_us=nullptr){std::array<char,65536>b{};sockaddr_in a{};socklen_t n=sizeof(a);auto count=recvfrom(fd,b.data(),b.size(),0,reinterpret_cast<sockaddr*>(&a),&n);if(recv_wall_us)*recv_wall_us=count<0?0:wallUs(Clock::now());if(count<0)return {};if(a.sin_addr.s_addr!=htonl(INADDR_LOOPBACK))return {};return {b.data(),static_cast<size_t>(count)};}
   bool send(const void*data,size_t size,int port){sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);a.sin_port=htons(port);if(sendto(fd,data,size,0,reinterpret_cast<sockaddr*>(&a),sizeof(a))<0){last_send_errno=errno;++send_drops;return false;}return true;}
   bool send(const std::string& s,int port){return send(s.data(),s.size(),port);}
 };
@@ -532,7 +533,7 @@ int main(int argc,char**argv){try{
   const auto next_input_sequence=[&](){return ++input_sequence;};
   // ToF 队列按方向只保留最新待处理帧，这里保存同帧的接收证据以便融合时对齐；
   // 只在 submit 成功时写入，take 后以时间戳核对，缺失时写 null 而不补造。
-  struct RecordedTofPending{uint64_t sim_time_us=0,receive_wall_us=0;json raw;};
+  struct RecordedTofPending{uint64_t sim_time_us=0,receive_wall_us=0,recv_wall_us=0,submit_wall_us=0;json raw;};
   std::array<RecordedTofPending,3> recorded_tof_pending{};
   auto emit=[&](json j){auto measured=runtime_profile.measure(RuntimeProfile::Log,&profile_sim_us);j["vehicle"]=o.vehicle;j["source"]="ESTIMATE";log<<j.dump()<<'\n';};
   const auto recorded_estimate=[](const companion::Estimate& e){
@@ -619,7 +620,7 @@ int main(int argc,char**argv){try{
     // 3. 测量按 kind 分流；ToF 帧经队列限流后交给融合器。
     // 碰撞后 0.4 s 暂不使用 ToF，避免剧烈姿态变化时错误的结构匹配。
     {auto measured=runtime_profile.measure(RuntimeProfile::Observations,&sim_us);
-    for(int n=0;n<256;++n){auto s=observation.receive();if(s.empty())break;try{
+    for(int n=0;n<256;++n){uint64_t recv_wall_us=0;auto s=observation.receive(record_tof_input?&recv_wall_us:nullptr);if(s.empty())break;try{
       auto j=json::parse(s);uint64_t stamp=j.value("sim_time_us",uint64_t(0));
       if(j.value("vehicle",-1)!=o.vehicle||!stamp)continue;
       sim_us=std::max(sim_us,stamp);profile_sim_us=sim_us;obs_rx=Clock::now();
@@ -652,7 +653,8 @@ int main(int argc,char**argv){try{
           // 只有真正进入待融合队列的帧才保存原始证据；序号在 take 后调用入口分配。
           if(queued&&record_tof_input){
             auto& pending=recorded_tof_pending[static_cast<std::size_t>(t->sensor_index)];
-            pending.sim_time_us=t->sim_time_us;pending.receive_wall_us=wallUs(obs_rx);pending.raw=j;
+            pending.sim_time_us=t->sim_time_us;pending.receive_wall_us=wallUs(obs_rx);
+            pending.recv_wall_us=recv_wall_us;pending.submit_wall_us=wallUs(Clock::now());pending.raw=j;
           }
         }
       }else if(auto h=companion::parseHeightAssistDatagram(s,o.vehicle)){
@@ -1588,7 +1590,9 @@ int main(int argc,char**argv){try{
             const bool pending_matches=pending.sim_time_us==frame->sim_time_us;
             entry["input_sequence"]=tof_input_sequence;
             entry["processing_wall_us"]=processing_wall_us;
+            entry["recv_wall_us"]=pending_matches?json(pending.recv_wall_us):json(nullptr);
             entry["receive_wall_us"]=pending_matches?json(pending.receive_wall_us):json(nullptr);
+            entry["submit_wall_us"]=pending_matches?json(pending.submit_wall_us):json(nullptr);
             entry["raw"]=pending_matches?pending.raw:json(nullptr);
             entry["fusion_called"]=true;
             entry["gated"]=result.gated;entry["stale"]=result.stale;
@@ -1608,7 +1612,9 @@ int main(int argc,char**argv){try{
         const bool pending_matches=pending.sim_time_us==frame->sim_time_us;
         json entry={{"kind","tof_input"},{"sensor_kind","tof"},
             {"input_sequence",tof_input_sequence},{"processing_wall_us",wallUs(Clock::now())},
+            {"recv_wall_us",pending_matches?json(pending.recv_wall_us):json(nullptr)},
             {"receive_wall_us",pending_matches?json(pending.receive_wall_us):json(nullptr)},
+            {"submit_wall_us",pending_matches?json(pending.submit_wall_us):json(nullptr)},
             {"raw",pending_matches?pending.raw:json(nullptr)},
             {"sim_time_us",frame->sim_time_us},{"sensor",frame->sensor_index},
             {"distance_m",frame->distance_m},{"valid",frame->valid},
