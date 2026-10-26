@@ -65,8 +65,47 @@ Run the gateway with the repository runtime directory:
   --runtime-dir "/mnt/d/Robomaster code/drone/simulation/runtime"
 ~~~
 
-UDP observation ports are 16000 + vehicle. The gateway writes
-simulation/runtime/camera_i.ppm and camera_i.json using atomic replacement.
+UDP observation ports are 16000 + vehicle. Depth callbacks convert and send
+inside the transport callback, so the ToF UDP path is unchanged.
+
+Color frames go through a per-vehicle latest-frame slot. The transport callback
+copies the message, replaces that vehicle's pending frame and returns; a single
+worker thread converts and publishes simulation/runtime/camera_i.ppm and
+camera_i.json with atomic replacement. A newer frame replaces a pending frame
+that the worker has not taken yet, so a slow disk can skip intermediate frames
+but cannot grow a per-vehicle queue. `frame_seq` increments only for frames the
+worker actually processes. The PPM header and the JSON both carry `frame_seq`
+and `sim_time_us`; they are two separate replacements, so a reader must check
+both identities and reject a pair whose identifiers differ. A failed write
+leaves that file's previous content in place, which is why an interrupted
+publish can pair a new PPM with an older JSON until the next frame.
+
+## Camera pipeline regression test
+
+`simulation/tests/test_sensor_gateway_camera_pipeline.py` blocks the first
+large PPM write with a FIFO, publishes two more color frames, and checks that
+depth observations keep arriving, the latest slot replaces the middle frame,
+and the final PPM and JSON identities match. It needs `gz.transport13` and
+`gz.msgs10` in the Python environment:
+
+~~~powershell
+$ErrorActionPreference = 'Stop'
+$wslArgs = @(
+  '--exec', '/usr/bin/python3',
+  '/mnt/d/Robomaster code/drone/simulation/tests/test_sensor_gateway_camera_pipeline.py',
+  '--gateway', '/home/devcontainers/drone-sim/build-sensors/sensor_gateway',
+  '--root', '/home/devcontainers/drone-sim/work/camera-pipeline-regression-001'
+)
+& wsl.exe @wslArgs
+$taskExit = $LASTEXITCODE
+if ($taskExit -ne 0) { throw "camera pipeline regression exit $taskExit" }
+~~~
+
+`--root` is required, must not exist, and must be on a Linux filesystem
+because the test creates a FIFO there. The test writes `fixture-report.json`
+inside that directory and leaves the directory in place; pass `--report` to
+place the report elsewhere. Exit status 0 means every check passed.
+
 The height_assist record is a scalar ENU world Z assistance value
 with source SIM_HEIGHT_ASSIST; it does not contain x, y, yaw, or velocity.
 
@@ -92,25 +131,40 @@ Each depth callback writes one line:
 tof veh=0 sen=1 hdr_sim_us=1783000 callback_seq=42 tid=9 ev=frame t_entry=... t_conv=... t_send0=... t_send1=... rc=1 reason=ok
 ~~~
 
-Each color callback writes one line:
+Each processed color frame writes one line. The timestamps before the worker
+takes the frame belong to the transport callback thread, the rest to the worker:
 
 ~~~text
-cam veh=0 hdr_sim_us=1783000 callback_seq=42 frame_seq=42 tid=9 ev=frame t_entry=... t_lock=... t_conv0=... t_conv1=... t_ppm0=... t_ppm1=... t_json0=... t_json1=... rc=1 reason=ok
+cam veh=0 hdr_sim_us=1783000 callback_seq=42 frame_seq=42 tid=9 tid_worker=11 ev=frame t_entry=... t_copy=... t_submit=... t_deq=... t_conv0=... t_conv1=... t_ppm0=... t_ppm1=... t_json0=... t_json1=... slot_replaced=0 rc=1 reason=ok
 ~~~
 
-`callback_seq` is a diagnostic counter per depth topic (vehicle and sensor) and
-per camera. It increments for every callback that writes a line, including
-early exits and failures, and is 0 when the diagnostic is off. `frame_seq` is
-the production camera sequence carried in the PPM and JSON metadata; it is 0
-when the callback failed before allocating a frame. `t_*` are
+`t_entry` is read at callback entry, `t_copy` after the message copy, and
+`t_submit` after the frame is swapped into the slot. `t_deq` and every later
+stage are read by the worker. `tid` identifies the callback thread and
+`tid_worker` the worker thread. `slot_replaced` counts frames overwritten in
+that vehicle's slot since the previous processed frame, and is the direct
+evidence for a replacement. Frames overwritten in the slot or dropped at
+shutdown never reach the worker and write no line, so their `callback_seq` is
+skipped; the counter is assigned only to frames that enter a slot, and the
+summary's `replaced_before_process` and `dropped_at_stop` count the frames
+without lines. Conversion failures and processing exceptions still write a row
+(`rc=0`, reason `convert_fail`, `exception` or `exception_unknown`) with every
+stage after the failure left 0. `frame_seq` is 0 on those rows because no
+complete frame was published.
+
+`callback_seq` is a diagnostic counter per depth topic (vehicle and sensor).
+It increments for every depth callback that writes a line, including early
+exits and failures, and is 0 when the diagnostic is off. `frame_seq` is the
+production camera sequence carried in the PPM and JSON metadata. `t_*` are
 `std::chrono::steady_clock` microseconds on the WSL host, read at the stage
-where they appear (entry, conversion, send, lock, PPM and JSON writes), not
-when the line is written. Stages that were not reached are 0. `hdr_sim_us` is
-the image header capture time in simulation microseconds. Failures keep their
-own line with `reason` set to `not_8x8`, `convert_fail`, `runtime_dir_fail`,
-`ppm_write_fail`, `json_write_fail`, `send_fail` (a precondition such as an
-invalid socket or address, no `sendto` attempted), or `send_fail_errno=<n>`
-(the errno of a failed `sendto`); `tid` identifies the callback thread.
+where they appear (entry, conversion and send for depth; entry, copy, submit,
+dequeue, PPM and JSON writes for color), not when the line is written. Stages
+that were not reached are 0. `hdr_sim_us` is the image header capture time in
+simulation microseconds. Failures keep their own line with `reason` set to
+`not_8x8`, `convert_fail`, `runtime_dir_fail`, `ppm_write_fail`,
+`json_write_fail`, `exception`, `exception_unknown`, `send_fail` (a
+precondition such as an invalid socket or address, no `sendto` attempted), or
+`send_fail_errno=<n>` (the errno of a failed `sendto`).
 
 The gateway does not subscribe to `/clock`, so it has no wall-to-simulation
 mapping: `hdr_sim_us` (simulation) and `t_*` (steady clock) must not be
@@ -162,6 +216,14 @@ mechanism. Normal runs are stopped by the process manager, which skips
 destructors; per-line flushing is what keeps the evidence. A write failure
 increments `write_failures`, prints one stderr notice, and does not throw,
 change frame validity, or alter the UDP send path.
+
+Stopping the color channel prints one summary line with `started`,
+`completed`, `failed`, `replaced_before_process`, `dropped_at_stop` and
+`rejected`, followed by a per-reason breakdown when `failed` is non-zero. Every
+started frame ends as either completed or failed. Frames still pending at stop
+are dropped and counted, never reported as published. A frame whose processing
+throws is counted as `failed`, is not retried, and the worker continues with
+later frames.
 
 Enabled runs add one `snprintf`, one `fwrite`, and one `fflush` per image under
 a short log mutex, with per-line flushing so a killed run keeps its evidence.

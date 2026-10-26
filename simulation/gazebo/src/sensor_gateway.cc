@@ -8,6 +8,7 @@
 #include <cerrno>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -20,6 +21,7 @@
 #include <limits>
 #include <mutex>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -122,8 +124,9 @@ class ImageTimingLog
       tofSequence_[i] = 0;
     for (int i = 0; i < vehicles; ++i)
       cameraSequence_[i] = 0;
+    // schema=2：相机行分别记录 transport 回调阶段与工作线程阶段的真实时间戳。
     const std::string header =
-        "# image_timing clock=steady_clock_us created=exclusive flush=per_line path=" +
+        "# image_timing schema=2 clock=steady_clock_us created=exclusive flush=per_line path=" +
         std::string(path) + " start_us=" + std::to_string(NowUs()) + "\n";
     Write(header.data(), static_cast<int>(header.size()), header.size() + 1U);
   }
@@ -204,38 +207,70 @@ class ImageTimingLog
   }
 
   /**
-   * @brief 记录一次彩色回调：入口、取得互斥锁、转换与两次写文件的起止。
-   * @note callback_seq 在诊断开启时按回调递增；frame_seq 是生产 metadata 的帧序号，
-   *       转换失败或尚未分配时为 0；未走到的阶段写 0；rc 为最终是否写出 PPM 与 JSON。
+   * @brief 一次相机帧的时间戳集合；回调阶段与工作线程阶段分别填写。
+   * @note entry/copy/submit 由 transport 回调线程在阶段发生时读取；
+   *       dequeue 及其之后的字段由工作线程读取。两者都是本机 steady_clock。
    */
-  public: void Camera(int _vehicle, uint64_t _headerSimUs, uint64_t _callbackSequence,
-                      uint64_t _frameSequence, uint64_t _threadId, uint64_t _entryUs,
-                      uint64_t _lockUs,
-                      uint64_t _convertBeginUs, uint64_t _convertEndUs,
-                      uint64_t _ppmBeginUs, uint64_t _ppmEndUs,
-                      uint64_t _jsonBeginUs, uint64_t _jsonEndUs, long _rc,
-                      const char *_reason)
+  public: struct CameraEvent
+  {
+    int vehicle{0};
+    uint64_t headerSimUs{0};
+    uint64_t callbackSequence{0};
+    uint64_t frameSequence{0};
+    uint64_t callbackThreadId{0};
+    uint64_t workerThreadId{0};
+    uint64_t entryUs{0};
+    uint64_t copyEndUs{0};
+    uint64_t submitUs{0};
+    uint64_t dequeueUs{0};
+    uint64_t convertBeginUs{0};
+    uint64_t convertEndUs{0};
+    uint64_t ppmBeginUs{0};
+    uint64_t ppmEndUs{0};
+    uint64_t jsonBeginUs{0};
+    uint64_t jsonEndUs{0};
+    uint64_t replacedPending{0};
+    long rc{0};
+    const char *reason{"ok"};
+  };
+
+  /**
+   * @brief 记录一次相机帧：回调入口/拷贝/入队，工作线程取帧、转换与两次写文件。
+   * @note callback_seq 按成功换入该车槽位的回调递增；正常失败与处理异常都各写一行。
+   *       被新帧覆盖或在停止时被丢弃的帧不写行，因此跳号表示这两类未处理帧之一，
+   *       覆盖的帧数由 slot_replaced 与汇总行 replaced_before_process 给出，停止丢弃
+   *       由 dropped_at_stop 给出。frame_seq 是生产 metadata 的帧序号，转换失败或
+   *       尚未分配时为 0；未走到的阶段写 0；rc 为最终是否写出 PPM 与 JSON。
+   */
+  public: void Camera(const CameraEvent &_event)
   {
     if (!file_)
       return;
-    char line[640];
+    char line[768];
     const int length = std::snprintf(line, sizeof(line),
-        "cam veh=%d hdr_sim_us=%llu callback_seq=%llu frame_seq=%llu tid=%llu "
-        "ev=frame t_entry=%llu "
-        "t_lock=%llu t_conv0=%llu t_conv1=%llu t_ppm0=%llu t_ppm1=%llu "
-        "t_json0=%llu t_json1=%llu rc=%ld reason=%s\n",
-        _vehicle, static_cast<unsigned long long>(_headerSimUs),
-        static_cast<unsigned long long>(_callbackSequence),
-        static_cast<unsigned long long>(_frameSequence),
-        static_cast<unsigned long long>(_threadId),
-        static_cast<unsigned long long>(_entryUs),
-        static_cast<unsigned long long>(_lockUs),
-        static_cast<unsigned long long>(_convertBeginUs),
-        static_cast<unsigned long long>(_convertEndUs),
-        static_cast<unsigned long long>(_ppmBeginUs),
-        static_cast<unsigned long long>(_ppmEndUs),
-        static_cast<unsigned long long>(_jsonBeginUs),
-        static_cast<unsigned long long>(_jsonEndUs), _rc, _reason);
+        "cam veh=%d hdr_sim_us=%llu callback_seq=%llu frame_seq=%llu "
+        "tid=%llu tid_worker=%llu ev=frame t_entry=%llu t_copy=%llu "
+        "t_submit=%llu t_deq=%llu t_conv0=%llu t_conv1=%llu t_ppm0=%llu "
+        "t_ppm1=%llu t_json0=%llu t_json1=%llu slot_replaced=%llu "
+        "rc=%ld reason=%s\n",
+        _event.vehicle,
+        static_cast<unsigned long long>(_event.headerSimUs),
+        static_cast<unsigned long long>(_event.callbackSequence),
+        static_cast<unsigned long long>(_event.frameSequence),
+        static_cast<unsigned long long>(_event.callbackThreadId),
+        static_cast<unsigned long long>(_event.workerThreadId),
+        static_cast<unsigned long long>(_event.entryUs),
+        static_cast<unsigned long long>(_event.copyEndUs),
+        static_cast<unsigned long long>(_event.submitUs),
+        static_cast<unsigned long long>(_event.dequeueUs),
+        static_cast<unsigned long long>(_event.convertBeginUs),
+        static_cast<unsigned long long>(_event.convertEndUs),
+        static_cast<unsigned long long>(_event.ppmBeginUs),
+        static_cast<unsigned long long>(_event.ppmEndUs),
+        static_cast<unsigned long long>(_event.jsonBeginUs),
+        static_cast<unsigned long long>(_event.jsonEndUs),
+        static_cast<unsigned long long>(_event.replacedPending),
+        _event.rc, _event.reason);
     if (length > 0)
       Write(line, length, sizeof(line));
   }
@@ -285,14 +320,549 @@ class ImageTimingLog
 };
 
 /**
+ * @brief 相机帧的后台发布通道：transport 回调只交付消息，转换与写盘在工作线程完成。
+ * @note 每车只保留一个待处理帧，新帧覆盖旧帧并计数，队列长度与车辆数同级；
+ *       单条工作线程轮转服务各车，不为单帧创建线程。互斥锁只保护槽位交换与停止标志，
+ *       转换和 PPM/JSON 写在锁外进行。Stop() 拒绝新帧、丢弃待处理帧并 join 工作线程；
+ *       返回后工作线程已退出，仍持有本对象 shared_ptr 的迟到回调只会被拒绝。
+ *
+ * 该通道不依赖 SensorGateway 实例：运行目录、时序日志和帧序号都由本对象持有。
+ */
+class CameraPipeline
+{
+  public: CameraPipeline(int _vehicleCount, std::string _runtimeDir,
+                         std::shared_ptr<ImageTimingLog> _timing)
+      : vehicleCount_(std::max(1, _vehicleCount)),
+        runtimeDir_(std::move(_runtimeDir)),
+        timing_(std::move(_timing)),
+        sequence_(new std::atomic<uint64_t>[static_cast<size_t>(std::max(1, _vehicleCount))]),
+        pending_(static_cast<size_t>(std::max(1, _vehicleCount))),
+        replaced_(static_cast<size_t>(std::max(1, _vehicleCount)), 0)
+  {
+    for (int i = 0; i < vehicleCount_; ++i)
+      sequence_[i] = 0;
+    worker_ = std::thread([this]() { Run(); });
+  }
+
+  public: ~CameraPipeline()
+  {
+    Stop();
+  }
+
+  /**
+   * @brief 交付一帧彩色图像：拷贝消息、换入该车最新槽位、唤醒工作线程后返回。
+   * @param _vehicle 车辆编号；越界帧直接丢弃。
+   * @param _msg transport 提供的图像消息；调用返回后不再引用。
+   * @note 回调内不做格式转换、不写盘、不等待工作线程；深拷贝在锁外完成。
+   *       停止后到达的帧在拷贝前就被拒绝，换入槽位前再检查一次；拷贝抛异常同样计入
+   *       拒绝，不留下半帧。
+   */
+  public: void Submit(int _vehicle, const gz::msgs::Image &_msg)
+  {
+    if (_vehicle < 0 || _vehicle >= vehicleCount_)
+      return;
+    // 停止后必然丢弃，先做无锁检查，避免为放弃的帧复制整幅图像。
+    if (stopping_.load(std::memory_order_acquire))
+    {
+      ++rejected_;
+      return;
+    }
+    const bool timing = timing_ && timing_->enabled();
+    Frame frame;
+    try
+    {
+      frame.headerSimUs =
+          static_cast<uint64_t>(std::max<int64_t>(0, SimTimeUs(_msg)));
+      if (timing)
+      {
+        frame.entryUs = ImageTimingLog::NowUs();
+        frame.callbackThreadId = ImageTimingLog::ThreadId();
+      }
+      // transport 缓冲区只在回调内有效，交付前深拷贝；队列锁不覆盖这一步。
+      frame.msg = _msg;
+      if (timing)
+        frame.copyEndUs = ImageTimingLog::NowUs();
+    }
+    catch (...)
+    {
+      ++rejected_;
+      return;
+    }
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      // 拷贝期间可能已进入停止，换入前再检查一次。
+      if (stopping_.load(std::memory_order_relaxed))
+      {
+        ++rejected_;
+        return;
+      }
+      if (pending_[_vehicle])
+      {
+        ++replaced_[_vehicle];
+        ++replaced_total_;
+      }
+      pending_[_vehicle] = std::move(frame);
+      if (timing)
+      {
+        // 槽位换入之后才分配诊断序号并读时钟：t_submit 是本帧真正可被取走的时刻。
+        pending_[_vehicle]->callbackSequence = timing_->NextCameraSequence(_vehicle);
+        pending_[_vehicle]->submitUs = ImageTimingLog::NowUs();
+      }
+    }
+    waiting_.notify_one();
+  }
+
+  /**
+   * @brief 停止接收新帧、丢弃仍在槽位的帧并等待工作线程退出。
+   * @note 可重复或并发调用：首次调用完成 join，其余调用在首次调用返回后直接返回。
+   *       返回后工作线程已退出，不再转换或写盘；仍持有本对象 shared_ptr 的迟到回调
+   *       会在 Submit 的停止检查处被拒绝，不访问槽位。丢弃与替换数量在汇总行中如实
+   *       报告，不把停止时未处理的帧计为已发布。join 会等待在途帧处理结束；若该帧的
+   *       写盘被外部阻塞（例如管道没有读端），停止随之等待。
+   */
+  public: void Stop()
+  {
+    std::call_once(stopOnce_, [this]() { StopOnce(); });
+  }
+
+  private: void StopOnce()
+  {
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      stopping_.store(true, std::memory_order_release);
+      for (auto &slot : pending_)
+      {
+        if (!slot)
+          continue;
+        slot.reset();
+        ++dropped_at_stop_;
+      }
+    }
+    waiting_.notify_all();
+    if (worker_.joinable())
+      worker_.join();
+    std::cerr << "sensor_gateway: 相机发布通道已停止 started=" << started_.load()
+              << " completed=" << completed_.load() << " failed=" << failed_.load()
+              << " replaced_before_process=" << replaced_total_.load()
+              << " dropped_at_stop=" << dropped_at_stop_.load()
+              << " rejected=" << rejected_.load() << '\n';
+    if (failed_.load() != 0)
+    {
+      std::ostringstream reasons;
+      for (size_t index = 0; index < failedReasons_.size(); ++index)
+      {
+        if (failedReasons_[index] == 0)
+          continue;
+        reasons << ' ' << FailReasonName(static_cast<FailReason>(index))
+                << '=' << failedReasons_[index];
+      }
+      std::cerr << "sensor_gateway: 相机失败原因" << reasons.str() << '\n';
+    }
+  }
+
+  private: struct Frame
+  {
+    gz::msgs::Image msg;
+    uint64_t headerSimUs{0};
+    uint64_t callbackSequence{0};
+    uint64_t callbackThreadId{0};
+    uint64_t entryUs{0};
+    uint64_t copyEndUs{0};
+    uint64_t submitUs{0};
+    uint64_t dequeueUs{0};
+    uint64_t replacedPending{0};
+  };
+
+  /** 相机帧失败原因；固定集合，异常路径只做计数递增，不分配内存。 */
+  private: enum class FailReason
+  {
+    kConvert = 0,
+    kRuntimeDir,
+    kPpmWrite,
+    kJsonWrite,
+    kException,
+    kExceptionUnknown,
+    kCount,
+  };
+
+  private: static const char *FailReasonName(FailReason _reason)
+  {
+    switch (_reason)
+    {
+      case FailReason::kConvert: return "convert_fail";
+      case FailReason::kRuntimeDir: return "runtime_dir_fail";
+      case FailReason::kPpmWrite: return "ppm_write_fail";
+      case FailReason::kJsonWrite: return "json_write_fail";
+      case FailReason::kException: return "exception";
+      case FailReason::kExceptionUnknown: return "exception_unknown";
+      case FailReason::kCount: break;
+    }
+    return "unknown";
+  }
+
+  /**
+   * @brief 把一帧记为失败并累计原因；只由工作线程调用，可安全用于异常处理路径。
+   */
+  private: void Fail(FailReason _reason) noexcept
+  {
+    ++failed_;
+    ++failedReasons_[static_cast<size_t>(_reason)];
+  }
+
+  /**
+   * @brief 为处理异常的帧补一条诊断行；未到达的阶段保持 0，全程不分配内存。
+   */
+  private: void LogException(int _vehicle, const Frame &_frame,
+                             const char *_reason) noexcept
+  {
+    if (!timing_ || !timing_->enabled())
+      return;
+    ImageTimingLog::CameraEvent event;
+    event.vehicle = _vehicle;
+    event.headerSimUs = _frame.headerSimUs;
+    event.callbackSequence = _frame.callbackSequence;
+    event.callbackThreadId = _frame.callbackThreadId;
+    event.workerThreadId = ImageTimingLog::ThreadId();
+    event.entryUs = _frame.entryUs;
+    event.copyEndUs = _frame.copyEndUs;
+    event.submitUs = _frame.submitUs;
+    event.dequeueUs = _frame.dequeueUs;
+    event.replacedPending = _frame.replacedPending;
+    event.frameSequence = 0;
+    event.rc = 0;
+    event.reason = _reason;
+    timing_->Camera(event);
+  }
+
+  /**
+   * @brief 单工作线程主循环：等待槽位非空，按车辆轮转取走一帧并在锁外处理。
+   * @note 每帧都在异常边界内处理：抛出异常的帧计为 failed 且不重试，工作线程继续
+   *       服务后续帧，避免异常逃出线程触发 std::terminate。
+   */
+  private: void Run()
+  {
+    for (;;)
+    {
+      Frame frame;
+      int vehicle = -1;
+      {
+        std::unique_lock<std::mutex> lock(mutex_);
+        waiting_.wait(lock, [this]()
+        {
+          if (stopping_.load(std::memory_order_acquire))
+            return true;
+          for (const auto &slot : pending_)
+          {
+            if (slot)
+              return true;
+          }
+          return false;
+        });
+        if (stopping_.load(std::memory_order_acquire))
+          return;
+        for (int offset = 0; offset < vehicleCount_; ++offset)
+        {
+          const int candidate = (nextVehicle_ + offset) % vehicleCount_;
+          if (!pending_[candidate])
+            continue;
+          frame = std::move(*pending_[candidate]);
+          pending_[candidate].reset();
+          frame.replacedPending = replaced_[candidate];
+          replaced_[candidate] = 0;
+          vehicle = candidate;
+          nextVehicle_ = (candidate + 1) % vehicleCount_;
+          break;
+        }
+        if (vehicle >= 0 && timing_ && timing_->enabled())
+          frame.dequeueUs = ImageTimingLog::NowUs();
+      }
+      if (vehicle < 0)
+        continue;
+      ++started_;
+      try
+      {
+        Process(vehicle, frame);
+      }
+      catch (const std::exception &error)
+      {
+        Fail(FailReason::kException);
+        LogException(vehicle, frame, "exception");
+        if (!exceptionReported_)
+        {
+          exceptionReported_ = true;
+          try
+          {
+            std::cerr << "sensor_gateway: 相机帧处理抛出异常，后续同类只计入 failed: "
+                      << error.what() << '\n';
+          }
+          catch (...)
+          {
+          }
+        }
+      }
+      catch (...)
+      {
+        Fail(FailReason::kExceptionUnknown);
+        LogException(vehicle, frame, "exception_unknown");
+      }
+    }
+  }
+
+  /**
+   * @brief 转换一帧并写出 PPM 与 metadata；每个失败分支按真实原因计入 failed。
+   * @param _vehicle 车辆编号。
+   * @param _frame 工作线程已取走的帧；本函数在锁外执行。
+   * @note frame_seq 只对实际处理的帧递增。PPM 与 JSON 是两次独立替换：PPM 写成而
+   *       JSON 失败时，目录里会留下新 PPM 与旧 JSON 的配对，消费者须按 frame_seq
+   *       与 sim_time_us 核对，标识不一致即拒绝该配对。失败的写入不改动该文件已有内容。
+   */
+  private: void Process(int _vehicle, const Frame &_frame)
+  {
+    const bool timing = timing_ && timing_->enabled();
+    ImageTimingLog::CameraEvent event;
+    event.vehicle = _vehicle;
+    event.headerSimUs = _frame.headerSimUs;
+    event.callbackSequence = _frame.callbackSequence;
+    event.callbackThreadId = _frame.callbackThreadId;
+    event.entryUs = _frame.entryUs;
+    event.copyEndUs = _frame.copyEndUs;
+    event.submitUs = _frame.submitUs;
+    event.dequeueUs = _frame.dequeueUs;
+    event.replacedPending = _frame.replacedPending;
+    if (timing)
+      event.workerThreadId = ImageTimingLog::ThreadId();
+    const auto log = [&](uint64_t _frameSequence, long _rc, const char *_reason)
+    {
+      if (!timing)
+        return;
+      event.frameSequence = _frameSequence;
+      event.rc = _rc;
+      event.reason = _reason;
+      timing_->Camera(event);
+    };
+
+    std::vector<uint8_t> rgb;
+    if (timing)
+      event.convertBeginUs = ImageTimingLog::NowUs();
+    const bool converted = ConvertToPpm(_frame.msg, rgb);
+    if (timing)
+      event.convertEndUs = ImageTimingLog::NowUs();
+    if (!converted)
+    {
+      // 生产帧序号尚未分配，诊断行记 0；该帧计入 failed。
+      Fail(FailReason::kConvert);
+      log(0, 0, "convert_fail");
+      return;
+    }
+
+    const auto sequence = ++sequence_[_vehicle];
+    const auto width = _frame.msg.width();
+    const auto height = _frame.msg.height();
+    std::vector<uint8_t> ppm;
+    const auto prefix = "P6\n# frame_seq=" + std::to_string(sequence) +
+                        " sim_time_us=" + std::to_string(SimTimeUs(_frame.msg)) +
+                        "\n" + std::to_string(width) + " " +
+                        std::to_string(height) + "\n255\n";
+    ppm.reserve(prefix.size() + rgb.size());
+    ppm.insert(ppm.end(), prefix.begin(), prefix.end());
+    ppm.insert(ppm.end(), rgb.begin(), rgb.end());
+
+    std::error_code error;
+    std::filesystem::create_directories(runtimeDir_, error);
+    if (error)
+    {
+      Fail(FailReason::kRuntimeDir);
+      log(sequence, 0, "runtime_dir_fail");
+      return;
+    }
+    const auto base = std::filesystem::path(runtimeDir_) /
+                      ("camera_" + std::to_string(_vehicle));
+    if (timing)
+      event.ppmBeginUs = ImageTimingLog::NowUs();
+    const bool ppm_written = AtomicWrite(base.string() + ".ppm", ppm);
+    if (timing)
+      event.ppmEndUs = ImageTimingLog::NowUs();
+    if (!ppm_written)
+    {
+      Fail(FailReason::kPpmWrite);
+      log(sequence, 0, "ppm_write_fail");
+      return;
+    }
+
+    std::ostringstream metadata;
+    metadata << "{\"schema\":1,\"kind\":\"camera_frame\",\"vehicle\":"
+             << _vehicle << ",\"sim_time_us\":" << SimTimeUs(_frame.msg)
+             << ",\"frame_seq\":" << sequence
+             << ",\"width\":" << width << ",\"height\":" << height
+             << ",\"source_pixel_format\":\""
+             << gz::msgs::PixelFormatType_Name(_frame.msg.pixel_format_type())
+             << "\",\"source_bytes\":" << _frame.msg.data().size()
+             << ",\"frame_bytes\":" << ppm.size()
+             << ",\"path\":\"camera_" << _vehicle << ".ppm\"}\n";
+    if (timing)
+      event.jsonBeginUs = ImageTimingLog::NowUs();
+    const bool json_written =
+        AtomicWrite(base.string() + ".json", metadata.str(), std::ios::out);
+    if (timing)
+      event.jsonEndUs = ImageTimingLog::NowUs();
+    if (json_written)
+    {
+      ++completed_;
+      log(sequence, 1, "ok");
+      return;
+    }
+    Fail(FailReason::kJsonWrite);
+    log(sequence, 0, "json_write_fail");
+  }
+
+  /**
+   * @brief 去除行填充和 alpha，并把 RGB/BGR 图像统一为连续 RGB 字节。
+   * @param _msg RGB、BGR、RGBA 或 BGRA 的 8 位图像。
+   * @param _rgb 输出 width×height×3 字节，不包含 PPM 文件头。
+   * @return 尺寸、格式和缓冲区完整性检查通过时为 true。
+   */
+  private: static bool ConvertToPpm(const gz::msgs::Image &_msg,
+                                    std::vector<uint8_t> &_rgb)
+  {
+    const auto width = _msg.width();
+    const auto height = _msg.height();
+    if (width == 0 || height == 0 || width > 12000 || height > 12000)
+      return false;
+    const auto format = _msg.pixel_format_type();
+    size_t bytesPerPixel = 0;
+    if (format == gz::msgs::RGB_INT8 || format == gz::msgs::BGR_INT8)
+      bytesPerPixel = 3;
+    else if (format == gz::msgs::RGBA_INT8 || format == gz::msgs::BGRA_INT8)
+      bytesPerPixel = 4;
+    else
+      return false;
+    const auto stride = _msg.step() != 0 ? _msg.step() : width * bytesPerPixel;
+    if (stride < width * bytesPerPixel ||
+        static_cast<size_t>(height - 1) * stride + width * bytesPerPixel >
+            _msg.data().size())
+      return false;
+    _rgb.resize(static_cast<size_t>(width) * height * 3U);
+    for (uint32_t y = 0; y < height; ++y)
+    {
+      const auto *source = reinterpret_cast<const uint8_t *>(
+          _msg.data().data() + static_cast<size_t>(y) * stride);
+      for (uint32_t x = 0; x < width; ++x)
+      {
+        const auto sourceIndex = static_cast<size_t>(x) * bytesPerPixel;
+        const auto destinationIndex = (static_cast<size_t>(y) * width + x) * 3U;
+        const bool bgr = format == gz::msgs::BGR_INT8 || format == gz::msgs::BGRA_INT8;
+        _rgb[destinationIndex + 0] = source[sourceIndex + (bgr ? 2 : 0)];
+        _rgb[destinationIndex + 1] = source[sourceIndex + 1];
+        _rgb[destinationIndex + 2] = source[sourceIndex + (bgr ? 0 : 2)];
+      }
+    }
+    return true;
+  }
+
+  /**
+   * @brief 完整写入同目录临时文件，再重命名替换文本目标。
+   * @param _target 输出文件；本通道按车辆串行处理，同一目标不会被并发写入。
+   * @param _data 完整文件内容。
+   * @param _mode 流打开模式，内部追加 trunc。
+   * @return 写入、刷新、关闭状态检查和重命名均成功时为 true。
+   */
+  private: static bool AtomicWrite(const std::filesystem::path &_target,
+                                   const std::string &_data,
+                                   std::ios::openmode _mode)
+  {
+    const auto temporary = _target.string() + ".tmp";
+    std::ofstream file(temporary, _mode | std::ios::trunc);
+    if (!file)
+      return false;
+    file.write(_data.data(), static_cast<std::streamsize>(_data.size()));
+    file.flush();
+    if (!file)
+      return false;
+    file.close();
+    // close() 也可能暴露延迟写入错误，刷新成功不足以判定文件完整。
+    if (!file)
+      return false;
+    std::error_code error;
+    std::filesystem::rename(temporary, _target, error);
+    if (error)
+    {
+      std::error_code ignored;
+      std::filesystem::remove(temporary, ignored);
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * @brief 以二进制模式写临时文件并重命名替换目标，避免读到半帧。
+   * @param _target 输出文件；本通道按车辆串行处理，同一目标不会被并发写入。
+   * @param _data 完整二进制内容。
+   * @return 写入、刷新、关闭状态检查和重命名均成功时为 true。
+   */
+  private: static bool AtomicWrite(const std::filesystem::path &_target,
+                                   const std::vector<uint8_t> &_data)
+  {
+    const auto temporary = _target.string() + ".tmp";
+    std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
+    if (!file)
+      return false;
+    file.write(reinterpret_cast<const char *>(_data.data()),
+               static_cast<std::streamsize>(_data.size()));
+    file.flush();
+    if (!file)
+      return false;
+    file.close();
+    // close() 也可能暴露延迟写入错误，刷新成功不足以判定文件完整。
+    if (!file)
+      return false;
+    std::error_code error;
+    std::filesystem::rename(temporary, _target, error);
+    if (error)
+    {
+      std::error_code ignored;
+      std::filesystem::remove(temporary, ignored);
+      return false;
+    }
+    return true;
+  }
+
+  private: int vehicleCount_;
+  private: std::string runtimeDir_;
+  private: std::shared_ptr<ImageTimingLog> timing_;
+  private: std::unique_ptr<std::atomic<uint64_t>[]> sequence_;
+  private: std::vector<std::optional<Frame>> pending_;
+  private: std::vector<uint64_t> replaced_;
+  private: std::mutex mutex_;
+  private: std::condition_variable waiting_;
+  private: std::once_flag stopOnce_;
+  private: std::thread worker_;
+  // 停止标志同时被回调和工作线程读取，用原子量支持无锁快路径。
+  private: std::atomic<bool> stopping_{false};
+  private: int nextVehicle_{0};
+  // started = completed + failed；failed 按固定原因桶计数，异常路径同样只做自增。
+  private: std::atomic<uint64_t> started_{0};
+  private: std::atomic<uint64_t> completed_{0};
+  private: std::atomic<uint64_t> failed_{0};
+  private: std::array<uint64_t, static_cast<size_t>(FailReason::kCount)> failedReasons_{};
+  private: bool exceptionReported_{false};
+  private: std::atomic<uint64_t> replaced_total_{0};
+  private: std::atomic<uint64_t> dropped_at_stop_{0};
+  private: std::atomic<uint64_t> rejected_{0};
+};
+
+/**
  * @brief 持有图像订阅、UDP 套接字和各机相机发布状态。
- * @note 图像处理在 transport 回调中进行；同一车辆的相机写入由互斥锁串行化。
+ * @note 深度回调在本线程处理并发送 UDP；彩色图像只交给 CameraPipeline，
+ *       由单工作线程转换并写盘。深度回调仍直接使用本对象成员。
  */
 class SensorGateway final
 {
   public: SensorGateway() = default;
   public: ~SensorGateway()
   {
+    // 先停止相机工作线程：停止后到达的回调只持有 CameraPipeline 的 shared_ptr。
+    if (cameraPipeline_)
+      cameraPipeline_->Stop();
     if (socketFd_ >= 0)
       ::close(socketFd_);
   }
@@ -449,11 +1019,10 @@ class SensorGateway final
       return false;
     }
 
-    cameraMutex_=std::make_unique<std::mutex[]>(vehicleCount_);
-    cameraSequence_=std::make_unique<std::atomic<uint64_t>[]>(vehicleCount_);
-    for(int i=0;i<vehicleCount_;++i)cameraSequence_[i]=0;
     // 图像时序日志独占创建；诊断序号和计数器由日志对象持有，默认关闭时不分配。
-    timing_=std::make_shared<ImageTimingLog>(vehicleCount_);
+    timing_ = std::make_shared<ImageTimingLog>(vehicleCount_);
+    // 相机发布通道：每车一个最新槽位，单工作线程转换与写盘。
+    cameraPipeline_ = std::make_shared<CameraPipeline>(vehicleCount_, runtimeDir_, timing_);
     for (int vehicle = 0; vehicle < vehicleCount_; ++vehicle)
     {
       for (int sensor = 0; sensor < 3; ++sensor)
@@ -478,9 +1047,9 @@ class SensorGateway final
           cameraTopicTemplate_, "{i}", std::to_string(vehicle));
       const bool subscribed = node_.Subscribe<gz::msgs::Image>(
           cameraTopic,
-          [this, vehicle, timing = timing_](const gz::msgs::Image &_msg)
+          [pipeline = cameraPipeline_, vehicle](const gz::msgs::Image &_msg)
           {
-            OnCamera(vehicle, _msg, timing);
+            pipeline->Submit(vehicle, _msg);
           });
       if (!subscribed)
       {
@@ -678,204 +1247,10 @@ class SensorGateway final
     }
   }
 
-  /**
-   * @brief 去除行填充和 alpha，并把 RGB/BGR 图像统一为连续 RGB 字节。
-   * @param _msg RGB、BGR、RGBA 或 BGRA 的 8 位图像。
-   * @param _rgb 输出 width×height×3 字节，不包含 PPM 文件头。
-   * @return 尺寸、格式和缓冲区完整性检查通过时为 true。
-   */
-  private: bool ConvertToPpm(const gz::msgs::Image &_msg,
-                             std::vector<uint8_t> &_rgb) const
-  {
-    const auto width = _msg.width();
-    const auto height = _msg.height();
-    if (width == 0 || height == 0 || width > 12000 || height > 12000)
-      return false;
-    const auto format = _msg.pixel_format_type();
-    size_t bytesPerPixel = 0;
-    if (format == gz::msgs::RGB_INT8 || format == gz::msgs::BGR_INT8)
-      bytesPerPixel = 3;
-    else if (format == gz::msgs::RGBA_INT8 || format == gz::msgs::BGRA_INT8)
-      bytesPerPixel = 4;
-    else
-      return false;
-    const auto stride = _msg.step() != 0 ? _msg.step() : width * bytesPerPixel;
-    if (stride < width * bytesPerPixel ||
-        static_cast<size_t>(height - 1) * stride + width * bytesPerPixel >
-            _msg.data().size())
-      return false;
-    _rgb.resize(static_cast<size_t>(width) * height * 3U);
-    for (uint32_t y = 0; y < height; ++y)
-    {
-      const auto *source = reinterpret_cast<const uint8_t *>(
-          _msg.data().data() + static_cast<size_t>(y) * stride);
-      for (uint32_t x = 0; x < width; ++x)
-      {
-        const auto sourceIndex = static_cast<size_t>(x) * bytesPerPixel;
-        const auto destinationIndex = (static_cast<size_t>(y) * width + x) * 3U;
-        const bool bgr = format == gz::msgs::BGR_INT8 || format == gz::msgs::BGRA_INT8;
-        _rgb[destinationIndex + 0] = source[sourceIndex + (bgr ? 2 : 0)];
-        _rgb[destinationIndex + 1] = source[sourceIndex + 1];
-        _rgb[destinationIndex + 2] = source[sourceIndex + (bgr ? 0 : 2)];
-      }
-    }
-    return true;
-  }
-
-  /**
-   * @brief 完整写入同目录临时文件，再重命名替换文本目标。
-   * @param _target 输出文件；调用方须串行化对同一目标的写入。
-   * @param _data 完整文件内容。
-   * @param _mode 流打开模式，内部追加 trunc。
-   * @return 写入、刷新和重命名均成功时为 true。
-   */
-  private: bool AtomicWrite(const std::filesystem::path &_target,
-                            const std::string &_data, std::ios::openmode _mode)
-  {
-    const auto temporary = _target.string() + ".tmp";
-    std::ofstream file(temporary, _mode | std::ios::trunc);
-    if (!file)
-      return false;
-    file.write(_data.data(), static_cast<std::streamsize>(_data.size()));
-    file.flush();
-    if (!file)
-      return false;
-    file.close();
-    std::error_code error;
-    std::filesystem::rename(temporary, _target, error);
-    if (error)
-    {
-      std::filesystem::remove(temporary);
-      return false;
-    }
-    return true;
-  }
-
-  /**
-   * @brief 以二进制模式写临时文件并重命名替换目标，避免读到半帧。
-   * @param _target 输出文件；调用方须串行化对同一目标的写入。
-   * @param _data 完整二进制内容。
-   * @return 写入、刷新和重命名均成功时为 true。
-   */
-  private: bool AtomicWrite(const std::filesystem::path &_target,
-                            const std::vector<uint8_t> &_data)
-  {
-    const auto temporary = _target.string() + ".tmp";
-    std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
-    if (!file)
-      return false;
-    file.write(reinterpret_cast<const char *>(_data.data()),
-               static_cast<std::streamsize>(_data.size()));
-    file.flush();
-    if (!file)
-      return false;
-    file.close();
-    std::error_code error;
-    std::filesystem::rename(temporary, _target, error);
-    if (error)
-    {
-      std::filesystem::remove(temporary);
-      return false;
-    }
-    return true;
-  }
-
-  /**
-   * @brief 串行发布该车辆的最新 PPM 图像，随后更新配套 JSON 元数据。
-   * @param _vehicle 车辆编号，索引对应的互斥锁和帧序号。
-   * @param _msg transport 彩色图像消息。
-   * @param _timing 订阅时捕获的图像时序日志；回调生命周期内保持有效。
-   * @note 图像头和 JSON 均携带 frame_seq 与 sim_time_us；两个文件分别替换，
-   *       消费者应核对帧标识，不能把两次替换视为一个文件事务。
-   */
-  private: void OnCamera(int _vehicle, const gz::msgs::Image &_msg,
-                         const std::shared_ptr<ImageTimingLog> &_timing)
-  {
-    const bool timing = _timing && _timing->enabled();
-    const uint64_t entry_us = timing ? ImageTimingLog::NowUs() : 0;
-    const uint64_t header_sim_us = timing
-        ? static_cast<uint64_t>(std::max<int64_t>(0, SimTimeUs(_msg))) : 0;
-    const uint64_t callback_seq = timing ? _timing->NextCameraSequence(_vehicle) : 0;
-    const uint64_t thread_id = timing ? ImageTimingLog::ThreadId() : 0;
-    uint64_t lock_us = 0, convert_begin_us = 0, convert_end_us = 0;
-    uint64_t ppm_begin_us = 0, ppm_end_us = 0, json_begin_us = 0, json_end_us = 0;
-    const auto log_camera = [&](uint64_t _frameSequence, long _rc, const char *_reason)
-    {
-      if (timing)
-        _timing->Camera(_vehicle, header_sim_us, callback_seq, _frameSequence,
-                        thread_id, entry_us, lock_us, convert_begin_us,
-                        convert_end_us, ppm_begin_us, ppm_end_us, json_begin_us,
-                        json_end_us, _rc, _reason);
-    };
-
-    std::unique_lock<std::mutex> lock(cameraMutex_[_vehicle]);
-    if (timing)
-      lock_us = ImageTimingLog::NowUs();
-    std::vector<uint8_t> rgb;
-    if (timing)
-      convert_begin_us = ImageTimingLog::NowUs();
-    const bool converted = ConvertToPpm(_msg, rgb);
-    if (timing)
-      convert_end_us = ImageTimingLog::NowUs();
-    if (!converted)
-    {
-      // 诊断回调序号已递增；生产帧序号尚未分配，记 0。
-      log_camera(0, 0, "convert_fail");
-      return;
-    }
-    const auto sequence = ++cameraSequence_[_vehicle];
-    const auto width = _msg.width();
-    const auto height = _msg.height();
-    std::vector<uint8_t> ppm;
-    const auto prefix = "P6\n# frame_seq=" + std::to_string(sequence) +
-                        " sim_time_us=" + std::to_string(SimTimeUs(_msg)) +
-                        "\n" + std::to_string(width) + " " +
-                        std::to_string(height) + "\n255\n";
-    ppm.reserve(prefix.size() + rgb.size());
-    ppm.insert(ppm.end(), prefix.begin(), prefix.end());
-    ppm.insert(ppm.end(), rgb.begin(), rgb.end());
-
-    std::error_code error;
-    std::filesystem::create_directories(runtimeDir_, error);
-    if (error)
-    {
-      log_camera(sequence, 0, "runtime_dir_fail");
-      return;
-    }
-    const auto base = std::filesystem::path(runtimeDir_) /
-                      ("camera_" + std::to_string(_vehicle));
-    if (timing)
-      ppm_begin_us = ImageTimingLog::NowUs();
-    const bool ppm_written = AtomicWrite(base.string() + ".ppm", ppm);
-    if (timing)
-      ppm_end_us = ImageTimingLog::NowUs();
-    if (!ppm_written)
-    {
-      log_camera(sequence, 0, "ppm_write_fail");
-      return;
-    }
-
-    std::ostringstream metadata;
-    metadata << "{\"schema\":1,\"kind\":\"camera_frame\",\"vehicle\":"
-             << _vehicle << ",\"sim_time_us\":" << SimTimeUs(_msg)
-             << ",\"frame_seq\":" << sequence
-             << ",\"width\":" << width << ",\"height\":" << height
-             << ",\"source_pixel_format\":\""
-             << gz::msgs::PixelFormatType_Name(_msg.pixel_format_type())
-             << "\",\"source_bytes\":" << _msg.data().size()
-             << ",\"frame_bytes\":" << ppm.size()
-             << ",\"path\":\"camera_" << _vehicle << ".ppm\"}\n";
-    if (timing)
-      json_begin_us = ImageTimingLog::NowUs();
-    const bool json_written = AtomicWrite(base.string() + ".json", metadata.str(), std::ios::out);
-    if (timing)
-      json_end_us = ImageTimingLog::NowUs();
-    log_camera(sequence, json_written ? 1 : 0,
-               json_written ? "ok" : "json_write_fail");
-  }
-
-  // 诊断日志先于 transport 声明，成员析构时最后释放；回调另持 shared_ptr 副本。
+  // 声明顺序决定析构顺序（逆序）：transport 节点先销毁，随后相机通道停止工作线程，
+  // 诊断日志最后关闭。相机回调另持 CameraPipeline 的 shared_ptr，不访问本对象。
   private: std::shared_ptr<ImageTimingLog> timing_;
+  private: std::shared_ptr<CameraPipeline> cameraPipeline_;
   private: gz::transport::Node node_;
   private: int socketFd_{-1};
   private: std::string runtimeDir_{"simulation/runtime"};
@@ -907,8 +1282,6 @@ class SensorGateway final
       drone_sim::research::TofRangePolicy::kClamp};
   private: bool researchSchema_{false};
   private: uint64_t seed_{0x544f465f53494dULL};
-  private: std::unique_ptr<std::mutex[]> cameraMutex_;
-  private: std::unique_ptr<std::atomic<uint64_t>[]> cameraSequence_;
 };
 
 }  // namespace
