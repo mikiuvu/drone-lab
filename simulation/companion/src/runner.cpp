@@ -517,11 +517,23 @@ int main(int argc,char**argv){try{
   const bool record_landing_input=landing_record_env&&std::strcmp(landing_record_env,"1")==0;
   const char* flow_record_env=std::getenv("DRONE_RECORD_FLOW_INPUT");
   const bool record_flow_input=flow_record_env&&std::strcmp(flow_record_env,"1")==0;
+  const char* tof_record_env=std::getenv("DRONE_RECORD_TOF_INPUT");
+  const bool record_tof_input=tof_record_env&&std::strcmp(tof_record_env,"1")==0;
+  const char* height_record_env=std::getenv("DRONE_RECORD_HEIGHT_INPUT");
+  const bool record_height_input=height_record_env&&std::strcmp(height_record_env,"1")==0;
   const auto landing_recording=[&](){
     if(!record_landing_input||!team_enabled)return false;
     const auto phase=team_command.value("mission_phase",std::string{});
     return phase=="LAND_ALL"||phase=="COMPLETE";
   };
+  // 诊断输入共用单线程调用序号：每次实际调用 Estimator 前取号，序号即融合/预测调用顺序。
+  // ToF 在 take 后取号，随后被扰动窗口抑制的帧同样占一次，便于核对每帧处置。
+  uint64_t input_sequence=0;
+  const auto next_input_sequence=[&](){return ++input_sequence;};
+  // ToF 队列按方向只保留最新待处理帧，这里保存同帧的接收证据以便融合时对齐；
+  // 只在 submit 成功时写入，take 后以时间戳核对，缺失时写 null 而不补造。
+  struct RecordedTofPending{uint64_t sim_time_us=0,receive_wall_us=0;json raw;};
+  std::array<RecordedTofPending,3> recorded_tof_pending{};
   auto emit=[&](json j){auto measured=runtime_profile.measure(RuntimeProfile::Log,&profile_sim_us);j["vehicle"]=o.vehicle;j["source"]="ESTIMATE";log<<j.dump()<<'\n';};
   const auto recorded_estimate=[](const companion::Estimate& e){
     json covariance=json::array();
@@ -615,12 +627,15 @@ int main(int argc,char**argv){try{
         // 诊断开关：记录原始光流与融合前后的估计，用于离线核对门控拒绝的是否为真实动态。
         if(record_flow_input){
           json entry={{"kind","flow_input"},{"sensor_kind","optical_flow"},
+              {"input_sequence",next_input_sequence()},
               {"raw",j},
-              {"sim_time_us",flow->sim_time_us},{"receive_wall_us",wallUs(Clock::now())},
+              {"sim_time_us",flow->sim_time_us},{"receive_wall_us",wallUs(obs_rx)},
               {"vx_body_mps",flow->vx_body_mps},{"vy_body_mps",flow->vy_body_mps},
               {"quality",flow->quality},{"variance_m2s2",flow->variance_m2s2},
               {"before",recorded_estimate(estimator.estimate())}};
+          const uint64_t processing_wall_us=wallUs(Clock::now());
           const auto report=estimator.fuseOpticalFlow(*flow);
+          entry["processing_wall_us"]=processing_wall_us;
           entry["after"]=recorded_estimate(estimator.estimate());
           entry["accepted"]=report.accepted;entry["gated"]=report.gated;entry["stale"]=report.stale;
           entry["degenerate"]=report.degenerate;entry["inliers"]=report.inliers;entry["reason"]=report.reason;
@@ -632,8 +647,32 @@ int main(int argc,char**argv){try{
       }
       else if(auto t=companion::parseTofDatagram(s,o.vehicle)){
         const auto disturbance=sensor_disturbance();
-        if(!team_enabled||!disturbance||stamp>disturbance+400000)tof_queue.submit(*t);
-      }else if(auto h=companion::parseHeightAssistDatagram(s,o.vehicle))fusion(estimator.fuseHeightAssist(*h),"height_assist",stamp);
+        if(!team_enabled||!disturbance||stamp>disturbance+400000){
+          const bool queued=tof_queue.submit(*t);
+          // 只有真正进入待融合队列的帧才保存原始证据；序号在 take 后调用入口分配。
+          if(queued&&record_tof_input){
+            auto& pending=recorded_tof_pending[static_cast<std::size_t>(t->sensor_index)];
+            pending.sim_time_us=t->sim_time_us;pending.receive_wall_us=wallUs(obs_rx);pending.raw=j;
+          }
+        }
+      }else if(auto h=companion::parseHeightAssistDatagram(s,o.vehicle)){
+        if(record_height_input){
+          // 原始高度辅助测量与实际 fuseHeightAssist 调用一一对应，拒绝也保留。
+          json entry={{"kind","height_input"},{"sensor_kind","height_assist"},
+              {"input_sequence",next_input_sequence()},{"raw",j},
+              {"sim_time_us",h->sim_time_us},{"receive_wall_us",wallUs(obs_rx)},
+              {"z_world_m",h->z_world_m},{"measurement_source",h->source},{"fusion_called",true},
+              {"before",recorded_estimate(estimator.estimate())}};
+          const uint64_t processing_wall_us=wallUs(Clock::now());
+          const auto report=estimator.fuseHeightAssist(*h);
+          entry["processing_wall_us"]=processing_wall_us;
+          entry["after"]=recorded_estimate(estimator.estimate());
+          entry["accepted"]=report.accepted;entry["gated"]=report.gated;entry["stale"]=report.stale;
+          entry["degenerate"]=report.degenerate;entry["inliers"]=report.inliers;entry["reason"]=report.reason;
+          entry["innovation_norm_m"]=report.innovation_norm;
+          emit(std::move(entry));fusion(report,"height_assist",stamp);
+        }else fusion(estimator.fuseHeightAssist(*h),"height_assist",stamp);
+      }
     }catch(const std::exception&){} }}
     // 4. 更新邻机缓存；只保存配置机群成员，是否新鲜由视觉/避碰消费端在使用时判断。
     //    同一通道还承载滑轨观测样本：滑轨全周期 5.6 s，学成一个模型需要两个以上完整
@@ -794,6 +833,8 @@ int main(int argc,char**argv){try{
           sample.impulse_uncertainty_mps=impulse_dv_scale();
         }
         const bool record_yaw_input=record_imu_input||landing_recording();
+        const uint64_t yaw_input_sequence=record_yaw_input?next_input_sequence():0;
+        const uint64_t yaw_processing_wall_us=record_yaw_input?wallUs(Clock::now()):0;
         const double map_yaw_before=record_yaw_input?estimator.estimate().pose.yaw_rad:0.0;
         estimator.predict(sample); estimator.fuseBaroPressure(sample);
         if(record_yaw_input){
@@ -805,7 +846,8 @@ int main(int argc,char**argv){try{
                 sample.acceleration_yaw_dependence->rotating_enu_mps2.y(),
                 sample.acceleration_yaw_dependence->rotating_enu_mps2.z()};
           }
-          emit({{"kind","gyro_yaw_input"},{"sim_time_us",sim_us},
+          emit({{"kind","gyro_yaw_input"},{"input_sequence",yaw_input_sequence},
+              {"processing_wall_us",yaw_processing_wall_us},{"sim_time_us",sim_us},
               {"source_us",i.time_usec},{"mapped_us",*mapped},
               {"delta_rad",gyro_yaw.delta_rad?json(*gyro_yaw.delta_rad):json(nullptr)},
               {"source_yaw_rad",gyro_yaw.yaw_rad},{"anchor_valid",gyro_yaw.anchor_valid},
@@ -1505,8 +1547,23 @@ int main(int argc,char**argv){try{
           {"offboard_active",flight.offboard},{"auto_land_active",flight.auto_land},{"unrecoverable",unrecoverable},
           {"setpoint_gap_latched",native_feedback.state(Clock::now()).setpoint_gap_latched}});
     // 只在导航发布后启动一帧融合，给计算留出完整的 20 ms 槽位。
-    if(navigation_due)if(auto frame=tof_queue.take())
-      if(!team_enabled||!sensor_disturbance()||frame->sim_time_us>sensor_disturbance()+400000){
+    if(navigation_due)if(auto frame=tof_queue.take()){
+      // 序号在实际融合入口取：与 flow/height/gyro 一样表示 Estimator 调用顺序；
+      // 抑制帧未调用 fuseTof 也占一次，处置记录因此连续可核对。
+      const uint64_t tof_input_sequence=record_tof_input?next_input_sequence():0;
+      const auto recorded_peers_json=[&](){
+        json peers=json::array();
+        for(const auto& entry:peer_cache){const auto& peer=entry.second;
+          peers.push_back({{"vehicle",peer.vehicle_id},{"sim_time_us",peer.sim_time_us},
+              {"position_m",{peer.pose.x_m,peer.pose.y_m,peer.pose.z_m}},
+              {"yaw_rad",peer.pose.yaw_rad}});
+        }
+        return peers;
+      };
+      // 融合入口的扰动屏蔽单独判定，补全记录同时保留该拒绝的真实决策。
+      const auto tof_disturbance=sensor_disturbance();
+      const bool tof_suppressed=team_enabled&&tof_disturbance&&frame->sim_time_us<=tof_disturbance+400000;
+      if(!tof_suppressed){
         auto tof_timing=runtime_profile.measure(RuntimeProfile::Tof,&sim_us);
         const auto e=estimator.estimate();
         const bool low_landing_recovery=team_enabled&&flight.armed&&e.z_valid&&e.flow_valid&&
@@ -1516,22 +1573,53 @@ int main(int argc,char**argv){try{
             e.pose.z_m>team_settings.value("home_ground_z_m",.5)+.04&&
             e.pose.z_m<team_settings.value("home_ground_z_m",.5)+.12&&
             e.velocity_enu_mps.norm()<.12&&std::abs(e.pose.roll_rad)<.15&&std::abs(e.pose.pitch_rad)<.15;
+        const uint64_t processing_wall_us=record_tof_input?wallUs(Clock::now()):0;
         const auto result=estimator.fuseTof(*frame,low_landing_recovery);
-        if(landing_recording()){
-          json recorded_peers=json::array();
-          for(const auto& entry:peer_cache){const auto& peer=entry.second;
-            recorded_peers.push_back({{"vehicle",peer.vehicle_id},{"sim_time_us",peer.sim_time_us},
-                {"position_m",{peer.pose.x_m,peer.pose.y_m,peer.pose.z_m}},
-                {"yaw_rad",peer.pose.yaw_rad}});
-          }
-          emit({{"kind","tof_input"},{"sim_time_us",frame->sim_time_us},{"sensor",frame->sensor_index},
+        if(record_tof_input||landing_recording()){
+          json entry={{"kind","tof_input"},{"sensor_kind","tof"},
+              {"sim_time_us",frame->sim_time_us},{"sensor",frame->sensor_index},
               {"distance_m",frame->distance_m},{"valid",frame->valid},
               {"estimate_before",recorded_estimate(e)},{"estimate_after",recorded_estimate(estimator.estimate())},
               {"armed",flight.armed},{"landed",flight.landed},{"team_command",team_command},
-              {"peers",recorded_peers},{"accepted",result.accepted},{"reason",result.reason}});
+              {"peers",recorded_peers_json()},{"accepted",result.accepted},{"reason",result.reason}};
+          if(record_tof_input){
+            // 接收证据按提交顺序保存；时间戳核对失败说明队列证据缺失，写 null 而不借用相邻帧。
+            const auto& pending=recorded_tof_pending[static_cast<std::size_t>(frame->sensor_index)];
+            const bool pending_matches=pending.sim_time_us==frame->sim_time_us;
+            entry["input_sequence"]=tof_input_sequence;
+            entry["processing_wall_us"]=processing_wall_us;
+            entry["receive_wall_us"]=pending_matches?json(pending.receive_wall_us):json(nullptr);
+            entry["raw"]=pending_matches?pending.raw:json(nullptr);
+            entry["fusion_called"]=true;
+            entry["gated"]=result.gated;entry["stale"]=result.stale;
+            entry["degenerate"]=result.degenerate;entry["inliers"]=result.inliers;
+            entry["residual_rms_m"]=result.innovation_norm;entry["fit_rank"]=result.fit_rank;
+            entry["fit_translation_m"]=result.fit_translation_m;entry["fit_yaw_rad"]=result.fit_yaw_rad;
+            entry["fit_dx_m"]=result.fit_dx_m;entry["fit_dy_m"]=result.fit_dy_m;
+            entry["support_initial"]=result.support_initial;entry["support_retained"]=result.support_retained;
+            entry["bounded_recovery_requested"]=result.bounded_recovery_requested;
+            entry["recovery_gate"]=result.recovery_gate;
+          }
+          emit(std::move(entry));
         }
         fusion(result,"tof",frame->sim_time_us);
+      }else if(record_tof_input){
+        const auto& pending=recorded_tof_pending[static_cast<std::size_t>(frame->sensor_index)];
+        const bool pending_matches=pending.sim_time_us==frame->sim_time_us;
+        json entry={{"kind","tof_input"},{"sensor_kind","tof"},
+            {"input_sequence",tof_input_sequence},{"processing_wall_us",wallUs(Clock::now())},
+            {"receive_wall_us",pending_matches?json(pending.receive_wall_us):json(nullptr)},
+            {"raw",pending_matches?pending.raw:json(nullptr)},
+            {"sim_time_us",frame->sim_time_us},{"sensor",frame->sensor_index},
+            {"distance_m",frame->distance_m},{"valid",frame->valid},
+            {"armed",flight.armed},{"landed",flight.landed},{"team_command",team_command},
+            {"peers",recorded_peers_json()},
+            {"fusion_called",false},{"reason","sensor_disturbance_window"},
+            {"estimate_before",recorded_estimate(estimator.estimate())}};
+        entry["estimate_after"]=entry["estimate_before"];
+        emit(std::move(entry));
       }
+    }
     // 每个导航周期发送控制后刷新日志；流缓冲区满时仍会自动写出。
     if(navigation_due){auto log_timing=runtime_profile.measure(RuntimeProfile::LogFlush,&sim_us);log.flush();}
     {auto sleep_timing=runtime_profile.measure(RuntimeProfile::Sleep,&sim_us);

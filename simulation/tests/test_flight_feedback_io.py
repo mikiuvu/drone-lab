@@ -59,6 +59,7 @@ class FlightFeedbackIOTest(unittest.TestCase):
             "mission": {"mode": "team_contact"}}), encoding="utf-8")
         self.errors = (self.root / "stderr.log").open("w", encoding="utf-8")
         self.addCleanup(self.errors.close)
+        tof_height_opt_in = self._testMethodName == "test_tof_height_input_recording_opt_in"
         self.process = subprocess.Popen([
             str(BINARY), "--offboard", "--arm", "--vehicle", "240", "--map", str(self.root / "map.json"),
             "--config", str(self.root / "config.json"), "--runtime", str(self.root),
@@ -68,11 +69,19 @@ class FlightFeedbackIOTest(unittest.TestCase):
             "test_gazebo_imu_clock_preserves_source_epoch" else "arrival",
         ], stdout=subprocess.DEVNULL, stderr=self.errors,
             env={**os.environ, "DRONE_RECORD_IMU_INPUT":
-                 "1" if self._testMethodName in ("test_attitude_and_acceleration_share_imu_epoch",
+                 "1" if tof_height_opt_in or self._testMethodName in (
+                     "test_attitude_and_acceleration_share_imu_epoch",
                      "test_gazebo_imu_clock_preserves_source_epoch",
                      "test_imu_acceleration_yaw_dependent_contract") else "0",
                  "DRONE_RECORD_FLOW_INPUT":
-                 "1" if self._testMethodName == "test_flow_input_recording_opt_in" else "0"})
+                 "1" if tof_height_opt_in or
+                 self._testMethodName == "test_flow_input_recording_opt_in" else "0",
+                 "DRONE_RECORD_LANDING_INPUT":
+                 "1" if tof_height_opt_in else "0",
+                 "DRONE_RECORD_TOF_INPUT":
+                 "1" if tof_height_opt_in else "0",
+                 "DRONE_RECORD_HEIGHT_INPUT":
+                 "1" if tof_height_opt_in else "0"})
         self.addCleanup(self.stop_runner)
         self.receive_status()
 
@@ -116,6 +125,17 @@ class FlightFeedbackIOTest(unittest.TestCase):
             "schema": 1, "kind": "optical_flow", "vehicle": 240, "sim_time_us": stamp,
             "vx_body_mps": vx, "vy_body_mps": vy, "quality": quality,
             "variance_m2s2": variance}).encode("utf-8"), ("127.0.0.1", 16240))
+
+    def send_tof(self, stamp, sensor=0, distance=1.0):
+        self.mav.sendto(json.dumps({
+            "schema": 1, "kind": "tof", "vehicle": 240, "sim_time_us": stamp,
+            "sensor": sensor, "distance_m": [distance] * 64,
+            "valid": [True] * 64}).encode("utf-8"), ("127.0.0.1", 16240))
+
+    def send_height(self, stamp, z_world=0.516):
+        self.mav.sendto(json.dumps({"schema": 1, "kind": "height_assist", "source": "SIM_HEIGHT_ASSIST",
+            "vehicle": 240, "sim_time_us": stamp, "z_world_m": z_world}).encode("utf-8"),
+            ("127.0.0.1", 16240))
 
     def send_sensors(self, stamp, observation_stamp=None):
         self.send_imu_attitude(stamp)
@@ -794,6 +814,139 @@ class FlightFeedbackIOTest(unittest.TestCase):
             self.assertEqual(paired["gated"], row["gated"])
             self.assertEqual(paired["norm_mps"], row["innovation_norm_mps"])
             self.assertEqual(paired["nis"], row["innovation_nis"])
+
+    def test_tof_height_input_recording_default_off(self):
+        self.grounded()
+        started = time.monotonic()
+        stamp = 1_000_000
+        while time.monotonic() - started < 0.5:
+            self.send_imu_attitude(stamp)
+            self.send_height(stamp)
+            for sensor in range(3):
+                self.send_tof(stamp, sensor=sensor)
+            stamp += 20000
+            time.sleep(0.01)
+        rows = recorded_rows(self.root / "companion_240.jsonl")
+        self.assertTrue([row for row in rows if row.get("kind") == "fusion"
+                         and row.get("sensor_kind") == "tof"])
+        self.assertTrue([row for row in rows if row.get("kind") == "fusion"
+                         and row.get("sensor_kind") == "height_assist"])
+        self.assertFalse(any(row.get("kind") == "tof_input" for row in rows))
+        self.assertFalse(any(row.get("kind") == "height_input" for row in rows))
+
+    def test_tof_height_input_recording_opt_in(self):
+        started = time.monotonic()
+        sequence = 0
+
+        def pump(phase):
+            nonlocal sequence
+            sequence += 1
+            stamp = 1_000_000 + int((time.monotonic() - started) * 1e6)
+            self.send_heartbeat()
+            self.send_landed()
+            self.send_imu_attitude(stamp)
+            self.send_height(stamp)
+            self.send_flow(stamp)
+            for sensor in range(3):
+                self.send_tof(stamp, sensor=sensor, distance=1.0 + 0.1 * sensor)
+            command = {"kind": "team_command", "vehicle": 240, "sequence": sequence,
+                       "sim_time_us": stamp, "phase": phase, "mission_phase": phase,
+                       "disarm": False, "target_x_m": 0, "target_y_m": 0, "target_z_m": 1.5,
+                       "target_yaw_rad": 0, "contact_speed_mps": 0}
+            self.mav.sendto(json.dumps(command).encode("utf-8"), ("127.0.0.1", 18240))
+            time.sleep(0.02)
+
+        # 陀螺航向源有 8 s 暖机门；先在非 LAND_ALL 阶段供数，再切到 LAND_ALL 验证两条记录路径。
+        deadline = time.monotonic() + 8.8
+        while time.monotonic() < deadline:
+            pump("TAKEOFF")
+        deadline = time.monotonic() + 0.5
+        while time.monotonic() < deadline:
+            pump("LAND_ALL")
+        time.sleep(0.1)
+        # 同一传感器同一测量时刻只允许一条记录：重复帧被待融合队列拒绝。
+        duplicate_stamp = 1_000_000 + int((time.monotonic() - started) * 1e6) + 200000
+        self.send_tof(duplicate_stamp, sensor=0)
+        time.sleep(0.05)
+        self.send_tof(duplicate_stamp, sensor=0)
+        time.sleep(0.1)
+        rows = recorded_rows(self.root / "companion_240.jsonl")
+        inputs = [row for row in rows if "input_sequence" in row]
+        by_kind = {}
+        for row in inputs:
+            by_kind.setdefault(row["kind"], []).append(row)
+        self.assertEqual(set(by_kind),
+                         {"flow_input", "gyro_yaw_input", "tof_input", "height_input"})
+        # 序号在 Estimator 调用入口取号：文件顺序即调用顺序，严格递增且唯一。
+        sequences = [row["input_sequence"] for row in inputs]
+        self.assertTrue(all(isinstance(value, int) and value > 0 for value in sequences))
+        self.assertEqual(sequences, sorted(sequences))
+        self.assertEqual(len(sequences), len(set(sequences)))
+        processed = [row["processing_wall_us"] for row in inputs]
+        self.assertTrue(all(value and value > 0 for value in processed))
+        self.assertEqual(processed, sorted(processed))
+        tof_rows = by_kind["tof_input"]
+        # 非 LAND_ALL 与 LAND_ALL 阶段都记录，且两开关同时开启时每帧仍只有一行。
+        phases = {row["team_command"].get("mission_phase") for row in tof_rows}
+        self.assertIn("TAKEOFF", phases)
+        self.assertIn("LAND_ALL", phases)
+        pairs = [(row["sensor"], row["sim_time_us"]) for row in tof_rows]
+        self.assertEqual(len(pairs), len(set(pairs)))
+        for row in tof_rows:
+            self.assertEqual(row["sensor_kind"], "tof")
+            self.assertTrue(row["fusion_called"])
+            self.assertEqual(row["raw"]["kind"], "tof")
+            self.assertEqual(row["raw"]["vehicle"], 240)
+            self.assertEqual(row["raw"]["sensor"], row["sensor"])
+            self.assertEqual(row["raw"]["sim_time_us"], row["sim_time_us"])
+            self.assertEqual(len(row["raw"]["distance_m"]), 64)
+            self.assertEqual(row["distance_m"], row["raw"]["distance_m"])
+            self.assertEqual(row["valid"], [1] * 64)
+            self.assertAlmostEqual(row["distance_m"][0], 1.0 + 0.1 * row["sensor"])
+            self.assertTrue(row["receive_wall_us"])
+            self.assertGreaterEqual(row["processing_wall_us"], row["receive_wall_us"])
+            for side in ("estimate_before", "estimate_after"):
+                self.assertEqual(len(row[side]["covariance"]), 49)
+                self.assertEqual(len(row[side]["pose_m_rad"]), 6)
+                self.assertEqual(len(row[side]["velocity_enu_mps"]), 3)
+                for key in ("xy_valid", "flow_valid", "xy_structural_valid", "z_valid"):
+                    self.assertIn(key, row[side])
+            self.assertLessEqual(row["estimate_before"]["sim_time_us"],
+                                 row["estimate_after"]["sim_time_us"])
+            self.assertGreaterEqual(row["estimate_after"]["sim_time_us"], row["sim_time_us"])
+            for key in ("accepted", "gated", "stale", "degenerate", "inliers", "reason",
+                        "residual_rms_m", "fit_rank", "fit_translation_m", "fit_yaw_rad",
+                        "fit_dx_m", "fit_dy_m", "support_initial", "support_retained",
+                        "bounded_recovery_requested", "recovery_gate"):
+                self.assertIn(key, row)
+        for row in by_kind["height_input"]:
+            self.assertEqual(row["sensor_kind"], "height_assist")
+            self.assertTrue(row["fusion_called"])
+            self.assertEqual(row["raw"]["kind"], "height_assist")
+            self.assertEqual(row["raw"]["sim_time_us"], row["sim_time_us"])
+            self.assertEqual(row["z_world_m"], row["raw"]["z_world_m"])
+            self.assertEqual(row["source"], "ESTIMATE")
+            self.assertEqual(row["measurement_source"], "SIM_HEIGHT_ASSIST")
+            self.assertEqual(row["raw"]["source"], "SIM_HEIGHT_ASSIST")
+            self.assertTrue(row["accepted"])
+            self.assertEqual(row["reason"], "SIM_HEIGHT_ASSIST")
+            self.assertIn("innovation_norm_m", row)
+            self.assertGreaterEqual(row["processing_wall_us"], row["receive_wall_us"])
+            for side in ("before", "after"):
+                self.assertEqual(len(row[side]["covariance"]), 49)
+                self.assertEqual(len(row[side]["pose_m_rad"]), 6)
+                self.assertEqual(len(row[side]["velocity_enu_mps"]), 3)
+            self.assertLessEqual(row["before"]["sim_time_us"], row["after"]["sim_time_us"])
+            self.assertGreaterEqual(row["after"]["sim_time_us"], row["sim_time_us"])
+        for row in by_kind["flow_input"]:
+            self.assertEqual(row["sensor_kind"], "optical_flow")
+            self.assertEqual(row["raw"]["kind"], "optical_flow")
+            self.assertGreaterEqual(row["processing_wall_us"], row["receive_wall_us"])
+        for row in by_kind["gyro_yaw_input"]:
+            self.assertGreater(row["processing_wall_us"], 0)
+            self.assertIn("source_us", row)
+        duplicate_rows = [row for row in tof_rows if row["sim_time_us"] == duplicate_stamp]
+        self.assertEqual(len(duplicate_rows), 1)
 
     def test_imu_impulse_annotation_uses_stable_event_stamp(self):
         self.stop_runner()
