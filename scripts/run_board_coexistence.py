@@ -6,7 +6,7 @@
 并发期间每 0.5 s 采样两进程与整机资源，结束依据是两份返回码文件，超时按总截止时间清理自身进程。
 
 用法（单行，可直接复制）：
-  python scripts/run_board_coexistence.py --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner build/board-coexistence-riscv64/npu_forward_runner --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output docs/research-20261023/results/board-coexistence-20261024
+  python scripts/run_board_coexistence.py --localization-binary build/board-coexistence-riscv64/loc/board_localization_replay --npu-runner build/board-coexistence-riscv64/npu_forward_runner --map simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --model build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel --timing-frame build/npu-handoff/tpumlir/armor_frame_rgb.bin --output work/board-coexistence-sah-run
 
 上传后逐个核对远端与本地 SHA-256；结果、事件、stdout 与返回码文件逐字节取回并核对两侧哈希，
 缺失或取回失败都记入 manifest，不静默吞掉。单个进程失败、主报告缺失、窗口不包含或 solo/并发

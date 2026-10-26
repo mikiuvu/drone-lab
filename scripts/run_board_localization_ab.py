@@ -1,7 +1,7 @@
 """板端定位回放 A/B：同一工具链下前后两个二进制在板上的对比。
 
 用法（单行，可直接复制）：
-  python scripts/run_board_localization_ab.py --baseline build/localization-realtime-riscv64/baseline/board_localization_replay --new build/localization-realtime-riscv64/board_localization_replay --map build/board-localization-20261024/terrain_rmuc2027.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --output build/localization-realtime-host/board-ab
+  python scripts/run_board_localization_ab.py --baseline build/localization-realtime-riscv64/baseline/board_localization_replay --new build/localization-realtime-riscv64/board_localization_replay --map simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap --trajectory simulation/runtime/run_20261016_215504/truth_evaluation_only.jsonl --measurements build/localization-realtime-host/recompute/frames.jsonl --output work/board-localization-sah-ab
 
 一次上传后依次运行 baseline/new × synth/file × paced 0/1，并交错 baseline 与 new，减小环境漂移。
 上传后逐个核对远端与本地 SHA-256，下载结果后再核对两侧哈希；下载结果与 manifest 一并落盘。
