@@ -98,6 +98,18 @@ struct HeightAssistSample {
   std::string source;
 };
 
+/**
+ * @brief ENU 加速度中随估计地图航向旋转的分量及其参考航向。
+ * @note acceleration_enu_mps2 是参考航向下的完整净加速度；rotating_enu_mps2 是其中由机体比力经
+ *       参考航向旋转得到、随估计航向变化的部分（已含 roll/pitch，不含固定世界重力与偏置）。
+ *       估计航向相对参考偏转 delta 时，实际净加速度为
+ *       acceleration_enu_mps2 + (Rz(delta) - I) * rotating_enu_mps2。
+ */
+struct YawDependentAcceleration {
+  double reference_yaw_rad{0.0};
+  Eigen::Vector3d rotating_enu_mps2{Eigen::Vector3d::Zero()};
+};
+
 /** @brief 姿态 rad、ENU 平动加速度 m/s² 与绝对气压 hPa，分别用有效标志控制使用。 */
 struct ImuSample {
   uint64_t sim_time_us{0};
@@ -107,6 +119,9 @@ struct ImuSample {
   double yaw_enu_rad{0.0};
   bool acceleration_valid{false};
   Eigen::Vector3d acceleration_enu_mps2{Eigen::Vector3d::Zero()};
+  // 加速度随估计航向旋转的分量。空表示加速度与估计航向无关（独立 ENU 语义）；提供但含非有限
+  // 数据时该条加速度被丢弃并清空耦合，不按独立 ENU 处理。
+  std::optional<YawDependentAcceleration> acceleration_yaw_dependence;
   // 本机测量扰动检测事件的速度变化尺度 Δv，单位 m/s；>0 表示本条样本带有该事件。
   // 事件来自本机测量扰动检测（压力冲击确认、IMU 惯性碰撞候选或加速度冲击阈值），不使用真值。
   double impulse_uncertainty_mps{0.0};

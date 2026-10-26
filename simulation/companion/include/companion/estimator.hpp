@@ -29,11 +29,15 @@ class Estimator {
 /**
  * @brief 推进状态和协方差；过去或零时间戳不推进。
  * @param now_us 目标时间，单位 us；间隔超过 2 s 时只扩大协方差并清空加速度。
+ * @note 保持加速度带有随估计航向旋转的分量时，均值按当前航向旋转该分量，并把均值对航向的
+ *       导数写入 F 的航向列；无该分量时加速度视为与状态无关的外部输入，行为不变。
  */
   void advanceTo(uint64_t now_us);
 /**
  * @brief 用上一份加速度推进，再接收 IMU 姿态增量和新加速度。
  * @param sample ENU 加速度与姿态样本，重复 IMU 时间戳被忽略。
+ * @note sample.acceleration_yaw_dependence 给出加速度中随估计航向旋转的分量及其参考航向；空表示
+ *       与航向无关（独立 ENU）。提供但含非有限数时丢弃本条加速度并清空耦合，姿态与陀螺仍照常处理。
  * @note 样本携带本机测量扰动检测事件时，在事件时刻抬升速度方差，并在随后的
  *       事件窗口内按未知加速度过程噪声继续传播位置与速度不确定度。
  */
@@ -157,5 +161,7 @@ class Estimator {
   uint64_t previous_height_us_{0};
   // ENU 加速度，单位 m/s²；预测期间零阶保持，IMU 超过 100 ms 未更新时不再使用。
   Eigen::Vector3d held_acceleration_{Eigen::Vector3d::Zero()};
+  // 保持加速度中随估计航向旋转的分量及其参考航向；空表示加速度与航向无关。
+  std::optional<YawDependentAcceleration> held_acceleration_yaw_;
 };
 }

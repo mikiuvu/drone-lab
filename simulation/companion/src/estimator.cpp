@@ -19,6 +19,11 @@ Eigen::Matrix3d rotation(double r,double p,double y) {
 }
 // Huber 权重：2.5σ 内保持二次代价，外侧按 1/|残差| 降权，使离群深度不主导匹配。
 double huber(double e,double s) { const double a=std::abs(e)/s; return a<=2.5?1.0:2.5/a; }
+// 绕世界 Z 轴的航向旋转 Rz；用于按当前估计航向旋转加速度中随航向变化的分量。
+Eigen::Matrix3d yawRotation(double yaw) {
+  const double c=std::cos(yaw),s=std::sin(yaw);
+  Eigen::Matrix3d m; m<<c,-s,0.0, s,c,0.0, 0.0,0.0,1.0; return m;
+}
 // 本机测量扰动检测事件（ImuSample::impulse_time_us != 0 且 impulse_uncertainty_mps > 0）的建模。
 // 事件期间加速度计读数不再可信，估计器按事件速度变化尺度 σ（m/s，由调用方给出的本机接触机动
 // 速度尺度）传播不确定度，均值保持不变：
@@ -52,7 +57,7 @@ void Estimator::reset(uint64_t now) {
   last_landmark_us_=0;
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   attitude_begin_=attitude_count_=0;
-  last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero();
+  last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero(); held_acceleration_yaw_.reset();
   impulse_until_us_=last_impulse_time_us_=0; impulse_sigma2_m2s2_=impulse_q_m2s3_=0.0;
 }
 bool Estimator::fresh(uint64_t t,uint64_t timeout) const { return t&&t<=state_.sim_time_us&&state_.sim_time_us-t<=timeout; }
@@ -80,6 +85,8 @@ Estimate Estimator::estimate() const {
  * @brief 将七维状态从当前时间推进到目标时间。
  * @note 正常间隔按不超过 20 ms 的小步长积分，并用 FPFᵀ+Q 传播协方差；超过 2 s
  *       时放弃旧加速度，扩大不确定度后跳到目标时间，避免长时间失联期间产生虚假精度。
+ * @note 保持加速度带随估计航向旋转的分量时，均值按当前航向旋转该分量（固定世界重力与偏置不旋转），
+ *       并把均值对航向的导数写入 F 的航向列；无该分量时按与状态无关的外部加速度处理。
  */
 void Estimator::advanceTo(uint64_t now) {
   // 预测步骤：p+=v*dt+0.5*a*dt²，v+=a*dt；F 的位置-速度块为 dt。
@@ -89,20 +96,28 @@ void Estimator::advanceTo(uint64_t now) {
   if(!now||now<=state_.sim_time_us) return;
   if(state_.sim_time_us==0){state_.sim_time_us=now;if(!startup_sim_us_)startup_sim_us_=now;return;}
   double remain=(now-state_.sim_time_us)*1e-6;
-  if(remain>2.0){ state_.covariance.diagonal().array()+=remain; state_.sim_time_us=now; held_acceleration_.setZero(); return; }
+  if(remain>2.0){ state_.covariance.diagonal().array()+=remain; state_.sim_time_us=now; held_acceleration_.setZero(); held_acceleration_yaw_.reset(); return; }
   while(remain>1e-8){
     const bool impulse_active=state_.sim_time_us<impulse_until_us_;
     double dt=std::min(remain,0.02);
     // 事件窗在整步中途结束时，在窗口终点真实拆步：本步只到窗口终点，使 F、均值传播与 Q 都用
     // 拆后的 dt，剩余时长留给下一步；这样与显式在终点分段推进等价。
     if(impulse_active){const double until_s=(impulse_until_us_-state_.sim_time_us)*1e-6;if(until_s<dt)dt=until_s;}
-    const Eigen::Vector3d a=fresh(last_imu_us_,100000)?held_acceleration_:Eigen::Vector3d::Zero();
-    Eigen::Vector3d p(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m);
-    p+=state_.velocity_enu_mps*dt+.5*a*dt*dt;
-    state_.pose.x_m=p.x();state_.pose.y_m=p.y();state_.pose.z_m=p.z();
-    state_.velocity_enu_mps+=a*dt;
-    Eigen::Matrix<double,7,7> f=Eigen::Matrix<double,7,7>::Identity();
-    f(0,4)=f(1,5)=f(2,6)=dt;
+    // 保持加速度：与航向无关时直接使用；带旋转分量时按当前航向旋转该分量，固定世界重力与偏置不旋转。
+    // 均值对航向的导数 da/dyaw=[z]×(Rz(delta)·a_rot)，其中 delta=当前航向−参考航向。
+    const bool acceleration_fresh=fresh(last_imu_us_,100000);
+    const bool coupled=acceleration_fresh&&held_acceleration_yaw_.has_value();
+    Eigen::Vector3d a=acceleration_fresh?held_acceleration_:Eigen::Vector3d::Zero();
+    Eigen::Vector3d da_dyaw=Eigen::Vector3d::Zero();
+    if(coupled){
+      const Eigen::Vector3d rotated=yawRotation(state_.pose.yaw_rad-held_acceleration_yaw_->reference_yaw_rad)*held_acceleration_yaw_->rotating_enu_mps2;
+      a+=rotated-held_acceleration_yaw_->rotating_enu_mps2;
+      da_dyaw=Eigen::Vector3d(-rotated.y(),rotated.x(),0.0);
+    }
+    // 由有限输入算出的均值或雅可比若出现非有限，丢弃保持加速度与耦合，本步按 a=0、da=0 推进。
+    if(!a.allFinite()||!da_dyaw.allFinite()){
+      a.setZero();da_dyaw.setZero();held_acceleration_.setZero();held_acceleration_yaw_.reset();
+    }
     Eigen::Matrix<double,7,7> q=Eigen::Matrix<double,7,7>::Zero();
     for(int i=0;i<3;i++){
       const int v=4+i;
@@ -120,7 +135,27 @@ void Estimator::advanceTo(uint64_t now) {
       }
     }
     q(3,3)=.003*dt;
-    state_.covariance=f*state_.covariance*f.transpose()+q;
+    // 一步传播：均值 p+=v·dt+0.5a·dt²、v+=a·dt，协方差 FPFᵀ+Q；F 的航向列含均值对航向的导数
+    // （状态顺序 [x,y,z,yaw,vx,vy,vz]）。
+    const auto propagate=[&](const Eigen::Vector3d& acc,const Eigen::Vector3d& dacc,Eigen::Vector3d& out_p,Eigen::Vector3d& out_v,Eigen::Matrix<double,7,7>& out_P){
+      Eigen::Matrix<double,7,7> f=Eigen::Matrix<double,7,7>::Identity();
+      f(0,4)=f(1,5)=f(2,6)=dt;
+      f(0,3)=.5*dacc.x()*dt*dt; f(1,3)=.5*dacc.y()*dt*dt; f(2,3)=.5*dacc.z()*dt*dt;
+      f(4,3)=dacc.x()*dt; f(5,3)=dacc.y()*dt; f(6,3)=dacc.z()*dt;
+      out_p=Eigen::Vector3d(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m)+state_.velocity_enu_mps*dt+.5*acc*dt*dt;
+      out_v=state_.velocity_enu_mps+acc*dt;
+      out_P=f*state_.covariance*f.transpose()+q;
+    };
+    Eigen::Vector3d p,v_next;Eigen::Matrix<double,7,7> p_next;
+    propagate(a,da_dyaw,p,v_next,p_next);
+    // 新耦合分支可能把预测结果放大到非有限：丢弃保持加速度与耦合，按 a=0、da=0 重算本步（保留速度惯性与
+    // 陀螺，沿用 Q）。默认独立 ENU 路径不触发该重算。
+    if(coupled&&(!p.allFinite()||!v_next.allFinite()||!p_next.allFinite())){
+      held_acceleration_.setZero();held_acceleration_yaw_.reset();
+      propagate(Eigen::Vector3d::Zero(),Eigen::Vector3d::Zero(),p,v_next,p_next);
+    }
+    state_.pose.x_m=p.x();state_.pose.y_m=p.y();state_.pose.z_m=p.z();
+    state_.velocity_enu_mps=v_next;state_.covariance=p_next;
     remain-=dt;
     state_.sim_time_us+=static_cast<uint64_t>(std::llround(dt*1e6));
   }
@@ -178,12 +213,21 @@ void Estimator::predict(const ImuSample& s) {
     if(attitude_count_<attitude_history_.size())++attitude_count_;
     else attitude_begin_=(attitude_begin_+1)%attitude_history_.size();
   }
-  held_acceleration_=s.acceleration_valid?s.acceleration_enu_mps2:Eigen::Vector3d::Zero();last_imu_us_=s.sim_time_us;
+  // 空 optional 表示加速度与估计航向无关（独立 ENU）；提供但含非有限元数据时丢弃本条加速度并清空
+  // 耦合，不把坏元数据降格为可信独立输入；姿态与陀螺增量仍照常处理。
+  const bool metadata_present=s.acceleration_yaw_dependence.has_value();
+  const bool metadata_valid=metadata_present&&std::isfinite(s.acceleration_yaw_dependence->reference_yaw_rad)&&
+      s.acceleration_yaw_dependence->rotating_enu_mps2.allFinite();
+  const bool use_acceleration=s.acceleration_valid&&(!metadata_present||metadata_valid);
+  held_acceleration_=use_acceleration?s.acceleration_enu_mps2:Eigen::Vector3d::Zero();
+  if(use_acceleration&&metadata_present)held_acceleration_yaw_=s.acceleration_yaw_dependence;
+  else held_acceleration_yaw_.reset();
+  last_imu_us_=s.sim_time_us;
 }
 void Estimator::resetInertialVelocityWhileLanded(uint64_t now_us) {
   if(now_us && now_us<state_.sim_time_us) return;
   state_.velocity_enu_mps.setZero();
-  held_acceleration_.setZero();
+  held_acceleration_.setZero();held_acceleration_yaw_.reset();
   if(now_us) advanceTo(now_us);
 }
 FusionReport Estimator::fuseMapContact(uint64_t now,const Eigen::Vector3d& normal,double offset) {
@@ -195,7 +239,7 @@ FusionReport Estimator::fuseMapContact(uint64_t now,const Eigen::Vector3d& norma
   const Eigen::Vector3d p(state_.pose.x_m,state_.pose.y_m,state_.pose.z_m);
   Eigen::Vector2d residual(offset-normal.dot(p),-normal.dot(state_.velocity_enu_mps));
   Eigen::Matrix2d noise=Eigen::Matrix2d::Zero();noise(0,0)=.0004;noise(1,1)=.0025;
-  update(h,residual,noise);held_acceleration_.setZero();
+  update(h,residual,noise);held_acceleration_.setZero();held_acceleration_yaw_.reset();
   report.accepted=true;report.reason="known_surface_contact";return report;
 }
 Eigen::Vector3d Estimator::tofRayBody(const TofMount& m,int row,int col){double u=(col-3.5)/4.0*std::tan(m.horizontal_fov_rad/2),v=(row-3.5)/4.0*std::tan(m.vertical_fov_rad/2);return rotation(m.roll_rad,m.pitch_down_rad,m.yaw_rad)*Eigen::Vector3d(1,-u,-v);}

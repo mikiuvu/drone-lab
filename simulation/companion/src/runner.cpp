@@ -748,7 +748,9 @@ int main(int argc,char**argv){try{
         // 加速度计给的是比力：先 FRD→FLU，再旋到世界系并补重力，得到平移加速度。
         Eigen::Vector3d specific_flu(i.xacc,-i.yacc,-i.zacc);
         const double acceleration_yaw=estimator.yawAfterImu(sample);
-        Eigen::Vector3d raw_linear=rotation(roll_flu,pitch_flu,acceleration_yaw)*specific_flu+Eigen::Vector3d(0,0,-9.80665);
+        // 比力经参考航向旋转得到的分量随估计航向变化；重力与偏置是固定世界向量，不随航向旋转。
+        const Eigen::Vector3d rotating_linear=rotation(roll_flu,pitch_flu,acceleration_yaw)*specific_flu;
+        Eigen::Vector3d raw_linear=rotating_linear+Eigen::Vector3d(0,0,-9.80665);
         // 冲击识别：必须是当前撞击机、接近基地、超过阶段切换屏蔽期并出现减速度。
         // 这仍是传感器判断；Gazebo 接触日志由独立评估器核验，未作为这里的输入。
         if(team_enabled&&team_command.value("phase","")=="CONTACT"&&team_command.value("active_vehicle",-1)==o.vehicle&&flight.armed&&sim_us>last_impact_us+1000000&&sim_us>contact_enter_us+150000){
@@ -781,6 +783,8 @@ int main(int argc,char**argv){try{
         sample.pressure_valid=i.fields_updated&(1<<9); sample.absolute_pressure_hpa=i.abs_pressure;
         const auto disturbance=sensor_disturbance();
         if(!flight.armed||(team_enabled&&disturbance&&sim_us<disturbance+400000))sample.acceleration_valid=false;
+        // 仅在加速度有效时携带参考航向与该航向下随航向旋转的分量；无效时保持独立 ENU 语义。
+        if(sample.acceleration_valid)sample.acceleration_yaw_dependence=companion::YawDependentAcceleration{acceleration_yaw,rotating_linear};
         // 本机测量扰动检测事件（压力确认命中、IMU 碰撞候选或已确认碰撞，均为本机检测）：在既有
         // 400 ms 屏蔽窗内把稳定的事件时间戳附到该 IMU 样本，供估计器按事件时间去重；同一样本之后
         // 重复注解同一时间戳不产生新事件。窗口按本 IMU 样本时间判定（sample.sim_time_us 可能落后
@@ -792,18 +796,31 @@ int main(int argc,char**argv){try{
         const bool record_yaw_input=record_imu_input||landing_recording();
         const double map_yaw_before=record_yaw_input?estimator.estimate().pose.yaw_rad:0.0;
         estimator.predict(sample); estimator.fuseBaroPressure(sample);
-        if(record_yaw_input)emit({{"kind","gyro_yaw_input"},{"sim_time_us",sim_us},
-            {"source_us",i.time_usec},{"mapped_us",*mapped},
-            {"delta_rad",gyro_yaw.delta_rad?json(*gyro_yaw.delta_rad):json(nullptr)},
-            {"source_yaw_rad",gyro_yaw.yaw_rad},{"anchor_valid",gyro_yaw.anchor_valid},
-            {"rate_valid",body_rate.has_value()},{"attitude_valid",sample.attitude_valid},
-            {"roll_flu_rad",roll_flu},{"pitch_flu_rad",pitch_flu},
-            {"gyro_flu_radps",{body_rate?(*body_rate).x():0.0,body_rate?(*body_rate).y():0.0,body_rate?(*body_rate).z():0.0}},
-            {"map_yaw_before_rad",map_yaw_before},{"map_yaw_after_rad",estimator.estimate().pose.yaw_rad},
-            {"acceleration_valid",sample.acceleration_valid},
-            {"acceleration_enu_mps2",{sample.acceleration_enu_mps2.x(),sample.acceleration_enu_mps2.y(),sample.acceleration_enu_mps2.z()}},
-            {"impulse_time_us",sample.impulse_time_us},
-            {"impulse_uncertainty_mps",sample.impulse_uncertainty_mps}});
+        if(record_yaw_input){
+          // 记录实际提供的可选输入：optional 为空时 reference/rotating 写 null，bool 标明是否提供。
+          json acceleration_reference_yaw_field=nullptr,acceleration_rotating_field=nullptr;
+          if(sample.acceleration_yaw_dependence){
+            acceleration_reference_yaw_field=sample.acceleration_yaw_dependence->reference_yaw_rad;
+            acceleration_rotating_field={sample.acceleration_yaw_dependence->rotating_enu_mps2.x(),
+                sample.acceleration_yaw_dependence->rotating_enu_mps2.y(),
+                sample.acceleration_yaw_dependence->rotating_enu_mps2.z()};
+          }
+          emit({{"kind","gyro_yaw_input"},{"sim_time_us",sim_us},
+              {"source_us",i.time_usec},{"mapped_us",*mapped},
+              {"delta_rad",gyro_yaw.delta_rad?json(*gyro_yaw.delta_rad):json(nullptr)},
+              {"source_yaw_rad",gyro_yaw.yaw_rad},{"anchor_valid",gyro_yaw.anchor_valid},
+              {"rate_valid",body_rate.has_value()},{"attitude_valid",sample.attitude_valid},
+              {"roll_flu_rad",roll_flu},{"pitch_flu_rad",pitch_flu},
+              {"gyro_flu_radps",{body_rate?(*body_rate).x():0.0,body_rate?(*body_rate).y():0.0,body_rate?(*body_rate).z():0.0}},
+              {"map_yaw_before_rad",map_yaw_before},{"map_yaw_after_rad",estimator.estimate().pose.yaw_rad},
+              {"acceleration_valid",sample.acceleration_valid},
+              {"acceleration_enu_mps2",{sample.acceleration_enu_mps2.x(),sample.acceleration_enu_mps2.y(),sample.acceleration_enu_mps2.z()}},
+              {"acceleration_reference_yaw_rad",acceleration_reference_yaw_field},
+              {"acceleration_rotating_enu_mps2",acceleration_rotating_field},
+              {"acceleration_yaw_dependent",sample.acceleration_yaw_dependence.has_value()},
+              {"impulse_time_us",sample.impulse_time_us},
+              {"impulse_uncertainty_mps",sample.impulse_uncertainty_mps}});
+        }
         if(!flight.armed&&flight.landed&&std::abs(estimator.estimate().pose.z_m-team_settings.value("home_ground_z_m",config.initial_pose.z_m-.0375)-team_settings.value("body_clearance_m",.0125))<.08)estimator.resetInertialVelocityWhileLanded(sample.sim_time_us);
         imu_rx=Clock::now();
       }      else if(msg.msgid==MAVLINK_MSG_ID_COMMAND_ACK){mavlink_command_ack_t a;mavlink_msg_command_ack_decode(&msg,&a);emit({{"kind","command_ack"},{"command",a.command},{"result",a.result},{"sim_time_us",sim_us}});}
