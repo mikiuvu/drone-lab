@@ -153,7 +153,8 @@ pwsh -File docs/research-20261026/results/tof-active-observability-20261026/repr
 ```
 
 可选参数：`-RepoRoot <仓库根>`、`-Distro <WSL 发行版>`（默认 `Ubuntu-22.04`）、
-`-OutputDir <输出目录>`（默认 `<仓库根>/work/uwb-free-validation-20261026/observability/reproduce-<时间戳>`）。
+`-OutputDir <输出目录>`（默认 `<仓库根>/work/uwb-free-validation-20261026/observability/reproduce-<时间戳>`；
+必须是报告目录之外的路径，且目标不存在或为空目录，脚本在任何写入前校验并给出路径条件）。
 
 等价手工步骤（`<repo>` 为仓库根，`<report>` 为本报告目录，`<out>` 为输出目录）：
 

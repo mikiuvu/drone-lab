@@ -38,7 +38,28 @@ if (-not $OutputDir) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $OutputDir = Join-Path $RepoRoot ('work\uwb-free-validation-20261026\observability\reproduce-' + $stamp)
 }
-New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
+$OutputDir = [System.IO.Path]::GetFullPath($OutputDir)
+if ($OutputDir.Length -gt 3) { $OutputDir = $OutputDir.TrimEnd('\') }
+
+# Keep the published evidence read-only: reject any output path inside the report directory, and
+# reject a non-empty output directory so earlier results are never overwritten. An existing empty
+# directory is accepted. These checks run before the first write or native call.
+$reportPrefix = $reportRoot.TrimEnd('\') + '\'
+if ($OutputDir -eq $reportRoot.TrimEnd('\') -or
+    $OutputDir.StartsWith($reportPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+    throw "OutputDir must be outside the report directory; the report and its subdirectories are read-only. Report: $reportRoot. Got: $OutputDir"
+}
+if (Test-Path -LiteralPath $OutputDir) {
+    if (-not (Test-Path -LiteralPath $OutputDir -PathType Container)) {
+        throw "OutputDir exists and is not a directory: $OutputDir"
+    }
+    if (@(Get-ChildItem -LiteralPath $OutputDir -Force).Count -gt 0) {
+        throw "OutputDir already exists and is not empty; pass a new path or an existing empty directory: $OutputDir"
+    }
+}
+else {
+    New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
+}
 
 function ConvertTo-WslPath {
     param([Parameter(Mandatory)][string]$Path)
