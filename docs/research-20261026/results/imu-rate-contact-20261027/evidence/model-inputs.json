@@ -1,0 +1,136 @@
+{
+  "schema": "imu-rate-model-inputs/1",
+  "note": "The model directories are derived v2 inputs under work, not production defaults. Model locks are computed by the run harness over every file in each directory.",
+  "arms": [
+    {
+      "arm": "250-original",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original",
+      "model_lock": "d0a492144dad5bb1b89cf694d00ea72c76ca02d3d8334971a100b30d81cc00fd",
+      "sensor_contract_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original/sensor_contract.json",
+      "sensor_contract_sha256": "cb71ac76b5b7d8a7a86a371f2d9f7c09db846cb944d8736ca057db6c4eab20b7",
+      "px4_params_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original/px4_micro_reference.params",
+      "px4_params_sha256": "706cec0005ebf714dc55407de896e49941661da06cdb71746e3be89c3d46ad30",
+      "native_imu_rate_hz": null,
+      "noise_density_variant": null,
+      "native_sensor_noise": {
+        "profile": "px4_gz_x500_base",
+        "parameters": {
+          "angular_velocity": {
+            "mean": 0.0,
+            "stddev": 0.00018665,
+            "dynamic_bias_stddev": 3.8785E-05,
+            "dynamic_bias_correlation_time": 1000.0
+          },
+          "linear_acceleration": {
+            "mean": 0.0,
+            "stddev": 0.00186,
+            "dynamic_bias_stddev": 0.006,
+            "dynamic_bias_correlation_time": 300.0
+          },
+          "pressure": {
+            "mean": 0.0,
+            "stddev": 0.01
+          }
+        },
+        "units": {
+          "angular_velocity": "rad/s",
+          "linear_acceleration": "m/s^2",
+          "pressure": "Pa",
+          "dynamic_bias_correlation_time": "s"
+        }
+      },
+      "px4_imu_integ_rate": null
+    },
+    {
+      "arm": "1000-original",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original",
+      "model_lock": "e97b511892fc8553dfd39220281c9c46e1db5fab71ee6f112b8b4bfeb4757fec",
+      "sensor_contract_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original/sensor_contract.json",
+      "sensor_contract_sha256": "ff80b05e4ce3f9ac73e85008307e1a1e10e780c65f5e1a70b0be850fd3bc3cf7",
+      "px4_params_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original/px4_micro_reference.params",
+      "px4_params_sha256": "a956ddccde102816dcecf00282857a47f37e8f06aba2a2b11e665414f90fcc7c",
+      "native_imu_rate_hz": 1000,
+      "noise_density_variant": null,
+      "native_sensor_noise": {
+        "profile": "px4_gz_x500_base",
+        "parameters": {
+          "angular_velocity": {
+            "mean": 0.0,
+            "stddev": 0.00018665,
+            "dynamic_bias_stddev": 3.8785E-05,
+            "dynamic_bias_correlation_time": 1000.0
+          },
+          "linear_acceleration": {
+            "mean": 0.0,
+            "stddev": 0.00186,
+            "dynamic_bias_stddev": 0.006,
+            "dynamic_bias_correlation_time": 300.0
+          },
+          "pressure": {
+            "mean": 0.0,
+            "stddev": 0.01
+          }
+        },
+        "units": {
+          "angular_velocity": "rad/s",
+          "linear_acceleration": "m/s^2",
+          "pressure": "Pa",
+          "dynamic_bias_correlation_time": "s"
+        }
+      },
+      "px4_imu_integ_rate": 1000
+    },
+    {
+      "arm": "1000-equal-density",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density",
+      "model_lock": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+      "sensor_contract_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density/sensor_contract.json",
+      "sensor_contract_sha256": "2cb54d4dd3dd19597dd76858a35e1552ff3fa0cea72e6229de71fdf4c0a4c554",
+      "px4_params_path": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density/px4_micro_reference.params",
+      "px4_params_sha256": "a956ddccde102816dcecf00282857a47f37e8f06aba2a2b11e665414f90fcc7c",
+      "native_imu_rate_hz": 1000,
+      "noise_density_variant": {
+        "white_noise_scale": 2.0,
+        "applies_to": [
+          "linear_acceleration",
+          "angular_velocity"
+        ],
+        "rate_ratio": 4,
+        "sigma_scale_rule": "sqrt(rate_ratio)",
+        "unchanged": [
+          "mean",
+          "dynamic_bias_stddev",
+          "dynamic_bias_correlation_time"
+        ]
+      },
+      "native_sensor_noise": {
+        "profile": "px4_gz_x500_base",
+        "parameters": {
+          "angular_velocity": {
+            "mean": 0.0,
+            "stddev": 0.0003733,
+            "dynamic_bias_stddev": 3.8785E-05,
+            "dynamic_bias_correlation_time": 1000.0
+          },
+          "linear_acceleration": {
+            "mean": 0.0,
+            "stddev": 0.00372,
+            "dynamic_bias_stddev": 0.006,
+            "dynamic_bias_correlation_time": 300.0
+          },
+          "pressure": {
+            "mean": 0.0,
+            "stddev": 0.01
+          }
+        },
+        "units": {
+          "angular_velocity": "rad/s",
+          "linear_acceleration": "m/s^2",
+          "pressure": "Pa",
+          "dynamic_bias_correlation_time": "s"
+        }
+      },
+      "px4_imu_integ_rate": 1000
+    }
+  ]
+}

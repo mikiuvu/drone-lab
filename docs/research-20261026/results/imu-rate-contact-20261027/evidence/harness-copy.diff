@@ -1,0 +1,31 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials\\run-imu-rate-arm.ps1" "b/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\run-imu-rate-arm.ps1"
+index 52bae53..0b326b0 100644
+--- "a/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials\\run-imu-rate-arm.ps1"	
++++ "b/D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\run-imu-rate-arm.ps1"	
+@@ -11,7 +11,7 @@ param(
+     [string]$TrialDir = '',
+     [ValidateSet('250-original', '1000-original', '1000-equal-density')]
+     [string]$Arm,
+-    [string]$DiagRootWsl = '/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials',
++    [string]$DiagRootWsl = '/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials-after-npu-commit',
+     [int]$SimSeconds = 40,
+     [int]$MinFreeGb = 20,
+     [switch]$Execute
+@@ -20,7 +20,7 @@ param(
+ $ErrorActionPreference = 'Stop'
+ 
+ if ([string]::IsNullOrWhiteSpace($TrialDir)) {
+-    $TrialDir = Join-Path $Repo 'work\uwb-free-validation-20261026\native-failsafe-review\imu-rate-trials'
++    $TrialDir = Join-Path $Repo 'work\uwb-free-validation-20261026\native-failsafe-review\imu-rate-trials-after-npu-commit'
+ }
+ . (Join-Path $TrialDir 'wsl-capture.ps1')
+ 
+@@ -29,7 +29,7 @@ $toolRoot = Join-Path $Repo 'work\uwb-free-validation-20261026\native-failsafe-r
+ $probeRoot = Join-Path $Repo 'work\uwb-free-validation-20261026\native-failsafe-review\impulse-probe-1ms'
+ $pyulogPythonWsl = '/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/flight/tools/pyulog-venv/bin/python'
+ 
+-$RepoHead = '96ee7cb4b9d51d69f2c52c8bc6c9ad2f49945a71'
++$RepoHead = '784b4f6c5dc38d34798c9a8e2665692dcd3afaf8'
+ $FrozenRepo = [ordered]@{
+     'simulation/launch_linux.py'                                                                    = '514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33'
+     'simulation/tests/bounded_trial.py'                                                             = 'f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb'

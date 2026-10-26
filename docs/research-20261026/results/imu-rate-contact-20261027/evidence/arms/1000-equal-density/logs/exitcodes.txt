@@ -1,0 +1,25 @@
+git_head exit=0
+git_status exit=0
+free_space_gb value=102.57 required=20
+preflight_pgrep exit=1
+preflight_build_pgrep exit=1
+sha_-home-devcontainers-drone-sim-build-sensors-sensor_gateway exit=0
+sha_-home-devcontainers-drone-sim-build-companion-drone_companion_runner exit=0
+world_derive exit=0
+world_check exit=0
+diag_dir_absent exit=0
+diag_dir exit=0
+absent_impulse-probe.jsonl exit=0
+absent_gateway-image-timing.log exit=0
+bounded_trial exit=0
+verify_shutdown exit=0
+pgrep exit=1
+native_inspect exit=0
+copy_dir exit=0
+copy_impulse-probe_jsonl exit=0
+sha_src_impulse-probe_jsonl exit=0
+sha_dst_impulse-probe_jsonl exit=0
+copy_gateway-image-timing_log exit=0
+sha_src_gateway-image-timing_log exit=0
+sha_dst_gateway-image-timing_log exit=0
+probe_gate exit=0

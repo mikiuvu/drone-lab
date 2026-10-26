@@ -1,0 +1,59 @@
+{
+  "purpose": "IMU 速率试验的单臂 probe 世界与地图",
+  "inputs": {
+    "base_world": {
+      "path": "/mnt/d/Robomaster code/drone/simulation/worlds/rmuc_2027.sdf",
+      "sha256": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a"
+    },
+    "reference_world": {
+      "path": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261026_195953/world.sdf",
+      "sha256": "d9f096e381c1bd03896d2f0d2a21b40e022af82104d9ca24366ce1f456956d5f"
+    },
+    "source_probe_world": {
+      "path": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/impulse-probe-1ms/world/run5-world.probe.sdf",
+      "sha256": "11124d3ff67331d168de2f3d7065b74e609c5fb4424a6acecc38b2916236cd78"
+    },
+    "base_map": {
+      "path": "/mnt/d/Robomaster code/drone/simulation/maps/rmuc_2027.json",
+      "sha256": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29"
+    },
+    "model_dir": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original",
+    "model_contract": {
+      "path": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original/sensor_contract.json",
+      "sha256": "cb71ac76b5b7d8a7a86a371f2d9f7c09db846cb944d8736ca057db6c4eab20b7"
+    },
+    "plugin_so": {
+      "path": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/impulse-probe-1ms/build-step-accel-20261027-004555/librun5_impulse_probe.so",
+      "sha256": "4beff289a9b9bdd84ca80d254d2159e3278cae24759dbd86e0a3a030bb29015a"
+    },
+    "probe_output": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials/250-original/impulse-probe.jsonl"
+  },
+  "delta": {
+    "base_template": "simulation/worlds/rmuc_2027.sdf + 已审阅 ImpulseProbe 块置于 </world> 之前",
+    "source_probe_world_is_reference_plus_probe": true,
+    "probe_block_edits": [
+      "filename -> absolute plugin .so path",
+      "output -> arm diagnostic jsonl path",
+      "expected_imu_period_us -> 4000 (new field, metadata only)"
+    ],
+    "probe_block_sha256": "b4dfdccb0ebb75bf79d01c06bcb0a4af703d67c242d3ae97da1b8c4e5e61a2c0",
+    "map_paths_override": [
+      "world_file",
+      "terrain_triangles_file",
+      "terrain_height_grid"
+    ],
+    "probe_window_us": [
+      10000000,
+      35000000
+    ],
+    "expected_imu_period_us": 4000
+  },
+  "outputs": {
+    "base_template": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials/arms/250-original/derived/rmuc_2027-probe-base.sdf",
+    "map": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials/arms/250-original/derived/rmuc_2027-probe.map.json"
+  },
+  "outputs_sha256": {
+    "base_template": "b4ebee7afaded200327e1f5e481b2ea04c30d36591d9265958d86ec4789c5604",
+    "map": "40b20f0999bf9a930f4d27d31446601be2d9fa841823fdd244d5655896c587b7"
+  }
+}

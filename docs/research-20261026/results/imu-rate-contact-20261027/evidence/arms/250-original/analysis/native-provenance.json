@@ -1,0 +1,698 @@
+{
+  "run_name": "run_20261027_031851",
+  "run_root": "/home/devcontainers/drone-sim/runtime/run_20261027_031851",
+  "expect_imu_integ_rate": 250,
+  "expect_hook_value": "none",
+  "vehicles": [
+    {
+      "vehicle": 0,
+      "directory": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_0",
+      "hook_path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_0/hooks/px4-rc.params",
+      "hook_imu_integ_rate_lines": [],
+      "ulogs": [
+        "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_0/log/2026-10-26/19_19_10.ulg"
+      ],
+      "topics": {
+        "sensor_combined": {
+          "rows": 9883,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40052000,
+          "timestamp_spacing_us": {
+            "4000": 9882
+          },
+          "accelerometer_integral_dt_us": {
+            "4000": 9882,
+            "12000": 1
+          }
+        },
+        "vehicle_imu": {
+          "rows": 79,
+          "first_timestamp_us": 704000,
+          "last_timestamp_us": 39708000,
+          "timestamp_spacing_us": {
+            "496000": 3,
+            "500000": 71,
+            "504000": 4
+          },
+          "timestamp_sample_spacing_us": {
+            "496000": 3,
+            "500000": 71,
+            "504000": 4
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 79
+          },
+          "delta_velocity_dt_us": {
+            "4000": 79
+          }
+        },
+        "vehicle_imu_status": {
+          "rows": 40,
+          "first_timestamp_us": 824000,
+          "last_timestamp_us": 39824000,
+          "timestamp_spacing_us": {
+            "1000000": 39
+          }
+        },
+        "sensor_accel": {
+          "rows": 39,
+          "first_timestamp_us": 1220000,
+          "last_timestamp_us": 39220000,
+          "timestamp_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_sample_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 39
+          }
+        },
+        "sensors_status_imu": {
+          "rows": 200,
+          "first_timestamp_us": 304000,
+          "last_timestamp_us": 40000000,
+          "timestamp_spacing_us": {
+            "100000": 1,
+            "196000": 1,
+            "199000": 2,
+            "200000": 193,
+            "201000": 2
+          }
+        },
+        "vehicle_acceleration": {
+          "rows": 792,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40028000,
+          "timestamp_spacing_us": {
+            "4000": 1,
+            "48000": 394,
+            "49000": 1,
+            "51000": 1,
+            "52000": 394
+          },
+          "timestamp_sample_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 791,
+            "1000": 1
+          }
+        }
+      },
+      "ulog": {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_0/log/2026-10-26/19_19_10.ulg",
+        "bytes": 8042670,
+        "sha256": "f6ee19de849e74ccefe151e85495663effff491358fe398c00ece5911105cd4b"
+      },
+      "initial_imu_integ_rate": 250,
+      "changed_imu_integ_rate": [],
+      "logged_topics": [
+        "actuator_armed",
+        "actuator_motors",
+        "actuator_outputs",
+        "battery_status",
+        "config_overrides",
+        "control_allocator_status",
+        "cpuload",
+        "ekf2_timestamps",
+        "esc_status",
+        "estimator_event_flags",
+        "estimator_innovation_test_ratios",
+        "estimator_innovation_variances",
+        "estimator_innovations",
+        "estimator_sensor_bias",
+        "estimator_states",
+        "estimator_status",
+        "estimator_status_flags",
+        "event",
+        "failsafe_flags",
+        "failure_detector_status",
+        "home_position",
+        "hover_thrust_estimate",
+        "manual_control_setpoint",
+        "offboard_control_mode",
+        "parameter_update",
+        "position_setpoint_triplet",
+        "rate_ctrl_status",
+        "rtl_status",
+        "rtl_time_estimate",
+        "sensor_accel",
+        "sensor_baro",
+        "sensor_combined",
+        "sensor_gyro",
+        "sensor_gyro_fft",
+        "sensor_mag",
+        "sensor_selection",
+        "sensors_status_imu",
+        "takeoff_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "trajectory_setpoint",
+        "transponder_report",
+        "vehicle_acceleration",
+        "vehicle_air_data",
+        "vehicle_angular_velocity",
+        "vehicle_angular_velocity_groundtruth",
+        "vehicle_attitude",
+        "vehicle_attitude_groundtruth",
+        "vehicle_attitude_setpoint",
+        "vehicle_command",
+        "vehicle_command_ack",
+        "vehicle_constraints",
+        "vehicle_control_mode",
+        "vehicle_global_position_groundtruth",
+        "vehicle_imu",
+        "vehicle_imu_status",
+        "vehicle_land_detected",
+        "vehicle_local_position",
+        "vehicle_local_position_groundtruth",
+        "vehicle_local_position_setpoint",
+        "vehicle_magnetometer",
+        "vehicle_rates_setpoint",
+        "vehicle_status",
+        "vehicle_thrust_setpoint",
+        "vehicle_torque_setpoint",
+        "vehicle_visual_odometry"
+      ]
+    },
+    {
+      "vehicle": 1,
+      "directory": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_1",
+      "hook_path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_1/hooks/px4-rc.params",
+      "hook_imu_integ_rate_lines": [],
+      "ulogs": [
+        "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_1/log/2026-10-26/19_19_10.ulg"
+      ],
+      "topics": {
+        "sensor_combined": {
+          "rows": 9885,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40060000,
+          "timestamp_spacing_us": {
+            "4000": 9884
+          },
+          "accelerometer_integral_dt_us": {
+            "4000": 9884,
+            "12000": 1
+          }
+        },
+        "vehicle_imu": {
+          "rows": 79,
+          "first_timestamp_us": 704000,
+          "last_timestamp_us": 39708000,
+          "timestamp_spacing_us": {
+            "496000": 2,
+            "500000": 73,
+            "504000": 3
+          },
+          "timestamp_sample_spacing_us": {
+            "496000": 2,
+            "500000": 73,
+            "504000": 3
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 79
+          },
+          "delta_velocity_dt_us": {
+            "4000": 79
+          }
+        },
+        "vehicle_imu_status": {
+          "rows": 40,
+          "first_timestamp_us": 824000,
+          "last_timestamp_us": 39824000,
+          "timestamp_spacing_us": {
+            "1000000": 39
+          }
+        },
+        "sensor_accel": {
+          "rows": 39,
+          "first_timestamp_us": 1220000,
+          "last_timestamp_us": 39220000,
+          "timestamp_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_sample_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 39
+          }
+        },
+        "sensors_status_imu": {
+          "rows": 200,
+          "first_timestamp_us": 304000,
+          "last_timestamp_us": 40000000,
+          "timestamp_spacing_us": {
+            "100000": 1,
+            "196000": 1,
+            "199000": 1,
+            "200000": 195,
+            "201000": 1
+          }
+        },
+        "vehicle_acceleration": {
+          "rows": 792,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40028000,
+          "timestamp_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_sample_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 792
+          }
+        }
+      },
+      "ulog": {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_1/log/2026-10-26/19_19_10.ulg",
+        "bytes": 8029947,
+        "sha256": "0d0d6aeb9610a13800f04e9f1344eead1dfa0441a9d061ee0f44e01c12b80a48"
+      },
+      "initial_imu_integ_rate": 250,
+      "changed_imu_integ_rate": [],
+      "logged_topics": [
+        "actuator_armed",
+        "actuator_motors",
+        "actuator_outputs",
+        "battery_status",
+        "config_overrides",
+        "control_allocator_status",
+        "cpuload",
+        "ekf2_timestamps",
+        "esc_status",
+        "estimator_event_flags",
+        "estimator_innovation_test_ratios",
+        "estimator_innovation_variances",
+        "estimator_innovations",
+        "estimator_sensor_bias",
+        "estimator_states",
+        "estimator_status",
+        "estimator_status_flags",
+        "event",
+        "failsafe_flags",
+        "failure_detector_status",
+        "home_position",
+        "hover_thrust_estimate",
+        "manual_control_setpoint",
+        "offboard_control_mode",
+        "parameter_update",
+        "position_setpoint_triplet",
+        "rate_ctrl_status",
+        "rtl_status",
+        "rtl_time_estimate",
+        "sensor_accel",
+        "sensor_baro",
+        "sensor_combined",
+        "sensor_gyro",
+        "sensor_gyro_fft",
+        "sensor_mag",
+        "sensor_selection",
+        "sensors_status_imu",
+        "takeoff_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "trajectory_setpoint",
+        "transponder_report",
+        "vehicle_acceleration",
+        "vehicle_air_data",
+        "vehicle_angular_velocity",
+        "vehicle_angular_velocity_groundtruth",
+        "vehicle_attitude",
+        "vehicle_attitude_groundtruth",
+        "vehicle_attitude_setpoint",
+        "vehicle_command",
+        "vehicle_command_ack",
+        "vehicle_constraints",
+        "vehicle_control_mode",
+        "vehicle_global_position_groundtruth",
+        "vehicle_imu",
+        "vehicle_imu_status",
+        "vehicle_land_detected",
+        "vehicle_local_position",
+        "vehicle_local_position_groundtruth",
+        "vehicle_local_position_setpoint",
+        "vehicle_magnetometer",
+        "vehicle_rates_setpoint",
+        "vehicle_status",
+        "vehicle_thrust_setpoint",
+        "vehicle_torque_setpoint",
+        "vehicle_visual_odometry"
+      ]
+    },
+    {
+      "vehicle": 2,
+      "directory": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_2",
+      "hook_path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_2/hooks/px4-rc.params",
+      "hook_imu_integ_rate_lines": [],
+      "ulogs": [
+        "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_2/log/2026-10-26/19_19_10.ulg"
+      ],
+      "topics": {
+        "sensor_combined": {
+          "rows": 9883,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40052000,
+          "timestamp_spacing_us": {
+            "4000": 9882
+          },
+          "accelerometer_integral_dt_us": {
+            "4000": 9882,
+            "12000": 1
+          }
+        },
+        "vehicle_imu": {
+          "rows": 79,
+          "first_timestamp_us": 704000,
+          "last_timestamp_us": 39704000,
+          "timestamp_spacing_us": {
+            "500000": 78
+          },
+          "timestamp_sample_spacing_us": {
+            "500000": 78
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 79
+          },
+          "delta_velocity_dt_us": {
+            "4000": 79
+          }
+        },
+        "vehicle_imu_status": {
+          "rows": 40,
+          "first_timestamp_us": 824000,
+          "last_timestamp_us": 39824000,
+          "timestamp_spacing_us": {
+            "1000000": 39
+          }
+        },
+        "sensor_accel": {
+          "rows": 39,
+          "first_timestamp_us": 1216000,
+          "last_timestamp_us": 39216000,
+          "timestamp_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_sample_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 39
+          }
+        },
+        "sensors_status_imu": {
+          "rows": 200,
+          "first_timestamp_us": 304000,
+          "last_timestamp_us": 40000000,
+          "timestamp_spacing_us": {
+            "100000": 1,
+            "196000": 1,
+            "199000": 1,
+            "200000": 195,
+            "201000": 1
+          }
+        },
+        "vehicle_acceleration": {
+          "rows": 792,
+          "first_timestamp_us": 525000,
+          "last_timestamp_us": 40028000,
+          "timestamp_spacing_us": {
+            "3000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_sample_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 791,
+            "1000": 1
+          }
+        }
+      },
+      "ulog": {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_2/log/2026-10-26/19_19_10.ulg",
+        "bytes": 8003530,
+        "sha256": "fc5cfe49a2a33ff7f10b342ee020a107a66a1b805a60fb4cd7b6ea649e974eb6"
+      },
+      "initial_imu_integ_rate": 250,
+      "changed_imu_integ_rate": [],
+      "logged_topics": [
+        "actuator_armed",
+        "actuator_motors",
+        "actuator_outputs",
+        "battery_status",
+        "config_overrides",
+        "control_allocator_status",
+        "cpuload",
+        "ekf2_timestamps",
+        "esc_status",
+        "estimator_event_flags",
+        "estimator_innovation_test_ratios",
+        "estimator_innovation_variances",
+        "estimator_innovations",
+        "estimator_sensor_bias",
+        "estimator_states",
+        "estimator_status",
+        "estimator_status_flags",
+        "event",
+        "failsafe_flags",
+        "failure_detector_status",
+        "home_position",
+        "manual_control_setpoint",
+        "offboard_control_mode",
+        "parameter_update",
+        "position_setpoint_triplet",
+        "rate_ctrl_status",
+        "rtl_status",
+        "rtl_time_estimate",
+        "sensor_accel",
+        "sensor_baro",
+        "sensor_combined",
+        "sensor_gyro",
+        "sensor_mag",
+        "sensor_selection",
+        "sensors_status_imu",
+        "takeoff_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "trajectory_setpoint",
+        "transponder_report",
+        "vehicle_acceleration",
+        "vehicle_air_data",
+        "vehicle_angular_velocity",
+        "vehicle_angular_velocity_groundtruth",
+        "vehicle_attitude",
+        "vehicle_attitude_groundtruth",
+        "vehicle_attitude_setpoint",
+        "vehicle_command",
+        "vehicle_command_ack",
+        "vehicle_constraints",
+        "vehicle_control_mode",
+        "vehicle_global_position_groundtruth",
+        "vehicle_imu",
+        "vehicle_imu_status",
+        "vehicle_land_detected",
+        "vehicle_local_position",
+        "vehicle_local_position_groundtruth",
+        "vehicle_local_position_setpoint",
+        "vehicle_magnetometer",
+        "vehicle_rates_setpoint",
+        "vehicle_status",
+        "vehicle_thrust_setpoint",
+        "vehicle_torque_setpoint",
+        "vehicle_visual_odometry"
+      ]
+    },
+    {
+      "vehicle": 3,
+      "directory": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_3",
+      "hook_path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_3/hooks/px4-rc.params",
+      "hook_imu_integ_rate_lines": [],
+      "ulogs": [
+        "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_3/log/2026-10-26/19_19_10.ulg"
+      ],
+      "topics": {
+        "sensor_combined": {
+          "rows": 9881,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40044000,
+          "timestamp_spacing_us": {
+            "4000": 9880
+          },
+          "accelerometer_integral_dt_us": {
+            "4000": 9880,
+            "12000": 1
+          }
+        },
+        "vehicle_imu": {
+          "rows": 79,
+          "first_timestamp_us": 744000,
+          "last_timestamp_us": 39744000,
+          "timestamp_spacing_us": {
+            "496000": 1,
+            "500000": 76,
+            "504000": 1
+          },
+          "timestamp_sample_spacing_us": {
+            "496000": 1,
+            "500000": 76,
+            "504000": 1
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 79
+          },
+          "delta_velocity_dt_us": {
+            "4000": 79
+          }
+        },
+        "vehicle_imu_status": {
+          "rows": 40,
+          "first_timestamp_us": 824000,
+          "last_timestamp_us": 39828000,
+          "timestamp_spacing_us": {
+            "1000000": 38,
+            "1004000": 1
+          }
+        },
+        "sensor_accel": {
+          "rows": 39,
+          "first_timestamp_us": 1256000,
+          "last_timestamp_us": 39256000,
+          "timestamp_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_sample_spacing_us": {
+            "1000000": 38
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 39
+          }
+        },
+        "sensors_status_imu": {
+          "rows": 200,
+          "first_timestamp_us": 344000,
+          "last_timestamp_us": 40000000,
+          "timestamp_spacing_us": {
+            "60000": 1,
+            "196000": 1,
+            "200000": 197
+          }
+        },
+        "vehicle_acceleration": {
+          "rows": 792,
+          "first_timestamp_us": 524000,
+          "last_timestamp_us": 40028000,
+          "timestamp_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_sample_spacing_us": {
+            "4000": 1,
+            "48000": 395,
+            "52000": 395
+          },
+          "timestamp_minus_sample_us_histogram": {
+            "0": 792
+          }
+        }
+      },
+      "ulog": {
+        "path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_3/log/2026-10-26/19_19_10.ulg",
+        "bytes": 8000713,
+        "sha256": "77b8dfe04a814d1b920b025cdf03abdfcbf67695bb3acbb00f91a643d1375b7b"
+      },
+      "initial_imu_integ_rate": 250,
+      "changed_imu_integ_rate": [],
+      "logged_topics": [
+        "actuator_armed",
+        "actuator_motors",
+        "actuator_outputs",
+        "battery_status",
+        "config_overrides",
+        "control_allocator_status",
+        "cpuload",
+        "ekf2_timestamps",
+        "esc_status",
+        "estimator_event_flags",
+        "estimator_innovation_test_ratios",
+        "estimator_innovation_variances",
+        "estimator_innovations",
+        "estimator_sensor_bias",
+        "estimator_states",
+        "estimator_status",
+        "estimator_status_flags",
+        "event",
+        "failsafe_flags",
+        "failure_detector_status",
+        "home_position",
+        "manual_control_setpoint",
+        "offboard_control_mode",
+        "parameter_update",
+        "position_setpoint_triplet",
+        "rate_ctrl_status",
+        "rtl_status",
+        "rtl_time_estimate",
+        "sensor_accel",
+        "sensor_baro",
+        "sensor_combined",
+        "sensor_gyro",
+        "sensor_mag",
+        "sensor_selection",
+        "sensors_status_imu",
+        "takeoff_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "telemetry_status",
+        "trajectory_setpoint",
+        "transponder_report",
+        "vehicle_acceleration",
+        "vehicle_air_data",
+        "vehicle_angular_velocity",
+        "vehicle_angular_velocity_groundtruth",
+        "vehicle_attitude",
+        "vehicle_attitude_groundtruth",
+        "vehicle_attitude_setpoint",
+        "vehicle_command",
+        "vehicle_command_ack",
+        "vehicle_constraints",
+        "vehicle_control_mode",
+        "vehicle_global_position_groundtruth",
+        "vehicle_imu",
+        "vehicle_imu_status",
+        "vehicle_land_detected",
+        "vehicle_local_position",
+        "vehicle_local_position_groundtruth",
+        "vehicle_local_position_setpoint",
+        "vehicle_magnetometer",
+        "vehicle_rates_setpoint",
+        "vehicle_status",
+        "vehicle_thrust_setpoint",
+        "vehicle_torque_setpoint",
+        "vehicle_visual_odometry"
+      ]
+    }
+  ],
+  "failures": [],
+  "vehicle_count": 4,
+  "ok": true
+}

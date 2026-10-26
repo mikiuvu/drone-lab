@@ -1,0 +1,1 @@
+{"intervals": 6250, "expected_imu_period_us": 4000, "boundary_excluded_intervals": 4, "interior_missing_endpoints": 0, "total_error_norm": 2.21733832906578, "total_true_norm": 3.424393287480844}

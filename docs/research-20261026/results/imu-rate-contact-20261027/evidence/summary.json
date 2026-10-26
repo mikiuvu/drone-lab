@@ -1,0 +1,264 @@
+{
+  "schema": "imu-rate-contact-report/1",
+  "repository_head_when_reported": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+  "common_grid_us": 4000,
+  "arms": [
+    {
+      "arm": "250-original",
+      "run": "run_20261027_031851",
+      "model": "run8-horizontal-250-original",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-250-original",
+      "repo_head": "96ee7cb4b9d51d69f2c52c8bc6c9ad2f49945a71",
+      "rate_hz": 250,
+      "imu_period_us": 4000,
+      "imu_integ_rate": 250,
+      "hook_imu_integ_rate_lines": [],
+      "model_lock": "d0a492144dad5bb1b89cf694d00ea72c76ca02d3d8334971a100b30d81cc00fd",
+      "ulog_path": "/home/devcontainers/drone-sim/runtime/run_20261027_031851/px4_0/log/2026-10-26/19_19_10.ulg",
+      "ulog_bytes": 8042670,
+      "ulog_sha256": "f6ee19de849e74ccefe151e85495663effff491358fe398c00ece5911105cd4b",
+      "ulog_sha256_verified_with_wsl_sha256sum": true,
+      "impact_us": 20722000,
+      "impact_mod_4000_us": 2000,
+      "aligned_start_us": 20716000,
+      "aligned_short": {
+        "start_us": 20716000,
+        "end_us": 20728000,
+        "intervals": 3,
+        "status": "ok",
+        "residual_norm": 1.667308510822014
+      },
+      "aligned_long": {
+        "start_us": 20716000,
+        "end_us": 20816000,
+        "intervals": 25,
+        "status": "ok",
+        "residual_norm": 1.6686946581480688
+      },
+      "impulse_step": {
+        "t0_us": 20721000,
+        "t1_us": 20722000,
+        "dv_world": [
+          -1.5039665691052613,
+          -0.0011009431873462575,
+          0.71686876087665
+        ],
+        "dv_norm": 1.6660784715561798,
+        "topic_covering_stamp_us": 20724000,
+        "topic_covering_minus_step_end_us": 2000,
+        "topic_accel_norm": 6.982017223774037,
+        "topic_captures_peak": false,
+        "topic_right_rectangle_minus_physics_norm": 1.6676231566927062,
+        "topic_trapezoid_minus_physics_norm": 1.6677009730511778
+      },
+      "native_short_sensor_combined_rows": 3,
+      "native_long_sensor_combined_rows": 25,
+      "native_short_vehicle_imu_rows": 0,
+      "native_long_vehicle_imu_rows": 0,
+      "native_continuity": {
+        "runs": 1,
+        "run_lengths": [
+          6250
+        ],
+        "gaps": 0,
+        "integral_dt_us_histogram": {
+          "4000": 6250
+        },
+        "rolling_window_excluded_runs": []
+      },
+      "rolling_100ms": {
+        "windows": 6226,
+        "p50": 0.004565952172756148,
+        "p95": 0.006767474264553564,
+        "max": 1.6690265878782111,
+        "max_window_start_us": 20720000,
+        "max_window_end_us": 20820000
+      },
+      "per_interval": {
+        "p50": 0.00018408346431505524,
+        "p95": 0.0002892889105167466,
+        "max": 1.667474047582361,
+        "excluded_non_finite": 0
+      }
+    },
+    {
+      "arm": "1000-original",
+      "run": "run_20261027_032723",
+      "model": "run8-horizontal-1000-original",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original",
+      "repo_head": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+      "rate_hz": 1000,
+      "imu_period_us": 1000,
+      "imu_integ_rate": 1000,
+      "hook_imu_integ_rate_lines": [
+        "param set IMU_INTEG_RATE 1000"
+      ],
+      "model_lock": "e97b511892fc8553dfd39220281c9c46e1db5fab71ee6f112b8b4bfeb4757fec",
+      "ulog_path": "/home/devcontainers/drone-sim/runtime/run_20261027_032723/px4_0/log/2026-10-26/19_27_36.ulg",
+      "ulog_bytes": 11418446,
+      "ulog_sha256": "5546035135435b72fc9166f545d85950c3ee27d7d01d4babd4efb7219e5e3321",
+      "ulog_sha256_verified_with_wsl_sha256sum": true,
+      "impact_us": 20984000,
+      "impact_mod_4000_us": 0,
+      "aligned_start_us": 20980000,
+      "aligned_short": {
+        "start_us": 20980000,
+        "end_us": 20992000,
+        "intervals": 12,
+        "status": "ok",
+        "residual_norm": 0.0049292223200925215
+      },
+      "aligned_long": {
+        "start_us": 20980000,
+        "end_us": 21080000,
+        "intervals": 100,
+        "status": "ok",
+        "residual_norm": 0.006797040703513166
+      },
+      "impulse_step": {
+        "t0_us": 20983000,
+        "t1_us": 20984000,
+        "dv_world": [
+          -1.5098636916877468,
+          -0.004251954863107945,
+          0.7126088618214028
+        ],
+        "dv_norm": 1.6695861273212305,
+        "topic_covering_stamp_us": 20984000,
+        "topic_covering_minus_step_end_us": 0,
+        "topic_accel_norm": 1673.7745667424651,
+        "topic_captures_peak": true,
+        "topic_right_rectangle_minus_physics_norm": 2.453406481113145E-05,
+        "topic_trapezoid_minus_physics_norm": 0.83559760263627
+      },
+      "native_short_sensor_combined_rows": 13,
+      "native_long_sensor_combined_rows": 101,
+      "native_short_vehicle_imu_rows": 0,
+      "native_long_vehicle_imu_rows": 0,
+      "native_continuity": {
+        "runs": 8,
+        "run_lengths": [
+          1130,
+          1790,
+          5140,
+          1,
+          4343,
+          3292,
+          434,
+          8859
+        ],
+        "gaps": 7,
+        "integral_dt_us_histogram": {
+          "1000": 24988,
+          "4000": 1
+        },
+        "rolling_window_excluded_runs": [
+          {
+            "run_index": 3,
+            "dt_us": 4000,
+            "intervals": 1,
+            "start_us": 18062000,
+            "end_us": 18066000,
+            "reason": "run_shorter_than_window",
+            "required_intervals": 25,
+            "remainder_us": 0
+          }
+        ]
+      },
+      "rolling_100ms": {
+        "windows": 24295,
+        "p50": 0.0027503655477554316,
+        "p95": 0.0036281428518728617,
+        "max": 0.8375585227810902,
+        "max_window_start_us": 20884000,
+        "max_window_end_us": 20984000
+      },
+      "per_interval": {
+        "p50": 2.757909209811745E-05,
+        "p95": 3.715406165332692E-05,
+        "max": 0.8355778305496887,
+        "excluded_non_finite": 0
+      }
+    },
+    {
+      "arm": "1000-equal-density",
+      "run": "run_20261027_033428",
+      "model": "run8-horizontal-1000-equal-density",
+      "model_dir": "work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-equal-density",
+      "repo_head": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+      "rate_hz": 1000,
+      "imu_period_us": 1000,
+      "imu_integ_rate": 1000,
+      "hook_imu_integ_rate_lines": [
+        "param set IMU_INTEG_RATE 1000"
+      ],
+      "model_lock": "3f2d0f287d870283f02d18785b3aa2bb91db9bef7dab112366e5ce90e82ab72b",
+      "ulog_path": "/home/devcontainers/drone-sim/runtime/run_20261027_033428/px4_0/log/2026-10-26/19_34_42.ulg",
+      "ulog_bytes": 11376064,
+      "ulog_sha256": "b541f4292563ffbd998d0ab03cc91a9f0c27cff998383b8aa051c8ae616abe2c",
+      "ulog_sha256_verified_with_wsl_sha256sum": true,
+      "impact_us": 21766000,
+      "impact_mod_4000_us": 2000,
+      "aligned_start_us": 21760000,
+      "aligned_short": {
+        "start_us": 21760000,
+        "end_us": 21772000,
+        "intervals": 12,
+        "status": "ok",
+        "residual_norm": 0.004048084871111841
+      },
+      "aligned_long": {
+        "start_us": 21760000,
+        "end_us": 21860000,
+        "intervals": 100,
+        "status": "ok",
+        "residual_norm": 0.008030942413701196
+      },
+      "impulse_step": {
+        "t0_us": 21765000,
+        "t1_us": 21766000,
+        "dv_world": [
+          -1.5037914025895947,
+          -0.008971603938925484,
+          0.7026006413736107
+        ],
+        "dv_norm": 1.6598544314000028,
+        "topic_covering_stamp_us": 21766000,
+        "topic_covering_minus_step_end_us": 0,
+        "topic_accel_norm": 1663.9983259645933,
+        "topic_captures_peak": true,
+        "topic_right_rectangle_minus_physics_norm": 4.621339777517326E-05,
+        "topic_trapezoid_minus_physics_norm": 0.8307483056142518
+      },
+      "native_short_sensor_combined_rows": 13,
+      "native_long_sensor_combined_rows": 101,
+      "native_short_vehicle_imu_rows": 0,
+      "native_long_vehicle_imu_rows": 0,
+      "native_continuity": {
+        "runs": 1,
+        "run_lengths": [
+          25000
+        ],
+        "gaps": 0,
+        "integral_dt_us_histogram": {
+          "1000": 25000
+        },
+        "rolling_window_excluded_runs": []
+      },
+      "rolling_100ms": {
+        "windows": 24901,
+        "p50": 0.0047726811726126195,
+        "p95": 0.0055787870087629,
+        "max": 0.833652493932553,
+        "max_window_start_us": 21666000,
+        "max_window_end_us": 21766000
+      },
+      "per_interval": {
+        "p50": 4.8113032151855036E-05,
+        "p95": 5.8332885766266354E-05,
+        "max": 0.8307307441318355,
+        "excluded_non_finite": 0
+      }
+    }
+  ]
+}

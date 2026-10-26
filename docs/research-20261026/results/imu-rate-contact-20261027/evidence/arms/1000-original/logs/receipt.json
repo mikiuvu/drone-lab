@@ -1,0 +1,151 @@
+{
+  "receipt_schema": "imu-rate-arm/1",
+  "arm": "1000-original",
+  "generated_at": "2026-10-26T19:28:51.3655034Z",
+  "repo_head": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+  "repo_head_expected": "784b4f6c5dc38d34798c9a8e2665692dcd3afaf8",
+  "run_name": "run_20261027_032723",
+  "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261027_032723",
+  "sim_seconds": 40,
+  "mission": "team_contact",
+  "model_dir": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\imu-rate-comparison\\v2\\models\\run8-horizontal-1000-original",
+  "model_dir_wsl": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original",
+  "model_lock_before": "e97b511892fc8553dfd39220281c9c46e1db5fab71ee6f112b8b4bfeb4757fec",
+  "model_lock_after": "e97b511892fc8553dfd39220281c9c46e1db5fab71ee6f112b8b4bfeb4757fec",
+  "model_lock_expected": "e97b511892fc8553dfd39220281c9c46e1db5fab71ee6f112b8b4bfeb4757fec",
+  "model_lock_unchanged": true,
+  "expected_imu_period_us": 1000,
+  "probe_window_us": [
+    10000000,
+    35000000
+  ],
+  "frozen_inputs": {
+    "simulation/launch_linux.py": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+    "simulation/tests/bounded_trial.py": "f7ea6aa20f7da13f513b6ad3fca26768e994df03088f9a9bb7c8e20d3f0a27cb",
+    "build/rmuc2027/verify_shutdown.py": "bd9f1185442a1081915c13a852a983126cd6c6227cf6a65ad6de0d9cf866391b",
+    "simulation/worlds/rmuc_2027.sdf": "90cf181384c9f89842b1093e5de04c49215420893034c2579c5c01a83e63ee8a",
+    "simulation/maps/rmuc_2027.json": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29",
+    "simulation/runtime/run_20261026_195953/world.sdf": "d9f096e381c1bd03896d2f0d2a21b40e022af82104d9ca24366ce1f456956d5f",
+    "work/uwb-free-validation-20261026/native-failsafe-review/impulse-probe-1ms/world/run5-world.probe.sdf": "11124d3ff67331d168de2f3d7065b74e609c5fb4424a6acecc38b2916236cd78",
+    "work/uwb-free-validation-20261026/native-failsafe-review/impulse-probe-1ms/build-step-accel-20261027-004555/librun5_impulse_probe.so": "4beff289a9b9bdd84ca80d254d2159e3278cae24759dbd86e0a3a030bb29015a",
+    "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-validation-tools/tools/analyze_probe_compat.py": "c854cccdb0b9c76b165ddc827dc3c30333b9c49504640af601acd3a4f2892e9c",
+    "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-validation-tools/tools/step_impulse_analysis.py": "926a7931df8a2035d73fc6077d0b74bc5468d5e5dae0941c653d57dd44786114",
+    "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-validation-tools/tools/ulog_native_window.py": "d410273018956389280360f40b5b5135d1ea429b66102939907723f698f43206",
+    "/home/devcontainers/drone-sim/build-sensors/sensor_gateway": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+    "/home/devcontainers/drone-sim/build-companion/drone_companion_runner": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4"
+  },
+  "binary_expectations": {
+    "gateway": "982ad115df1098f92f52715454c9c38fbb354a295641278fa9910d5f05c62886",
+    "runner": "02d5839e0d34ab3fbf5ecc9c5876b82288972d567a747573edb058871af14ea4"
+  },
+  "run_artifacts": {
+    "world_sha256": "a26fe6e79bffe03da873005d426bb71fa9770d10ad1091992f4a999d2b1850e2",
+    "world_bytes": 15247,
+    "physics_max_step": "0.001",
+    "gravity": "0 0 -9.80665",
+    "probe_expected_imu_period_us": "1000",
+    "probe_output": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials-after-npu-commit/1000-original/impulse-probe.jsonl",
+    "micro_includes": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "map_sha256": "fd705a61e98cdb01e47cd536a8fc4098768c597e676c9f2d50cc64410b00b085",
+    "map_model_dir": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/return-flow-review/imu-rate-comparison/v2/models/run8-horizontal-1000-original",
+    "map_source": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials-after-npu-commit/arms/1000-original/derived/rmuc_2027-probe.map.json",
+    "spawns": [
+      {
+        "id": 0,
+        "x": -1.1923819999999998,
+        "y": -1.032375,
+        "z": 1.66
+      },
+      {
+        "id": 1,
+        "x": -1.032382,
+        "y": -1.192375,
+        "z": 1.66
+      },
+      {
+        "id": 2,
+        "x": -1.032382,
+        "y": -0.872375,
+        "z": 1.66
+      },
+      {
+        "id": 3,
+        "x": -0.8723819999999999,
+        "y": -1.032375,
+        "z": 1.66
+      }
+    ],
+    "bounded_trial": {
+      "run_dir": "/mnt/d/Robomaster code/drone/simulation/runtime/run_20261027_032723",
+      "sim_seconds": 40.063,
+      "mission": "team_contact",
+      "vehicle_count": 4,
+      "real_physics": true,
+      "height_assisted": true,
+      "stopped_on_team_failure": false
+    }
+  },
+  "exits": {
+    "git_head": 0,
+    "git_status": 0,
+    "preflight_pgrep": 1,
+    "preflight_build_pgrep": 1,
+    "sha_-home-devcontainers-drone-sim-build-sensors-sensor_gateway": 0,
+    "sha_-home-devcontainers-drone-sim-build-companion-drone_companion_runner": 0,
+    "world_derive": 0,
+    "world_check": 0,
+    "diag_dir_absent": 0,
+    "diag_dir": 0,
+    "absent_impulse-probe.jsonl": 0,
+    "absent_gateway-image-timing.log": 0,
+    "bounded_trial": 0,
+    "verify_shutdown": 0,
+    "pgrep": 1,
+    "native_inspect": 0,
+    "copy_dir": 0,
+    "copy_impulse-probe_jsonl": 0,
+    "sha_src_impulse-probe_jsonl": 0,
+    "sha_dst_impulse-probe_jsonl": 0,
+    "copy_gateway-image-timing_log": 0,
+    "sha_src_gateway-image-timing_log": 0,
+    "sha_dst_gateway-image-timing_log": 0,
+    "probe_gate": 0
+  },
+  "artifacts": [
+    {
+      "name": "impulse-probe.jsonl",
+      "source": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials-after-npu-commit/1000-original/impulse-probe.jsonl",
+      "copy": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\arms\\1000-original\\logs\\wsl-local\\impulse-probe.jsonl",
+      "sha256": "d2e09c8d6e67a4990b895864764b8490ff1f4f791aad42b8265bbe63d12bcb04",
+      "bytes": 35880516
+    },
+    {
+      "name": "gateway-image-timing.log",
+      "source": "/home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials-after-npu-commit/1000-original/gateway-image-timing.log",
+      "copy": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\arms\\1000-original\\logs\\wsl-local\\gateway-image-timing.log",
+      "sha256": "88fff20a1b411023df4aec354f86008bcfa157ecd92ac728cb8a07b62953e8ad",
+      "bytes": 2012503
+    }
+  ],
+  "probe_gate": {
+    "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\arms\\1000-original\\analysis\\probe-gate.json",
+    "exit": 0,
+    "ok": true
+  },
+  "native_provenance": {
+    "path": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit\\arms\\1000-original\\analysis\\native-provenance.json",
+    "exit": 0
+  },
+  "failures": [],
+  "limitations": [
+    "expected_imu_period_us 不改变传感器发布率或 PX4 积分，只用于探针网格声明",
+    "probe physics 行是 PostUpdate 步参考，不等于相机曝光或传感器内部采样时刻",
+    "accepted 行数与 ToF 调用次数不在本脚本统计范围内",
+    "step 与 native 分析必须在 probe gate 通过后单独执行，本脚本不解释速率差异"
+  ]
+}

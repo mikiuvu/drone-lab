@@ -1,0 +1,84 @@
+{
+  "schema": "imu-rate-contact-anchors/1",
+  "note": "Only offline evaluation contact timestamps are used. No truth state is fed to control or used in the integration comparison.",
+  "arms": [
+    {
+      "arm": "250-original",
+      "source_path": "simulation/runtime/run_20261027_031851/truth_evaluation_only_contacts.jsonl",
+      "source_sha256": "0b3a7465ea69442db807716ba64767ca4767c037a0b6996951f9a62616b90143",
+      "source_bytes": 142119,
+      "line_number": 337,
+      "row": {
+        "kind": "physical_contact_evaluation",
+        "vehicle": 0,
+        "sim_time_us": 20722000,
+        "x_m": 11.119966985330077,
+        "y_m": -0.2575480832393785,
+        "z_m": 0.40442686124217664,
+        "enemy_armor_contact": true,
+        "enemy_base_contact": true,
+        "home_error_m": 12.33670516335279,
+        "contacts": 1,
+        "collision_pairs": [
+          {
+            "first": "micro_0::base_link::body_collision",
+            "second": "enemy_base_moving_armor::armor::armor_plate"
+          }
+        ],
+        "ground_contact": false
+      }
+    },
+    {
+      "arm": "1000-original",
+      "source_path": "simulation/runtime/run_20261027_032723/truth_evaluation_only_contacts.jsonl",
+      "source_sha256": "2691081b89b186ae3600c5e9118edfdc547785159e25c382021ae0352516faad",
+      "source_bytes": 131019,
+      "line_number": 305,
+      "row": {
+        "kind": "physical_contact_evaluation",
+        "vehicle": 0,
+        "sim_time_us": 20984000,
+        "x_m": 11.120148893222074,
+        "y_m": -0.2553077596446291,
+        "z_m": 0.4047831063810571,
+        "enemy_armor_contact": true,
+        "enemy_base_contact": true,
+        "home_error_m": 12.3370276198354,
+        "contacts": 1,
+        "collision_pairs": [
+          {
+            "first": "micro_0::base_link::body_collision",
+            "second": "enemy_base_moving_armor::armor::armor_plate"
+          }
+        ],
+        "ground_contact": false
+      }
+    },
+    {
+      "arm": "1000-equal-density",
+      "source_path": "simulation/runtime/run_20261027_033428/truth_evaluation_only_contacts.jsonl",
+      "source_sha256": "38e684bfa314319ae02238795144f028c820b05257be515386f1c4a1eef9e0e3",
+      "source_bytes": 140045,
+      "line_number": 327,
+      "row": {
+        "kind": "physical_contact_evaluation",
+        "vehicle": 0,
+        "sim_time_us": 21766000,
+        "x_m": 11.085002545079268,
+        "y_m": -0.2539936733725852,
+        "z_m": 0.41794660540466444,
+        "enemy_armor_contact": true,
+        "enemy_base_contact": true,
+        "home_error_m": 12.302034334100744,
+        "contacts": 1,
+        "collision_pairs": [
+          {
+            "first": "micro_0::base_link::body_collision",
+            "second": "enemy_base_moving_armor::armor::armor_plate"
+          }
+        ],
+        "ground_contact": false
+      }
+    }
+  ]
+}

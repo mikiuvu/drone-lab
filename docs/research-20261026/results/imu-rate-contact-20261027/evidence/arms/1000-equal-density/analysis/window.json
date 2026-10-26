@@ -1,0 +1,785 @@
+{
+  "inputs": {
+    "ulog": "/home/devcontainers/drone-sim/runtime/run_20261027_033428/px4_0/log/2026-10-26/19_34_42.ulg",
+    "ulog_sha256": "b541f4292563ffbd998d0ab03cc91a9f0c27cff998383b8aa051c8ae616abe2c",
+    "probe": "/mnt/d/Robomaster code/drone/work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials-after-npu-commit/arms/1000-equal-density/logs/wsl-local/impulse-probe.jsonl",
+    "probe_sha256": "a34187507eb2c89e45661578696320fb6c8a5914c02f14eacdda2a5934fe1482"
+  },
+  "conventions": {
+    "frames": "sensor_combined accel 是 FRD 体坐标积分比力；FRD->FLU 为 (x,-y,-z)；world 由 probe 区间末端姿态旋转，再加 g=(0,0,-9.80665)",
+    "endpoint": "每个区间用相同 start/end 端点，原生累加与物理速度差在同端点比较",
+    "world_reconstruction": "离线重建，不是 EKF 实际融合的 world 残差",
+    "vehicle_imu": "ULog 直接记录的原生 delta_velocity（FRD），按 timestamp 精确配对",
+    "no_time_shift": true,
+    "no_interpolation": true,
+    "no_scaling": true,
+    "requested_vs_aligned": "requested 窗以 impact 为准；aligned 窗以固定 4 ms 公共格为准；两者独立命名，互不替代",
+    "non_finite": "ULog 非有限值在明细中记 null 并列入 non_finite_fields；含非有限值的区间与窗口不进入统计或整窗累计，也不补零"
+  },
+  "probe_window_us": [
+    10000000,
+    35000000
+  ],
+  "integration_dt_us": 1000,
+  "integration_dt_us_note": "模态值，仅用于报告；窗口区间数按每段实际 dt 计算",
+  "integration_dt_us_histogram": {
+    "1000": 25000
+  },
+  "mixed_integration_dt": false,
+  "intervals": 25000,
+  "non_finite": {
+    "intervals": 0,
+    "fields": {},
+    "windows_excluded": 0
+  },
+  "skipped_rows": {
+    "end_without_physics": 0,
+    "start_without_physics": 1,
+    "outside_probe": 14760
+  },
+  "continuity": {
+    "runs": 1,
+    "run_lengths": [
+      25000
+    ],
+    "gaps": 0
+  },
+  "per_interval_residual_norm": {
+    "p50": 4.8113032151855036e-05,
+    "p95": 5.8332885766266354e-05,
+    "max": 0.8307307441318355,
+    "excluded_non_finite": 0
+  },
+  "window_distribution": {
+    "window_us": 100000,
+    "by_dt_us": {
+      "1000": {
+        "dt_us": 1000,
+        "runs": 1,
+        "intervals": 25000,
+        "intervals_per_window": 100,
+        "windows": 24901,
+        "windows_with_non_finite": 0,
+        "excluded_runs": 0,
+        "exclusion_reasons": {}
+      }
+    },
+    "excluded_runs": [],
+    "windows": 24901,
+    "windows_with_non_finite": 0,
+    "residual_norm_p50": 0.0047726811726126195,
+    "residual_norm_p95": 0.0055787870087629,
+    "residual_norm_max": 0.833652493932553,
+    "buckets": {
+      "count_gt_0.05": 2,
+      "count_gt_0.1": 2,
+      "count_gt_0.5": 2,
+      "count_gt_1.0": 0
+    },
+    "bucket_note": "计数只描述分布，不作通过门限",
+    "top_windows": [
+      {
+        "start_us": 21666000,
+        "end_us": 21766000,
+        "span_us": 100000,
+        "interval_dt_us": 1000,
+        "intervals": 100,
+        "residual_world": [
+          0.7561268301966753,
+          0.004048925440718901,
+          -0.3510445890474158
+        ],
+        "residual_norm": 0.833652493932553,
+        "native_sum_world": [
+          -0.6860873528341211,
+          -0.00938643637501187,
+          0.13190229594376757
+        ],
+        "physics_sum_world": [
+          -1.4422141830307964,
+          -0.013435361815730771,
+          0.48294688499118343
+        ]
+      },
+      {
+        "start_us": 21766000,
+        "end_us": 21866000,
+        "span_us": 100000,
+        "interval_dt_us": 1000,
+        "intervals": 100,
+        "residual_world": [
+          -0.7496830324199983,
+          -0.0048868013311306685,
+          0.34542359490026364
+        ],
+        "residual_norm": 0.8254489625891571,
+        "native_sum_world": [
+          -0.6976316816388338,
+          -0.03479794115634964,
+          1.0077173418768857
+        ],
+        "physics_sum_world": [
+          0.05205135078116428,
+          -0.029911139825218987,
+          0.6622937469766217
+        ]
+      },
+      {
+        "start_us": 21711000,
+        "end_us": 21811000,
+        "span_us": 100000,
+        "interval_dt_us": 1000,
+        "intervals": 100,
+        "residual_world": [
+          0.0024193224891840693,
+          -0.0002476896508625425,
+          -0.008133826858865862
+        ],
+        "residual_norm": 0.008489617826488063,
+        "native_sum_world": [
+          -1.498598197310656,
+          -0.023001171093418087,
+          0.7782505586982875
+        ],
+        "physics_sum_world": [
+          -1.5010175197998403,
+          -0.02275348144255555,
+          0.7863843855571533
+        ]
+      },
+      {
+        "start_us": 21713000,
+        "end_us": 21813000,
+        "span_us": 100000,
+        "interval_dt_us": 1000,
+        "intervals": 100,
+        "residual_world": [
+          0.002412862201746323,
+          -0.00026077154822685045,
+          -0.008135180688374037
+        ],
+        "residual_norm": 0.008489468218768158,
+        "native_sum_world": [
+          -1.5002343130923017,
+          -0.023606644471215372,
+          0.8009918580824027
+        ],
+        "physics_sum_world": [
+          -1.5026471752940482,
+          -0.02334587292298853,
+          0.8091270387707765
+        ]
+      },
+      {
+        "start_us": 21712000,
+        "end_us": 21812000,
+        "span_us": 100000,
+        "interval_dt_us": 1000,
+        "intervals": 100,
+        "residual_world": [
+          0.00241688637893713,
+          -0.000253471503572892,
+          -0.008132912613417214
+        ],
+        "residual_norm": 0.008488218608712675,
+        "native_sum_world": [
+          -1.4994483643181569,
+          -0.023304933861597304,
+          0.789616562970086
+        ],
+        "physics_sum_world": [
+          -1.5018652506970944,
+          -0.023051462358024417,
+          0.7977494755835031
+        ]
+      }
+    ]
+  },
+  "event": {
+    "impact_us": 21766000,
+    "short_window": {
+      "name": "requested_short",
+      "requested_us": [
+        21762000,
+        21774000
+      ],
+      "requested_span_us": 12000,
+      "covered_us": [
+        21762000,
+        21774000
+      ],
+      "endpoints_match": true,
+      "covers_request": true,
+      "chain_contiguous": true,
+      "gaps": 0,
+      "overlaps_or_duplicates": 0,
+      "sum_integral_dt_us": 12000,
+      "length_matches_request": true,
+      "non_finite_intervals": 0,
+      "intervals": 12,
+      "status": "ok",
+      "native_sum_world": [
+        -1.5013894318538195,
+        -0.009719600209279342,
+        0.6693847844052548
+      ],
+      "physics_sum_world": [
+        -1.5000498213484321,
+        -0.009905885010348142,
+        0.6732617523399175
+      ],
+      "residual_world": [
+        -0.0013396105053873342,
+        0.00018628480106879994,
+        -0.003876967934662634
+      ],
+      "residual_norm": 0.004106109922987401
+    },
+    "long_window": {
+      "name": "requested_long",
+      "requested_us": [
+        21762000,
+        21862000
+      ],
+      "requested_span_us": 100000,
+      "covered_us": [
+        21762000,
+        21862000
+      ],
+      "endpoints_match": true,
+      "covers_request": true,
+      "chain_contiguous": true,
+      "gaps": 0,
+      "overlaps_or_duplicates": 0,
+      "sum_integral_dt_us": 100000,
+      "length_matches_request": true,
+      "non_finite_intervals": 0,
+      "intervals": 100,
+      "status": "ok",
+      "native_sum_world": [
+        -1.4581583636398219,
+        -0.03804335145547677,
+        1.3196304792914488
+      ],
+      "physics_sum_world": [
+        -1.4604999473589109,
+        -0.03763646455582348,
+        1.3273536829204409
+      ],
+      "residual_world": [
+        0.002341583719088991,
+        -0.0004068868996532915,
+        -0.007723203628992037
+      ],
+      "residual_norm": 0.008080621607122057
+    },
+    "aligned": {
+      "definition": "固定世界 boot 0 起的 4 ms 公共格，三臂同一定义，不移动原信号",
+      "grid_us": 4000,
+      "start_us": 21760000,
+      "relative_to_impact_us": {
+        "start": -6000,
+        "short_end": 6000,
+        "long_end": 94000
+      },
+      "short_window": {
+        "name": "aligned_short",
+        "requested_us": [
+          21760000,
+          21772000
+        ],
+        "requested_span_us": 12000,
+        "covered_us": [
+          21760000,
+          21772000
+        ],
+        "endpoints_match": true,
+        "covers_request": true,
+        "chain_contiguous": true,
+        "gaps": 0,
+        "overlaps_or_duplicates": 0,
+        "sum_integral_dt_us": 12000,
+        "length_matches_request": true,
+        "non_finite_intervals": 0,
+        "intervals": 12,
+        "status": "ok",
+        "native_sum_world": [
+          -1.5007659872234516,
+          -0.00970981556775529,
+          0.669131583528847
+        ],
+        "physics_sum_world": [
+          -1.4993982191678412,
+          -0.009894127926067031,
+          0.6729371361331806
+        ],
+        "residual_world": [
+          -0.001367768055610341,
+          0.00018431235831174037,
+          -0.003805552604333573
+        ],
+        "residual_norm": 0.004048084871111841
+      },
+      "long_window": {
+        "name": "aligned_long",
+        "requested_us": [
+          21760000,
+          21860000
+        ],
+        "requested_span_us": 100000,
+        "covered_us": [
+          21760000,
+          21860000
+        ],
+        "endpoints_match": true,
+        "covers_request": true,
+        "chain_contiguous": true,
+        "gaps": 0,
+        "overlaps_or_duplicates": 0,
+        "sum_integral_dt_us": 100000,
+        "length_matches_request": true,
+        "non_finite_intervals": 0,
+        "intervals": 100,
+        "status": "ok",
+        "native_sum_world": [
+          -1.4623847869729332,
+          -0.03739786517663591,
+          1.298641351296508
+        ],
+        "physics_sum_world": [
+          -1.464732262343575,
+          -0.036996550882994986,
+          1.3063110541769418
+        ],
+        "residual_world": [
+          0.0023474753706418383,
+          -0.0004013142936409239,
+          -0.007669702880433782
+        ],
+        "residual_norm": 0.008030942413701196
+      }
+    },
+    "per_interval": [
+      {
+        "start_us": 21762000,
+        "end_us": 21763000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.027788542211055756,
+          -0.0022246220614761114,
+          -7.132102966308594
+        ],
+        "accel_norm": 7.132157448770279,
+        "gyro_frd": [
+          0.1981673240661621,
+          0.28685107827186584,
+          0.0016062938375398517
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.0005154741432695641,
+          -8.965473121386933e-05,
+          -0.0026937097984489665
+        ],
+        "dv_physics_world": [
+          0.0004694973456498275,
+          -8.337289484785723e-05,
+          -0.0027144115347897957
+        ],
+        "residual_world": [
+          4.5976797619736625e-05,
+          -6.2818363660120945e-06,
+          2.0701736340829162e-05
+        ],
+        "residual_norm": 5.081229452623428e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21763000,
+        "end_us": 21764000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.024386990815401077,
+          -0.001994751626625657,
+          -7.113160610198975
+        ],
+        "accel_norm": 7.113202694345307,
+        "gyro_frd": [
+          0.20160283148288727,
+          0.285775363445282,
+          0.0020914096385240555
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.0005087651362388753,
+          -9.11075308109773e-05,
+          -0.0027122500941010727
+        ],
+        "dv_physics_world": [
+          0.0004664057992749271,
+          -8.446530660508392e-05,
+          -0.0027303797538138497
+        ],
+        "residual_world": [
+          4.235933696394823e-05,
+          -6.642224205893389e-06,
+          1.8129659712777003e-05
+        ],
+        "residual_norm": 4.655230533204297e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21764000,
+        "end_us": 21765000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.023073766380548477,
+          -0.003771374234929681,
+          -7.100320339202881
+        ],
+        "accel_norm": 7.100358831865944,
+        "gyro_frd": [
+          0.2055121660232544,
+          0.2848983705043793,
+          0.0021586965303868055
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.0005045671145805379,
+          -9.064668365383644e-05,
+          -0.002724821793464406
+        ],
+        "dv_physics_world": [
+          0.0004637002702172488,
+          -8.565173846770621e-05,
+          -0.002740813038947243
+        ],
+        "residual_world": [
+          4.086684436328911e-05,
+          -4.994945186130223e-06,
+          1.5991245482837105e-05
+        ],
+        "residual_norm": 4.416750363919268e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21765000,
+        "end_us": 21766000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          -772.6796264648438,
+          -1.7462501525878906,
+          -312.04412841796875
+        ],
+        "accel_norm": 833.3117019600622,
+        "gyro_frd": [
+          0.10866560786962509,
+          2.7711544036865234,
+          0.13653619587421417
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          -0.7516412257315396,
+          -0.004535505163224031,
+          0.34994783516631306
+        ],
+        "dv_physics_world": [
+          -1.5037914025895947,
+          -0.008971603938925484,
+          0.7026006413736107
+        ],
+        "residual_world": [
+          0.7521501768580551,
+          0.004436098775701453,
+          -0.3526528062072976
+        ],
+        "residual_norm": 0.8307307441318355,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21766000,
+        "end_us": 21767000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          -772.652587890625,
+          -1.7491906881332397,
+          -312.059814453125
+        ],
+        "accel_norm": 833.2925110899906,
+        "gyro_frd": [
+          0.013637845404446125,
+          5.257275104522705,
+          0.2706390917301178
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          -0.7534940656530061,
+          -0.004278627545231416,
+          0.3460090261733451
+        ],
+        "dv_physics_world": [
+          0.00044437214242239176,
+          -8.346096341373122e-05,
+          -0.0027040746657069903
+        ],
+        "residual_world": [
+          -0.7539384377954286,
+          -0.0041951665818176845,
+          0.3487131008390521
+        ],
+        "residual_norm": 0.8306874226234845,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21767000,
+        "end_us": 21768000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.07504485547542572,
+          -0.0035816440358757973,
+          -7.126639366149902
+        ],
+        "accel_norm": 7.127035373397891,
+        "gyro_frd": [
+          0.020745964720845222,
+          5.255666255950928,
+          0.2703419029712677
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00044609757679937124,
+          -9.175741415828916e-05,
+          -0.0026941813186921147
+        ],
+        "dv_physics_world": [
+          0.0004060849574885894,
+          -8.350467240367254e-05,
+          -0.0027111891412176514
+        ],
+        "residual_world": [
+          4.0012619310781825e-05,
+          -8.25274175461662e-06,
+          1.7007822525536703e-05
+        ],
+        "residual_norm": 4.425362671734484e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21768000,
+        "end_us": 21769000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.07067833095788956,
+          -0.004034641198813915,
+          -7.1226043701171875
+        ],
+        "accel_norm": 7.122956178301889,
+        "gyro_frd": [
+          0.027836017310619354,
+          5.25346565246582,
+          0.27030491828918457
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00040418377389892326,
+          -9.157917954111151e-05,
+          -0.002695760221020124
+        ],
+        "dv_physics_world": [
+          0.0003660869030746722,
+          -8.370382466304019e-05,
+          -0.0027093903985588863
+        ],
+        "residual_world": [
+          3.8096870824251084e-05,
+          -7.875354878071321e-06,
+          1.363017753876249e-05
+        ],
+        "residual_norm": 4.122104463491216e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21769000,
+        "end_us": 21770000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.06909933686256409,
+          -0.006922736298292875,
+          -7.132802963256836
+        ],
+        "accel_norm": 7.133141016079676,
+        "gyro_frd": [
+          0.035207442939281464,
+          5.248608589172363,
+          0.2697572112083435
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00036571896251367836,
+          -8.919001039195609e-05,
+          -0.002683448785813894
+        ],
+        "dv_physics_world": [
+          0.00032294254821409185,
+          -8.413983663382862e-05,
+          -0.002692101326743024
+        ],
+        "residual_world": [
+          4.277641429958651e-05,
+          -5.050173758127462e-06,
+          8.652540929129666e-06
+        ],
+        "residual_norm": 4.393395429331866e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21770000,
+        "end_us": 21771000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.06258021295070648,
+          -0.006450706161558628,
+          -7.156031608581543
+        ],
+        "accel_norm": 7.1563081458026305,
+        "gyro_frd": [
+          0.04240914434194565,
+          5.239932537078857,
+          0.26845359802246094
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00032276050868223274,
+          -9.038151408221733e-05,
+          -0.002658195403821293
+        ],
+        "dv_physics_world": [
+          0.000276091576422971,
+          -8.4878275973959e-05,
+          -0.002657321654378042
+        ],
+        "residual_world": [
+          4.666893225926174e-05,
+          -5.503238108258335e-06,
+          -8.737494432511407e-07
+        ],
+        "residual_norm": 4.700040750871559e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21771000,
+        "end_us": 21772000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.05104286968708038,
+          -0.008847655728459358,
+          -7.1855950355529785
+        ],
+        "accel_norm": 7.185781771701768,
+        "gyro_frd": [
+          0.04929733648896217,
+          5.226140975952148,
+          0.2671404778957367
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00027484912577465477,
+          -8.883175109761797e-05,
+          -0.0026266760064134467
+        ],
+        "dv_physics_world": [
+          0.00022949062411979637,
+          -8.560244793780203e-05,
+          -0.002626203116380843
+        ],
+        "residual_world": [
+          4.5358501654858396e-05,
+          -3.2293031598159416e-06,
+          -4.728900326036664e-07
+        ],
+        "residual_norm": 4.5475770430579014e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21772000,
+        "end_us": 21773000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.04101192206144333,
+          -0.008462940342724323,
+          -7.235447883605957
+        ],
+        "accel_norm": 7.235569063694185,
+        "gyro_frd": [
+          0.05685121938586235,
+          5.204468727111816,
+          0.26612186431884766
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00022884146706859767,
+          -9.037524469765327e-05,
+          -0.002575265376459078
+        ],
+        "dv_physics_world": [
+          0.0001753261293519076,
+          -8.704204282560662e-05,
+          -0.002557969207721056
+        ],
+        "residual_world": [
+          5.3515337716690054e-05,
+          -3.3332018720466433e-06,
+          -1.729616873802223e-05
+        ],
+        "residual_norm": 5.633967570607184e-05,
+        "vehicle_imu": null
+      },
+      {
+        "start_us": 21773000,
+        "end_us": 21774000,
+        "integral_dt_us": 1000,
+        "accel_frd": [
+          0.022680465131998062,
+          -0.008315551094710827,
+          -7.301508903503418
+        ],
+        "accel_norm": 7.301548864441592,
+        "gyro_frd": [
+          0.06475189328193665,
+          5.173372745513916,
+          0.264069139957428
+        ],
+        "values_finite": true,
+        "non_finite_fields": [],
+        "dv_native_world": [
+          0.00017460172189985072,
+          -9.194344117637044e-05,
+          -0.0025077681361688996
+        ],
+        "dv_physics_world": [
+          0.00012158294492616017,
+          -8.845906765037048e-05,
+          -0.002495035195435702
+        ],
+        "residual_world": [
+          5.3018776973690545e-05,
+          -3.484373525999962e-06,
+          -1.2732940733197612e-05
+        ],
+        "residual_norm": 5.4637526942292615e-05,
+        "vehicle_imu": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+git_head exit=0
+FAIL HEAD 784b4f6c5dc38d34798c9a8e2665692dcd3afaf8 != 96ee7cb4b9d51d69f2c52c8bc6c9ad2f49945a71
+git_status exit=0
+free_space_gb value=102.85 required=20
+preflight_pgrep exit=1
+preflight_build_pgrep exit=1
+sha_-home-devcontainers-drone-sim-build-sensors-sensor_gateway exit=0
+sha_-home-devcontainers-drone-sim-build-companion-drone_companion_runner exit=0

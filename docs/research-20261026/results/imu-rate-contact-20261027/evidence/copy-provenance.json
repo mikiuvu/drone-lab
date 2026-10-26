@@ -1,0 +1,75 @@
+{
+  "receipt_schema": "imu-rate-trials/copy-provenance/1",
+  "generated_at": "2026-10-26T19:27:05.8262966Z",
+  "source_root": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials",
+  "dest_root": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit",
+  "files": [
+    {
+      "name": "README.md",
+      "source_sha256": "39e4fd82c9e7c2700dda3bca0237d167b14512a0b333ca147cfe058e009bed6a",
+      "copy_sha256": "39e4fd82c9e7c2700dda3bca0237d167b14512a0b333ca147cfe058e009bed6a",
+      "identical": true
+    },
+    {
+      "name": "analysis-plan.md",
+      "source_sha256": "89d486865182f2f57919aeb8a4910eed4d8b674486b813e96f5b42cef6b1e5b8",
+      "copy_sha256": "89d486865182f2f57919aeb8a4910eed4d8b674486b813e96f5b42cef6b1e5b8",
+      "identical": true
+    },
+    {
+      "name": "analysis-params-template.md",
+      "source_sha256": "579bb6b594080419e00e11a7ae3cb63d5c1ec866da81d2edee7082e6a14b39a1",
+      "copy_sha256": "579bb6b594080419e00e11a7ae3cb63d5c1ec866da81d2edee7082e6a14b39a1",
+      "identical": true
+    },
+    {
+      "name": "run-imu-rate-arm.ps1",
+      "source_sha256": "11c8281f10d505e6bfbb1624eb842245800dd82c5d5c9b02819985cb027b7b0d",
+      "copy_sha256": "87765188c671cf0574936305f374275b3b7573a42e3f8a93df59b3900ebda2c0",
+      "identical": false
+    },
+    {
+      "name": "wsl-capture.ps1",
+      "source_sha256": "1d66dd95ec376c3eb4ad5b0f5cfd8a11b7c1202a5ee6adfb2e19f49e8bd952f8",
+      "copy_sha256": "1d66dd95ec376c3eb4ad5b0f5cfd8a11b7c1202a5ee6adfb2e19f49e8bd952f8",
+      "identical": true
+    },
+    {
+      "name": "prepare-probe-world.py",
+      "source_sha256": "cd7820ff1dfd64f4a6a0a4011550e08906b25f7030fe52c1c1d4db40f103f07e",
+      "copy_sha256": "cd7820ff1dfd64f4a6a0a4011550e08906b25f7030fe52c1c1d4db40f103f07e",
+      "identical": true
+    },
+    {
+      "name": "inspect-native-run.py",
+      "source_sha256": "d3b13de477200513b4420ebe8efedef3120d3f7e6a5512b928c8b9aae02b046f",
+      "copy_sha256": "d3b13de477200513b4420ebe8efedef3120d3f7e6a5512b928c8b9aae02b046f",
+      "identical": true
+    },
+    {
+      "name": "window_residual_analysis.py",
+      "source_sha256": "2fca66698d425d105992a689604e930ce167f5bc556be24901ebc38c89157b31",
+      "copy_sha256": "2fca66698d425d105992a689604e930ce167f5bc556be24901ebc38c89157b31",
+      "identical": true
+    }
+  ],
+  "edits_in_copy": [
+    "param default DiagRootWsl -> /home/devcontainers/drone-sim/work/uwb-free-validation-20261026/imu-rate-trials-after-npu-commit",
+    "default TrialDir -> work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials-after-npu-commit",
+    "RepoHead 96ee7cb4b9d51d69f2c52c8bc6c9ad2f49945a71 -> 784b4f6c5dc38d34798c9a8e2665692dcd3afaf8"
+  ],
+  "unchanged": [
+    "model locks",
+    "frozen repo inputs",
+    "frozen WSL binaries",
+    "physics/sampling/threshold parameters"
+  ],
+  "not_copied": [
+    "arms/",
+    "plan-check/",
+    "raw probe/ULog data",
+    "build outputs"
+  ],
+  "old_failure_preserved": "work\\uwb-free-validation-20261026\\native-failsafe-review\\imu-rate-trials\\arms\\1000-original",
+  "note": "only RepoHead and the two default directory constants differ from the approved harness; all other bytes identical"
+}

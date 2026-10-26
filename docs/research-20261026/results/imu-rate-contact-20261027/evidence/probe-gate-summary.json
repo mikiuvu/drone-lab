@@ -1,0 +1,192 @@
+{
+  "schema": "imu-rate-probe-gate-summary/1",
+  "note": "Field extraction from each full probe-gate.json. The full source file is not copied because it is 5.6-22.6 MB; its byte count and SHA-256 are recorded here and in manifest.json.",
+  "arms": [
+    {
+      "arm": "250-original",
+      "source_path": "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials/arms/250-original/analysis/probe-gate.json",
+      "source_sha256": "4698f870c5ad85e6eebf1ba47b52630bda1b2ee0279c8dfbcf32d93354002bf6",
+      "source_bytes": 5652816,
+      "complete_window": true,
+      "window_us": [
+        10000000,
+        35000000
+      ],
+      "expected_imu_period_us": 4000,
+      "imu_rows_total": 6255,
+      "physics_rows_total": 25001,
+      "physics_rows_inside_window": 25001,
+      "interval_categories": {
+        "before_window": 2,
+        "after_window": 2,
+        "straddle_start": 0,
+        "straddle_end": 0,
+        "zero_or_backward_dt": 0,
+        "inside": 6250
+      },
+      "boundary_excluded_intervals": 4,
+      "interior_missing_endpoints": [],
+      "missing_component_events": [],
+      "physics_update_dt_us_counts": {
+        "1000": 25001
+      },
+      "sample_interval_us_counts": {
+        "0": 1,
+        "1000": 25000
+      },
+      "imu_stamp_dt_us_counts": {
+        "4000": 6250
+      },
+      "contact_rows": 0,
+      "contact_sensor_found": true,
+      "window_closed": true,
+      "window_count_mismatch": {
+        "physics_rows_status": 25001,
+        "physics_rows_file": 25001,
+        "imu_rows_status": 6255,
+        "imu_rows_file": 6255,
+        "contact_rows_status": 0,
+        "contact_rows_file": 0
+      },
+      "strict_checks": {
+        "imu_file_order_strictly_increasing": true,
+        "physics_grid_exact_1000us": true,
+        "physics_update_dt_1000us": true,
+        "physics_not_paused": true,
+        "finite_measurements_and_states": true,
+        "window_endpoints_exactly_recorded": true,
+        "scored_interval_count_matches_window": true
+      },
+      "acceleration_components": {
+        "probe_schema": "run5-impulse-probe/3",
+        "required": true,
+        "verified_present_and_finite": true,
+        "note": "every physics step must carry all four link acceleration components as finite values; a null component fails the file"
+      }
+    },
+    {
+      "arm": "1000-original",
+      "source_path": "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials-after-npu-commit/arms/1000-original/analysis/probe-gate.json",
+      "source_sha256": "cf744d76ef8547d65bd1661d2195ec5e0dd652a52e0ee45bc08b1ebd18ebfd72",
+      "source_bytes": 22560966,
+      "complete_window": true,
+      "window_us": [
+        10000000,
+        35000000
+      ],
+      "expected_imu_period_us": 1000,
+      "imu_rows_total": 25021,
+      "physics_rows_total": 25001,
+      "physics_rows_inside_window": 25001,
+      "interval_categories": {
+        "before_window": 10,
+        "after_window": 10,
+        "straddle_start": 0,
+        "straddle_end": 0,
+        "zero_or_backward_dt": 0,
+        "inside": 25000
+      },
+      "boundary_excluded_intervals": 20,
+      "interior_missing_endpoints": [],
+      "missing_component_events": [],
+      "physics_update_dt_us_counts": {
+        "1000": 25001
+      },
+      "sample_interval_us_counts": {
+        "0": 1,
+        "1000": 25000
+      },
+      "imu_stamp_dt_us_counts": {
+        "1000": 25000
+      },
+      "contact_rows": 0,
+      "contact_sensor_found": true,
+      "window_closed": true,
+      "window_count_mismatch": {
+        "physics_rows_status": 25001,
+        "physics_rows_file": 25001,
+        "imu_rows_status": 25021,
+        "imu_rows_file": 25021,
+        "contact_rows_status": 0,
+        "contact_rows_file": 0
+      },
+      "strict_checks": {
+        "imu_file_order_strictly_increasing": true,
+        "physics_grid_exact_1000us": true,
+        "physics_update_dt_1000us": true,
+        "physics_not_paused": true,
+        "finite_measurements_and_states": true,
+        "window_endpoints_exactly_recorded": true,
+        "scored_interval_count_matches_window": true
+      },
+      "acceleration_components": {
+        "probe_schema": "run5-impulse-probe/3",
+        "required": true,
+        "verified_present_and_finite": true,
+        "note": "every physics step must carry all four link acceleration components as finite values; a null component fails the file"
+      }
+    },
+    {
+      "arm": "1000-equal-density",
+      "source_path": "work/uwb-free-validation-20261026/native-failsafe-review/imu-rate-trials-after-npu-commit/arms/1000-equal-density/analysis/probe-gate.json",
+      "source_sha256": "332d39b4f62e6205f30439f25db9a775adcbe76a39e579cfc84d81c9f42c06b9",
+      "source_bytes": 22569271,
+      "complete_window": true,
+      "window_us": [
+        10000000,
+        35000000
+      ],
+      "expected_imu_period_us": 1000,
+      "imu_rows_total": 25021,
+      "physics_rows_total": 25001,
+      "physics_rows_inside_window": 25001,
+      "interval_categories": {
+        "before_window": 10,
+        "after_window": 10,
+        "straddle_start": 0,
+        "straddle_end": 0,
+        "zero_or_backward_dt": 0,
+        "inside": 25000
+      },
+      "boundary_excluded_intervals": 20,
+      "interior_missing_endpoints": [],
+      "missing_component_events": [],
+      "physics_update_dt_us_counts": {
+        "1000": 25001
+      },
+      "sample_interval_us_counts": {
+        "0": 1,
+        "1000": 25000
+      },
+      "imu_stamp_dt_us_counts": {
+        "1000": 25000
+      },
+      "contact_rows": 0,
+      "contact_sensor_found": true,
+      "window_closed": true,
+      "window_count_mismatch": {
+        "physics_rows_status": 25001,
+        "physics_rows_file": 25001,
+        "imu_rows_status": 25021,
+        "imu_rows_file": 25021,
+        "contact_rows_status": 0,
+        "contact_rows_file": 0
+      },
+      "strict_checks": {
+        "imu_file_order_strictly_increasing": true,
+        "physics_grid_exact_1000us": true,
+        "physics_update_dt_1000us": true,
+        "physics_not_paused": true,
+        "finite_measurements_and_states": true,
+        "window_endpoints_exactly_recorded": true,
+        "scored_interval_count_matches_window": true
+      },
+      "acceleration_components": {
+        "probe_schema": "run5-impulse-probe/3",
+        "required": true,
+        "verified_present_and_finite": true,
+        "note": "every physics step must carry all four link acceleration components as finite values; a null component fails the file"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "root": "D:\\Robomaster code\\drone\\work\\uwb-free-validation-20261026\\return-flow-review\\imu-rate-comparison\\v2\\models\\run8-horizontal-250-original",
+  "file_count": 12,
+  "total_bytes": 5087750,
+  "aggregate_sha256": "d0a492144dad5bb1b89cf694d00ea72c76ca02d3d8334971a100b30d81cc00fd",
+  "files": [
+    {
+      "relative": "drone_visual.stl",
+      "bytes": 5008834,
+      "sha256": "d0369331339def0d68e57ee01cfdf7c6b711f5335d07b4ae5122d39a67f1cb79",
+      "mtime_utc": "2026-10-06T17:26:51.1356801Z"
+    },
+    {
+      "relative": "micro_0/model.config",
+      "bytes": 231,
+      "sha256": "c5f6940a80f03a977ca052317242f164ac145e5e10ab8dd95c5497789cc31b94",
+      "mtime_utc": "2026-10-06T17:26:51.1468885Z"
+    },
+    {
+      "relative": "micro_0/model.sdf",
+      "bytes": 16174,
+      "sha256": "63e4590e99156a98ae5fdb1b646d7ae7570474eb082013359355d0f58591abf1",
+      "mtime_utc": "2026-10-16T12:30:09.8269420Z"
+    },
+    {
+      "relative": "micro_1/model.config",
+      "bytes": 231,
+      "sha256": "4ce2afd2773fa392bc739a7f5ab4913eba2011f52caf97de602aaaad0b7257e5",
+      "mtime_utc": "2026-10-06T17:26:51.1594611Z"
+    },
+    {
+      "relative": "micro_1/model.sdf",
+      "bytes": 16174,
+      "sha256": "81b2a712281d749cde97e929c9a831e22d243a2ff223d8d3316a9023ae28ac05",
+      "mtime_utc": "2026-10-16T12:30:09.8354785Z"
+    },
+    {
+      "relative": "micro_2/model.config",
+      "bytes": 231,
+      "sha256": "cb9a7cb3a5d30322b86876068d8a0cd2d06bfb474a897635fdc647ade93cb55a",
+      "mtime_utc": "2026-10-06T17:26:51.1756768Z"
+    },
+    {
+      "relative": "micro_2/model.sdf",
+      "bytes": 16174,
+      "sha256": "fe457bccb940030bca0515c5eef40e69725a3c4658b5dccc46bd7d934cbe6878",
+      "mtime_utc": "2026-10-16T12:30:09.8440404Z"
+    },
+    {
+      "relative": "micro_3/model.config",
+      "bytes": 231,
+      "sha256": "08c618d965fcb2232d1b6fb357779343a37e5bc754068a3559d1a89888f5efe2",
+      "mtime_utc": "2026-10-06T17:26:51.1924949Z"
+    },
+    {
+      "relative": "micro_3/model.sdf",
+      "bytes": 16174,
+      "sha256": "6843970122c7788e0e5e0fa229a147cc0fadf436a9a28689235237f95cedba36",
+      "mtime_utc": "2026-10-16T12:30:09.8564166Z"
+    },
+    {
+      "relative": "micro_physics_manifest.json",
+      "bytes": 5606,
+      "sha256": "ad5cf1a19e6a8d84554446d4cc180b9432c6d44133339e63ec565e7ca9a73a48",
+      "mtime_utc": "2026-10-15T21:11:02.2767831Z"
+    },
+    {
+      "relative": "px4_micro_reference.params",
+      "bytes": 1830,
+      "sha256": "706cec0005ebf714dc55407de896e49941661da06cdb71746e3be89c3d46ad30",
+      "mtime_utc": "2026-10-06T17:26:51.2006130Z"
+    },
+    {
+      "relative": "sensor_contract.json",
+      "bytes": 5860,
+      "sha256": "cb71ac76b5b7d8a7a86a371f2d9f7c09db846cb944d8736ca057db6c4eab20b7",
+      "mtime_utc": "2026-10-16T12:30:09.8616311Z"
+    }
+  ]
+}

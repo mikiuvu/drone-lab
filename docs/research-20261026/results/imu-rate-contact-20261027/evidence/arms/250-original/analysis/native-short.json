@@ -1,0 +1,162 @@
+{
+  "center_us": 20724000,
+  "window_us": [
+    20718000,
+    20730000
+  ],
+  "integral_dt_us_histogram": {
+    "4000": 3
+  },
+  "alignment": {
+    "policy": "no time shift; PX4 timestamps are matched to probe sim timestamps directly",
+    "px4_to_probe_stamp_deltas_us": [
+      0
+    ],
+    "probe_topic_rows_in_window": 3,
+    "sensor_combined_rows_in_window": 3
+  },
+  "sensor_combined": [
+    {
+      "interval_us": [
+        20716000,
+        20720000
+      ],
+      "integral_dt_us": 4000,
+      "accel_frd": [
+        -0.01680660806596279,
+        0.029325583949685097,
+        -7.085633277893066
+      ],
+      "accel_norm": 7.085713894925077,
+      "gyro_frd": [
+        0.06426455080509186,
+        0.26162105798721313,
+        -0.008709190413355827
+      ],
+      "probe_topic_stamp_present": true,
+      "nearest_probe_topic_delta_us": 0,
+      "q_end_flu": [
+        0.9993789322539806,
+        0.0013997259533752656,
+        0.03477525020358967,
+        -0.005520190886819178
+      ],
+      "dv_native_world": [
+        0.001901209680486107,
+        -0.00020673541439762905,
+        -0.010948337595265709
+      ],
+      "dv_native_world_norm": 0.011114109675572253,
+      "dv_physics_world": [
+        0.0019211701393315739,
+        -8.014043633831685e-05,
+        -0.010846503293798215
+      ],
+      "dv_physics_world_norm": 0.011015623037131005,
+      "residual_world": [
+        -1.9960458845466903e-05,
+        -0.0001265949780593122,
+        -0.00010183430146749363
+      ],
+      "residual_norm": 0.0001636915799377955
+    },
+    {
+      "interval_us": [
+        20720000,
+        20724000
+      ],
+      "integral_dt_us": 4000,
+      "accel_frd": [
+        0.011914691887795925,
+        0.025599977001547813,
+        -7.009121894836426
+      ],
+      "accel_norm": 7.00917877182346,
+      "gyro_frd": [
+        0.07055385410785675,
+        2.9889161586761475,
+        -0.008924340829253197
+      ],
+      "probe_topic_stamp_present": true,
+      "nearest_probe_topic_delta_us": 0,
+      "q_end_flu": [
+        0.9996437875378804,
+        0.001489040805410982,
+        0.026069721213949362,
+        -0.0055181908473540455
+      ],
+      "dv_native_world": [
+        0.0015072787875504534,
+        -0.0001944470457631215,
+        -0.011231105828810869
+      ],
+      "dv_native_world_norm": 0.011333465363027984,
+      "dv_physics_world": [
+        -1.5026449779526319,
+        -0.001140360008596566,
+        0.7084874455180232
+      ],
+      "dv_physics_world_norm": 1.661293980800469,
+      "residual_world": [
+        1.5041522567401824,
+        0.0009459129628334444,
+        -0.719718551346834
+      ],
+      "residual_norm": 1.667474047582361
+    },
+    {
+      "interval_us": [
+        20724000,
+        20728000
+      ],
+      "integral_dt_us": 4000,
+      "accel_frd": [
+        0.03241245821118355,
+        0.0177092794328928,
+        -6.959656715393066
+      ],
+      "accel_norm": 6.9597547214065765,
+      "gyro_frd": [
+        0.09004761278629303,
+        5.707594871520996,
+        -0.008617732673883438
+      ],
+      "probe_topic_stamp_present": true,
+      "nearest_probe_topic_delta_us": 0,
+      "q_end_flu": [
+        0.9998760625047869,
+        0.0016124435914968832,
+        0.014654471405907574,
+        -0.00552323486746966
+      ],
+      "dv_native_world": [
+        0.0009441242294703299,
+        -0.00016653012185801364,
+        -0.011404093468918025
+      ],
+      "dv_native_world_norm": 0.011444319581782821,
+      "dv_physics_world": [
+        0.0011819709498548242,
+        -3.295637432907273e-05,
+        -0.01135040360531231
+      ],
+      "dv_physics_world_norm": 0.011411827349394851,
+      "residual_world": [
+        -0.00023784672038449435,
+        -0.0001335737475289409,
+        -5.368986360571558e-05
+      ],
+      "residual_norm": 0.00027802088029604073
+    }
+  ],
+  "cumulative_from_start": [],
+  "cumulative_start_us": null,
+  "vehicle_imu": [],
+  "gravity_world": [
+    0.0,
+    0.0,
+    -9.80665
+  ],
+  "frame_note": "sensor_combined accel is integrated specific force in FRD; FRD->FLU is (x, -y, -z); world is ENU via probe attitude at the interval end",
+  "world_reconstruction_note": "dv_native_world is an offline rotation of the recorded body-frame specific force plus gravity, using the probe attitude at the interval end; it is not the world-frame residual the EKF fused"
+}
