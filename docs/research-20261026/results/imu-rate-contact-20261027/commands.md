@@ -21,6 +21,16 @@
 
 省略号路径均以 `D:\Robomaster code\drone\work\uwb-free-validation-20261026\native-failsafe-review` 或 `simulation\runtime` 为根；完整原始路径、大小和 SHA 见 `evidence/manifest.json`。
 
+`evidence/manifest.json` 记录的是采集时路径；三份原始 probe 和三份完整 probe gate 已归档并 Prune。下列读取 `<PROBE>` 或完整 gate 的复核前，先恢复归档并核对 manifest 的 SHA/bytes：
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$repo = 'D:\Robomaster code\drone'
+$receipt = Join-Path $repo '.ai-archive\20261027-044501-e00498c0.json'
+$restore = & 'C:\Users\liu\.codex\tools\ai-archive\Invoke-AiArchive.ps1' -Action restore -Receipt $receipt
+$restore
+```
+
 下文 `<OUT>` 是本次复核新建的空输出目录。它不能指向任一臂原 `analysis/`、原始 `logs/` 或报告 `evidence/`；原始 probe、gate、window 和 native JSON 只读。每个臂和复核轮次使用唯一 `<RUN_ID>`，先执行下列目录门；目标已存在任何文件或目录时立即拒绝，不能用已有目录承接新输出。
 
 ```powershell

@@ -94,6 +94,8 @@
 
 `evidence/manifest.json` 逐项记录来源路径、副本路径、SHA-256 和字节数；`SHA256SUMS.txt` 覆盖报告目录内除清单自身外的其余文件。原始 ULog 位于 WSL 的 `/home/devcontainers/drone-sim/runtime/run_*/px4_0/log/...`（实际路径见 `summary.json`），原始 probe 位于各臂的 `logs/wsl-local/impulse-probe.jsonl`；二者均未搬入报告目录。`evidence/contact-anchors.json` 记录离线接触原始行和 SHA，`evidence/ulog-sha256.txt` 记录三份 ULog 的 WSL `sha256sum` 输出。
 
+`evidence/manifest.json` 记录的是采集时路径；三份原始 probe 和三份完整 probe gate 已在 SHA/bytes 校验后归档并 Prune。复核原件前，先按 `commands.md` 的本机恢复入口恢复归档，再核对 manifest 的 SHA/bytes。
+
 分析脚本依赖以下现有 work 路径：`imu-rate-validation-tools/tools/analyze_probe_compat.py`（SHA `c854cccd…`）、`step_impulse_analysis.py`（`926a7931…`）、`ulog_native_window.py`（`d4102730…`）、本目录所用 `window_residual_analysis.py`（`2fca6669…`）以及 `prepare-probe-world.py`（`cd7820ff…`）。命令重建见 `commands.md`。这些脚本、pyulog 虚拟环境、WSL ULog 和原始 probe 都不在报告目录中，因此本报告是可核对现有文件的证据包，不是独立 clean clone 的完整复现；没有重新构建、重新运行或重新采样。
 
 ## 限制
