@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "root": "docs/research-20261026/results/tof-active-observability-20261026",
+  "commit": "fe0636b",
+  "run": "run_20261026_135852",
+  "host": "offline probe, WSL Ubuntu-22.04, g++ -O2 -std=c++17 + Eigen; reuses production TerrainMap (SAH/BVH) and the production cell->ray mapping",
+  "outcome": {
+    "conclusion": "offline geometric candidate passes the production-style geometry criterion; production convergence and the 5 cm target are not verified",
+    "probe_points_rows": 154,
+    "probe_truthref_rows": 8,
+    "probe_sweep_feasible_angles": {
+      "v0_t88_landhold": "3/12 (30,150,270 deg)",
+      "v0_t84_landhold": "5/12 (61,151,181,271,301 deg)",
+      "v3_t84_landhold": "7/12",
+      "v3_t88_landhold": "12/12"
+    },
+    "local_direct_crosscheck": "independent triangle intersection equals raycast on all 15 sampled points; no kNodeVisitLimit false negative observed"
+  },
+  "provenance": {
+    "map": {
+      "path": "simulation/maps/rmuc_2027.json",
+      "sha256": "44815ebabf26b28ff94ffe8bd6cb7c94844c99db0a26af85e69aabe33c27bf29"
+    },
+    "sensor_config": {
+      "path": "simulation/runtime/run_20261026_135852/companion_config.json",
+      "sha256": "8502fa60351c02570f7b595e82f8f4c5f505d33f849d5d82700c3d9b7fcb33e7"
+    },
+    "terrain_bvh": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain.sah.rmtmap",
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    "terrain_triangles": {
+      "path": "simulation/models/terrain/rmuc_2027/terrain_triangles.f32",
+      "sha256": "a5184e52c004b2baa0ef4db5141f4b8dc7fe86f63e16de623d05135e4050d4c6"
+    },
+    "terrain_source": {
+      "path": "simulation/companion/src/terrain.cpp",
+      "sha256": "bd8a04a44c2eb7e3bbe49404e62010c37640f5f5289d987a0508419e90fb0d7a"
+    },
+    "estimator_source": {
+      "path": "simulation/companion/src/estimator.cpp",
+      "sha256": "66c21203324e7d5e595fff8b78f89987e2733a9f526f729ecfdfc5bba3a141c7"
+    },
+    "sensor_gateway_source": {
+      "path": "simulation/gazebo/src/sensor_gateway.cc",
+      "sha256": "9e45254b0d3bad6429310d6712aeb663ff9588c477f355515768d47bb63bb679"
+    },
+    "tof_error_model": {
+      "path": "simulation/research/tof_error_model.hpp",
+      "sha256": "149f752c9c386c0f3eccdf6616584087aa32742e66b7d3407b6751c17b7cffca"
+    },
+    "launcher": {
+      "path": "simulation/launch_linux.py",
+      "sha256": "8ddd068a66e4c4490638e59385d435a53dc4118432334457c8decb060990fc44"
+    },
+    "tof_sensor_model": {
+      "path": "simulation/models/generated_micro_horizontal/micro_0/model.sdf",
+      "sha256": "63e4590e99156a98ae5fdb1b646d7ae7570474eb082013359355d0f58591abf1"
+    },
+    "runtime": {
+      "path": "simulation/runtime/run_20261026_135852",
+      "note": "4 vehicles, mission team_contact, bounded 220 sim s"
+    },
+    "history_not_published": "the earlier merged-stdout captures (probe-output.raw-mixed.txt, probe-truthref.raw-mixed.txt) and STALE-matched-poses.txt stay in work/uwb-free-validation-20261026/observability and are not part of this report"
+  },
+  "file_count": 17,
+  "total_bytes_excluding_manifest": 108454,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 13,
+      "sha256": "7db6a4594ca028c9756c1c6f838e247424a086289bc4516147589efdaf27380c"
+    },
+    {
+      "path": "inputs/matched-poses-v2.jsonl",
+      "bytes": 3744,
+      "sha256": "40cf7ce5fb227dcd0b6f609b2dec839393177fc8e17ec9e0f3df26fd7a479869"
+    },
+    {
+      "path": "inputs/points-truthref.csv",
+      "bytes": 717,
+      "sha256": "b988bb3e1534c2f1624114709fe3dca96b08c46d97dfbad8114b1c42bfd3e418"
+    },
+    {
+      "path": "inputs/points.csv",
+      "bytes": 1540,
+      "sha256": "cbca26eb06e8b7121bf717180d87eb670a6ee4a7d3268660b33b5e5a0ff8c5f6"
+    },
+    {
+      "path": "raw/execution-receipt.json",
+      "bytes": 2143,
+      "sha256": "0a74f8301a8406b4992084861a1fd59d6d8a7c6e24a96d39e02ff63ca537bece"
+    },
+    {
+      "path": "raw/probe-output-v2.jsonl",
+      "bytes": 30575,
+      "sha256": "950dc27d2aae39db258adeffceed67f9bb8b00a02b43e80ce57b432ec9796895"
+    },
+    {
+      "path": "raw/probe-output-v2.stderr.txt",
+      "bytes": 153,
+      "sha256": "e816706cd44ce0c6c65a7a7938be8103514f7c899694c8240d844f74319b7f98"
+    },
+    {
+      "path": "raw/probe-output-v2.stdout.txt",
+      "bytes": 30421,
+      "sha256": "fbe2dbcc9f363a0d9d1b7997bb30c11f1ff4d92dafd3146a227264f60cbc4822"
+    },
+    {
+      "path": "raw/probe-truthref-v2.jsonl",
+      "bytes": 1855,
+      "sha256": "8c8bf69260fc109eb81c615c8e7525022c77ac3af25f4048a2fbe670bf31af45"
+    },
+    {
+      "path": "raw/probe-truthref-v2.stderr.txt",
+      "bytes": 153,
+      "sha256": "e816706cd44ce0c6c65a7a7938be8103514f7c899694c8240d844f74319b7f98"
+    },
+    {
+      "path": "raw/probe-truthref-v2.stdout.txt",
+      "bytes": 1847,
+      "sha256": "4c5a469109cf67eb90a943de8833915f219ad795d0c5061b80ad1b233a10c058"
+    },
+    {
+      "path": "raw/sweep-summary-v2.json",
+      "bytes": 4827,
+      "sha256": "e74ac39f6eb20ecc7066163740bc84bfe2bf9de2701d14b5fc7fa1f1db6afc20"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11718,
+      "sha256": "4d31e5e3977928db81cbe4ae28d9238679f0378cf16febd6add74028b54ec6e8"
+    },
+    {
+      "path": "sources/derive-json.py",
+      "bytes": 1126,
+      "sha256": "3bc114a99bf203baf4d418b48662cea9d0fc136ad7e005e3f955b7e9583fb982"
+    },
+    {
+      "path": "sources/extract-poses-v2.py",
+      "bytes": 4196,
+      "sha256": "9be17d47f036c8f28590e6efd7f23e4bccafec4c5ea79c6bdcefa88ba8fa244a"
+    },
+    {
+      "path": "sources/summarize-sweep.py",
+      "bytes": 2962,
+      "sha256": "00597c39737dd81ed5eff9562b257b7ab5376dbe16fb4f5ec36cc179b60404cf"
+    },
+    {
+      "path": "sources/tof_observability_probe.cpp",
+      "bytes": 10464,
+      "sha256": "15ef9c03b8a7e1c8d77a6561e4caaa8fe1df7d17a2ea531953976affaa65f6bd"
+    }
+  ]
+}

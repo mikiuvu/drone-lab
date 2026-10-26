@@ -1,0 +1,256 @@
+{
+  "v0_t8_takeoff": {
+    "n_angles": 12,
+    "n_feasible": 6,
+    "feasible_yaw_deg": [
+      59,
+      89,
+      179,
+      209,
+      299,
+      329
+    ],
+    "best": {
+      "sweep_yaw_deg": 89,
+      "hits_4m": 38,
+      "min_eigen_4m": 5.5537,
+      "max_eigen_4m": 136.432,
+      "prod_threshold_4m": 0.136432,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 5.5537
+  },
+  "v0_t84_landhold": {
+    "n_angles": 12,
+    "n_feasible": 5,
+    "feasible_yaw_deg": [
+      61,
+      151,
+      181,
+      271,
+      301
+    ],
+    "best": {
+      "sweep_yaw_deg": 61,
+      "hits_4m": 17,
+      "min_eigen_4m": 0.376014,
+      "max_eigen_4m": 40.4961,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 0.376014
+  },
+  "v0_t88_landhold": {
+    "n_angles": 12,
+    "n_feasible": 3,
+    "feasible_yaw_deg": [
+      30,
+      150,
+      270
+    ],
+    "best": {
+      "sweep_yaw_deg": 30,
+      "hits_4m": 14,
+      "min_eigen_4m": 0.368394,
+      "max_eigen_4m": 48.5061,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 0.368394
+  },
+  "v3_t3_on_tray": {
+    "n_angles": 12,
+    "n_feasible": 12,
+    "feasible_yaw_deg": [
+      4,
+      34,
+      64,
+      94,
+      124,
+      154,
+      184,
+      214,
+      244,
+      274,
+      304,
+      334
+    ],
+    "best": {
+      "sweep_yaw_deg": 244,
+      "hits_4m": 146,
+      "min_eigen_4m": 0.638462,
+      "max_eigen_4m": 62.8251,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 0.638462
+  },
+  "v3_t84_landhold": {
+    "n_angles": 12,
+    "n_feasible": 7,
+    "feasible_yaw_deg": [
+      29,
+      59,
+      89,
+      149,
+      179,
+      269,
+      299
+    ],
+    "best": {
+      "sweep_yaw_deg": 269,
+      "hits_4m": 39,
+      "min_eigen_4m": 0.830503,
+      "max_eigen_4m": 22.0706,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 0.830503
+  },
+  "v3_t88_landhold": {
+    "n_angles": 12,
+    "n_feasible": 12,
+    "feasible_yaw_deg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "best": {
+      "sweep_yaw_deg": 180,
+      "hits_4m": 90,
+      "min_eigen_4m": 8.00843,
+      "max_eigen_4m": 57.465,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 8.00843
+  },
+  "v0_t84_imuyaw": {
+    "n_angles": 12,
+    "n_feasible": 5,
+    "feasible_yaw_deg": [
+      21,
+      51,
+      141,
+      171,
+      291
+    ],
+    "best": {
+      "sweep_yaw_deg": 21,
+      "hits_4m": 9,
+      "min_eigen_4m": 2.55052,
+      "max_eigen_4m": 18.8888,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 0.9999
+    },
+    "max_min_eigen_any_angle": 2.55052
+  },
+  "v3_t84_imuyaw": {
+    "n_angles": 12,
+    "n_feasible": 9,
+    "feasible_yaw_deg": [
+      41,
+      71,
+      101,
+      131,
+      161,
+      191,
+      251,
+      281,
+      311
+    ],
+    "best": {
+      "sweep_yaw_deg": 131,
+      "hits_4m": 21,
+      "min_eigen_4m": 1.57411,
+      "max_eigen_4m": 16.1544,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 1.57411
+  },
+  "v3_t88_imuyaw": {
+    "n_angles": 12,
+    "n_feasible": 12,
+    "feasible_yaw_deg": [
+      12,
+      42,
+      72,
+      102,
+      132,
+      162,
+      192,
+      222,
+      252,
+      282,
+      312,
+      342
+    ],
+    "best": {
+      "sweep_yaw_deg": 162,
+      "hits_4m": 63,
+      "min_eigen_4m": 7.95891,
+      "max_eigen_4m": 28.7696,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 7.95891
+  },
+  "home0_align": {
+    "n_angles": 12,
+    "n_feasible": 9,
+    "feasible_yaw_deg": [
+      0,
+      30,
+      60,
+      120,
+      150,
+      180,
+      240,
+      270,
+      300
+    ],
+    "best": {
+      "sweep_yaw_deg": 0,
+      "hits_4m": 38,
+      "min_eigen_4m": 9.95961,
+      "max_eigen_4m": 28.7002,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 9.95961
+  },
+  "home3_align": {
+    "n_angles": 12,
+    "n_feasible": 9,
+    "feasible_yaw_deg": [
+      0,
+      30,
+      60,
+      120,
+      150,
+      180,
+      240,
+      270,
+      300
+    ],
+    "best": {
+      "sweep_yaw_deg": 30,
+      "hits_4m": 53,
+      "min_eigen_4m": 6.93772,
+      "max_eigen_4m": 19.8869,
+      "prod_threshold_4m": 0.1,
+      "max_cross_4m": 1.0
+    },
+    "max_min_eigen_any_angle": 6.93772
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "host": "Windows PowerShell 7 driving WSL Ubuntu-22.04",
+  "toolchain": {
+    "compiler": "/usr/bin/g++ -O2 -std=c++17",
+    "eigen": "/usr/include/eigen3"
+  },
+  "stream_handling": "native stdout and stderr written to separate files; the stderr files contain only the WSL proxy notice (UTF-16LE, 153 bytes)",
+  "steps": [
+    {
+      "name": "compile-probe",
+      "command": "wsl -d Ubuntu-22.04 --exec /usr/bin/g++ -O2 -std=c++17 -I <repo>/simulation/companion/include -I /usr/include/eigen3 sources/tof_observability_probe.cpp <repo>/simulation/companion/src/terrain.cpp -o tof_observability_probe",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "WSL proxy notice only"
+    },
+    {
+      "name": "probe-points",
+      "command": "tof_observability_probe terrain.sah.rmtmap points.csv terrain_triangles.f32 --sweep",
+      "exit": 0,
+      "stdout_bytes": 30421,
+      "json_rows": 154
+    },
+    {
+      "name": "probe-truthref",
+      "command": "tof_observability_probe terrain.sah.rmtmap points-truthref.csv terrain_triangles.f32",
+      "exit": 0,
+      "stdout_bytes": 1847,
+      "json_rows": 8
+    },
+    {
+      "name": "derive-points",
+      "command": "python derive-json.py probe-output-v2.stdout.txt probe-output-v2.jsonl",
+      "exit": 0,
+      "kept": 154,
+      "dropped_non_json": 0
+    },
+    {
+      "name": "derive-truthref",
+      "command": "python derive-json.py probe-truthref-v2.stdout.txt probe-truthref-v2.jsonl",
+      "exit": 0,
+      "kept": 8,
+      "dropped_non_json": 0
+    },
+    {
+      "name": "summarize-sweep",
+      "command": "python summarize-sweep.py probe-output-v2.jsonl sweep-summary-v2.json",
+      "exit": 0
+    }
+  ],
+  "line_endings": "captured stdout is LF only; the derived *.jsonl files were written through Python text mode on Windows and therefore use CRLF, with identical JSON content",
+  "local_direct_crosscheck": {
+    "points_checked": 15,
+    "raycast_vs_direct_mismatch": 0,
+    "note": "independent triangle intersection equals TerrainMap::raycast on every sampled point; no kNodeVisitLimit false negative observed"
+  }
+}
