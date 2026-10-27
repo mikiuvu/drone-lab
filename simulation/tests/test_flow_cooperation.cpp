@@ -37,12 +37,114 @@ void partialTerrainFrameKeepsStructuralValidity() {
       if(std::abs(hit.normal.y())<.5){partial.valid[cell]=1;partial.distance_m[cell]=hit.depth_m;}
     }
   }
-  Estimator estimator(c);
-  for(int step=0;step<10;++step){full.sim_time_us=1000000+step*20000;assert(estimator.fuseTof(full).accepted);}
+  Estimator estimator(c),control(c);
+  for(int step=0;step<10;++step){
+    full.sim_time_us=1000000+step*20000;
+    assert(estimator.fuseTof(full).accepted);
+    control.fuseTof(full);
+  }
   assert(estimator.estimate().xy_structural_valid);
+  // 低秩候选先记录后确认：首帧只记录候选，第二帧与其一致且间隔达到 50 ms 后才融合。
   partial.sim_time_us=full.sim_time_us+20000;
+  const auto pending=estimator.fuseTof(partial);
+  control.advanceTo(partial.sim_time_us);
+  assert(!pending.accepted&&pending.gated&&pending.degenerate);
+  assert(pending.reason=="terrain_low_rank_confirmation_pending");
+  // 未确认的匹配不得改动位姿和协方差；仅时间推进与对照估计器一致。
+  assert(estimator.estimate().pose.x_m==control.estimate().pose.x_m);
+  assert(estimator.estimate().pose.y_m==control.estimate().pose.y_m);
+  assert(std::abs(wrapAngle(estimator.estimate().pose.yaw_rad-control.estimate().pose.yaw_rad))<1e-12);
+  assert((estimator.estimate().covariance-control.estimate().covariance).cwiseAbs().maxCoeff()<1e-12);
+  partial.sim_time_us=full.sim_time_us+80000;
   const auto part=estimator.fuseTof(partial);
   assert(part.accepted&&part.degenerate&&estimator.estimate().xy_structural_valid);
+  // 整秩帧改写位姿基准后低秩链重新起算：紧随其后的低秩候选必须先等待确认。
+  full.sim_time_us=partial.sim_time_us+60000;
+  assert(estimator.fuseTof(full).accepted);
+  partial.sim_time_us=full.sim_time_us+60000;
+  const auto rearmed=estimator.fuseTof(partial);
+  assert(!rearmed.accepted&&rearmed.gated&&rearmed.degenerate);
+  assert(rearmed.reason=="terrain_low_rank_confirmation_pending");
+}
+
+// 低秩 ToF 候选跨帧确认：跳变候选不得推动状态，稳定重复候选确认后仍以部分观测融合。
+void lowRankTofCandidateConfirmation() {
+  using namespace companion;
+  using T=TerrainMap::Triangle;
+  auto c=config(0);c.initial_pose.x_m=.03;c.initial_covariance*=.02;
+  c.tof_mounts[0].pitch_down_rad=kPi/9;
+  c.tof_mounts[0].horizontal_fov_rad=c.tof_mounts[0].vertical_fov_rad=kPi/4;
+  c.tof_mounts[1]=c.tof_mounts[0];c.tof_mounts[1].yaw_rad=kPi/2;
+  c.terrain=std::make_shared<TerrainMap>(std::vector<T>{
+      T{Eigen::Vector3f(2,-3,-2),Eigen::Vector3f(2,3,-2),Eigen::Vector3f(2,3,2)},
+      T{Eigen::Vector3f(2,-3,-2),Eigen::Vector3f(2,3,2),Eigen::Vector3f(2,-3,2)},
+      T{Eigen::Vector3f(-3,3,-2),Eigen::Vector3f(3,3,-2),Eigen::Vector3f(3,3,2)},
+      T{Eigen::Vector3f(-3,3,-2),Eigen::Vector3f(3,3,2),Eigen::Vector3f(-3,3,2)},
+      T{Eigen::Vector3f(-3,-3,0),Eigen::Vector3f(3,-3,0),Eigen::Vector3f(3,3,0)},
+      T{Eigen::Vector3f(-3,-3,0),Eigen::Vector3f(3,3,0),Eigen::Vector3f(-3,3,0)}});
+  // drop_axis 是当前安装朝向对应墙面的法向轴：0 为 x 墙、1 为 y 墙；地面始终保留。
+  // scale 按同一比例放大轴向量程，模拟候选沿可观测方向漂移；地面观测不参与 [x,y,yaw] 信息。
+  const auto render=[&](int sensor,double scale,uint64_t stamp,int drop_axis){
+    TofFrame frame;frame.sensor_index=sensor;frame.sim_time_us=stamp;
+    for(int cell=0;cell<64;++cell){
+      TerrainMap::Hit hit;
+      if(c.terrain->raycast(Eigen::Vector3d(0,0,1),Estimator::tofRayBody(c.tof_mounts[sensor],cell/8,cell%8),4,hit) &&
+         std::abs(hit.normal(drop_axis))<.5){frame.valid[cell]=1;frame.distance_m[cell]=hit.depth_m*scale;}
+    }
+    return frame;
+  };
+  const auto sameState=[](const Estimate& a,const Estimate& b){
+    return a.pose.x_m==b.pose.x_m&&a.pose.y_m==b.pose.y_m&&a.pose.z_m==b.pose.z_m&&
+        a.pose.yaw_rad==b.pose.yaw_rad&&
+        (a.covariance-b.covariance).cwiseAbs().maxCoeff()<1e-12;
+  };
+  // 墙面观测被推离地图量程，只剩不约束 [x,y,yaw] 的地面回波：本次匹配必然拒绝。
+  const auto brokenFrame=[&](uint64_t stamp){
+    TofFrame frame;frame.sensor_index=0;frame.sim_time_us=stamp;
+    for(int cell=0;cell<64;++cell){
+      TerrainMap::Hit hit;
+      if(c.terrain->raycast(Eigen::Vector3d(0,0,1),Estimator::tofRayBody(c.tof_mounts[0],cell/8,cell%8),4,hit) &&
+         std::abs(hit.normal.y())<.5){
+        frame.valid[cell]=1;
+        frame.distance_m[cell]=hit.depth_m+(std::abs(hit.normal.x())>.5?.4:0.0);
+      }
+    }
+    return frame;
+  };
+  // 1. 相邻候选间隔均超过 0.10 m：始终未确认，状态只随时间推进。
+  Estimator drifted(c),control(c);
+  const double scales[]={1.0,1.05,1.0,1.045};
+  for(int index=0;index<4;++index){
+    const uint64_t stamp=1000000+static_cast<uint64_t>(index)*20000;
+    const auto report=drifted.fuseTof(render(0,scales[index],stamp,1));
+    control.advanceTo(stamp);
+    assert(!report.accepted&&report.gated&&report.degenerate);
+    assert(report.reason=="terrain_low_rank_confirmation_pending");
+    assert(sameState(drifted.estimate(),control.estimate()));
+    assert(std::abs(drifted.estimate().pose.x_m-.03)<1e-12);
+  }
+  // 2. 被拒绝的候选帧没有记为已融合：与另一方向的部分帧合并后仍达到 rank 3。
+  Estimator merged(c);
+  const auto pending=merged.fuseTof(render(0,1.0,1000000,1));
+  assert(!pending.accepted&&pending.reason=="terrain_low_rank_confirmation_pending");
+  const auto combined=merged.fuseTof(render(1,1.0,1060000,0));
+  assert(combined.accepted&&combined.fit_rank==3);
+  // 3. 重复稳定的部分候选在间隔达到 50 ms 后仍以低秩观测融合。
+  Estimator stable(c);
+  const auto first=stable.fuseTof(render(0,1.0,1000000,1));
+  assert(!first.accepted&&first.degenerate);
+  assert(!stable.fuseTof(render(0,1.0,1020000,1)).accepted);
+  assert(!stable.fuseTof(render(0,1.0,1040000,1)).accepted);
+  const auto confirmed=stable.fuseTof(render(0,1.0,1060000,1));
+  assert(confirmed.accepted&&confirmed.degenerate&&confirmed.fit_rank==2);
+  assert(std::abs(stable.estimate().pose.x_m)<1e-3);
+  const auto continuing=stable.fuseTof(render(0,1.0,1080000,1));
+  assert(continuing.accepted&&continuing.degenerate&&std::abs(continuing.fit_translation_m)<1e-3);
+  // 4. 被拒绝的地形帧中断候选链：其后的低秩候选必须重新等待确认。
+  const auto interrupted=stable.fuseTof(brokenFrame(1100000));
+  assert(!interrupted.accepted&&interrupted.degenerate);
+  const auto rearmed=stable.fuseTof(render(0,1.0,1120000,1));
+  assert(!rearmed.accepted&&rearmed.reason=="terrain_low_rank_confirmation_pending");
 }
 
 void flowYawLinearization() {
@@ -247,6 +349,7 @@ int main() {
   assert(!parseOpticalFlowDatagram(R"({"schema":1,"kind":"optical_flow","vehicle":6,"sim_time_us":-1,"vx_body_mps":1,"vy_body_mps":2,"quality":0.95,"variance_m2s2":0.0004})",6));
 
   partialTerrainFrameKeepsStructuralValidity();
+  lowRankTofCandidateConfirmation();
   flowYawLinearization();
   delayedFlowUsesExposureAttitude();
   delayedFlowArbitraryRotation();

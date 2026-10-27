@@ -56,6 +56,7 @@ void Estimator::reset(uint64_t now) {
   assimilated_tof_us_.fill(0);
   last_landmark_us_=0;
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
+  low_rank_since_us_=low_rank_last_us_=0;
   attitude_begin_=attitude_count_=0;
   last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero(); held_acceleration_yaw_.reset();
   impulse_until_us_=last_impulse_time_us_=0; impulse_sigma2_m2s2_=impulse_q_m2s3_=0.0;
@@ -316,10 +317,35 @@ std::optional<Eigen::Matrix3d> Estimator::attitudeDelta(uint64_t stamp) const {
   return (latest.orientation.conjugate()*exposure).toRotationMatrix();
 }
 
+/**
+ * @brief 低秩地形候选的跨帧确认。
+ * @param stamp 当前 ToF 帧时间，us。
+ * @param candidate 本次匹配在信任域内收敛到的绝对位姿。
+ * @return 连续候选已保持至少 50 ms 且相邻位置、航向差小于 3 cm、0.03 rad 时为 true。
+ * @note 只维护确认状态，不修改滤波器状态；前后两帧候选距离超过 ToF 超时窗口时重新起算。
+ *       确认后保留链尾候选，后续帧仍按相邻差检查，出现跳变即重新等待确认。
+ */
+bool Estimator::confirmLowRankTerrainCandidate(uint64_t stamp,const Pose3& candidate) {
+  const bool consistent=low_rank_since_us_&&stamp>low_rank_last_us_&&
+      stamp-low_rank_last_us_<=config_.tof_timeout_us&&
+      std::hypot(candidate.x_m-low_rank_candidate_.x_m,candidate.y_m-low_rank_candidate_.y_m)<.03&&
+      std::abs(wrapAngle(candidate.yaw_rad-low_rank_candidate_.yaw_rad))<.03;
+  if(!consistent)low_rank_since_us_=stamp;
+  low_rank_candidate_=candidate;low_rank_last_us_=stamp;
+  return stamp-low_rank_since_us_>=50000;
+}
+
 FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   FusionReport report;
   report.bounded_recovery_requested=bounded_recovery;
   if(!bounded_recovery)terrain_recovery_since_us_=terrain_recovery_last_us_=0;
+  // 低秩候选链只在“等待确认”或“确认后融合”两种结果中保留。其余返回（帧过期、重复、
+  // 姿态缺失、样本不足、法向不独立、支持流失、残差、信任域、恢复门限、结构不可观测）
+  // 都中断候选链，下一次低秩匹配重新计时，不能继承中断前的 50 ms。
+  struct LowRankChainGuard {
+    uint64_t& since;uint64_t& latest;bool keep{false};
+    ~LowRankChainGuard(){if(!keep)since=latest=0;}
+  } low_rank_guard{low_rank_since_us_,low_rank_last_us_};
   if(frame.sensor_index<0 || frame.sensor_index>=3 || !frame.sim_time_us ||
      frame.sim_time_us<=last_tof_us_[frame.sensor_index]) {
     report.stale=true;report.reason="tof_invalid_or_duplicate";return report;
@@ -465,6 +491,16 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     if(frame.sim_time_us-terrain_recovery_since_us_<50000){confirmation.keep=true;report.recovery_gate="confirmation";report.reason="terrain_recovery_pending";return report;}
     recovering=true;report.gated=false;report.degenerate=false;
     terrain_recovery_since_us_=terrain_recovery_last_us_=0;
+  }
+  // 低秩匹配只约束部分方向：信任域内的单个候选可以沿不可观测方向漂移。
+  // 相邻帧候选在 50 ms 内未保持 3 cm/0.03 rad 一致时拒绝本次匹配，位姿、协方差、
+  // 已融合时间和累计信息都不更新；确认后按相邻差继续检查，出现跳变重新等待确认。
+  if(config_.terrain && rank<3) {
+    const bool confirmed=confirmLowRankTerrainCandidate(frame.sim_time_us,working);
+    low_rank_guard.keep=true;
+    if(!confirmed) {
+      report.gated=true;report.degenerate=true;report.reason="terrain_low_rank_confirmation_pending";return report;
+    }
   }
   if(structural_information_us_ && frame.sim_time_us>structural_information_us_) {
     const double dt=(frame.sim_time_us-structural_information_us_)*1e-6;

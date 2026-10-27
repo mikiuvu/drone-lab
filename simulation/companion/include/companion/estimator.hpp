@@ -127,6 +127,8 @@ class Estimator {
   // 通用 EKF 更新：H 为 M×7，残差为 M×1，测量噪声协方差为 M×M。
   void update(const Eigen::MatrixXd&, const Eigen::VectorXd&, const Eigen::MatrixXd&);
   bool fresh(uint64_t stamp, uint64_t timeout) const;
+  // 低秩地形候选的跨帧确认：相邻候选在超时窗口内保持 3 cm/0.03 rad 一致才允许融合。
+  bool confirmLowRankTerrainCandidate(uint64_t stamp, const Pose3& candidate);
   EstimatorConfig config_;
   // 安装外参在实例生命周期内固定；缓存三路 8×8 射线，匹配迭代中只更新机体姿态。
   std::array<std::array<Eigen::Vector3d,kTofCellCount>,3> tof_rays_;
@@ -155,6 +157,9 @@ class Estimator {
   double impulse_sigma2_m2s2_{0.0}, impulse_q_m2s3_{0.0};
   Pose3 terrain_recovery_candidate_;
   uint64_t terrain_recovery_since_us_{0}, terrain_recovery_last_us_{0};
+  // 低秩地形匹配的候选确认状态；与 bounded recovery 的全秩候选状态相互独立。
+  Pose3 low_rank_candidate_;
+  uint64_t low_rank_since_us_{0}, low_rank_last_us_{0};
   bool flow_valid_{false};
   // 依次为上一 IMU 航向 rad、基准气压 hPa、基准高度 m、上一辅助高度 m。
   double last_imu_yaw_{0}, baro_reference_hpa_{0}, baro_reference_z_{0}, previous_height_m_{0};
