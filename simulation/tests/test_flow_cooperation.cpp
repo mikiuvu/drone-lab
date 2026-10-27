@@ -226,6 +226,19 @@ void sparseRankThreeCandidateNeedsConfirmation() {
   Estimator dense_only(c);
   const auto direct=dense_only.fuseTof(dense(1000000));
   assert(direct.accepted&&direct.inliers>=24&&dense_only.estimate().xy_structural_valid);
+  // 6. 缓存重匹配不得推进确认计时：首帧 pending 后只到一帧另一传感器的空帧，旧的 9 点缓存帧
+  //    仍会被重新匹配，此时观测时间没有前进，位姿与协方差也不能被这次重匹配改写。
+  Estimator retriggered(c),retriggered_control(c);
+  const auto seeded=retriggered.fuseTof(sparse(-.084,1000000));
+  assert(!seeded.accepted&&seeded.reason=="terrain_low_support_confirmation_pending");
+  retriggered_control.advanceTo(1000000);
+  retriggered_control.advanceTo(1060000);
+  TofFrame blank;blank.sensor_index=1;blank.sim_time_us=1060000;
+  const auto requeued=retriggered.fuseTof(blank);
+  assert(!requeued.accepted);
+  assert(requeued.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(retriggered.estimate(),retriggered_control.estimate()));
+  assert(!retriggered.estimate().xy_structural_valid);
 }
 
 // 候选确认在状态时间域对齐并补偿帧间正常转弯。生产里帧时间早于状态时间 10–100 ms（采样早于处理）
@@ -287,6 +300,132 @@ void sparseRankThreeConfirmsWhileMovingAndTurning() {
   assert(std::abs(fused.pose.x_m-0.18)<0.02);
   assert(std::abs(fused.pose.y_m)<0.01);
   assert(std::abs(wrapAngle(fused.pose.yaw_rad-0.30))<0.02);
+}
+
+// 低支持整秩候选的确认窗口按贡献观测的帧时间计时：其他传感器的空帧只触发缓存重匹配，既不推进
+// 窗口也不让随后到达的独立一致帧被饿死；状态时间比帧时间快时不能替代曝光跨度。
+void sparseConfirmationUsesContributingFrameTime() {
+  using namespace companion;
+  using T=TerrainMap::Triangle;
+  auto c=config(0);c.initial_pose.x_m=.03;c.initial_covariance*=.02;
+  c.tof_mounts[0].pitch_down_rad=kPi/9;
+  c.tof_mounts[0].horizontal_fov_rad=c.tof_mounts[0].vertical_fov_rad=kPi/4;
+  c.tof_mounts[1]=c.tof_mounts[0];c.tof_mounts[1].pitch_down_rad=kPi/2;
+  c.terrain=std::make_shared<TerrainMap>(std::vector<T>{
+      T{Eigen::Vector3f(2,-3,-2),Eigen::Vector3f(2,3,-2),Eigen::Vector3f(2,3,2)},
+      T{Eigen::Vector3f(2,-3,-2),Eigen::Vector3f(2,3,2),Eigen::Vector3f(2,-3,2)},
+      T{Eigen::Vector3f(0,.3,-2),Eigen::Vector3f(3,.3,-2),Eigen::Vector3f(3,.3,2)},
+      T{Eigen::Vector3f(0,.3,-2),Eigen::Vector3f(3,.3,2),Eigen::Vector3f(0,.3,2)},
+      T{Eigen::Vector3f(-3,-3,0),Eigen::Vector3f(3,-3,0),Eigen::Vector3f(3,3,0)},
+      T{Eigen::Vector3f(-3,-3,0),Eigen::Vector3f(3,3,0),Eigen::Vector3f(-3,3,0)}});
+  const auto sameState=[](const Estimate& a,const Estimate& b){
+    return a.pose.x_m==b.pose.x_m&&a.pose.y_m==b.pose.y_m&&a.pose.z_m==b.pose.z_m&&
+        a.pose.yaw_rad==b.pose.yaw_rad&&
+        (a.covariance-b.covariance).cwiseAbs().maxCoeff()<1e-12;
+  };
+  const auto sparse=[&](uint64_t stamp){
+    TofFrame frame;frame.sensor_index=0;frame.sim_time_us=stamp;
+    const Eigen::Matrix3d r=Eigen::AngleAxisd(-.084,Eigen::Vector3d::UnitZ()).toRotationMatrix();
+    const Eigen::Vector3d origin=Eigen::Vector3d(0,0,1)+r*c.tof_mounts[0].translation_body_m;
+    int kept_x=0,kept_y=0;
+    for(int cell=0;cell<64;++cell){
+      TerrainMap::Hit hit;
+      const Eigen::Vector3d ray=r*Estimator::tofRayBody(c.tof_mounts[0],cell/8,cell%8);
+      if(!c.terrain->raycast(origin,ray,4,hit))continue;
+      if(std::abs(hit.normal.x())>.5){if(kept_x>=6)continue;++kept_x;}
+      else if(std::abs(hit.normal.y())>.5){if(kept_y>=6)continue;++kept_y;}
+      else continue;
+      frame.valid[cell]=1;frame.distance_m[cell]=hit.depth_m;
+    }
+    assert(kept_x>0&&kept_y>0&&kept_x+kept_y>=8);
+    return frame;
+  };
+  // 有效位全零的帧不提供任何观测，只重新匹配缓存里的旧帧。
+  const auto blank=[&](int sensor,uint64_t stamp){TofFrame frame;frame.sensor_index=sensor;frame.sim_time_us=stamp;return frame;};
+  // 1. 首帧 pending 后连续两帧其他传感器空帧：观测时间停在首帧，状态与协方差都不被改写。
+  Estimator estimator(c),control(c);
+  assert(!estimator.fuseTof(sparse(1000000)).accepted);
+  control.advanceTo(1000000);
+  control.advanceTo(1100000);
+  const auto quiet=estimator.fuseTof(blank(1,1100000));
+  assert(!quiet.accepted&&quiet.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(estimator.estimate(),control.estimate()));
+  control.advanceTo(1200000);
+  const auto quiet_again=estimator.fuseTof(blank(2,1200000));
+  assert(!quiet_again.accepted&&quiet_again.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(estimator.estimate(),control.estimate()));
+  assert(!estimator.estimate().xy_structural_valid);
+  // 2. 空帧不推迟链条：首帧后 220 ms 的独立一致帧仍在 ToF 有效期窗口内，按观测跨度正常确认。
+  const auto confirmed=estimator.fuseTof(sparse(1220000));
+  assert(confirmed.accepted&&confirmed.fit_rank==3&&!confirmed.degenerate);
+  assert(estimator.estimate().xy_structural_valid);
+  assert(std::abs(wrapAngle(estimator.estimate().pose.yaw_rad+.084))<.02);
+  // 3. 超过 ToF 有效期窗口的观测重新起算：300 ms 后的候选仍只进入链条。
+  Estimator stale(c),stale_control(c);
+  assert(!stale.fuseTof(sparse(1000000)).accepted);
+  stale_control.advanceTo(1000000);
+  stale_control.advanceTo(1300000);
+  const auto stale_candidate=stale.fuseTof(sparse(1300000));
+  assert(!stale_candidate.accepted&&stale_candidate.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(stale.estimate(),stale_control.estimate()));
+  assert(!stale.estimate().xy_structural_valid);
+  // 4. 只命中地面的零雅可比非空帧不推进确认窗口，也不能把低支持候选凑成稠密帧。
+  const auto floor_only=[&](int sensor,uint64_t stamp){
+    TofFrame frame;frame.sensor_index=sensor;frame.sim_time_us=stamp;
+    const Eigen::Vector3d origin(c.initial_pose.x_m,0.0,1.0);
+    for(int cell=0;cell<64;++cell){
+      TerrainMap::Hit hit;
+      if(c.terrain->raycast(origin,Estimator::tofRayBody(c.tof_mounts[sensor],cell/8,cell%8),4,hit)&&
+         std::abs(hit.normal.z())>.5){frame.valid[cell]=1;frame.distance_m[cell]=hit.depth_m;}
+    }
+    return frame;
+  };
+  Estimator grounded(c),grounded_control(c);
+  assert(!grounded.fuseTof(sparse(1000000)).accepted);
+  grounded_control.advanceTo(1000000);
+  grounded_control.advanceTo(1100000);
+  const auto floor_input=floor_only(1,1100000);
+  int floor_returns=0;
+  for(const auto valid:floor_input.valid)if(valid)++floor_returns;
+  assert(floor_returns>=24);
+  const auto floor_frame=grounded.fuseTof(floor_input);
+  // 内点按全部有效回波统计（稀疏墙帧 12 点加地面 60 点），已超过 24 点门限，但结构信息仍只来自旧墙帧。
+  assert(floor_frame.inliers>=24);
+  assert(!floor_frame.accepted&&floor_frame.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(grounded.estimate(),grounded_control.estimate()));
+  assert(!grounded.estimate().xy_structural_valid);
+  // 5. 状态时间比帧时间快 100 ms，但两帧曝光只差 10 ms：不能靠状态时间流逝确认。
+  Estimator decoupled(c);
+  const auto imu=[](uint64_t stamp){ImuSample s;s.sim_time_us=stamp;s.attitude_valid=true;return s;};
+  decoupled.reset(1000000);
+  for(uint64_t t=1000000;t<=1300000;t+=10000)decoupled.predict(imu(t));
+  const auto before=decoupled.estimate();
+  const auto late=decoupled.fuseTof(sparse(1190000));
+  assert(!late.accepted&&late.reason=="terrain_low_support_confirmation_pending");
+  assert(sameState(decoupled.estimate(),before));
+  for(uint64_t t=1310000;t<=1400000;t+=10000)decoupled.predict(imu(t));
+  const auto later=decoupled.fuseTof(sparse(1200000));
+  assert(!later.accepted&&later.reason=="terrain_low_support_confirmation_pending");
+  assert(!decoupled.estimate().xy_structural_valid);
+  // 6. 低秩链同样按贡献帧计时：另一传感器的空帧不能把已缓存的秩 2 帧确认成融合。
+  const auto partial=[&](uint64_t stamp){
+    TofFrame frame;frame.sensor_index=0;frame.sim_time_us=stamp;
+    for(int cell=0;cell<64;++cell){
+      TerrainMap::Hit hit;
+      if(c.terrain->raycast(Eigen::Vector3d(0,0,1),Estimator::tofRayBody(c.tof_mounts[0],cell/8,cell%8),4,hit)&&
+         std::abs(hit.normal.y())<.5){frame.valid[cell]=1;frame.distance_m[cell]=hit.depth_m;}
+    }
+    return frame;
+  };
+  Estimator low_rank(c),low_control(c);
+  low_control.advanceTo(1000000);
+  const auto low_seed=low_rank.fuseTof(partial(1000000));
+  assert(!low_seed.accepted&&low_seed.reason=="terrain_low_rank_confirmation_pending");
+  low_control.advanceTo(1200000);
+  const auto low_quiet=low_rank.fuseTof(blank(1,1200000));
+  assert(!low_quiet.accepted&&low_quiet.reason=="terrain_low_rank_confirmation_pending");
+  assert(sameState(low_rank.estimate(),low_control.estimate()));
+  assert(!low_rank.estimate().xy_structural_valid);
 }
 
 void flowYawLinearization() {
@@ -494,6 +633,7 @@ int main() {
   lowRankTofCandidateConfirmation();
   sparseRankThreeCandidateNeedsConfirmation();
   sparseRankThreeConfirmsWhileMovingAndTurning();
+  sparseConfirmationUsesContributingFrameTime();
   flowYawLinearization();
   delayedFlowUsesExposureAttitude();
   delayedFlowArbitraryRotation();

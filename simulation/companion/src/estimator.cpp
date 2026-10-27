@@ -57,7 +57,7 @@ void Estimator::reset(uint64_t now) {
   last_landmark_us_=0;
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   low_rank_since_us_=low_rank_last_us_=0;
-  sparse_since_us_=sparse_last_us_=0;sparse_state_yaw_=0;
+  sparse_since_us_=sparse_last_us_=sparse_state_us_=0;sparse_state_yaw_=0;
   attitude_begin_=attitude_count_=0;
   last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero(); held_acceleration_yaw_.reset();
   impulse_until_us_=last_impulse_time_us_=0; impulse_sigma2_m2s2_=impulse_q_m2s3_=0.0;
@@ -320,44 +320,53 @@ std::optional<Eigen::Matrix3d> Estimator::attitudeDelta(uint64_t stamp) const {
 
 /**
  * @brief 低秩地形候选的跨帧确认。
- * @param stamp 当前 ToF 帧时间，us。
+ * @param observation_us 本次匹配真正贡献观测的最新帧时间，us。
  * @param candidate 本次匹配在信任域内收敛到的绝对位姿。
  * @return 连续候选已保持至少 50 ms 且相邻位置、航向差小于 3 cm、0.03 rad 时为 true。
- * @note 只维护确认状态，不修改滤波器状态；前后两帧候选距离超过 ToF 超时窗口时重新起算。
+ * @note 只维护确认状态，不修改滤波器状态；确认计时只由贡献非零观测的帧时间推进，其他传感器的
+ *       空帧触发缓存重匹配时观测时间不变，不推进计时。前后两帧候选距离超过 ToF 超时窗口时重新起算。
  *       确认后保留链尾候选，后续帧仍按相邻差检查，出现跳变即重新等待确认。
  */
-bool Estimator::confirmLowRankTerrainCandidate(uint64_t stamp,const Pose3& candidate) {
-  const bool consistent=low_rank_since_us_&&stamp>low_rank_last_us_&&
-      stamp-low_rank_last_us_<=config_.tof_timeout_us&&
+bool Estimator::confirmLowRankTerrainCandidate(uint64_t observation_us,const Pose3& candidate) {
+  // 重新匹配同一缓存帧时观测时间不变：不推进计时，也不改写链尾候选。
+  if(observation_us<=low_rank_last_us_)return false;
+  const bool consistent=low_rank_since_us_&&
+      observation_us-low_rank_last_us_<=config_.tof_timeout_us&&
       std::hypot(candidate.x_m-low_rank_candidate_.x_m,candidate.y_m-low_rank_candidate_.y_m)<.03&&
       std::abs(wrapAngle(candidate.yaw_rad-low_rank_candidate_.yaw_rad))<.03;
-  if(!consistent)low_rank_since_us_=stamp;
-  low_rank_candidate_=candidate;low_rank_last_us_=stamp;
-  return stamp-low_rank_since_us_>=50000;
+  if(!consistent)low_rank_since_us_=observation_us;
+  low_rank_candidate_=candidate;low_rank_last_us_=observation_us;
+  return observation_us-low_rank_since_us_>=50000;
 }
 
 /**
  * @brief 低支持全秩地形候选的跨帧确认。
- * @param stamp 候选表达的状态时间，us。
+ * @param observation_us 本次匹配真正贡献观测的最新帧时间，us。
+ * @param state_us 候选表达的状态时间，us，用于按状态速度、状态航向变化补偿帧间运动。
  * @param candidate 本次匹配在信任域内收敛到的绝对位姿。
- * @return 与上一候选对齐后保持至少 50 ms 且相邻位置、航向差小于 3 cm、0.03 rad 时为 true。
- * @note 只维护确认状态，不修改滤波器状态。候选是按各自状态时间表达的绝对位姿，两帧之间机体已在运动，
- *       因此比较前用状态速度把上一候选对齐到本帧时间；否则正常巡飞速度就会让正确候选互相判为跳变。
- *       航向同样按状态航向的变化补偿帧间正常转弯：曝光姿态补偿只把射线换到曝光时刻，不消除两帧
- *       候选之间机体实际转过的角度。时间域统一取状态时间，因为 advanceTo 不会回退到更早的帧时间。
+ * @return 观测时间连续保持至少 50 ms 且相邻候选对齐后位置、航向差小于 3 cm、0.03 rad 时为 true。
+ * @note 只维护确认状态，不修改滤波器状态。确认计时只由贡献非零观测的帧时间推进：处理时间流逝、
+ *       其他传感器的空帧或零信息帧都不能替代新的支撑观测。候选是按各自状态时间表达的绝对位姿，
+ *       两帧之间机体已在运动，因此比较前用状态速度把上一候选对齐到本次状态时间；否则正常巡飞
+ *       速度就会让正确候选互相判为跳变。航向同样按状态航向的变化补偿帧间正常转弯：曝光姿态补偿
+ *       只把射线换到曝光时刻，不消除两帧候选之间机体实际转过的角度。
  */
-bool Estimator::confirmSparseTerrainCandidate(uint64_t stamp,const Pose3& candidate) {
-  const double gap=stamp>sparse_last_us_?(stamp-sparse_last_us_)*1e-6:0.0;
-  const double predicted_x=sparse_candidate_.x_m+state_.velocity_enu_mps.x()*gap;
-  const double predicted_y=sparse_candidate_.y_m+state_.velocity_enu_mps.y()*gap;
-  const double predicted_yaw=sparse_candidate_.yaw_rad+wrapAngle(state_.pose.yaw_rad-sparse_state_yaw_);
-  const bool consistent=sparse_since_us_&&stamp>sparse_last_us_&&
-      stamp-sparse_last_us_<=config_.tof_timeout_us&&
-      std::hypot(candidate.x_m-predicted_x,candidate.y_m-predicted_y)<.03&&
-      std::abs(wrapAngle(candidate.yaw_rad-predicted_yaw))<.03;
-  if(!consistent)sparse_since_us_=stamp;
-  sparse_candidate_=candidate;sparse_last_us_=stamp;sparse_state_yaw_=state_.pose.yaw_rad;
-  return stamp-sparse_since_us_>=50000;
+bool Estimator::confirmSparseTerrainCandidate(uint64_t observation_us,uint64_t state_us,const Pose3& candidate) {
+  // 重新匹配同一缓存帧时观测时间不变：不推进计时，也不改写链尾候选。
+  if(observation_us<=sparse_last_us_)return false;
+  bool consistent=false;
+  if(sparse_since_us_&&observation_us-sparse_last_us_<=config_.tof_timeout_us) {
+    const double gap=state_us>sparse_state_us_?(state_us-sparse_state_us_)*1e-6:0.0;
+    const double predicted_x=sparse_candidate_.x_m+state_.velocity_enu_mps.x()*gap;
+    const double predicted_y=sparse_candidate_.y_m+state_.velocity_enu_mps.y()*gap;
+    const double predicted_yaw=sparse_candidate_.yaw_rad+wrapAngle(state_.pose.yaw_rad-sparse_state_yaw_);
+    consistent=std::hypot(candidate.x_m-predicted_x,candidate.y_m-predicted_y)<.03&&
+        std::abs(wrapAngle(candidate.yaw_rad-predicted_yaw))<.03;
+  }
+  if(!consistent)sparse_since_us_=observation_us;
+  sparse_candidate_=candidate;sparse_last_us_=observation_us;
+  sparse_state_us_=state_us;sparse_state_yaw_=state_.pose.yaw_rad;
+  return observation_us-sparse_since_us_>=50000;
 }
 
 FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
@@ -368,10 +377,10 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   // 重复、姿态缺失、样本不足、法向不独立、支持流失、残差、信任域、恢复门限、结构不可观测）
   // 都中断候选链，下一次匹配重新计时，不能继承中断前的 50 ms。
   struct CandidateChainGuard {
-    uint64_t& since;uint64_t& latest;bool keep{false};
-    ~CandidateChainGuard(){if(!keep)since=latest=0;}
+    uint64_t& since;uint64_t& latest;uint64_t* state{nullptr};bool keep{false};
+    ~CandidateChainGuard(){if(!keep){since=latest=0;if(state)*state=0;}}
   } low_rank_guard{low_rank_since_us_,low_rank_last_us_},
-    sparse_guard{sparse_since_us_,sparse_last_us_};
+    sparse_guard{sparse_since_us_,sparse_last_us_,&sparse_state_us_};
   if(frame.sensor_index<0 || frame.sensor_index>=3 || !frame.sim_time_us ||
      frame.sim_time_us<=last_tof_us_[frame.sensor_index]) {
     report.stale=true;report.reason="tof_invalid_or_duplicate";return report;
@@ -405,11 +414,16 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   // 迭代支持保留：记录每次线性化真正贡献观测的 (sensor,cell) 集合，与首次成功线性化比较。
   std::array<bool,3*kTofCellCount> pass_support{}, initial_support{};
   int pass_support_count=0, initial_support_count=0;
+  // 对 [x,y,yaw] 一阶有信息的 (sensor,cell) 集合：地面回波等零雅可比返回只算支持与内点，
+  // 不算结构信息，不能用来把候选凑到整秩稠密门限，也不能推进候选确认的观测时间。
+  std::array<bool,3*kTofCellCount> pass_informative{};
+  int informative_count=0;
   bool initial_support_taken=false;
   const auto linearize=[&](Eigen::Vector3d& step) {
     info.setZero(); Eigen::Vector3d gradient=Eigen::Vector3d::Zero();
     count=0;sum_squared=0; int independent_normals=0; Eigen::Vector3d first_normal=Eigen::Vector3d::Zero();
     pass_support.fill(false);pass_support_count=0;
+    pass_informative.fill(false);informative_count=0;
     const auto current_rotation=rotation(working.roll_rad,working.pitch_rad,working.yaw_rad);
     for(const auto& cached:tof_cache_) {
       if(cached.sensor_index<0 || !attitude_deltas[cached.sensor_index])continue;
@@ -427,6 +441,9 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
         if(!observed)continue;
         const int support_index=cached.sensor_index*kTofCellCount+cell;
         if(!pass_support[support_index]){pass_support[support_index]=true;++pass_support_count;}
+        if(!pass_informative[support_index]&&observation.jacobian.norm()>1e-9){
+          pass_informative[support_index]=true;++informative_count;
+        }
         if(config_.terrain) {
           if(first_normal.squaredNorm()<0.5) first_normal=observation.normal;
           else if(independent_normals<2 && first_normal.cross(observation.normal).norm()>0.20) independent_normals=2;
@@ -473,6 +490,15 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     working.x_m+=step.x();working.y_m+=step.y();working.yaw_rad=wrapAngle(working.yaw_rad+step.z());
     if(converged)break;
   }
+  // 本次匹配真正对 [x,y,yaw] 贡献信息的最新帧时间。候选确认的 50 ms 窗口只由它推进：其他传感器
+  // 的空帧或零雅可比帧会重新匹配缓存里的旧帧，观测时间不变，不能用调用时刻的状态时间冒充新观测。
+  uint64_t support_latest_us=0;
+  for(const auto& cached:tof_cache_)
+    if(cached.sensor_index>=0&&attitude_deltas[cached.sensor_index]) {
+      const auto base=static_cast<std::size_t>(cached.sensor_index)*kTofCellCount;
+      for(int cell=0;cell<kTofCellCount;++cell)
+        if(pass_informative[base+cell]) {support_latest_us=std::max(support_latest_us,cached.sim_time_us);break;}
+    }
   // 3. 支持保留、残差 RMS 和位姿信任域共同检查匹配可信度，避免错误表面关联引起大幅跳变。
   Eigen::Vector3d shift(working.x_m-prior.x_m,working.y_m-prior.y_m,wrapAngle(working.yaw_rad-prior.yaw_rad));
   report.fit_rank=rank;report.fit_translation_m=shift.head<2>().norm();report.fit_yaw_rad=shift.z();
@@ -519,10 +545,10 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   }
   // 低秩匹配只约束部分方向：信任域内的单个候选可以沿不可观测方向漂移。
-  // 相邻帧候选在 50 ms 内未保持 3 cm/0.03 rad 一致时拒绝本次匹配，位姿、协方差、
+  // 相邻帧候选在 50 ms 观测跨度内未保持 3 cm/0.03 rad 一致时拒绝本次匹配，位姿、协方差、
   // 已融合时间和累计信息都不更新；确认后按相邻差继续检查，出现跳变重新等待确认。
   if(config_.terrain && rank<3) {
-    const bool confirmed=confirmLowRankTerrainCandidate(frame.sim_time_us,working);
+    const bool confirmed=confirmLowRankTerrainCandidate(support_latest_us,working);
     low_rank_guard.keep=true;
     if(!confirmed) {
       report.gated=true;report.degenerate=true;report.reason="terrain_low_rank_confirmation_pending";return report;
@@ -530,11 +556,12 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   }
   // 低支持的整秩候选同样要求跨帧确认：不足 bounded recovery 候选几何门限（24 点）的帧可以用
   // 很少的端点把残差压到毫米级，但按点选最近面的关联在半米级位置上并不唯一，单帧就改写航向会
-  // 把关联误差直接写进状态。对比的是按状态速度、状态航向变化对齐后的候选链，与链条相差超过
-  // 3 cm/0.03 rad，或未连续保持 50 ms 时只记录候选，不更新位姿、协方差、已融合时间、绝对定位
-  // 时间与结构定位等级。
-  if(config_.terrain && rank>=3 && !recovering && count<24) {
-    const bool confirmed=confirmSparseTerrainCandidate(state_.sim_time_us,working);
+  // 把关联误差直接写进状态。门限按真正贡献 [x,y,yaw] 信息的返回数计，地面零雅可比回波不能把
+  // 低支持帧凑成稠密帧。对比的是按状态速度、状态航向变化对齐后的候选链，与链条相差超过
+  // 3 cm/0.03 rad，或贡献信息的帧时间未连续覆盖 50 ms 时只记录候选，不更新位姿、协方差、
+  // 已融合时间、绝对定位时间与结构定位等级。
+  if(config_.terrain && rank>=3 && !recovering && informative_count<24) {
+    const bool confirmed=confirmSparseTerrainCandidate(support_latest_us,state_.sim_time_us,working);
     sparse_guard.keep=true;
     if(!confirmed){report.gated=true;report.reason="terrain_low_support_confirmation_pending";return report;}
   }
