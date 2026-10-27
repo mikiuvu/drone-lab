@@ -57,6 +57,7 @@ void Estimator::reset(uint64_t now) {
   last_landmark_us_=0;
   terrain_recovery_since_us_=terrain_recovery_last_us_=0;
   low_rank_since_us_=low_rank_last_us_=0;
+  sparse_since_us_=sparse_last_us_=0;sparse_state_yaw_=0;
   attitude_begin_=attitude_count_=0;
   last_imu_us_=last_height_us_=last_baro_us_=last_absolute_us_=0; startup_sim_us_=now; last_local_tof_us_=last_flow_us_=0; flow_valid_=false; previous_height_us_=0; baro_reference_hpa_=0; last_imu_yaw_=0; last_tof_us_.fill(0); tof_cache_={}; structural_information_.setZero(); structural_information_us_=0; held_acceleration_.setZero(); held_acceleration_yaw_.reset();
   impulse_until_us_=last_impulse_time_us_=0; impulse_sigma2_m2s2_=impulse_q_m2s3_=0.0;
@@ -335,17 +336,42 @@ bool Estimator::confirmLowRankTerrainCandidate(uint64_t stamp,const Pose3& candi
   return stamp-low_rank_since_us_>=50000;
 }
 
+/**
+ * @brief 低支持全秩地形候选的跨帧确认。
+ * @param stamp 候选表达的状态时间，us。
+ * @param candidate 本次匹配在信任域内收敛到的绝对位姿。
+ * @return 与上一候选对齐后保持至少 50 ms 且相邻位置、航向差小于 3 cm、0.03 rad 时为 true。
+ * @note 只维护确认状态，不修改滤波器状态。候选是按各自状态时间表达的绝对位姿，两帧之间机体已在运动，
+ *       因此比较前用状态速度把上一候选对齐到本帧时间；否则正常巡飞速度就会让正确候选互相判为跳变。
+ *       航向同样按状态航向的变化补偿帧间正常转弯：曝光姿态补偿只把射线换到曝光时刻，不消除两帧
+ *       候选之间机体实际转过的角度。时间域统一取状态时间，因为 advanceTo 不会回退到更早的帧时间。
+ */
+bool Estimator::confirmSparseTerrainCandidate(uint64_t stamp,const Pose3& candidate) {
+  const double gap=stamp>sparse_last_us_?(stamp-sparse_last_us_)*1e-6:0.0;
+  const double predicted_x=sparse_candidate_.x_m+state_.velocity_enu_mps.x()*gap;
+  const double predicted_y=sparse_candidate_.y_m+state_.velocity_enu_mps.y()*gap;
+  const double predicted_yaw=sparse_candidate_.yaw_rad+wrapAngle(state_.pose.yaw_rad-sparse_state_yaw_);
+  const bool consistent=sparse_since_us_&&stamp>sparse_last_us_&&
+      stamp-sparse_last_us_<=config_.tof_timeout_us&&
+      std::hypot(candidate.x_m-predicted_x,candidate.y_m-predicted_y)<.03&&
+      std::abs(wrapAngle(candidate.yaw_rad-predicted_yaw))<.03;
+  if(!consistent)sparse_since_us_=stamp;
+  sparse_candidate_=candidate;sparse_last_us_=stamp;sparse_state_yaw_=state_.pose.yaw_rad;
+  return stamp-sparse_since_us_>=50000;
+}
+
 FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
   FusionReport report;
   report.bounded_recovery_requested=bounded_recovery;
   if(!bounded_recovery)terrain_recovery_since_us_=terrain_recovery_last_us_=0;
-  // 低秩候选链只在“等待确认”或“确认后融合”两种结果中保留。其余返回（帧过期、重复、
-  // 姿态缺失、样本不足、法向不独立、支持流失、残差、信任域、恢复门限、结构不可观测）
-  // 都中断候选链，下一次低秩匹配重新计时，不能继承中断前的 50 ms。
-  struct LowRankChainGuard {
+  // 低秩与低支持全秩候选链只在“等待确认”或“确认后融合”两种结果中保留。其余返回（帧过期、
+  // 重复、姿态缺失、样本不足、法向不独立、支持流失、残差、信任域、恢复门限、结构不可观测）
+  // 都中断候选链，下一次匹配重新计时，不能继承中断前的 50 ms。
+  struct CandidateChainGuard {
     uint64_t& since;uint64_t& latest;bool keep{false};
-    ~LowRankChainGuard(){if(!keep)since=latest=0;}
-  } low_rank_guard{low_rank_since_us_,low_rank_last_us_};
+    ~CandidateChainGuard(){if(!keep)since=latest=0;}
+  } low_rank_guard{low_rank_since_us_,low_rank_last_us_},
+    sparse_guard{sparse_since_us_,sparse_last_us_};
   if(frame.sensor_index<0 || frame.sensor_index>=3 || !frame.sim_time_us ||
      frame.sim_time_us<=last_tof_us_[frame.sensor_index]) {
     report.stale=true;report.reason="tof_invalid_or_duplicate";return report;
@@ -501,6 +527,16 @@ FusionReport Estimator::fuseTof(const TofFrame& frame,bool bounded_recovery) {
     if(!confirmed) {
       report.gated=true;report.degenerate=true;report.reason="terrain_low_rank_confirmation_pending";return report;
     }
+  }
+  // 低支持的整秩候选同样要求跨帧确认：不足 bounded recovery 候选几何门限（24 点）的帧可以用
+  // 很少的端点把残差压到毫米级，但按点选最近面的关联在半米级位置上并不唯一，单帧就改写航向会
+  // 把关联误差直接写进状态。对比的是按状态速度、状态航向变化对齐后的候选链，与链条相差超过
+  // 3 cm/0.03 rad，或未连续保持 50 ms 时只记录候选，不更新位姿、协方差、已融合时间、绝对定位
+  // 时间与结构定位等级。
+  if(config_.terrain && rank>=3 && !recovering && count<24) {
+    const bool confirmed=confirmSparseTerrainCandidate(state_.sim_time_us,working);
+    sparse_guard.keep=true;
+    if(!confirmed){report.gated=true;report.reason="terrain_low_support_confirmation_pending";return report;}
   }
   if(structural_information_us_ && frame.sim_time_us>structural_information_us_) {
     const double dt=(frame.sim_time_us-structural_information_us_)*1e-6;
