@@ -12,6 +12,77 @@ static EstimatorConfig config() {
   return c;
 }
 
+// 初值沿用 run_20261027_084803 在 55.7 s 附近记录的 P(x,vz)、P(vz,vz) 量级。
+static EstimatorConfig heightConfig() {
+  EstimatorConfig c;
+  c.initial_pose.z_m = 1.0;
+  c.initial_covariance.setZero();
+  c.initial_covariance(0, 0) = c.initial_covariance(1, 1) = 1e-4;
+  c.initial_covariance(2, 2) = 1e-4;
+  c.initial_covariance(3, 3) = 1e-6;
+  c.initial_covariance(4, 4) = c.initial_covariance(5, 5) = 0.011;
+  c.initial_covariance(6, 6) = 8.0863;
+  c.initial_covariance(0, 6) = c.initial_covariance(6, 0) = 0.9666;
+  return c;
+}
+
+static Eigen::Matrix3d bodyRotation(const Pose3& pose) {
+  return (Eigen::AngleAxisd(pose.yaw_rad, Eigen::Vector3d::UnitZ()) *
+          Eigen::AngleAxisd(pose.pitch_rad, Eigen::Vector3d::UnitY()) *
+          Eigen::AngleAxisd(pose.roll_rad, Eigen::Vector3d::UnitX())).toRotationMatrix();
+}
+
+// 两帧高度辅助把 vz 改写为差商后，紧接着一条正常二维光流（新息 9.7 mm/s）：
+// 旧实现保留 P(x,vz)=0.9666 与 P(vz,vz)=8.09，水平位置被拉动约 8 mm、vz 变化约 0.07 m/s。
+static void heightAssistTiltedFlow() {
+  Estimator estimator(heightConfig());
+  estimator.reset(1000000);
+  ImuSample imu;
+  imu.sim_time_us = 1000000;
+  imu.attitude_valid = true;
+  imu.pitch_flu_rad = 0.01536;
+  imu.acceleration_valid = true;
+  imu.acceleration_enu_mps2 = Eigen::Vector3d::Zero();
+  estimator.predict(imu);
+  assert(estimator.fuseHeightAssist({1000000, 1.0, "SIM_HEIGHT_ASSIST"}).accepted);
+  assert(estimator.fuseHeightAssist({1020000, 1.0002, "SIM_HEIGHT_ASSIST"}).accepted);
+  const auto before = estimator.estimate();
+  assert(std::abs(before.velocity_enu_mps.z() - 0.01) < 1e-9);
+  assert(before.vz_derived_from_height);
+  const Eigen::Vector2d body =
+      (bodyRotation(before.pose).transpose() * before.velocity_enu_mps).head<2>();
+  const auto report =
+      estimator.fuseOpticalFlow({1020000, body.x() + 0.0097, body.y(), 0.95, 0.0004});
+  assert(report.accepted);
+  const auto after = estimator.estimate();
+  assert(std::abs(after.pose.x_m - before.pose.x_m) < 1e-3);
+  assert(std::abs(after.pose.y_m - before.pose.y_m) < 1e-6);
+  assert(std::abs(after.velocity_enu_mps.z() - before.velocity_enu_mps.z()) < 0.04);
+}
+
+// vz 由相邻高度差商决定，误差只来自两次独立高度噪声：Var(vz)=2σh²/dt²，
+// 与最新高度共用 Cov(z,vz)=σh²/dt；与其余状态不相关。
+static void heightAssistCovariance() {
+  Estimator estimator(heightConfig());
+  estimator.reset(1000000);
+  assert(estimator.fuseHeightAssist({1000000, 1.0, "SIM_HEIGHT_ASSIST"}).accepted);
+  assert(estimator.fuseHeightAssist({1020000, 1.02, "SIM_HEIGHT_ASSIST"}).accepted);
+  const auto estimate = estimator.estimate();
+  const double sigma2 = estimator.config().height_sigma_m * estimator.config().height_sigma_m;
+  const double dt = 0.02;
+  assert(std::abs(estimate.covariance(6, 6) - 2.0 * sigma2 / (dt * dt)) < 1e-9);
+  assert(std::abs(estimate.covariance(2, 6) - sigma2 / dt) < 1e-9);
+  assert(std::abs(estimate.covariance(2, 2) - sigma2) < 1e-12);
+  assert(std::abs(estimate.covariance(0, 6)) < 1e-12);
+  assert(std::abs(estimate.covariance(1, 6)) < 1e-12);
+  assert(std::abs(estimate.covariance(4, 6)) < 1e-12);
+  assert(estimate.covariance.allFinite());
+  for (int i = 0; i < 7; ++i)
+    for (int j = 0; j < 7; ++j)
+      assert(std::abs(estimate.covariance(i, j) - estimate.covariance(j, i)) < 1e-12);
+  assert(std::abs(estimate.velocity_enu_mps.z() - 1.0) < 1e-9);
+}
+
 int main() {
   Estimator estimator(config());
   estimator.reset(1000000);
@@ -59,5 +130,7 @@ int main() {
   assert(contact.pose.y_m==pre_contact.pose.y_m);
   assert(contact.pose.yaw_rad==pre_contact.pose.yaw_rad);
   assert(!estimator.fuseMapContact(pre_contact.sim_time_us,Eigen::Vector3d(2,0,0),1).accepted);
+  heightAssistTiltedFlow();
+  heightAssistCovariance();
   return 0;
 }

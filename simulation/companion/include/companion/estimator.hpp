@@ -91,6 +91,8 @@ class Estimator {
  * @brief 直接替换辅助高度并重设 z 协方差，适当间隔内差分得到垂直速度。
  * @param sample 来源为 SIM_HEIGHT_ASSIST 的世界高度，单位 m。
  * @return 来源、时间检查及更新结果。
+ * @note 差分得到的垂直速度只继承两次高度测量的噪声：Var(vz)=2σh²/dt²，Cov(z,vz)=σh²/dt，
+ *       与其余状态不相关；旧的 vz 方差和交叉项不保留。
  */
   FusionReport fuseHeightAssist(const HeightAssistSample& sample);
 /**

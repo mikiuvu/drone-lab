@@ -629,7 +629,31 @@ FusionReport Estimator::fuseStaticLandmark(uint64_t stamp, const Eigen::Vector3d
 
 // 高度辅助直接替换 z 并清除其交叉协方差，以独立测量方差重建 Pzz；
 // 连续高度间隔在 (1 ms,250 ms) 内时差分得到 vz，保持其来源标记。
-FusionReport Estimator::fuseHeightAssist(const HeightAssistSample&s){FusionReport q;if(s.source!="SIM_HEIGHT_ASSIST"||!std::isfinite(s.z_world_m)||s.sim_time_us<=last_height_us_){q.stale=true;q.reason="height_invalid_stale_source";return q;}advanceTo(s.sim_time_us);q.innovation_norm=std::abs(s.z_world_m-state_.pose.z_m);state_.pose.z_m=s.z_world_m;state_.covariance.row(2).setZero();state_.covariance.col(2).setZero();state_.covariance(2,2)=std::max(1e-6,config_.height_sigma_m*config_.height_sigma_m);if(previous_height_us_&&s.sim_time_us>previous_height_us_){double dt=(s.sim_time_us-previous_height_us_)*1e-6;if(dt>.001&&dt<.25){state_.velocity_enu_mps.z()=(s.z_world_m-previous_height_m_)/dt;state_.vz_derived_from_height=true;}}previous_height_m_=s.z_world_m;previous_height_us_=last_height_us_=s.sim_time_us;state_.height_assisted=state_.z_valid=true;q.accepted=true;q.reason="SIM_HEIGHT_ASSIST";return q;}
+// vz 完全由两个相邻高度差商决定，误差只来自这两次独立高度噪声，因此同步重建其协方差：
+// Var(vz)=2σh²/dt²，与最新高度共用 Cov(z,vz)=σh²/dt，且与其余状态不相关；否则旧的 vz
+// 方差与 x/y-vz 交叉项会保留，俯仰非零时把普通光流新息放大成水平位置跳变。
+FusionReport Estimator::fuseHeightAssist(const HeightAssistSample&s){
+  FusionReport q;
+  if(s.source!="SIM_HEIGHT_ASSIST"||!std::isfinite(s.z_world_m)||s.sim_time_us<=last_height_us_){q.stale=true;q.reason="height_invalid_stale_source";return q;}
+  advanceTo(s.sim_time_us);
+  q.innovation_norm=std::abs(s.z_world_m-state_.pose.z_m);
+  state_.pose.z_m=s.z_world_m;
+  const double height_variance=std::max(1e-6,config_.height_sigma_m*config_.height_sigma_m);
+  state_.covariance.row(2).setZero();state_.covariance.col(2).setZero();state_.covariance(2,2)=height_variance;
+  if(previous_height_us_&&s.sim_time_us>previous_height_us_){
+    const double dt=(s.sim_time_us-previous_height_us_)*1e-6;
+    if(dt>.001&&dt<.25){
+      state_.velocity_enu_mps.z()=(s.z_world_m-previous_height_m_)/dt;
+      state_.vz_derived_from_height=true;
+      state_.covariance.row(6).setZero();state_.covariance.col(6).setZero();
+      state_.covariance(6,6)=std::max(1e-6,2.0*height_variance/(dt*dt));
+      state_.covariance(2,6)=state_.covariance(6,2)=height_variance/dt;
+    }
+  }
+  previous_height_m_=s.z_world_m;previous_height_us_=last_height_us_=s.sim_time_us;
+  state_.height_assisted=state_.z_valid=true;q.accepted=true;q.reason="SIM_HEIGHT_ASSIST";
+  return q;
+}
 // 首个有效气压绑定当时的估计高度；气压比换算相对高度后，以 z 的标量观测融合。
 // 辅助高度仍新鲜时跳过气压更新，避免两类高度来源反复拉动同一状态。
 FusionReport Estimator::fuseBaroPressure(const ImuSample&s){FusionReport q;if(!config_.use_baro_fallback||!s.pressure_valid||!std::isfinite(s.absolute_pressure_hpa)||s.absolute_pressure_hpa<100||s.sim_time_us<=last_baro_us_){q.reason="baro_invalid";return q;}advanceTo(s.sim_time_us);if(!baro_reference_hpa_){baro_reference_hpa_=s.absolute_pressure_hpa;baro_reference_z_=state_.pose.z_m;}if(fresh(last_height_us_,config_.height_timeout_us)){q.reason="baro_skipped_height_assist";return q;}double z=baro_reference_z_+44330*(1-std::pow(s.absolute_pressure_hpa/baro_reference_hpa_,.190294957));Eigen::Matrix<double,1,7>h=Eigen::Matrix<double,1,7>::Zero();h(0,2)=1;Eigen::VectorXd r(1);r(0)=z-state_.pose.z_m;Eigen::MatrixXd rc(1,1);rc(0,0)=config_.baro_sigma_m*config_.baro_sigma_m;update(h,r,rc);last_baro_us_=s.sim_time_us;q.accepted=true;q.reason="baro_relative_to_initial_prior";return q;}
