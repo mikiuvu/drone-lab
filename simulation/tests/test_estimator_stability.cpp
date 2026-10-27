@@ -1,5 +1,6 @@
 #include <cassert>
 #include <cmath>
+#include <Eigen/Eigenvalues>
 #include "companion/estimator.hpp"
 
 using namespace companion;
@@ -12,17 +13,25 @@ static EstimatorConfig config() {
   return c;
 }
 
-// 初值沿用 run_20261027_084803 在 55.7 s 附近记录的 P(x,vz)、P(vz,vz) 量级。
+// 协方差必须半正定：非 PSD 的初值会造出物理上不存在的相关性，用它验证滤波行为没有意义。
+static void assertPsd(const Eigen::Matrix<double,7,7>& covariance,double tolerance=1e-9) {
+  Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double,7,7>> solver(covariance);
+  assert(solver.info()==Eigen::Success);
+  assert(solver.eigenvalues().minCoeff()>-tolerance);
+}
+
+// 初值沿用 run_20261027_084803 车辆 3 在 55.701 s 记录的 P(x,x)=0.156123、P(x,vz)=0.966435、
+// P(vz,vz)=8.09673，构成半正定块：P(x,vz)²=0.934 小于 P(x,x)·P(vz,vz)=1.264。
 static EstimatorConfig heightConfig() {
   EstimatorConfig c;
   c.initial_pose.z_m = 1.0;
   c.initial_covariance.setZero();
-  c.initial_covariance(0, 0) = c.initial_covariance(1, 1) = 1e-4;
+  c.initial_covariance(0, 0) = c.initial_covariance(1, 1) = 0.156123;
   c.initial_covariance(2, 2) = 1e-4;
   c.initial_covariance(3, 3) = 1e-6;
   c.initial_covariance(4, 4) = c.initial_covariance(5, 5) = 0.011;
-  c.initial_covariance(6, 6) = 8.0863;
-  c.initial_covariance(0, 6) = c.initial_covariance(6, 0) = 0.9666;
+  c.initial_covariance(6, 6) = 8.09673;
+  c.initial_covariance(0, 6) = c.initial_covariance(6, 0) = 0.966435;
   return c;
 }
 
@@ -33,10 +42,11 @@ static Eigen::Matrix3d bodyRotation(const Pose3& pose) {
 }
 
 // 两帧高度辅助把 vz 改写为差商后，紧接着一条正常二维光流（新息 9.7 mm/s）：
-// 旧实现保留 P(x,vz)=0.9666 与 P(vz,vz)=8.09，水平位置被拉动约 8 mm、vz 变化约 0.07 m/s。
+// 旧实现保留 P(x,vz)=0.966 与 P(vz,vz)=8.10，水平位置被拉动约 1 cm。
 static void heightAssistTiltedFlow() {
   Estimator estimator(heightConfig());
   estimator.reset(1000000);
+  assertPsd(estimator.estimate().covariance);
   ImuSample imu;
   imu.sim_time_us = 1000000;
   imu.attitude_valid = true;
@@ -47,6 +57,7 @@ static void heightAssistTiltedFlow() {
   assert(estimator.fuseHeightAssist({1000000, 1.0, "SIM_HEIGHT_ASSIST"}).accepted);
   assert(estimator.fuseHeightAssist({1020000, 1.0002, "SIM_HEIGHT_ASSIST"}).accepted);
   const auto before = estimator.estimate();
+  assertPsd(before.covariance);
   assert(std::abs(before.velocity_enu_mps.z() - 0.01) < 1e-9);
   assert(before.vz_derived_from_height);
   const Eigen::Vector2d body =
@@ -55,6 +66,7 @@ static void heightAssistTiltedFlow() {
       estimator.fuseOpticalFlow({1020000, body.x() + 0.0097, body.y(), 0.95, 0.0004});
   assert(report.accepted);
   const auto after = estimator.estimate();
+  assertPsd(after.covariance);
   assert(std::abs(after.pose.x_m - before.pose.x_m) < 1e-3);
   assert(std::abs(after.pose.y_m - before.pose.y_m) < 1e-6);
   assert(std::abs(after.velocity_enu_mps.z() - before.velocity_enu_mps.z()) < 0.04);
@@ -65,9 +77,12 @@ static void heightAssistTiltedFlow() {
 static void heightAssistCovariance() {
   Estimator estimator(heightConfig());
   estimator.reset(1000000);
+  assertPsd(estimator.estimate().covariance);
   assert(estimator.fuseHeightAssist({1000000, 1.0, "SIM_HEIGHT_ASSIST"}).accepted);
+  assertPsd(estimator.estimate().covariance);
   assert(estimator.fuseHeightAssist({1020000, 1.02, "SIM_HEIGHT_ASSIST"}).accepted);
   const auto estimate = estimator.estimate();
+  assertPsd(estimate.covariance);
   const double sigma2 = estimator.config().height_sigma_m * estimator.config().height_sigma_m;
   const double dt = 0.02;
   assert(std::abs(estimate.covariance(6, 6) - 2.0 * sigma2 / (dt * dt)) < 1e-9);
