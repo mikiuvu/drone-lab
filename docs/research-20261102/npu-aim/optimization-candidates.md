@@ -54,6 +54,53 @@ Candidate C 仍为 experimental，`precision_pass=false`；生产默认模型继
 | [host 下游 double 比较](../../../work/npu-aim-fps-20261102/npu-forward-strategy1/runtime-gate/downstream-comparison-v2.json) | `852114451795685867a4fae10819be9d1be98637bdfe2e20f99e31c740a417b9` |
 | [六跑 final index](../../../work/npu-aim-fps-20261102/strategy1-board-ab/sessions/20261102T070916-strategy1-ab/final-index.json) · [artifact manifest](../../../work/npu-aim-fps-20261102/strategy1-board-ab/sessions/20261102T070916-strategy1-ab/artifact-manifest.json) | `5630d53f80dbbf11910f6747e9350db8ff90e2946eb0742a3df28aba12da0c12` · `505b83019b95b2d7cd3a689743fb5e767f7a1f45b7d6b762830e3c77cb2a94c1` |
 
+## Candidate C strategy1 双槽比较
+
+### 结论
+
+当前 strategy1 + Candidate C 组合保持 `pipeline_slots=1`，不采用双槽。双槽将完成视觉结果 FPS 从 **26.350 提高到 26.917**（**+2.15%**），但同时增加 CPU、forward、decode、PnP 和帧龄，并在两次运行中出现结果替换。完成与 polled FPS 均未达到 30 Hz。
+
+### 方法
+
+对照固定同一 Release binary `68d960a57db15953aa4bf1eda88200b6987f01607ca5948bead8f84e5f6e7eca`、同一 strategy1 模型 `60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a`、同一 7 张 PPM、pose、terrain 与配置；唯一变量为 `companion.vision.npu.pipeline_slots`。运行参数为 camera 30 Hz、ToF 每路 15 Hz、`frames_preload=1`、每跑 20 s；六次进程按 `slots1 / slots2 / slots2 / slots1 / slots1 / slots2` 交错执行。每版三次，共六次。
+
+本节单槽 **26.350 FPS** 来自独立槽数对照。
+
+### 板端对照
+
+数值为三跑均值与单跑范围；CPU 是按进程 CPU 时间除以 elapsed 计算的单核 100% 基准，RSS 是各跑峰值进程 RSS 的均值。
+
+| 指标 | slots1 | slots2 | 变化 |
+|---|---:|---:|---:|
+| 完成视觉结果 FPS | 26.34987（26.34986–26.34988） | 26.91653（26.79987–26.99985） | +0.56666（+2.15%） |
+| CPU | 18.566%（18.554–18.587%） | 20.503%（20.190–20.685%） | +1.937 pp |
+| 各跑峰值 RSS 均值 | 54812 KiB（54524–54988） | 55311 KiB（55092–55552） | +499 KiB |
+| forward mean | 33.246 ms（33.235–33.263） | 33.497 ms（33.475–33.522） | +0.250 ms |
+| decode mean | 0.335 ms（0.323–0.351） | 0.399 ms（0.372–0.417） | +0.064 ms |
+| PnP mean | 1.715 ms（1.710–1.719） | 2.301 ms（2.261–2.363） | +0.587 ms |
+| frame compute mean | 37.855 ms | 41.827 ms | +3.972 ms |
+| frame age mean | 59.450 ms（59.355–59.545） | 64.008 ms（63.655–64.393） | +4.559 ms |
+| frame age p95 | 80 / 80 / 80 ms | 80 / 80 / 80 ms | 相同 |
+| frame age max | 140 ms | 150 ms | +10 ms |
+| pending replaced | 72 / 72 / 71 | 59 / 59 / 63 | 215 → 181（-34） |
+| result replaced | 0 / 0 / 0 | 0 / 1 / 1 | 共 2 |
+| 最高温度 | 65.072 °C | 65.421 °C | +0.349 °C |
+
+worker 完成数与 poll 数分别为：slots1 `527/527`、`527/527`、`527/527`；slots2 `540/539`、`539/538`、`536/535`。双槽 `max_inflight=2`、`max_ready=1`，单槽分别为 `1` 和 `0`。六次运行的 errors、fatal、stale、skipped ticks、deadline miss 与 future 均为 0。
+
+该对照中，双槽的 FPS 提升伴随 CPU 与各阶段耗时增加；completed 与 polled FPS 均未达到 30 Hz。7 张 PPM 为固定回放输入，NPU 利用率未采集。
+
+### 证据
+
+| 证据 | SHA-256 |
+|---|---|
+| [六跑 final index](../../../work/npu-aim-fps-20261102/strategy1-slots-ab/sessions/20261102T073244-f7a274f0/final-index.json) | `9afc4c6425500160c322b9c2ebe51ad9e61d5d50755e5a34437c9bca5931ea65` |
+| [artifact manifest](../../../work/npu-aim-fps-20261102/strategy1-slots-ab/sessions/20261102T073244-f7a274f0/manifest.json) | `ad11f0603e5e92cb08953598401dc165d770350628ed891cc87afef1f633567e` |
+| [测试会话回执](../../../work/npu-aim-fps-20261102/strategy1-slots-ab/sessions/20261102T073244-f7a274f0/receipt.json) | `a3a47788d556664d62f9d02c1995b6b7dae9fe520d5b71bb50d8ba1b337aed7b` |
+| [部署失败回执](../../../work/npu-aim-fps-20261102/strategy1-slots-ab/sessions/20261102T072930-5e47e521/receipt.json) | `b21fa4e0b2de2edbdbf0ff79afa94824a5d1fff360b13c6a68cb8efd28857661` |
+
+首次部署因文件缺少执行权限以 exit 126 结束，未产生性能样本。
+
 ## PnP 四点栈容器
 
 ### 结论
