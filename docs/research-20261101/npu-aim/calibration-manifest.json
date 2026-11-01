@@ -1,0 +1,1087 @@
+{
+  "video": "/mnt/d/Robomaster code/drone/build/downloads/npu-models/armor_plates.mp4",
+  "video_sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d",
+  "onnx": "/mnt/d/Robomaster code/drone/build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+  "onnx_sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e",
+  "frame_count": 1684,
+  "calibration_count": 64,
+  "calibration_step": null,
+  "calibration_frames": [
+    73,
+    87,
+    101,
+    115,
+    129,
+    143,
+    157,
+    171,
+    185,
+    199,
+    213,
+    227,
+    362,
+    375,
+    389,
+    403,
+    417,
+    431,
+    445,
+    459,
+    473,
+    487,
+    501,
+    515,
+    529,
+    543,
+    556,
+    570,
+    584,
+    598,
+    612,
+    626,
+    761,
+    775,
+    910,
+    924,
+    938,
+    952,
+    965,
+    979,
+    993,
+    1007,
+    1021,
+    1035,
+    1170,
+    1184,
+    1198,
+    1212,
+    1226,
+    1240,
+    1254,
+    1267,
+    1281,
+    1295,
+    1309,
+    1323,
+    1337,
+    1472,
+    1486,
+    1500,
+    1514,
+    1528,
+    1663,
+    1677
+  ],
+  "calibration_selection": {
+    "method": "center of equal buckets over usable frame indices",
+    "requested_count": 64,
+    "unique_count": 64,
+    "usable_frame_count": 891
+  },
+  "validation_frames": [
+    6,
+    300,
+    700,
+    1100,
+    1400,
+    1600
+  ],
+  "timing_frame": 842,
+  "excluded_validation_frame": 842,
+  "guard_frames": 60,
+  "guard_semantics": "closed interval [heldout - guard, heldout + guard]",
+  "excluded_frames": [
+    6,
+    300,
+    700,
+    842,
+    1100,
+    1400,
+    1600
+  ],
+  "excluded_intervals": [
+    {
+      "frame": 6,
+      "start": 0,
+      "end": 66
+    },
+    {
+      "frame": 300,
+      "start": 240,
+      "end": 360
+    },
+    {
+      "frame": 700,
+      "start": 640,
+      "end": 760
+    },
+    {
+      "frame": 842,
+      "start": 782,
+      "end": 902
+    },
+    {
+      "frame": 1100,
+      "start": 1040,
+      "end": 1160
+    },
+    {
+      "frame": 1400,
+      "start": 1340,
+      "end": 1460
+    },
+    {
+      "frame": 1600,
+      "start": 1540,
+      "end": 1660
+    }
+  ],
+  "minimum_frame_distances": {
+    "calibration_to_validation": 61,
+    "calibration_to_timing": 67,
+    "calibration_to_all_heldout": 61,
+    "consecutive_calibration": 13
+  },
+  "groups": {
+    "calibration": {
+      "purpose": "INT8 weight calibration",
+      "frames": [
+        73,
+        87,
+        101,
+        115,
+        129,
+        143,
+        157,
+        171,
+        185,
+        199,
+        213,
+        227,
+        362,
+        375,
+        389,
+        403,
+        417,
+        431,
+        445,
+        459,
+        473,
+        487,
+        501,
+        515,
+        529,
+        543,
+        556,
+        570,
+        584,
+        598,
+        612,
+        626,
+        761,
+        775,
+        910,
+        924,
+        938,
+        952,
+        965,
+        979,
+        993,
+        1007,
+        1021,
+        1035,
+        1170,
+        1184,
+        1198,
+        1212,
+        1226,
+        1240,
+        1254,
+        1267,
+        1281,
+        1295,
+        1309,
+        1323,
+        1337,
+        1472,
+        1486,
+        1500,
+        1514,
+        1528,
+        1663,
+        1677
+      ]
+    },
+    "validation": {
+      "purpose": "fixed heldout comparison",
+      "frames": [
+        6,
+        300,
+        700,
+        1100,
+        1400,
+        1600
+      ]
+    },
+    "timing": {
+      "purpose": "fixed timing replay",
+      "frames": [
+        842
+      ]
+    }
+  },
+  "preprocessing": {
+    "source_color": "BGR video frame",
+    "network_color": "RGB",
+    "layout": "NCHW",
+    "dtype": "float32",
+    "normalization": "value / 255, range [0,1]",
+    "resize": "bilinear",
+    "letterbox": "keep ratio, centered padding",
+    "network_width": 640,
+    "network_height": 480,
+    "pad_value_bgr": 124
+  },
+  "letterbox": {
+    "net_w": 640,
+    "net_h": 480,
+    "pad_value_bgr": 124
+  },
+  "npz_key": "images",
+  "calibration_entries": [
+    {
+      "index": 73,
+      "npz": "frame_000073.npz",
+      "npz_sha256": "00bd8a4cd622d8e205dc938c9aef9947772ec74ec56efeab5d951d6481abe064",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 87,
+      "npz": "frame_000087.npz",
+      "npz_sha256": "13c809c381fb9cff9f2d17c531aef1c31170434e36685e4c88228aa705a06498",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 101,
+      "npz": "frame_000101.npz",
+      "npz_sha256": "a856ee94a78b2ebb0d96c79923b7d6b27933cf228dfe2fabe5ed9f9c6df21139",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 115,
+      "npz": "frame_000115.npz",
+      "npz_sha256": "6103a420e5112ddb00ce7a8e227bb66d81b7ed97833ac1a16b73b486833ca412",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 129,
+      "npz": "frame_000129.npz",
+      "npz_sha256": "fa3695ce8e77561755bb70f17334d87a6713b10524f8921b097903b7836d5abd",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 143,
+      "npz": "frame_000143.npz",
+      "npz_sha256": "aff85e52c257481564d3be17fa8e3c99ac6852f40c0a128ec686105207c69c5b",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 157,
+      "npz": "frame_000157.npz",
+      "npz_sha256": "97aa74a790469ace6f42a9e5e12214585e0ece5eea82affc8369a1921361b902",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 171,
+      "npz": "frame_000171.npz",
+      "npz_sha256": "ae103f249d695f74e3fbdabd6f82c9cebbafa4a0e308a747db8c1aef273d98ed",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 185,
+      "npz": "frame_000185.npz",
+      "npz_sha256": "879370c21fdb33c6fa5d938838678bcd0afc6a625b81c5b6555a9f9d008b86ae",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 199,
+      "npz": "frame_000199.npz",
+      "npz_sha256": "88f917875cc823255432ce6640cd65fad994e507f6fb3ada71c2ee62a516a4fe",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 213,
+      "npz": "frame_000213.npz",
+      "npz_sha256": "304fa8342e974ec81616b422e5ac8a52d551a44b452cd8e73aa0d3caafae409d",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 227,
+      "npz": "frame_000227.npz",
+      "npz_sha256": "cd0fc976986f896cfa4fd807fbeddb316d13053124beaf86f9e05567f408adac",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 362,
+      "npz": "frame_000362.npz",
+      "npz_sha256": "ad3dcdccef51b73cacde775f51a7356e430f3e233805c4fbca123f3863fc4beb",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 375,
+      "npz": "frame_000375.npz",
+      "npz_sha256": "352bb88cfce43e2e10292ea65412cdc106e04774d8efdec2c525262510b2a241",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 389,
+      "npz": "frame_000389.npz",
+      "npz_sha256": "3201e4868f530f1e5609dc1de8a00da13dc3713633ccf3f770be13dfd1776cdb",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 403,
+      "npz": "frame_000403.npz",
+      "npz_sha256": "bb9617c043d3c4743f77e96d23110253678153c91992ae71e8c18b04abdfe93f",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 417,
+      "npz": "frame_000417.npz",
+      "npz_sha256": "8cd5d1f1f4d13bd4dc3dc0bed2515bedf013ad1fb78aa805945721563f94ff28",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 431,
+      "npz": "frame_000431.npz",
+      "npz_sha256": "d38e10c8a607a8f724d06ce4fc76558a306b645b961d7c8e74c695e0dcee44da",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 445,
+      "npz": "frame_000445.npz",
+      "npz_sha256": "ff6dcb632c67d0cae7e899f0fb8ba9b4113ec6c9953bef1f435757b3e0760ee6",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 459,
+      "npz": "frame_000459.npz",
+      "npz_sha256": "12d567e975d5e5d4011c8763d52613afdd6ef2e5d3e496eed7821e2eb06762c4",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 473,
+      "npz": "frame_000473.npz",
+      "npz_sha256": "f95c1de985efbe92df68effd845fb2b5347a8a3fe97d7d61223c8010db28f530",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 487,
+      "npz": "frame_000487.npz",
+      "npz_sha256": "33733848776451ec3b31a9b09bbb29d45a173e56449cf919d41808234a9f5911",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 501,
+      "npz": "frame_000501.npz",
+      "npz_sha256": "d8d9ada330023c406b0b32f378dc1898c038cb3cdb0cfa9021349eb35e4cc3b3",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 515,
+      "npz": "frame_000515.npz",
+      "npz_sha256": "f7866f4def382a0af53e1ec693664e9b32f6e7d4b2ce1c0e97708d47c1ba4241",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 529,
+      "npz": "frame_000529.npz",
+      "npz_sha256": "8c576db7ee446d15b34e6531d425ab7151f67b21b5c0df9f9290a9597b50c10a",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 543,
+      "npz": "frame_000543.npz",
+      "npz_sha256": "55769c80780bbe42250c14f5480a0a7477cb5c06c9b86555122abdb1d23407a2",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 556,
+      "npz": "frame_000556.npz",
+      "npz_sha256": "0290bc687cccfee83419ca08427cc8507a937a9d07d36d69ddd5ebdc48eb47e4",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 570,
+      "npz": "frame_000570.npz",
+      "npz_sha256": "38ba869efc54fcf5da4cc3d7ae5355ff54fef99bec0b6254a3d996a897de84c9",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 584,
+      "npz": "frame_000584.npz",
+      "npz_sha256": "307d6e7f2472cc680ab8107e9cd324986a7c4eb15e56115322b0b0617240bbbf",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 598,
+      "npz": "frame_000598.npz",
+      "npz_sha256": "5b55e0e369be3483bb60e270807326e5d32994f12dea104fe3f4eb16c2638fa5",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 612,
+      "npz": "frame_000612.npz",
+      "npz_sha256": "6c0d8ceffdfb5a4f80b7be67b3bbb5873beb1973fd635685e244fc00590c567d",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 626,
+      "npz": "frame_000626.npz",
+      "npz_sha256": "9d116c67a463a67386b68fdb60a8b7f212ab39bc69401fba2b3a1a11149c697b",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 761,
+      "npz": "frame_000761.npz",
+      "npz_sha256": "f8d2369f1368fd7906a2cce5e1f3c54ddb99b7e3234ff2544cde44104a445890",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 775,
+      "npz": "frame_000775.npz",
+      "npz_sha256": "00f7d3350ce238c03ed653ba4b75837b7f647103418ec3fbbcba92b98bed84e8",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 910,
+      "npz": "frame_000910.npz",
+      "npz_sha256": "b2a22b999c48b2c116eaac986581e035081d4d6d36dd7795b6e1e71f34a4a034",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 924,
+      "npz": "frame_000924.npz",
+      "npz_sha256": "4578d12b2a299ce25d54c1ade36dc3cc14c1e3959f0c92960b52d0bc569d51da",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 938,
+      "npz": "frame_000938.npz",
+      "npz_sha256": "80cd5fa17e130a6032896e84411af0c4b1edfb1b6c988fac3f1c6ac029b24667",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 952,
+      "npz": "frame_000952.npz",
+      "npz_sha256": "c0b852c1882f41c16ab886bdeac2e5ef007f5f69f6372f2d40a9f090dd9ee59f",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 965,
+      "npz": "frame_000965.npz",
+      "npz_sha256": "af393d1c72f2a3433aa7bfb9f1cb6e93699174303ba111f351ca6eb88c348524",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 979,
+      "npz": "frame_000979.npz",
+      "npz_sha256": "c73fc1e1c6f4eec6768fcb357fddd6ac946d21f503eee6835b9505a0e1e701d0",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 993,
+      "npz": "frame_000993.npz",
+      "npz_sha256": "d4197732aad3596a00482f401a9d7f63c8dbb5f94adb83b5200cbd72168f7b20",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1007,
+      "npz": "frame_001007.npz",
+      "npz_sha256": "a07754d5128f0e1be62a948e8a514c1a52529d3fc8ff5f42a42143edba2a95e0",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1021,
+      "npz": "frame_001021.npz",
+      "npz_sha256": "297b3afa0998a6f43741a4b19026984b0156a7e6185a417a96453b289ef43888",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1035,
+      "npz": "frame_001035.npz",
+      "npz_sha256": "c8066a9f6c4583d332aadbbb93bdb4cf5cb0507d435cf4ab4f74ca447b8f0149",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1170,
+      "npz": "frame_001170.npz",
+      "npz_sha256": "d72a7e6abafe0061ba1de0b83d9d57a9560a8984a49bd8c04dc8cb3ceef50f3a",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1184,
+      "npz": "frame_001184.npz",
+      "npz_sha256": "0dd089b56a0324fa11748384f308ece3b1cba0802a4a716f15c05321d2be6689",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1198,
+      "npz": "frame_001198.npz",
+      "npz_sha256": "e06868e840292877977bbd7b2adaa6d9f0a99687e1192517fb9444c1517362a9",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1212,
+      "npz": "frame_001212.npz",
+      "npz_sha256": "9ccd90c89f4830a6d551e171eb05075e0b2a1483e0717c579d8512da188ad95d",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1226,
+      "npz": "frame_001226.npz",
+      "npz_sha256": "3e78be92b3baf0c6398dae5cea3e3ac3f8ff26e934d776d3bffc0938895c15ae",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1240,
+      "npz": "frame_001240.npz",
+      "npz_sha256": "f4c98453a199a14069b622769cd95841dcaef582a496f82511e9c15beaf91180",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1254,
+      "npz": "frame_001254.npz",
+      "npz_sha256": "5757af0d15729173a31694b63b299e53f78a5a4fe0e3b953e321f40e766ccc87",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1267,
+      "npz": "frame_001267.npz",
+      "npz_sha256": "e76ee59f7ca03d6d3bfef38a2bb29d0eb0301d465db8871f25a3d3cd5c8ae05e",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1281,
+      "npz": "frame_001281.npz",
+      "npz_sha256": "1fe06c0965dfd9d75a84ae5b3b571eebe7b5187280795146cb90974d4c1a1771",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1295,
+      "npz": "frame_001295.npz",
+      "npz_sha256": "f1d965aaa3741f1ea749bb7eaea6613cdfa4c2bc695758a5323fe2317dd61bd2",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1309,
+      "npz": "frame_001309.npz",
+      "npz_sha256": "595906681a3f325ebc53666f63d43ac44be821205b944cb1504bbdb6abd1b6e5",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1323,
+      "npz": "frame_001323.npz",
+      "npz_sha256": "0f51547f1b8a610059b3b438b2f32ba099c7ee0f4197853a9b2cc930aac159bf",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1337,
+      "npz": "frame_001337.npz",
+      "npz_sha256": "030eb5f7aac07f2c5681b951cfefc0fef043d3b7f50e9487df256dc49a0da91e",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1472,
+      "npz": "frame_001472.npz",
+      "npz_sha256": "3aeaa9457927ae452f52dbe74247af28d13c518a512e139c2492fbab5e62e69f",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1486,
+      "npz": "frame_001486.npz",
+      "npz_sha256": "882a59ec304f7dafae43e7f9710506d92fd7a3409238692a3c5204b78596ba22",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1500,
+      "npz": "frame_001500.npz",
+      "npz_sha256": "02a2cd40da35fd4a939c913829c95ec9f26c4b2885c9e379478a47d65d07d7a8",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1514,
+      "npz": "frame_001514.npz",
+      "npz_sha256": "adf996e9a04cfe6426235c6ea73c6a49fd767334dced5e4932540bbcadacf55d",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1528,
+      "npz": "frame_001528.npz",
+      "npz_sha256": "f00c067113a6493b915cd05be0529115d31499ba6fd1b5967106a965dfa97c27",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1663,
+      "npz": "frame_001663.npz",
+      "npz_sha256": "73c30ebe7fd86b2a3af2ec3538ab96cbef10d3a83de42fa8a1f4b6ed732b1c5e",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    },
+    {
+      "index": 1677,
+      "npz": "frame_001677.npz",
+      "npz_sha256": "9a37435daf9a5c96a4f9882542396133ebfc88f134146171012b7eafd9fd2938",
+      "tensor_shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "tensor_dtype": "float32"
+    }
+  ],
+  "validation_entries": [
+    {
+      "index": 6,
+      "rgb": "frame_000006_rgb.bin",
+      "rgb_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+      "ref": "frame_000006_ref.npz",
+      "ref_sha256": "507a262e13201e751f849b3b0b4cb9d44ee2b14b920548386493c63dcada7697",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "index": 300,
+      "rgb": "frame_000300_rgb.bin",
+      "rgb_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+      "ref": "frame_000300_ref.npz",
+      "ref_sha256": "a76577e5a73581518ca5cdd67d1215f5f1648f5c682f69088e039fad8420ca7c",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "index": 700,
+      "rgb": "frame_000700_rgb.bin",
+      "rgb_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+      "ref": "frame_000700_ref.npz",
+      "ref_sha256": "2ad5503f737b4be58f9049585496b679caf45f2908cb9bd03e3b95077c6f1db4",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "index": 1100,
+      "rgb": "frame_001100_rgb.bin",
+      "rgb_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+      "ref": "frame_001100_ref.npz",
+      "ref_sha256": "6b4ec95b0b909b603e963d5bf67b24299ce57a543684fe5c02755fe43ea0dd85",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "index": 1400,
+      "rgb": "frame_001400_rgb.bin",
+      "rgb_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+      "ref": "frame_001400_ref.npz",
+      "ref_sha256": "5533dcf47a4d970f758c0fd556b18785560b13a31d37b1ac440a43807991bfea",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "index": 1600,
+      "rgb": "frame_001600_rgb.bin",
+      "rgb_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+      "ref": "frame_001600_ref.npz",
+      "ref_sha256": "51925401177a756570326c2abf6306db9856de4950723c5d202f0ac8a1bc9796",
+      "width": 640,
+      "height": 480
+    }
+  ],
+  "independence_note": "Calibration and heldout frames are sample-disjoint and time-guarded within one source video; they are not cross-scene or deployment-independent validation data.",
+  "calibration_step_semantics": "not fixed; selected at centers of equal buckets over usable frame indices",
+  "metadata_correction": {
+    "source_manifest": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\dataset-manifest.json",
+    "source_manifest_bytes": 23213,
+    "source_manifest_sha256": "1dc3fc929c3b2baf8c7695b1fe9a36c90c1d9ad72548b72e761d11404aca27f4",
+    "calibration_data_reused_without_modification": true,
+    "calibration_npz_verified_count": 64,
+    "calibration_npz_mismatches": []
+  }
+}

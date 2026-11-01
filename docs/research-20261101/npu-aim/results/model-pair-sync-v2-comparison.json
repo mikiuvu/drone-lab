@@ -1,0 +1,485 @@
+{
+  "scope": "Seven fixed PPM frames; one synchronous detector and reference-calibration PnP call per model in filename order.",
+  "runner": {
+    "baseline_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+    "baseline_sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442",
+    "candidate_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+    "candidate_sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442"
+  },
+  "receipt": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\model-pair-sync-v2\\receipt.json",
+  "receipt_sha256": "64630dffa4eb58fb0bf66ba676b2661a17fa25e1e5d6d2cd0ed386bf8477fa30",
+  "bf16": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\model-pair-sync-v2\\bf16.json",
+    "sha256": "a1a4b975b3bec7a522b8856c86540945fbb1bdc3f7a43ee3e1ab3912a885a6ce",
+    "model": {
+      "name": "bf16.cvimodel",
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "exit_status": 0
+  },
+  "int8v2": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\model-pair-sync-v2\\int8v2.json",
+    "sha256": "e737cd8d3d04ad952a935196bc2d3b225dbf22f040e8b5058840fcd6927b8825",
+    "model": {
+      "name": "int8v2.cvimodel",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    "exit_status": 0
+  },
+  "summary": {
+    "status": "difference-recorded",
+    "frames": 7,
+    "detection_count_total_bf16": 20,
+    "detection_count_total_int8v2": 20,
+    "all_detection_identity_sets_same": true,
+    "selected_target_same_frames": 5,
+    "selected_target_changed_frames": [
+      "frame_000842.ppm",
+      "frame_001100.ppm"
+    ],
+    "all_pnp_valid": true,
+    "pnp_attempts_per_model": 7,
+    "pnp_valid_per_model": 7,
+    "max_detection_score_abs_delta": 0.03125,
+    "max_corner_abs_delta_px": 4.0,
+    "max_pnp_position_delta_m_all_frames": 0.2123924811950179,
+    "max_pnp_position_delta_m_same_selected_target": 0.03583260908907623,
+    "physical_accuracy_claim": false
+  },
+  "per_frame": [
+    {
+      "file": "frame_000006.ppm",
+      "order": 0,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": false,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": true,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        0.04678680898674932,
+        0.17720545513940483,
+        1.0481226621714979
+      ],
+      "position_camera_m_int8v2": [
+        0.04459016044059123,
+        0.1742875993600384,
+        1.0267970754869034
+      ],
+      "position_camera_delta_m": 0.02163607622991458,
+      "reprojection_error_px_bf16": 0.038861199307430476,
+      "reprojection_error_px_int8v2": 0.40215981393359373,
+      "reprojection_error_delta_px": 0.36329861462616325,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.88671875,
+          "score_int8v2": 0.859375,
+          "score_abs_delta": 0.02734375,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.953125,
+          "score_int8v2": 0.9453125,
+          "score_abs_delta": 0.0078125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.93359375,
+          "score_int8v2": 0.9375,
+          "score_abs_delta": 0.00390625,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_000300.ppm",
+      "order": 1,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": false,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": true,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        -0.16312509782544116,
+        0.1875072156037964,
+        1.049647710418401
+      ],
+      "position_camera_m_int8v2": [
+        -0.16018532091367904,
+        0.18609936952344092,
+        1.039798638615217
+      ],
+      "position_camera_delta_m": 0.010374417297428192,
+      "reprojection_error_px_bf16": 0.11560066520954349,
+      "reprojection_error_px_int8v2": 0.5609519498293795,
+      "reprojection_error_delta_px": 0.445351284619836,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.86328125,
+          "score_int8v2": 0.8671875,
+          "score_abs_delta": 0.00390625,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.95703125,
+          "score_int8v2": 0.96484375,
+          "score_abs_delta": 0.0078125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.921875,
+          "score_int8v2": 0.9375,
+          "score_abs_delta": 0.015625,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_000700.ppm",
+      "order": 2,
+      "detections_count_bf16": 2,
+      "detections_count_int8v2": 2,
+      "detection_identities_same": true,
+      "detection_order_changed": false,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": true,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        0.04252417612064214,
+        0.18908297603841964,
+        1.0644947077538964
+      ],
+      "position_camera_m_int8v2": [
+        0.042489064644962514,
+        0.18768957186375354,
+        1.0625258781916123
+      ],
+      "position_camera_delta_m": 0.002412280633555183,
+      "reprojection_error_px_bf16": 0.3421880678485969,
+      "reprojection_error_px_int8v2": 0.6250247810810596,
+      "reprojection_error_delta_px": 0.28283671323246273,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.8828125,
+          "score_int8v2": 0.859375,
+          "score_abs_delta": 0.0234375,
+          "max_corner_abs_delta_px": 4.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.9609375,
+          "score_int8v2": 0.94921875,
+          "score_abs_delta": 0.01171875,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_000842.ppm",
+      "order": 3,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": true,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 4,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": false,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        0.04409545160378728,
+        0.18869728386701826,
+        1.0622043005512039
+      ],
+      "position_camera_m_int8v2": [
+        0.25525630113174475,
+        0.19325992614409063,
+        1.084583844564852
+      ],
+      "position_camera_delta_m": 0.2123924811950179,
+      "reprojection_error_px_bf16": 0.34273211223819694,
+      "reprojection_error_px_int8v2": 0.366070030751067,
+      "reprojection_error_delta_px": 0.023337918512870037,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.921875,
+          "score_int8v2": 0.890625,
+          "score_abs_delta": 0.03125,
+          "max_corner_abs_delta_px": 4.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.96484375,
+          "score_int8v2": 0.9453125,
+          "score_abs_delta": 0.01953125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.953125,
+          "score_int8v2": 0.96875,
+          "score_abs_delta": 0.015625,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_001100.ppm",
+      "order": 4,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": true,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 4,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": false,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        0.04669758888204326,
+        0.18832700406472605,
+        1.046206706137756
+      ],
+      "position_camera_m_int8v2": [
+        0.24821676282908842,
+        0.18642069469971126,
+        1.045710263270146
+      ],
+      "position_camera_delta_m": 0.20152880176097757,
+      "reprojection_error_px_bf16": 0.484048074359881,
+      "reprojection_error_px_int8v2": 0.4192109848496697,
+      "reprojection_error_delta_px": -0.06483708951021133,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.93359375,
+          "score_int8v2": 0.91015625,
+          "score_abs_delta": 0.0234375,
+          "max_corner_abs_delta_px": 4.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.9609375,
+          "score_int8v2": 0.9296875,
+          "score_abs_delta": 0.03125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.953125,
+          "score_int8v2": 0.953125,
+          "score_abs_delta": 0.0,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_001400.ppm",
+      "order": 5,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": false,
+      "selected_target_bf16": {
+        "class_id": 4,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 4,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": true,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        -0.08739103981423436,
+        0.19166495674362496,
+        1.0694112113376022
+      ],
+      "position_camera_m_int8v2": [
+        -0.08257420624632053,
+        0.18637649321446229,
+        1.0342998721149197
+      ],
+      "position_camera_delta_m": 0.03583260908907623,
+      "reprojection_error_px_bf16": 0.19033612295373983,
+      "reprojection_error_px_int8v2": 0.4585966219880249,
+      "reprojection_error_delta_px": 0.26826049903428506,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.8515625,
+          "score_int8v2": 0.85546875,
+          "score_abs_delta": 0.00390625,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.94140625,
+          "score_int8v2": 0.93359375,
+          "score_abs_delta": 0.0078125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.95703125,
+          "score_int8v2": 0.9375,
+          "score_abs_delta": 0.01953125,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    },
+    {
+      "file": "frame_001600.ppm",
+      "order": 6,
+      "detections_count_bf16": 3,
+      "detections_count_int8v2": 3,
+      "detection_identities_same": true,
+      "detection_order_changed": false,
+      "selected_target_bf16": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_int8v2": {
+        "class_id": 3,
+        "color_id": 0,
+        "size": 0
+      },
+      "selected_target_same": true,
+      "pnp_valid": true,
+      "position_camera_m_bf16": [
+        -0.27464248915451434,
+        0.19325543637403386,
+        1.0227004570860219
+      ],
+      "position_camera_m_int8v2": [
+        -0.2668666989268147,
+        0.18499208066936906,
+        0.9951377557337888
+      ],
+      "position_camera_delta_m": 0.029806852685236574,
+      "reprojection_error_px_bf16": 0.3823514240458462,
+      "reprojection_error_px_int8v2": 0.5132216832444044,
+      "reprojection_error_delta_px": 0.13087025919855821,
+      "detections": [
+        {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score_bf16": 0.875,
+          "score_int8v2": 0.85546875,
+          "score_abs_delta": 0.01953125,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.94921875,
+          "score_int8v2": 0.921875,
+          "score_abs_delta": 0.02734375,
+          "max_corner_abs_delta_px": 2.0
+        },
+        {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bf16": 0.9375,
+          "score_int8v2": 0.90625,
+          "score_abs_delta": 0.03125,
+          "max_corner_abs_delta_px": 2.0
+        }
+      ]
+    }
+  ]
+}

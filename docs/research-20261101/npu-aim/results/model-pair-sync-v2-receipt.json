@@ -1,0 +1,131 @@
+{
+  "started": "2026-11-01T15:55:30.296840+00:00",
+  "remote_dir": "/root/npu-sync-pair-20261101-235529",
+  "runner": {
+    "baseline_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+    "baseline_sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442",
+    "candidate_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+    "candidate_sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442"
+  },
+  "uploads": [
+    {
+      "name": "sync-baseline",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+      "sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442"
+    },
+    {
+      "name": "sync-candidate",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase2\\build\\sync-runner\\npu_sync_fixture_runner",
+      "sha256": "40a29f11280716fe8d38d8d322a47cab670285fc95f9d585bb78dd1eb7f0e442"
+    },
+    {
+      "name": "bf16.cvimodel",
+      "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "name": "int8v2.cvimodel",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    {
+      "name": "npu-vision.json",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\model-pair-sync-v2\\npu-vision.json",
+      "sha256": "485ab561d72dc8ae75aabeb8beec09e69fd3eee6c375b7bb8aaa16017df2a729"
+    },
+    {
+      "name": "frames/frame_000006.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "name": "frames/frame_000300.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "name": "frames/frame_000700.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "name": "frames/frame_000842.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "name": "frames/frame_001100.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "name": "frames/frame_001400.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "name": "frames/frame_001600.ppm",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ],
+  "runs": {
+    "bf16": {
+      "command": "/root/npu-sync-pair-20261101-235529/sync-baseline /root/npu-sync-pair-20261101-235529/bf16.cvimodel /root/npu-sync-pair-20261101-235529/npu-vision.json /root/npu-sync-pair-20261101-235529/frames /root/npu-sync-pair-20261101-235529/bf16.json",
+      "exit_status": 0
+    },
+    "int8v2": {
+      "command": "/root/npu-sync-pair-20261101-235529/sync-candidate /root/npu-sync-pair-20261101-235529/int8v2.cvimodel /root/npu-sync-pair-20261101-235529/npu-vision.json /root/npu-sync-pair-20261101-235529/frames /root/npu-sync-pair-20261101-235529/int8v2.json",
+      "exit_status": 0
+    }
+  },
+  "cleanup": {
+    "command": "rm -rf /root/npu-sync-pair-20261101-235529",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "preflight_processes": {
+    "command": "ps -eo pid=,args= | grep -E 'algorithm_load_test|npu_forward_runner|npu_sync_fixture_runner' | grep -v grep || true",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "postflight_processes": {
+    "command": "ps -eo pid=,args= | grep -E 'algorithm_load_test|npu_forward_runner|npu_sync_fixture_runner' | grep -v grep || true",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "frame_files": [
+    {
+      "name": "frame_000006.ppm",
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "name": "frame_000300.ppm",
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "name": "frame_000700.ppm",
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "name": "frame_000842.ppm",
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "name": "frame_001100.ppm",
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "name": "frame_001400.ppm",
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "name": "frame_001600.ppm",
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ],
+  "finished": "2026-11-01T15:55:37.908721+00:00"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "generated_on": "2026-11-01",
+  "command_argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/python",
+    "-B",
+    "tests/test_npu_armor_datasets.py",
+    "-v"
+  ],
+  "execution_mode": "independent native process launched from PowerShell 7",
+  "exit_code": 0,
+  "exit_code_scope": "unittest suite process",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "status": "OK",
+    "elapsed_seconds": 0.001
+  },
+  "source_commit": "8fcb4c8146a774e3b812533d06bad3a376c79cbd",
+  "sources": [
+    {
+      "path": "scripts/npu_armor_datasets.py",
+      "bytes": 11352,
+      "sha256": "2b8f99707dc92b969cf377e727bbb312b7168211c881644133fb9682a4bbbe66"
+    },
+    {
+      "path": "tests/test_npu_armor_datasets.py",
+      "bytes": 3300,
+      "sha256": "e983d4f3599590716d4b51cab23fbee37ec7092ebacd2fe06734ca7fe648ab73"
+    }
+  ],
+  "tests": [
+    {
+      "name": "test_actual_selection_is_exact_deterministic_and_time_guarded",
+      "status": "ok",
+      "passed": true,
+      "covers": [
+        "exactly 64 unique frames",
+        "deterministic result",
+        "all heldout neighborhoods excluded"
+      ]
+    },
+    {
+      "name": "test_each_guard_is_closed_at_both_boundaries",
+      "status": "ok",
+      "passed": true,
+      "covers": [
+        "closed lower boundary",
+        "closed upper boundary"
+      ]
+    },
+    {
+      "name": "test_insufficient_usable_frames_fail_instead_of_shrinking",
+      "status": "ok",
+      "passed": true,
+      "covers": [
+        "explicit failure when requested count is unavailable"
+      ]
+    },
+    {
+      "name": "test_single_calibration_frame_has_no_consecutive_spacing",
+      "status": "ok",
+      "passed": true,
+      "covers": [
+        "single-frame spacing is null",
+        "available spacing remains exact"
+      ]
+    },
+    {
+      "name": "test_video_endpoints_are_clipped_and_out_of_range_heldout_fails",
+      "status": "ok",
+      "passed": true,
+      "covers": [
+        "clipped guard intervals",
+        "heldout outside video range rejected"
+      ]
+    }
+  ],
+  "raw_log": {
+    "path": "docs/research-20261101/npu-aim/results/raw/test_npu_armor_datasets.log",
+    "bytes": 771,
+    "sha256": "c35541742f4457a84d03bbe9ab6c6860c242aeb91d51b5e38a3f37d28a882825",
+    "note": "Raw process log retained. WSL stderr includes host warning text with mixed-byte rendering; test result lines are unchanged."
+  },
+  "reproduction_validation": {
+    "mode": "Validate",
+    "parser_exit_code": 0,
+    "validate_exit_code": 0,
+    "result": "validation-mode=ok",
+    "script": "docs/research-20261101/npu-aim/reproduce-v2.ps1",
+    "script_sha256": "d1472f8b96653caa83115def90e121345f6fe9ef08fc6695897fe3021ee6d1b4"
+  }
+}

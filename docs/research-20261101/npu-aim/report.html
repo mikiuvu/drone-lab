@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LicheeRV Nano 装甲视觉链路实验报告</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #5f6b78;
+      --line: #dce2e8;
+      --panel: #ffffff;
+      --wash: #f4f6f8;
+      --navy: #102a43;
+      --blue: #1d5f9f;
+      --cyan: #0f7b8a;
+      --amber: #a76612;
+      --green: #26734d;
+      --red: #9c3d3d;
+      --shadow: 0 18px 50px rgba(16, 42, 67, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 3%, rgba(15, 123, 138, 0.10), transparent 28rem),
+        linear-gradient(180deg, #edf2f5 0, var(--wash) 18rem, var(--wash) 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    code, pre {
+      font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    code {
+      background: #eef2f5;
+      border: 1px solid #dde4ea;
+      border-radius: 0.35rem;
+      padding: 0.08rem 0.32rem;
+      font-size: 0.9em;
+    }
+    pre {
+      overflow: auto;
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 0.8rem;
+      background: #12202d;
+      color: #dbe8f2;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    header, nav, section, footer {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+      padding: 46px 50px 40px;
+      border-radius: 22px;
+      color: #f7fbff;
+      background:
+        linear-gradient(132deg, rgba(29, 95, 159, 0.72), transparent 48%),
+        linear-gradient(145deg, #102a43, #173f50 66%, #123239);
+      box-shadow: 0 24px 70px rgba(16, 42, 67, 0.20);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -130px;
+      top: -210px;
+      border: 80px solid rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      color: #d9edf7;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #72d6a6;
+      box-shadow: 0 0 0 5px rgba(114,214,166,0.12);
+    }
+    h1 {
+      max-width: 860px;
+      margin: 22px 0 12px;
+      font-size: clamp(2.15rem, 5vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+    h1 span {
+      color: #87d7e4;
+      font-weight: 600;
+    }
+    .hero p {
+      max-width: 850px;
+      margin: 0;
+      color: #d8e5ed;
+      font-size: 1rem;
+    }
+    .notice {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      align-items: start;
+      max-width: 940px;
+      margin-top: 28px;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 0.8rem;
+      background: rgba(8, 24, 36, 0.35);
+      color: #d8e5ed;
+      font-size: 0.9rem;
+    }
+    .notice strong { color: #fff; }
+    nav {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 12px 0;
+      background: rgba(244,246,248,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220,226,232,0.82);
+    }
+    nav a {
+      flex: 0 0 auto;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      color: #425466;
+      font-size: 0.83rem;
+      text-decoration: none;
+    }
+    nav a:hover { background: #e5ebf0; color: var(--navy); }
+    section { padding: 47px 0 8px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+    .section-head .index {
+      color: var(--cyan);
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.55rem, 2.7vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lede {
+      max-width: 850px;
+      margin: -8px 0 22px 8.5rem;
+      color: var(--muted);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--accent);
+    }
+    .kpi.baseline { --accent: #6c7d8e; }
+    .kpi.control { --accent: var(--blue); }
+    .kpi.scalar { --accent: var(--cyan); }
+    .kpi.rvv { --accent: var(--green); }
+    .kpi .label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .kpi .value {
+      margin: 9px 0 2px;
+      color: var(--navy);
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 720;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .kpi .value small { font-size: 0.34em; letter-spacing: 0; color: var(--muted); }
+    .kpi .meta { color: var(--muted); font-size: 0.83rem; }
+    .card {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .card-body { padding: 24px; }
+    .chart-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .chart-title strong { color: var(--navy); font-size: 1.05rem; }
+    .chart-title span { color: var(--muted); font-size: 0.82rem; }
+    .bars { display: grid; gap: 17px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr) 8.5rem;
+      gap: 14px;
+      align-items: center;
+    }
+    .bar-label { color: #344454; font-size: 0.9rem; font-weight: 600; }
+    .bar-track {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e9eef2;
+    }
+    .bar-fill {
+      display: block;
+      height: 100%;
+      width: var(--width);
+      border-radius: inherit;
+      background: var(--fill);
+    }
+    .bar-baseline { --fill: linear-gradient(90deg, #6c7d8e, #9aa8b3); --width: 32.1%; }
+    .bar-control { --fill: linear-gradient(90deg, #1d5f9f, #5c9ed1); --width: 34.8%; }
+    .bar-scalar { --fill: linear-gradient(90deg, #0f7b8a, #4bb7c2); --width: 89.4%; }
+    .bar-rvv { --fill: linear-gradient(90deg, #26734d, #61b47f); --width: 99.8%; }
+    .bar-time-baseline { --fill: #8d99a3; --width: 99.8%; }
+    .bar-time-control { --fill: #4f86b0; --width: 91.8%; }
+    .bar-time-scalar { --fill: #47a6b2; --width: 35.8%; }
+    .bar-time-rvv { --fill: #4e9d6b; --width: 27.7%; }
+    .bar-value {
+      color: var(--navy);
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 850px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.82rem 0.95rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f4f7;
+      color: #405263;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fafb; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tag {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .tag.ok { background: #e8f5ee; color: var(--green); }
+    .tag.scope { background: #eef3f8; color: var(--blue); }
+    .tag.warn { background: #fff3dc; color: var(--amber); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .note {
+      padding: 19px 21px;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: var(--panel);
+    }
+    .note h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .note p, .note ul { margin: 0; color: #495a69; font-size: 0.89rem; }
+    .note ul { padding-left: 1.15rem; }
+    .note li + li { margin-top: 0.35rem; }
+    .callout {
+      margin-top: 18px;
+      padding: 19px 22px;
+      border-left: 4px solid var(--cyan);
+      border-radius: 0.35rem 0.9rem 0.9rem 0.35rem;
+      background: #eaf5f6;
+      color: #244953;
+    }
+    .callout strong { color: #15454d; }
+    details {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    summary {
+      cursor: pointer;
+      padding: 1rem 1.1rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    details > div { padding: 0 1.1rem 1.1rem; }
+    .evidence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .evidence a {
+      display: block;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--panel);
+      text-decoration: none;
+    }
+    .evidence a:hover { border-color: #a9c8d3; box-shadow: 0 8px 30px rgba(16,42,67,0.07); }
+    .evidence strong { display: block; color: var(--navy); font-size: 0.91rem; }
+    .evidence span { color: var(--muted); font-size: 0.78rem; }
+    footer {
+      margin-top: 58px;
+      padding: 24px 0 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 1100px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .hero { padding: 34px 25px 30px; border-radius: 16px; }
+      .kpis, .grid-2, .evidence { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 0.2rem; }
+      .lede { margin-left: 0; }
+      .bar-row { grid-template-columns: 8.6rem minmax(0,1fr); }
+      .bar-value { grid-column: 2; text-align: left; }
+    }
+    @media print {
+      nav { display: none; }
+      body { background: white; }
+      header, section, footer { width: 100%; }
+      .hero, .card, .kpi, .table-wrap, details { box-shadow: none; break-inside: avoid; }
+      .hero { margin-top: 0; }
+      section { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>固定七帧回放 · 2026-11-01 至 2026-11-02</div>
+    <h1>LicheeRV Nano 装甲视觉链路<br><span>默认模型优化与混合 INT8 实验</span></h1>
+    <p>同一 BF16 模型验证 C906 RVV 输入预处理与零拷贝输出；混合 INT8 模型另测 24 Hz 对比和 30 Hz 调度容量。报告优先给出完成请求/s、frame compute、frame age、进程负载，以及检测目标和 PnP 差异。</p>
+    <div class="notice">
+      <strong>结论边界</strong>
+      <span>数据来自固定 PPM 帧回放，不是实时摄像头；PnP 使用参考标定，只用于计算成本与相对比较。INT8 保持实验状态，不默认启用。</span>
+    </div>
+  </header>
+
+  <nav aria-label="报告目录">
+    <a href="#results">结果总览</a>
+    <a href="#stages">阶段耗时</a>
+    <a href="#detections">检测与 PnP</a>
+    <a href="#models">模型映射</a>
+    <a href="#build">构建与运行</a>
+    <a href="#evidence">证据与限制</a>
+  </nav>
+
+  <main>
+    <section id="results">
+      <div class="section-head">
+        <div class="index">01 / Results</div>
+        <h2>原模型优化约 8.35 请求/s；混合 INT8 达 23.9 请求/s</h2>
+      </div>
+      <p class="lede">完成请求/s（回放 FPS）定义为 <code>vision_pipeline.completed / elapsed_s</code>。回放循环复用 7 张固定 PPM 帧，不代表新增相机画面率。24 Hz 四组使用相同输入负载；30 Hz 只测 INT8 最佳模型容量，且未处理完全部提交帧，不并入同负载 A/B。</p>
+
+      <div class="kpis">
+        <article class="kpi baseline">
+          <div class="label">BF16 baseline</div>
+          <div class="value">7.70 <small>请求/s</small></div>
+          <div class="meta">154 completed · 129.75–129.80 ms frame compute</div>
+        </article>
+        <article class="kpi control">
+          <div class="label">BF16 原模型 · zero-copy · C906 RVV0.7</div>
+          <div class="value">8.35 <small>请求/s</small></div>
+          <div class="meta">167 completed · 119.36–119.40 ms frame compute</div>
+        </article>
+        <article class="kpi scalar">
+          <div class="label">v2 INT8 · zero-copy · scalar</div>
+          <div class="value">21.45 <small>请求/s</small></div>
+          <div class="meta">429 completed · 46.51 ms frame compute</div>
+        </article>
+        <article class="kpi rvv">
+          <div class="label">v2 INT8 · zero-copy · C906 RVV0.7</div>
+          <div class="value">23.90–23.95 <small>请求/s</small></div>
+          <div class="meta">478–479 completed · 35.93–36.05 ms frame compute</div>
+        </article>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="chart-title">
+            <strong>完成请求吞吐</strong>
+            <span>24 Hz 四组，3 次运行范围；条长按 24 Hz 调度上限归一</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label">BF16 baseline</div>
+              <div class="bar-track"><span class="bar-fill bar-baseline"></span></div>
+              <div class="bar-value">7.70 请求/s</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">BF16 + RVV</div>
+              <div class="bar-track"><span class="bar-fill bar-control"></span></div>
+              <div class="bar-value">8.35 请求/s</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">v2 scalar</div>
+              <div class="bar-track"><span class="bar-fill bar-scalar"></span></div>
+              <div class="bar-value">21.45 请求/s</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">v2 RVV0.7</div>
+              <div class="bar-track"><span class="bar-fill bar-rvv"></span></div>
+              <div class="bar-value">23.90–23.95 请求/s</div>
+            </div>
+          </div>
+          <div class="chart-title" style="margin-top:28px">
+            <strong>Frame compute service time</strong>
+            <span>请求进入视觉处理到结果完成；条长按 130 ms 归一</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label">BF16 baseline</div>
+              <div class="bar-track"><span class="bar-fill bar-time-baseline"></span></div>
+              <div class="bar-value">129.75–129.80 ms</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">BF16 + RVV</div>
+              <div class="bar-track"><span class="bar-fill bar-time-control"></span></div>
+              <div class="bar-value">119.36–119.40 ms</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">v2 scalar</div>
+              <div class="bar-track"><span class="bar-fill bar-time-scalar"></span></div>
+              <div class="bar-value">46.51 ms</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">v2 RVV0.7</div>
+              <div class="bar-track"><span class="bar-fill bar-time-rvv"></span></div>
+              <div class="bar-value">35.93–36.05 ms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>变体</th>
+              <th>completed / polled</th>
+              <th>完成请求/s（回放 FPS）</th>
+              <th>frame compute mean / p95</th>
+              <th>frame age mean / p95</th>
+              <th>进程 CPU</th>
+              <th>峰值 RSS</th>
+              <th>最高温度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BF16 baseline</td>
+              <td class="num">154/153、154/153、154/153</td>
+              <td class="num">7.70</td>
+              <td class="num">129.75–129.80 / 130.52–130.72 ms</td>
+              <td class="num">155.95–156.21 / 170–180 ms</td>
+              <td class="num">19.27–19.47%</td>
+              <td class="num">55,516–55,620 KiB</td>
+              <td class="num">64.37–66.82 °C</td>
+            </tr>
+            <tr>
+              <td>BF16 + zero-copy + C906 RVV0.7</td>
+              <td class="num">167/167、167/167、167/167</td>
+              <td class="num">8.35</td>
+              <td class="num">119.36–119.40 / 119.73–120.19 ms</td>
+              <td class="num">145.09–145.51 / 160–170 ms</td>
+              <td class="num">12.03–12.12%</td>
+              <td class="num">55,168–55,528 KiB</td>
+              <td class="num">64.37–65.77 °C</td>
+            </tr>
+            <tr>
+              <td>v2 scalar</td>
+              <td class="num">429/429、429/429、429/429</td>
+              <td class="num">21.45</td>
+              <td class="num">46.51 / 47.80–47.82 ms</td>
+              <td class="num">71.91–72.35 / 90 ms</td>
+              <td class="num">40.77–40.95%</td>
+              <td class="num">54,820–54,988 KiB</td>
+              <td class="num">64.72–66.12 °C</td>
+            </tr>
+            <tr>
+              <td>v2 RVV0.7</td>
+              <td class="num">478/477、479/478、478/477</td>
+              <td class="num">23.90–23.95</td>
+              <td class="num">35.93–36.05 / 35.86–35.94 ms</td>
+              <td class="num">40.36–40.50 / 40 ms</td>
+              <td class="num">22.04–22.30%</td>
+              <td class="num">54,952–55,108 KiB</td>
+              <td class="num">65.42–66.47 °C</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lede"><code>frame_compute</code> 是视觉处理线程的服务时间；<code>frame_age</code> 是从回放请求时标到主循环 poll 取回结果的帧龄，包含待处理等待和 poll 时序。</p>
+
+      <div class="callout">
+        <strong>变量拆分：</strong>原 BF16 模型改用零拷贝与 C906 RVV 后，完整链路从 7.70 增至 8.35 请求/s，约 1.08 倍；7 帧同步对照中，检测、选中目标和 PnP 输出逐帧一致。混合 INT8 的 RVV 版达到 23.90–23.95 请求/s，相对原 baseline 约 3.1 倍，同时改变模型语义风险。v2 内部 scalar 到 RVV 约 1.11 倍。
+      </div>
+      <div class="callout">
+        <strong>采用路径：</strong>保持原 BF16 模型语义的优先候选为 zero-copy + C906 RVV 预处理。混合 INT8 仅作为高速实验，不默认启用；两条路径都仍需实时相机和整车联调验证。
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="chart-title">
+            <strong>30 Hz 调度容量</strong>
+            <span>v2 INT8 · zero-copy · C906 RVV0.7</span>
+          </div>
+          <p>三次运行分别提交 600、600、599 帧，完成并 poll 546、546、545 帧，另有 53、53、52 帧因待处理请求被新请求替换而未处理。该结果衡量处理能力，不能表述为“30 Hz 全数处理”。</p>
+          <div class="table-wrap" style="margin-top:14px">
+            <table>
+              <thead>
+                <tr>
+                  <th>run</th>
+                  <th>completed / polled</th>
+                  <th>submitted</th>
+                  <th>完成请求/s（回放 FPS）</th>
+                  <th>frame mean / p95 / max</th>
+                  <th>age mean / p95</th>
+                  <th>进程 CPU</th>
+                  <th>峰值 RSS</th>
+                  <th>最高温度</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td class="num">546 / 546</td><td class="num">600</td><td class="num">27.29986</td><td class="num">36.385 / 37.204 / 146.397 ms</td><td class="num">56.777 / 70 ms</td><td class="num">24.531%</td><td class="num">55,492 KiB</td><td class="num">65.421 °C</td></tr>
+                <tr><td>2</td><td class="num">546 / 546</td><td class="num">600</td><td class="num">27.29988</td><td class="num">36.363 / 37.234 / 136.964 ms</td><td class="num">56.538 / 70 ms</td><td class="num">24.447%</td><td class="num">55,324 KiB</td><td class="num">66.470 °C</td></tr>
+                <tr><td>3</td><td class="num">545 / 545</td><td class="num">599</td><td class="num">27.24986</td><td class="num">36.350 / 37.178 / 130.664 ms</td><td class="num">56.532 / 70 ms</td><td class="num">24.463%</td><td class="num">55,276 KiB</td><td class="num">66.820 °C</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:14px 0 0;color:var(--muted);font-size:.86rem">max 包含本进程冷启动。约 7.7 到 27.3 完成请求/s 的 3.54 倍吞吐来自不同输入负载的两组结果，只描述容量提升；24 Hz 同输入结论仍为约 3.1 倍。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stages">
+      <div class="section-head">
+        <div class="index">02 / Stages</div>
+        <h2>forward 之外，预处理和板负载共同决定吞吐</h2>
+      </div>
+      <p class="lede">下表为每组三次运行的平均阶段耗时范围。时间以 ms 计；输出复制为 0 表示解码直接读取运行时输出。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>BF16 baseline</th>
+              <th>BF16 + RVV</th>
+              <th>v2 scalar</th>
+              <th>v2 RVV0.7</th>
+              <th>v2 RVV0.7 · 30 Hz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>输入预处理</td><td class="num">13.56–13.59</td><td class="num">3.69–3.87</td><td class="num">13.58–13.60</td><td class="num">3.32–3.37</td><td class="num">3.558–3.568</td></tr>
+            <tr><td>NPU forward</td><td class="num">111.95–111.96</td><td class="num">111.94–111.95</td><td class="num">29.70–29.71</td><td class="num">29.62–29.63</td><td class="num">29.659–29.665</td></tr>
+            <tr><td>输出复制</td><td class="num">0.533–0.537</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>输出解码</td><td class="num">1.44–1.47</td><td class="num">1.355–1.375</td><td class="num">1.40–1.42</td><td class="num">1.33–1.35</td><td class="num">1.391–1.445</td></tr>
+            <tr><td>PnP</td><td class="num">2.18–2.25</td><td class="num">2.17–2.30</td><td class="num">1.75–1.77</td><td class="num">1.57–1.66</td><td class="num">1.675–1.691</td></tr>
+            <tr><td>世界投影</td><td class="num">0.0128–0.0136</td><td class="num">0.0128–0.0208</td><td class="num">0.0132–0.0142</td><td class="num">0.0126–0.0127</td><td class="num">0.0130–0.0162</td></tr>
+            <tr><td><strong>frame compute</strong></td><td class="num"><strong>129.75–129.80</strong></td><td class="num"><strong>119.36–119.40</strong></td><td class="num"><strong>46.51</strong></td><td class="num"><strong>35.93–36.05</strong></td><td class="num"><strong>36.350–36.385</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="note">
+          <h3>CPU 不按单帧误读</h3>
+          <p>BF16 + RVV 在完成请求/s 从 7.70 增至 8.35 时，进程 CPU 从约 19.4% 降至约 12.1%。INT8 scalar 的约 40.9% 对应 21.45 请求/s，不表示单帧 CPU 成本变差；INT8 RVV 在约 3 倍完成请求吞吐下保持约 22.1% 的进程 CPU。</p>
+        </div>
+        <div class="note">
+          <h3>p95 与 mean</h3>
+          <p>每次 20 s 测量都是独立进程，初始化尖峰仍进入样本，因此 p95 可能低于 mean。RVV frame compute 的 mean 为 35.93–36.05 ms，p95 为 35.86–35.94 ms。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="detections">
+      <div class="section-head">
+        <div class="index">03 / Detection</div>
+        <h2>原模型路径逐帧一致；混合 INT8 两帧换目标</h2>
+      </div>
+      <p class="lede">所有运行均无 NPU error、failed 或 early stop。同一 BF16 模型的 generic/RVV 7 帧检测、选中目标和 PnP 完全一致；混合 INT8 的 20 个检测身份集合也一致，但 842 与 1100 两帧选中目标不同。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>变体</th>
+              <th>completed / polled</th>
+              <th>detected results</th>
+              <th>decoded candidates</th>
+              <th>PnP valid</th>
+              <th>pending_replaced（待处理请求被新请求替换）</th>
+              <th>errors / failed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>BF16 baseline</td><td class="num">154/153 × 3</td><td class="num">153 / 153 / 153</td><td class="num">439 / 438 / 438</td><td class="num">153 / 153 / 153</td><td class="num">325 / 325 / 325</td><td><span class="tag ok">0 / 0</span></td></tr>
+            <tr><td>BF16 + zero-copy + RVV</td><td class="num">167/167 × 3</td><td class="num">167 / 167 / 167</td><td class="num">477 / 477 / 477</td><td class="num">167 / 167 / 167</td><td class="num">311 / 311 / 311</td><td><span class="tag ok">0 / 0</span></td></tr>
+            <tr><td>v2 scalar</td><td class="num">429/429 × 3</td><td class="num">429 / 429 / 429</td><td class="num">1226 / 1226 / 1224</td><td class="num">429 / 429 / 429</td><td class="num">50 / 50 / 50</td><td><span class="tag ok">0 / 0</span></td></tr>
+            <tr><td>v2 RVV0.7</td><td class="num">478/477、479/478、478/477</td><td class="num">477 / 478 / 477</td><td class="num">1363 / 1365 / 1363</td><td class="num">477 / 478 / 477</td><td class="num">2 / 1 / 2</td><td><span class="tag ok">0 / 0</span></td></tr>
+            <tr><td>v2 RVV0.7 · 30 Hz 容量</td><td class="num">546/546、546/546、545/545</td><td class="num">546 / 546 / 545</td><td class="num">1560 / 1561 / 1558</td><td class="num">546 / 546 / 545</td><td class="num">53 / 53 / 52</td><td><span class="tag ok">0 / 0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>PnP 口径：</strong>参考标定仅用于阶段成本与相对差异。当前表格不把候选数量、PnP valid 数量或固定批次结果当作实物定位精度。
+      </div>
+
+      <div class="grid-2">
+        <div class="note">
+          <h3>同一 BF16 模型：generic → RVV</h3>
+          <p>7/7 帧 decode 成功，20 个检测逐字段相同，选中目标相同，PnP 输出相同。RVV 预处理均值 3.581 ms，generic 为 12.939 ms；forward 最大绝对差 0.0226 ms。fixture 不输出 forward raw tensor，因此该对照证明检测与 PnP 输出一致，不是原始张量逐值证明。</p>
+        </div>
+        <div class="note">
+          <h3>混合 INT8：存在目标选择风险</h3>
+          <p>842 和 1100 两帧从 class 3 选为 class 4，不能因 20 个检测身份集合相同而宣称自瞄语义或精度不变。该模型保持 <code>precision_pass=false</code>。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>同步模型替换指标</th>
+              <th>结果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>检测身份集合一致</td><td class="num">7 / 7 帧；BF16 20 个，v2 INT8 20 个</td></tr>
+            <tr><td>选中目标一致</td><td class="num">5 / 7 帧</td></tr>
+            <tr><td>选中目标改变</td><td class="num">frame 842、1100：class 3 → class 4；两帧检测顺序也改变</td></tr>
+            <tr><td>PnP 有效</td><td class="num">两个模型各 7 / 7</td></tr>
+            <tr><td>最大 score 绝对差</td><td class="num">0.03125</td></tr>
+            <tr><td>最大关键点单坐标绝对差</td><td class="num">4.0 px</td></tr>
+            <tr><td>最大参考 PnP 输出差，全部帧（含换目标帧，不代表同目标误差）</td><td class="num">0.212392 m</td></tr>
+            <tr><td>最大参考 PnP 输出差，同选中目标（非实物定位误差）</td><td class="num">0.035833 m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>采用限制：</strong>两帧目标改变构成部署风险。七帧来自同一源视频，并与校准数据仅做到时间隔离，PnP 使用参考标定；这些数字不能形成物理精度结论，实验模型保持 <code>precision_pass=false</code>。证据见 <a href="results/model-pair-sync-v2-comparison.json">同步对照 JSON</a>。
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="section-head">
+        <div class="index">04 / Lineage</div>
+        <h2>模型与二进制边界</h2>
+      </div>
+      <p class="lede">BF16 控制组保持原模型，只替换零拷贝与 C906 RVV 预处理路径。混合 INT8 的 scalar 与 RVV 共用同一模型和零拷贝实现，只改变输入预处理 kernel。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>变体</th>
+              <th>algorithm_load_test SHA-256</th>
+              <th>模型</th>
+              <th>模型 SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>BF16 baseline</td><td><code>8f35c68b…a3023c47</code></td><td>BF16 quant-input</td><td><code>dab544c5…6e531d88</code></td></tr>
+            <tr><td>BF16 + RVV</td><td><code>15a24ab7…3129f53</code></td><td>BF16 quant-input</td><td><code>dab544c5…6e531d88</code></td></tr>
+            <tr><td>v2 scalar</td><td><code>a44a1ccf…f6aeaa40f</code></td><td>INT8 v2 · BF16 input · FP32 output</td><td><code>01b512b4…642ebfb47</code></td></tr>
+            <tr><td>v2 RVV0.7</td><td><code>15a24ab7…3129f53</code></td><td>INT8 v2 · BF16 input · FP32 output</td><td><code>01b512b4…642ebfb47</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:.86rem">完整 hash、远端路径和上传清单见 <a href="results/phase3-board-24hz-v2-r2-receipt.json">运行 receipt</a>。</p>
+    </section>
+
+    <section id="build">
+      <div class="section-head">
+        <div class="index">05 / Build</div>
+        <h2>构建与运行</h2>
+      </div>
+      <p class="lede"><code>NPU_ARMOR_DECODE_C906_RVV07</code> 默认 OFF。选项名中的 decode 是库 target 名称；RVV kernel 实际处理 RGB HWC→NCHW、查 LUT 并写 BF16 输入缓冲。</p>
+
+      <div class="grid-2">
+        <div class="note">
+          <h3>scalar</h3>
+          <p><code>-DNPU_ARMOR_DECODE_C906_RVV07=OFF</code><br>所有输入走标量预处理。</p>
+        </div>
+        <div class="note">
+          <h3>C906 RVV0.7</h3>
+          <p><code>-DNPU_ARMOR_DECODE_C906_RVV07=ON</code><br>地址与 stride 对齐的未缩放输入走 RVV；padding、resize 或未对齐时标量回退。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        configure 必须使用真实支持 RVV0.7 intrinsic 的 C906FDV toolchain。仅接受 <code>-mcpu=c906fdv</code> 但不支持相应 intrinsic 的 compiler 会令 configure 失败。该参数仅应用到 <code>npu_armor_decode</code> target。640×480 是主要实测 case；函数也处理其支持的其它对齐、未缩放尺寸。该优化不改变模型前向、输出解码/NMS 或 PnP。
+      </div>
+
+      <details>
+        <summary>完整 configure / build 示例</summary>
+        <div>
+<pre>$ErrorActionPreference = 'Stop'
+$repo = '/mnt/d/Robomaster code/drone'
+&amp; wsl.exe -d Ubuntu-22.04 --cd $repo --exec cmake `
+  -S "$repo/simulation/companion" `
+  -B "$repo/work/npu-aim-fps-20261101/int8/c906rvv-build" `
+  -G 'Unix Makefiles' `
+  -DCMAKE_SYSTEM_NAME=Linux `
+  -DCMAKE_SYSTEM_PROCESSOR=riscv64 `
+  -DCMAKE_CXX_COMPILER=/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++ `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DCOMPANION_BUILD_RUNNER=ON `
+  -DCOMPANION_BUILD_TESTS=OFF `
+  -DCOMPANION_BUILD_LOAD_TEST=ON `
+  -DCOMPANION_WITH_OPENCV=ON `
+  -DOpenCV_DIR=/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f `
+  -DCMAKE_CXX_FLAGS=-I/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers `
+  -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath-link,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib `
+  -DCOMPANION_WITH_CVI_NPU=ON `
+  -DNPU_RUNTIME_BUILD_TESTS=OFF `
+  -DNPU_RUNTIME_SDK_INCLUDE_DIR="$repo/build/npu-handoff/tpumlir/include" `
+  -DNPU_ARMOR_DECODE_C906_RVV07=ON
+if ($LASTEXITCODE -ne 0) { throw "configure failed: $LASTEXITCODE" }
+
+&amp; wsl.exe -d Ubuntu-22.04 --cd $repo --exec cmake `
+  --build "$repo/work/npu-aim-fps-20261101/int8/c906rvv-build" `
+  --target algorithm_load_test drone_companion_runner `
+  --parallel 4
+if ($LASTEXITCODE -ne 0) { throw "build failed: $LASTEXITCODE" }</pre>
+        </div>
+      </details>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="note">
+          <h3>参考帧回放</h3>
+          <p><code>algorithm_load_test --vision-backend npu</code> 读取 <code>--npu-config</code>、<code>--frames-dir</code>、terrain、poses 和输出路径。完整 argv 见运行 receipt。</p>
+        </div>
+        <div class="note">
+          <h3>生产入口</h3>
+          <p><code>drone_companion_runner --config …</code> 从 <code>companion.vision.npu</code> 读取同一 <code>NpuVisionConfig</code> schema。</p>
+        </div>
+      </div>
+
+      <p style="margin-top:18px">在现有实际相机配置中，模型入口只替换：</p>
+      <pre>{
+  "model_path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+  "library_path": "libcviruntime.so"
+}</pre>
+      <p>其余字段必须保留实际值：分辨率、内参、畸变、装甲板物点、相机到机体外参、测量方差、己方颜色、分数阈值和 NMS 阈值。<code>referencecfg</code> 只用于回放；生产运行必须使用实机相机标定和安装外参。</p>
+    </section>
+
+    <section id="evidence">
+      <div class="section-head">
+        <div class="index">06 / Evidence</div>
+        <h2>复现边界与证据</h2>
+      </div>
+      <p class="lede">测试循环为 7 张固定 PPM 帧，不包含摄像头采集。每次 20 s 测量和 5 s warmup 均为独立进程。</p>
+
+      <div class="grid-2">
+        <div class="note">
+          <h3>回放时序边界</h3>
+          <p>回放提交 <code>VisionRequest</code> 时赋当前仿真时标，<code>verify_metadata=false</code>，原视频 PTS 与当前 poses 未同步；相机未连接，采集与传感器 I/O 时延未测。因此 <code>frame_age</code> 是回放请求帧龄，不是相机曝光到结果的端到端延迟。</p>
+        </div>
+        <div class="note">
+          <h3>completed / polled</h3>
+          <p><code>completed</code> 是 worker 完成的视觉结果数，<code>polled</code> 是主循环取用的结果数；两者差额表示进程结束时尚未被主循环取回的结果数，不据此宣称运行期间的 in-flight 状态。<code>pending_replaced</code> 表示待处理请求被新请求替换。</p>
+        </div>
+        <div class="note">
+          <h3>固定帧回放</h3>
+          <p>七帧来自同一源视频。完成请求/s、frame age 和温度均描述本固定回放，不代表实时摄像头、不同场景或全部相机分辨率的性能。</p>
+        </div>
+        <div class="note">
+          <h3>PnP 与量化判断</h3>
+          <p>PnP 使用参考标定，只衡量计算成本与相对差异。INT8 量化仍标记为 experimental，<code>precision_pass=false</code>。</p>
+        </div>
+      </div>
+
+      <div class="evidence">
+        <a href="results/phase3-board-24hz-v2-r2-summary.json">
+          <strong>板端 9-run 指标汇总</strong>
+          <span>37,480 B · SHA-256 137d10b390c21959a517e5bd9f01e167212a0bd6e0ab1949b7990adeba3f4cd2</span>
+        </a>
+        <a href="results/phase3-board-24hz-v2-r2-receipt.json">
+          <strong>板端运行 receipt</strong>
+          <span>22,767 B · SHA-256 19f90ffd…dbdbb6bee</span>
+        </a>
+        <a href="results/phase3-board-24hz-bf16-rvv-summary.json">
+          <strong>BF16 原模型 + RVV 控制组</strong>
+          <span>3 次 24 Hz 运行、阶段耗时、板负载与输出计数</span>
+        </a>
+        <a href="results/phase3-board-24hz-bf16-rvv-receipt.json">
+          <strong>BF16 控制组 receipt</strong>
+          <span>warmup、3 次 measurement 命令与退出码</span>
+        </a>
+        <a href="results/phase3-board-30hz-rvv-v2-summary.json">
+          <strong>30 Hz 容量指标汇总</strong>
+          <span>3 次运行、提交/完成/poll 计数、阶段与板负载</span>
+        </a>
+        <a href="results/phase3-board-30hz-rvv-v2-receipt.json">
+          <strong>30 Hz 运行 receipt</strong>
+          <span>warmup 与 3 次 measurement 命令及退出码</span>
+        </a>
+        <a href="results/model-pair-sync-v2-comparison.json">
+          <strong>BF16 / v2 INT8 同步对照</strong>
+          <span>7 帧检测、选中目标、关键点、score 与 PnP 差异</span>
+        </a>
+        <a href="results/model-pair-sync-v2-receipt.json">
+          <strong>同步对照 receipt</strong>
+          <span>runner/model/frame hash、双模型运行退出码</span>
+        </a>
+        <a href="results/sync-bf16-generic-vs-rvv-comparison.json">
+          <strong>BF16 generic / RVV 等价对照</strong>
+          <span>7 帧检测、选中目标与 PnP 输出全部一致</span>
+        </a>
+        <a href="results/sync-bf16-generic-vs-rvv-receipt.json">
+          <strong>BF16 等价对照 receipt</strong>
+          <span>runner/model/frame hash 与双运行退出码</span>
+        </a>
+        <a href="model-manifest.json">
+          <strong>模型 manifest</strong>
+          <span>模型、tensor contract、量化与板端评估范围</span>
+        </a>
+        <a href="calibration-manifest.json">
+          <strong>校准拆分 manifest</strong>
+          <span>64 帧、逐 NPZ hash、heldout 邻域排除</span>
+        </a>
+        <a href="../../../.ai-archive/20261102-002018-18ddd680.json">
+          <strong>64 个校准 NPZ 的归档索引</strong>
+          <span>64 files · 235,946,624 B · verified and pruned</span>
+        </a>
+        <a href="npu-aim-findings.md">
+          <strong>技术说明 Markdown</strong>
+          <span>数据来源、转换、主机离线差异与复现入口</span>
+        </a>
+        <a href="reproduce-v2.ps1">
+          <strong>v2 复现脚本</strong>
+          <span>Parser、Validate 与 All 整链均已验证</span>
+        </a>
+      </div>
+
+      <div class="callout" style="margin-top:20px">
+        <strong>校准 warning：</strong>当前安装的 stripped <code>tpuc-tool</code> 没有对应源码，`inf in calibration result` 的发出点与触发条件不可可靠定位。calitable 的 `#` 首 token 与日志吻合只是线索，不作为无害证明。
+      </div>
+      <div class="callout">
+        <strong>复现验证范围：</strong>Parser、<code>Validate</code> 与 <code>All</code> 均 exit 0，定向测试为 5/5；All 的 6 个外部步骤均 exit 0，并生成 <code>reproduced-manifest.json</code>。一次重建模型为 3,573,792 B，SHA-256 <code>6634d56e2b2f8afae2b3c0c8b4aac343ef64938b8aa7e32d4467bce415a32db2</code>，其 SHA 另行记录；已核对目标芯片与张量接口，板端性能测试使用 <code>01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47</code> 模型。完整日志与哈希见 <a href="model-manifest.json">model-manifest.json</a>。
+      </div>
+      <div class="callout">
+        <strong>校准输入复原：</strong>64 个 NPZ 已按索引归档并清理本地副本；<a href="calibration-manifest.json">校准 manifest</a> 和归档 receipt 保留逐文件 SHA-256。<code>reproduce-v2.ps1 -Mode All</code> 可从源视频重新生成；归档通过独立的 <code>pwsh -NoProfile -File Invoke-AiArchive.ps1 -Action restore -Receipt ...</code> 进程恢复，并检查其 native exit。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    实验区间 2026-11-01 至 2026-11-02 · 报告日期 2026-11-02 · 固定帧回放 · 目标 LicheeRV Nano / CV181x · 实验配置，不替代生产默认模型
+  </footer>
+</body>
+</html>

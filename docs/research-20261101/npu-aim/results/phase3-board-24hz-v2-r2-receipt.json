@@ -1,0 +1,349 @@
+{
+  "started": "2026-11-01T15:38:31.528565+00:00",
+  "host": "10.132.85.1",
+  "remote_dir": "/root/npu-aim-triplet-20261101T233830",
+  "parameters": {
+    "seconds": 20.0,
+    "runs": 3,
+    "camera_hz": 24,
+    "tof_hz": 15,
+    "frames_preload": true,
+    "fixture": "offline fixed PPM frames",
+    "order": [
+      "a,b,c",
+      "c,a,b",
+      "b,c,a"
+    ],
+    "warmup": "one separate 5 s process per case before measurements",
+    "cold_start_note": "each 20 s process retains its own cold-start samples",
+    "thermal_stop_c": 85
+  },
+  "cases": {
+    "a": {
+      "label": "baseline-bf16",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\build\\full-chain\\algorithm_load_test",
+        "bytes": 690608,
+        "sha256": "8f35c68b0d288c1c13b9b2627b981b0fb3b026de449fa8184d412930a3023c47"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+        "bytes": 7664408,
+        "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-a.json"
+    },
+    "b": {
+      "label": "zero-copy-scalar-int8v2",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\zero-copy\\build-riscv\\algorithm_load_test",
+        "bytes": 690608,
+        "sha256": "a44a1ccfa78c0b9a4d3113dc5aa8dc51878f0fc86ea78c1517f79467b5eaa40f"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+        "bytes": 3573792,
+        "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-b.json"
+    },
+    "c": {
+      "label": "zero-copy-rvv-int8v2",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\build\\algorithm_load_test",
+        "bytes": 690480,
+        "sha256": "15a24ab718a8fb087e1a8d96005fc22f495ba228f133ec26d6b6543bd2129f53"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+        "bytes": 3573792,
+        "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-c.json"
+    }
+  },
+  "build_receipt": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\build\\build-receipt.json",
+    "sha256": "d08b5584f960c1c4f62b52e7947bff0aac5f338fcf45d6a89180d9a261c33e1b"
+  },
+  "uploads": [
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\build\\full-chain\\algorithm_load_test",
+      "remote": "/root/npu-aim-triplet-20261101T233830/executable-a",
+      "bytes": 690608,
+      "sha256": "8f35c68b0d288c1c13b9b2627b981b0fb3b026de449fa8184d412930a3023c47"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "remote": "/root/npu-aim-triplet-20261101T233830/model-a.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\zero-copy\\build-riscv\\algorithm_load_test",
+      "remote": "/root/npu-aim-triplet-20261101T233830/executable-b",
+      "bytes": 690608,
+      "sha256": "a44a1ccfa78c0b9a4d3113dc5aa8dc51878f0fc86ea78c1517f79467b5eaa40f"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "remote": "/root/npu-aim-triplet-20261101T233830/model-b.cvimodel",
+      "bytes": 3573792,
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\build\\algorithm_load_test",
+      "remote": "/root/npu-aim-triplet-20261101T233830/executable-c",
+      "bytes": 690480,
+      "sha256": "15a24ab718a8fb087e1a8d96005fc22f495ba228f133ec26d6b6543bd2129f53"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "remote": "/root/npu-aim-triplet-20261101T233830/model-c.cvimodel",
+      "bytes": 3573792,
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-a.json",
+      "remote": "/root/npu-aim-triplet-20261101T233830/npu-vision-a.json",
+      "bytes": 2931,
+      "sha256": "89d1106f90669a67695be19e52f181ec4621a5ceb56a09008a296ddaed22fa20"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-b.json",
+      "remote": "/root/npu-aim-triplet-20261101T233830/npu-vision-b.json",
+      "bytes": 2931,
+      "sha256": "b3ff9d3a03f4eefaa804195d5cce48486a445ce14029d3896363245855cad93e"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-c.json",
+      "remote": "/root/npu-aim-triplet-20261101T233830/npu-vision-c.json",
+      "bytes": 2931,
+      "sha256": "bffae441bdfb6492538f9a9b61f255046ee55be4dac258c3ce8f2800e461530b"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\poses.json",
+      "remote": "/root/npu-aim-triplet-20261101T233830/poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap",
+      "remote": "/root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+      "remote": "/root/npu-aim-triplet-20261101T233830/frames/frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ],
+  "runs": [
+    {
+      "key": "a",
+      "label": "warmup-baseline-bf16",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-a --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-a.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 5.0 --output /root/npu-aim-triplet-20261101T233830/warmup-baseline-bf16.json",
+      "exit_status": 0,
+      "host_wall_s": 9.437000000001717,
+      "role": "warmup"
+    },
+    {
+      "key": "b",
+      "label": "warmup-zero-copy-scalar-int8v2",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-b --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-b.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 5.0 --output /root/npu-aim-triplet-20261101T233830/warmup-zero-copy-scalar-int8v2.json",
+      "exit_status": 0,
+      "host_wall_s": 9.625,
+      "role": "warmup"
+    },
+    {
+      "key": "c",
+      "label": "warmup-zero-copy-rvv-int8v2",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-c --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-c.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 5.0 --output /root/npu-aim-triplet-20261101T233830/warmup-zero-copy-rvv-int8v2.json",
+      "exit_status": 0,
+      "host_wall_s": 9.515999999999622,
+      "role": "warmup"
+    },
+    {
+      "key": "a",
+      "label": "baseline-bf16-run-1",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-a --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-a.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/baseline-bf16-run-1.json",
+      "exit_status": 0,
+      "host_wall_s": 24.84299999999712,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-1.json",
+      "result_sha256": "d05d653cf329b36078935ca247b3aae53a76fa92a46ef8aa2b1776373aae07ca",
+      "role": "measurement",
+      "run": 1
+    },
+    {
+      "key": "b",
+      "label": "zero-copy-scalar-int8v2-run-1",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-b --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-b.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-scalar-int8v2-run-1.json",
+      "exit_status": 0,
+      "host_wall_s": 24.514999999999418,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-1.json",
+      "result_sha256": "32a9b49e386f0cbeb766af9b369f60fe1475cce496ddd491964a730b917c2bb4",
+      "role": "measurement",
+      "run": 1
+    },
+    {
+      "key": "c",
+      "label": "zero-copy-rvv-int8v2-run-1",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-c --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-c.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-rvv-int8v2-run-1.json",
+      "exit_status": 0,
+      "host_wall_s": 24.437999999998283,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-1.json",
+      "result_sha256": "1f3af0101f55c783a69b25ff3a3f45904d8c9f8d72760d8be8c26e47162ee650",
+      "role": "measurement",
+      "run": 1
+    },
+    {
+      "key": "c",
+      "label": "zero-copy-rvv-int8v2-run-2",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-c --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-c.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-rvv-int8v2-run-2.json",
+      "exit_status": 0,
+      "host_wall_s": 24.437000000001717,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-2.json",
+      "result_sha256": "abefb5ca4b99129eed1f09b1d2dbded6622e4f2fce9a22e7a19e0707bea32c92",
+      "role": "measurement",
+      "run": 2
+    },
+    {
+      "key": "a",
+      "label": "baseline-bf16-run-2",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-a --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-a.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/baseline-bf16-run-2.json",
+      "exit_status": 0,
+      "host_wall_s": 24.89100000000326,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-2.json",
+      "result_sha256": "a2af631c9c75112ca9c5d6b79f2217bf2e2d384d191256c03f9abf9d2aeabf7c",
+      "role": "measurement",
+      "run": 2
+    },
+    {
+      "key": "b",
+      "label": "zero-copy-scalar-int8v2-run-2",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-b --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-b.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-scalar-int8v2-run-2.json",
+      "exit_status": 0,
+      "host_wall_s": 24.5,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-2.json",
+      "result_sha256": "70ff33ce1385c074d157a6384c9f2c0832f3c0e79aedc3af4f4d2ce84b6b9cdd",
+      "role": "measurement",
+      "run": 2
+    },
+    {
+      "key": "b",
+      "label": "zero-copy-scalar-int8v2-run-3",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-b --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-b.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-scalar-int8v2-run-3.json",
+      "exit_status": 0,
+      "host_wall_s": 24.4220000000023,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-3.json",
+      "result_sha256": "bf99d6a77a40f4572e025798b389ac3b6d5ceaff7e2441a61784686ab48cfb66",
+      "role": "measurement",
+      "run": 3
+    },
+    {
+      "key": "c",
+      "label": "zero-copy-rvv-int8v2-run-3",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-c --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-c.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/zero-copy-rvv-int8v2-run-3.json",
+      "exit_status": 0,
+      "host_wall_s": 24.3279999999977,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-3.json",
+      "result_sha256": "edf429977db887a1398ae4830e797aaab54ff9c3254a7190203bbceee680ffa6",
+      "role": "measurement",
+      "run": 3
+    },
+    {
+      "key": "a",
+      "label": "baseline-bf16-run-3",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-aim-triplet-20261101T233830/executable-a --vision-backend npu --npu-config /root/npu-aim-triplet-20261101T233830/npu-vision-a.json --frames-dir /root/npu-aim-triplet-20261101T233830/frames --frames-preload 1 --terrain /root/npu-aim-triplet-20261101T233830/terrain.sah.rmtmap --poses /root/npu-aim-triplet-20261101T233830/poses.json --mode paced --camera-hz 24 --tof-hz 15 --seconds 20.0 --output /root/npu-aim-triplet-20261101T233830/baseline-bf16-run-3.json",
+      "exit_status": 0,
+      "host_wall_s": 24.843000000000757,
+      "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-3.json",
+      "result_sha256": "817a799737b41dd777894ea1916fb58fbf377e8220bbaf56623abd06e784f070",
+      "role": "measurement",
+      "run": 3
+    }
+  ],
+  "cleanup": {
+    "command": "rm -rf /root/npu-aim-triplet-20261101T233830",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "remote_hash_check": {
+    "command": "cd /root/npu-aim-triplet-20261101T233830 && sha256sum executable-a model-a.cvimodel npu-vision-a.json executable-b model-b.cvimodel npu-vision-b.json executable-c model-c.cvimodel npu-vision-c.json poses.json terrain.sah.rmtmap frames/frame_000006.ppm frames/frame_000300.ppm frames/frame_000700.ppm frames/frame_000842.ppm frames/frame_001100.ppm frames/frame_001400.ppm frames/frame_001600.ppm",
+    "exit_status": 0,
+    "stdout": "8f35c68b0d288c1c13b9b2627b981b0fb3b026de449fa8184d412930a3023c47  executable-a\ndab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88  model-a.cvimodel\n89d1106f90669a67695be19e52f181ec4621a5ceb56a09008a296ddaed22fa20  npu-vision-a.json\na44a1ccfa78c0b9a4d3113dc5aa8dc51878f0fc86ea78c1517f79467b5eaa40f  executable-b\n01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47  model-b.cvimodel\nb3ff9d3a03f4eefaa804195d5cce48486a445ce14029d3896363245855cad93e  npu-vision-b.json\n15a24ab718a8fb087e1a8d96005fc22f495ba228f133ec26d6b6543bd2129f53  executable-c\n01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47  model-c.cvimodel\nbffae441bdfb6492538f9a9b61f255046ee55be4dac258c3ce8f2800e461530b  npu-vision-c.json\n434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f  poses.json\n97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6  terrain.sah.rmtmap\ndba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1  frames/frame_000006.ppm\n3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463  frames/frame_000300.ppm\n74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150  frames/frame_000700.ppm\n142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d  frames/frame_000842.ppm\n51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721  frames/frame_001100.ppm\n9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860  frames/frame_001400.ppm\n684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb  frames/frame_001600.ppm\n",
+    "stderr": ""
+  },
+  "identity": {
+    "uname": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    "cpu": {
+      "command": "cat /proc/cpuinfo | head -n 24",
+      "exit_status": 0,
+      "stdout": "processor\t: 0\nhart\t\t: 0\nisa\t\t: rv64imafdvcsu\nmmu\t\t: sv39\n\n",
+      "stderr": ""
+    },
+    "model": {
+      "command": "tr '\\0' '\\n' </proc/device-tree/model 2>/dev/null || true",
+      "exit_status": 0,
+      "stdout": "LicheeRv Nano\n",
+      "stderr": ""
+    }
+  },
+  "preflight_processes": {
+    "command": "ps -eo pid=,args= | grep -E 'algorithm_load_test|npu_forward_runner' | grep -v grep || true",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "postflight_processes": {
+    "command": "ps -eo pid=,args= | grep -E 'algorithm_load_test|npu_forward_runner' | grep -v grep || true",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "finished": "2026-11-01T15:43:11.950096+00:00"
+}

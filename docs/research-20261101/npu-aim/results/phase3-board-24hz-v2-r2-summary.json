@@ -1,0 +1,1188 @@
+{
+  "schema": 1,
+  "report_date": "2026-11-01",
+  "source": {
+    "run_dir": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2",
+    "receipt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\receipt.json",
+      "bytes": 22767,
+      "sha256": "19f90ffde540a744de1a38d9bd1211cfa68c5dbaea56b1959b91641dbdbb6bee"
+    },
+    "host": "10.132.85.1",
+    "remote_dir": "/root/npu-aim-triplet-20261101T233830",
+    "started": "11/01/2026 23:38:31",
+    "finished": "11/01/2026 23:43:11"
+  },
+  "parameters": {
+    "seconds": 20.0,
+    "runs": 3,
+    "camera_hz": 24,
+    "tof_hz": 15,
+    "frames_preload": true,
+    "fixture": "offline fixed PPM frames",
+    "order": [
+      "a,b,c",
+      "c,a,b",
+      "b,c,a"
+    ],
+    "warmup": "one separate 5 s process per case before measurements",
+    "cold_start_note": "each 20 s process retains its own cold-start samples",
+    "thermal_stop_c": 85
+  },
+  "measurement_count": 9,
+  "cases": {
+    "a": {
+      "label": "baseline-bf16",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\build\\full-chain\\algorithm_load_test",
+        "bytes": 690608,
+        "sha256": "8f35c68b0d288c1c13b9b2627b981b0fb3b026de449fa8184d412930a3023c47"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\build\\npu-handoff\\tpumlir-opt-20261024\\quantinput\\infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+        "bytes": 7664408,
+        "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-a.json",
+      "runs": [
+        {
+          "case_key": "a",
+          "case_label": "baseline-bf16",
+          "run": 1,
+          "label": "baseline-bf16-run-1",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-1.json",
+          "result_sha256": "d05d653cf329b36078935ca247b3aae53a76fa92a46ef8aa2b1776373aae07ca",
+          "elapsed_s": 20.00010768,
+          "completed": 154,
+          "polled": 153,
+          "completed_fps": 7.699958543423202,
+          "submitted": 480,
+          "pending_replaced": 325,
+          "result_replaced": 0,
+          "detected_results": 153,
+          "decoded_candidates": 439,
+          "pnp_valid": 153,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 19.47429515039491,
+          "process_cpu_seconds": 3.8948799999999997,
+          "peak_rss_kib": 55620,
+          "thermal_min_c": 60.177,
+          "thermal_max_c": 64.373,
+          "frame_age_ms": {
+            "mean": 156.07843137254903,
+            "p50": 150.0,
+            "p95": 180.0,
+            "p99": 180.0,
+            "max": 240.0,
+            "samples": 153
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.587976993464048,
+            "preprocess_p95": 14.31944,
+            "forward_mean": 111.95085254901959,
+            "forward_p95": 112.034,
+            "output_copy_mean": 0.5329411764705884,
+            "output_copy_p95": 0.60176,
+            "decode_mean": 1.4415743790849669,
+            "decode_p95": 2.41888,
+            "pnp_mean": 2.2197830065359483,
+            "pnp_p95": 2.70064,
+            "world_mean": 0.012796078431372555,
+            "world_p95": 0.01308,
+            "frame_compute_mean": 129.79126196078434,
+            "frame_compute_p95": 130.64668
+          }
+        },
+        {
+          "case_key": "a",
+          "case_label": "baseline-bf16",
+          "run": 2,
+          "label": "baseline-bf16-run-2",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-2.json",
+          "result_sha256": "a2af631c9c75112ca9c5d6b79f2217bf2e2d384d191256c03f9abf9d2aeabf7c",
+          "elapsed_s": 20.00010892,
+          "completed": 154,
+          "polled": 153,
+          "completed_fps": 7.699958066028373,
+          "submitted": 480,
+          "pending_replaced": 325,
+          "result_replaced": 0,
+          "detected_results": 153,
+          "decoded_candidates": 438,
+          "pnp_valid": 153,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 19.452764060246928,
+          "process_cpu_seconds": 3.890574,
+          "peak_rss_kib": 55588,
+          "thermal_min_c": 62.625,
+          "thermal_max_c": 65.771,
+          "frame_age_ms": {
+            "mean": 155.94771241830065,
+            "p50": 160.0,
+            "p95": 170.0,
+            "p99": 180.0,
+            "max": 240.0,
+            "samples": 153
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.557554509803918,
+            "preprocess_p95": 14.39076,
+            "forward_mean": 111.96073856209149,
+            "forward_p95": 112.06656,
+            "output_copy_mean": 0.5370271895424835,
+            "output_copy_p95": 0.60604,
+            "decode_mean": 1.4371877124183006,
+            "decode_p95": 2.51076,
+            "pnp_mean": 2.2524018300653603,
+            "pnp_p95": 2.38736,
+            "world_mean": 0.013464052287581702,
+            "world_p95": 0.01336,
+            "frame_compute_mean": 129.80457568627452,
+            "frame_compute_p95": 130.5206
+          }
+        },
+        {
+          "case_key": "a",
+          "case_label": "baseline-bf16",
+          "run": 3,
+          "label": "baseline-bf16-run-3",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\baseline-bf16-run-3.json",
+          "result_sha256": "817a799737b41dd777894ea1916fb58fbf377e8220bbaf56623abd06e784f070",
+          "elapsed_s": 20.00010176,
+          "completed": 154,
+          "polled": 153,
+          "completed_fps": 7.699960822599334,
+          "submitted": 480,
+          "pending_replaced": 325,
+          "result_replaced": 0,
+          "detected_results": 153,
+          "decoded_candidates": 438,
+          "pnp_valid": 153,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 19.267526966822793,
+          "process_cpu_seconds": 3.8535250000000003,
+          "peak_rss_kib": 55516,
+          "thermal_min_c": 63.324,
+          "thermal_max_c": 66.82,
+          "frame_age_ms": {
+            "mean": 156.20915032679738,
+            "p50": 160.0,
+            "p95": 170.0,
+            "p99": 180.0,
+            "max": 230.0,
+            "samples": 153
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.576239477124192,
+            "preprocess_p95": 14.30972,
+            "forward_mean": 111.944928366013,
+            "forward_p95": 112.02768,
+            "output_copy_mean": 0.5354146405228758,
+            "output_copy_p95": 0.5982,
+            "decode_mean": 1.465974379084967,
+            "decode_p95": 2.5586,
+            "pnp_mean": 2.181251764705882,
+            "pnp_p95": 2.22408,
+            "world_mean": 0.013643660130718958,
+            "world_p95": 0.01304,
+            "frame_compute_mean": 129.75375633986928,
+            "frame_compute_p95": 130.72256
+          }
+        }
+      ],
+      "ranges": {
+        "completed_fps": {
+          "min": 7.699958066028373,
+          "max": 7.699960822599334,
+          "median": 7.699958543423202,
+          "values": [
+            7.699958543423202,
+            7.699958066028373,
+            7.699960822599334
+          ]
+        },
+        "completed": {
+          "min": 154.0,
+          "max": 154.0,
+          "median": 154.0,
+          "values": [
+            154.0,
+            154.0,
+            154.0
+          ]
+        },
+        "polled": {
+          "min": 153.0,
+          "max": 153.0,
+          "median": 153.0,
+          "values": [
+            153.0,
+            153.0,
+            153.0
+          ]
+        },
+        "pending_replaced": {
+          "min": 325.0,
+          "max": 325.0,
+          "median": 325.0,
+          "values": [
+            325.0,
+            325.0,
+            325.0
+          ]
+        },
+        "frame_age_mean_ms": {
+          "min": 155.94771241830065,
+          "max": 156.20915032679738,
+          "median": 156.07843137254903,
+          "values": [
+            156.07843137254903,
+            155.94771241830065,
+            156.20915032679738
+          ]
+        },
+        "frame_age_p95_ms": {
+          "min": 170.0,
+          "max": 180.0,
+          "median": 170.0,
+          "values": [
+            180.0,
+            170.0,
+            170.0
+          ]
+        },
+        "frame_age_p99_ms": {
+          "min": 180.0,
+          "max": 180.0,
+          "median": 180.0,
+          "values": [
+            180.0,
+            180.0,
+            180.0
+          ]
+        },
+        "frame_compute_mean_ms": {
+          "min": 129.75375633986928,
+          "max": 129.80457568627452,
+          "median": 129.79126196078434,
+          "values": [
+            129.79126196078434,
+            129.80457568627452,
+            129.75375633986928
+          ]
+        },
+        "frame_compute_p95_ms": {
+          "min": 130.5206,
+          "max": 130.72256,
+          "median": 130.64668,
+          "values": [
+            130.64668,
+            130.5206,
+            130.72256
+          ]
+        },
+        "preprocess_mean_ms": {
+          "min": 13.557554509803918,
+          "max": 13.587976993464048,
+          "median": 13.576239477124192,
+          "values": [
+            13.587976993464048,
+            13.557554509803918,
+            13.576239477124192
+          ]
+        },
+        "forward_mean_ms": {
+          "min": 111.944928366013,
+          "max": 111.96073856209149,
+          "median": 111.95085254901959,
+          "values": [
+            111.95085254901959,
+            111.96073856209149,
+            111.944928366013
+          ]
+        },
+        "output_copy_mean_ms": {
+          "min": 0.5329411764705884,
+          "max": 0.5370271895424835,
+          "median": 0.5354146405228758,
+          "values": [
+            0.5329411764705884,
+            0.5370271895424835,
+            0.5354146405228758
+          ]
+        },
+        "decode_mean_ms": {
+          "min": 1.4371877124183006,
+          "max": 1.465974379084967,
+          "median": 1.4415743790849669,
+          "values": [
+            1.4415743790849669,
+            1.4371877124183006,
+            1.465974379084967
+          ]
+        },
+        "pnp_mean_ms": {
+          "min": 2.181251764705882,
+          "max": 2.2524018300653603,
+          "median": 2.2197830065359483,
+          "values": [
+            2.2197830065359483,
+            2.2524018300653603,
+            2.181251764705882
+          ]
+        },
+        "world_mean_ms": {
+          "min": 0.012796078431372555,
+          "max": 0.013643660130718958,
+          "median": 0.013464052287581702,
+          "values": [
+            0.012796078431372555,
+            0.013464052287581702,
+            0.013643660130718958
+          ]
+        },
+        "process_cpu_percent": {
+          "min": 19.267526966822793,
+          "max": 19.47429515039491,
+          "median": 19.452764060246928,
+          "values": [
+            19.47429515039491,
+            19.452764060246928,
+            19.267526966822793
+          ]
+        },
+        "peak_rss_kib": {
+          "min": 55516.0,
+          "max": 55620.0,
+          "median": 55588.0,
+          "values": [
+            55620.0,
+            55588.0,
+            55516.0
+          ]
+        },
+        "thermal_max_c": {
+          "min": 64.373,
+          "max": 66.82,
+          "median": 65.771,
+          "values": [
+            64.373,
+            65.771,
+            66.82
+          ]
+        },
+        "detected_results": {
+          "min": 153.0,
+          "max": 153.0,
+          "median": 153.0,
+          "values": [
+            153.0,
+            153.0,
+            153.0
+          ]
+        },
+        "decoded_candidates": {
+          "min": 438.0,
+          "max": 439.0,
+          "median": 438.0,
+          "values": [
+            439.0,
+            438.0,
+            438.0
+          ]
+        },
+        "pnp_valid": {
+          "min": 153.0,
+          "max": 153.0,
+          "median": 153.0,
+          "values": [
+            153.0,
+            153.0,
+            153.0
+          ]
+        }
+      }
+    },
+    "b": {
+      "label": "zero-copy-scalar-int8v2",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\zero-copy\\build-riscv\\algorithm_load_test",
+        "bytes": 690608,
+        "sha256": "a44a1ccfa78c0b9a4d3113dc5aa8dc51878f0fc86ea78c1517f79467b5eaa40f"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+        "bytes": 3573792,
+        "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-b.json",
+      "runs": [
+        {
+          "case_key": "b",
+          "case_label": "zero-copy-scalar-int8v2",
+          "run": 1,
+          "label": "zero-copy-scalar-int8v2-run-1",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-1.json",
+          "result_sha256": "32a9b49e386f0cbeb766af9b369f60fe1475cce496ddd491964a730b917c2bb4",
+          "elapsed_s": 20.00010716,
+          "completed": 429,
+          "polled": 429,
+          "completed_fps": 21.449885071515787,
+          "submitted": 480,
+          "pending_replaced": 50,
+          "result_replaced": 0,
+          "detected_results": 429,
+          "decoded_candidates": 1226,
+          "pnp_valid": 429,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 40.95309557331391,
+          "process_cpu_seconds": 8.190662999999999,
+          "peak_rss_kib": 54872,
+          "thermal_min_c": 61.226,
+          "thermal_max_c": 64.722,
+          "frame_age_ms": {
+            "mean": 72.14452214452214,
+            "p50": 70.0,
+            "p95": 90.0,
+            "p99": 100.0,
+            "max": 150.0,
+            "samples": 429
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.589005780885783,
+            "preprocess_p95": 14.45928,
+            "forward_mean": 29.712859300699307,
+            "forward_p95": 30.00332,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.404218834498835,
+            "decode_p95": 1.82108,
+            "pnp_mean": 1.7456275990675998,
+            "pnp_p95": 2.01204,
+            "world_mean": 0.013166060606060582,
+            "world_p95": 0.01352,
+            "frame_compute_mean": 46.50604717948718,
+            "frame_compute_p95": 47.82432
+          }
+        },
+        {
+          "case_key": "b",
+          "case_label": "zero-copy-scalar-int8v2",
+          "run": 2,
+          "label": "zero-copy-scalar-int8v2-run-2",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-2.json",
+          "result_sha256": "70ff33ce1385c074d157a6384c9f2c0832f3c0e79aedc3af4f4d2ce84b6b9cdd",
+          "elapsed_s": 20.0000914,
+          "completed": 429,
+          "polled": 429,
+          "completed_fps": 21.44990197394798,
+          "submitted": 480,
+          "pending_replaced": 50,
+          "result_replaced": 0,
+          "detected_results": 429,
+          "decoded_candidates": 1226,
+          "pnp_valid": 429,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 40.86481324780346,
+          "process_cpu_seconds": 8.173,
+          "peak_rss_kib": 54820,
+          "thermal_min_c": 62.625,
+          "thermal_max_c": 65.771,
+          "frame_age_ms": {
+            "mean": 72.35431235431236,
+            "p50": 70.0,
+            "p95": 90.0,
+            "p99": 100.0,
+            "max": 150.0,
+            "samples": 429
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.574527645687647,
+            "preprocess_p95": 14.42988,
+            "forward_mean": 29.701391515151514,
+            "forward_p95": 29.9682,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.4129843356643368,
+            "decode_p95": 1.7878,
+            "pnp_mean": 1.769897062937062,
+            "pnp_p95": 2.58504,
+            "world_mean": 0.013284289044289068,
+            "world_p95": 0.0132,
+            "frame_compute_mean": 46.50593342657347,
+            "frame_compute_p95": 47.79544
+          }
+        },
+        {
+          "case_key": "b",
+          "case_label": "zero-copy-scalar-int8v2",
+          "run": 3,
+          "label": "zero-copy-scalar-int8v2-run-3",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-scalar-int8v2-run-3.json",
+          "result_sha256": "bf99d6a77a40f4572e025798b389ac3b6d5ceaff7e2441a61784686ab48cfb66",
+          "elapsed_s": 20.0001038,
+          "completed": 429,
+          "polled": 429,
+          "completed_fps": 21.449888675077776,
+          "submitted": 480,
+          "pending_replaced": 50,
+          "result_replaced": 0,
+          "detected_results": 429,
+          "decoded_candidates": 1224,
+          "pnp_valid": 429,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 40.76859341100019,
+          "process_cpu_seconds": 8.153761,
+          "peak_rss_kib": 54988,
+          "thermal_min_c": 62.625,
+          "thermal_max_c": 66.121,
+          "frame_age_ms": {
+            "mean": 71.91142191142191,
+            "p50": 70.0,
+            "p95": 90.0,
+            "p99": 90.0,
+            "max": 150.0,
+            "samples": 429
+          },
+          "stages_ms": {
+            "preprocess_mean": 13.595972773892766,
+            "preprocess_p95": 14.42404,
+            "forward_mean": 29.701339673659685,
+            "forward_p95": 30.02212,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.4206039160839163,
+            "decode_p95": 2.02512,
+            "pnp_mean": 1.742539580419579,
+            "pnp_p95": 2.0552,
+            "world_mean": 0.014237202797202794,
+            "world_p95": 0.01344,
+            "frame_compute_mean": 46.508590489510446,
+            "frame_compute_p95": 47.79836
+          }
+        }
+      ],
+      "ranges": {
+        "completed_fps": {
+          "min": 21.449885071515787,
+          "max": 21.44990197394798,
+          "median": 21.449888675077776,
+          "values": [
+            21.449885071515787,
+            21.44990197394798,
+            21.449888675077776
+          ]
+        },
+        "completed": {
+          "min": 429.0,
+          "max": 429.0,
+          "median": 429.0,
+          "values": [
+            429.0,
+            429.0,
+            429.0
+          ]
+        },
+        "polled": {
+          "min": 429.0,
+          "max": 429.0,
+          "median": 429.0,
+          "values": [
+            429.0,
+            429.0,
+            429.0
+          ]
+        },
+        "pending_replaced": {
+          "min": 50.0,
+          "max": 50.0,
+          "median": 50.0,
+          "values": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "frame_age_mean_ms": {
+          "min": 71.91142191142191,
+          "max": 72.35431235431236,
+          "median": 72.14452214452214,
+          "values": [
+            72.14452214452214,
+            72.35431235431236,
+            71.91142191142191
+          ]
+        },
+        "frame_age_p95_ms": {
+          "min": 90.0,
+          "max": 90.0,
+          "median": 90.0,
+          "values": [
+            90.0,
+            90.0,
+            90.0
+          ]
+        },
+        "frame_age_p99_ms": {
+          "min": 90.0,
+          "max": 100.0,
+          "median": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            90.0
+          ]
+        },
+        "frame_compute_mean_ms": {
+          "min": 46.50593342657347,
+          "max": 46.508590489510446,
+          "median": 46.50604717948718,
+          "values": [
+            46.50604717948718,
+            46.50593342657347,
+            46.508590489510446
+          ]
+        },
+        "frame_compute_p95_ms": {
+          "min": 47.79544,
+          "max": 47.82432,
+          "median": 47.79836,
+          "values": [
+            47.82432,
+            47.79544,
+            47.79836
+          ]
+        },
+        "preprocess_mean_ms": {
+          "min": 13.574527645687647,
+          "max": 13.595972773892766,
+          "median": 13.589005780885783,
+          "values": [
+            13.589005780885783,
+            13.574527645687647,
+            13.595972773892766
+          ]
+        },
+        "forward_mean_ms": {
+          "min": 29.701339673659685,
+          "max": 29.712859300699307,
+          "median": 29.701391515151514,
+          "values": [
+            29.712859300699307,
+            29.701391515151514,
+            29.701339673659685
+          ]
+        },
+        "output_copy_mean_ms": {
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "decode_mean_ms": {
+          "min": 1.404218834498835,
+          "max": 1.4206039160839163,
+          "median": 1.4129843356643368,
+          "values": [
+            1.404218834498835,
+            1.4129843356643368,
+            1.4206039160839163
+          ]
+        },
+        "pnp_mean_ms": {
+          "min": 1.742539580419579,
+          "max": 1.769897062937062,
+          "median": 1.7456275990675998,
+          "values": [
+            1.7456275990675998,
+            1.769897062937062,
+            1.742539580419579
+          ]
+        },
+        "world_mean_ms": {
+          "min": 0.013166060606060582,
+          "max": 0.014237202797202794,
+          "median": 0.013284289044289068,
+          "values": [
+            0.013166060606060582,
+            0.013284289044289068,
+            0.014237202797202794
+          ]
+        },
+        "process_cpu_percent": {
+          "min": 40.76859341100019,
+          "max": 40.95309557331391,
+          "median": 40.86481324780346,
+          "values": [
+            40.95309557331391,
+            40.86481324780346,
+            40.76859341100019
+          ]
+        },
+        "peak_rss_kib": {
+          "min": 54820.0,
+          "max": 54988.0,
+          "median": 54872.0,
+          "values": [
+            54872.0,
+            54820.0,
+            54988.0
+          ]
+        },
+        "thermal_max_c": {
+          "min": 64.722,
+          "max": 66.121,
+          "median": 65.771,
+          "values": [
+            64.722,
+            65.771,
+            66.121
+          ]
+        },
+        "detected_results": {
+          "min": 429.0,
+          "max": 429.0,
+          "median": 429.0,
+          "values": [
+            429.0,
+            429.0,
+            429.0
+          ]
+        },
+        "decoded_candidates": {
+          "min": 1224.0,
+          "max": 1226.0,
+          "median": 1226.0,
+          "values": [
+            1226.0,
+            1226.0,
+            1224.0
+          ]
+        },
+        "pnp_valid": {
+          "min": 429.0,
+          "max": 429.0,
+          "median": 429.0,
+          "values": [
+            429.0,
+            429.0,
+            429.0
+          ]
+        }
+      }
+    },
+    "c": {
+      "label": "zero-copy-rvv-int8v2",
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\build\\algorithm_load_test",
+        "bytes": 690480,
+        "sha256": "15a24ab718a8fb087e1a8d96005fc22f495ba228f133ec26d6b6543bd2129f53"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\int8\\recalibrated\\build-v2\\infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+        "bytes": 3573792,
+        "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+      },
+      "config": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\npu-vision-c.json",
+      "runs": [
+        {
+          "case_key": "c",
+          "case_label": "zero-copy-rvv-int8v2",
+          "run": 1,
+          "label": "zero-copy-rvv-int8v2-run-1",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-1.json",
+          "result_sha256": "1f3af0101f55c783a69b25ff3a3f45904d8c9f8d72760d8be8c26e47162ee650",
+          "elapsed_s": 20.00009492,
+          "completed": 478,
+          "polled": 477,
+          "completed_fps": 23.899886571138335,
+          "submitted": 480,
+          "pending_replaced": 2,
+          "result_replaced": 0,
+          "detected_results": 477,
+          "decoded_candidates": 1363,
+          "pnp_valid": 477,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 22.042370386910147,
+          "process_cpu_seconds": 4.408495,
+          "peak_rss_kib": 55108,
+          "thermal_min_c": 61.576,
+          "thermal_max_c": 65.421,
+          "frame_age_ms": {
+            "mean": 40.35639412997904,
+            "p50": 40.0,
+            "p95": 40.0,
+            "p99": 50.0,
+            "max": 150.0,
+            "samples": 477
+          },
+          "stages_ms": {
+            "preprocess_mean": 3.32136997903564,
+            "preprocess_p95": 3.37188,
+            "forward_mean": 29.624740964360615,
+            "forward_p95": 29.67048,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.3264831027253667,
+            "decode_p95": 1.42796,
+            "pnp_mean": 1.634465073375262,
+            "pnp_p95": 1.46444,
+            "world_mean": 0.012583731656184488,
+            "world_p95": 0.01292,
+            "frame_compute_mean": 35.95330834381548,
+            "frame_compute_p95": 35.86084
+          }
+        },
+        {
+          "case_key": "c",
+          "case_label": "zero-copy-rvv-int8v2",
+          "run": 2,
+          "label": "zero-copy-rvv-int8v2-run-2",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-2.json",
+          "result_sha256": "abefb5ca4b99129eed1f09b1d2dbded6622e4f2fce9a22e7a19e0707bea32c92",
+          "elapsed_s": 20.00010884,
+          "completed": 479,
+          "polled": 478,
+          "completed_fps": 23.949869664809285,
+          "submitted": 480,
+          "pending_replaced": 1,
+          "result_replaced": 0,
+          "detected_results": 478,
+          "decoded_candidates": 1365,
+          "pnp_valid": 478,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 22.08676480382594,
+          "process_cpu_seconds": 4.417377,
+          "peak_rss_kib": 55036,
+          "thermal_min_c": 62.275,
+          "thermal_max_c": 65.771,
+          "frame_age_ms": {
+            "mean": 40.50209205020921,
+            "p50": 40.0,
+            "p95": 40.0,
+            "p99": 60.0,
+            "max": 130.0,
+            "samples": 478
+          },
+          "stages_ms": {
+            "preprocess_mean": 3.34997581589958,
+            "preprocess_p95": 3.39064,
+            "forward_mean": 29.627492552301263,
+            "forward_p95": 29.66072,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.334961422594142,
+            "decode_p95": 1.44236,
+            "pnp_mean": 1.5731210878661108,
+            "pnp_p95": 1.448,
+            "world_mean": 0.01260008368200838,
+            "world_p95": 0.01288,
+            "frame_compute_mean": 35.933238995815934,
+            "frame_compute_p95": 35.90488
+          }
+        },
+        {
+          "case_key": "c",
+          "case_label": "zero-copy-rvv-int8v2",
+          "run": 3,
+          "label": "zero-copy-rvv-int8v2-run-3",
+          "result_json": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\runs\\full-24hz-v2-r2\\zero-copy-rvv-int8v2-run-3.json",
+          "result_sha256": "edf429977db887a1398ae4830e797aaab54ff9c3254a7190203bbceee680ffa6",
+          "elapsed_s": 20.00009512,
+          "completed": 478,
+          "polled": 477,
+          "completed_fps": 23.899886332140603,
+          "submitted": 480,
+          "pending_replaced": 2,
+          "result_replaced": 0,
+          "detected_results": 477,
+          "decoded_candidates": 1363,
+          "pnp_valid": 477,
+          "npu_errors": 0,
+          "npu_failed": 0,
+          "stopped_early": false,
+          "process_cpu_percent": 22.29952394346412,
+          "process_cpu_seconds": 4.459925999999999,
+          "peak_rss_kib": 54952,
+          "thermal_min_c": 62.974,
+          "thermal_max_c": 66.47,
+          "frame_age_ms": {
+            "mean": 40.35639412997904,
+            "p50": 40.0,
+            "p95": 40.0,
+            "p99": 50.0,
+            "max": 140.0,
+            "samples": 477
+          },
+          "stages_ms": {
+            "preprocess_mean": 3.3691861635220115,
+            "preprocess_p95": 3.37272,
+            "forward_mean": 29.625383312368978,
+            "forward_p95": 29.6682,
+            "output_copy_mean": 0.0,
+            "output_copy_p95": 0.0,
+            "decode_mean": 1.3496789937106919,
+            "decode_p95": 1.48052,
+            "pnp_mean": 1.6576677568134173,
+            "pnp_p95": 1.5194,
+            "world_mean": 0.012722935010482219,
+            "world_p95": 0.01292,
+            "frame_compute_mean": 36.049528553459126,
+            "frame_compute_p95": 35.9434
+          }
+        }
+      ],
+      "ranges": {
+        "completed_fps": {
+          "min": 23.899886332140603,
+          "max": 23.949869664809285,
+          "median": 23.899886571138335,
+          "values": [
+            23.899886571138335,
+            23.949869664809285,
+            23.899886332140603
+          ]
+        },
+        "completed": {
+          "min": 478.0,
+          "max": 479.0,
+          "median": 478.0,
+          "values": [
+            478.0,
+            479.0,
+            478.0
+          ]
+        },
+        "polled": {
+          "min": 477.0,
+          "max": 478.0,
+          "median": 477.0,
+          "values": [
+            477.0,
+            478.0,
+            477.0
+          ]
+        },
+        "pending_replaced": {
+          "min": 1.0,
+          "max": 2.0,
+          "median": 2.0,
+          "values": [
+            2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "frame_age_mean_ms": {
+          "min": 40.35639412997904,
+          "max": 40.50209205020921,
+          "median": 40.35639412997904,
+          "values": [
+            40.35639412997904,
+            40.50209205020921,
+            40.35639412997904
+          ]
+        },
+        "frame_age_p95_ms": {
+          "min": 40.0,
+          "max": 40.0,
+          "median": 40.0,
+          "values": [
+            40.0,
+            40.0,
+            40.0
+          ]
+        },
+        "frame_age_p99_ms": {
+          "min": 50.0,
+          "max": 60.0,
+          "median": 50.0,
+          "values": [
+            50.0,
+            60.0,
+            50.0
+          ]
+        },
+        "frame_compute_mean_ms": {
+          "min": 35.933238995815934,
+          "max": 36.049528553459126,
+          "median": 35.95330834381548,
+          "values": [
+            35.95330834381548,
+            35.933238995815934,
+            36.049528553459126
+          ]
+        },
+        "frame_compute_p95_ms": {
+          "min": 35.86084,
+          "max": 35.9434,
+          "median": 35.90488,
+          "values": [
+            35.86084,
+            35.90488,
+            35.9434
+          ]
+        },
+        "preprocess_mean_ms": {
+          "min": 3.32136997903564,
+          "max": 3.3691861635220115,
+          "median": 3.34997581589958,
+          "values": [
+            3.32136997903564,
+            3.34997581589958,
+            3.3691861635220115
+          ]
+        },
+        "forward_mean_ms": {
+          "min": 29.624740964360615,
+          "max": 29.627492552301263,
+          "median": 29.625383312368978,
+          "values": [
+            29.624740964360615,
+            29.627492552301263,
+            29.625383312368978
+          ]
+        },
+        "output_copy_mean_ms": {
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "decode_mean_ms": {
+          "min": 1.3264831027253667,
+          "max": 1.3496789937106919,
+          "median": 1.334961422594142,
+          "values": [
+            1.3264831027253667,
+            1.334961422594142,
+            1.3496789937106919
+          ]
+        },
+        "pnp_mean_ms": {
+          "min": 1.5731210878661108,
+          "max": 1.6576677568134173,
+          "median": 1.634465073375262,
+          "values": [
+            1.634465073375262,
+            1.5731210878661108,
+            1.6576677568134173
+          ]
+        },
+        "world_mean_ms": {
+          "min": 0.012583731656184488,
+          "max": 0.012722935010482219,
+          "median": 0.01260008368200838,
+          "values": [
+            0.012583731656184488,
+            0.01260008368200838,
+            0.012722935010482219
+          ]
+        },
+        "process_cpu_percent": {
+          "min": 22.042370386910147,
+          "max": 22.29952394346412,
+          "median": 22.08676480382594,
+          "values": [
+            22.042370386910147,
+            22.08676480382594,
+            22.29952394346412
+          ]
+        },
+        "peak_rss_kib": {
+          "min": 54952.0,
+          "max": 55108.0,
+          "median": 55036.0,
+          "values": [
+            55108.0,
+            55036.0,
+            54952.0
+          ]
+        },
+        "thermal_max_c": {
+          "min": 65.421,
+          "max": 66.47,
+          "median": 65.771,
+          "values": [
+            65.421,
+            65.771,
+            66.47
+          ]
+        },
+        "detected_results": {
+          "min": 477.0,
+          "max": 478.0,
+          "median": 477.0,
+          "values": [
+            477.0,
+            478.0,
+            477.0
+          ]
+        },
+        "decoded_candidates": {
+          "min": 1363.0,
+          "max": 1365.0,
+          "median": 1363.0,
+          "values": [
+            1363.0,
+            1365.0,
+            1363.0
+          ]
+        },
+        "pnp_valid": {
+          "min": 477.0,
+          "max": 478.0,
+          "median": 477.0,
+          "values": [
+            477.0,
+            478.0,
+            477.0
+          ]
+        }
+      }
+    }
+  },
+  "ratios": {
+    "baseline_to_scalar_full_chain": 2.7857148261400524,
+    "scalar_to_rvv_same_model_zero_copy": 1.1142196089300531,
+    "baseline_to_rvv_full_chain": 3.10389808417242
+  },
+  "metric_contract": {
+    "completed_fps": "vision_pipeline.completed / elapsed_s; fixed-frame replay throughput, not camera capture rate",
+    "completed": "VisionWorker results completed during the 20 s process",
+    "polled": "NPU results polled by the main loop; can trail completed by one in-flight result",
+    "frame_age_ms": "request submission to main-loop poll consumption; excludes camera capture, ToF hardware, MAVLink and actuators",
+    "warmup": "each measurement is a separate process; its cold-start samples remain in the 20 s statistics",
+    "pnp": "reference-calibration cost and relative comparison, not physical accuracy validation"
+  },
+  "limitations": [
+    "all frames are the fixed seven-frame PPM replay set",
+    "no live camera capture or hardware sensor timing",
+    "each 20 s process includes its own cold-start samples",
+    "PnP uses reference calibration and is not a physical accuracy result"
+  ]
+}

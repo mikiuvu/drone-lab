@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "experimental",
+  "production_default": false,
+  "target": "cv181x",
+  "model": {
+    "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+    "bytes": 3573792,
+    "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+  },
+  "dataset_input": {
+    "name": "images",
+    "dtype": "float32",
+    "shape": [1, 3, 480, 640],
+    "layout": "nchw",
+    "color": "rgb",
+    "normalization": "float32 value / 255, range [0,1]",
+    "resize": "bilinear keep-ratio letterbox",
+    "pad_value_bgr": 124
+  },
+  "runtime_input": {
+    "name": "images",
+    "dtype": "bf16",
+    "shape": [1, 3, 480, 640],
+    "layout": "nchw",
+    "color": "rgb",
+    "source_conversion": "truncate the float32 preprocessing result to its high 16 bits",
+    "payload_bytes": 1843200
+  },
+  "output": {
+    "name": "graph_output_cast_0_Concat_f32",
+    "dtype": "fp32",
+    "shape": [1, 21, 6300],
+    "payload_bytes": 529200
+  },
+  "offline_comparison_decode": {
+    "color_rows": [0, 4],
+    "class_rows": [4, 13],
+    "keypoint_rows": [13, 21],
+    "score_threshold": 0.5,
+    "nms_threshold": 0.2
+  },
+  "quantization": {
+    "mode": "INT8",
+    "input": "BF16",
+    "output": "FP32",
+    "retained_bf16_pattern_layers": 29,
+    "quantize_table": "docs/research-20261101/npu-aim/config/int8_bf16io_qtable.txt"
+  },
+  "optional_bf16_baseline": {
+    "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+    "bytes": 7664408,
+    "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+  }
+}

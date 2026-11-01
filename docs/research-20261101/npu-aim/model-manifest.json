@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "experiment": "npu-armor-int8-v2",
+  "experiment_start_date": "2026-11-01",
+  "experiment_end_date": "2026-11-02",
+  "report_date": "2026-11-02",
+  "measurement_interval": "2026-11-01T23:38:31+08:00 to 2026-11-02T00:07:21+08:00",
+  "status": "experimental",
+  "production_default": false,
+  "board_executed": true,
+  "performance_claim": true,
+  "performance_scope": "fixed seven-frame PPM replay at 24 Hz for the three-variant comparison and at 30 Hz for capacity; 30 Hz did not process all submitted frames; not live camera throughput or physical accuracy",
+  "precision_pass": false,
+  "semantic_risk": "The original BF16 model has identical detections, selected targets, and PnP outputs between generic and RVV preprocessing. The v2 INT8 model has identical detection identity sets but selects a different target on frames 842 and 1100; identical detection counts do not establish unchanged aiming semantics",
+  "recommended_experimental_path": "keep the original BF16 model and use zero-copy output with C906 RVV preprocessing after live integration validation; do not enable INT8 by default",
+  "dataset_commit": "8fcb4c8146a774e3b812533d06bad3a376c79cbd",
+  "source": {
+    "video": {
+      "path": "build/downloads/npu-models/armor_plates.mp4",
+      "frame_count": 1684,
+      "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d"
+    },
+    "onnx": {
+      "path": "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e"
+    },
+    "mlir": {
+      "path": "build/npu-handoff/tpumlir/infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    "top_f32_weights": {
+      "path": "build/npu-handoff/tpumlir/infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    "quantize_table": {
+      "path": "docs/research-20261101/npu-aim/config/int8_bf16io_qtable.txt",
+      "bytes": 1739,
+      "sha256": "ae20dca3cffdfa0dd9855efc12335da596ee24afbe858cabe349fcf64c2b4a3d"
+    }
+  },
+  "dataset": {
+    "manifest": {
+      "path": "docs/research-20261101/npu-aim/calibration-manifest.json",
+      "bytes": 24839,
+      "sha256": "b745f00bc70b1358c39b8b281bef94ac36011b75e216407c66c1c848ab035982",
+      "source_raw_manifest_sha256": "1dc3fc929c3b2baf8c7695b1fe9a36c90c1d9ad72548b72e761d11404aca27f4"
+    },
+    "calibration_count": 64,
+    "calibration_step": null,
+    "selection_method": "center of equal buckets over usable frame indices",
+    "usable_frame_count": 891,
+    "validation_frames": [6, 300, 700, 1100, 1400, 1600],
+    "timing_frame": 842,
+    "guard_frames": 60,
+    "excluded_intervals": [
+      [0, 66],
+      [240, 360],
+      [640, 760],
+      [782, 902],
+      [1040, 1160],
+      [1340, 1460],
+      [1540, 1660]
+    ],
+    "minimum_frame_distances": {
+      "calibration_to_validation": 61,
+      "calibration_to_timing": 67,
+      "calibration_to_all_heldout": 61,
+      "consecutive_calibration": 13
+    },
+    "npz_verification": {
+      "verified_count": 64,
+      "mismatch_count": 0,
+      "raw_path": "work/npu-aim-fps-20261101/int8/recalibrated/calibration-npz-verification.json",
+      "raw_sha256": "44f9b921e04832520242329270bd5ca8835852b4bcbbe9f122181ec93caf7d53"
+    },
+    "independence_note": "Calibration and heldout frames are sample-disjoint and time-guarded within one source video; they are not cross-scene or deployment-independent validation data."
+  },
+  "tensor_contract": {
+    "dataset_input": {
+      "name": "images",
+      "dtype": "float32",
+      "shape": [1, 3, 480, 640],
+      "layout": "nchw",
+      "color": "rgb",
+      "normalization": "value / 255, range [0,1]",
+      "resize": "bilinear keep-ratio letterbox",
+      "pad_value_bgr": 124
+    },
+    "runtime_input": {
+      "name": "images",
+      "dtype": "bf16",
+      "shape": [1, 3, 480, 640],
+      "conversion": "float32 preprocessing result truncated to the high 16 bits",
+      "payload_bytes": 1843200
+    },
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "dtype": "fp32",
+      "shape": [1, 21, 6300],
+      "payload_bytes": 529200,
+      "row_groups": {
+        "color": [0, 4],
+        "class": [4, 13],
+        "keypoint": [13, 21]
+      }
+    }
+  },
+  "quantization": {
+    "tool": "TPU-MLIR v1.30.2-20260831",
+    "target": "cv181x",
+    "cvimodel_version": "1.4.0",
+    "mode": "INT8",
+    "input_dtype": "BF16",
+    "output_dtype": "FP32",
+    "calibration_method": "KL",
+    "calibration_samples": 64,
+    "histogram_bins": 2048,
+    "retained_bf16_pattern_layers": 29,
+    "bf16_layer_rule": "The qtable explicitly lists the retained BF16 pattern layers; the list governs.",
+    "calibration_command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--cd",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/int8/recalibrated/build-v2",
+      "--exec",
+      "/home/devcontainers/tpumlir-venv/bin/run_calibration",
+      "infantry_v8n.mlir",
+      "--dataset",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/int8/recalibrated/calibration",
+      "--input_num",
+      "64",
+      "--chip",
+      "cv181x",
+      "--cali_method",
+      "kl",
+      "-o",
+      "infantry_v8n_cv181x_cali_table"
+    ],
+    "calibration_exit_code": 0,
+    "calibration_table": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0",
+      "canonical_sha256_excluding_generated_time": "749f6965960fe347745cbc445c73c414106799f06376c60f56d60ceead83410d"
+    },
+    "deploy_command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--cd",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/int8/recalibrated/build-v2",
+      "--exec",
+      "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+      "--mlir",
+      "infantry_v8n.mlir",
+      "--chip",
+      "cv181x",
+      "--quantize",
+      "INT8",
+      "--calibration_table",
+      "infantry_v8n_cv181x_cali_table",
+      "--quantize_table",
+      "int8_bf16io_qtable.txt",
+      "--quant_input",
+      "--model",
+      "infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel"
+    ],
+    "deploy_exit_code": 0
+  },
+  "model": {
+    "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+    "bytes": 3573792,
+    "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47",
+    "model_info": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/logs/model_tool_info_v2.log",
+      "sha256": "8d3d393dd162fabc2559c4ebfa3969d2aea678dc079d8bb6bca2d1ab1147075b"
+    },
+    "chip_check": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/logs/model_tool_chip_v2.log",
+      "sha256": "645ae2d7e1347946508444ea2f584cc47c288fae424290be48228ee9d2dccf18",
+      "result": "For cv181x chip ONLY"
+    },
+    "tensor_info": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2_tensor_info.txt",
+      "bytes": 140075,
+      "sha256": "13631fb6dc6ba2c80c92cde9d6a84a58161421387352c45578d64b1b1e2ac3c0"
+    }
+  },
+  "optional_bf16_baseline": {
+    "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+    "bytes": 7664408,
+    "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+  },
+  "runtime_config": {
+    "path": "docs/research-20261101/npu-aim/config/int8-experimental.json",
+    "production_default": false
+  },
+  "offline_validation": {
+    "frames": [6, 300, 700, 842, 1100, 1400, 1600],
+    "runner_processes": 14,
+    "runner_exit_codes_all_zero": true,
+    "all_outputs_finite": true,
+    "baseline_detection_count": 20,
+    "candidate_detection_count": 20,
+    "matched_detection_count": 20,
+    "metrics": {
+      "path": "docs/research-20261101/npu-aim/results/offline-comparison.json",
+      "sha256": "0b8b1e6f13403dbe8c0b5ad875c54be1c79004d357554a4cdc27546b72cfe848"
+    },
+    "raw_receipt": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/receipt-v2.json",
+      "sha256": "aed13498e5700a076526e0404b3d13d51daa61c26966660dde90e35de31b217f"
+    }
+  },
+  "board_evaluation": {
+    "runner": "algorithm_load_test",
+    "source_run_dir": "work/npu-aim-fps-20261101/phase3/runs/full-24hz-v2-r2",
+    "receipt": {
+      "path": "docs/research-20261101/npu-aim/results/phase3-board-24hz-v2-r2-receipt.json",
+      "bytes": 22767,
+      "sha256": "19f90ffde540a744de1a38d9bd1211cfa68c5dbaea56b1959b91641dbdbb6bee"
+    },
+    "summary": {
+      "path": "docs/research-20261101/npu-aim/results/phase3-board-24hz-v2-r2-summary.json",
+      "bytes": 37480,
+      "sha256": "137d10b390c21959a517e5bd9f01e167212a0bd6e0ab1949b7990adeba3f4cd2"
+    },
+    "measurement_count": 15,
+    "warmup_process_count": 5,
+    "measurement_duration_s": 20,
+    "camera_hz": 24,
+    "runs_per_case": 3,
+    "fixed_frame_count": 7,
+    "live_camera": false,
+    "result": "fixed-frame throughput and algorithm-pipeline comparison across original BF16 and mixed INT8; not a physical accuracy result",
+    "capacity_30hz": {
+      "receipt": {
+        "path": "docs/research-20261101/npu-aim/results/phase3-board-30hz-rvv-v2-receipt.json",
+        "bytes": 11622,
+        "sha256": "cf27802a3ef5fa45f4f469eac5da643fb6d1a534969d73d0b7c5fc76680d0655"
+      },
+      "summary": {
+        "path": "docs/research-20261101/npu-aim/results/phase3-board-30hz-rvv-v2-summary.json",
+        "bytes": 11270,
+        "sha256": "75bed2c53f20eca9a0c9011ec49fe7d065773865fdd9d4e69c7d80eddaa87b0a"
+      },
+      "measurement_count": 3,
+      "submitted": [600, 600, 599],
+      "completed": [546, 546, 545],
+      "fps": [27.299859078127437, 27.299877095953313, 27.24986353268343],
+      "result": "processing-capacity measurement; all submitted frames were not completed"
+    },
+    "model_pair_sync": {
+      "comparison": {
+        "path": "docs/research-20261101/npu-aim/results/model-pair-sync-v2-comparison.json",
+        "bytes": 14930,
+        "sha256": "16aae342b2bdf8c16477de9ed29ce24b9ee939e42e3ba790356e7e3912bdd27b"
+      },
+      "receipt": {
+        "path": "docs/research-20261101/npu-aim/results/model-pair-sync-v2-receipt.json",
+        "bytes": 5883,
+        "sha256": "64630dffa4eb58fb0bf66ba676b2661a17fa25e1e5d6d2cd0ed386bf8477fa30"
+      },
+      "frames": 7,
+      "detection_identity_sets_same": true,
+      "selected_target_same_frames": 5,
+      "selected_target_changed_frames": ["frame_000842.ppm", "frame_001100.ppm"],
+      "max_detection_score_abs_delta": 0.03125,
+      "max_corner_abs_delta_px": 4.0,
+      "max_pnp_position_delta_m_all_frames": 0.2123924811950179,
+      "max_pnp_position_delta_m_same_selected_target": 0.03583260908907623,
+      "physical_accuracy_claim": false
+    },
+    "same_model_control_24hz": {
+      "summary": {
+        "path": "docs/research-20261101/npu-aim/results/phase3-board-24hz-bf16-rvv-summary.json",
+        "bytes": 10741,
+        "sha256": "f4ca919ed93f8a837ceee7e683be4656d074700d2eb8b094dac4fbbe382ec146"
+      },
+      "receipt": {
+        "path": "docs/research-20261101/npu-aim/results/phase3-board-24hz-bf16-rvv-receipt.json",
+        "bytes": 11577,
+        "sha256": "1725c485f5931d4ccb16486ce44353215fd9a4107163fe5d4f3978615a66e481"
+      },
+      "model_sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+      "measurement_count": 3,
+      "completed": [167, 167, 167],
+      "fps": [8.349962658966989, 8.349963811256842, 8.34996317666239],
+      "relative_to_original_baseline": 1.084416645692298
+    },
+    "same_model_sync": {
+      "comparison": {
+        "path": "docs/research-20261101/npu-aim/results/sync-bf16-generic-vs-rvv-comparison.json",
+        "bytes": 6654,
+        "sha256": "57ba90c5647143ac05d1cf676573baf5a409a2f9618a2fcf0b3a96ff2a2eda30"
+      },
+      "receipt": {
+        "path": "docs/research-20261101/npu-aim/results/sync-bf16-generic-vs-rvv-receipt.json",
+        "bytes": 5989,
+        "sha256": "43241d102a64fead70ae305cc5a30ba1ff10f6d7c68687e23bd6abf8eaec7721"
+      },
+      "frames": 7,
+      "all_detections_identical": true,
+      "all_decode_ok": true,
+      "all_selected_targets_identical": true,
+      "all_pnp_identical": true,
+      "max_forward_abs_delta_ms": 0.022600000000011278,
+      "generic_preprocess_ms_mean": 12.93873142857143,
+      "rvv_preprocess_ms_mean": 3.58148,
+      "raw_tensor_output_compare": "unavailable: fixture emits detections and PnP, not forward tensors"
+    }
+  },
+  "tests": {
+    "summary": {
+      "path": "docs/research-20261101/npu-aim/results/test-summary.json",
+      "bytes": 2823,
+      "sha256": "c801a16cd6473b04ed0f28020e3f6442c8740ae1d7bda5b0de1ea6dde8a8fa31"
+    },
+    "raw_log": {
+      "path": "docs/research-20261101/npu-aim/results/raw/test_npu_armor_datasets.log",
+      "bytes": 771,
+      "sha256": "c35541742f4457a84d03bbe9ab6c6860c242aeb91d51b5e38a3f37d28a882825"
+    },
+    "exit_code": 0,
+    "passed": 5,
+    "failed": 0
+  },
+  "warning": {
+    "present": true,
+    "line": "Warning: inf in calibration result, check your dataset or model! op name: # mlir:",
+    "op_name_populated": false,
+    "source_determinable": false,
+    "log": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/logs/model_deploy_v2.log",
+      "bytes": 24744,
+      "sha256": "2bd923f3940ea1e2aa3b9b904032c5d4b82c4a341ab5cd8034f477db40aac919"
+    },
+    "observations": [
+      "64 calibration NPZ files contain no non-finite values",
+      "the qtable contains no inf or nan tokens",
+      "the source MLIR contains no standalone inf literal",
+      "the calibration table contains no inf or nan tokens or zero thresholds",
+      "the v1 INT8 deploy log contains the same warning"
+    ]
+  },
+  "reproduction": {
+    "script": "docs/research-20261101/npu-aim/reproduce-v2.ps1",
+    "script_sha256": "d1472f8b96653caa83115def90e121345f6fe9ef08fc6695897fe3021ee6d1b4",
+    "validation_observed": {
+      "parser_exit_code": 0,
+      "validate_exit_code": 0,
+      "dataset_tests_passed": 5,
+      "dataset_tests_failed": 0,
+      "scope": "Parser, Validate and one complete All run"
+    },
+    "all_mode": {
+      "design": "requires an empty directory under work and rebuilds dataset, MLIR, weights, calibration table, cvimodel and model metadata",
+      "verified_run": {
+        "path": "work/npu-aim-fps-20261101/int8/reproduce-final-check-20261102",
+        "status": "complete",
+        "script_exit_code": 0,
+        "test_exit_code": 0,
+        "external_step_count": 6,
+        "external_step_exit_codes": [0, 0, 0, 0, 0, 0],
+        "exit_record": {
+          "path": "work/npu-aim-fps-20261101/phase3/docs-delivery/reproduce-all-final.exit.json",
+          "sha256": "3a51987a31e4d63d4260bc9b18c8e3e848153a53e9f00fba41054dbf633e96bc"
+        },
+        "stdout": {
+          "path": "work/npu-aim-fps-20261101/phase3/docs-delivery/reproduce-all-final.stdout.log",
+          "sha256": "ca0eb26a4d485d81d0da94e9804682623d8aaa95e76083cc9083366812ae0002"
+        },
+        "stderr": {
+          "path": "work/npu-aim-fps-20261101/phase3/docs-delivery/reproduce-all-final.stderr.log",
+          "sha256": "6503bdd2227644423535cfcdf5941507470a96666847462609306a5d6a4f5688"
+        },
+        "final_manifest": {
+          "path": "work/npu-aim-fps-20261101/int8/reproduce-final-check-20261102/reproduced-manifest.json",
+          "sha256": "7ccd10814008141f7815c2a8cee5ea3aa27d0b28e2b8981af918b0081125025a"
+        },
+        "model": {
+          "path": "work/npu-aim-fps-20261101/int8/reproduce-final-check-20261102/model/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+          "bytes": 3573792,
+          "sha256": "6634d56e2b2f8afae2b3c0c8b4aac343ef64938b8aa7e32d4467bce415a32db2"
+        },
+        "calibration_table": {
+          "path": "work/npu-aim-fps-20261101/int8/reproduce-final-check-20261102/model/infantry_v8n_cv181x_cali_table",
+          "sha256": "51b9471c093171d09183e1cf98b271a85b5936af606cbdf931e870b79595f71b",
+          "canonical_sha256_excluding_generated_time": "749f6965960fe347745cbc445c73c414106799f06376c60f56d60ceead83410d"
+        },
+        "usage_note": "Rebuilt SHA is recorded separately; target chip and tensor contract were checked; board performance used model 01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47.",
+        "logs": [
+          {
+            "name": "dataset-generation.log",
+            "sha256": "289873b231ec960bc842b0ab3e129b96a92cb5baeb0701bbd2da933db6dda990"
+          },
+          {
+            "name": "model-transform.log",
+            "sha256": "dd6eb881e870ab77dd8dc092ccf34d9bccdd364c70fcd255056680c53692257b"
+          },
+          {
+            "name": "run-calibration.log",
+            "sha256": "4b1f6db99837982701cb20f42950d49c2b8d1896b25a6248738794a3b91ca514"
+          },
+          {
+            "name": "model-deploy.log",
+            "sha256": "285f0aa232b8604f89fc3fcc7a2804adfbaea4264861511b84acf12c50f9cdf5"
+          },
+          {
+            "name": "model-tool-info.log",
+            "sha256": "80b6caa074ee69a2c67f9b36312a0c0126f9021b0289320aa777047441648515"
+          },
+          {
+            "name": "model-tool-chip.log",
+            "sha256": "645ae2d7e1347946508444ea2f584cc47c288fae424290be48228ee9d2dccf18"
+          }
+        ]
+      }
+    },
+    "source_parameters": ["VideoPath", "OnnxPath", "QuantizeTablePath"],
+    "source_parameters_are_hash_checked": true,
+    "tool_install_policy": "uses the existing WSL TPU-MLIR virtual environment; does not install packages"
+  },
+  "calibration_archive": {
+    "status": "verified-and-pruned",
+    "task_id": "01a12fea-9f68-7f32-92b9-7d4ba7cb9413",
+    "stage": "completed-npu-v2-calibration-inputs-20261102",
+    "receipt": {
+      "path": ".ai-archive/20261102-002018-18ddd680.json",
+      "bytes": 22229,
+      "sha256": "82a897dbdb990f0745b4ce7bda7ce174646cf27220c1b730319b3c78ea85b141"
+    },
+    "archive_path": "\\\\100.123.235.85\\personal_folder\\AI-Archives\\DESKTOP-OMA8G0G\\2026-11-02\\01a12fea-9f68-7f32-92b9-7d4ba7cb9413-313199a8fc\\completed-npu-v2-calibration-inputs-20261102-20261102-002018-18ddd680.zip",
+    "archived_files": 64,
+    "archived_bytes": 235946624,
+    "restore_command": "pwsh -NoProfile -File 'C:\\Users\\liu\\.codex\\tools\\ai-archive\\Invoke-AiArchive.ps1' -Action restore -Receipt 'D:\\Robomaster code\\drone\\.ai-archive\\20261102-002018-18ddd680.json'",
+    "reproduction_note": "calibration-manifest.json retains all 64 original NPZ SHA-256 values; reproduce-v2.ps1 All can regenerate inputs from the hashed source video"
+  },
+  "report": {
+    "html": {
+      "path": "docs/research-20261101/npu-aim/report.html",
+      "bytes": 41970,
+      "sha256": "6481a3af12129bb9563ebe5c063c44332f023a8968f6ed8985555381df2e115e"
+    },
+    "technical_notes": {
+      "path": "docs/research-20261101/npu-aim/npu-aim-findings.md",
+      "bytes": 23997,
+      "sha256": "1bd443a97c50c8b2c114ef8c5ebad173809099e214339a528f07d1023d0605fb"
+    }
+  }
+}
