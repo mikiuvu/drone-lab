@@ -365,8 +365,12 @@ class Workload {
         {"submitted", vision.submitted},
         {"completed", vision.completed}, {"used", vision_used_}, {"pending_replaced", vision.pending_replaced},
         {"result_replaced", vision.result_replaced}, {"stale", vision.stale}, {"future", vision.future},
-        {"submit_invalid", vision.submit_invalid}, {"submit_busy", vision.submit_busy}, {"poll_busy", vision.poll_busy},
-        {"failed", vision.failed}, {"nice", vision.worker_nice}, {"max_compute_ms", vision.max_compute_ms},
+        {"submit_invalid", vision.submit_invalid}, {"submit_busy", vision.submit_busy},
+        {"submit_stopped", vision.submit_stopped}, {"poll_busy", vision.poll_busy},
+        {"failed", vision.failed}, {"fatal", vision.fatal}, {"fatal_error", vision.fatal_error},
+        {"max_inflight", vision.max_inflight}, {"max_ready", vision.max_ready},
+        {"forward_decode_overlap_samples", vision.forward_decode_overlap_samples},
+        {"nice", vision.worker_nice}, {"max_compute_ms", vision.max_compute_ms},
         {"frame_age", frame_ages_.json()},
         {"branches", o_.vision_backend == "npu" ? "disabled" : (o_.guide_mode == GuideMode::Always ? "all" : "fallback")}};
     // 端到端帧龄 = poll 结果取回时刻 - 提交时刻。只有取回的结果进入该样本集，

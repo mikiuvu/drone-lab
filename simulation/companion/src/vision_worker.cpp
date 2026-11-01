@@ -4,8 +4,10 @@
 #endif
 #include <Eigen/Geometry>
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <deque>
 #include <mutex>
 #include <stdexcept>
 #include <thread>
@@ -108,6 +110,11 @@ struct NpuContext {
   explicit NpuContext(NpuVisionConfig value)
       : config(std::move(value)), detector(config.model_path, config.library_path) {}
 };
+struct NpuPrepared {
+  std::shared_ptr<const PpmImage> image;
+  Completed done;
+  bool can_infer{false};
+};
 // 直接构造也要先校验配置，且必须早于加载模型与启动线程。
 NpuVisionConfig ValidatedConfig(NpuVisionConfig config) {
   validateNpuVisionConfig(config);
@@ -130,78 +137,105 @@ ArmorObservation npuObservation(const drone_sim::research::ArmorDetection& detec
   observation.rejection_reason = "npu_detection_no_range";
   return observation;
 }
-Completed processNpu(const VisionRequest& request, NpuContext& context) {
-  Completed done;
-  const auto start = Clock::now();
-  auto& out = done.result;
+NpuPrepared prepareNpu(const VisionRequest& request, const NpuContext& context) {
+  NpuPrepared prepared;
+  auto& out = prepared.done.result;
   out.stamp = request.stamp; out.sequence = request.sequence; out.npu = true;
-  try {
-    auto image = request.image;
-    if (!image) {
-      auto loaded = readPpm(request.image_path);
-      if (loaded) image = std::make_shared<const PpmImage>(std::move(*loaded));
-    }
-    if (!image || (request.verify_metadata &&
-        (image->sim_time_us != request.stamp || image->frame_seq != request.sequence))) {
-      out.error = "camera_frame_mismatch";
+  auto image = request.image;
+  if (!image) {
+    auto loaded = readPpm(request.image_path);
+    if (loaded) image = std::make_shared<const PpmImage>(std::move(*loaded));
+  }
+  if (!image || (request.verify_metadata &&
+      (image->sim_time_us != request.stamp || image->frame_seq != request.sequence))) {
+    out.error = "camera_frame_mismatch";
+    return prepared;
+  }
+  out.frame_valid = true;
+  if (request.guide_mode != GuideMode::Disabled) {
+    out.error = "guide_unsupported_in_npu_mode";
+  } else if (!NpuCameraMatches(request.camera, context.config)) {
+    out.error = "npu_camera_calibration_mismatch";
+  } else if (image->width != context.config.width || image->height != context.config.height) {
+    out.error = "npu_image_geometry_mismatch";
+  } else {
+    prepared.image = std::move(image);
+    prepared.can_infer = true;
+  }
+  return prepared;
+}
+void applyNpuFrame(const VisionRequest& request, const NpuContext& context,
+                   drone_sim::research::NpuArmorFrameResult&& frame, Completed& done) {
+  auto& out = done.result;
+  out.npu_stage_ms = frame.stage_ms;
+  out.npu_detections = static_cast<int>(frame.decoded.detections.size());
+  if (!frame.decoded.ok) {
+    out.error = frame.decoded.error;
+    return;
+  }
+  if (!frame.decoded.detections.empty())
+    out.pixel = npuObservation(frame.decoded.detections.front());
+  const auto select_begin = Clock::now();
+  const auto pose = selectNpuArmorPose(frame.decoded.detections, context.config);
+  out.npu_pnp_ms = elapsed(select_begin);
+  out.npu_class_id = pose.selected_class_id;
+  out.npu_color_id = pose.selected_color_id;
+  out.npu_size = pose.selected_size;
+  out.npu_score = pose.selected_score;
+  // 唯一关联要求该帧 anchor 类别只有一个候选，且被选中的就是它；其它类别不影响判定。
+  if (context.config.anchor_class_id >= 0) {
+    const auto anchor = std::count_if(
+        frame.decoded.detections.begin(), frame.decoded.detections.end(),
+        [&](const drone_sim::research::ArmorDetection& detection) {
+          return detection.class_id == context.config.anchor_class_id;
+        });
+    out.npu_anchor_unique =
+        anchor == 1 && pose.selected_class_id == context.config.anchor_class_id;
+  }
+  if (!pose.pnp_valid) return;
+  out.pnp = pose.pnp;
+  out.pnp_body_m = pose.position_body_m;
+  if (request.pose_valid) {
+    const auto world_begin = Clock::now();
+    const auto projection = npuArmorWorldProjection(
+        pose.pnp.position_camera_m, context.config, request.exposure_pose);
+    const auto covariance = projection ? worldObservationCovariance(
+        projection->pose_jacobian, request.exposure_covariance,
+        context.config.position_variance_m2) : std::nullopt;
+    out.npu_world_ms = elapsed(world_begin);
+    if (projection && covariance) {
+      out.world = projection->position;
+      out.world_covariance = *covariance;
+      out.world_valid = true;
     } else {
-      out.frame_valid = true;
-      if (request.guide_mode != GuideMode::Disabled) {
-        out.error = "guide_unsupported_in_npu_mode";
-      } else if (!NpuCameraMatches(request.camera, context.config)) {
-        out.error = "npu_camera_calibration_mismatch";
-      } else if (image->width != context.config.width || image->height != context.config.height) {
-        out.error = "npu_image_geometry_mismatch";
-      } else {
-        const drone_sim::research::ArmorImage view{image->rgb.data(), image->width, image->height};
-        const auto frame = context.detector.detect(view, image->rgb.size(), context.config.decode);
-        out.npu_stage_ms = frame.stage_ms;
-        out.npu_detections = static_cast<int>(frame.decoded.detections.size());
-        if (!frame.decoded.ok) {
-          out.error = frame.decoded.error;
-        } else {
-          if (!frame.decoded.detections.empty())
-            out.pixel = npuObservation(frame.decoded.detections.front());
-          const auto select_begin = Clock::now();
-          const auto pose = selectNpuArmorPose(frame.decoded.detections, context.config);
-          out.npu_pnp_ms = elapsed(select_begin);
-          out.npu_class_id = pose.selected_class_id;
-          out.npu_color_id = pose.selected_color_id;
-          out.npu_size = pose.selected_size;
-          out.npu_score = pose.selected_score;
-          // 唯一关联要求该帧 anchor 类别只有一个候选，且被选中的就是它；其它类别不影响判定。
-          if (context.config.anchor_class_id >= 0) {
-            const auto anchor = std::count_if(
-                frame.decoded.detections.begin(), frame.decoded.detections.end(),
-                [&](const drone_sim::research::ArmorDetection& detection) {
-                  return detection.class_id == context.config.anchor_class_id;
-                });
-            out.npu_anchor_unique =
-                anchor == 1 && pose.selected_class_id == context.config.anchor_class_id;
-          }
-          if (pose.pnp_valid) {
-            out.pnp = pose.pnp;
-            out.pnp_body_m = pose.position_body_m;
-            if (request.pose_valid) {
-              const auto world_begin = Clock::now();
-              const auto projection = npuArmorWorldProjection(
-                  pose.pnp.position_camera_m, context.config, request.exposure_pose);
-              const auto covariance = projection ? worldObservationCovariance(
-                  projection->pose_jacobian, request.exposure_covariance,
-                  context.config.position_variance_m2) : std::nullopt;
-              out.npu_world_ms = elapsed(world_begin);
-              if (projection && covariance) {
-                out.world = projection->position; out.world_covariance = *covariance;
-                out.world_valid = true;
-              } else {
-                out.error = "invalid_pnp_world_uncertainty";
-              }
-            }
-          }
-        }
-      }
+      out.error = "invalid_pnp_world_uncertainty";
     }
-  } catch (const std::exception& e) { out.error = e.what(); }
+  }
+}
+Completed processNpu(const VisionRequest& request, NpuContext& context) {
+  const auto start = Clock::now();
+  Completed done;
+  try {
+    auto prepared = prepareNpu(request, context);
+    done = std::move(prepared.done);
+    if (prepared.can_infer) {
+      const drone_sim::research::ArmorImage view{
+          prepared.image->rgb.data(), prepared.image->width, prepared.image->height};
+      applyNpuFrame(request, context,
+                    context.detector.detect(view, prepared.image->rgb.size(), context.config.decode),
+                    done);
+    }
+  } catch (const std::exception& error) {
+    done.result.stamp = request.stamp;
+    done.result.sequence = request.sequence;
+    done.result.npu = true;
+    done.result.error = error.what();
+  } catch (...) {
+    done.result.stamp = request.stamp;
+    done.result.sequence = request.sequence;
+    done.result.npu = true;
+    done.result.error = "npu processing failed";
+  }
   done.compute_ms = elapsed(start);
   done.result.compute_ms = done.compute_ms;
   return done;
@@ -220,22 +254,44 @@ struct VisionWorker::Impl {
   std::thread thread;
 #ifdef COMPANION_WITH_CVI_NPU
   std::unique_ptr<NpuContext> npu;
+  struct NpuSlot {
+    std::unique_ptr<NpuContext> context;
+    bool busy{false};
+    explicit NpuSlot(const NpuVisionConfig& config)
+        : context(std::make_unique<NpuContext>(config)) {}
+  };
+  struct NpuJob {
+    int slot_index{-1};
+    VisionRequest request;
+    Clock::time_point started;
+    std::unique_ptr<drone_sim::research::NpuArmorInferenceStart> inference;
+    Completed done;
+  };
+  int pipeline_slots{1};
+  std::array<std::unique_ptr<NpuSlot>, 2> npu_slots;
+  std::deque<std::unique_ptr<NpuJob>> npu_ready;
+  std::mutex pipeline_mutex;
+  std::condition_variable pipeline_wake, decode_wake;
+  bool pipeline_stopping{false};
+  std::atomic<bool> decode_active{false};
+  std::thread infer_thread, decode_thread;
 #endif
   explicit Impl(bool async, bool record) : asynchronous(async), record_timings(record) {
     if (async) thread = std::thread([this] { run(); });
   }
 #ifdef COMPANION_WITH_CVI_NPU
   Impl(NpuVisionConfig config, bool record)
-      : asynchronous(true), record_timings(record),
-        npu(std::make_unique<NpuContext>(std::move(config))) {
-    thread = std::thread([this] { run(); });
+      : asynchronous(true), record_timings(record), pipeline_slots(config.pipeline_slots) {
+    if (pipeline_slots == 1) {
+      npu = std::make_unique<NpuContext>(std::move(config));
+      thread = std::thread([this] { run(); });
+    } else {
+      for (auto& slot : npu_slots) slot = std::make_unique<NpuSlot>(config);
+      StartPipelineThreads();
+    }
   }
 #endif
-  ~Impl() {
-    if (!asynchronous) return;
-    { std::lock_guard<std::mutex> lock(mutex); stopping = true; }
-    wake.notify_one(); thread.join();
-  }
+  ~Impl() { stop(); }
   void publish(Completed done) {
     std::optional<VisionResult> previous;
     {
@@ -254,10 +310,27 @@ struct VisionWorker::Impl {
       result = std::move(done.result);
     }
   }
+  void stop() {
+#ifdef COMPANION_WITH_CVI_NPU
+    if (pipeline_slots == 2) {
+      stopPipeline();
+      return;
+    }
+#endif
+    if (!asynchronous) return;
+    {
+      std::lock_guard<std::mutex> lock(mutex);
+      stopping = true;
+    }
+    wake.notify_all();
+    if (thread.joinable()) thread.join();
+  }
   void run() {
 #ifdef __linux__
-    { std::lock_guard<std::mutex> lock(mutex);
-      if (setpriority(PRIO_PROCESS, 0, 5) == 0) stats.worker_nice = 5; }
+    if (setpriority(PRIO_PROCESS, 0, 5) == 0) {
+      std::lock_guard<std::mutex> lock(statistics_mutex);
+      stats.worker_nice = 5;
+    }
 #endif
     for (;;) {
       std::optional<VisionRequest> job;
@@ -268,6 +341,11 @@ struct VisionWorker::Impl {
         job = std::move(pending); pending.reset();
       }
 #ifdef COMPANION_WITH_CVI_NPU
+    if (npu) {
+      // 单槽没有独立的 slot 队列，但取到 NPU 任务时同样占用一个处理位置。
+      std::lock_guard<std::mutex> lock(statistics_mutex);
+      stats.max_inflight = std::max<uint64_t>(stats.max_inflight, 1);
+    }
       auto done = npu ? processNpu(*job, *npu) : process(*job);
 #else
       auto done = process(*job);
@@ -275,6 +353,240 @@ struct VisionWorker::Impl {
       publish(std::move(done));
     }
   }
+#ifdef COMPANION_WITH_CVI_NPU
+  int freeSlotLocked() const {
+    for (int index = 0; index < pipeline_slots; ++index)
+      if (!npu_slots[index]->busy) return index;
+    return -1;
+  }
+  void markFatal(const char* message) noexcept {
+    stopPipelineThreads();
+    try {
+      {
+        std::lock_guard<std::mutex> lock(statistics_mutex);
+        ++stats.fatal;
+        ++stats.failed;
+      }
+    } catch (...) {
+    }
+    try {
+      std::lock_guard<std::mutex> lock(statistics_mutex);
+      stats.fatal_error = message;
+    } catch (...) {
+    }
+  }
+  void stopPipelineThreads() noexcept {
+    try {
+      {
+        std::lock_guard<std::mutex> lock(mutex);
+        stopping = true;
+      }
+      wake.notify_all();
+      {
+        std::lock_guard<std::mutex> lock(pipeline_mutex);
+        pipeline_stopping = true;
+      }
+      pipeline_wake.notify_all();
+      decode_wake.notify_all();
+    } catch (...) {
+    }
+  }
+  void joinPipelineThreads() {
+    pipeline_wake.notify_all();
+    decode_wake.notify_all();
+    if (infer_thread.joinable()) infer_thread.join();
+    if (decode_thread.joinable()) decode_thread.join();
+  }
+  void StartPipelineThreads() {
+    try {
+      decode_thread = std::thread([this] {
+        try {
+          runDecode();
+        } catch (const std::exception& error) {
+          markFatal(error.what());
+        } catch (...) {
+          markFatal("npu decode thread failed");
+        }
+      });
+      infer_thread = std::thread([this] {
+        try {
+          runInfer();
+        } catch (const std::exception& error) {
+          markFatal(error.what());
+        } catch (...) {
+          markFatal("npu inference thread failed");
+        }
+      });
+    } catch (...) {
+      stopPipelineThreads();
+      joinPipelineThreads();
+      throw;
+    }
+  }
+  void stopPipeline() {
+    stopPipelineThreads();
+    joinPipelineThreads();
+    std::deque<std::unique_ptr<NpuJob>> discarded;
+    {
+      std::lock_guard<std::mutex> lock(pipeline_mutex);
+      discarded.swap(npu_ready);
+    }
+    // token 和图像只在锁外析构，避免运行库释放或大对象销毁占住消息锁。
+    discarded.clear();
+  }
+  void runInfer() {
+#ifdef __linux__
+    if (setpriority(PRIO_PROCESS, 0, 5) == 0) {
+      std::lock_guard<std::mutex> lock(statistics_mutex);
+      stats.worker_nice = 5;
+    }
+#endif
+    for (;;) {
+      int slot_index = -1;
+      {
+        std::unique_lock<std::mutex> lock(pipeline_mutex);
+        pipeline_wake.wait(lock, [&] {
+          return pipeline_stopping || freeSlotLocked() >= 0;
+        });
+        if (pipeline_stopping) return;
+        slot_index = freeSlotLocked();
+      }
+
+      std::optional<VisionRequest> request;
+      {
+        std::unique_lock<std::mutex> lock(mutex);
+        wake.wait(lock, [&] { return stopping || pending.has_value(); });
+        if (stopping) return;
+        request = std::move(pending);
+        pending.reset();
+      }
+      int inflight = 0;
+      {
+        std::lock_guard<std::mutex> lock(pipeline_mutex);
+        if (pipeline_stopping) return;
+        npu_slots[slot_index]->busy = true;
+        for (int index = 0; index < pipeline_slots; ++index)
+          if (npu_slots[index]->busy) ++inflight;
+      }
+      {
+        std::lock_guard<std::mutex> lock(statistics_mutex);
+        stats.max_inflight = std::max<uint64_t>(stats.max_inflight, inflight);
+      }
+
+      auto job = std::make_unique<NpuJob>();
+      job->slot_index = slot_index;
+      job->request = std::move(*request);
+      job->started = Clock::now();
+      try {
+        auto prepared = prepareNpu(job->request, *npu_slots[slot_index]->context);
+        job->done = std::move(prepared.done);
+        if (prepared.can_infer) {
+          const auto& image = *prepared.image;
+          const drone_sim::research::ArmorImage view{
+              image.rgb.data(), image.width, image.height};
+          if (decode_active.load(std::memory_order_acquire)) {
+            std::lock_guard<std::mutex> lock(statistics_mutex);
+            ++stats.forward_decode_overlap_samples;
+          }
+          auto inference = npu_slots[slot_index]->context->detector.beginInfer(
+              view, image.rgb.size(), npu_slots[slot_index]->context->config.decode);
+          if (inference.token) {
+            job->inference =
+                std::make_unique<drone_sim::research::NpuArmorInferenceStart>(
+                    std::move(inference));
+          } else {
+            drone_sim::research::NpuArmorFrameResult rejected;
+            rejected.decoded = std::move(inference.validation);
+            rejected.stage_ms = inference.stage_ms;
+            applyNpuFrame(job->request, *npu_slots[slot_index]->context,
+                          std::move(rejected), job->done);
+          }
+        }
+      } catch (const std::exception& error) {
+        job->done.result.stamp = job->request.stamp;
+        job->done.result.sequence = job->request.sequence;
+        job->done.result.npu = true;
+        job->done.result.error = error.what();
+      } catch (...) {
+        job->done.result.stamp = job->request.stamp;
+        job->done.result.sequence = job->request.sequence;
+        job->done.result.npu = true;
+        job->done.result.error = "npu inference failed";
+      }
+
+      bool queued = false;
+      int ready_size = 0;
+      {
+        std::lock_guard<std::mutex> lock(pipeline_mutex);
+        if (!pipeline_stopping) {
+          npu_ready.push_back(std::move(job));
+          ready_size = static_cast<int>(npu_ready.size());
+          queued = true;
+        } else {
+          npu_slots[slot_index]->busy = false;
+          pipeline_wake.notify_all();
+        }
+      }
+      if (queued) {
+        std::lock_guard<std::mutex> lock(statistics_mutex);
+        stats.max_ready = std::max<uint64_t>(stats.max_ready, ready_size);
+      }
+      if (!queued) return;
+      decode_wake.notify_one();
+    }
+  }
+  void runDecode() {
+#ifdef __linux__
+    if (setpriority(PRIO_PROCESS, 0, 5) == 0) {
+      std::lock_guard<std::mutex> lock(statistics_mutex);
+      stats.worker_nice = 5;
+    }
+#endif
+    for (;;) {
+      std::unique_ptr<NpuJob> job;
+      {
+        std::unique_lock<std::mutex> lock(pipeline_mutex);
+        decode_wake.wait(lock, [&] {
+          return pipeline_stopping || !npu_ready.empty();
+        });
+        if (pipeline_stopping) return;
+        job = std::move(npu_ready.front());
+        npu_ready.pop_front();
+      }
+
+      decode_active.store(true, std::memory_order_release);
+      try {
+        if (job->inference && job->inference->token) {
+          auto& context = *npu_slots[job->slot_index]->context;
+          auto frame = context.detector.finishInfer(
+              std::move(*job->inference->token));
+          applyNpuFrame(job->request, context, std::move(frame), job->done);
+        }
+      } catch (const std::exception& error) {
+        job->done.result.error = error.what();
+      } catch (...) {
+        job->done.result.error = "npu decode failed";
+      }
+      job->done.compute_ms = elapsed(job->started);
+      job->done.result.compute_ms = job->done.compute_ms;
+      decode_active.store(false, std::memory_order_release);
+      job->inference.reset();
+      bool published = true;
+      try {
+        publish(std::move(job->done));
+      } catch (...) {
+        published = false;
+        markFatal("npu result publish failed");
+      }
+      {
+        std::lock_guard<std::mutex> lock(pipeline_mutex);
+        npu_slots[job->slot_index]->busy = false;
+      }
+      if (!published) return;
+      pipeline_wake.notify_one();
+    }
+  }
+#endif
 };
 VisionWorker::VisionWorker(bool asynchronous, bool record_timings) : impl_(std::make_unique<Impl>(asynchronous,record_timings)) {}
 #ifdef COMPANION_WITH_CVI_NPU
@@ -297,6 +609,7 @@ bool VisionWorker::submit(VisionRequest request) {
   std::optional<VisionRequest> previous;
   std::unique_lock<std::mutex> lock(impl_->mutex, std::try_to_lock);
   if (!lock.owns_lock()) { ++submit_busy_; return false; }
+  if (impl_->stopping) { ++submit_stopped_; return false; }
   last_submitted_ = request.stamp; ++impl_->stats.submitted;
   if (impl_->pending) ++impl_->stats.pending_replaced;
   previous = std::move(impl_->pending);
@@ -323,6 +636,7 @@ VisionWorkerStats VisionWorker::stats() const {
   auto result = impl_->stats;
   result.submit_invalid = submit_invalid_;
   result.submit_busy = submit_busy_;
+  result.submit_stopped = submit_stopped_;
   result.poll_busy = poll_busy_;
   return result;
 }

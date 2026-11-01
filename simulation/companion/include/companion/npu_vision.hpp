@@ -40,6 +40,8 @@ constexpr drone_sim::research::ArmorSelfColor kArmorSelfColorUnspecified =
  *       静态地标关联使用的类别，-1 表示未指定。
  *       decode.my_color 必须显式给出（0 我方红、1 我方蓝、2 明确选择保留双方用于回放）；
  *       默认 kArmorSelfColorUnspecified 会被校验拒绝，缺字段不自动沿用离线演示的 both。
+ *       pipeline_slots 为常驻检测器槽数：1 使用原有单线程链路，2 使用两个独立检测器、一个
+ *       前向线程和一个解码/PnP 线程；两种取值下都只保留一份外部待处理帧。
  */
 struct NpuVisionConfig {
   std::string model_path;
@@ -63,6 +65,7 @@ struct NpuVisionConfig {
   double position_variance_m2{0.0};
   std::vector<int> allowed_class_ids;
   int anchor_class_id{-1};
+  int pipeline_slots{1};
 };
 
 /**
@@ -70,7 +73,7 @@ struct NpuVisionConfig {
  * @throw std::invalid_argument 路径为空、尺寸非正、内参/畸变非有限或焦距非正、对象点非有限或
  *        不在 z=0 平面或非凸非退化、物理点定义为空、旋转非正交或行列式不为 +1、平移非有限、
  *        位置方差不正、阈值不在 [0,1]、颜色枚举非法、类别编号越界，或 anchor 类别未列入
- *        allowed_class_ids。
+ *        allowed_class_ids，或 pipeline_slots 不是 1/2。
  */
 void validateNpuVisionConfig(const NpuVisionConfig& config);
 
@@ -80,7 +83,7 @@ void validateNpuVisionConfig(const NpuVisionConfig& config);
  *        small_object_points_m、large_object_points_m、object_points_definition、
  *        camera_to_body_rotation、camera_to_body_translation_m、position_variance_m2 必须显式给出。
  *        my_color 必须显式给出；library_path、score_threshold、nms_threshold、
- *        allowed_class_ids、anchor_class_id 可选。
+ *        allowed_class_ids、anchor_class_id、pipeline_slots 可选。
  * @throw std::invalid_argument 字段缺失、类型或长度不符，或校验失败。
  */
 NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node);

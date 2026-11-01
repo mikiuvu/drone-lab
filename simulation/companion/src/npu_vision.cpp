@@ -237,6 +237,8 @@ void validateNpuVisionConfig(const NpuVisionConfig& config) {
                 config.anchor_class_id) == config.allowed_class_ids.end())
     throw std::invalid_argument(
         "companion.vision.npu.anchor_class_id must be listed in allowed_class_ids");
+  if (config.pipeline_slots != 1 && config.pipeline_slots != 2)
+    throw std::invalid_argument("companion.vision.npu.pipeline_slots must be 1 or 2");
 }
 
 NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node) {
@@ -270,6 +272,8 @@ NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node) {
   }
   if (node.contains("anchor_class_id"))
     config.anchor_class_id = RequireInteger(node, "anchor_class_id");
+  if (node.contains("pipeline_slots"))
+    config.pipeline_slots = RequireInteger(node, "pipeline_slots");
   if (node.contains("score_threshold"))
     config.decode.score_threshold = static_cast<float>(RequireNumber(node, "score_threshold"));
   if (node.contains("nms_threshold"))

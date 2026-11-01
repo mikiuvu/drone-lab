@@ -15,6 +15,7 @@
 #include <Eigen/Eigenvalues>
 
 #include <array>
+#include <cerrno>
 #include <cassert>
 #include <cmath>
 #include <cstdlib>
@@ -23,7 +24,10 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <sys/stat.h>
+#include <fcntl.h>
 #include <thread>
+#include <unistd.h>
 #include <vector>
 
 using namespace companion;
@@ -164,10 +168,41 @@ std::string WriteTensor(const std::string& path, const std::vector<float>& tenso
   return path;
 }
 
+void WriteTensorFifo(const std::string& path, const std::vector<float>& tensor) {
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(20);
+  int descriptor = -1;
+  while (std::chrono::steady_clock::now() < deadline) {
+    descriptor = open(path.c_str(), O_WRONLY | O_NONBLOCK);
+    if (descriptor >= 0) break;
+    if (errno != ENXIO) throw std::runtime_error("open tensor FIFO failed");
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  assert(descriptor >= 0);
+  const auto* data = reinterpret_cast<const char*>(tensor.data());
+  const std::size_t bytes = tensor.size() * sizeof(float);
+  std::size_t written = 0;
+  while (written < bytes) {
+    const ssize_t count = write(descriptor, data + written, bytes - written);
+    if (count > 0) {
+      written += static_cast<std::size_t>(count);
+    } else if (errno == EAGAIN || errno == EWOULDBLOCK) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    } else {
+      close(descriptor);
+      throw std::runtime_error("write tensor FIFO failed");
+    }
+  }
+  assert(close(descriptor) == 0);
+}
+
 std::string ScratchPath(const std::string& name) {
   const auto path = std::filesystem::absolute(name);
   assert(!path.string().empty() && path.string().front() == '/');
   return path.string();
+}
+
+std::string ScratchFifoPath(const std::string& name) {
+  return (std::filesystem::temp_directory_path() / name).string();
 }
 
 NpuVisionConfig BaseConfig(const std::string& model_path) {
@@ -202,6 +237,39 @@ std::shared_ptr<const PpmImage> BlackImage(int width = kWidth, int height = kHei
   image->height = height;
   image->rgb.assign(static_cast<std::size_t>(width) * height * 3u, 0);
   return image;
+}
+
+std::size_t TraceCount(const std::string& path, const std::string& needle) {
+  std::ifstream input(path);
+  std::size_t count = 0;
+  for (std::string line; std::getline(input, line);)
+    if (line.find(needle) != std::string::npos) ++count;
+  return count;
+}
+
+bool WaitForTrace(const std::string& path, const std::string& needle,
+                  std::size_t count) {
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(20);
+  while (std::chrono::steady_clock::now() < deadline) {
+    if (TraceCount(path, needle) >= count) return true;
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  return false;
+}
+
+std::vector<Candidate> HeavyCandidates(float top_score) {
+  std::vector<Candidate> candidates;
+  candidates.reserve(6300);
+  candidates.push_back({3, 0, top_score, ProjectPlate(kSmallPlate)});
+  for (int index = 0; index < 6299; ++index) {
+    const double x = 10.0 + (index % 90) * 7.0;
+    const double y = 10.0 + (index / 90) * 6.0;
+    candidates.push_back({3, 0, 0.51f + static_cast<float>(index % 10) * 0.003f,
+                          {Eigen::Vector2d(x, y + 4.0), Eigen::Vector2d(x, y),
+                           Eigen::Vector2d(x + 3.0, y),
+                           Eigen::Vector2d(x + 3.0, y + 4.0)}});
+  }
+  return candidates;
 }
 
 CameraConfig ConfiguredCamera() {
@@ -327,6 +395,17 @@ void CheckConfigValidation() {
   assert((parsed.camera_to_body_rotation - CameraToBodyRotation()).norm() < 1e-12);
   assert(parsed.small_object_points_m[0] == kSmallPlate[0]);
   assert(parsed.anchor_class_id == -1 && parsed.allowed_class_ids.empty());
+  assert(parsed.pipeline_slots == 1);
+
+  auto two_slots = ValidJson();
+  two_slots["pipeline_slots"] = 2;
+  assert(parseNpuVisionConfig(two_slots).pipeline_slots == 2);
+  auto zero_slots = ValidJson();
+  zero_slots["pipeline_slots"] = 0;
+  ExpectThrows("pipeline_slots_zero", [&] { parseNpuVisionConfig(zero_slots); });
+  auto three_slots = ValidJson();
+  three_slots["pipeline_slots"] = 3;
+  ExpectThrows("pipeline_slots_three", [&] { parseNpuVisionConfig(three_slots); });
 
   auto with_anchor = ValidJson();
   with_anchor["allowed_class_ids"] = {1, 3};
@@ -435,6 +514,9 @@ void CheckConfigValidation() {
   auto explicit_tensor = config;
   explicit_tensor.decode.tensor_length = 132300;
   validateNpuVisionConfig(explicit_tensor);
+  auto invalid_slots = config;
+  invalid_slots.pipeline_slots = 3;
+  ExpectThrows("pipeline_slots_validation", [&] { validateNpuVisionConfig(invalid_slots); });
   std::cout << "config validation ok" << std::endl;
 }
 
@@ -891,6 +973,165 @@ void CheckAsyncReplacementAndExposureStaleness() {
   std::cout << "async replacement and exposure staleness ok" << std::endl;
 }
 
+void CheckTwoSlotInFlightAndIsolation() {
+  const std::string fifo_path = ScratchFifoPath("npu_vision_two_slot_overlap.fifo");
+  const std::string trace_path = ScratchPath("npu_vision_two_slot_overlap.trace");
+  std::filesystem::remove(fifo_path);
+  std::filesystem::remove(trace_path);
+  assert(mkfifo(fifo_path.c_str(), 0600) == 0);
+  const auto first_tensor = BuildTensor(HeavyCandidates(0.99f));
+  const auto second_tensor = BuildTensor(HeavyCandidates(0.61f));
+  auto first = MakeRequest(11000000, BlackImage());
+  auto second = MakeRequest(11000001, BlackImage());
+
+  const char* previous_trace = std::getenv("NPU_RUNTIME_MOCK_TRACE");
+  const std::string previous = previous_trace == nullptr ? std::string() : previous_trace;
+  setenv("NPU_RUNTIME_MOCK_TRACE", trace_path.c_str(), 1);
+  auto config = BaseConfig("tensor-file:" + fifo_path);
+  config.pipeline_slots = 2;
+  VisionWorker worker(config, true);
+
+  std::exception_ptr writer_error;
+  std::thread writer([&] {
+    try {
+      WriteTensorFifo(fifo_path, first_tensor);
+      assert(WaitForTrace(trace_path, "tensor_ptr", 2));
+      WriteTensorFifo(fifo_path, second_tensor);
+    } catch (...) {
+      writer_error = std::current_exception();
+    }
+  });
+
+  assert(worker.submit(first));
+  assert(WaitForTrace(trace_path, "forward", 1));
+  assert(worker.submit(second));
+  const auto first_result = Wait(worker, first.stamp);
+  const auto second_result = Wait(worker, second.stamp);
+  writer.join();
+  if (writer_error) std::rethrow_exception(writer_error);
+  assert(first_result && second_result);
+  assert(first_result->frame_valid && second_result->frame_valid);
+  std::cout << "two-slot scores " << first_result->npu_score << ' '
+            << second_result->npu_score << std::endl;
+  assert(std::abs(first_result->npu_score - 0.99) < 1e-6);
+  assert(std::abs(second_result->npu_score - 0.61) < 1e-6);
+
+  auto snapshot = worker.stats();
+  assert(TraceCount(trace_path, "register:tensor-file:") >= 2);
+  assert(snapshot.max_inflight == 2);
+  assert(snapshot.max_ready <= 2);
+  // 该计数只在第二帧 beginInfer 时采样 decode_active；调度顺序可使其为 0，即使两槽
+  // 已同时占用。host 只验证计数不超过已观察到的在途帧上界，真实重叠时间由板端阶段
+  // 时间线验收。
+  assert(snapshot.forward_decode_overlap_samples <= snapshot.max_inflight);
+  assert(snapshot.fatal == 0);
+  std::cout << "two-slot in-flight samples " << snapshot.forward_decode_overlap_samples
+            << " of max inflight " << snapshot.max_inflight << std::endl;
+
+  // 快速模型下持续提交，外部仍只有一份 pending；两个槽和 ready 队列不增长。
+  const std::string bounded_path = ScratchPath("npu_vision_two_slot_bounded.f32");
+  WriteTensor(bounded_path, BuildTensor({{3, 0, 0.9f, ProjectPlate(kSmallPlate)}}));
+  auto bounded_config = BaseConfig("tensor-file:" + bounded_path);
+  bounded_config.pipeline_slots = 2;
+  VisionWorker bounded_worker(bounded_config);
+  uint64_t last_stamp = second.stamp;
+  for (int index = 0; index < 16; ++index) {
+    last_stamp += 1;
+    auto request = MakeRequest(last_stamp, BlackImage());
+    while (!bounded_worker.submit(request)) std::this_thread::yield();
+  }
+  assert(Wait(bounded_worker, last_stamp).has_value());
+  snapshot = bounded_worker.stats();
+  assert(snapshot.max_inflight <= 2 && snapshot.max_ready <= 2);
+  assert(snapshot.completed + snapshot.pending_replaced == snapshot.submitted);
+
+  if (previous_trace != nullptr)
+    setenv("NPU_RUNTIME_MOCK_TRACE", previous.c_str(), 1);
+  else
+    unsetenv("NPU_RUNTIME_MOCK_TRACE");
+  std::cout << "two-slot in-flight, isolation and bounded queue ok" << std::endl;
+}
+
+void CheckTwoSlotErrorFifoAndShutdown() {
+  const std::string fifo_path = ScratchFifoPath("npu_vision_two_slot_error.fifo");
+  const std::string trace_path = ScratchPath("npu_vision_two_slot_fifo.trace");
+  std::filesystem::remove(fifo_path);
+  std::filesystem::remove(trace_path);
+  assert(mkfifo(fifo_path.c_str(), 0600) == 0);
+  const auto first_tensor = BuildTensor(HeavyCandidates(0.99f));
+  const auto second_tensor = BuildTensor(HeavyCandidates(0.77f));
+  auto good = MakeRequest(12000000, BlackImage());
+  auto second_good = MakeRequest(12000001, BlackImage());
+  auto invalid = MakeRequest(12000002, BlackImage(320, 160));
+
+  const char* previous_trace = std::getenv("NPU_RUNTIME_MOCK_TRACE");
+  const std::string previous = previous_trace == nullptr ? std::string() : previous_trace;
+  setenv("NPU_RUNTIME_MOCK_TRACE", trace_path.c_str(), 1);
+  auto config = BaseConfig("tensor-file:" + fifo_path);
+  config.pipeline_slots = 2;
+  {
+    VisionWorker worker(config);
+    std::exception_ptr writer_error;
+    std::thread writer([&] {
+      try {
+        WriteTensorFifo(fifo_path, first_tensor);
+        assert(WaitForTrace(trace_path, "tensor_ptr", 2));
+        WriteTensorFifo(fifo_path, second_tensor);
+      } catch (...) {
+        writer_error = std::current_exception();
+      }
+    });
+
+    assert(worker.submit(good));
+    assert(WaitForTrace(trace_path, "forward", 1));
+    assert(worker.submit(second_good));
+    assert(WaitForTrace(trace_path, "forward", 2));
+    assert(WaitForTrace(trace_path, "tensor_ptr", 4));
+
+    // 该帧在 forward 前失败，无 token；仍排在两个旧成功帧之后。
+    assert(worker.submit(invalid));
+    WaitForCompleted(worker, 3);
+    writer.join();
+    if (writer_error) std::rethrow_exception(writer_error);
+
+    // 两个 good 结果可能合法地被后一个成功结果或最终错误结果替换；这里只验证最终
+    // FIFO 顺序、错误计数和可消费结果，不假定每个中间结果都能被 poll 到。
+    const auto invalid_result = PollRetry(worker, invalid.stamp, 30000000);
+    assert(invalid_result && invalid_result->stamp == invalid.stamp);
+    assert(invalid_result->frame_valid);
+    assert(invalid_result->error == "npu_image_geometry_mismatch");
+    const auto snapshot = worker.stats();
+    assert(snapshot.submitted == 3 && snapshot.completed == 3);
+    assert(snapshot.pending_replaced == 0);
+    assert(snapshot.failed == 1 && snapshot.fatal == 0);
+  }
+
+  // 新 trace 从零开始，先确认活动 frame 已进入 forward，再立即析构；另有 pending
+  // frame 只验证停机优先结束已接受任务，不把“取消 pending”当作活跃任务等待证据。
+  const std::string shutdown_tensor_path =
+      ScratchPath("npu_vision_two_slot_shutdown.f32");
+  const std::string shutdown_trace_path =
+      ScratchPath("npu_vision_two_slot_shutdown.trace");
+  std::filesystem::remove(shutdown_trace_path);
+  WriteTensor(shutdown_tensor_path, BuildTensor(HeavyCandidates(0.93f)));
+  setenv("NPU_RUNTIME_MOCK_TRACE", shutdown_trace_path.c_str(), 1);
+  auto shutdown_config = BaseConfig("tensor-file:" + shutdown_tensor_path);
+  shutdown_config.pipeline_slots = 2;
+  auto shutdown_worker = std::make_unique<VisionWorker>(shutdown_config);
+  auto active = MakeRequest(13000000, BlackImage());
+  auto pending = MakeRequest(13000001, BlackImage());
+  assert(shutdown_worker->submit(active));
+  assert(WaitForTrace(shutdown_trace_path, "forward", 1));
+  assert(shutdown_worker->submit(pending));
+  shutdown_worker.reset();
+
+  if (previous_trace != nullptr)
+    setenv("NPU_RUNTIME_MOCK_TRACE", previous.c_str(), 1);
+  else
+    unsetenv("NPU_RUNTIME_MOCK_TRACE");
+  std::cout << "two-slot error FIFO and shutdown ok" << std::endl;
+}
+
 }  // namespace
 
 int main() {
@@ -910,6 +1151,8 @@ int main() {
   CheckCpuFrameTiming();
   CheckLibraryAndForwardFailures();
   CheckAsyncReplacementAndExposureStaleness();
+  CheckTwoSlotInFlightAndIsolation();
+  CheckTwoSlotErrorFifoAndShutdown();
   std::cout << "test_npu_vision passed" << std::endl;
   return 0;
 }

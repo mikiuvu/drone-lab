@@ -71,8 +71,13 @@ struct VisionStageStats {
 };
 struct VisionWorkerStats {
   uint64_t submitted{0}, completed{0}, pending_replaced{0}, result_replaced{0};
-  uint64_t submit_invalid{0}, submit_busy{0}, poll_busy{0};
-  uint64_t stale{0}, future{0}, failed{0};
+  uint64_t submit_invalid{0}, submit_busy{0}, submit_stopped{0}, poll_busy{0};
+  uint64_t stale{0}, future{0}, failed{0}, fatal{0};
+  // 此处统计占用槽/在途帧，不表示 NPU 硬件利用率。单槽 NPU 取到任务后 max_inflight 至少为 1，
+  // max_ready 仍为 0；overlap_samples 只统计 beginInfer 启动时解码线程仍活跃的次数，不表示
+  // 重叠时长。
+  uint64_t max_inflight{0}, max_ready{0}, forward_decode_overlap_samples{0};
+  std::string fatal_error;
   int worker_nice{-1};
   double last_compute_ms{0}, max_compute_ms{0};
   std::array<VisionStageStats, 3> stages;
@@ -85,8 +90,10 @@ class VisionWorker {
  public:
   explicit VisionWorker(bool asynchronous = true, bool record_timings = false);
 #ifdef COMPANION_WITH_CVI_NPU
-  /** @brief NPU 后端：构造时在调用线程加载模型，之后只在 worker 线程串行推理。
-   * @note 该构造固定使用异步路径，submit/poll 不执行加载或推理。
+  /** @brief NPU 后端：构造时在调用线程加载一个或两个模型。
+   * @note pipeline_slots=1 保留原有单 worker 串行链路；pipeline_slots=2 使用两个独立检测器，
+   *       由一个线程串行执行 SDK 同步 forward，另一个线程执行 decode/PnP。两种模式都固定使用
+   *       异步提交，submit/poll 不执行加载或推理。
    */
   explicit VisionWorker(const NpuVisionConfig& config, bool record_timings = false);
 #endif
@@ -100,6 +107,6 @@ class VisionWorker {
   struct Impl;
   std::unique_ptr<Impl> impl_;
   uint64_t last_submitted_{0}, last_published_{0};
-  uint64_t submit_invalid_{0}, submit_busy_{0}, poll_busy_{0};
+  uint64_t submit_invalid_{0}, submit_busy_{0}, submit_stopped_{0}, poll_busy_{0};
 };
 }  // namespace companion
