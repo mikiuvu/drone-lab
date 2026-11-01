@@ -2,7 +2,8 @@
  * @file test_npu_armor_detector.cpp
  * @brief NpuArmorDetector 的宿主回归测试：用伪 libcviruntime.so 走真实 CVI_NN_* ABI，覆盖
  *        uint8/bf16/fp32 三种输入的多帧复用、逐帧输入平面校验、颜色过滤与类别解码、关键点还原、
- *        非法图像与解码参数的前置拒绝、前向失败后的清理，以及 tensor-file 场景。
+ *        返回结果与运行时输出缓冲隔离、非法图像与解码参数的前置拒绝、前向和输出指针失败后的
+ *        清理，以及 tensor-file 场景。
  * @note 伪库在 CVI_NN_Forward 内独立复算全部输入元素（u8 原始值、bf16 高 16 位截断、fp32 除以
  *       255），不调用生产预处理与转换表；期望的检测结果按坐标与得分字面量独立给出。
  */
@@ -103,6 +104,7 @@ void CheckFrame(const NpuArmorFrameResult &result, bool small, bool filtered) {
   Require(result.decoded.ok && result.decoded.error.empty(), "decode success");
   Require(result.decoded.detections.size() == (filtered ? 1u : 2u), "nonempty detections");
   for (double ms : result.stage_ms) Require(std::isfinite(ms) && ms >= 0, "measured stage ms");
+  Require(result.stage_ms[2] == 0.0, "no explicit output copy");
   if (filtered) {
     CheckDetection(result.decoded.detections[0], 1, small);
   } else {
@@ -118,11 +120,17 @@ void TestDtype(const char *scenario) {
   {
     NpuArmorDetector detector(scenario, MOCK_CVIRUNTIME_PATH);
     ArmorDecodeOptions options;
-    CheckFrame(detector.detect({pattern.data(), 640, 480}, pattern.size(), options), false, false);
+    const auto first = detector.detect({pattern.data(), 640, 480}, pattern.size(), options);
+    CheckFrame(first, false, false);
     options.tensor_length = 132300;
-    CheckFrame(detector.detect({small.data(), 320, 160}, small.size(), options), true, false);
+    const auto second = detector.detect({small.data(), 320, 160}, small.size(), options);
+    CheckFrame(second, true, false);
+    CheckFrame(first, false, false);
     options.my_color = ArmorSelfColor::kBlue;
-    CheckFrame(detector.detect({small.data(), 320, 160}, small.size(), options), true, true);
+    const auto third = detector.detect({small.data(), 320, 160}, small.size(), options);
+    CheckFrame(third, true, true);
+    CheckFrame(first, false, false);
+    CheckFrame(second, true, false);
     Require(Count(Trace(), "cleanup:") == 0 && Count(Trace(), "unload") == 0,
             "resources live across frames");
   }
@@ -187,14 +195,14 @@ void TestInvalidRequests() {
 }
 
 template <typename F>
-void RequireRuntimeError(F &&operation) {
+void RequireRuntimeError(F &&operation, const char *expected) {
   bool threw = false;
   try { operation(); } catch (const std::runtime_error &error) {
     threw = true;
-    Require(std::string(error.what()).find("Forward returned") != std::string::npos,
-            "runtime forward diagnostic propagated");
+    Require(std::string(error.what()).find(expected) != std::string::npos,
+            "runtime diagnostic propagated");
   }
-  Require(threw, "forward must throw");
+  Require(threw, "runtime operation must throw");
 }
 
 void TestForwardFailure() {
@@ -202,8 +210,23 @@ void TestForwardFailure() {
   const auto pixels = PatternImage();
   {
     NpuArmorDetector detector("detector-forward-fail", MOCK_CVIRUNTIME_PATH);
-    RequireRuntimeError([&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); });
+    RequireRuntimeError(
+        [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
+        "Forward returned");
     Require(Count(Trace(), "cleanup:") == 0, "forward error leaves model owned");
+  }
+  CheckLifetime(1);
+}
+
+void TestOutputPointerFailure() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  {
+    NpuArmorDetector detector("null-output-ptr", MOCK_CVIRUNTIME_PATH);
+    RequireRuntimeError(
+        [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
+        "output tensor pointer is null");
+    Require(Count(Trace(), "cleanup:") == 0, "output pointer error leaves model owned");
   }
   CheckLifetime(1);
 }
@@ -229,10 +252,14 @@ void TestTensorFile() {
     NpuArmorDetector detector("tensor-file:" + tensor_path, MOCK_CVIRUNTIME_PATH);
     // 过短与带尾字节的文件都经真实 Forward ABI 失败，随后写入合法文件即可恢复。
     WriteTensor(tensor_path, tensor, true);
-    RequireRuntimeError([&] { detector.detect({black.data(), 640, 480}, black.size(), {}); });
+    RequireRuntimeError(
+        [&] { detector.detect({black.data(), 640, 480}, black.size(), {}); },
+        "Forward returned");
     WriteTensor(tensor_path, tensor);
     { std::ofstream out(tensor_path, std::ios::binary | std::ios::app); out.put('x'); }
-    RequireRuntimeError([&] { detector.detect({black.data(), 640, 480}, black.size(), {}); });
+    RequireRuntimeError(
+        [&] { detector.detect({black.data(), 640, 480}, black.size(), {}); },
+        "Forward returned");
     WriteTensor(tensor_path, tensor);
     const auto result = detector.detect({black.data(), 640, 480}, black.size(), {});
     Require(result.decoded.ok && result.decoded.detections.size() == 1, "tensor file decoded");
@@ -250,7 +277,9 @@ void TestTensorFile() {
   {
     // trace_path 是普通文件，因此它下面不可能存在该子路径。
     NpuArmorDetector detector("tensor-file:" + trace_path + "/missing.f32", MOCK_CVIRUNTIME_PATH);
-    RequireRuntimeError([&] { detector.detect({black.data(), 640, 480}, black.size(), {}); });
+    RequireRuntimeError(
+        [&] { detector.detect({black.data(), 640, 480}, black.size(), {}); },
+        "Forward returned");
   }
   CheckLifetime(1);
 }
@@ -266,8 +295,9 @@ int main(int argc, char **argv) {
     TestDtype("detector-fp32");
     TestInvalidRequests();
     TestForwardFailure();
+    TestOutputPointerFailure();
     TestTensorFile();
-    std::cout << "npu armor detector: OK (3 dtypes, 921600 inputs/frame, lifecycle, validation, tensor-file)\n";
+    std::cout << "npu armor detector: OK (3 dtypes, output lifetime, validation, tensor-file)\n";
     return 0;
   } catch (const std::exception &error) {
     std::cerr << "npu armor detector: " << error.what() << '\n';

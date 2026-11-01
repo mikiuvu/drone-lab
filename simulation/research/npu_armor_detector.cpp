@@ -1,16 +1,14 @@
 /**
  * @file npu_armor_detector.cpp
- * @brief npu_armor_detector.hpp 的实现：逐帧预处理、前向、输出拷贝与解码。
+ * @brief npu_armor_detector.hpp 的实现：逐帧预处理、前向与输出解码。
  */
 #include "npu_armor_detector.hpp"
 #include "npu_runtime.hpp"
 
 #include <chrono>
 #include <cmath>
-#include <cstring>
 #include <limits>
 #include <stdexcept>
-#include <vector>
 
 namespace drone_sim::research {
 namespace {
@@ -32,7 +30,7 @@ struct NpuArmorDetector::Impl {
   enum class InputType { kU8, kBf16, kFp32 };
 
   Impl(const std::string &model_path, const std::string &library_path)
-      : runtime(model_path, library_path), output(runtime.output().count) {
+      : runtime(model_path, library_path) {
     const std::string format = runtimeFormatName(runtime.input().format);
     if (format == "uint8") {
       input_type = InputType::kU8;
@@ -46,8 +44,7 @@ struct NpuArmorDetector::Impl {
     }
   }
 
-  RuntimeModel runtime;       // 已注册模型，多帧复用
-  std::vector<float> output;  // 固定输出缓冲，长度等于输出张量元素数
+  RuntimeModel runtime;  // 已注册模型，多帧复用
   InputType input_type{InputType::kU8};
 };
 
@@ -129,17 +126,17 @@ NpuArmorFrameResult NpuArmorDetector::detect(const ArmorImage &image, std::size_
   impl_->runtime.forward();
   result.stage_ms[1] = ElapsedMs(forward_begin);
 
-  const auto copy_begin = Clock::now();
-  std::memcpy(impl_->output.data(), impl_->runtime.outputData(),
-              impl_->output.size() * sizeof(float));
-  result.stage_ms[2] = ElapsedMs(copy_begin);
+  // 解码直接读取运行时输出，output_copy 阶段耗时为 0。
+  result.stage_ms[2] = 0.0;
 
   // tensor_length 为 0 时填入真实元素数，交给解码器做长度下限检查。
   ArmorDecodeOptions decode_options = options;
   decode_options.tensor_length = output_count;
 
   const auto decode_begin = Clock::now();
-  result.decoded = decodeArmorV8(impl_->output.data(), decode_options, box);
+  // 阻塞前向已完成；当前输出张量在下一次 forward 前有效，解码同步完成且不保留该指针。
+  const float *const output = static_cast<const float *>(impl_->runtime.outputData());
+  result.decoded = decodeArmorV8(output, decode_options, box);
   result.stage_ms[3] = ElapsedMs(decode_begin);
   return result;
 }

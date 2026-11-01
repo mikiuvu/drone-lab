@@ -1,11 +1,11 @@
 /**
  * @file npu_armor_detector.hpp
- * @brief 逐帧常驻的装甲板检测接口：一个已注册模型加一块固定输出缓冲，每帧完成 letterbox 预处理、
- *        前向、输出拷贝与 v8-21 解码。
+ * @brief 逐帧常驻的装甲板检测接口：一个已注册模型每帧完成 letterbox 预处理、前向与 v8-21 解码。
  * @note 公共头只包含 npu_armor_decode.hpp 与标准库，不含板端 SDK 头、Eigen 或 OpenCV；SDK 交互
  *       封装在 npu_runtime.hpp 的 RuntimeModel 内。
  *       一个实例绑定一个 cvimodel，构造时注册一次并复用，多帧不重新注册。
- *       detect 写入运行时输入张量并读取输出张量，同一实例上的调用须在同一线程串行执行。
+ *       detect 写入运行时输入张量，并在返回前同步读取输出张量完成解码；同一实例上的调用须在同一
+ *       线程串行执行，下一次 forward 须晚于当前 detect 返回。
  */
 #pragma once
 
@@ -21,7 +21,8 @@ namespace drone_sim::research {
 /** @brief 单帧检测结果。 */
 struct NpuArmorFrameResult {
   ArmorDecodeResult decoded;  ///< 解码结果；ok=false 时 error 说明原因，detections 为空
-  /// 阶段耗时，单位 ms，顺序为 preprocess、forward、output_copy、decode；未执行的阶段为 -1。
+  /// 阶段耗时，单位 ms，顺序为 preprocess、forward、output_copy、decode；未执行的阶段为 -1；
+  /// output_copy 为 0 表示当前实现没有显式输出复制。
   std::array<double, 4> stage_ms{-1, -1, -1, -1};
 };
 
@@ -54,8 +55,8 @@ class NpuArmorDetector {
    * @return 逐帧结果；图像、字节数或参数非法时 decoded.ok=false、decoded.error 非空、stage_ms 全为
    *         -1，且不读取张量、不执行前向。
    * @throw std::runtime_error 运行库调用失败：张量指针为空、前向返回非零或输入写出失败。
-   * @note 预处理把 letterbox 结果直接写进运行时输入张量，前向完成后把输出张量拷进实例私有缓冲再
-   *       解码；不改动模型、归一化与解码语义，不做 PnP、点序重排或时戳。
+   * @note 预处理把 letterbox 结果直接写进运行时输入张量，前向完成后同步读取运行时输出张量并解码；
+   *       返回结果不引用张量缓冲区。不改动模型、归一化与解码语义，不做 PnP、点序重排或时戳。
    */
   NpuArmorFrameResult detect(const ArmorImage &image, std::size_t rgb_bytes,
                              const ArmorDecodeOptions &options);
