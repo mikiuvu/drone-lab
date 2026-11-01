@@ -98,17 +98,27 @@ bool Aligned16(const void *pointer) {
 }
 
 // RVV 0.7 的索引 load 使用字节偏移；u8 索引先扩展到 u16，再左移一位读取
-// uint16_t 转换表。跨距 load 按 3 字节步长读取当前颜色分量。
-void StoreBf16PlaneRvv(const std::uint8_t *source, std::uint16_t *destination,
-                       int width, int channel, const std::uint16_t *lut) {
+// uint16_t 转换表。
+inline void StoreBf16ValuesRvv(vuint8m2_t samples, std::uint16_t *destination,
+                               word_type vl, const std::uint16_t *lut) {
+  const vuint16m4_t indexes = vwcvtu_x_x_v_u16m4(samples, vl);
+  const vuint16m4_t byte_offsets = vsll_vx_u16m4(indexes, 1, vl);
+  const vuint16m4_t converted = vloxei16_v_u16m4(lut, byte_offsets, vl);
+  vse16_v_u16m4(destination, converted, vl);
+}
+
+// 一次三通道 segment load 读取 RGB，再分别经原 LUT 写入三个 NCHW 平面。
+void StoreBf16RgbRvv(const std::uint8_t *source, std::uint16_t *red,
+                     std::uint16_t *green, std::uint16_t *blue, int width,
+                     const std::uint16_t *lut) {
   for (int x = 0; x < width;) {
     const word_type vl = vsetvl_e8m2(static_cast<word_type>(width - x));
-    const vuint8m2_t samples =
-        vlse8_v_u8m2(source + static_cast<std::size_t>(x) * 3 + channel, 3, vl);
-    const vuint16m4_t indexes = vwcvtu_x_x_v_u16m4(samples, vl);
-    const vuint16m4_t byte_offsets = vsll_vx_u16m4(indexes, 1, vl);
-    const vuint16m4_t converted = vloxei16_v_u16m4(lut, byte_offsets, vl);
-    vse16_v_u16m4(destination + x, converted, vl);
+    vuint8m2_t samples_red, samples_green, samples_blue;
+    vlseg3e8_v_u8m2(&samples_red, &samples_green, &samples_blue,
+                    source + static_cast<std::size_t>(x) * 3, vl);
+    StoreBf16ValuesRvv(samples_red, red + x, vl, lut);
+    StoreBf16ValuesRvv(samples_green, green + x, vl, lut);
+    StoreBf16ValuesRvv(samples_blue, blue + x, vl, lut);
     x += static_cast<int>(vl);
   }
 }
@@ -149,11 +159,9 @@ bool writeArmorInputRgbBf16RvvUnscaled(const ArmorImage &image,
         image.rgb + static_cast<std::size_t>(y) * image.width * 3;
     const std::size_t target_row =
         static_cast<std::size_t>(y) * box.input_width;
-    StoreBf16PlaneRvv(source_row, out + target_row, box.resized_width, 0, lut);
-    StoreBf16PlaneRvv(source_row, out + plane + target_row, box.resized_width, 1,
-                      lut);
-    StoreBf16PlaneRvv(source_row, out + 2 * plane + target_row, box.resized_width,
-                      2, lut);
+    StoreBf16RgbRvv(source_row, out + target_row,
+                    out + plane + target_row, out + 2 * plane + target_row,
+                    box.resized_width, lut);
   }
   return true;
 }
