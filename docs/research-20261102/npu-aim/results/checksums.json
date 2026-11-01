@@ -3,8 +3,8 @@
   "generated_docs": {
     "docs/research-20261102/npu-aim/README.md": {
       "path": "docs/research-20261102/npu-aim/README.md",
-      "bytes": 10855,
-      "sha256": "57aab1d4143be3d6ac778fdb5ce71614a5182a888eb0043a8f537a6c201951c9"
+      "bytes": 11066,
+      "sha256": "a4fd24d13630be5ba3bbd152572c8e5d8302df1ae4820b8046b7a83292d1c067"
     },
     "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
       "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
@@ -140,6 +140,22 @@
       "sha256": "1e21a10406a38f9c4567e6e664cc672cdd9c94409f257f7ebc094df11d320c1a",
       "source_raw_path": "work/npu-aim-fps-20261102/rvv-segment-board/ab-c-30hz-r2/final-index.json",
       "source_raw_sha256": "999a8a40eb9bde1baa31e9934f4c3c07aaeb5b5689648bfb09858d6c69e0f0af",
+      "normalization": "UTF-8 LF"
+    },
+    "docs/research-20261102/npu-aim/frame-age.md": {
+      "path": "docs/research-20261102/npu-aim/frame-age.md",
+      "bytes": 2859,
+      "sha256": "b2f217dd8ca8588afb3779c7fe8f6347e5db67489049eac325e1f28398e4071a",
+      "source_raw_path": "work/npu-aim-fps-20261102/frame-age-trace/report-review/frame-age.md",
+      "source_raw_sha256": "c0d0d0881b1f8f6df25ea5cbae48a7a21c6038347e876695e2928c135e947aab",
+      "normalization": "UTF-8 LF; links adapted for docs tree"
+    },
+    "docs/research-20261102/npu-aim/results/frame-age-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/frame-age-summary.json",
+      "bytes": 5967,
+      "sha256": "7faf58cf488b8bb3830884abad7906920d68cd31df4f02441a02685e5b5df47a",
+      "source_raw_path": "work/npu-aim-fps-20261102/frame-age-trace/report-review/frame-age-summary.json",
+      "source_raw_sha256": "7faf58cf488b8bb3830884abad7906920d68cd31df4f02441a02685e5b5df47a",
       "normalization": "UTF-8 LF"
     }
   },

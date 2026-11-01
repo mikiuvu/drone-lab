@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "title": "RV Nano frame-age trace diagnostic",
+  "scope": "Candidate C, pipeline_slots=1, camera 30 Hz, ToF 15 Hz, seven preloaded frames, two independent 20 s trace runs",
+  "trace": {
+    "capacity": 16384,
+    "dropped": 0,
+    "duplicate_json_keys": 0,
+    "clock": "steady_clock_ns_since_origin",
+    "origin_unix_ns_used_for_dates": false,
+    "analysis_order": "clock_ns ascending"
+  },
+  "formulae_ns": {
+    "base": "benchmark_start_steady_ns - origin_steady_ns",
+    "stamp_wall": "base + (stamp_us - 1000000) * 1000",
+    "submit_delay": "accept.clock_ns - stamp_wall",
+    "queue": "pickup.clock_ns - accept.clock_ns",
+    "service": "publish.clock_ns - pickup.clock_ns",
+    "poll": "observed.clock_ns - publish.clock_ns",
+    "identity": "submit_delay + queue + service + poll == wall_age"
+  },
+  "runs": {
+    "old": {
+      "accepted": 600,
+      "completed": 493,
+      "observed": 492,
+      "completed_visual_results_fps": 24.650,
+      "pending_replaced": 106,
+      "right_censored": {
+        "count": 1,
+        "sequences": [600]
+      },
+      "events_after_stop_ignored": 1,
+      "poll_empty_busy_stale": [1506, 0, 1],
+      "skipped_ticks": 1,
+      "deadline_misses": 1,
+      "process_cpu_percent": 23.324,
+      "process_cpu_basis": "single core 100%",
+      "peak_rss_kib": 54844,
+      "peak_rss_scope": "process peak RSS; excludes total ION physical memory",
+      "temperature_c": [55.982, 61.576],
+      "timing_ms": {
+        "submit_delay": {"mean": 0.272, "p95": 0.340},
+        "queue": {"mean": 14.973, "p95": 27.704},
+        "service": {"mean": 40.071, "p95": 40.721},
+        "poll": {"mean": 5.240, "p95": 6.423},
+        "wall_age": {"mean": 60.557, "p95": 70.283},
+        "reported_age": {"mean": 60.346, "p95": 70.000},
+        "reported_minus_wall": {"mean": -0.211, "p95": -0.156}
+      },
+      "result_sha256": "20f2fe64a23c1ff07362eb30c33eca36d6681ea4323fc189f28c59b4baa96708",
+      "trace_sha256": "91e7fe5c4e1aa1d5e67b40d5da28b3989223a789690b1f0255f3f485490bb99f"
+    },
+    "new": {
+      "accepted": 600,
+      "completed": 502,
+      "observed": 501,
+      "completed_visual_results_fps": 25.100,
+      "pending_replaced": 97,
+      "right_censored": {
+        "count": 1,
+        "sequences": [600]
+      },
+      "events_after_stop_ignored": 1,
+      "poll_empty_busy_stale": [1497, 2, 0],
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "process_cpu_percent": 20.565,
+      "process_cpu_basis": "single core 100%",
+      "peak_rss_kib": 56588,
+      "peak_rss_scope": "process peak RSS; excludes total ION physical memory",
+      "temperature_c": [58.429, 62.625],
+      "timing_ms": {
+        "submit_delay": {"mean": 0.269, "p95": 0.331},
+        "queue": {"mean": 15.219, "p95": 32.245},
+        "service": {"mean": 39.806, "p95": 40.390},
+        "poll": {"mean": 5.962, "p95": 8.923},
+        "wall_age": {"mean": 61.256, "p95": 80.246},
+        "reported_age": {"mean": 61.038, "p95": 80.000},
+        "reported_minus_wall": {"mean": -0.219, "p95": -0.145}
+      },
+      "result_sha256": "5dc0ecedc257348866a4ebeef7bcdd2b4b079adcb595862a211d1c26dd52c42e",
+      "trace_sha256": "7c8e0d84eeab2a33b43ea090fdb831483c5d7162091696a5d37f9156d26dbd32"
+    }
+  },
+  "initial_epoch": {
+    "new_seq_1": {
+      "submit_tick": 0,
+      "service_ms": 132.776,
+      "wall_age_ms": 140.405
+    },
+    "old_tick0_observed_samples": 0
+  },
+  "interpretation": {
+    "queue_and_poll_both_changed": true,
+    "service_p95_effect": "40.721 to 40.390 ms",
+    "component_p95_additive": false,
+    "queue_contribution_supported": true,
+    "original_six_run_causality_proven": false,
+    "untraced_performance_ab": false
+  },
+  "cleanup": {
+    "old_exit": 0,
+    "new_exit": 0,
+    "cleanup_exit": 0,
+    "final_process_matches": 0
+  },
+  "raw_evidence": {
+    "analysis_v2": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/analysis-v2.json",
+      "bytes": 70666,
+      "sha256": "a6f6a7eb1baa743dc324af5b76b80e8487fdc930f534dd16456041a5e1ef9ed2"
+    },
+    "final_receipt": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/final-receipt.json",
+      "bytes": 38237,
+      "sha256": "f7e5a9c22f55baf41d4ec599a2f9264a027490241e12c3be930bde21ee29a0e7"
+    },
+    "trace_contract": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/TRACE-CONTRACT.md",
+      "bytes": 3800,
+      "sha256": "b359d69d21465a52ad4f6a565aa7a8d07702f33810abcca60da5464615c5adcd"
+    },
+    "old_result": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/old-run-1.json",
+      "bytes": 25464,
+      "sha256": "20f2fe64a23c1ff07362eb30c33eca36d6681ea4323fc189f28c59b4baa96708"
+    },
+    "old_trace": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/old-run-1.jsonl",
+      "bytes": 422729,
+      "sha256": "91e7fe5c4e1aa1d5e67b40d5da28b3989223a789690b1f0255f3f485490bb99f"
+    },
+    "old_requests": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/old-run-1.requests.jsonl",
+      "bytes": 338189,
+      "sha256": "d4582873fab5a1618f6d4e43cd4e1bc9dc09824770b14c4d232181db25cb1883"
+    },
+    "new_result": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/new-run-1.json",
+      "bytes": 25471,
+      "sha256": "5dc0ecedc257348866a4ebeef7bcdd2b4b079adcb595862a211d1c26dd52c42e"
+    },
+    "new_trace": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/new-run-1.jsonl",
+      "bytes": 423593,
+      "sha256": "7c8e0d84eeab2a33b43ea090fdb831483c5d7162091696a5d37f9156d26dbd32"
+    },
+    "new_requests": {
+      "path": "work/npu-aim-fps-20261102/frame-age-trace/board-trace-20261102T053610/new-run-1.requests.jsonl",
+      "bytes": 344319,
+      "sha256": "a6ae79910f6ae2f05f9c1719423b09c6f076fbccb61df5fb53263879c92876c6"
+    }
+  }
+}
