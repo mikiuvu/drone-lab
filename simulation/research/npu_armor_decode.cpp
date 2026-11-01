@@ -9,6 +9,14 @@
 #include <cstring>
 #include <limits>
 
+#if defined(NPU_ARMOR_DECODE_C906_RVV07)
+#include <riscv_vector.h>
+
+#if __riscv_v != 7000
+#error "NPU_ARMOR_DECODE_C906_RVV07 requires the Xuantie RVV 0.7 toolchain"
+#endif
+#endif
+
 namespace drone_sim::research {
 
 const std::array<const char *, kArmorClassCount> kArmorClassNames{
@@ -80,6 +88,76 @@ struct Bf16Traits {
   static Type From(const Context &context, uint8_t _value) { return context.table[_value]; }
   static Type Fill(const Context &context) { return context.table[kArmorLetterboxFill]; }
 };
+
+#if defined(NPU_ARMOR_DECODE_C906_RVV07)
+constexpr std::size_t kBf16RvvAlignment = 16;
+
+bool Aligned16(const void *pointer) {
+  return (reinterpret_cast<std::uintptr_t>(pointer) &
+          (kBf16RvvAlignment - 1)) == 0;
+}
+
+// RVV 0.7 的索引 load 使用字节偏移；u8 索引先扩展到 u16，再左移一位读取
+// uint16_t 转换表。跨距 load 按 3 字节步长读取当前颜色分量。
+void StoreBf16PlaneRvv(const std::uint8_t *source, std::uint16_t *destination,
+                       int width, int channel, const std::uint16_t *lut) {
+  for (int x = 0; x < width;) {
+    const word_type vl = vsetvl_e8m2(static_cast<word_type>(width - x));
+    const vuint8m2_t samples =
+        vlse8_v_u8m2(source + static_cast<std::size_t>(x) * 3 + channel, 3, vl);
+    const vuint16m4_t indexes = vwcvtu_x_x_v_u16m4(samples, vl);
+    const vuint16m4_t byte_offsets = vsll_vx_u16m4(indexes, 1, vl);
+    const vuint16m4_t converted = vloxei16_v_u16m4(lut, byte_offsets, vl);
+    vse16_v_u16m4(destination + x, converted, vl);
+    x += static_cast<int>(vl);
+  }
+}
+
+// 仅处理完整 unscaled 图像。resize、padding、非 16B 对齐及异常输入都返回
+// false，由现有通用实现保持原语义。
+bool writeArmorInputRgbBf16RvvUnscaled(const ArmorImage &image,
+                                      const ArmorLetterbox &box,
+                                      std::uint16_t *out) {
+  if (image.rgb == nullptr || image.width <= 0 || image.height <= 0 ||
+      box.resized_width != image.width ||
+      box.resized_height != image.height ||
+      box.resized_width != box.input_width ||
+      box.resized_height != box.input_height || box.pad_x != 0 || box.pad_y != 0) {
+    return false;
+  }
+
+  const std::size_t plane =
+      static_cast<std::size_t>(box.input_width) * box.input_height;
+  const bool source_rows_aligned =
+      image.height == 1 ||
+      (static_cast<std::size_t>(image.width) * 3) % kBf16RvvAlignment == 0;
+  const bool destination_rows_aligned =
+      box.input_height == 1 ||
+      (static_cast<std::size_t>(box.input_width) * sizeof(std::uint16_t)) %
+              kBf16RvvAlignment ==
+          0;
+  const bool planes_aligned =
+      (plane * sizeof(std::uint16_t)) % kBf16RvvAlignment == 0;
+  const std::uint16_t *lut = armorBf16InputLut().data();
+  if (!source_rows_aligned || !destination_rows_aligned || !planes_aligned ||
+      !Aligned16(image.rgb) || !Aligned16(out) || !Aligned16(lut)) {
+    return false;
+  }
+
+  for (int y = 0; y < box.resized_height; ++y) {
+    const std::uint8_t *source_row =
+        image.rgb + static_cast<std::size_t>(y) * image.width * 3;
+    const std::size_t target_row =
+        static_cast<std::size_t>(y) * box.input_width;
+    StoreBf16PlaneRvv(source_row, out + target_row, box.resized_width, 0, lut);
+    StoreBf16PlaneRvv(source_row, out + plane + target_row, box.resized_width, 1,
+                      lut);
+    StoreBf16PlaneRvv(source_row, out + 2 * plane + target_row, box.resized_width,
+                      2, lut);
+  }
+  return true;
+}
+#endif
 
 /**
  * @brief letterbox 后按 RGB NCHW 写出到调用方缓冲。
@@ -240,7 +318,7 @@ bool writeArmorInputRgbFloat(const ArmorImage &image, const ArmorLetterbox &box,
 
 const std::array<uint16_t, 256> &armorBf16InputLut() {
   // float(v)/255.0f 后取高 16 位：与基线 cvimodel 的输入 cast 实测一致（截断）。
-  static const std::array<uint16_t, 256> table = [] {
+  alignas(16) static const std::array<uint16_t, 256> table = [] {
     std::array<uint16_t, 256> values{};
     for (int index = 0; index < 256; ++index) {
       const float normalized = static_cast<float>(index) / 255.0f;
@@ -257,7 +335,11 @@ bool writeArmorInputRgbBf16(const ArmorImage &image, const ArmorLetterbox &box,
                             std::vector<uint16_t> *out) {
   if (out == nullptr || image.rgb == nullptr || !box.valid)
     return false;
-  return writeLetterboxRgb<Bf16Traits>(image, box, out);
+  const std::size_t plane =
+      static_cast<std::size_t>(box.input_width) * box.input_height;
+  if (out->size() != plane * 3)
+    out->resize(plane * 3);
+  return writeArmorInputRgbBf16To(image, box, out->data(), out->size());
 }
 
 bool checkArmorUint8InputContract(const char *name, float qscale, int zero_point,
@@ -318,6 +400,10 @@ bool writeArmorInputRgbBf16To(const ArmorImage &image, const ArmorLetterbox &box
       static_cast<std::size_t>(box.input_width) * box.input_height * 3;
   if (capacity < required)
     return false;
+#if defined(NPU_ARMOR_DECODE_C906_RVV07)
+  if (writeArmorInputRgbBf16RvvUnscaled(image, box, out))
+    return true;
+#endif
   writeLetterboxRgbTo<Bf16Traits>(image, box, out);
   return true;
 }

@@ -372,6 +372,79 @@ void testBf16InputLut() {
   CHECK(lut[kArmorLetterboxFill] == kBf16ExpectedLut[kArmorLetterboxFill]);
 }
 
+// BF16 direct 写出覆盖对齐边界、向量尾部、前缀/后缀哨兵和不可向量化输入。
+void testBf16WriterBoundaries() {
+  constexpr size_t kGuard = 32;
+  const std::array<std::pair<int, int>, 11> shapes{{
+      {1, 1}, {3, 1}, {7, 1}, {8, 1}, {9, 1}, {17, 1},
+      {31, 1}, {33, 1}, {40, 1}, {48, 3}, {80, 5},
+  }};
+  for (const auto &shape : shapes) {
+    const int width = shape.first;
+    const int height = shape.second;
+    const std::vector<uint8_t> rgb = patternedImage(width, height);
+    const ArmorImage image{rgb.data(), width, height};
+    const ArmorLetterbox box = armorLetterbox(image, width, height);
+    CHECK(box.valid);
+
+    const size_t plane = static_cast<size_t>(width) * height;
+    const size_t required = plane * 3;
+    const std::vector<uint16_t> expected = [&] {
+      std::vector<uint16_t> values(required);
+      for (size_t y = 0; y < static_cast<size_t>(height); ++y) {
+        for (size_t x = 0; x < static_cast<size_t>(width); ++x) {
+          const size_t source = (y * width + x) * 3;
+          const size_t target = y * width + x;
+          for (size_t channel = 0; channel < 3; ++channel)
+            values[channel * plane + target] =
+                kBf16ExpectedLut[rgb[source + channel]];
+        }
+      }
+      return values;
+    }();
+
+    std::vector<uint16_t> guarded(required + 2 * kGuard + 8, 0xA55Au);
+    const uintptr_t base = reinterpret_cast<uintptr_t>(guarded.data());
+    const size_t align_offset =
+        (16 - (base % 16)) % 16 / sizeof(uint16_t);
+    uint16_t *output = guarded.data() + kGuard + align_offset;
+    std::fill(output, output + required, 0xFFFFu);
+    CHECK(writeArmorInputRgbBf16To(image, box, output, required));
+    CHECK(std::equal(expected.begin(), expected.end(), output));
+    for (const uint16_t *guard = guarded.data() + align_offset;
+         guard != output; ++guard)
+      CHECK(*guard == 0xA55Au);
+    for (const uint16_t *guard = output + required;
+         guard != guarded.data() + guarded.size(); ++guard)
+      CHECK(*guard == 0xA55Au);
+  }
+
+  {
+    const std::vector<uint8_t> rgb = patternedImage(40, 1);
+    std::vector<uint8_t> source(rgb.size() + 1);
+    std::copy(rgb.begin(), rgb.end(), source.begin() + 1);
+    const ArmorImage image{source.data() + 1, 40, 1};
+    const ArmorLetterbox box = armorLetterbox(image, 40, 1);
+    std::vector<uint16_t> expected(120);
+    for (size_t x = 0; x < 40; ++x) {
+      for (size_t channel = 0; channel < 3; ++channel)
+        expected[channel * 40 + x] = kBf16ExpectedLut[rgb[x * 3 + channel]];
+    }
+    std::vector<uint16_t> storage(120 + 2 * kGuard + 8, 0xA55Au);
+    uint16_t *aligned = storage.data() + kGuard;
+    while ((reinterpret_cast<uintptr_t>(aligned) % 16) != 0)
+      ++aligned;
+    uint16_t *unaligned = aligned + 1;
+    CHECK(writeArmorInputRgbBf16To(image, box, unaligned, 120));
+    CHECK(std::equal(expected.begin(), expected.end(), unaligned));
+    for (const uint16_t *guard = storage.data(); guard != unaligned; ++guard)
+      CHECK(*guard == 0xA55Au);
+    for (const uint16_t *guard = unaligned + 120;
+         guard != storage.data() + storage.size(); ++guard)
+      CHECK(*guard == 0xA55Au);
+  }
+}
+
 // uint8 原始输入：0..255 全部取值必须原样写出，既不除 255 也不套 bf16 转换表。
 void testU8RawPassthrough() {
   std::vector<uint8_t> pixels(256 * 3);
@@ -780,6 +853,7 @@ int main() {
   testLetterboxPaddingFill();
   testInputPathEquivalence();
   testBf16InputLut();
+  testBf16WriterBoundaries();
   testU8RawPassthrough();
   testU8WriterBoundaries();
   testUint8InputContract();
