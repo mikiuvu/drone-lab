@@ -3,8 +3,8 @@
   "generated_docs": {
     "docs/research-20261102/npu-aim/README.md": {
       "path": "docs/research-20261102/npu-aim/README.md",
-      "bytes": 10028,
-      "sha256": "3f9ac1a1f4e35d50bb729cc72d68d7a5640740692a2ab802cf10a0e267cc6be7"
+      "bytes": 10168,
+      "sha256": "e94bd3dfd9dc92aacc9c47a46e1f5060368d6442ac641e3c6a705c57f59e5652"
     },
     "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
       "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
@@ -61,6 +61,20 @@
       "path": "docs/research-20261102/npu-aim/manifests/archive-index.json",
       "bytes": 1249,
       "sha256": "618f3144c7bf02d5f1e81606f27881a3858242b0b1e15725cd88c40d4fdb5996"
+    },
+    "docs/research-20261102/npu-aim/two-slot-board.md": {
+      "path": "docs/research-20261102/npu-aim/two-slot-board.md",
+      "bytes": 8738,
+      "sha256": "79fd3634dac0b819b96fd0b1abb7851dab482c33e4d5c37604e8a785609a9ea8",
+      "source_raw_path": "work/npu-aim-fps-20261102/two-slot-board/report-review/two-slot-board.md",
+      "source_raw_sha256": "fff6f45e4a8c4102d578391ab4f85b149f5345e7509f6caa001d3d3957f5ddb5"
+    },
+    "docs/research-20261102/npu-aim/results/two-slot-board-review.json": {
+      "path": "docs/research-20261102/npu-aim/results/two-slot-board-review.json",
+      "bytes": 94177,
+      "sha256": "5c76380b7853690685133b630abf6a8ecf96565c93fc55327909467589c40c29",
+      "source_raw_path": "work/npu-aim-fps-20261102/two-slot-board/report-review/two-slot-board-review.json",
+      "source_raw_sha256": "abecd193af7fa9f2c3f9912ae2dd2ead699297d14aa5b6c69ccd19729d6ccc8d"
     }
   },
   "raw_sources": {

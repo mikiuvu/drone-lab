@@ -81,6 +81,8 @@ Warning: inf in calibration result, check your dataset or model! op name: # mlir
 
 同 runner 的 BF16 与 C 七帧同步对照中，每模型检测总数 20，检测身份集合一致；selected target 一致 7/7，PnP 均 7/7 有效。匹配 score 最大绝对差 0.03125，关键点最大单坐标绝对差 4.0 px，同 selected target 的参考 PnP 输出差最大 0.035111 m。后者是参考 PnP 输出差，不是物理定位误差。逐帧见 [sync-7frame-summary.json](results/sync-7frame-summary.json)。
 
+双槽 worker 的 14 次板端 A/B、正确性范围和时标缺陷见 [RV Nano 双槽 NPU 视觉管线板端评估](two-slot-board.md)。
+
 ## 模型、复现与证据
 
 - 原始 ONNX

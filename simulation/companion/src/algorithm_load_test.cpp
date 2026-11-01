@@ -570,7 +570,9 @@ class Workload {
       return static_cast<uint64_t>(std::count_if(frame_compute_ms_.begin(), frame_compute_ms_.end(),
                                                  [&](double ms) { return ms > budget; }));
     };
-    // compute_ms 是单帧服务时间，不含排队等待与帧龄；超限计数只描述 poll 取回样本。
+    // compute_ms 从 worker 取得任务后计到 decode/PnP 完成：单槽为串行处理；
+    // 双槽还计入内部 ready 队列和线程交接等待，不含外部 latest-pending 等待与帧龄。
+    // 超限计数只覆盖 poll 取回样本，不用于推断管线吞吐率。
     j["compute_budget"] = {{"basis", "frame_compute_ms_service_time"},
         {"camera_hz", o_.camera_hz}, {"camera_deadline_ms", 1000.0 / o_.camera_hz},
         {"frames_over_camera_deadline", over(1000.0 / o_.camera_hz)},
