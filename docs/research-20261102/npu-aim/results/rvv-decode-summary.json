@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "report_path": "work/npu-aim-fps-20261102/rvv-decode-production/report-review/rvv-decode.md",
+  "report_sha256": "50EED961599A1BD68E7DC0FA8F3790B2DE242250BFBAF741AE35336DFF3D0707",
+  "conclusion": {
+    "production_commit": "f9b89a7d6a7ee08978ea0ffd07efda84ee8a1190",
+    "production_source_sha256": "BEF4B9B233ED12C41C8996EDCD0F71CFB242339E7F2A040C15E78282C211F6B0",
+    "candidate_model_status": "experimental",
+    "default_model": "BF16",
+    "default_pipeline_slots": 1,
+    "completed_fps_before": 25.08320058506972,
+    "completed_fps_after": 26.08321030368154,
+    "completed_fps_change_percent": 3.9867708078970443,
+    "cpu_percent_before": 20.54098296132882,
+    "cpu_percent_after": 18.481421160362803,
+    "cpu_change_percentage_points": -2.0595618009660157,
+    "reached_30hz": false,
+    "forward_mean_ms_after": 33.599681381957765,
+    "candidate_c_bf16_final_heldout_match": "13/14",
+    "candidate_c_bf16_final_heldout_difference_frame": "frame 1080",
+    "candidate_c_precision_pass": false
+  },
+  "scope": {
+    "model": "Candidate C experimental; default remains BF16 and pipeline_slots=1",
+    "pipeline_slots": 1,
+    "input_hz": 30,
+    "seconds_per_run": 20,
+    "frame_source": "seven fixed PPM loop; not live camera",
+    "runs": 6,
+    "fixed_frame_replay": true,
+    "physical_localization_accuracy_claim": false,
+    "npu_utilization_percent": null
+  },
+  "implementation": {
+    "block_candidates": 32,
+    "class_rows": 9,
+    "mask": "OR of score >= threshold per block",
+    "dense_hit_cutoff": "hits >= ceil(VL/4), used only to select scalar fallback",
+    "changes_score_or_nms_thresholds": false,
+    "false_positive_policy": "matched candidates still pass the original strict scalar confidence and shared decode path",
+    "fallback_conditions": [
+      "threshold == 0",
+      "non-RVV build",
+      "tensor pointer not 16-byte aligned",
+      "candidate count not divisible by 4"
+    ]
+  },
+  "build": {
+    "compiler_build_type": "Release",
+    "flags": [
+      "-O3",
+      "-DNDEBUG",
+      "-mcpu=c906fdv",
+      "-std=c++17"
+    ],
+    "compile_commands_count": 17,
+    "same_17_compile_commands_and_cache_except_decode_source": true,
+    "before_binary_sha256": "A8FCE10B252616D9FA394B8CAFBE9B5C5AC3E2A2FB46450C42E523C1E961C806",
+    "after_binary_sha256": "68D960A57DB15953AA4BF1EDA88200B6987F01607CA5948BEAD8F84E5F6E7ECA",
+    "model_sha256": "C86887E0852F0BCFD86975868409557C4EC80B69ABF64CCA40A362F9CB020113"
+  },
+  "correctness": {
+    "host_equivalence_cases": 49,
+    "host_all_match": true,
+    "host_all_guards_ok": true,
+    "board_equivalence_cases": 49,
+    "board_all_match": true,
+    "board_all_guards_ok": true,
+    "seven_frame_gate_ok": true,
+    "seven_frame_matched_sequences": 7
+  },
+  "aggregate": {
+    "before": {
+      "runs": 3,
+      "completed_fps_mean": 25.08320058506972,
+      "completed_fps_values": [
+        24.99987125066306,
+        25.149862027856912,
+        25.099868476689185
+      ],
+      "polled_fps_mean": 25.04986742900211,
+      "cpu_percent_mean_single_core_basis": 20.54098296132882,
+      "peak_rss_kib_values": [
+        53860,
+        55268,
+        55196
+      ],
+      "peak_rss_kib_mean_of_run_peaks": 54774.666666666664,
+      "frame_age_ms": {
+        "mean_of_run_means": 61.376298413560185,
+        "p95_by_run": [
+          80.0,
+          80.0,
+          80.0
+        ],
+        "max_by_run": [
+          80.0,
+          150.0,
+          130.0
+        ]
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean_ms": 39.64502640542707,
+          "p95_by_run_ms": {
+            "min": 40.2546,
+            "mean": 40.27846666666667,
+            "max": 40.30956,
+            "values": [
+              40.2546,
+              40.27124,
+              40.30956
+            ]
+          }
+        },
+        "preprocess": {
+          "mean_ms": 2.607215007278835,
+          "p95_by_run_ms": {
+            "min": 3.65248,
+            "mean": 3.6941733333333335,
+            "max": 3.757,
+            "values": [
+              3.65248,
+              3.757,
+              3.67304
+            ]
+          }
+        },
+        "forward": {
+          "mean_ms": 33.58884655345221,
+          "p95_by_run_ms": {
+            "min": 33.86928,
+            "mean": 33.88248,
+            "max": 33.88948,
+            "values": [
+              33.88948,
+              33.88868,
+              33.86928
+            ]
+          }
+        },
+        "output_copy": {
+          "mean_ms": 0.0,
+          "p95_by_run_ms": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "decode": {
+          "mean_ms": 1.4589867551304472,
+          "p95_by_run_ms": {
+            "min": 2.49668,
+            "mean": 2.5503066666666667,
+            "max": 2.58516,
+            "values": [
+              2.56908,
+              2.49668,
+              2.58516
+            ]
+          }
+        },
+        "pnp": {
+          "mean_ms": 1.9143804984204795,
+          "p95_by_run_ms": {
+            "min": 2.8764,
+            "mean": 2.9417066666666662,
+            "max": 3.01532,
+            "values": [
+              2.9334,
+              2.8764,
+              3.01532
+            ]
+          }
+        },
+        "world": {
+          "mean_ms": 0.016332188573694523,
+          "p95_by_run_ms": {
+            "min": 0.01308,
+            "mean": 0.013186666666666666,
+            "max": 0.01332,
+            "values": [
+              0.01308,
+              0.01316,
+              0.01332
+            ]
+          }
+        }
+      },
+      "all_exit_zero": true,
+      "all_errors_zero": true,
+      "all_fatal_zero": true,
+      "all_stopped_early_false": true
+    },
+    "after": {
+      "runs": 3,
+      "completed_fps_mean": 26.08321030368154,
+      "completed_fps_values": [
+        26.049883140224235,
+        26.099878478965802,
+        26.09986929185459
+      ],
+      "polled_fps_mean": 26.06654372048112,
+      "cpu_percent_mean_single_core_basis": 18.481421160362803,
+      "peak_rss_kib_values": [
+        55412,
+        55228,
+        55240
+      ],
+      "peak_rss_kib_mean_of_run_peaks": 55293.333333333336,
+      "frame_age_ms": {
+        "mean_of_run_means": 60.11502832503561,
+        "p95_by_run": [
+          80.0,
+          80.0,
+          80.0
+        ],
+        "max_by_run": [
+          150.0,
+          140.0,
+          140.0
+        ]
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean_ms": 38.271628985961286,
+          "p95_by_run_ms": {
+            "min": 39.09096,
+            "mean": 39.107573333333335,
+            "max": 39.12744,
+            "values": [
+              39.09096,
+              39.10432,
+              39.12744
+            ]
+          }
+        },
+        "preprocess": {
+          "mean_ms": 2.510669012435561,
+          "p95_by_run_ms": {
+            "min": 3.5902,
+            "mean": 3.629253333333333,
+            "max": 3.65792,
+            "values": [
+              3.65792,
+              3.63964,
+              3.5902
+            ]
+          }
+        },
+        "forward": {
+          "mean_ms": 33.599681381957765,
+          "p95_by_run_ms": {
+            "min": 33.77584,
+            "mean": 33.79936,
+            "max": 33.83084,
+            "values": [
+              33.7914,
+              33.77584,
+              33.83084
+            ]
+          }
+        },
+        "output_copy": {
+          "mean_ms": 0.0,
+          "p95_by_run_ms": {
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "decode": {
+          "mean_ms": 0.32120246181451817,
+          "p95_by_run_ms": {
+            "min": 0.39632,
+            "mean": 0.40497333333333335,
+            "max": 0.42108,
+            "values": [
+              0.39632,
+              0.39752,
+              0.42108
+            ]
+          }
+        },
+        "pnp": {
+          "mean_ms": 1.774416072882732,
+          "p95_by_run_ms": {
+            "min": 2.63304,
+            "mean": 2.7235600000000004,
+            "max": 2.79768,
+            "values": [
+              2.79768,
+              2.63304,
+              2.73996
+            ]
+          }
+        },
+        "world": {
+          "mean_ms": 0.0146506930134847,
+          "p95_by_run_ms": {
+            "min": 0.01352,
+            "mean": 0.013573333333333333,
+            "max": 0.01364,
+            "values": [
+              0.01356,
+              0.01352,
+              0.01364
+            ]
+          }
+        }
+      },
+      "all_exit_zero": true,
+      "all_errors_zero": true,
+      "all_fatal_zero": true,
+      "all_stopped_early_false": true
+    }
+  },
+  "runs": [
+    {
+      "label": "before-run-1",
+      "schedule_index": 1,
+      "case": "before",
+      "case_run": 1,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 500,
+      "polled": 499,
+      "completed_frame_fps": 24.99987125066306,
+      "polled_fps": 24.949871508161735,
+      "skipped_ticks": 1,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 20.484424505213802,
+      "peak_rss_kib": 53860,
+      "temperature_c_max": 61.576,
+      "frame_age_ms": {
+        "mean": 60.901803607214426,
+        "p95": 80.0,
+        "max": 80.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 39.46538885771542,
+          "p95": 40.2546
+        },
+        "preprocess": {
+          "mean": 2.554520320641284,
+          "p95": 3.65248
+        },
+        "forward": {
+          "mean": 33.579223166332696,
+          "p95": 33.88948
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 1.4648444088176358,
+          "p95": 2.56908
+        },
+        "pnp": {
+          "mean": 1.7926368737474945,
+          "p95": 2.9334
+        },
+        "world": {
+          "mean": 0.018385330661322613,
+          "p95": 0.01308
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-1.json",
+        "bytes": 25419,
+        "sha256": "f83c5deaeb7c8d4e50a9630fe0f7ba944da3fc5e3b88fd09f2a140e26a2e7a95"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-1.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "label": "after-run-1",
+      "schedule_index": 2,
+      "case": "after",
+      "case_run": 1,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 521,
+      "polled": 521,
+      "completed_frame_fps": 26.049883140224235,
+      "polled_fps": 26.049883140224235,
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 18.50158200190314,
+      "peak_rss_kib": 55412,
+      "temperature_c_max": 62.974,
+      "frame_age_ms": {
+        "mean": 60.34548944337812,
+        "p95": 80.0,
+        "max": 150.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 38.289779270633396,
+          "p95": 39.09096
+        },
+        "preprocess": {
+          "mean": 2.5073972360844543,
+          "p95": 3.65792
+        },
+        "forward": {
+          "mean": 33.60414172744726,
+          "p95": 33.7914
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 0.32065420345489437,
+          "p95": 0.39632
+        },
+        "pnp": {
+          "mean": 1.7930267946257206,
+          "p95": 2.79768
+        },
+        "world": {
+          "mean": 0.01378357005758154,
+          "p95": 0.01356
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-1.json",
+        "bytes": 25408,
+        "sha256": "cc62b59dcbdee8e0082d7d384ab585f14349bff99cc18a8d0db62f863a50f898"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-1.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "label": "after-run-2",
+      "schedule_index": 3,
+      "case": "after",
+      "case_run": 2,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 522,
+      "polled": 522,
+      "completed_frame_fps": 26.099878478965802,
+      "polled_fps": 26.099878478965802,
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 18.432199179680623,
+      "peak_rss_kib": 55228,
+      "temperature_c_max": 63.673,
+      "frame_age_ms": {
+        "mean": 60.21072796934866,
+        "p95": 80.0,
+        "max": 140.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 38.247974942528735,
+          "p95": 39.10432
+        },
+        "preprocess": {
+          "mean": 2.522813563218392,
+          "p95": 3.63964
+        },
+        "forward": {
+          "mean": 33.59423999999997,
+          "p95": 33.77584
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 0.312552183908046,
+          "p95": 0.39752
+        },
+        "pnp": {
+          "mean": 1.7527180842911885,
+          "p95": 2.63304
+        },
+        "world": {
+          "mean": 0.0157268199233716,
+          "p95": 0.01352
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-2.json",
+        "bytes": 25430,
+        "sha256": "a53b00141599585670be3d28114f28d23368273490a291d4f8daf1fa1ff537d9"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-2.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "label": "before-run-2",
+      "schedule_index": 4,
+      "case": "before",
+      "case_run": 2,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 503,
+      "polled": 502,
+      "completed_frame_fps": 25.149862027856912,
+      "polled_fps": 25.099862302155408,
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 20.55024226137095,
+      "peak_rss_kib": 55268,
+      "temperature_c_max": 64.023,
+      "frame_age_ms": {
+        "mean": 61.87250996015936,
+        "p95": 80.0,
+        "max": 150.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 39.728085498007985,
+          "p95": 40.27124
+        },
+        "preprocess": {
+          "mean": 2.672430517928287,
+          "p95": 3.757
+        },
+        "forward": {
+          "mean": 33.59527633466136,
+          "p95": 33.88868
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 1.4437345019920318,
+          "p95": 2.49668
+        },
+        "pnp": {
+          "mean": 1.9430242231075685,
+          "p95": 2.8764
+        },
+        "world": {
+          "mean": 0.015072270916334654,
+          "p95": 0.01316
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-2.json",
+        "bytes": 25419,
+        "sha256": "71219837b1030e6852aa7577a6d9304b946d7df60ba2683c4afec57ad617b03a"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-2.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "label": "before-run-3",
+      "schedule_index": 5,
+      "case": "before",
+      "case_run": 3,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 502,
+      "polled": 502,
+      "completed_frame_fps": 25.099868476689185,
+      "polled_fps": 25.099868476689185,
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 20.588282117401704,
+      "peak_rss_kib": 55196,
+      "temperature_c_max": 64.373,
+      "frame_age_ms": {
+        "mean": 61.354581673306775,
+        "p95": 80.0,
+        "max": 130.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 39.74160486055779,
+          "p95": 40.30956
+        },
+        "preprocess": {
+          "mean": 2.5946941832669332,
+          "p95": 3.67304
+        },
+        "forward": {
+          "mean": 33.59204015936258,
+          "p95": 33.86928
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 1.4683813545816735,
+          "p95": 2.58516
+        },
+        "pnp": {
+          "mean": 2.007480398406376,
+          "p95": 3.01532
+        },
+        "world": {
+          "mean": 0.015538964143426303,
+          "p95": 0.01332
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-3.json",
+        "bytes": 25420,
+        "sha256": "c0e8d5c2edf1c4ac5ef0b8bf05623dca45fa80fcc0531f002a0bea985c08261c"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/before-run-3.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "label": "after-run-3",
+      "schedule_index": 6,
+      "case": "after",
+      "case_run": 3,
+      "exit": 0,
+      "timed_out": false,
+      "completed": 522,
+      "polled": 521,
+      "completed_frame_fps": 26.09986929185459,
+      "polled_fps": 26.049869542253333,
+      "skipped_ticks": 0,
+      "deadline_misses": 0,
+      "errors": 0,
+      "fatal": 0,
+      "stopped_early": false,
+      "cpu_percent": 18.510482299504645,
+      "peak_rss_kib": 55240,
+      "temperature_c_max": 64.722,
+      "frame_age_ms": {
+        "mean": 59.78886756238004,
+        "p95": 80.0,
+        "max": 140.0
+      },
+      "stage_ms": {
+        "frame_compute": {
+          "mean": 38.27713274472172,
+          "p95": 39.12744
+        },
+        "preprocess": {
+          "mean": 2.5017962380038368,
+          "p95": 3.5902
+        },
+        "forward": {
+          "mean": 33.60066241842607,
+          "p95": 33.83084
+        },
+        "output_copy": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "decode": {
+          "mean": 0.33040099808061413,
+          "p95": 0.42108
+        },
+        "pnp": {
+          "mean": 1.777503339731287,
+          "p95": 2.73996
+        },
+        "world": {
+          "mean": 0.014441689059500957,
+          "p95": 0.01364
+        }
+      },
+      "raw_json": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-3.json",
+        "bytes": 25424,
+        "sha256": "fa4001e6e9ed325e5a81200ccbbfaf707d46c48995449d19890efd16e416c25f"
+      },
+      "exit_file": {
+        "path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/after-run-3.exit.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  ],
+  "limitations": [
+    "Throughput is completed/polled request rate on repeated fixed-frame replay, not unique live-camera frame rate.",
+    "Frame age is replay request timestamp to main-loop poll and is not camera exposure-to-result latency.",
+    "CPU is process CPU time divided by elapsed time on a one-core=100% basis.",
+    "RSS values are per-run peak process RSS; their mean is not average resident memory and excludes total ION physical memory.",
+    "NPU utilization was not available and is null.",
+    "PnP comparison uses reference calibration and measures software output consistency, not physical localization accuracy."
+  ],
+  "evidence": {
+    "board_final_index": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/final-index.json",
+    "board_final_index_sha256": "35384DB261114C6B035B5979D782CED0B6CB256E93B00B75FD2D94F26C0B89E1",
+    "board_receipt": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/receipt.json",
+    "board_receipt_sha256": "A2DEBF5A5C513E822F97AE4FEEABCFB1F28223785E3B67128C54AE156E94C6C8",
+    "production_receipt": "work/npu-aim-fps-20261102/rvv-decode-production/receipt.json",
+    "production_receipt_sha256": "2D618FD282C1A57531CD01048357DA505A5FAA66D25ED7C3AB12ABA7C0FD9300",
+    "host_equivalence": "work/npu-aim-fps-20261102/rvv-decode-production/host-equivalence.json",
+    "host_equivalence_sha256": "F89345F83594A2AE67D192C2923B03000C4D29A8BC5B5EC44699C53DA7DE3FDD",
+    "v1_raw": "work/npu-aim-fps-20261102/rvv-decode-proto/board-runs/npu-rvv-decode-20261101T212346Z-3a8e64cf/result.json",
+    "v1_raw_sha256": "77BDDE68FF7AE52E391219D4F4BE675948FF93DDBC3E8BD064C0CCA0F8431A2A",
+    "v1_normalized": "work/npu-aim-fps-20261102/rvv-decode-proto/board-runs/npu-rvv-decode-20261101T212346Z-3a8e64cf/result.normalized.json",
+    "v1_normalized_sha256": "374370D0EA87188A40CD6C493808A4061D591DDE319BEBF8A5F475ABB3F9DEE2",
+    "v2_raw": "work/npu-aim-fps-20261102/rvv-decode-proto/board-runs/npu-rvv-decode-20261101T213854Z-8daf26a4/result.json",
+    "v2_raw_sha256": "65990AAFA95916A7A3CD9F27E33159C3DD71C5CB0DE906AE1CE3B6D454141BD7"
+  },
+  "candidate_c_vs_bf16": {
+    "final_heldout_frames": 14,
+    "selected_result_matches": 13,
+    "selected_result_differences": 1,
+    "difference_frame": "frame 1080",
+    "experimental": true,
+    "precision_pass": false,
+    "note": "Selected-result comparison on the frozen 14-frame evaluation set; not a physical-accuracy claim."
+  }
+}

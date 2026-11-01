@@ -89,6 +89,8 @@ C906 RVV0.7 BF16 预处理使用一次分段读取，保持 33/33 production 输
 
 两次板端 trace 中 queue 与 poll 分量均变化；trace 开销不能作为无 trace 性能 A/B，也不足以证明旧六 run 帧龄差异的因果。详见 [RV Nano 帧龄 trace 诊断](frame-age.md)。
 
+同 C 模型下，RVV 候选预筛将固定七帧回放的完成视觉结果率从 25.083 提升到 26.083 FPS，进程 CPU 从 20.541% 降至 18.481%，frame-age p95 均为 80 ms。C 保持 experimental，默认仍为 BF16、单槽。详见 [RVV 候选预筛：生产实现与回放测量](rvv-decode.md)。
+
 ## 模型、复现与证据
 
 - 原始 ONNX

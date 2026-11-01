@@ -3,8 +3,8 @@
   "generated_docs": {
     "docs/research-20261102/npu-aim/README.md": {
       "path": "docs/research-20261102/npu-aim/README.md",
-      "bytes": 11066,
-      "sha256": "a4fd24d13630be5ba3bbd152572c8e5d8302df1ae4820b8046b7a83292d1c067"
+      "bytes": 11376,
+      "sha256": "24889d773ca173266c6d1662d62d4b98d5adaf3a30c2eff2defce49c7e60a601"
     },
     "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
       "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
@@ -156,6 +156,30 @@
       "sha256": "7faf58cf488b8bb3830884abad7906920d68cd31df4f02441a02685e5b5df47a",
       "source_raw_path": "work/npu-aim-fps-20261102/frame-age-trace/report-review/frame-age-summary.json",
       "source_raw_sha256": "7faf58cf488b8bb3830884abad7906920d68cd31df4f02441a02685e5b5df47a",
+      "normalization": "UTF-8 LF"
+    },
+    "docs/research-20261102/npu-aim/rvv-decode.md": {
+      "path": "docs/research-20261102/npu-aim/rvv-decode.md",
+      "bytes": 9779,
+      "sha256": "9bb24fa4632ba02649b31e7c14f103b397998e831b73a23939d4bef8caaf9c06",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-decode-production/report-review/rvv-decode.md",
+      "source_raw_sha256": "50eed961599a1bd68e7dc0fa8f3790b2de242250bfbaf741ae35336dff3d0707",
+      "normalization": "UTF-8 LF; links adapted for docs tree"
+    },
+    "docs/research-20261102/npu-aim/results/rvv-decode-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/rvv-decode-summary.json",
+      "bytes": 22019,
+      "sha256": "ce176c86553482a3bc424bf1f1bf9e37874909586e5cb803d6b5850ea1f90a2c",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-decode-production/report-review/summary.json",
+      "source_raw_sha256": "a718cd391534afefc4a205a975e18a83667c7b66d1118851bf3cb68d3c486a02",
+      "normalization": "UTF-8 LF; paths adapted for docs tree"
+    },
+    "docs/research-20261102/npu-aim/results/rvv-decode-final-index.json": {
+      "path": "docs/research-20261102/npu-aim/results/rvv-decode-final-index.json",
+      "bytes": 80110,
+      "sha256": "35384db261114c6b035b5979d782ced0b6cb256e93b00b75fd2d94f26c0b89e1",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-decode-board/ab-c-decode-6runs/final-index.json",
+      "source_raw_sha256": "35384db261114c6b035b5979d782ced0b6cb256e93b00b75fd2d94f26c0b89e1",
       "normalization": "UTF-8 LF"
     }
   },
