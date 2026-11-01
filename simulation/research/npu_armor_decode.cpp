@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <limits>
 
@@ -473,6 +474,144 @@ std::array<ArmorPoint, kArmorPointCount> armorPlateCornersInProjectOrder(
   return ordered;
 }
 
+namespace {
+
+// 候选按原索引顺序进入同一后处理；置信度仍由公开的严格 argmax 实现给出。
+void appendArmorCandidate(const float *tensor, const ArmorDecodeOptions &options,
+                          const ArmorLetterbox &box, int index,
+                          std::vector<ArmorDetection> *candidates) {
+  int class_id = -1;
+  const float score = armorCandidateConfidence(tensor, options.candidates, index, &class_id);
+  if (!std::isfinite(score) || score < options.score_threshold)
+    return;
+
+  int color_id = 0;
+  float best_color = tensor[index];
+  for (int color = 1; color < kArmorColorCount; ++color) {
+    const float value =
+        tensor[static_cast<size_t>(color) * options.candidates + index];
+    if (value > best_color) {
+      best_color = value;
+      color_id = color;
+    }
+  }
+  if (!std::isfinite(best_color))
+    return;
+  if (color_id == static_cast<int>(ArmorColorId::kPurple))
+    return;
+  if (color_id == static_cast<int>(ArmorColorId::kBlue) &&
+      options.my_color == ArmorSelfColor::kBlue)
+    return;
+  if (color_id == static_cast<int>(ArmorColorId::kRed) &&
+      options.my_color == ArmorSelfColor::kRed)
+    return;
+
+  ArmorDetection detection;
+  detection.class_id = class_id;
+  detection.color_id = color_id;
+  detection.score = score;
+  detection.size = (class_id == 1 || class_id == 7) ? 1 : 0;
+  bool finite = true;
+  for (int point = 0; point < kArmorPointCount; ++point) {
+    const float x =
+        tensor[static_cast<size_t>(13 + point * 2) * options.candidates + index];
+    const float y =
+        tensor[static_cast<size_t>(13 + point * 2 + 1) * options.candidates + index];
+    if (!std::isfinite(x) || !std::isfinite(y)) {
+      finite = false;
+      break;
+    }
+    box.toOriginal(x, y, &detection.points[point].x, &detection.points[point].y);
+  }
+  if (!finite)
+    return;
+
+  // 与上游一致：任一关键点落在原图范围外即丢弃该检测。
+  for (const ArmorPoint &point : detection.points) {
+    if (point.x < 0.0f || point.y < 0.0f ||
+        point.x > static_cast<float>(box.origin_width) ||
+        point.y > static_cast<float>(box.origin_height))
+      return;
+  }
+
+  armorBoundingRect(detection.points, &detection.left, &detection.top,
+                    &detection.width, &detection.height);
+  candidates->push_back(detection);
+}
+
+void appendArmorCandidatesScalar(const float *tensor, const ArmorDecodeOptions &options,
+                                 const ArmorLetterbox &box, int first, int last,
+                                 std::vector<ArmorDetection> *candidates) {
+  for (int index = first; index < last; ++index)
+    appendArmorCandidate(tensor, options, box, index, candidates);
+}
+
+void finishArmorDecode(std::vector<ArmorDetection> *candidates,
+                       const ArmorDecodeOptions &options, ArmorDecodeResult *result) {
+  result->ok = true;
+  const std::vector<int> keep = armorNms(*candidates, options.nms_threshold);
+  result->detections.reserve(keep.size());
+  for (const int index : keep)
+    result->detections.push_back((*candidates)[static_cast<size_t>(index)]);
+}
+
+#if defined(NPU_ARMOR_DECODE_C906_RVV07)
+// 按 32 个候选一块检查九个类别是否存在至少一个达到阈值的值。命中只缩小
+// 标量复核范围；首个 dense 块起恢复原索引顺序的完整标量扫描。
+void appendArmorCandidatesRvv(const float *tensor, const ArmorDecodeOptions &options,
+                              const ArmorLetterbox &box,
+                              std::vector<ArmorDetection> *candidates) {
+  if (options.score_threshold == 0.0f) {
+    appendArmorCandidatesScalar(tensor, options, box, 0, options.candidates,
+                                candidates);
+    return;
+  }
+
+  for (int base = 0; base < options.candidates;) {
+    const int remaining = options.candidates - base;
+    const word_type requested_vl = static_cast<word_type>(std::min(remaining, 32));
+    const word_type vl = vsetvl_e32m8(requested_vl);
+    vbool4_t mask = vmfge_vf_f32m8_b4(
+        vle32_v_f32m8(
+            tensor + static_cast<std::size_t>(4) * options.candidates + base, vl),
+        options.score_threshold, vl);
+    for (int class_index = 1; class_index < kArmorClassCount; ++class_index) {
+      const float *row =
+          tensor +
+          static_cast<std::size_t>(4 + class_index) * options.candidates + base;
+      const vbool4_t current =
+          vmfge_vf_f32m8_b4(vle32_v_f32m8(row, vl), options.score_threshold, vl);
+      mask = vmor_mm_b4(mask, current, vl);
+    }
+
+    const word_type hits = vcpop_m_b4(mask, vl);
+    const word_type dense_cutoff =
+        static_cast<word_type>((static_cast<std::size_t>(vl) + 3U) / 4U);
+    if (hits >= dense_cutoff) {
+      appendArmorCandidatesScalar(tensor, options, box, base, options.candidates,
+                                  candidates);
+      return;
+    }
+
+    std::array<int, 32> hit_indices{};
+    std::size_t hit_count = 0;
+    for (;;) {
+      const long first = static_cast<long>(vfirst_m_b4(mask, vl));
+      if (first < 0)
+        break;
+      hit_indices[hit_count++] = base + static_cast<int>(first);
+      const vbool4_t first_bit = vmsof_m_b4(mask, vl);
+      mask = vmxor_mm_b4(mask, first_bit, vl);
+    }
+    for (std::size_t hit = 0; hit < hit_count; ++hit)
+      appendArmorCandidate(tensor, options, box, hit_indices[hit], candidates);
+    base += static_cast<int>(vl);
+  }
+}
+#endif
+
+}  // namespace
+
 ArmorDecodeResult decodeArmorV8(const float *tensor, const ArmorDecodeOptions &options,
                                 const ArmorLetterbox &box) {
   ArmorDecodeResult result;
@@ -505,75 +644,22 @@ ArmorDecodeResult decodeArmorV8(const float *tensor, const ArmorDecodeOptions &o
     return result;
   }
 
-  const int stride = options.candidates;
   std::vector<ArmorDetection> candidates;
-  for (int index = 0; index < options.candidates; ++index) {
-    int class_id = -1;
-    const float score = armorCandidateConfidence(tensor, stride, index, &class_id);
-    if (!std::isfinite(score) || score < options.score_threshold)
-      continue;
-
-    int color_id = 0;
-    float best_color = tensor[index];
-    for (int color = 1; color < kArmorColorCount; ++color) {
-      const float value = tensor[static_cast<size_t>(color) * stride + index];
-      if (value > best_color) {
-        best_color = value;
-        color_id = color;
-      }
-    }
-    if (!std::isfinite(best_color))
-      continue;
-    if (color_id == static_cast<int>(ArmorColorId::kPurple))
-      continue;
-    if (color_id == static_cast<int>(ArmorColorId::kBlue) &&
-        options.my_color == ArmorSelfColor::kBlue)
-      continue;
-    if (color_id == static_cast<int>(ArmorColorId::kRed) &&
-        options.my_color == ArmorSelfColor::kRed)
-      continue;
-
-    ArmorDetection detection;
-    detection.class_id = class_id;
-    detection.color_id = color_id;
-    detection.score = score;
-    detection.size = (class_id == 1 || class_id == 7) ? 1 : 0;
-    bool finite = true;
-    for (int point = 0; point < kArmorPointCount; ++point) {
-      const float x = tensor[static_cast<size_t>(13 + point * 2) * stride + index];
-      const float y = tensor[static_cast<size_t>(13 + point * 2 + 1) * stride + index];
-      if (!std::isfinite(x) || !std::isfinite(y)) {
-        finite = false;
-        break;
-      }
-      box.toOriginal(x, y, &detection.points[point].x, &detection.points[point].y);
-    }
-    if (!finite)
-      continue;
-
-    // 与上游一致：任一关键点落在原图范围外即丢弃该检测。
-    bool outside = false;
-    for (const ArmorPoint &point : detection.points) {
-      if (point.x < 0.0f || point.y < 0.0f ||
-          point.x > static_cast<float>(box.origin_width) ||
-          point.y > static_cast<float>(box.origin_height)) {
-        outside = true;
-        break;
-      }
-    }
-    if (outside)
-      continue;
-
-    armorBoundingRect(detection.points, &detection.left, &detection.top,
-                      &detection.width, &detection.height);
-    candidates.push_back(detection);
-  }
-
-  result.ok = true;
-  const std::vector<int> keep = armorNms(candidates, options.nms_threshold);
-  result.detections.reserve(keep.size());
-  for (const int index : keep)
-    result.detections.push_back(candidates[static_cast<size_t>(index)]);
+#if defined(NPU_ARMOR_DECODE_C906_RVV07)
+  // 九个类别行的起始地址都须满足 16 字节对齐，否则保留公开接口的标量路径。
+  const bool rvv_rows_aligned =
+      (reinterpret_cast<std::uintptr_t>(tensor) & 15U) == 0U &&
+      options.candidates % 4 == 0;
+  if (rvv_rows_aligned)
+    appendArmorCandidatesRvv(tensor, options, box, &candidates);
+  else
+    appendArmorCandidatesScalar(tensor, options, box, 0, options.candidates,
+                                &candidates);
+#else
+  appendArmorCandidatesScalar(tensor, options, box, 0, options.candidates,
+                              &candidates);
+#endif
+  finishArmorDecode(&candidates, options, &result);
   return result;
 }
 
