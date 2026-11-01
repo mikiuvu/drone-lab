@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "status": "candidate_c_selected_and_frozen",
+  "selection_receipt": {
+    "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.selection-receipt.json",
+    "bytes": 6997,
+    "sha256": "e5571afb06f1230ab14638b616089c4acfe729f0b64db395b8abe7ccc1316e7b"
+  },
+  "selection_rule": {
+    "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-selection-rule.json",
+    "bytes": 1867,
+    "sha256": "4852c2dc1c43eb69ebf6a59ae5887efe3a79b2ff6b04b53dbda4513ba99fb7a9"
+  },
+  "selection_rule_gates": [
+    "Frames 842 and 1100 must both select the same candidate identity as BF16.",
+    "Development selected-target agreement must be no lower than INT8 v2.",
+    "Development matched detection-identity count must be no lower than INT8 v2.",
+    "Development matched detection maximum absolute score difference must not exceed INT8 v2 plus 0.02.",
+    "Development matched keypoint maximum single-coordinate absolute difference must not exceed INT8 v2 plus 1.0 px."
+  ],
+  "selection_uses_frozen_evaluation": false,
+  "metric_scope": {
+    "actual_decode_pnp": "decodeArmorV8 and selectNpuArmorPose from the repository C++ sources; PnP validity is reported",
+    "physical_detection_match": "same class and color with positive bbox IoU; grid index is recorded separately",
+    "keypoint_metric": "absolute difference of one x or y coordinate component in pixels",
+    "development_only_for_selection": true,
+    "frozen_evaluation_used": false
+  },
+  "candidates": {
+    "v2": {
+      "fixed7": {
+        "actual_selected_target_matches": 5,
+        "actual_selected_target_mismatch_frames": [
+          842,
+          1100
+        ],
+        "pnp_valid_count": 7,
+        "physical_detection_matches": 20,
+        "physical_detection_total": 20,
+        "grid_change_count": 0,
+        "grid_change_frames": [],
+        "matched_score_max_abs_diff": 0.03125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "development": {
+        "actual_selected_target_matches": 9,
+        "actual_selected_target_mismatch_frames": [
+          18,
+          24,
+          655,
+          812,
+          1355
+        ],
+        "pnp_valid_count": 14,
+        "physical_detection_matches": 38,
+        "physical_detection_total": 38,
+        "grid_change_count": 2,
+        "grid_change_frames": [
+          18,
+          797
+        ],
+        "matched_score_max_abs_diff": 0.09765625,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "gates": null,
+      "selected_for_board": null,
+      "model": {
+        "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+        "bytes": 3573792,
+        "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+      },
+      "qtable": {
+        "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/int8_bf16io_qtable.txt",
+        "bytes": 1739,
+        "sha256": "ae20dca3cffdfa0dd9855efc12335da596ee24afbe858cabe349fcf64c2b4a3d"
+      }
+    },
+    "candidate_a": {
+      "fixed7": {
+        "actual_selected_target_matches": 5,
+        "actual_selected_target_mismatch_frames": [
+          1100,
+          1400
+        ],
+        "pnp_valid_count": 7,
+        "physical_detection_matches": 20,
+        "physical_detection_total": 20,
+        "grid_change_count": 0,
+        "grid_change_frames": [],
+        "matched_score_max_abs_diff": 0.0546875,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "development": {
+        "actual_selected_target_matches": 12,
+        "actual_selected_target_mismatch_frames": [
+          812,
+          1355
+        ],
+        "pnp_valid_count": 14,
+        "physical_detection_matches": 38,
+        "physical_detection_total": 38,
+        "grid_change_count": 3,
+        "grid_change_frames": [
+          797,
+          1555,
+          1570
+        ],
+        "matched_score_max_abs_diff": 0.14453125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "gates": {
+        "critical_both_restored": false,
+        "development_selected_agreement_not_lower": true,
+        "development_identity_matches_not_lower": false,
+        "development_score_max_not_worse_by_0_02": false,
+        "development_keypoint_max_not_worse_by_1px": true
+      },
+      "selected_for_board": false,
+      "model": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-a/infantry_v8n_cv181x_INT8_bf16input_A_p3stem.cvimodel",
+        "bytes": 3631600,
+        "sha256": "729afb9f76ac7facdd55f85536e97b39e534a2fe45d173cb3a0b48b9f6b87715"
+      },
+      "qtable": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-a/int8_bf16io_qtable.txt",
+        "bytes": 1800,
+        "sha256": "042538882deb02a0927f833559cef63034ebf5a7c9836e9e2b17302b7a6f07ac"
+      }
+    },
+    "candidate_b": {
+      "fixed7": {
+        "actual_selected_target_matches": 4,
+        "actual_selected_target_mismatch_frames": [
+          842,
+          1100,
+          1400
+        ],
+        "pnp_valid_count": 7,
+        "physical_detection_matches": 20,
+        "physical_detection_total": 20,
+        "grid_change_count": 0,
+        "grid_change_frames": [],
+        "matched_score_max_abs_diff": 0.046875,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "development": {
+        "actual_selected_target_matches": 11,
+        "actual_selected_target_mismatch_frames": [
+          655,
+          812,
+          1355
+        ],
+        "pnp_valid_count": 14,
+        "physical_detection_matches": 38,
+        "physical_detection_total": 38,
+        "grid_change_count": 4,
+        "grid_change_frames": [
+          797,
+          1555,
+          1570
+        ],
+        "matched_score_max_abs_diff": 0.14453125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "gates": {
+        "critical_both_restored": false,
+        "development_selected_agreement_not_lower": true,
+        "development_identity_matches_not_lower": false,
+        "development_score_max_not_worse_by_0_02": false,
+        "development_keypoint_max_not_worse_by_1px": true
+      },
+      "selected_for_board": false,
+      "model": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-b/infantry_v8n_cv181x_INT8_bf16input_B_p3stem.cvimodel",
+        "bytes": 3692280,
+        "sha256": "eeca997f7325914d6a726a6e6328f27c7c4feb5279e7be4a3bae1eba6a24d50b"
+      },
+      "qtable": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-b/int8_bf16io_qtable.txt",
+        "bytes": 1861,
+        "sha256": "57334f72a11e9a2950d5d0f3ef4252c26dae5d2f3d361a56513ddf46b4b051c9"
+      }
+    },
+    "candidate_c": {
+      "fixed7": {
+        "actual_selected_target_matches": 7,
+        "actual_selected_target_mismatch_frames": [],
+        "pnp_valid_count": 7,
+        "physical_detection_matches": 20,
+        "physical_detection_total": 20,
+        "grid_change_count": 0,
+        "grid_change_frames": [],
+        "matched_score_max_abs_diff": 0.03125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "development": {
+        "actual_selected_target_matches": 14,
+        "actual_selected_target_mismatch_frames": [],
+        "pnp_valid_count": 14,
+        "physical_detection_matches": 38,
+        "physical_detection_total": 38,
+        "grid_change_count": 0,
+        "grid_change_frames": [],
+        "matched_score_max_abs_diff": 0.0234375,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0
+      },
+      "gates": {
+        "critical_both_restored": true,
+        "development_selected_agreement_not_lower": true,
+        "development_identity_matches_not_lower": true,
+        "development_score_max_not_worse_by_0_02": true,
+        "development_keypoint_max_not_worse_by_1px": true
+      },
+      "selected_for_board": true,
+      "model": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu.cvimodel",
+        "bytes": 3624736,
+        "sha256": "c86887e0852f0bcfd86975868409557c4ec80b69abf64cca40a362f9cb020113"
+      },
+      "qtable": {
+        "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/int8_bf16io_qtable.txt",
+        "bytes": 1924,
+        "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+      }
+    }
+  },
+  "selected_identity_uniqueness": {
+    "all_selected_identities_unique": true,
+    "fixed7_ambiguous_count": 0,
+    "development_ambiguous_count": 0,
+    "evaluation_ambiguous_count": 0,
+    "source": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/selected-identity-ambiguity.json",
+      "bytes": 8293,
+      "sha256": "6c1419d13ddfed7526ff9657c92dfb52ed51c00236569030dbd81dba9327ca23"
+    },
+    "note": "The selected class/color/size key occurs once in every frame of the frozen evaluation set; this removes the class/color/size ambiguity in this dataset but does not create a physical truth label."
+  },
+  "raw_sources": {
+    "candidate_evaluation": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation.json",
+      "bytes": 726319,
+      "sha256": "41b30f8e0fae6a44e377a44ccb6cdbdf78af2c9a7cad6821243402ed3d992f00"
+    },
+    "candidate_evaluation_summary": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-summary.json",
+      "bytes": 6073,
+      "sha256": "181b718d106455ae6181efe456427a4c1062f2ee47025b801132f8bcdbe0fc76"
+    },
+    "all_candidate_evaluation": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-a-b.json",
+      "bytes": 553106,
+      "sha256": "47602ceffc4945a3350d813c370a982f4ad5ba495986e7f6d21b465261fc6d0f"
+    }
+  },
+  "decision": "candidate_c_selected"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "pruned",
+  "archive_id": "20261102-020738-e269d923",
+  "stage": "completed-npu-reproduction-calibration-copies-20261102",
+  "task_id": "01a12fea-9f68-7f32-92b9-7d4ba7cb9413",
+  "created": "2026-11-02T02:07:38.626430+08:00",
+  "archive_path": "\\\\100.123.235.85\\personal_folder\\AI-Archives\\DESKTOP-OMA8G0G\\2026-11-02\\01a12fea-9f68-7f32-92b9-7d4ba7cb9413-313199a8fc\\completed-npu-reproduction-calibration-copies-20261102-20261102-020738-e269d923.zip",
+  "archive_receipt": {
+    "path": ".ai-archive/20261102-020738-e269d923.json",
+    "bytes": 50364,
+    "sha256": "861bb19c1507ac205584ccb2798dc9097e722d6b028b9faff04d5dc40a464146"
+  },
+  "requested_paths": [
+    "work/npu-aim-fps-20261101/int8/reproduced-doc-check-20261101/dataset/calibration",
+    "work/npu-aim-fps-20261101/int8/reproduce-final-check-20261102/dataset/calibration"
+  ],
+  "file_count": 128,
+  "total_bytes": 471893248,
+  "pruned_count": 128,
+  "prune_requested": true,
+  "restore_pointer": ".ai-archive/20261102-020738-e269d923.json",
+  "note": "The two pruned directories are non-authoritative 64-frame reproduction copies. The model, canonical calibration table, heldout frames, summaries, and active work evidence remain local."
+}

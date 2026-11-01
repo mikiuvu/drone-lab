@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "frozen_final_evaluation_complete",
+  "precision_pass": false,
+  "frame_count": 14,
+  "summaries": {
+    "aggregate": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison-summary.json",
+      "bytes": 2232,
+      "sha256": "176d4366157434b9b98a2287997915e8f3218e025a045378bb747ea937f38aa4"
+    },
+    "per_frame": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison.json",
+      "bytes": 70528,
+      "sha256": "3569bf93fb2f41928ae93b4ac36fd38c07c2f8618ea331e453c7407ff9d47f75"
+    },
+    "manifest": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/manifest.json",
+      "bytes": 9378,
+      "sha256": "b71b78acb5416810f0ed8bb647f54c96121c75a37408123ceb53e321eda33d21"
+    },
+    "model_runner_receipt": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/model-runner.receipt.json",
+      "bytes": 74537,
+      "sha256": "951f5c1330d84e7fe132608a437ba5a8c50246327c6ec9deac592566f2d84e9c"
+    },
+    "actual_decode_pnp_receipt": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/actual-decode-pnp.receipt.json",
+      "bytes": 81092,
+      "sha256": "0b14a7e1f2c3d503844b9bdc6c20f819f88de8044a2750eeea5a6cb8b9814f90"
+    }
+  },
+  "models": {
+    "bf16_baseline": {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "v2": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "bytes": 3573792,
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    "candidate_c": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu.cvimodel",
+      "bytes": 3624736,
+      "sha256": "c86887e0852f0bcfd86975868409557c4ec80b69abf64cca40a362f9cb020113"
+    }
+  },
+  "aggregates": {
+    "v2": {
+      "frame_count": 14,
+      "baseline_detection_count": 32,
+      "candidate_detection_count": 32,
+      "associated_same_detection_count": 32,
+      "minimum_association_iou": 0.8458844133099825,
+      "maximum_bbox_center_distance_px": 2.8284271247461903,
+      "matched_score_max_abs_diff": 0.09765625,
+      "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+      "selected_pnp_target_matches": 12,
+      "selected_pnp_target_mismatch_frames": [
+        51,
+        1445
+      ],
+      "baseline_pnp_valid_count": 14,
+      "candidate_pnp_valid_count": 14,
+      "selected_same_position_delta_max_m": 0.04078027674721342,
+      "grid_change_count": 1,
+      "grid_change_frames": [
+        872
+      ]
+    },
+    "candidate_c": {
+      "frame_count": 14,
+      "baseline_detection_count": 32,
+      "candidate_detection_count": 32,
+      "associated_same_detection_count": 32,
+      "minimum_association_iou": 0.8458844133099825,
+      "maximum_bbox_center_distance_px": 2.8284271247461903,
+      "matched_score_max_abs_diff": 0.015625,
+      "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+      "selected_pnp_target_matches": 14,
+      "selected_pnp_target_mismatch_frames": [],
+      "baseline_pnp_valid_count": 14,
+      "candidate_pnp_valid_count": 14,
+      "selected_same_position_delta_max_m": 0.04078027674721342,
+      "grid_change_count": 1,
+      "grid_change_frames": [
+        887
+      ]
+    }
+  },
+  "selected_identity_uniqueness": {
+    "all_selected_identities_unique": true,
+    "ambiguous_count": 0
+  },
+  "metric_semantics": {
+    "association": "same class and color with positive bbox IoU; heuristic",
+    "keypoint": "absolute difference of one x or y coordinate component, not Euclidean px error",
+    "pnp": "reference-calibration PnP output difference, not physical positioning accuracy"
+  },
+  "independence_limitation": "All evaluation frames are time-separated samples from one source video; this is not independent physical-scene accuracy validation."
+}

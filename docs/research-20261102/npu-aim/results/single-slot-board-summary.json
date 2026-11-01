@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "status": "single_slot_replay_only",
+  "double_slot_measurement": null,
+  "parameters": {
+    "seconds": 20.0,
+    "warmup_seconds": 5.0,
+    "runs": 3,
+    "camera_hz": 24,
+    "tof_hz": 15,
+    "frames_preload": true,
+    "fixture": "seven fixed PPM frames",
+    "order": [
+      "v2,c",
+      "c,v2",
+      "v2,c"
+    ],
+    "cold_start_note": "每个 20 s 进程保留自己的冷启动样本"
+  },
+  "binary": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\phase3\\build\\algorithm_load_test",
+    "bytes": 690480,
+    "sha256": "15a24ab718a8fb087e1a8d96005fc22f495ba228f133ec26d6b6543bd2129f53"
+  },
+  "models": {
+    "v2": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "bytes": 3573792,
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    "candidate_c": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu.cvimodel",
+      "bytes": 3624736,
+      "sha256": "c86887e0852f0bcfd86975868409557c4ec80b69abf64cca40a362f9cb020113"
+    }
+  },
+  "source_receipt": {
+    "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/receipt.json",
+    "bytes": 216572,
+    "sha256": "4e608a23d301194bdceff141e09499a0e6745e5db24a21617b58d802796fe570"
+  },
+  "generation_scope": "Derived directly from six per-run raw JSON files, not review.json or reordered arrays.",
+  "runs": [
+    {
+      "model": "v2",
+      "run": 1,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-1.json",
+        "bytes": 25239,
+        "sha256": "65b26e3a6d78dcc5ddc3f9eba11608e63f21f424982cf332fa6177c22e19c020"
+      },
+      "elapsed_s": 20.00010804,
+      "worker_submitted": 480,
+      "worker_completed": 478,
+      "polled": 477,
+      "submit_attempted": 480,
+      "submit_accepted": 480,
+      "submit_rejected": 0,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.899870892897436,
+      "poll_fps": 23.849871162995978,
+      "frame_age_ms": {
+        "mean_ms": 40.25157232704402,
+        "p50_ms": 40.0,
+        "p95_ms": 40.0,
+        "p99_ms": 40.0,
+        "max_ms": 140.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 135.53136,
+        "mean_ms": 35.95781358490568,
+        "p50_ms": 35.737,
+        "p95_ms": 35.89272,
+        "p99_ms": 36.12688,
+        "samples": 477
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 4.74744,
+        "mean_ms": 3.3514759748427676,
+        "p50_ms": 3.33868,
+        "p95_ms": 3.39392,
+        "p99_ms": 3.55192,
+        "samples": 477
+      },
+      "npu_forward_ms": {
+        "max_ms": 29.90756,
+        "mean_ms": 29.62659974842764,
+        "p50_ms": 29.6226,
+        "p95_ms": 29.6746,
+        "p99_ms": 29.76896,
+        "samples": 477
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 477
+      },
+      "npu_decode_ms": {
+        "max_ms": 1.90056,
+        "mean_ms": 1.3382587002096438,
+        "p50_ms": 1.31856,
+        "p95_ms": 1.45056,
+        "p99_ms": 1.49812,
+        "samples": 477
+      },
+      "npu_pnp_ms": {
+        "max_ms": 99.82192,
+        "mean_ms": 1.5945585744234814,
+        "p50_ms": 1.40712,
+        "p95_ms": 1.45968,
+        "p99_ms": 1.51708,
+        "samples": 477
+      },
+      "npu_world_ms": {
+        "max_ms": 0.03476,
+        "mean_ms": 0.012643354297693941,
+        "p50_ms": 0.0126,
+        "p95_ms": 0.01284,
+        "p99_ms": 0.01296,
+        "samples": 477
+      },
+      "process_cpu_percent": 22.023281030235875,
+      "peak_rss_kib": 55244,
+      "temperature_max_c": 63.324,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    },
+    {
+      "model": "candidate_c",
+      "run": 1,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-1.json",
+        "bytes": 25227,
+        "sha256": "0583add725f4251c513ad1476215faa4eecad7f31b265d6bb1359e6f0af78070"
+      },
+      "elapsed_s": 20.00008888,
+      "worker_submitted": 476,
+      "worker_completed": 473,
+      "polled": 473,
+      "submit_attempted": 480,
+      "submit_accepted": 476,
+      "submit_rejected": 4,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.649894899867064,
+      "poll_fps": 23.649894899867064,
+      "frame_age_ms": {
+        "mean_ms": 47.27272727272727,
+        "p50_ms": 50.0,
+        "p95_ms": 50.0,
+        "p99_ms": 60.0,
+        "max_ms": 150.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 143.38632,
+        "mean_ms": 40.39542274841435,
+        "p50_ms": 39.9864,
+        "p95_ms": 41.16936,
+        "p99_ms": 42.0688,
+        "samples": 473
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 5.46532,
+        "mean_ms": 3.3512241860465135,
+        "p50_ms": 3.3342,
+        "p95_ms": 3.4018,
+        "p99_ms": 3.53924,
+        "samples": 473
+      },
+      "npu_forward_ms": {
+        "max_ms": 38.05716,
+        "mean_ms": 33.68467636363635,
+        "p50_ms": 33.54824,
+        "p95_ms": 34.67468,
+        "p99_ms": 34.93276,
+        "samples": 473
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 473
+      },
+      "npu_decode_ms": {
+        "max_ms": 2.94412,
+        "mean_ms": 1.4897912896405914,
+        "p50_ms": 1.33044,
+        "p95_ms": 2.4704,
+        "p99_ms": 2.79196,
+        "samples": 473
+      },
+      "npu_pnp_ms": {
+        "max_ms": 103.62288,
+        "mean_ms": 1.8174273150105715,
+        "p50_ms": 1.4308,
+        "p95_ms": 2.83676,
+        "p99_ms": 3.06016,
+        "samples": 473
+      },
+      "npu_world_ms": {
+        "max_ms": 0.21204,
+        "mean_ms": 0.016410317124735695,
+        "p50_ms": 0.01316,
+        "p95_ms": 0.01372,
+        "p99_ms": 0.20216,
+        "samples": 473
+      },
+      "process_cpu_percent": 22.347845686173773,
+      "peak_rss_kib": 55236,
+      "temperature_max_c": 64.722,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    },
+    {
+      "model": "v2",
+      "run": 2,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-2.json",
+        "bytes": 25204,
+        "sha256": "b2a0169cb36dccfcdcafcba0d82e73cf4765b4adbe217481e01e8a2311f72118"
+      },
+      "elapsed_s": 20.00011032,
+      "worker_submitted": 480,
+      "worker_completed": 478,
+      "polled": 477,
+      "submit_attempted": 480,
+      "submit_accepted": 480,
+      "submit_rejected": 0,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.89986816832718,
+      "poll_fps": 23.84986844412566,
+      "frame_age_ms": {
+        "mean_ms": 40.272536687631025,
+        "p50_ms": 40.0,
+        "p95_ms": 40.0,
+        "p99_ms": 40.0,
+        "max_ms": 140.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 135.3754,
+        "mean_ms": 35.959838658280916,
+        "p50_ms": 35.73808,
+        "p95_ms": 35.89264,
+        "p99_ms": 36.17072,
+        "samples": 477
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 5.0662,
+        "mean_ms": 3.34503706498952,
+        "p50_ms": 3.32904,
+        "p95_ms": 3.38012,
+        "p99_ms": 3.5594,
+        "samples": 477
+      },
+      "npu_forward_ms": {
+        "max_ms": 30.022,
+        "mean_ms": 29.628763438155158,
+        "p50_ms": 29.6212,
+        "p95_ms": 29.67352,
+        "p99_ms": 29.85104,
+        "samples": 477
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 477
+      },
+      "npu_decode_ms": {
+        "max_ms": 1.55724,
+        "mean_ms": 1.3311679664570233,
+        "p50_ms": 1.30584,
+        "p95_ms": 1.4426,
+        "p99_ms": 1.49048,
+        "samples": 477
+      },
+      "npu_pnp_ms": {
+        "max_ms": 99.25012,
+        "mean_ms": 1.605303647798741,
+        "p50_ms": 1.4178,
+        "p95_ms": 1.45704,
+        "p99_ms": 1.5156,
+        "samples": 477
+      },
+      "npu_world_ms": {
+        "max_ms": 0.03496,
+        "mean_ms": 0.01269542976939207,
+        "p50_ms": 0.0126,
+        "p95_ms": 0.013,
+        "p99_ms": 0.01312,
+        "samples": 477
+      },
+      "process_cpu_percent": 22.12039798388472,
+      "peak_rss_kib": 55116,
+      "temperature_max_c": 65.421,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    },
+    {
+      "model": "candidate_c",
+      "run": 2,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-2.json",
+        "bytes": 25219,
+        "sha256": "dd8deb840d164d9b6898a73226a4952ad70326505db66d4fed0f668d66bee3a4"
+      },
+      "elapsed_s": 20.00011368,
+      "worker_submitted": 477,
+      "worker_completed": 474,
+      "polled": 474,
+      "submit_attempted": 480,
+      "submit_accepted": 477,
+      "submit_rejected": 3,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.699865289965693,
+      "poll_fps": 23.699865289965693,
+      "frame_age_ms": {
+        "mean_ms": 47.46835443037975,
+        "p50_ms": 50.0,
+        "p95_ms": 50.0,
+        "p99_ms": 60.0,
+        "max_ms": 140.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 137.22084,
+        "mean_ms": 40.407284810126576,
+        "p50_ms": 40.00268,
+        "p95_ms": 41.15328,
+        "p99_ms": 43.27588,
+        "samples": 474
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 7.52536,
+        "mean_ms": 3.3737130801687725,
+        "p50_ms": 3.34028,
+        "p95_ms": 3.40324,
+        "p99_ms": 3.8196,
+        "samples": 474
+      },
+      "npu_forward_ms": {
+        "max_ms": 39.46484,
+        "mean_ms": 33.687147510548535,
+        "p50_ms": 33.53972,
+        "p95_ms": 34.71048,
+        "p99_ms": 35.01108,
+        "samples": 474
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 474
+      },
+      "npu_decode_ms": {
+        "max_ms": 5.35548,
+        "mean_ms": 1.4753879324894508,
+        "p50_ms": 1.30668,
+        "p95_ms": 2.46956,
+        "p99_ms": 2.72912,
+        "samples": 474
+      },
+      "npu_pnp_ms": {
+        "max_ms": 95.69988,
+        "mean_ms": 1.815636455696203,
+        "p50_ms": 1.47084,
+        "p95_ms": 2.84704,
+        "p99_ms": 3.119,
+        "samples": 474
+      },
+      "npu_world_ms": {
+        "max_ms": 3.46912,
+        "mean_ms": 0.02175147679324898,
+        "p50_ms": 0.0126,
+        "p95_ms": 0.013,
+        "p99_ms": 0.152,
+        "samples": 474
+      },
+      "process_cpu_percent": 22.228353654037832,
+      "peak_rss_kib": 55064,
+      "temperature_max_c": 65.421,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    },
+    {
+      "model": "v2",
+      "run": 3,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-3.json",
+        "bytes": 25209,
+        "sha256": "e816ec6aa1e01f2ce830c5edcb231c75bd07522011892ab153889c9677ca26d1"
+      },
+      "elapsed_s": 20.00010872,
+      "worker_submitted": 480,
+      "worker_completed": 478,
+      "polled": 477,
+      "submit_attempted": 480,
+      "submit_accepted": 480,
+      "submit_rejected": 0,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.899870080306243,
+      "poll_fps": 23.849870352104766,
+      "frame_age_ms": {
+        "mean_ms": 40.272536687631025,
+        "p50_ms": 40.0,
+        "p95_ms": 40.0,
+        "p99_ms": 40.0,
+        "max_ms": 140.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 128.99632,
+        "mean_ms": 35.976606205450736,
+        "p50_ms": 35.7602,
+        "p95_ms": 35.92308,
+        "p99_ms": 36.4486,
+        "samples": 477
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 7.33252,
+        "mean_ms": 3.364546750524107,
+        "p50_ms": 3.33424,
+        "p95_ms": 3.48084,
+        "p99_ms": 3.7044,
+        "samples": 477
+      },
+      "npu_forward_ms": {
+        "max_ms": 29.97488,
+        "mean_ms": 29.627320419287223,
+        "p50_ms": 29.62292,
+        "p95_ms": 29.6694,
+        "p99_ms": 29.81156,
+        "samples": 477
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 477
+      },
+      "npu_decode_ms": {
+        "max_ms": 2.60556,
+        "mean_ms": 1.3201747589098534,
+        "p50_ms": 1.2954,
+        "p95_ms": 1.41192,
+        "p99_ms": 1.42784,
+        "samples": 477
+      },
+      "npu_pnp_ms": {
+        "max_ms": 92.17248,
+        "mean_ms": 1.6181088469601663,
+        "p50_ms": 1.4234,
+        "p95_ms": 1.52684,
+        "p99_ms": 1.58772,
+        "samples": 477
+      },
+      "npu_world_ms": {
+        "max_ms": 0.01364,
+        "mean_ms": 0.01263966457023064,
+        "p50_ms": 0.01264,
+        "p95_ms": 0.01296,
+        "p99_ms": 0.01312,
+        "samples": 477
+      },
+      "process_cpu_percent": 22.125904723581925,
+      "peak_rss_kib": 54852,
+      "temperature_max_c": 65.421,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    },
+    {
+      "model": "candidate_c",
+      "run": 3,
+      "source": {
+        "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-3.json",
+        "bytes": 25231,
+        "sha256": "514209cd1e87b4f03b824673c21bad76f74d003a61b331324c7e2995d59f6686"
+      },
+      "elapsed_s": 20.0000876,
+      "worker_submitted": 476,
+      "worker_completed": 473,
+      "polled": 473,
+      "submit_attempted": 480,
+      "submit_accepted": 476,
+      "submit_rejected": 4,
+      "pending_replaced": 2,
+      "result_replaced": 0,
+      "completion_fps": 23.649896413453707,
+      "poll_fps": 23.649896413453707,
+      "frame_age_ms": {
+        "mean_ms": 46.59619450317125,
+        "p50_ms": 50.0,
+        "p95_ms": 50.0,
+        "p99_ms": 60.0,
+        "max_ms": 150.0
+      },
+      "frame_compute_ms": {
+        "max_ms": 146.3638,
+        "mean_ms": 40.38609860465113,
+        "p50_ms": 39.93924,
+        "p95_ms": 41.17264,
+        "p99_ms": 42.6096,
+        "samples": 473
+      },
+      "npu_preprocess_ms": {
+        "max_ms": 9.15044,
+        "mean_ms": 3.3745714164904848,
+        "p50_ms": 3.33012,
+        "p95_ms": 3.44152,
+        "p99_ms": 3.7928,
+        "samples": 473
+      },
+      "npu_forward_ms": {
+        "max_ms": 35.17456,
+        "mean_ms": 33.68606080338268,
+        "p50_ms": 33.5428,
+        "p95_ms": 34.70804,
+        "p99_ms": 34.96,
+        "samples": 473
+      },
+      "npu_output_copy_ms": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "samples": 473
+      },
+      "npu_decode_ms": {
+        "max_ms": 2.98032,
+        "mean_ms": 1.454206342494715,
+        "p50_ms": 1.31808,
+        "p95_ms": 2.37292,
+        "p99_ms": 2.68732,
+        "samples": 473
+      },
+      "npu_pnp_ms": {
+        "max_ms": 105.71356,
+        "mean_ms": 1.8196866807610979,
+        "p50_ms": 1.42492,
+        "p95_ms": 2.80512,
+        "p99_ms": 3.33908,
+        "samples": 473
+      },
+      "npu_world_ms": {
+        "max_ms": 0.20904,
+        "mean_ms": 0.014143002114164891,
+        "p50_ms": 0.01288,
+        "p95_ms": 0.01316,
+        "p99_ms": 0.01404,
+        "samples": 473
+      },
+      "process_cpu_percent": 22.181467845170836,
+      "peak_rss_kib": 55124,
+      "temperature_max_c": 65.771,
+      "errors": 0,
+      "failed": 0,
+      "stopped_early": false
+    }
+  ],
+  "aggregates": {
+    "v2": {
+      "completion_fps": {
+        "min": 23.89986816832718,
+        "mean": 23.89986971384362,
+        "max": 23.899870892897436
+      },
+      "poll_fps": {
+        "min": 23.84986844412566,
+        "mean": 23.8498699864088,
+        "max": 23.849871162995978
+      },
+      "frame_age_mean_ms": {
+        "min": 40.25157232704402,
+        "mean": 40.26554856743536,
+        "max": 40.272536687631025
+      },
+      "frame_age_p95_ms": {
+        "min": 40.0,
+        "mean": 40.0,
+        "max": 40.0
+      },
+      "forward_mean_ms": {
+        "min": 29.62659974842764,
+        "mean": 29.627561201956674,
+        "max": 29.628763438155158
+      },
+      "frame_compute_mean_ms": {
+        "min": 35.95781358490568,
+        "mean": 35.964752816212446,
+        "max": 35.976606205450736
+      },
+      "process_cpu_percent": {
+        "min": 22.023281030235875,
+        "mean": 22.08986124590084,
+        "max": 22.125904723581925
+      },
+      "peak_rss_kib": {
+        "min": 54852,
+        "mean": 55070.666666666664,
+        "max": 55244
+      }
+    },
+    "candidate_c": {
+      "completion_fps": {
+        "min": 23.649894899867064,
+        "mean": 23.666552201095488,
+        "max": 23.699865289965693
+      },
+      "poll_fps": {
+        "min": 23.649894899867064,
+        "mean": 23.666552201095488,
+        "max": 23.699865289965693
+      },
+      "frame_age_mean_ms": {
+        "min": 46.59619450317125,
+        "mean": 47.112425402092754,
+        "max": 47.46835443037975
+      },
+      "frame_age_p95_ms": {
+        "min": 50.0,
+        "mean": 50.0,
+        "max": 50.0
+      },
+      "forward_mean_ms": {
+        "min": 33.68467636363635,
+        "mean": 33.68596155918919,
+        "max": 33.687147510548535
+      },
+      "frame_compute_mean_ms": {
+        "min": 40.38609860465113,
+        "mean": 40.39626872106402,
+        "max": 40.407284810126576
+      },
+      "process_cpu_percent": {
+        "min": 22.181467845170836,
+        "mean": 22.252555728460813,
+        "max": 22.347845686173773
+      },
+      "peak_rss_kib": {
+        "min": 55064,
+        "mean": 55141.333333333336,
+        "max": 55236
+      }
+    }
+  },
+  "interpretation": "Each 20 s process contains its own cold-start samples. Candidate C forward mean is about 33.686 ms, above the 33.333 ms period for 30 Hz, so this dataset does not demonstrate complete 30 Hz operation for C. No two-slot result is included."
+}

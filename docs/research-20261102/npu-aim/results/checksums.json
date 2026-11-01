@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "generated_docs": {
+    "docs/research-20261102/npu-aim/README.md": {
+      "path": "docs/research-20261102/npu-aim/README.md",
+      "bytes": 10028,
+      "sha256": "3f9ac1a1f4e35d50bb729cc72d68d7a5640740692a2ab802cf10a0e267cc6be7"
+    },
+    "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
+      "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    },
+    "docs/research-20261102/npu-aim/manifests/candidate-c-experimental.json": {
+      "path": "docs/research-20261102/npu-aim/manifests/candidate-c-experimental.json",
+      "bytes": 12742,
+      "sha256": "e2c7975957d9fed2cf9410e55c22d4dee3daee22f1e75993bf0acfc98fe47559"
+    },
+    "docs/research-20261102/npu-aim/manifests/frozen-heldout-index.json": {
+      "path": "docs/research-20261102/npu-aim/manifests/frozen-heldout-index.json",
+      "bytes": 4540,
+      "sha256": "bf62e57bee77b86572634b4fe86a71d96c96f7c37c06526c281fcbd4baff0f68",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-target-shift/heldout-index.json",
+      "source_raw_sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59",
+      "normalization": "UTF-8 LF"
+    },
+    "docs/research-20261102/npu-aim/results/heldout-distance-audit.json": {
+      "path": "docs/research-20261102/npu-aim/results/heldout-distance-audit.json",
+      "bytes": 6776,
+      "sha256": "7ce4ac49de56e3a39b019a32fb4f8f7ca6175aa8659afffdd7ffa3cd6dd1225d",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-target-shift/heldout-distance-audit.json",
+      "source_raw_sha256": "83b5e62347524ab73d44f4f899622fb52cafda06842236e6dabd9e4f11bd7ea4",
+      "normalization": "UTF-8 LF"
+    },
+    "docs/research-20261102/npu-aim/results/screening-development-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/screening-development-summary.json",
+      "bytes": 9899,
+      "sha256": "47b797c582aef65971e97216954a575ea255d28b1661007802551c657cc34fe4"
+    },
+    "docs/research-20261102/npu-aim/results/final-evaluation-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/final-evaluation-summary.json",
+      "bytes": 4160,
+      "sha256": "c7de76dc6913e181af5da89312ad61cb7eef6a7184456a90f49984783d31c86c"
+    },
+    "docs/research-20261102/npu-aim/results/final-evaluation-per-frame.json": {
+      "path": "docs/research-20261102/npu-aim/results/final-evaluation-per-frame.json",
+      "bytes": 41097,
+      "sha256": "ea9da0ce29ff165438e24274d3fde7e029f4a7392c936642e9afe8025e4def71"
+    },
+    "docs/research-20261102/npu-aim/results/single-slot-board-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/single-slot-board-summary.json",
+      "bytes": 18311,
+      "sha256": "19d89743b8e2d4051739fe2c9cc0b6647a93e51e655cb454f3ffa210995a5014"
+    },
+    "docs/research-20261102/npu-aim/results/sync-7frame-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/sync-7frame-summary.json",
+      "bytes": 10625,
+      "sha256": "9c3edc56438ab88771081da77715aeab5bd4ae063f1a17ead098fcac8e896f40"
+    },
+    "docs/research-20261102/npu-aim/manifests/archive-index.json": {
+      "path": "docs/research-20261102/npu-aim/manifests/archive-index.json",
+      "bytes": 1249,
+      "sha256": "618f3144c7bf02d5f1e81606f27881a3858242b0b1e15725cd88c40d4fdb5996"
+    }
+  },
+  "raw_sources": {
+    "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx": {
+      "path": "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "bytes": 6429469,
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e"
+    },
+    "build/downloads/npu-models/armor_plates.mp4": {
+      "path": "build/downloads/npu-models/armor_plates.mp4",
+      "bytes": 2248213,
+      "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d"
+    },
+    "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel": {
+      "path": "build/npu-handoff/tpumlir-opt-20261024/quantinput/infantry_v8n_cv181x_BF16_quantinput.cvimodel",
+      "bytes": 7664408,
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/infantry_v8n_cv181x_INT8_bf16input_v2.cvimodel",
+      "bytes": 3573792,
+      "sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu.cvimodel": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu.cvimodel",
+      "bytes": 3624736,
+      "sha256": "c86887e0852f0bcfd86975868409557c4ec80b69abf64cca40a362f9cb020113"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/int8_bf16io_qtable.txt": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/int8_bf16io_qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n.mlir": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_top_f32_all_weight.npz": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_cali_table": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_int8_sym_tpu.mlir": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_int8_sym_tpu.mlir",
+      "bytes": 216356,
+      "sha256": "82646ac6490cdf7c12650eb07d78fef7cad22902189d28953f24b2825868afa6"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_int8_sym_final.mlir": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/infantry_v8n_cv181x_int8_sym_final.mlir",
+      "bytes": 448251,
+      "sha256": "e5ea50689d708215a75cd8eabcf92e0e26a582f2a0f680e9359b75e9a8de85e1"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_tool_info.log": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_tool_info.log",
+      "bytes": 35774,
+      "sha256": "29be9ca9e3288a593aea0ce661f40098c20d41359503e15b8e588f0cf916a40f"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_tool_chip.log": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_tool_chip.log",
+      "bytes": 175,
+      "sha256": "472cd340067a301f7ee8147387c02d00c767258235d5e5d9790ce5b77e5ade6f"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.log": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.log",
+      "bytes": 24951,
+      "sha256": "bd7776a20e60f450f382431687b738f71a3f8b10ed18ed71e2a77c2c8524fe35"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.argv.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.argv.json",
+      "bytes": 736,
+      "sha256": "4809042bae594ef4f36a25dfe8efa946225990faf1af8735111f91a78f4f60a9"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.exit.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c/model_deploy.exit.json",
+      "bytes": 235,
+      "sha256": "c1bfe4e748f94d1a0a0d9d5503e21cf624a57fc29e077f9792930d2ac32c778b"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.output-scan.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.output-scan.json",
+      "bytes": 439,
+      "sha256": "766791737bddc0cea14b43f21470d797949921179876f380ca30463bb6c63472"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.runner-receipt.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.runner-receipt.json",
+      "bytes": 39113,
+      "sha256": "caf5a0bd7384820118cc80ee95d65770062bcaa141be6f5e3930773c91d6d902"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.selection-receipt.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-c.selection-receipt.json",
+      "bytes": 6997,
+      "sha256": "e5571afb06f1230ab14638b616089c4acfe729f0b64db395b8abe7ccc1316e7b"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/candidate-selection-rule.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/candidate-selection-rule.json",
+      "bytes": 1867,
+      "sha256": "4852c2dc1c43eb69ebf6a59ae5887efe3a79b2ff6b04b53dbda4513ba99fb7a9"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/heldout-index.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/heldout-index.json",
+      "bytes": 4791,
+      "sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/heldout-distance-audit.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/heldout-distance-audit.json",
+      "bytes": 6988,
+      "sha256": "83b5e62347524ab73d44f4f899622fb52cafda06842236e6dabd9e4f11bd7ea4"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-summary.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-summary.json",
+      "bytes": 6073,
+      "sha256": "181b718d106455ae6181efe456427a4c1062f2ee47025b801132f8bcdbe0fc76"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation.json",
+      "bytes": 726319,
+      "sha256": "41b30f8e0fae6a44e377a44ccb6cdbdf78af2c9a7cad6821243402ed3d992f00"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-a-b.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation-a-b.json",
+      "bytes": 553106,
+      "sha256": "47602ceffc4945a3350d813c370a982f4ad5ba495986e7f6d21b465261fc6d0f"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison-summary.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison-summary.json",
+      "bytes": 2232,
+      "sha256": "176d4366157434b9b98a2287997915e8f3218e025a045378bb747ea937f38aa4"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison.json",
+      "bytes": 70528,
+      "sha256": "3569bf93fb2f41928ae93b4ac36fd38c07c2f8618ea331e453c7407ff9d47f75"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/manifest.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/manifest.json",
+      "bytes": 9378,
+      "sha256": "b71b78acb5416810f0ed8bb647f54c96121c75a37408123ceb53e321eda33d21"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/model-runner.receipt.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/model-runner.receipt.json",
+      "bytes": 74537,
+      "sha256": "951f5c1330d84e7fe132608a437ba5a8c50246327c6ec9deac592566f2d84e9c"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/actual-decode-pnp.receipt.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/actual-decode-pnp.receipt.json",
+      "bytes": 81092,
+      "sha256": "0b14a7e1f2c3d503844b9bdc6c20f819f88de8044a2750eeea5a6cb8b9814f90"
+    },
+    "work/npu-aim-fps-20261102/quantization-target-shift/selected-identity-ambiguity.json": {
+      "path": "work/npu-aim-fps-20261102/quantization-target-shift/selected-identity-ambiguity.json",
+      "bytes": 8293,
+      "sha256": "6c1419d13ddfed7526ff9657c92dfb52ed51c00236569030dbd81dba9327ca23"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/receipt.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/receipt.json",
+      "bytes": 216572,
+      "sha256": "4e608a23d301194bdceff141e09499a0e6745e5db24a21617b58d802796fe570"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-1.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-1.json",
+      "bytes": 25239,
+      "sha256": "65b26e3a6d78dcc5ddc3f9eba11608e63f21f424982cf332fa6177c22e19c020"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-2.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-2.json",
+      "bytes": 25204,
+      "sha256": "b2a0169cb36dccfcdcafcba0d82e73cf4765b4adbe217481e01e8a2311f72118"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-3.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/int8v2-run-3.json",
+      "bytes": 25209,
+      "sha256": "e816ec6aa1e01f2ce830c5edcb231c75bd07522011892ab153889c9677ca26d1"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-1.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-1.json",
+      "bytes": 25227,
+      "sha256": "0583add725f4251c513ad1476215faa4eecad7f31b265d6bb1359e6f0af78070"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-2.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-2.json",
+      "bytes": 25219,
+      "sha256": "dd8deb840d164d9b6898a73226a4952ad70326505db66d4fed0f668d66bee3a4"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-3.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/full-24hz-v2-vs-c/candidate-c-run-3.json",
+      "bytes": 25231,
+      "sha256": "514209cd1e87b4f03b824673c21bad76f74d003a61b331324c7e2995d59f6686"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/sync-bf16-vs-c/receipt.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/sync-bf16-vs-c/receipt.json",
+      "bytes": 5884,
+      "sha256": "fbc425d391ceee0288deb9c88bc9bb352886845010d719e6a17d397c84caaa3d"
+    },
+    "work/npu-aim-fps-20261102/candidate-c-full/sync-bf16-vs-c/comparison.json": {
+      "path": "work/npu-aim-fps-20261102/candidate-c-full/sync-bf16-vs-c/comparison.json",
+      "bytes": 12310,
+      "sha256": "af93162ec27d897a948c4ad40d9d5691d769a782751784a83e4765eae36e4547"
+    },
+    ".ai-archive/20261102-020738-e269d923.json": {
+      "path": ".ai-archive/20261102-020738-e269d923.json",
+      "bytes": 50364,
+      "sha256": "861bb19c1507ac205584ccb2798dc9097e722d6b028b9faff04d5dc40a464146"
+    }
+  },
+  "self_omitted": "results/checksums.json is omitted to avoid a circular self-hash."
+}

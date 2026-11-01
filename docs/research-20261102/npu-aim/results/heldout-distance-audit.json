@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "heldout_index": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-target-shift\\heldout-index.json",
+    "source_hash_reference": "SHA-256 ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+  },
+  "guard_semantics": "The 60-frame guard applies to each original heldout center. Additional development/evaluation frames inside those neighborhoods do not each have a 60-frame distance from calibration frames.",
+  "development": [
+    {
+      "frame": 18,
+      "nearest_calibration_frame": 73,
+      "distance_to_nearest_calibration_frame": 55,
+      "nearest_original_heldout_center": 6,
+      "distance_to_original_heldout_center": 12
+    },
+    {
+      "frame": 24,
+      "nearest_calibration_frame": 73,
+      "distance_to_nearest_calibration_frame": 49,
+      "nearest_original_heldout_center": 6,
+      "distance_to_original_heldout_center": 18
+    },
+    {
+      "frame": 255,
+      "nearest_calibration_frame": 227,
+      "distance_to_nearest_calibration_frame": 28,
+      "nearest_original_heldout_center": 300,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 270,
+      "nearest_calibration_frame": 227,
+      "distance_to_nearest_calibration_frame": 43,
+      "nearest_original_heldout_center": 300,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 655,
+      "nearest_calibration_frame": 626,
+      "distance_to_nearest_calibration_frame": 29,
+      "nearest_original_heldout_center": 700,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 670,
+      "nearest_calibration_frame": 626,
+      "distance_to_nearest_calibration_frame": 44,
+      "nearest_original_heldout_center": 700,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 797,
+      "nearest_calibration_frame": 775,
+      "distance_to_nearest_calibration_frame": 22,
+      "nearest_original_heldout_center": 842,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 812,
+      "nearest_calibration_frame": 775,
+      "distance_to_nearest_calibration_frame": 37,
+      "nearest_original_heldout_center": 842,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1055,
+      "nearest_calibration_frame": 1035,
+      "distance_to_nearest_calibration_frame": 20,
+      "nearest_original_heldout_center": 1100,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1070,
+      "nearest_calibration_frame": 1035,
+      "distance_to_nearest_calibration_frame": 35,
+      "nearest_original_heldout_center": 1100,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1355,
+      "nearest_calibration_frame": 1337,
+      "distance_to_nearest_calibration_frame": 18,
+      "nearest_original_heldout_center": 1400,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1370,
+      "nearest_calibration_frame": 1337,
+      "distance_to_nearest_calibration_frame": 33,
+      "nearest_original_heldout_center": 1400,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1555,
+      "nearest_calibration_frame": 1528,
+      "distance_to_nearest_calibration_frame": 27,
+      "nearest_original_heldout_center": 1600,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1570,
+      "nearest_calibration_frame": 1528,
+      "distance_to_nearest_calibration_frame": 42,
+      "nearest_original_heldout_center": 1600,
+      "distance_to_original_heldout_center": 30
+    }
+  ],
+  "evaluation": [
+    {
+      "frame": 36,
+      "nearest_calibration_frame": 73,
+      "distance_to_nearest_calibration_frame": 37,
+      "nearest_original_heldout_center": 6,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 51,
+      "nearest_calibration_frame": 73,
+      "distance_to_nearest_calibration_frame": 22,
+      "nearest_original_heldout_center": 6,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 330,
+      "nearest_calibration_frame": 362,
+      "distance_to_nearest_calibration_frame": 32,
+      "nearest_original_heldout_center": 300,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 345,
+      "nearest_calibration_frame": 362,
+      "distance_to_nearest_calibration_frame": 17,
+      "nearest_original_heldout_center": 300,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 730,
+      "nearest_calibration_frame": 761,
+      "distance_to_nearest_calibration_frame": 31,
+      "nearest_original_heldout_center": 700,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 745,
+      "nearest_calibration_frame": 761,
+      "distance_to_nearest_calibration_frame": 16,
+      "nearest_original_heldout_center": 700,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 872,
+      "nearest_calibration_frame": 910,
+      "distance_to_nearest_calibration_frame": 38,
+      "nearest_original_heldout_center": 842,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 887,
+      "nearest_calibration_frame": 910,
+      "distance_to_nearest_calibration_frame": 23,
+      "nearest_original_heldout_center": 842,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1130,
+      "nearest_calibration_frame": 1170,
+      "distance_to_nearest_calibration_frame": 40,
+      "nearest_original_heldout_center": 1100,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1145,
+      "nearest_calibration_frame": 1170,
+      "distance_to_nearest_calibration_frame": 25,
+      "nearest_original_heldout_center": 1100,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1430,
+      "nearest_calibration_frame": 1472,
+      "distance_to_nearest_calibration_frame": 42,
+      "nearest_original_heldout_center": 1400,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1445,
+      "nearest_calibration_frame": 1472,
+      "distance_to_nearest_calibration_frame": 27,
+      "nearest_original_heldout_center": 1400,
+      "distance_to_original_heldout_center": 45
+    },
+    {
+      "frame": 1630,
+      "nearest_calibration_frame": 1663,
+      "distance_to_nearest_calibration_frame": 33,
+      "nearest_original_heldout_center": 1600,
+      "distance_to_original_heldout_center": 30
+    },
+    {
+      "frame": 1645,
+      "nearest_calibration_frame": 1663,
+      "distance_to_nearest_calibration_frame": 18,
+      "nearest_original_heldout_center": 1600,
+      "distance_to_original_heldout_center": 45
+    }
+  ],
+  "summary": {
+    "development_min_distance_to_calibration": 18,
+    "evaluation_min_distance_to_calibration": 16
+  }
+}

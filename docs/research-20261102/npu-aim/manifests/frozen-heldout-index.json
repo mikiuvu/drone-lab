@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "source_video": {
+    "path": "D:\\Robomaster code\\drone\\build\\downloads\\npu-models\\armor_plates.mp4",
+    "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d",
+    "frame_count": 1684
+  },
+  "source_calibration_manifest": {
+    "path": "D:\\Robomaster code\\drone\\docs\\research-20261101\\npu-aim\\calibration-manifest.json",
+    "sha256": "b745f00bc70b1358c39b8b281bef94ac36011b75e216407c66c1c848ab035982"
+  },
+  "guard_frames": 60,
+  "guard_semantics": "closed interval [heldout - guard, heldout + guard]",
+  "existing_heldout_frames": [
+    6,
+    300,
+    700,
+    842,
+    1100,
+    1400,
+    1600
+  ],
+  "calibration_frame_count": 64,
+  "calibration_frames": [
+    73,
+    87,
+    101,
+    115,
+    129,
+    143,
+    157,
+    171,
+    185,
+    199,
+    213,
+    227,
+    362,
+    375,
+    389,
+    403,
+    417,
+    431,
+    445,
+    459,
+    473,
+    487,
+    501,
+    515,
+    529,
+    543,
+    556,
+    570,
+    584,
+    598,
+    612,
+    626,
+    761,
+    775,
+    910,
+    924,
+    938,
+    952,
+    965,
+    979,
+    993,
+    1007,
+    1021,
+    1035,
+    1170,
+    1184,
+    1198,
+    1212,
+    1226,
+    1240,
+    1254,
+    1267,
+    1281,
+    1295,
+    1309,
+    1323,
+    1337,
+    1472,
+    1486,
+    1500,
+    1514,
+    1528,
+    1663,
+    1677
+  ],
+  "development": {
+    "purpose": "candidate inspection and selection only",
+    "frame_count": 14,
+    "frames": [
+      18,
+      24,
+      255,
+      270,
+      655,
+      670,
+      797,
+      812,
+      1055,
+      1070,
+      1355,
+      1370,
+      1555,
+      1570
+    ]
+  },
+  "evaluation": {
+    "purpose": "frozen final comparison; do not use for candidate selection",
+    "frame_count": 14,
+    "frames": [
+      36,
+      51,
+      330,
+      345,
+      730,
+      745,
+      872,
+      887,
+      1130,
+      1145,
+      1430,
+      1445,
+      1630,
+      1645
+    ]
+  },
+  "per_center_selection": [
+    {
+      "center_frame": 6,
+      "guard_interval_closed": [
+        0,
+        66
+      ],
+      "development_frames": [
+        18,
+        24
+      ],
+      "evaluation_frames": [
+        36,
+        51
+      ],
+      "selection_rule": "left side clipped by frame 0; use fixed inward frames 18,24,36,51"
+    },
+    {
+      "center_frame": 300,
+      "guard_interval_closed": [
+        240,
+        360
+      ],
+      "development_frames": [
+        255,
+        270
+      ],
+      "evaluation_frames": [
+        330,
+        345
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    },
+    {
+      "center_frame": 700,
+      "guard_interval_closed": [
+        640,
+        760
+      ],
+      "development_frames": [
+        655,
+        670
+      ],
+      "evaluation_frames": [
+        730,
+        745
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    },
+    {
+      "center_frame": 842,
+      "guard_interval_closed": [
+        782,
+        902
+      ],
+      "development_frames": [
+        797,
+        812
+      ],
+      "evaluation_frames": [
+        872,
+        887
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    },
+    {
+      "center_frame": 1100,
+      "guard_interval_closed": [
+        1040,
+        1160
+      ],
+      "development_frames": [
+        1055,
+        1070
+      ],
+      "evaluation_frames": [
+        1130,
+        1145
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    },
+    {
+      "center_frame": 1400,
+      "guard_interval_closed": [
+        1340,
+        1460
+      ],
+      "development_frames": [
+        1355,
+        1370
+      ],
+      "evaluation_frames": [
+        1430,
+        1445
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    },
+    {
+      "center_frame": 1600,
+      "guard_interval_closed": [
+        1540,
+        1660
+      ],
+      "development_frames": [
+        1555,
+        1570
+      ],
+      "evaluation_frames": [
+        1630,
+        1645
+      ],
+      "selection_rule": "development offsets -45,-30; evaluation offsets +30,+45"
+    }
+  ],
+  "exclusions_verified": {
+    "all_frames_inside_declared_guard_intervals": true,
+    "existing_heldout_overlap": [],
+    "calibration_overlap": [],
+    "development_evaluation_overlap": []
+  },
+  "independence_note": "Development and evaluation are time-separated within one source video. They are not independent physical scenes or deployment validation."
+}

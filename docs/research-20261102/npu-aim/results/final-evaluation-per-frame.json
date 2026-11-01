@@ -1,0 +1,1273 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "work/npu-aim-fps-20261102/quantization-target-shift/evaluation/final-comparison.json",
+    "bytes": 70528,
+    "sha256": "3569bf93fb2f41928ae93b4ac36fd38c07c2f8618ea331e453c7407ff9d47f75"
+  },
+  "semantics": {
+    "association": "same class and color with positive bbox IoU; heuristic",
+    "keypoint": "absolute difference of one x or y coordinate component, not Euclidean px error",
+    "pnp": "reference-calibration PnP output difference, not physical positioning accuracy"
+  },
+  "frames": [
+    {
+      "frame": 36,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8912304554724677,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.017151961102817,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.143310546875,
+            "mean_abs_diff": 2.832019997258035e-05,
+            "p99_abs_diff": 2.153227105736731e-06
+          },
+          "class": {
+            "max_abs_diff": 0.283203125,
+            "mean_abs_diff": 6.728364750940018e-06,
+            "p99_abs_diff": 9.059906005859375e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 66.0,
+            "mean_abs_diff": 2.688679465642051,
+            "p99_abs_diff": 20.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8912304554724677,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.00390625,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.017151961102817,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.143310546875,
+            "mean_abs_diff": 2.832019997258035e-05,
+            "p99_abs_diff": 2.153227105736731e-06
+          },
+          "class": {
+            "max_abs_diff": 0.291015625,
+            "mean_abs_diff": 7.373859080924559e-06,
+            "p99_abs_diff": 9.059906005859375e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 66.0,
+            "mean_abs_diff": 2.688679465642051,
+            "p99_abs_diff": 20.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 51,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.92,
+        "maximum_bbox_center_distance_px": 2.0,
+        "matched_score_max_abs_diff": 0.0546875,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": false,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": null,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.96484375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.2197265625,
+            "mean_abs_diff": 2.4650972336530684e-05,
+            "p99_abs_diff": 2.1607428789138675e-06
+          },
+          "class": {
+            "max_abs_diff": 0.0546875,
+            "mean_abs_diff": 3.2930808450625895e-06,
+            "p99_abs_diff": 8.58306884765625e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 63.0,
+            "mean_abs_diff": 2.7265125114955597,
+            "p99_abs_diff": 20.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.92,
+        "maximum_bbox_center_distance_px": 2.0,
+        "matched_score_max_abs_diff": 0.015625,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.002084829354092567,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.95703125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.2197265625,
+            "mean_abs_diff": 2.4650972336530684e-05,
+            "p99_abs_diff": 2.1607428789138675e-06
+          },
+          "class": {
+            "max_abs_diff": 0.02490234375,
+            "mean_abs_diff": 1.6497212792278598e-06,
+            "p99_abs_diff": 8.58306884765625e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 63.0,
+            "mean_abs_diff": 2.7265125114955597,
+            "p99_abs_diff": 20.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 330,
+      "v2": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8458844133099825,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.015625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.020728619114325397,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.11474609375,
+            "mean_abs_diff": 2.241006956273128e-05,
+            "p99_abs_diff": 2.301307395100592e-06
+          },
+          "class": {
+            "max_abs_diff": 0.0390625,
+            "mean_abs_diff": 2.053880783182288e-06,
+            "p99_abs_diff": 7.867813110351562e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 72.0,
+            "mean_abs_diff": 2.8450387912326387,
+            "p99_abs_diff": 22.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8458844133099825,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.020728619114325397,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.11474609375,
+            "mean_abs_diff": 2.241006956273128e-05,
+            "p99_abs_diff": 2.301307395100592e-06
+          },
+          "class": {
+            "max_abs_diff": 0.015625,
+            "mean_abs_diff": 1.3693824420293802e-06,
+            "p99_abs_diff": 7.867813110351562e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 72.0,
+            "mean_abs_diff": 2.8450387912326387,
+            "p99_abs_diff": 22.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 345,
+      "v2": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.9130434782608695,
+        "maximum_bbox_center_distance_px": 1.0,
+        "matched_score_max_abs_diff": 0.05078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.020728619114325397,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.08203125,
+            "mean_abs_diff": 1.810306032735204e-05,
+            "p99_abs_diff": 2.0563602447509766e-06
+          },
+          "class": {
+            "max_abs_diff": 0.203125,
+            "mean_abs_diff": 6.147155873280354e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 60.0,
+            "mean_abs_diff": 2.6986336505223836,
+            "p99_abs_diff": 20.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.9130434782608695,
+        "maximum_bbox_center_distance_px": 1.0,
+        "matched_score_max_abs_diff": 0.00390625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.020728619114325397,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.93359375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.08203125,
+            "mean_abs_diff": 1.810306032735204e-05,
+            "p99_abs_diff": 2.0563602447509766e-06
+          },
+          "class": {
+            "max_abs_diff": 0.171875,
+            "mean_abs_diff": 4.038748066918349e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 60.0,
+            "mean_abs_diff": 2.6986336505223836,
+            "p99_abs_diff": 20.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 730,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8518518518518519,
+        "maximum_bbox_center_distance_px": 0.0,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.0024122806335547717,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.234375,
+            "mean_abs_diff": 4.5580320422434144e-05,
+            "p99_abs_diff": 1.982003450393653e-06
+          },
+          "class": {
+            "max_abs_diff": 0.01611328125,
+            "mean_abs_diff": 1.2149567743746902e-06,
+            "p99_abs_diff": 7.3909759521484375e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 42.0,
+            "mean_abs_diff": 2.4845739122421024,
+            "p99_abs_diff": 15.5
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8518518518518519,
+        "maximum_bbox_center_distance_px": 0.0,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.0024122806335547717,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.234375,
+            "mean_abs_diff": 4.5580320422434144e-05,
+            "p99_abs_diff": 1.982003450393653e-06
+          },
+          "class": {
+            "max_abs_diff": 0.0091552734375,
+            "mean_abs_diff": 1.1368314251040866e-06,
+            "p99_abs_diff": 7.3909759521484375e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 42.0,
+            "mean_abs_diff": 2.4845739122421024,
+            "p99_abs_diff": 15.5
+          }
+        }
+      }
+    },
+    {
+      "frame": 745,
+      "v2": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8518518518518519,
+        "maximum_bbox_center_distance_px": 0.0,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.0024122806335547717,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.265625,
+            "mean_abs_diff": 2.9968932836449573e-05,
+            "p99_abs_diff": 2.0863115787505865e-06
+          },
+          "class": {
+            "max_abs_diff": 0.03125,
+            "mean_abs_diff": 1.5934857883124334e-06,
+            "p99_abs_diff": 8.106231689453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 51.0,
+            "mean_abs_diff": 2.6646944972446986,
+            "p99_abs_diff": 18.5
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8518518518518519,
+        "maximum_bbox_center_distance_px": 0.0,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.0024122806335547717,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9609375
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.265625,
+            "mean_abs_diff": 2.9968932836449573e-05,
+            "p99_abs_diff": 2.0863115787505865e-06
+          },
+          "class": {
+            "max_abs_diff": 0.013916015625,
+            "mean_abs_diff": 1.1932468813773396e-06,
+            "p99_abs_diff": 8.106231689453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 51.0,
+            "mean_abs_diff": 2.6646944972446986,
+            "p99_abs_diff": 18.5
+          }
+        }
+      }
+    },
+    {
+      "frame": 872,
+      "v2": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 0.9243560482556243,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.015625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [
+          {
+            "baseline_candidate_index": 3324,
+            "candidate_candidate_index": 3325,
+            "association_iou": 0.9243560482556243
+          }
+        ],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.0026614445099751144,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9140625
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.8984375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.23095703125,
+            "mean_abs_diff": 2.1524951970648198e-05,
+            "p99_abs_diff": 2.3990869522094727e-06
+          },
+          "class": {
+            "max_abs_diff": 0.03515625,
+            "mean_abs_diff": 1.485150617857774e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 66.25,
+            "mean_abs_diff": 2.9902789588201615,
+            "p99_abs_diff": 23.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 0.8720152817574021,
+        "maximum_bbox_center_distance_px": 2.23606797749979,
+        "matched_score_max_abs_diff": 0.00390625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.014093747430980609,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9140625
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.91015625
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.23095703125,
+            "mean_abs_diff": 2.1524951970648198e-05,
+            "p99_abs_diff": 2.3990869522094727e-06
+          },
+          "class": {
+            "max_abs_diff": 0.00415802001953125,
+            "mean_abs_diff": 8.846911876027125e-07,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 66.25,
+            "mean_abs_diff": 2.9902789588201615,
+            "p99_abs_diff": 23.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 887,
+      "v2": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 0.9764705882352941,
+        "maximum_bbox_center_distance_px": 1.0,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.03469467354224238,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.90625
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.9140625
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.2734375,
+            "mean_abs_diff": 1.884664329404514e-05,
+            "p99_abs_diff": 2.294778823852539e-06
+          },
+          "class": {
+            "max_abs_diff": 0.015625,
+            "mean_abs_diff": 1.3024829873384833e-06,
+            "p99_abs_diff": 7.867813110351562e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 73.0,
+            "mean_abs_diff": 2.8949082426040893,
+            "p99_abs_diff": 20.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 1.0,
+        "maximum_bbox_center_distance_px": 0.0,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [
+          {
+            "baseline_candidate_index": 3322,
+            "candidate_candidate_index": 3321,
+            "association_iou": 1.0
+          }
+        ],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.03288160218743673,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.90625
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.89453125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.2734375,
+            "mean_abs_diff": 1.884664329404514e-05,
+            "p99_abs_diff": 2.294778823852539e-06
+          },
+          "class": {
+            "max_abs_diff": 0.02056884765625,
+            "mean_abs_diff": 1.3446088262703895e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 73.0,
+            "mean_abs_diff": 2.8949082426040893,
+            "p99_abs_diff": 20.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 1130,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8607350096711799,
+        "maximum_bbox_center_distance_px": 2.8284271247461903,
+        "matched_score_max_abs_diff": 0.05078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.03417777675662159,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94140625
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.92578125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.6953125,
+            "mean_abs_diff": 6.909436346696956e-05,
+            "p99_abs_diff": 2.1103955805301636e-06
+          },
+          "class": {
+            "max_abs_diff": 0.07421875,
+            "mean_abs_diff": 3.648579442574654e-06,
+            "p99_abs_diff": 8.58306884765625e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 48.0,
+            "mean_abs_diff": 2.701091864752391,
+            "p99_abs_diff": 19.00250000000051
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8607350096711799,
+        "maximum_bbox_center_distance_px": 2.8284271247461903,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.03417777675662159,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94140625
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.6953125,
+            "mean_abs_diff": 6.909436346696956e-05,
+            "p99_abs_diff": 2.1103955805301636e-06
+          },
+          "class": {
+            "max_abs_diff": 0.01171875,
+            "mean_abs_diff": 1.491320375320247e-06,
+            "p99_abs_diff": 8.58306884765625e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 48.0,
+            "mean_abs_diff": 2.701091864752391,
+            "p99_abs_diff": 19.00250000000051
+          }
+        }
+      }
+    },
+    {
+      "frame": 1145,
+      "v2": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 0.9487179487179487,
+        "maximum_bbox_center_distance_px": 1.0,
+        "matched_score_max_abs_diff": 0.09765625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.00581972514589116,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.8359375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.082275390625,
+            "mean_abs_diff": 9.472971830132698e-06,
+            "p99_abs_diff": 2.0265579223632812e-06
+          },
+          "class": {
+            "max_abs_diff": 0.09765625,
+            "mean_abs_diff": 4.6326784742256955e-06,
+            "p99_abs_diff": 7.689595222473266e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 55.5,
+            "mean_abs_diff": 2.5793624078659785,
+            "p99_abs_diff": 17.00250000000051
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 1,
+        "candidate_detection_count": 1,
+        "associated_same_detection_count": 1,
+        "minimum_association_iou": 0.9487179487179487,
+        "maximum_bbox_center_distance_px": 1.0,
+        "matched_score_max_abs_diff": 0.0078125,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.00581972514589116,
+        "baseline_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.93359375
+        },
+        "candidate_selected": {
+          "class_id": 1,
+          "color_id": 0,
+          "size": 1,
+          "score": 0.92578125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.082275390625,
+            "mean_abs_diff": 9.472971830132698e-06,
+            "p99_abs_diff": 2.0265579223632812e-06
+          },
+          "class": {
+            "max_abs_diff": 0.1552734375,
+            "mean_abs_diff": 3.985448935885488e-06,
+            "p99_abs_diff": 7.659494876861633e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 55.5,
+            "mean_abs_diff": 2.5793624078659785,
+            "p99_abs_diff": 17.00250000000051
+          }
+        }
+      }
+    },
+    {
+      "frame": 1430,
+      "v2": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.05859375,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.008598845330347943,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9453125
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.26953125,
+            "mean_abs_diff": 2.1125813742863046e-05,
+            "p99_abs_diff": 2.1905452013015628e-06
+          },
+          "class": {
+            "max_abs_diff": 0.0859375,
+            "mean_abs_diff": 5.382317893627565e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 45.5,
+            "mean_abs_diff": 2.4184327976287356,
+            "p99_abs_diff": 15.75250000000051
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 2,
+        "candidate_detection_count": 2,
+        "associated_same_detection_count": 2,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.008598845330347943,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9453125
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.26953125,
+            "mean_abs_diff": 2.1125813742863046e-05,
+            "p99_abs_diff": 2.1905452013015628e-06
+          },
+          "class": {
+            "max_abs_diff": 0.05859375,
+            "mean_abs_diff": 3.4947406559709517e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 45.5,
+            "mean_abs_diff": 2.4184327976287356,
+            "p99_abs_diff": 15.75250000000051
+          }
+        }
+      }
+    },
+    {
+      "frame": 1445,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8477011494252874,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": false,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": null,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.140625,
+            "mean_abs_diff": 1.8482746940756602e-05,
+            "p99_abs_diff": 2.1141022443771362e-06
+          },
+          "class": {
+            "max_abs_diff": 0.20703125,
+            "mean_abs_diff": 1.0032806244910394e-05,
+            "p99_abs_diff": 6.9141387939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 48.5,
+            "mean_abs_diff": 2.604442002432687,
+            "p99_abs_diff": 16.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8477011494252874,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.02641295754799551,
+        "baseline_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.953125
+        },
+        "candidate_selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9453125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.140625,
+            "mean_abs_diff": 1.8482746940756602e-05,
+            "p99_abs_diff": 2.1141022443771362e-06
+          },
+          "class": {
+            "max_abs_diff": 0.158203125,
+            "mean_abs_diff": 7.247561646372448e-06,
+            "p99_abs_diff": 6.9141387939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 48.5,
+            "mean_abs_diff": 2.604442002432687,
+            "p99_abs_diff": 16.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 1630,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.02734375,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.04078027674721342,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.92578125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.521484375,
+            "mean_abs_diff": 5.875696925195082e-05,
+            "p99_abs_diff": 2.16066837310791e-06
+          },
+          "class": {
+            "max_abs_diff": 0.2978515625,
+            "mean_abs_diff": 8.3290184215631e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 53.25,
+            "mean_abs_diff": 2.6187433151971726,
+            "p99_abs_diff": 19.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.015625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.04078027674721342,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94140625
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.521484375,
+            "mean_abs_diff": 5.875696925195082e-05,
+            "p99_abs_diff": 2.16066837310791e-06
+          },
+          "class": {
+            "max_abs_diff": 0.3779296875,
+            "mean_abs_diff": 9.033790809255113e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 53.25,
+            "mean_abs_diff": 2.6187433151971726,
+            "p99_abs_diff": 19.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 1645,
+      "v2": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.03515625,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.02980685268523735,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.96484375
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.486328125,
+            "mean_abs_diff": 6.0339404846585935e-05,
+            "p99_abs_diff": 2.294778823852539e-06
+          },
+          "class": {
+            "max_abs_diff": 0.1513671875,
+            "mean_abs_diff": 6.378485116536024e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 49.0,
+            "mean_abs_diff": 2.6758087085542224,
+            "p99_abs_diff": 20.0
+          }
+        }
+      },
+      "candidate_c": {
+        "baseline_detection_count": 3,
+        "candidate_detection_count": 3,
+        "associated_same_detection_count": 3,
+        "minimum_association_iou": 0.8722044728434505,
+        "maximum_bbox_center_distance_px": 1.4142135623730951,
+        "matched_score_max_abs_diff": 0.01171875,
+        "matched_keypoint_max_single_coordinate_abs_px": 2.0,
+        "grid_changes": [],
+        "selected_pnp_target_same": true,
+        "baseline_pnp_valid": true,
+        "candidate_pnp_valid": true,
+        "selected_pnp_position_delta_m": 0.02980685268523735,
+        "baseline_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.94921875
+        },
+        "candidate_selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score": 0.9453125
+        },
+        "tensor_group_differences": {
+          "color": {
+            "max_abs_diff": 0.486328125,
+            "mean_abs_diff": 6.0339404846585935e-05,
+            "p99_abs_diff": 2.294778823852539e-06
+          },
+          "class": {
+            "max_abs_diff": 0.2041015625,
+            "mean_abs_diff": 5.6352480470713695e-06,
+            "p99_abs_diff": 7.62939453125e-06
+          },
+          "keypoint": {
+            "max_abs_diff": 49.0,
+            "mean_abs_diff": 2.6758087085542224,
+            "p99_abs_diff": 20.0
+          }
+        }
+      }
+    }
+  ]
+}
