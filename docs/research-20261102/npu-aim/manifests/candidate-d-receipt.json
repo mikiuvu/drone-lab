@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "candidate": "D",
+  "status": "experimental",
+  "decision": {
+    "precision_pass": false,
+    "default_replacement": false,
+    "board_test_requested": false,
+    "additional_candidate_e": false
+  },
+  "freeze": {
+    "record_path": "work/npu-aim-fps-20261102/quantization-activation-only/freeze.json",
+    "record_bytes": 1211,
+    "record_sha256": "d2e57d9faf50cc3eaf2d53eee57292f4f01b44cc3a9125e3dd82c24c6e4a926c",
+    "record_mtime": "2026-11-02T03:16:26.4701507+08:00",
+    "input_sources_sha256": "71b411eac8075cfb0de788afcea234800d944c25f2432be05b9ba1ff6bc37965",
+    "candidate_rule_sha256": "d15b686267ff12b2614ce8a22097026aa2bbf9980cd0762384e8ee79bae45bab",
+    "evaluation_index_sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b",
+    "candidate_qtable_sha256": "6deba0d5a317d60bd77f20af924e77fd06fcb684bed8e82947f03b2356b400cb",
+    "evaluation_frames": [0, 26, 280, 320, 680, 720, 822, 862, 1080, 1120, 1380, 1420, 1580, 1620],
+    "evaluation_nearest_calibration_distance_range": [41, 73],
+    "evaluation_nearest_seen_distance_range": [2, 10],
+    "evaluation_overlap_with_calibration": [],
+    "evaluation_overlap_with_seen_frames": []
+  },
+  "model": {
+    "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_INT8_bf16input_D_silu_activation.cvimodel",
+    "bytes": 3587160,
+    "sha256": "086043c3a6ea40147c9198873ce02c04feb1de37728287656b6f6edbb3775909",
+    "input": {
+      "name": "images",
+      "runtime_dtype": "bf16",
+      "shape": [1, 3, 480, 640],
+      "qscale": 1.0
+    },
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "runtime_dtype": "fp32",
+      "shape": [1, 21, 6300, 1],
+      "qscale": 1.0
+    }
+  },
+  "mechanism": {
+    "base": "INT8 v2 mixed precision",
+    "base_model_sha256": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47",
+    "base_qtable_sha256": "ae20dca3cffdfa0dd9855efc12335da596ee24afbe858cabe349fcf64c2b4a3d",
+    "candidate_qtable_sha256": "6deba0d5a317d60bd77f20af924e77fd06fcb684bed8e82947f03b2356b400cb",
+    "added_patterns": [
+      "/model.22/cvarmor.0/cvarmor.0.1/act/Sigmoid_output_0_Sigmoid BF16",
+      "/model.22/cvarmor.0/cvarmor.0.1/act/Mul_output_0_Mul BF16"
+    ],
+    "weight_bf16_patterns_added": [],
+    "calibration_reused_without_rerun": true,
+    "qtable_metadata_note": "The inherited header comments were not used as dtype evidence. The two appended patterns are evidenced by the compiled weight dtypes and emitted graph.",
+    "compiled_dtype_result": "the .1 Conv weight/output are INT8; the output is cast to BF16 for SiLU; SiLU remains BF16 into the already-BF16 .2 logits Conv; no bf16-to-si8 cast appears in emitted lines 506-513",
+    "dtype_audit": "work/npu-aim-fps-20261102/quantization-activation-only/dtype-audit.json"
+  },
+  "commands": {
+    "model_deploy": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--cd",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/quantization-activation-only/candidate-d",
+        "--exec",
+        "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+        "--mlir",
+        "infantry_v8n.mlir",
+        "--chip",
+        "cv181x",
+        "--quantize",
+        "INT8",
+        "--calibration_table",
+        "infantry_v8n_cv181x_cali_table",
+        "--quantize_table",
+        "int8_bf16io_qtable.txt",
+        "--quant_input",
+        "--model",
+        "infantry_v8n_cv181x_INT8_bf16input_D_silu_activation.cvimodel"
+      ],
+      "exit_code": 0,
+      "log": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_deploy.log",
+      "log_sha256": "8ad43aa7e6467bb084a759ceadde68853a6b13a9319b6a18db7ab71e19b8dde1"
+    },
+    "model_tool_info": {
+      "exit_code": 0,
+      "log_sha256": "0cc6ad6ac1c47998ed48de912bd703ecea8efc23c1febf7e9a8857c628dd1265"
+    },
+    "model_tool_chip": {
+      "exit_code": 0,
+      "log_sha256": "472cd340067a301f7ee8147387c02d00c767258235d5e5d9790ce5b77e5ade6f",
+      "target": "for cv181x chip only"
+    },
+    "candidate_runner": {
+      "runs": 21,
+      "all_exit_zero": true,
+      "receipt": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d.runner-receipt.json",
+      "receipt_sha256": "ec7dced719e03075905a6e7653a5acf6619f48ef16d42a284804724519a9c6c3"
+    },
+    "candidate_actual_decode_pnp": {
+      "runs": 21,
+      "all_exit_zero": true,
+      "receipt": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d.actual-decode-pnp.receipt.json",
+      "receipt_sha256": "181705c6c92b2129417b4bf632df0617d3aca5ea6019070626870bc1a1c67787"
+    },
+    "final_evaluation_runner": {
+      "runs": 56,
+      "all_exit_zero": true,
+      "receipt": "work/npu-aim-fps-20261102/quantization-activation-only/final-evaluation.runner-receipt.json",
+      "receipt_sha256": "c4cf72bb10620eec4e5137a96bc706e57d5469626c22f2b1b0769418d4d4cd91"
+    },
+    "final_evaluation_actual_decode_pnp": {
+      "runs": 56,
+      "all_exit_zero": true,
+      "receipt": "work/npu-aim-fps-20261102/quantization-activation-only/final-evaluation.actual-decode-pnp.receipt.json",
+      "receipt_sha256": "885b7ec02122e965a56ec152e98e18cd92ff2108189f0b0748bcf0cec161ec55"
+    }
+  },
+  "datasets": {
+    "fixed7": {
+      "role": "selection",
+      "frames": [6, 300, 700, 842, 1100, 1400, 1600]
+    },
+    "development14": {
+      "role": "selection",
+      "frames": [18, 24, 255, 270, 655, 670, 797, 812, 1055, 1070, 1355, 1370, 1555, 1570]
+    },
+    "final_evaluation14": {
+      "role": "pre-frozen evaluation; opened after development gate; not independent physical-scene validation",
+      "frames": [0, 26, 280, 320, 680, 720, 822, 862, 1080, 1120, 1380, 1420, 1580, 1620]
+    },
+    "prior_c_evaluation14": {
+      "role": "already seen during candidate C assessment; not used for D selection and not an independent final set"
+    }
+  },
+  "results": {
+    "selected_match_semantics": "valid PnP + unique class/color/size on both sides + equal identity",
+    "development21": {
+      "fixed7": {
+        "v2_selected_matches": "5/7",
+        "candidate_c_selected_matches": "7/7",
+        "candidate_d_selected_matches": "7/7",
+        "physical_associations": "20/20",
+        "candidate_d_score_max_abs_diff": 0.01953125,
+        "candidate_d_keypoint_max_single_coordinate_abs_px": 4.0,
+        "candidate_d_grid_change_count": 0,
+        "candidate_d_same_selected_pnp_delta_max_m": 0.035832609089071245
+      },
+      "development14": {
+        "v2_selected_matches": "9/14",
+        "candidate_c_selected_matches": "14/14",
+        "candidate_d_selected_matches": "12/14",
+        "candidate_d_mismatch_frames": [1055, 1070],
+        "physical_associations": "38/38",
+        "candidate_d_score_max_abs_diff": 0.02734375,
+        "candidate_d_keypoint_max_single_coordinate_abs_px": 4.0,
+        "candidate_d_grid_change_frames": [255],
+        "candidate_d_same_selected_pnp_delta_max_m": 0.04078027674721342
+      }
+    },
+    "final_evaluation14": {
+      "v2": {
+        "selected_matches": "8/14",
+        "mismatch_frames": [26, 320, 720, 822, 1080, 1120],
+        "physical_associations": "34/34",
+        "score_max_abs_diff": 0.1796875,
+        "keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_change_frames": [822, 1120],
+        "grid_change_events": 3,
+        "same_selected_pnp_delta_max_m": 0.09444409786044367
+      },
+      "candidate_c": {
+        "selected_matches": "13/14",
+        "mismatch_frames": [1080],
+        "physical_associations": "34/34",
+        "score_max_abs_diff": 0.13671875,
+        "keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_change_frames": [822],
+        "grid_change_events": 1,
+        "same_selected_pnp_delta_max_m": 0.09444409786044367
+      },
+      "candidate_d": {
+        "selected_matches": "12/14",
+        "mismatch_frames": [822, 1120],
+        "physical_associations": "34/34",
+        "score_max_abs_diff": 0.12890625,
+        "keypoint_max_single_coordinate_abs_px": 4.0,
+        "grid_change_frames": [822, 1420],
+        "grid_change_events": 2,
+        "same_selected_pnp_delta_max_m": 0.09444409786044367,
+        "candidate_pnp_valid_count": 14
+      }
+    },
+    "candidate_d_selected_mismatch_identity": [
+      {
+        "group": "development",
+        "frame": 1055,
+        "reference": [3, 0, 0, 0.953125],
+        "candidate": [4, 0, 0, 0.9375]
+      },
+      {
+        "group": "development",
+        "frame": 1070,
+        "reference": [3, 0, 0, 0.953125],
+        "candidate": [4, 0, 0, 0.94921875]
+      },
+      {
+        "group": "final_evaluation",
+        "frame": 822,
+        "reference": [3, 0, 0, 0.9609375],
+        "candidate": [4, 0, 0, 0.953125]
+      },
+      {
+        "group": "final_evaluation",
+        "frame": 1120,
+        "reference": [3, 0, 0, 0.9375],
+        "candidate": [4, 0, 0, 0.93359375]
+      }
+    ],
+    "candidate_d_selected_mismatch_identity_columns": ["class", "color", "size", "score"],
+    "identity_audit_summary": "work/npu-aim-fps-20261102/quantization-activation-only/selection-identity-audit-summary.json"
+  },
+  "finite_outputs": {
+    "files_checked": 77,
+    "all_finite": true,
+    "nan_total": 0,
+    "positive_inf_total": 0,
+    "negative_inf_total": 0
+  },
+  "source_hashes": {
+    "source_video": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d",
+    "source_onnx": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e",
+    "fixed_mlir": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a",
+    "fixed_weights": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976",
+    "calibration_table": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0",
+    "bf16_baseline_model": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88",
+    "v2_model": "01b512b47031c4f73ec1194ab13e10a887b1f53dc6a4a2fd7b63e1b642ebfb47",
+    "candidate_c_model": "c86887e0852f0bcfd86975868409557c4ec80b69abf64cca40a362f9cb020113"
+  },
+  "limitations": [
+    "All evaluation frames come from one source video; time separation is not independent physical-scene validation.",
+    "Positive-IoU detection association is a heuristic, not physical ground-truth identity.",
+    "PnP deltas are reference-model output differences, not physical localization accuracy.",
+    "The prior C evaluation14 was already seen and is not an independent final set.",
+    "The model_deploy log contains one warning: 'inf in calibration result'; the current plaintext source is insufficient to establish the emitting function or trigger condition.",
+    "No board test, throughput result, or deployment claim is made for candidate D."
+  ],
+  "report": "work/npu-aim-fps-20261102/quantization-activation-only/REPORT.md"
+}

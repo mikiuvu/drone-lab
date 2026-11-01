@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "candidate": "D",
+  "model": {
+    "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_INT8_bf16input_D_silu_activation.cvimodel",
+    "bytes": 3587160,
+    "sha256": "086043c3a6ea40147c9198873ce02c04feb1de37728287656b6f6edbb3775909"
+  },
+  "io_contract": {
+    "input": {
+      "name": "images",
+      "runtime_dtype": "bf16",
+      "shape": [1, 3, 480, 640],
+      "qscale": 1.0,
+      "evidence": {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 251,
+        "text": "000  0           bf16  1    3    480  640  1.000000   io_mem  images"
+      }
+    },
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "runtime_dtype": "fp32",
+      "shape": [1, 21, 6300, 1],
+      "qscale": 1.0,
+      "evidence": {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 351,
+        "text": "100  0           fp32  1    21   6300 1    1.000000   io_mem  graph_output_cast_0_Concat_f32"
+      }
+    },
+    "raw_tensor_layout": "feature-major float32, 21 x 6300",
+    "raw_tensor_scalar_count": 132300,
+    "logical_decode_shape": [21, 6300],
+    "offline_npz_input": {
+      "key": "images",
+      "dtype": "float32",
+      "shape": [1, 3, 480, 640],
+      "finite": true,
+      "preprocessing": {
+        "source_color": "BGR video frame",
+        "network_color": "RGB",
+        "layout": "NCHW",
+        "normalization": "value / 255, range [0,1]",
+        "resize": "bilinear",
+        "letterbox": "keep ratio, centered padding 124",
+        "width": 640,
+        "height": 480
+      }
+    }
+  },
+  "mechanism": {
+    "qtable_base": {
+      "path": "work/npu-aim-fps-20261101/int8/recalibrated/build-v2/int8_bf16io_qtable.txt",
+      "sha256": "ae20dca3cffdfa0dd9855efc12335da596ee24afbe858cabe349fcf64c2b4a3d"
+    },
+    "qtable_candidate": {
+      "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/int8_bf16io_qtable.txt",
+      "sha256": "6deba0d5a317d60bd77f20af924e77fd06fcb684bed8e82947f03b2356b400cb",
+      "added_patterns": [
+        "/model.22/cvarmor.0/cvarmor.0.1/act/Sigmoid_output_0_Sigmoid BF16",
+        "/model.22/cvarmor.0/cvarmor.0.1/act/Mul_output_0_Mul BF16"
+      ],
+      "weight_bf16_patterns_added": []
+    },
+    "compiled_weights": [
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 129,
+        "text": "112  3066464   36864     int8    1    64   9    64    /model.22/cvarmor.0/cvarmor.0.1/conv/Conv_output_0_Conv_filter_reordered"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 130,
+        "text": "113  3177056   512       bf16    1    1    32   8    /model.22/cvarmor.0/cvarmor.0.1/act/Mul_output_0_Mul_slope_table_bf16"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 131,
+        "text": "114  3177616   512       bf16    1    1    32   8    /model.22/cvarmor.0/cvarmor.0.1/act/Mul_output_0_Mul_slope_slope_table_bf16"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/model_tool_info.log",
+        "line": 132,
+        "text": "115  1286144   1152      bf16    1    9    1    64    /model.22/cvarmor.0/cvarmor.0.2/Conv_output_0_Conv_filter_reordered"
+      }
+    ],
+    "emitted_graph": [
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_int8_sym_final.mlir",
+        "line": 506,
+        "text": "%315 = \"tpu.Conv2D\" ... -> tensor<1x64x60x80x!quant.uniform<i8:f32, 0.36063123700787403>>"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_int8_sym_final.mlir",
+        "line": 509,
+        "text": "%318 = \"tpu.Cast\"(%315) ... : (tensor<1x64x60x80x!quant.uniform<i8:f32, 0.36063123700787403>>) -> tensor<1x64x60x80xbf16>"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_int8_sym_final.mlir",
+        "line": 512,
+        "text": "%321 = \"tpu.LutBF16\"(%318, %316, %317) ... -> tensor<1x64x60x80x!quant.calibrated<bf16<-28.496925:28.496925>>>"
+      },
+      {
+        "path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d/infantry_v8n_cv181x_int8_sym_final.mlir",
+        "line": 513,
+        "text": "%322 = \"tpu.Conv2D\"(%321, %319, %320) ... -> tensor<1x9x60x80x!quant.calibrated<bf16<-1070.2828544:1070.2828544>>>"
+      }
+    ],
+    "conclusion": "The .1 split Conv weight and output remain INT8. Its output is cast to BF16 before the SiLU Sigmoid/Mul path, the SiLU result remains BF16 through LutBF16, and the already-BF16 .2 logits Conv consumes BF16. No bf16-to-si8 cast is present within emitted lines 506-513."
+  },
+  "finite_scan": {
+    "file_count": 77,
+    "scalars_per_file": 132300,
+    "all_finite": true,
+    "nan_total": 0,
+    "positive_inf_total": 0,
+    "negative_inf_total": 0,
+    "sources": [
+      "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d.raw-tensor-manifest.json",
+      "work/npu-aim-fps-20261102/quantization-activation-only/final-evaluation.raw-tensor-manifest.json"
+    ]
+  },
+  "source_hashes": {
+    "model_tool_info": "0cc6ad6ac1c47998ed48de912bd703ecea8efc23c1febf7e9a8857c628dd1265",
+    "model_deploy_log": "8ad43aa7e6467bb084a759ceadde68853a6b13a9319b6a18db7ab71e19b8dde1",
+    "model_tool_chip_log": "472cd340067a301f7ee8147387c02d00c767258235d5e5d9790ce5b77e5ade6f",
+    "tensor_info": "c6477cd3ad0b238227d77b1e30a1c2bfd64d8ca987dba54097451ba02f395924",
+    "generated_mlir": "b34db8a985b3a3566a7a65d3a4ee302c00500278b5c8b3230ce151f567294e40"
+  }
+}

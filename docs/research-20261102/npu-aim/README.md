@@ -17,6 +17,8 @@ C 的冻结集最小关联 IoU 为 0.845884，最大 bbox 中心距为 2.828427 
 
 最终 14 帧的选中 class/color/size 在每帧内均唯一；fixed 7、development 14 和 evaluation 14 的歧义计数均为 0。这排除了本数据集内的 class/color/size 重名歧义，但不把选中结果提升为物理目标真值。逐帧数据见 [final-evaluation-per-frame.json](results/final-evaluation-per-frame.json)。
 
+新预冻结 evaluation14 中，INT8 v2、Candidate C 与 Candidate D 的选中目标一致分别为 8/14、13/14、12/14；默认 BF16 保持不变。D 的实验路径、差异帧和证据见 [候选 D：SiLU 激活 BF16 实验](candidate-d.md)。
+
 ## 首因与候选机制
 
 INT8 v2 的差异不是同一候选自身类别翻转，而是两个候选的置信度排序反转：

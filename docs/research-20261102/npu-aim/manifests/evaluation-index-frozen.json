@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "purpose": "additional evaluation frozen before candidate D compilation; unavailable to candidate tuning",
+  "source_video": {
+    "path": "build/downloads/npu-models/armor_plates.mp4",
+    "bytes": 2248213,
+    "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d"
+  },
+  "source_index": {
+    "path": "work/npu-aim-fps-20261102/quantization-target-shift/heldout-index.json",
+    "bytes": 4791,
+    "sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+  },
+  "already_seen_exclusion": {
+    "frames": [
+      6,
+      18,
+      24,
+      36,
+      51,
+      255,
+      270,
+      300,
+      330,
+      345,
+      655,
+      670,
+      700,
+      730,
+      745,
+      797,
+      812,
+      842,
+      872,
+      887,
+      1055,
+      1070,
+      1100,
+      1130,
+      1145,
+      1355,
+      1370,
+      1400,
+      1430,
+      1445,
+      1555,
+      1570,
+      1600,
+      1630,
+      1645
+    ],
+    "count": 35,
+    "sources": {
+      "fixed7": [
+        6,
+        300,
+        700,
+        842,
+        1100,
+        1400,
+        1600
+      ],
+      "development": [
+        18,
+        24,
+        255,
+        270,
+        655,
+        670,
+        797,
+        812,
+        1055,
+        1070,
+        1355,
+        1370,
+        1555,
+        1570
+      ],
+      "prior_c_evaluation": [
+        36,
+        51,
+        330,
+        345,
+        730,
+        745,
+        872,
+        887,
+        1130,
+        1145,
+        1430,
+        1445,
+        1630,
+        1645
+      ]
+    }
+  },
+  "calibration_exclusion": {
+    "count": 64,
+    "frames": [
+      73,
+      87,
+      101,
+      115,
+      129,
+      143,
+      157,
+      171,
+      185,
+      199,
+      213,
+      227,
+      362,
+      375,
+      389,
+      403,
+      417,
+      431,
+      445,
+      459,
+      473,
+      487,
+      501,
+      515,
+      529,
+      543,
+      556,
+      570,
+      584,
+      598,
+      612,
+      626,
+      761,
+      775,
+      910,
+      924,
+      938,
+      952,
+      965,
+      979,
+      993,
+      1007,
+      1021,
+      1035,
+      1170,
+      1184,
+      1198,
+      1212,
+      1226,
+      1240,
+      1254,
+      1267,
+      1281,
+      1295,
+      1309,
+      1323,
+      1337,
+      1472,
+      1486,
+      1500,
+      1514,
+      1528,
+      1663,
+      1677
+    ]
+  },
+  "selection_rule": "For every old heldout guard interval, choose center-20 and center+20 clipped to the closed guard interval; exclude every calibration and already-seen frame.",
+  "frame_count": 14,
+  "frames": [
+    {
+      "frame": 0,
+      "guard_center": 6,
+      "guard_interval_closed": [
+        0,
+        66
+      ],
+      "selection_offset": -6,
+      "nearest_calibration_frame": 73,
+      "nearest_calibration_distance": 73,
+      "nearest_seen_frame": 6,
+      "nearest_seen_distance": 6
+    },
+    {
+      "frame": 26,
+      "guard_center": 6,
+      "guard_interval_closed": [
+        0,
+        66
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 73,
+      "nearest_calibration_distance": 47,
+      "nearest_seen_frame": 24,
+      "nearest_seen_distance": 2
+    },
+    {
+      "frame": 280,
+      "guard_center": 300,
+      "guard_interval_closed": [
+        240,
+        360
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 227,
+      "nearest_calibration_distance": 53,
+      "nearest_seen_frame": 270,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 320,
+      "guard_center": 300,
+      "guard_interval_closed": [
+        240,
+        360
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 362,
+      "nearest_calibration_distance": 42,
+      "nearest_seen_frame": 330,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 680,
+      "guard_center": 700,
+      "guard_interval_closed": [
+        640,
+        760
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 626,
+      "nearest_calibration_distance": 54,
+      "nearest_seen_frame": 670,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 720,
+      "guard_center": 700,
+      "guard_interval_closed": [
+        640,
+        760
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 761,
+      "nearest_calibration_distance": 41,
+      "nearest_seen_frame": 730,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 822,
+      "guard_center": 842,
+      "guard_interval_closed": [
+        782,
+        902
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 775,
+      "nearest_calibration_distance": 47,
+      "nearest_seen_frame": 812,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 862,
+      "guard_center": 842,
+      "guard_interval_closed": [
+        782,
+        902
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 910,
+      "nearest_calibration_distance": 48,
+      "nearest_seen_frame": 872,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1080,
+      "guard_center": 1100,
+      "guard_interval_closed": [
+        1040,
+        1160
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 1035,
+      "nearest_calibration_distance": 45,
+      "nearest_seen_frame": 1070,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1120,
+      "guard_center": 1100,
+      "guard_interval_closed": [
+        1040,
+        1160
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 1170,
+      "nearest_calibration_distance": 50,
+      "nearest_seen_frame": 1130,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1380,
+      "guard_center": 1400,
+      "guard_interval_closed": [
+        1340,
+        1460
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 1337,
+      "nearest_calibration_distance": 43,
+      "nearest_seen_frame": 1370,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1420,
+      "guard_center": 1400,
+      "guard_interval_closed": [
+        1340,
+        1460
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 1472,
+      "nearest_calibration_distance": 52,
+      "nearest_seen_frame": 1430,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1580,
+      "guard_center": 1600,
+      "guard_interval_closed": [
+        1540,
+        1660
+      ],
+      "selection_offset": -20,
+      "nearest_calibration_frame": 1528,
+      "nearest_calibration_distance": 52,
+      "nearest_seen_frame": 1570,
+      "nearest_seen_distance": 10
+    },
+    {
+      "frame": 1620,
+      "guard_center": 1600,
+      "guard_interval_closed": [
+        1540,
+        1660
+      ],
+      "selection_offset": 20,
+      "nearest_calibration_frame": 1663,
+      "nearest_calibration_distance": 43,
+      "nearest_seen_frame": 1630,
+      "nearest_seen_distance": 10
+    }
+  ],
+  "checks": {
+    "unique": true,
+    "all_inside_declared_old_guard_intervals": true,
+    "calibration_overlap": [],
+    "seen_overlap": []
+  },
+  "limitations": "All frames come from the same source video. Time separation is recorded, but this is not independent physical-scene validation."
+}

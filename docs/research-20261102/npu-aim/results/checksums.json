@@ -3,8 +3,8 @@
   "generated_docs": {
     "docs/research-20261102/npu-aim/README.md": {
       "path": "docs/research-20261102/npu-aim/README.md",
-      "bytes": 10168,
-      "sha256": "e94bd3dfd9dc92aacc9c47a46e1f5060368d6442ac641e3c6a705c57f59e5652"
+      "bytes": 10418,
+      "sha256": "8e2f0c39ce00331024f4e857985d8127752667724a3add69fe49156aabe6a4f2"
     },
     "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
       "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
@@ -75,6 +75,48 @@
       "sha256": "5c76380b7853690685133b630abf6a8ecf96565c93fc55327909467589c40c29",
       "source_raw_path": "work/npu-aim-fps-20261102/two-slot-board/report-review/two-slot-board-review.json",
       "source_raw_sha256": "abecd193af7fa9f2c3f9912ae2dd2ead699297d14aa5b6c69ccd19729d6ccc8d"
+    },
+    "docs/research-20261102/npu-aim/candidate-d.md": {
+      "path": "docs/research-20261102/npu-aim/candidate-d.md",
+      "bytes": 5977,
+      "sha256": "3a8c7ef136d91d1a32cead82a2b3375cef598940eb871f70ddc65232b5f8187e",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/REPORT.md",
+      "source_raw_sha256": "95b58d3bd028ce1dd71e30839ea7f8c872125da381a8b72fcee6bad745432e99"
+    },
+    "docs/research-20261102/npu-aim/results/candidate-d-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/candidate-d-summary.json",
+      "bytes": 2087,
+      "sha256": "2acbf3a4fb66adabcede9a6c7d7dd0937ed0102800bb1da05eaa17bd8ee5c96f",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d-summary.json",
+      "source_raw_sha256": "2acbf3a4fb66adabcede9a6c7d7dd0937ed0102800bb1da05eaa17bd8ee5c96f"
+    },
+    "docs/research-20261102/npu-aim/manifests/candidate-d-receipt.json": {
+      "path": "docs/research-20261102/npu-aim/manifests/candidate-d-receipt.json",
+      "bytes": 10813,
+      "sha256": "8109e0aceee554c43cf3d6f19d8c4293ec357d651b60843580bb63e5698baadb",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d-receipt.json",
+      "source_raw_sha256": "8109e0aceee554c43cf3d6f19d8c4293ec357d651b60843580bb63e5698baadb"
+    },
+    "docs/research-20261102/npu-aim/results/dtype-audit.json": {
+      "path": "docs/research-20261102/npu-aim/results/dtype-audit.json",
+      "bytes": 5955,
+      "sha256": "719b44cf08dbe872110608becd4cdf30427dd19949bf10e7f9fe3f5ecc7307f1",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/dtype-audit.json",
+      "source_raw_sha256": "719b44cf08dbe872110608becd4cdf30427dd19949bf10e7f9fe3f5ecc7307f1"
+    },
+    "docs/research-20261102/npu-aim/results/selection-identity-audit-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/selection-identity-audit-summary.json",
+      "bytes": 1443,
+      "sha256": "1714e04cbddcc31d4b44270c33ea28ca16e8997759ccb5d0649370ceec2153a3",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/selection-identity-audit-summary.json",
+      "source_raw_sha256": "1714e04cbddcc31d4b44270c33ea28ca16e8997759ccb5d0649370ceec2153a3"
+    },
+    "docs/research-20261102/npu-aim/manifests/evaluation-index-frozen.json": {
+      "path": "docs/research-20261102/npu-aim/manifests/evaluation-index-frozen.json",
+      "bytes": 7198,
+      "sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b",
+      "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/evaluation-index-frozen.json",
+      "source_raw_sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b"
     }
   },
   "raw_sources": {

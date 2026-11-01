@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "work/npu-aim-fps-20261102/quantization-activation-only/selection-identity-audit.json",
+    "bytes": 629998,
+    "sha256": "15b02642a0a35bb414788e7958ce67118124b044574472e6058a0131306c7def"
+  },
+  "selected_match_rule": "Both selected detections have valid PnP, unique class/color/size within their frame, and identical class/color/size. Empty, invalid, ambiguous, or missing identities are not matches.",
+  "counts": {
+    "comparison_rows": 133,
+    "nonunique_identity_entry_count": 0,
+    "selected_identity_nonunique_or_missing_count": 0,
+    "maximum_identity_count_by_class_color_size": 1,
+    "candidate_vs_reference_unique_selected_matches": 87,
+    "candidate_vs_reference_rows": 105,
+    "extra_pairwise_unique_selected_matches": 21,
+    "all_rows_unique_selected_matches": 108
+  },
+  "unique_selected_geometry": {
+    "minimum_iou": 0.8250471994965387,
+    "maximum_center_delta_px": 2.23606797749979,
+    "maximum_reference_pnp_position_delta_m": 0.09444409786044367
+  },
+  "semantics": {
+    "identity": "class/color/size",
+    "geometry": "positive-IoU association heuristic, not physical ground truth",
+    "pnp_delta": "reference-PnP output difference, not physical localization accuracy"
+  },
+  "coverage": {
+    "fixed7": true,
+    "development14": true,
+    "final_evaluation14": true,
+    "prior_c_evaluation14": "already seen; not an independent evaluation for D"
+  }
+}

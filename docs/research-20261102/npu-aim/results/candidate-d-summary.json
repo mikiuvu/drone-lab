@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "candidate": "D",
+  "status": "experimental",
+  "precision_pass": false,
+  "default_model": "BF16",
+  "board_tested": false,
+  "model": {
+    "sha256": "086043c3a6ea40147c9198873ce02c04feb1de37728287656b6f6edbb3775909",
+    "bytes": 3587160,
+    "input": "images:bf16:1x3x480x640:qscale=1.0",
+    "output": "graph_output_cast_0_Concat_f32:fp32:1x21x6300x1:qscale=1.0",
+    "decode_shape": [21, 6300],
+    "finite_output_files": 77,
+    "all_finite": true
+  },
+  "evaluation": {
+    "selection": {
+      "fixed7": {
+        "v2_selected_matches": 5,
+        "c_selected_matches": 7,
+        "d_selected_matches": 7,
+        "frame_count": 7
+      },
+      "development14": {
+        "v2_selected_matches": 9,
+        "c_selected_matches": 14,
+        "d_selected_matches": 12,
+        "frame_count": 14
+      }
+    },
+    "prefrozen_evaluation14": {
+      "frame_count": 14,
+      "v2_selected_matches": 8,
+      "c_selected_matches": 13,
+      "d_selected_matches": 12,
+      "d_mismatch_frames": [822, 1120],
+      "d_detection_associations": "34/34",
+      "d_grid_change_frames": [822, 1420],
+      "d_same_selected_pnp_delta_max_m": 0.09444409786044367
+    },
+    "same_video": true,
+    "independent_physical_scene": false
+  },
+  "identity": {
+    "all_selected_identities_unique": true,
+    "empty_or_ambiguous_selected_identities": 0,
+    "identity_fields": ["class", "color", "size"]
+  },
+  "mechanism": {
+    "added_bf16_patterns": [
+      "/model.22/cvarmor.0/cvarmor.0.1/act/Sigmoid_output_0_Sigmoid BF16",
+      "/model.22/cvarmor.0/cvarmor.0.1/act/Mul_output_0_Mul BF16"
+    ],
+    "weight_bf16_patterns_added": 0,
+    "p3_split_conv_weight_dtype": "int8",
+    "p3_silu_dtype": "bf16",
+    "p3_logits_conv_weight_dtype": "bf16",
+    "silu_to_logits_bf16_to_si8_cast": false
+  },
+  "warning": {
+    "text": "Warning: inf in calibration result, check your dataset or model! op name: # mlir:",
+    "emitting_function_and_trigger_identified": false
+  },
+  "receipt": "work/npu-aim-fps-20261102/quantization-activation-only/candidate-d-receipt.json"
+}
