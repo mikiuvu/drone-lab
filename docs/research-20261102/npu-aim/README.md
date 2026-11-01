@@ -85,6 +85,8 @@ Warning: inf in calibration result, check your dataset or model! op name: # mlir
 
 双槽 worker 的 14 次板端 A/B、正确性范围和时标缺陷见 [RV Nano 双槽 NPU 视觉管线板端评估](two-slot-board.md)。
 
+C906 RVV0.7 BF16 预处理使用一次分段读取，保持 33/33 production 输入逐字节一致。Candidate C 固定七帧、单槽 30 Hz 回放的完成视觉结果 FPS 为 24.817→25.133，进程 CPU 为 23.232%→20.564%（-2.67 pp）；frame-age p95 为 70→80 ms，不能表述为延迟降低。C 保持 experimental，默认仍为 BF16、单槽。详见 [RV Nano C906 RVV0.7 BF16 预处理优化评估](rvv-preprocess.md)。
+
 ## 模型、复现与证据
 
 - 原始 ONNX

@@ -3,8 +3,8 @@
   "generated_docs": {
     "docs/research-20261102/npu-aim/README.md": {
       "path": "docs/research-20261102/npu-aim/README.md",
-      "bytes": 10418,
-      "sha256": "8e2f0c39ce00331024f4e857985d8127752667724a3add69fe49156aabe6a4f2"
+      "bytes": 10855,
+      "sha256": "57aab1d4143be3d6ac778fdb5ce71614a5182a888eb0043a8f537a6c201951c9"
     },
     "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt": {
       "path": "docs/research-20261102/npu-aim/config/candidate-c-qtable.txt",
@@ -117,6 +117,30 @@
       "sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b",
       "source_raw_path": "work/npu-aim-fps-20261102/quantization-activation-only/evaluation-index-frozen.json",
       "source_raw_sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b"
+    },
+    "docs/research-20261102/npu-aim/rvv-preprocess.md": {
+      "path": "docs/research-20261102/npu-aim/rvv-preprocess.md",
+      "bytes": 10222,
+      "sha256": "67cf7e67fb390e31708077306b3d9540325a0da3cefb744a8121b5a004598024",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-segment-board/report-review/rvv-preprocess.md",
+      "source_raw_sha256": "f21df089f2a91f52df1e2e1fefc68f2d5a329242c4a9ab3c1f2db9f707cf36a4",
+      "normalization": "UTF-8 LF; links adapted for docs tree"
+    },
+    "docs/research-20261102/npu-aim/results/rvv-preprocess-summary.json": {
+      "path": "docs/research-20261102/npu-aim/results/rvv-preprocess-summary.json",
+      "bytes": 7090,
+      "sha256": "d70f2c0da5b017122df791a27948d2fc2bb74cfb475dc0fdf6cfe2599065493c",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-segment-board/report-review/rvv-preprocess-summary.json",
+      "source_raw_sha256": "1b69e6aa51d7845f048cab8d2b034fb7a948a933869390d32f96350d94a4354d",
+      "normalization": "UTF-8 LF; paths adapted for docs tree"
+    },
+    "docs/research-20261102/npu-aim/results/rvv-preprocess-final-index.json": {
+      "path": "docs/research-20261102/npu-aim/results/rvv-preprocess-final-index.json",
+      "bytes": 30681,
+      "sha256": "1e21a10406a38f9c4567e6e664cc672cdd9c94409f257f7ebc094df11d320c1a",
+      "source_raw_path": "work/npu-aim-fps-20261102/rvv-segment-board/ab-c-30hz-r2/final-index.json",
+      "source_raw_sha256": "999a8a40eb9bde1baa31e9934f4c3c07aaeb5b5689648bfb09858d6c69e0f0af",
+      "normalization": "UTF-8 LF"
     }
   },
   "raw_sources": {

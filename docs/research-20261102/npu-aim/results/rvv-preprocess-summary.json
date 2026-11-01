@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "title": "RV Nano C906 RVV0.7 BF16 预处理优化评估",
+  "source_index": {
+    "path": "docs/research-20261102/npu-aim/results/rvv-preprocess-final-index.json",
+    "sha256": "1e21a10406a38f9c4567e6e664cc672cdd9c94409f257f7ebc094df11d320c1a",
+    "source_raw_sha256": "999a8a40eb9bde1baa31e9934f4c3c07aaeb5b5689648bfb09858d6c69e0f0af"
+  },
+  "scope": {
+    "model": "Candidate C",
+    "pipeline_slots": 1,
+    "camera_hz": 30,
+    "tof_hz": 15,
+    "requested_duration_s": 20,
+    "fixture": "seven fixed PPM frames, poses, terrain, reference-calibration PnP",
+    "clock": "20 s starts after Workload construction, model load and frame preload; first un-warmed inference/PnP remain in the window"
+  },
+  "correctness": {
+    "host_compile_exit": 0,
+    "host_test_exit": 0,
+    "target_compile_exit": 0,
+    "target_link_exit": 0,
+    "target_objdump_exit": 0,
+    "supported_production_byte_comparisons": 33,
+    "byte_identical": true,
+    "guard_and_canary": "passed",
+    "all_256_lut_codes": true,
+    "seven_frame_selected_pnp_matches": 7,
+    "seven_frame_scope": "detector count, selected class/color/size/score and selected PnP/error; not raw tensors or unselected detections",
+    "fallback_preserved": true,
+    "rvv_gate": "NPU_ARMOR_DECODE_C906_RVV07",
+    "alignment_bytes": 16,
+    "fast_path_condition": "complete unscaled input without padding; row, plane and input/output pointers are 16-byte aligned"
+  },
+  "microbenchmark": {
+    "scope": "aligned ordinary-RAM preprocessing; not NPU input or complete-pipeline FPS",
+    "pairs": 100,
+    "old_mean_ms": 3.8387736,
+    "new_mean_ms": 2.5127588,
+    "mean_change_percent": -34.542667481093446,
+    "old_p95_ms": 3.86968,
+    "new_p95_ms": 2.55752,
+    "old_max_ms": 4.1104,
+    "new_max_ms": 2.70008
+  },
+  "full_ab": {
+    "runs": 6,
+    "schedule": [
+      "before-run-1",
+      "after-run-1",
+      "after-run-2",
+      "before-run-2",
+      "before-run-3",
+      "after-run-3"
+    ],
+    "all_process_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "all_backend_name": "npu",
+    "all_npu_compiled": true,
+    "before_fps_mean": 24.81654942982131,
+    "after_fps_mean": 25.13320467189331,
+    "metric_label": "completed visual results per second",
+    "fps_change_percent": 1.275984169223321,
+    "before_cpu_percent": 23.23214524936023,
+    "after_cpu_percent": 20.564279728867273,
+    "cpu_change_percentage_points": -2.667865520492956,
+    "before_frame_age": {
+      "mean_ms": 60.75237716622314,
+      "p50_ms": 60,
+      "p95_ms": 70,
+      "p99_ms": 80,
+      "worst_max_ms": 160
+    },
+    "after_frame_age": {
+      "mean_ms": 61.22762759432779,
+      "p50_ms": 60,
+      "p95_ms": 80,
+      "p99_ms": 80,
+      "worst_max_ms": 150
+    },
+    "rss_label": "mean of each run's peak process RSS",
+    "rss_scope": "process peak RSS; excludes ION physical memory that cannot be attributed to the process",
+    "frame_age_analysis": "Mean remains near 61 ms; p95 changes from 70 ms in all before runs to 80 ms in all after runs. Saved aggregates contain no per-request accepted-to-polled timeline, so request/poll phase causation is not proven.",
+    "npu_utilization_percent": null
+  },
+  "stage_ms": {
+    "before": {
+      "npu_preprocess_ms": {
+        "mean": 3.436,
+        "p95_range": [
+          3.5246,
+          3.5774
+        ],
+        "max": 9.1608
+      },
+      "npu_forward_ms": {
+        "mean": 33.6958,
+        "p95_range": [
+          33.9823,
+          34.5806
+        ],
+        "max": 35.364
+      },
+      "npu_output_copy_ms": {
+        "mean": 0,
+        "p95_range": [
+          0,
+          0
+        ],
+        "max": 0
+      },
+      "npu_decode_ms": {
+        "mean": 1.3521,
+        "p95_range": [
+          1.4357,
+          1.4694
+        ],
+        "max": 5.3224
+      },
+      "npu_pnp_ms": {
+        "mean": 1.6785,
+        "p95_range": [
+          1.6398,
+          1.7006
+        ],
+        "max": 112.4617
+      },
+      "npu_world_ms": {
+        "mean": 0.0126,
+        "p95_range": [
+          0.0128,
+          0.0131
+        ],
+        "max": 0.0343
+      },
+      "frame_compute_ms": {
+        "mean": 40.2257,
+        "p95_range": [
+          40.4174,
+          40.8479
+        ],
+        "max": 152.5722
+      }
+    },
+    "after": {
+      "npu_preprocess_ms": {
+        "mean": 2.5492,
+        "p95_range": [
+          3.6362,
+          3.6693
+        ],
+        "max": 8.2635
+      },
+      "npu_forward_ms": {
+        "mean": 33.6069,
+        "p95_range": [
+          33.8799,
+          34.4157
+        ],
+        "max": 35.6547
+      },
+      "npu_output_copy_ms": {
+        "mean": 0,
+        "p95_range": [
+          0,
+          0
+        ],
+        "max": 0
+      },
+      "npu_decode_ms": {
+        "mean": 1.4924,
+        "p95_range": [
+          2.5735,
+          2.6094
+        ],
+        "max": 4.887
+      },
+      "npu_pnp_ms": {
+        "mean": 1.995,
+        "p95_range": [
+          2.9625,
+          2.9884
+        ],
+        "max": 107.096
+      },
+      "npu_world_ms": {
+        "mean": 0.0134,
+        "p95_range": [
+          0.0131,
+          0.0132
+        ],
+        "max": 0.4305
+      },
+      "frame_compute_ms": {
+        "mean": 39.7156,
+        "p95_range": [
+          40.2517,
+          40.3169
+        ],
+        "max": 148.2984
+      }
+    }
+  },
+  "conclusions": {
+    "numerically_equivalent_preprocessing": true,
+    "cpu_reduction_supported": true,
+    "latency_reduction_supported": false,
+    "thirty_hz_full_worker_supported": false,
+    "candidate_c_status": "experimental",
+    "default_model": "BF16",
+    "default_pipeline_slots": 1
+  },
+  "evidence": {
+    "complete_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-board/ab-c-30hz-r2/receipt.json",
+      "sha256": "d64b49bce10d585259c4e9759d7934a5ecf4c00b6d9fe1745f0fcc4fd7720d57"
+    },
+    "after_build_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-board/ab-build-after-20261102/after-build-receipt.json",
+      "sha256": "3e486428b64496a3825519a58b2ec71abf75c2237cc8230c66a752f36eea94a5"
+    },
+    "production_integration_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-prototype/production-segment-receipt.json",
+      "sha256": "57566744cc87f151c546ef11c5b85ff1bb1658c28d7ac540e530da0ed949a90d"
+    },
+    "original_micro_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-board/sessions/20261102T041749-9f78a2a6/receipt.json",
+      "sha256": "f3926c76f1d538ea2a56b7398ffa4252337a4ee09cba8a1870ed75e383f7635a"
+    },
+    "production_probe_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-board/sessions/20261102T042804-76cf90b4/receipt.json",
+      "sha256": "e6bff57934ae8d97e8311390cdfaa8499bcc391d95776b2e1f1985e5a71e2199"
+    },
+    "excluded_failed_harness_receipt": {
+      "path": "work/npu-aim-fps-20261102/rvv-segment-board/ab-c-30hz-r1/receipt.json",
+      "sha256": "db7b6717671b812a9b8febe3f96bf131bb0199f494d04d525625bf4e3a4753ce",
+      "included_in_paired_summary": false
+    }
+  }
+}
