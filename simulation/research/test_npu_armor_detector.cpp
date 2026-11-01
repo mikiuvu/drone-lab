@@ -2,8 +2,8 @@
  * @file test_npu_armor_detector.cpp
  * @brief NpuArmorDetector 的宿主回归测试：用伪 libcviruntime.so 走真实 CVI_NN_* ABI，覆盖
  *        uint8/bf16/fp32 三种输入的多帧复用、逐帧输入平面校验、颜色过滤与类别解码、关键点还原、
- *        返回结果与运行时输出缓冲隔离、非法图像与解码参数的前置拒绝、前向和输出指针失败后的
- *        清理，以及 tensor-file 场景。
+ *        返回结果与输出 lease 隔离、两阶段 token 生命周期与跨线程交接、双实例并发槽、非法图像
+ *        与解码参数的前置拒绝、前向和输出指针失败后的清理，以及 tensor-file 场景。
  * @note 伪库在 CVI_NN_Forward 内独立复算全部输入元素（u8 原始值、bf16 高 16 位截断、fp32 除以
  *       255），不调用生产预处理与转换表；期望的检测结果按坐标与得分字面量独立给出。
  */
@@ -12,11 +12,13 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <type_traits>
 #include <vector>
 
@@ -25,6 +27,11 @@ using namespace drone_sim::research;
 static_assert(!std::is_copy_constructible_v<NpuArmorDetector>);
 static_assert(!std::is_move_constructible_v<NpuArmorDetector>);
 static_assert(std::is_nothrow_destructible_v<NpuArmorDetector>);
+using InferenceToken = NpuArmorDetector::InferenceToken;
+static_assert(std::is_nothrow_move_constructible_v<InferenceToken>);
+static_assert(!std::is_copy_constructible_v<InferenceToken>);
+static_assert(!std::is_copy_assignable_v<InferenceToken>);
+static_assert(!std::is_move_assignable_v<InferenceToken>);
 
 namespace {
 std::string trace_path;
@@ -52,13 +59,17 @@ void ClearTrace() {
   Require(out.good(), "cannot clear trace");
 }
 
-void CheckLifetime(std::size_t forwards) {
+void CheckLifetime(std::size_t forwards, std::size_t registrations = 1,
+                   std::size_t cleanups = 1, std::size_t unloads = 1) {
   const auto lines = Trace();
-  Require(Count(lines, "register:") == 1, "one registration per detector");
+  Require(Count(lines, "register:") == registrations, "registration count");
   Require(Count(lines, "forward") == forwards, "forward count");
-  Require(Count(lines, "cleanup:") == 1 && Count(lines, "unload") == 1, "release count");
-  Require(lines.size() >= 2 && lines.back() == "unload" &&
-          lines[lines.size() - 2].rfind("cleanup:", 0) == 0, "cleanup before actual unload");
+  Require(Count(lines, "cleanup:") == cleanups && Count(lines, "unload") == unloads,
+          "release count");
+  Require(unloads == 0 ||
+              (lines.size() >= 2 && lines.back() == "unload" &&
+               lines[lines.size() - 2].rfind("cleanup:", 0) == 0),
+          "cleanup before actual unload");
 }
 
 std::vector<uint8_t> PatternImage() {
@@ -153,6 +164,13 @@ void TestInvalidRequests() {
   const ArmorImage image{pixels.data(), 640, 480};
   {
     NpuArmorDetector detector("detector-u8", MOCK_CVIRUNTIME_PATH);
+    const auto invalid_start = detector.beginInfer({nullptr, 640, 480}, pixels.size(), {});
+    Require(!invalid_start.validation.ok && !invalid_start.validation.error.empty(),
+            "beginInfer reports validation error");
+    Require(!invalid_start.token, "invalid beginInfer returns no token");
+    for (double ms : invalid_start.stage_ms) Require(ms == -1, "invalid begin has no stages");
+    Require(Count(Trace(), "forward") == 0 && Count(Trace(), "tensor_ptr") == 0,
+            "invalid begin rejected before tensor or forward");
     auto reject = [&](const ArmorImage &im, std::size_t bytes, ArmorDecodeOptions options = {}) {
       CheckRejected(detector.detect(im, bytes, options));
     };
@@ -205,6 +223,19 @@ void RequireRuntimeError(F &&operation, const char *expected) {
   Require(threw, "runtime operation must throw");
 }
 
+template <typename F>
+void RequireLogicError(F &&operation, const char *expected) {
+  bool threw = false;
+  try {
+    operation();
+  } catch (const std::logic_error &error) {
+    threw = true;
+    Require(std::string(error.what()).find(expected) != std::string::npos,
+            "logic diagnostic propagated");
+  }
+  Require(threw, "logic error must be thrown");
+}
+
 void TestForwardFailure() {
   ClearTrace();
   const auto pixels = PatternImage();
@@ -213,9 +244,13 @@ void TestForwardFailure() {
     RequireRuntimeError(
         [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
         "Forward returned");
+    RequireRuntimeError(
+        [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
+        "Forward returned");
+    Require(Count(Trace(), "forward") == 2, "forward failure releases lease for retry");
     Require(Count(Trace(), "cleanup:") == 0, "forward error leaves model owned");
   }
-  CheckLifetime(1);
+  CheckLifetime(2);
 }
 
 void TestOutputPointerFailure() {
@@ -226,9 +261,13 @@ void TestOutputPointerFailure() {
     RequireRuntimeError(
         [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
         "output tensor pointer is null");
+    RequireRuntimeError(
+        [&] { detector.detect({pixels.data(), 640, 480}, pixels.size(), {}); },
+        "output tensor pointer is null");
+    Require(Count(Trace(), "forward") == 2, "output pointer error releases lease for retry");
     Require(Count(Trace(), "cleanup:") == 0, "output pointer error leaves model owned");
   }
-  CheckLifetime(1);
+  CheckLifetime(2);
 }
 
 void WriteTensor(const std::string &path, const std::vector<float> &tensor, bool short_file = false) {
@@ -283,6 +322,197 @@ void TestTensorFile() {
   }
   CheckLifetime(1);
 }
+
+void RequireSameDetections(const ArmorDecodeResult &left, const ArmorDecodeResult &right) {
+  Require(left.ok == right.ok && left.error == right.error, "decode status equivalence");
+  Require(left.detections.size() == right.detections.size(), "detection count equivalence");
+  for (std::size_t i = 0; i < left.detections.size(); ++i) {
+    const ArmorDetection &a = left.detections[i];
+    const ArmorDetection &b = right.detections[i];
+    Require(a.class_id == b.class_id && a.color_id == b.color_id && a.size == b.size &&
+                a.score == b.score && a.left == b.left && a.top == b.top &&
+                a.width == b.width && a.height == b.height,
+            "detection metadata equivalence");
+    for (std::size_t p = 0; p < a.points.size(); ++p) {
+      Require(a.points[p].x == b.points[p].x && a.points[p].y == b.points[p].y,
+              "detection point equivalence");
+    }
+  }
+}
+
+void TestTwoStageEquivalent() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  {
+    NpuArmorDetector synchronous("detector-u8", MOCK_CVIRUNTIME_PATH);
+    NpuArmorDetector staged("detector-u8", MOCK_CVIRUNTIME_PATH);
+    const auto sync_result =
+        synchronous.detect({pixels.data(), 640, 480}, pixels.size(), {});
+    auto start = staged.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    Require(start.validation.ok && start.validation.error.empty(), "begin validation");
+    Require(start.token && static_cast<bool>(*start.token), "begin returns live token");
+    Require(start.stage_ms[0] >= 0.0 && start.stage_ms[1] >= 0.0 &&
+                start.stage_ms[2] == -1.0 && start.stage_ms[3] == -1.0,
+            "begin reports only completed stages");
+    const std::size_t pointers_before_finish = Count(Trace(), "tensor_ptr");
+    InferenceToken handoff(std::move(*start.token));
+    start.token.reset();
+    const auto staged_result = staged.finishInfer(std::move(handoff));
+    Require(Count(Trace(), "tensor_ptr") == pointers_before_finish,
+            "finish does not access runtime tensor API");
+    CheckFrame(sync_result, false, false);
+    CheckFrame(staged_result, false, false);
+    RequireSameDetections(sync_result.decoded, staged_result.decoded);
+    for (double ms : staged_result.stage_ms) {
+      Require(std::isfinite(ms) && ms >= 0.0, "staged run reports all stages");
+    }
+    Require(staged_result.stage_ms[2] == 0.0, "staged output_copy is zero");
+  }
+  CheckLifetime(2, 2, 2, 1);
+}
+
+void TestBusyPreservesOutput() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  const auto small = SmallImage();
+  {
+    NpuArmorDetector detector("detector-u8", MOCK_CVIRUNTIME_PATH);
+    auto first = detector.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    Require(first.token && static_cast<bool>(*first.token), "first acquire succeeds");
+    const auto before = Trace();
+    Require(Count(before, "forward") == 1 && Count(before, "tensor_ptr") == 2,
+            "begin captures input and output pointers once");
+    RequireLogicError(
+        [&] {
+          (void)detector.beginInfer({small.data(), 320, 160}, small.size(), {});
+        },
+        "unfinished inference token");
+    RequireLogicError(
+        [&] { (void)detector.detect({small.data(), 320, 160}, small.size(), {}); },
+        "unfinished inference token");
+    const auto after = Trace();
+    Require(Count(after, "forward") == Count(before, "forward") &&
+                Count(after, "tensor_ptr") == Count(before, "tensor_ptr"),
+            "busy rejection does not touch runtime tensors");
+    Require(static_cast<bool>(*first.token), "busy rejection preserves first token");
+    CheckFrame(detector.finishInfer(std::move(*first.token)), false, false);
+  }
+  CheckLifetime(1);
+}
+
+void TestWrongOwnerDoesNotMoveToken() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  {
+    NpuArmorDetector owner("detector-u8", MOCK_CVIRUNTIME_PATH);
+    NpuArmorDetector other("detector-bf16", MOCK_CVIRUNTIME_PATH);
+    auto owner_start = owner.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    auto other_start = other.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    Require(owner_start.token && other_start.token, "both slots acquired");
+    RequireLogicError(
+        [&] { (void)other.finishInfer(std::move(*owner_start.token)); },
+        "another detector");
+    Require(owner_start.token && static_cast<bool>(*owner_start.token),
+            "wrong-owner call leaves token live");
+    Require(other_start.token && static_cast<bool>(*other_start.token),
+            "wrong-owner call leaves receiving token live");
+    RequireLogicError(
+        [&] {
+          (void)owner.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+        },
+        "unfinished inference token");
+    CheckFrame(owner.finishInfer(std::move(*owner_start.token)), false, false);
+    CheckFrame(other.finishInfer(std::move(*other_start.token)), false, false);
+  }
+  CheckLifetime(2, 2, 2, 1);
+}
+
+void TestTokenAbandonAndRepeat() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  const auto small = SmallImage();
+  {
+    NpuArmorDetector detector("detector-u8", MOCK_CVIRUNTIME_PATH);
+    auto abandoned =
+        detector.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    Require(abandoned.token.has_value(), "abandoning run acquired token");
+    abandoned.token.reset();
+    CheckFrame(detector.detect({small.data(), 320, 160}, small.size(), {}), true, false);
+
+    auto consumed =
+        detector.beginInfer({small.data(), 320, 160}, small.size(), {});
+    CheckFrame(detector.finishInfer(std::move(*consumed.token)), true, false);
+    Require(!*consumed.token, "finish empties moved-from token");
+    RequireLogicError(
+        [&] { (void)detector.finishInfer(std::move(*consumed.token)); },
+        "non-empty inference token");
+  }
+  CheckLifetime(3);
+}
+
+void TestTokenOutlivesDetector() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  std::optional<InferenceToken> survivor;
+  {
+    NpuArmorDetector detector("detector-u8", MOCK_CVIRUNTIME_PATH);
+    auto start = detector.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    survivor.emplace(std::move(*start.token));
+    start.token.reset();
+    Require(survivor && static_cast<bool>(*survivor), "token moved outside detector scope");
+  }
+  Require(Count(Trace(), "cleanup:") == 0 && Count(Trace(), "unload") == 0,
+          "detector destruction retains runtime while token lives");
+  survivor.reset();
+  CheckLifetime(1);
+}
+
+void TestIndependentSlots() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  const auto small = SmallImage();
+  {
+    NpuArmorDetector first("detector-u8", MOCK_CVIRUNTIME_PATH);
+    NpuArmorDetector second("detector-bf16", MOCK_CVIRUNTIME_PATH);
+    CheckFrame(first.detect({pixels.data(), 640, 480}, pixels.size(), {}), false, false);
+
+    auto first_start = first.beginInfer({small.data(), 320, 160}, small.size(), {});
+    auto second_start =
+        second.beginInfer({pixels.data(), 640, 480}, pixels.size(), {});
+    Require(first_start.token && second_start.token, "two independent slots acquired");
+
+    InferenceToken first_token(std::move(*first_start.token));
+    first_start.token.reset();
+    NpuArmorFrameResult first_result;
+    std::exception_ptr worker_error;
+    std::thread finisher([&first, &first_result, &worker_error,
+                          token = std::move(first_token)]() mutable {
+      try {
+        first_result = first.finishInfer(std::move(token));
+      } catch (...) {
+        worker_error = std::current_exception();
+      }
+    });
+
+    NpuArmorFrameResult second_result;
+    std::exception_ptr main_error;
+    try {
+      second_result = second.finishInfer(std::move(*second_start.token));
+    } catch (...) {
+      main_error = std::current_exception();
+    }
+    finisher.join();
+    if (main_error) {
+      std::rethrow_exception(main_error);
+    }
+    if (worker_error) {
+      std::rethrow_exception(worker_error);
+    }
+    CheckFrame(second_result, false, false);
+    CheckFrame(first_result, true, false);
+  }
+  CheckLifetime(3, 2, 2, 1);
+}
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -297,7 +527,13 @@ int main(int argc, char **argv) {
     TestForwardFailure();
     TestOutputPointerFailure();
     TestTensorFile();
-    std::cout << "npu armor detector: OK (3 dtypes, output lifetime, validation, tensor-file)\n";
+    TestTwoStageEquivalent();
+    TestBusyPreservesOutput();
+    TestWrongOwnerDoesNotMoveToken();
+    TestTokenAbandonAndRepeat();
+    TestTokenOutlivesDetector();
+    TestIndependentSlots();
+    std::cout << "npu armor detector: OK (dtypes, staged tokens, isolation, tensor-file)\n";
     return 0;
   } catch (const std::exception &error) {
     std::cerr << "npu armor detector: " << error.what() << '\n';

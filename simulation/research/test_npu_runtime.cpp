@@ -151,7 +151,13 @@ void testRegisterFailureCleansPartialHandle() {
 
   const std::vector<std::string> lines = ReadTrace();
   CHECK(IndexOf(lines, "register:register-fail") == 0);
-  CHECK(IndexOfPrefix(lines, "cleanup:0x1234") == 1);
+  const std::string partial_prefix = "register_partial:";
+  const int partial_index = IndexOfPrefix(lines, partial_prefix);
+  CHECK(partial_index == 1);
+  if (partial_index >= 0) {
+    const std::string partial_handle = lines[partial_index].substr(partial_prefix.size());
+    CHECK(IndexOf(lines, "cleanup:" + partial_handle) == partial_index + 1);
+  }
   CheckCleanupThenUnload(lines);
 }
 

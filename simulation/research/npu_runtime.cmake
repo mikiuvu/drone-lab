@@ -34,16 +34,19 @@ target_link_libraries(npu_armor_detector PUBLIC npu_runtime npu_armor_decode)
 option(NPU_RUNTIME_BUILD_TESTS "Build npu_runtime host mock tests" ON)
 if(NPU_RUNTIME_BUILD_TESTS)
   enable_testing()
+  find_package(Threads REQUIRED)
 
   add_library(mock_cviruntime SHARED "${NPU_RUNTIME_ROOT}/mock_cviruntime.cpp")
   target_include_directories(mock_cviruntime PRIVATE "${NPU_RUNTIME_SDK_INCLUDE_DIR}")
   target_compile_features(mock_cviruntime PRIVATE cxx_std_17)
+  target_link_libraries(mock_cviruntime PRIVATE Threads::Threads)
   target_compile_options(mock_cviruntime PRIVATE -Wall -Wextra -Wpedantic)
 
   add_library(mock_cviruntime_incomplete SHARED "${NPU_RUNTIME_ROOT}/mock_cviruntime.cpp")
   target_include_directories(mock_cviruntime_incomplete PRIVATE "${NPU_RUNTIME_SDK_INCLUDE_DIR}")
   target_compile_features(mock_cviruntime_incomplete PRIVATE cxx_std_17)
   target_compile_definitions(mock_cviruntime_incomplete PRIVATE MOCK_CVIRUNTIME_OMIT_FORWARD=1)
+  target_link_libraries(mock_cviruntime_incomplete PRIVATE Threads::Threads)
   target_compile_options(mock_cviruntime_incomplete PRIVATE -Wall -Wextra -Wpedantic)
 
   add_executable(test_npu_runtime "${NPU_RUNTIME_ROOT}/test_npu_runtime.cpp")
@@ -58,7 +61,7 @@ if(NPU_RUNTIME_BUILD_TESTS)
            COMMAND test_npu_runtime "${CMAKE_CURRENT_BINARY_DIR}/npu_runtime_mock_trace.log")
 
   add_executable(test_npu_armor_detector "${NPU_RUNTIME_ROOT}/test_npu_armor_detector.cpp")
-  target_link_libraries(test_npu_armor_detector PRIVATE npu_armor_detector)
+  target_link_libraries(test_npu_armor_detector PRIVATE npu_armor_detector Threads::Threads)
   add_dependencies(test_npu_armor_detector mock_cviruntime)
   target_compile_definitions(test_npu_armor_detector PRIVATE
     MOCK_CVIRUNTIME_PATH="$<TARGET_FILE:mock_cviruntime>")
