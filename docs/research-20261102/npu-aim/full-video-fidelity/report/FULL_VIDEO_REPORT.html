@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate C strategy1 全片相对保真度评估（参照 BF16）</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5f6b76;
+      --line: #d8dee4;
+      --accent: #1f6f78;
+      --paper: #ffffff;
+      --wash: #f5f7f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 42px 54px 72px;
+      background: var(--paper);
+      box-shadow: 0 0 30px rgb(23 32 42 / 8%);
+    }
+    h1, h2, h3 {
+      line-height: 1.3;
+      color: #102f35;
+      scroll-margin-top: 20px;
+    }
+    h1 {
+      margin: 0 0 28px;
+      padding-bottom: 18px;
+      border-bottom: 3px solid var(--accent);
+      font-size: 2.15rem;
+    }
+    h2 {
+      margin-top: 44px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.5rem;
+    }
+    h3 { margin-top: 30px; font-size: 1.15rem; }
+    p { margin: 0.8em 0; }
+    ul, ol { padding-left: 1.6em; }
+    li { margin: 0.35em 0; }
+    code {
+      padding: 0.12em 0.34em;
+      border-radius: 4px;
+      background: #edf1f3;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    table {
+      display: block;
+      width: 100%;
+      margin: 18px 0 26px;
+      overflow-x: auto;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+    thead { background: #eaf1f2; }
+    th, td {
+      min-width: 7rem;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: #143d43; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #fafbfb; }
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin: 24px auto 32px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      box-shadow: 0 6px 22px rgb(23 32 42 / 10%);
+    }
+    a { color: #126873; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+    @media (max-width: 720px) {
+      main { padding: 24px 16px 44px; }
+      h1 { font-size: 1.65rem; }
+      table { font-size: 0.84rem; }
+      th, td { min-width: 6rem; padding: 7px; }
+    }
+    @media print {
+      body { background: white; }
+      main {
+        max-width: none;
+        padding: 0;
+        overflow: visible;
+        box-shadow: none;
+      }
+      table {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        overflow: visible;
+        font-size: 0.76rem;
+      }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      th, td {
+        min-width: 0;
+        padding: 4px 5px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      th { white-space: normal; }
+      code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+      pre {
+        max-width: 100%;
+        overflow: visible;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+      pre code { white-space: pre-wrap; }
+      img { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<h1>Candidate C strategy1 全片相对保真度评估（参照 BF16）</h1>
+<p>评估对象为冻结模型 BF16 <code>dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88</code> 与 Candidate C strategy1 <code>60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a</code>。源视频共 1684 帧，索引 0–1683，分辨率 640×480，24 FPS。全部 1684 帧均在板端完成两侧采集并通过输入验收；评分使用冻结 <code>score_full_video.py</code> 原 CLI，真实退出码为 0。本报告衡量 Candidate C strategy1 相对 BF16 的固定参考保真度；推理链路未连接相机和 ToF，以下位置、方向和姿态差值均为两模型之间的相对量，不替代实物场景下的绝对精度或传感器精度。</p>
+<h2>结论摘要</h2>
+<ul>
+<li>1684 帧中，两侧 selected 为同一正 IoU 关联目标的帧为 <strong>1649/1684，97.9216%</strong>。</li>
+<li>冻结输出实际字段 <code>both_valid_unique_denominator=1684</code>；该分母上的 selected 同目标率同为 <strong>97.9216%</strong>。剩余 1571 帧为 <strong>1539/1571，97.9631%</strong>，<code>both_valid_unique_denominator=1571</code>。</li>
+<li>同 selected 目标的 1649 对中，PnP 全部有效。Camera LOS 方向差均值 <strong>0.09538073°</strong>、p95 <strong>0.19867272°</strong>、最大 <strong>0.34053210°</strong>；tvec 向量差的二范数 <code>tvec_norm_delta_m = ||tc−tr||₂</code> 均值 <strong>0.01802984 m</strong>、p95 <strong>0.04078028 m</strong>、最大 <strong>0.09639510 m</strong>。</li>
+<li>同 selected 目标的装甲 SO(3) 姿态差均值 <strong>33.200163°</strong>、p95 <strong>79.751405°</strong>、最大 <strong>83.909891°</strong>。该项来自重复 IPPE 诊断旋转，不是生产 API 的旋转输出。LOS/位置差很小而 SO(3) 很大与平面 PnP 多解/对称解歧义相容；尚未逐对验证原因，SO(3) 不作为瞄准误差。</li>
+<li>全部关联检测对共 4122 对。检测 confidence 绝对差均值 <strong>0.00921788</strong>、p95 <strong>0.0234375</strong>、最大 <strong>0.16015625</strong>；四角点逐角 Euclidean 差共 16,488 个，均值 <strong>1.308885 px</strong>、p95 <strong>2.828427 px</strong>、最大 <strong>6.324555 px</strong>、RMS <strong>1.771815 px</strong>。</li>
+<li>35 帧的 selected 目标不同。其中 20 帧两侧均发生严格分数次序反转；15 帧至少一侧出现分数打平后次序变化。35 帧都有可关联的替代目标，不能简单称为 35 次分类错误。</li>
+<li>两侧共 4 个未关联检测：BF16 2 个、Candidate C strategy1 2 个，均非 selected，且在另一侧不存在相同 class/color 的正 IoU 检测。未关联检测不进入几何误差统计。</li>
+</ul>
+<h2>数据口径</h2>
+<p>已知子集合计 113 帧且互不重叠：calibration 64 帧、fixed7 7 帧、development14 14 帧、prior_evaluation14 14 帧、new_evaluation14 14 帧。其余 1571 帧单列为 remainder。已知子集状态只表示相对历史参考的固定分组，余下帧不能表述为“从未参与训练”。</p>
+<p>selected 比较要求两侧各自得到唯一 class/color/size 选择。检测关联按同 class/color、正 IoU、一对一规则建立。PnP、LOS、score 和 keypoint 指标只在对应关联对象上计算；selected 换目标时，不把两个不同目标的几何差混入同目标统计。</p>
+<p>冻结 scorer 对有效 tvec 对定义 <code>delta = tc−tr</code>，因此 <code>tvec_norm_delta_m = ||tc−tr||₂</code>，而非 <code>| ||tc||₂−||tr||₂ |</code>。深度差 <code>depth_delta_m = |tc,z−tr,z|</code>；参考 range <code>reference_range_m = ||tr||₂</code> 和相对 range 单独统计。</p>
+<p>板端回执确认两侧均为 <code>source_kind=board</code>、stdout/stderr EOF、真实 exit 0、<code>source_identity_match=true</code>、进度 1684/1684。每侧有 1684 个 529,200-byte raw 和 1684 个 helper，独立逐文件复核的 3368 个文件尺寸与 SHA-256 均零差。两侧实例均使用 OpenCV 4.9.0。</p>
+<h2>全片与剩余帧主表</h2>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">帧数</th>
+<th style="text-align: right;">同 selected</th>
+<th style="text-align: right;">全帧分母率</th>
+<th style="text-align: right;"><code>both_valid_unique_denominator</code></th>
+<th style="text-align: right;">分母内率</th>
+<th style="text-align: right;">不同 selected</th>
+<th style="text-align: right;">BF16/候选/匹配检测</th>
+<th style="text-align: right;">未关联 BF16/候选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全片</td>
+<td style="text-align: right;">1684</td>
+<td style="text-align: right;">1649</td>
+<td style="text-align: right;">97.9216%</td>
+<td style="text-align: right;">1684</td>
+<td style="text-align: right;">97.9216%</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">4124/4124/4122</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td style="text-align: right;">1571</td>
+<td style="text-align: right;">1539</td>
+<td style="text-align: right;">97.9631%</td>
+<td style="text-align: right;">1571</td>
+<td style="text-align: right;">97.9631%</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3851/3850/3849</td>
+<td style="text-align: right;">2/1</td>
+</tr>
+</tbody>
+</table>
+<p>全片 selected 结果类别计数如下。两个比率使用冻结 aggregate 的 <code>both_valid_unique_denominator</code> 字段。</p>
+<table>
+<thead>
+<tr>
+<th>selected 结果类别</th>
+<th style="text-align: right;">全片</th>
+<th style="text-align: right;">remainder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>same_associated_selected</code></td>
+<td style="text-align: right;">1649</td>
+<td style="text-align: right;">1539</td>
+</tr>
+<tr>
+<td><code>different_selected</code></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td><code>incomplete_artifacts</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>both_no_target</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>one_side_no_target</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>both_missing_selected</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>anomalous_selected</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>missing_selected_fields</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>ambiguous_identity</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>both_invalid</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>one_side_invalid</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>same_identity_association_unconfirmed</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>other_unresolved</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="selected LOS 与位置向量差随帧分布" src="../figures/selected_los_tvec_by_frame.png"></p>
+<p><img alt="selected LOS 与位置向量差直方图" src="../figures/selected_los_tvec_histograms.png"></p>
+<p>图中位置向量差纵轴/横轴为 tvec 向量差的二范数 <code>||tc−tr||₂</code>（m），与 range、depth 分开表示。</p>
+<h2>分组结果</h2>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">帧数</th>
+<th style="text-align: right;">同 selected</th>
+<th style="text-align: right;">全帧分母率</th>
+<th style="text-align: right;"><code>both_valid_unique_denominator</code></th>
+<th style="text-align: right;">分母内率</th>
+<th style="text-align: right;">不同 selected</th>
+<th style="text-align: right;">BF16/候选/匹配检测</th>
+<th style="text-align: right;">未关联 BF16/候选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calibration</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">96.8750%</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">96.8750%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">149/150/149</td>
+<td style="text-align: right;">0/1</td>
+</tr>
+<tr>
+<td>fixed7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20/20/20</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+<tr>
+<td>development14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">38/38/38</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+<tr>
+<td>prior_evaluation14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">100.0000%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32/32/32</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+<tr>
+<td>new_evaluation14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">92.8571%</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">92.8571%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">34/34/34</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td style="text-align: right;">1571</td>
+<td style="text-align: right;">1539</td>
+<td style="text-align: right;">97.9631%</td>
+<td style="text-align: right;">1571</td>
+<td style="text-align: right;">97.9631%</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3851/3850/3849</td>
+<td style="text-align: right;">2/1</td>
+</tr>
+<tr>
+<td>全片</td>
+<td style="text-align: right;">1684</td>
+<td style="text-align: right;">1649</td>
+<td style="text-align: right;">97.9216%</td>
+<td style="text-align: right;">1684</td>
+<td style="text-align: right;">97.9216%</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">4124/4124/4122</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="分组 selected 同目标率与 PnP p95" src="../figures/group_selected_summary.png"></p>
+<p>分组图三个 panel 分别使用百分比、Camera LOS 角度和位置向量差三种独立单位与纵轴。</p>
+<h3>全部关联检测的 PnP</h3>
+<p>下表均为唯一一对一正 IoU 关联对的有效 PnP。数值顺序为均值 / p95 / 最大值。</p>
+<p>冻结评分缺失帧为 0、失败帧为 0。4122 个关联对的 PnP 均有效且非有限计数为 0；同 selected 的 1649 对亦全部有效且非有限计数为 0。其余 35 对属于 selected 换目标，按定义标为 <code>not_eligible</code>，不计作无效 PnP。</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">有效关联 PnP</th>
+<th style="text-align: right;">Camera LOS（°）</th>
+<th style="text-align: right;">tvec 向量差 <code>‖tc−tr‖₂</code>（m）</th>
+<th style="text-align: right;">装甲 SO(3)（°）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calibration</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">0.09850082 / 0.19927257 / 0.24489497</td>
+<td style="text-align: right;">0.03871357 / 0.13671692 / 0.28492442</td>
+<td style="text-align: right;">43.363074 / 149.278992 / 153.827867</td>
+</tr>
+<tr>
+<td>fixed7</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.09654283 / 0.23948408 / 0.25722876</td>
+<td style="text-align: right;">0.04353271 / 0.16247806 / 0.25941129</td>
+<td style="text-align: right;">31.837077 / 78.999993 / 151.164262</td>
+</tr>
+<tr>
+<td>development14</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0.11443130 / 0.20070636 / 0.21360982</td>
+<td style="text-align: right;">0.04301232 / 0.14908138 / 0.17116739</td>
+<td style="text-align: right;">35.130184 / 110.151294 / 111.614981</td>
+</tr>
+<tr>
+<td>prior_evaluation14</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.11006002 / 0.22015691 / 0.34144368</td>
+<td style="text-align: right;">0.03884758 / 0.14618028 / 0.14750099</td>
+<td style="text-align: right;">37.033402 / 129.007741 / 150.701159</td>
+</tr>
+<tr>
+<td>new_evaluation14</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0.12090509 / 0.22643546 / 0.24436735</td>
+<td style="text-align: right;">0.04541078 / 0.14750099 / 0.24947022</td>
+<td style="text-align: right;">37.588135 / 111.614981 / 113.313722</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td style="text-align: right;">3849</td>
+<td style="text-align: right;">0.10348635 / 0.20250962 / 0.53099018</td>
+<td style="text-align: right;">0.04204937 / 0.14750099 / 0.38607600</td>
+<td style="text-align: right;">37.997160 / 113.314170 / 151.723067</td>
+</tr>
+<tr>
+<td>全片</td>
+<td style="text-align: right;">4122</td>
+<td style="text-align: right;">0.10356805 / 0.20315982 / 0.53099018</td>
+<td style="text-align: right;">0.04194774 / 0.14750099 / 0.38607600</td>
+<td style="text-align: right;">38.123949 / 113.816259 / 153.827867</td>
+</tr>
+</tbody>
+</table>
+<h3>selected 同目标的 PnP</h3>
+<p>selected 不同目标的 35 帧标为 <code>not_eligible</code>，不进入下表。数值顺序为均值 / p95 / 最大值。SO(3) 与 LOS、位置向量差分别解释。</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">有效 selected PnP</th>
+<th style="text-align: right;">Camera LOS（°）</th>
+<th style="text-align: right;">tvec 向量差 <code>‖tc−tr‖₂</code>（m）</th>
+<th style="text-align: right;">装甲 SO(3)（°）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calibration</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0.09308559 / 0.19829149 / 0.22692272</td>
+<td style="text-align: right;">0.01485015 / 0.03905035 / 0.04267363</td>
+<td style="text-align: right;">35.372349 / 79.751405 / 80.566795</td>
+</tr>
+<tr>
+<td>fixed7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.09311211 / 0.15104186 / 0.16473453</td>
+<td style="text-align: right;">0.01806956 / 0.03402488 / 0.03583261</td>
+<td style="text-align: right;">34.686079 / 74.379379 / 75.201874</td>
+</tr>
+<tr>
+<td>development14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.12190398 / 0.21304643 / 0.21360982</td>
+<td style="text-align: right;">0.02026457 / 0.04078028 / 0.04078028</td>
+<td style="text-align: right;">34.674622 / 78.117182 / 79.748413</td>
+</tr>
+<tr>
+<td>prior_evaluation14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.09824185 / 0.16399300 / 0.16473453</td>
+<td style="text-align: right;">0.01843503 / 0.03648865 / 0.04078028</td>
+<td style="text-align: right;">19.355814 / 68.252434 / 72.956386</td>
+</tr>
+<tr>
+<td>new_evaluation14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.08800765 / 0.16405004 / 0.16473453</td>
+<td style="text-align: right;">0.02198512 / 0.06300405 / 0.09444410</td>
+<td style="text-align: right;">30.727522 / 75.726854 / 78.893633</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td style="text-align: right;">1539</td>
+<td style="text-align: right;">0.09527848 / 0.19672469 / 0.34053210</td>
+<td style="text-align: right;">0.01810033 / 0.04078028 / 0.09639510</td>
+<td style="text-align: right;">33.239309 / 79.751405 / 83.909891</td>
+</tr>
+<tr>
+<td>全片</td>
+<td style="text-align: right;">1649</td>
+<td style="text-align: right;">0.09538073 / 0.19867272 / 0.34053210</td>
+<td style="text-align: right;">0.01802984 / 0.04078028 / 0.09639510</td>
+<td style="text-align: right;">33.200163 / 79.751405 / 83.909891</td>
+</tr>
+</tbody>
+</table>
+<h3>selected 同目标的检测分数与关键点</h3>
+<p>关键点统计采用四角点逐角 Euclidean 距离；全片关联分母为 <code>4122×4=16,488</code>，selected 分母为 <code>1649×4=6,596</code>，两者非有限计数均为 0，selected score 观测数为 1649。全片 selected 的每对四角最大距离另外统计为 1649 个，均值 <strong>2.270782 px</strong>、p95 <strong>2.828427 px</strong>、最大 <strong>4.472136 px</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">全部关联 score Δ 均值/p95/max</th>
+<th style="text-align: right;">全部关联关键点均值/p95/max（px）</th>
+<th style="text-align: right;">selected score Δ 均值/p95/max</th>
+<th style="text-align: right;">selected 关键点均值/p95/max（px）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calibration</td>
+<td style="text-align: right;">0.00959522 / 0.02343750 / 0.05468750</td>
+<td style="text-align: right;">1.211178 / 2.828427 / 4.472136</td>
+<td style="text-align: right;">0.00711946 / 0.01542969 / 0.01562500</td>
+<td style="text-align: right;">1.145792 / 2.828427 / 4.472136</td>
+</tr>
+<tr>
+<td>fixed7</td>
+<td style="text-align: right;">0.00917969 / 0.02382813 / 0.03125000</td>
+<td style="text-align: right;">1.211381 / 2.910613 / 4.472136</td>
+<td style="text-align: right;">0.00558036 / 0.00781250 / 0.00781250</td>
+<td style="text-align: right;">1.111750 / 2.621101 / 2.828427</td>
+</tr>
+<tr>
+<td>development14</td>
+<td style="text-align: right;">0.00781250 / 0.01679687 / 0.02343750</td>
+<td style="text-align: right;">1.453434 / 2.828427 / 4.472136</td>
+<td style="text-align: right;">0.00558036 / 0.01171875 / 0.01171875</td>
+<td style="text-align: right;">1.261073 / 2.828427 / 2.828427</td>
+</tr>
+<tr>
+<td>prior_evaluation14</td>
+<td style="text-align: right;">0.00695801 / 0.01347656 / 0.01562500</td>
+<td style="text-align: right;">1.396500 / 2.828427 / 4.472136</td>
+<td style="text-align: right;">0.00530134 / 0.00917969 / 0.01171875</td>
+<td style="text-align: right;">1.195668 / 2.384158 / 2.828427</td>
+</tr>
+<tr>
+<td>new_evaluation14</td>
+<td style="text-align: right;">0.01091452 / 0.01699219 / 0.13671875</td>
+<td style="text-align: right;">1.524158 / 3.121320 / 5.656854</td>
+<td style="text-align: right;">0.00480769 / 0.00781250 / 0.00781250</td>
+<td style="text-align: right;">1.378438 / 3.355635 / 4.000000</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td style="text-align: right;">0.00922115 / 0.02343750 / 0.16015625</td>
+<td style="text-align: right;">1.309117 / 2.828427 / 6.324555</td>
+<td style="text-align: right;">0.00675662 / 0.01562500 / 0.01953125</td>
+<td style="text-align: right;">1.188649 / 2.828427 / 4.472136</td>
+</tr>
+<tr>
+<td>全片</td>
+<td style="text-align: right;">0.00921788 / 0.02343750 / 0.16015625</td>
+<td style="text-align: right;">1.308885 / 2.828427 / 6.324555</td>
+<td style="text-align: right;">0.00672756 / 0.01562500 / 0.01953125</td>
+<td style="text-align: right;">1.188882 / 2.828427 / 4.472136</td>
+</tr>
+</tbody>
+</table>
+<h2>35 帧 selected 换目标分析</h2>
+<p>35 帧均有替代目标可关联，未出现 selected 等价目标缺失。20 帧在两个模型上都表现为严格分数次序反转：BF16 选中的目标分数高于替代目标，而 Candidate C strategy1 选中的另一个目标分数更高。严格反转帧中，BF16 分差为 <strong>0.00390625–0.01562500</strong>，Candidate C strategy1 分差为 <strong>0.00390625–0.01171875</strong>，均属于接近的候选竞争。</p>
+<p>15 帧为至少一侧分数相等的次序变化：Candidate C strategy1 侧打平 13 帧，BF16 侧打平 3 帧，其中 1 帧两侧同时打平。所有 35 帧中，两侧 selected 的 rank 都是 0，对应替代目标的 rank 都是 1；打平帧的顺序变化来自既有稳定排序规则。逐帧完整对象、四角、PnP 与分数保存在分析 JSON。</p>
+<p>记 <code>sel/eq</code> 分别为某侧 selected 分数和该侧相当于另一侧 selected 的替代目标分数。下表每格第二项为 rank；35 帧均满足 R <code>0/1</code>、C <code>0/1</code>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">帧</th>
+<th>判定</th>
+<th>BF16 sel/eq</th>
+<th>Candidate C strategy1 sel/eq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">945</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94531250 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">985</td>
+<td>打平</td>
+<td>c3 0.91406250 r0 / c1 0.91406250 r1</td>
+<td>c1 0.91015625 r0 / c3 0.89062500 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">986</td>
+<td>打平</td>
+<td>c4 0.94531250 r0 / c3 0.94140625 r1</td>
+<td>c3 0.93359375 r0 / c4 0.93359375 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">989</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">990</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">991</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">993</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.94921875 r1</td>
+<td>c3 0.94140625 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">994</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">995</td>
+<td>严格反转</td>
+<td>c4 0.96093750 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">997</td>
+<td>严格反转</td>
+<td>c4 0.96093750 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">998</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94531250 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">999</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1001</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94531250 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1002</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94140625 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1010</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.94921875 r1</td>
+<td>c3 0.94140625 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1013</td>
+<td>严格反转</td>
+<td>c3 0.92578125 r0 / c1 0.91796875 r1</td>
+<td>c1 0.91406250 r0 / c3 0.91015625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1080</td>
+<td>打平</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.93750000 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1084</td>
+<td>打平</td>
+<td>c4 0.94140625 r0 / c3 0.93750000 r1</td>
+<td>c3 0.93750000 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1194</td>
+<td>严格反转</td>
+<td>c4 0.96093750 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94921875 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1195</td>
+<td>严格反转</td>
+<td>c4 0.96093750 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1197</td>
+<td>严格反转</td>
+<td>c4 0.96093750 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1199</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1200</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1201</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1207</td>
+<td>严格反转</td>
+<td>c4 0.95703125 r0 / c3 0.95312500 r1</td>
+<td>c3 0.94531250 r0 / c4 0.94140625 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1223</td>
+<td>打平</td>
+<td>c3 0.95312500 r0 / c4 0.95312500 r1</td>
+<td>c4 0.94140625 r0 / c3 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1225</td>
+<td>打平</td>
+<td>c4 0.95312500 r0 / c3 0.94921875 r1</td>
+<td>c3 0.93750000 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1277</td>
+<td>打平</td>
+<td>c4 0.94140625 r0 / c3 0.93359375 r1</td>
+<td>c3 0.93359375 r0 / c4 0.93359375 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1288</td>
+<td>打平</td>
+<td>c4 0.94140625 r0 / c3 0.93359375 r1</td>
+<td>c3 0.93359375 r0 / c4 0.93359375 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1299</td>
+<td>严格反转</td>
+<td>c3 0.94531250 r0 / c4 0.93750000 r1</td>
+<td>c4 0.94140625 r0 / c3 0.92968750 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1337</td>
+<td>严格反转</td>
+<td>c4 0.94531250 r0 / c3 0.94140625 r1</td>
+<td>c3 0.94140625 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1360</td>
+<td>严格反转</td>
+<td>c4 0.95312500 r0 / c3 0.93750000 r1</td>
+<td>c3 0.94140625 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1362</td>
+<td>严格反转</td>
+<td>c4 0.94921875 r0 / c3 0.94140625 r1</td>
+<td>c3 0.94140625 r0 / c4 0.93359375 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1363</td>
+<td>严格反转</td>
+<td>c4 0.95312500 r0 / c3 0.94140625 r1</td>
+<td>c3 0.94140625 r0 / c4 0.93750000 r1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1458</td>
+<td>打平</td>
+<td>c3 0.94531250 r0 / c4 0.94531250 r1</td>
+<td>c4 0.93359375 r0 / c3 0.93359375 r1</td>
+</tr>
+</tbody>
+</table>
+<p>35 帧形成 23 个连续段，最长段长 3 帧。长度大于 1 的段为 985–986、989–991、993–995、997–999、1001–1002、1194–1195、1199–1201、1362–1363；其余段均为单帧。分组上，calibration 2 帧（993、1337），new_evaluation14 1 帧（1080），remainder 32 帧。</p>
+<p><img alt="换目标帧分析" src="../figures/target_change_events.png"></p>
+<h2>未关联检测定位</h2>
+<table>
+<thead>
+<tr>
+<th>帧</th>
+<th style="text-align: right;">侧</th>
+<th style="text-align: right;">rank</th>
+<th>class/color</th>
+<th style="text-align: right;">score</th>
+<th>bbox <code>[x,y,w,h]</code></th>
+<th>PnP</th>
+<th style="text-align: right;">同 class/color 最大 IoU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>947</td>
+<td style="text-align: right;">BF16</td>
+<td style="text-align: right;">2</td>
+<td>4/0</td>
+<td style="text-align: right;">0.56640625</td>
+<td><code>[195,326,56,17]</code></td>
+<td>有效</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1240</td>
+<td style="text-align: right;">Candidate C strategy1</td>
+<td style="text-align: right;">2</td>
+<td>0/0</td>
+<td style="text-align: right;">0.56640625</td>
+<td><code>[576,314,33,37]</code></td>
+<td>有效</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1332</td>
+<td style="text-align: right;">BF16</td>
+<td style="text-align: right;">2</td>
+<td>3/0</td>
+<td style="text-align: right;">0.71093750</td>
+<td><code>[152,322,61,25]</code></td>
+<td>有效</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1459</td>
+<td style="text-align: right;">Candidate C strategy1</td>
+<td style="text-align: right;">2</td>
+<td>4/0</td>
+<td style="text-align: right;">0.50000000</td>
+<td><code>[253,324,52,19]</code></td>
+<td>有效</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>这 4 个检测均非 selected。另一侧没有任何相同 class/color 检测形成正 IoU，因而未通过关联条件；也不存在“正 IoU 但落在阈值边缘”的同身份候选。calibration 中 Candidate C strategy1 的未关联检测位于帧 1240；其余三处位于 remainder。</p>
+<h2>最差帧与代表图</h2>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>指标</th>
+<th style="text-align: right;">最差帧</th>
+<th style="text-align: right;">数值</th>
+<th>同帧其他信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>selected 同目标</td>
+<td>Camera LOS</td>
+<td style="text-align: right;">878</td>
+<td style="text-align: right;">0.34053210°</td>
+<td><code>‖tc−tr‖₂</code> 0.03249858 m</td>
+</tr>
+<tr>
+<td>selected 同目标</td>
+<td>tvec 向量差 <code>‖tc−tr‖₂</code></td>
+<td style="text-align: right;">863</td>
+<td style="text-align: right;">0.09639510 m</td>
+<td>LOS 0.06281909°</td>
+</tr>
+<tr>
+<td>selected 同目标</td>
+<td>SO(3)</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">83.909891°</td>
+<td>LOS 0.15350339°；与平面 PnP 多解/对称解歧义相容，尚未逐对验证原因</td>
+</tr>
+<tr>
+<td>全部关联</td>
+<td>Camera LOS，rank 2/2</td>
+<td style="text-align: right;">840</td>
+<td style="text-align: right;">0.53099018°</td>
+<td><code>‖tc−tr‖₂</code> 0.02745094 m</td>
+</tr>
+<tr>
+<td>全部关联</td>
+<td>tvec 向量差 <code>‖tc−tr‖₂</code>，rank 1/1</td>
+<td style="text-align: right;">1471</td>
+<td style="text-align: right;">0.38607600 m</td>
+<td>LOS 0.06103278°</td>
+</tr>
+<tr>
+<td>全部关联</td>
+<td>SO(3)，rank 2/2</td>
+<td style="text-align: right;">584</td>
+<td style="text-align: right;">153.827867°</td>
+<td>独立于 LOS、位置向量差解读</td>
+</tr>
+<tr>
+<td>全部关联</td>
+<td>score 绝对差，rank 2/2</td>
+<td style="text-align: right;">1225</td>
+<td style="text-align: right;">0.16015625</td>
+<td>keypoint Euclidean 0 px</td>
+</tr>
+<tr>
+<td>全部关联</td>
+<td>四角关键点，rank 2/2</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: right;">6.324555 px</td>
+<td>最大单坐标差为 corner 1 x = 6 px</td>
+</tr>
+<tr>
+<td>裸张量</td>
+<td>keypoint 最大绝对坐标差</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">98.5</td>
+<td>不是检测或 PnP 角点误差</td>
+</tr>
+<tr>
+<td>裸张量</td>
+<td>color 最大绝对坐标差</td>
+<td style="text-align: right;">1070</td>
+<td style="text-align: right;">0.763671875</td>
+<td>相对 BF16 原始特征</td>
+</tr>
+<tr>
+<td>裸张量</td>
+<td>class 最大绝对坐标差</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">0.729492188</td>
+<td>相对 BF16 原始特征</td>
+</tr>
+</tbody>
+</table>
+<p>以下叠加图直接使用 640×480 原始 RGB 和两侧板端 helper。红线为 BF16，青色为 Candidate C strategy1；换目标帧高亮各自 selected，关键点最大帧高亮实际 worst 关联对的双侧 rank 2 检测及四角点。</p>
+<p><img alt="帧 1080：selected 由 class 4 变为 class 3" src="../figures/overlay_frame_001080.png"></p>
+<p><img alt="帧 878：selected 最大 LOS 差" src="../figures/overlay_frame_000878.png"></p>
+<p><img alt="帧 863：selected 最大位置向量差 ‖tc−tr‖₂" src="../figures/overlay_frame_000863.png"></p>
+<p><img alt="帧 843：全部关联检测最大关键点差，双侧 rank 2" src="../figures/overlay_frame_000843_associated_keypoint.png"></p>
+<p>帧 843 的高亮对象是双侧 rank 2、class 1、color 0、size 1 的关联对，并非 selected；两侧 selected 都是 rank 0、class 3。最大差位于 corner 1：候选相对 BF16 的 dx=-6 px、dy=+2 px，Euclidean 距离为 <strong>6.324555 px</strong>。图中的固定注释框和局部放大同时给出四角坐标、dx、dy 和距离。</p>
+<h2>原始张量保真度</h2>
+<p>每个特征行 6300 个值。逐帧颜色 4 行、类别 9 行、关键点 8 行，共 21 行、132,300 个值；1684 帧合计 222,793,200 个值。</p>
+<table>
+<thead>
+<tr>
+<th>特征区</th>
+<th style="text-align: right;">每帧行数</th>
+<th style="text-align: right;">1684 帧值数</th>
+<th style="text-align: right;">平均绝对差</th>
+<th style="text-align: right;">最大绝对差</th>
+<th style="text-align: right;">最大帧</th>
+<th style="text-align: right;">非有限值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>color</td>
+<td style="text-align: right;">0–3（4 行）</td>
+<td style="text-align: right;">42,436,800</td>
+<td style="text-align: right;">0.000036884991</td>
+<td style="text-align: right;">0.763671875</td>
+<td style="text-align: right;">1070</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>class</td>
+<td style="text-align: right;">4–12（9 行）</td>
+<td style="text-align: right;">95,482,800</td>
+<td style="text-align: right;">0.000004113312</td>
+<td style="text-align: right;">0.729492188</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>keypoint</td>
+<td style="text-align: right;">13–20（8 行）</td>
+<td style="text-align: right;">84,873,600</td>
+<td style="text-align: right;">2.668240369</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>全部</td>
+<td style="text-align: right;">21 行</td>
+<td style="text-align: right;">222,793,200</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>全部裸张量中，位模式完全相同的值为 <strong>33,347,239 / 222,793,200，14.9678%</strong>；其余值存在至少一个 bit 差异。该指标衡量原始特征保真度，不单独表示检测精度。</p>
+<h2>28 个 frame-side 的板端 OpenCV 4.9 兼容性</h2>
+<p>new_evaluation14 固定帧为 0、26、280、320、680、720、822、862、1080、1120、1380、1420、1580、1620。两模型共 28 个 frame-side，涉及 28 个 raw/helper 文件对和 112 个物理文件；新旧证据均为板端 OpenCV 4.9.0。</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw SHA-256 相同</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>raw float32 位模式相同</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>float32 位差总数</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>detections</code> 数值、顺序、PnP 字段完全相同</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>selected 旧字段共同部分完全相同</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>语义兼容检查通过</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>selected PnP corners 与生产排序对应项一致</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+</tbody>
+</table>
+<p>新 helper 的整个 JSON SHA-256 在 28/28 个文件上都不同，原因是 tensor/source 路径和运行元信息不同，且新 selected 增加了 <code>corners_px</code> 与 <code>pose_fields_match_ranked_detection</code>。旧 selected 字段没有缺失。新 <code>selected.corners_px</code> 的正确对照是 <code>detections[selected.detection_rank].pnp.corners_px</code>，不是原始 <code>detection.points</code> 张量顺序；按生产 PnP 绑定检查为 28/28。旧 14 帧证据未修改。</p>
+<h2>旧 14 帧复现对照</h2>
+<p>旧板端参考 <code>board/sessions/20261102T113950-724336ff</code> 记录 34/34 检测关联、14 对双方 PnP 有效、13 帧 same selected、1 帧换目标。新全片 new_evaluation14 得到相同的 34/34 关联和 13/14 same selected；换目标帧同为 1080，BF16 为 class 4，Candidate C strategy1 为 class 3。</p>
+<table>
+<thead>
+<tr>
+<th>旧 14 帧参考</th>
+<th style="text-align: right;">数值</th>
+<th style="text-align: right;">新全片 new_evaluation14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同目标 selected LOS 均值</td>
+<td style="text-align: right;">0.088008°</td>
+<td style="text-align: right;">0.08800765°</td>
+</tr>
+<tr>
+<td>同目标 selected LOS p95</td>
+<td style="text-align: right;">0.164050°</td>
+<td style="text-align: right;">0.16405004°</td>
+</tr>
+<tr>
+<td>同目标 selected LOS 最大</td>
+<td style="text-align: right;">0.164735°</td>
+<td style="text-align: right;">0.16473453°</td>
+</tr>
+<tr>
+<td>同目标 selected <code>‖tc−tr‖₂</code> 均值</td>
+<td style="text-align: right;">0.021985 m</td>
+<td style="text-align: right;">0.02198512 m</td>
+</tr>
+<tr>
+<td>同目标 selected <code>‖tc−tr‖₂</code> p95</td>
+<td style="text-align: right;">0.063004 m</td>
+<td style="text-align: right;">0.06300405 m</td>
+</tr>
+<tr>
+<td>同目标 selected <code>‖tc−tr‖₂</code> 最大</td>
+<td style="text-align: right;">0.094444 m</td>
+<td style="text-align: right;">0.09444410 m</td>
+</tr>
+</tbody>
+</table>
+<p>这组数字用于核对同一固定片段、同一输入下的复现一致性。</p>
+<h2>性能证据</h2>
+<p>既有 Candidate C strategy1 性能来自固定七张 PPM 以及 pose、terrain、camera 回放配置：camera 30 Hz、ToF 每路 15 Hz、<code>frames_preload=1</code>、<code>pipeline_slots=1</code>。每组按 ABBAAB 执行三次独立 20 秒。完成视觉结果的 FPS 均值为 <strong>26.316516</strong>，范围 <strong>26.199861–26.399829</strong>；forward 均值 <strong>33.24498 ms</strong>，CPU <strong>18.5893%</strong>，peak RSS <strong>54802.7 KiB</strong>。</p>
+<p>来源为 <code>docs/research-20261102/npu-aim/compiler-scheduling-followup.md</code>，SHA-256 <code>277f2f5cae6d8cbe051eccc05c1eb3d8ecb3633623ac38039062e31eb69c84c6</code>。</p>
+<p>该结果不包含 NAC1 全片采集中的 SSH 回压、fsync 和 OpenCV helper 输出开销，采集耗时不能作为新的 26 FPS 吞吐复测。相机和 ToF 均未接入，性能与精度解释只适用于固定回放输入。</p>
+<h2>历史失败与 240 帧资源诊断</h2>
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>事实</th>
+<th>解释边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次全片 <code>20261102T122443-63d77a2f</code></td>
+<td>BF16 runner 真实 exit 135，stderr 为 <code>Bus error</code></td>
+<td>直接记录到的首次 full-run 失败</td>
+</tr>
+<tr>
+<td>第二次长跑 <code>20261102T053307-4c094c41</code></td>
+<td>999 个 <code>frame_end</code>（0–998），帧 999 停在 <code>output_open_begin</code>；exit 不可得</td>
+<td>不能称为已证明的第二次 SIGBUS</td>
+</tr>
+<tr>
+<td>重启后保全 <code>20261102T212517-reboot-recovery</code></td>
+<td>606 个旧 raw；595 个正常，529,200 bytes/个；11 个 0-byte；缺少 606–1683</td>
+<td>空文件只作为观测数据，不能归因原 SIGBUS 或作为根因</td>
+</tr>
+<tr>
+<td>240 帧诊断 <code>20261102T213555-240frame-run</code></td>
+<td>240/240 输出，runner exit 0；261 个下载文件复检零差</td>
+<td>该短跑已完成，未推导原崩溃根因</td>
+</tr>
+<tr>
+<td>240 帧 FD/mapping</td>
+<td>FD 帧 20/220 为 10/10；soft/hard 1024/4096；file-nr 237/237；maps 34/34；匿名映射跨度 +925,696 B；VmSize 两端均 20,396 KiB</td>
+<td>两时点外部采样非原子，不能称已排除所有资源或映射问题</td>
+</tr>
+</tbody>
+</table>
+<p>240 帧诊断没有覆盖完整 1684 帧，也没有逐帧跟踪 FD 或映射增长，因此不能据此宣称泄漏已排除。历史 <code>precision_pass=false</code> 作为独立的旧记录保留。</p>
+<h2>限制与验收状态</h2>
+<ul>
+<li>无人工 GT；唯一 class/color/size selected 和正 IoU 一对一关联是相对比较规则。相机和 ToF 未接入，不能据此宣称实物场景的 PnP、瞄准方向或传感器精度通过。</li>
+<li>SO(3) 是不可用于瞄准精度的诊断旋转量；其大角度差与平面 PnP 多解/对称解歧义相容，尚未逐对验证原因，也不并入 LOS 或位置向量差。</li>
+<li>余下 1571 帧是“不在五个已列子集内”，不能据此推断其训练使用情况。</li>
+<li>当前验收字段为 <code>precision_pass=null</code>、<code>precision_status=not_assessed</code>、<code>absolute_gate=null</code>、<code>absolute_accuracy_claim=false</code>。</li>
+</ul>
+<h2>复现路径与证据</h2>
+<p>冻结评分命令如下，未指定 label 时使用 scorer 默认的 <code>baseline_bf16</code> 与 <code>candidate_c_strategy1</code>，未指定 <code>--only-group</code> 时覆盖全部 1684 帧：</p>
+<pre><code class="language-powershell">$ErrorActionPreference = 'Stop'
+$PSDefaultParameterValues['*:Encoding'] = 'utf8'
+$python = 'C:\Users\liu\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe'
+$arguments = @(
+  'D:\Robomaster code\drone\work\npu-aim-fps-20261102\candidate-c-accuracy-acceptance\scoring\score_full_video.py'
+  '--manifest'
+  'D:\Robomaster code\drone\work\npu-aim-fps-20261102\candidate-c-accuracy-acceptance\data\full-video-manifest.json'
+  '--results-root'
+  'D:\Robomaster code\drone\work\npu-aim-fps-20261102\stream-capture\board-sessions\20261102T215524-full-video\results'
+  '--output-dir'
+  'D:\Robomaster code\drone\work\npu-aim-fps-20261102\candidate-c-accuracy-acceptance\full-video-final-review\reproduction-score'
+)
+&amp; $python @arguments
+$scoreExit = $LASTEXITCODE
+if ($scoreExit -ne 0) {
+  throw &quot;score_full_video.py failed with exit $scoreExit&quot;
+}
+</code></pre>
+<p>原始评分输出为 <code>work/npu-aim-fps-20261102/candidate-c-accuracy-acceptance/full-video-final-review/scoring/20261102T222957-all1684-frozen</code>；复现写独立目录。原始评分命令真实退出码为 0。scorer 仅依赖 Python 标准库与 NumPy；评分运行环境为 Python 3.12.10、NumPy 2.5.2。冻结实现中 <code>delta = tc−tr</code>，<code>tvec_norm_delta_m = ||delta||₂</code>、<code>depth_delta_m = |delta.z|</code>、<code>reference_range_m = ||tr||₂</code>。</p>
+<p>评分使用的 PnP 与 selected 参数来自包内固定配置 <a href="../evidence/frozen/config/npu-vision.json">npu-vision.json</a>，原始运行路径为 <code>work/npu-aim-fps-20261101/phase3/runs/model-pair-sync-v2/npu-vision.json</code>，SHA-256 为 <code>485ab561d72dc8ae75aabeb8beec09e69fd3eee6c375b7bb8aaa16017df2a729</code>。相机内参为 <code>fx=520.0, fy=515.0, cx=319.5, cy=239.5</code>，畸变系数为 <code>[-0.275, 0.115, 0.0013, -0.0008, -0.021]</code>。</p>
+<p>小装甲模型点为 <code>(-0.058, +0.0275, 0)</code>、<code>(-0.058, -0.0275, 0)</code>、<code>(+0.058, -0.0275, 0)</code>、<code>(+0.058, +0.0275, 0)</code> m，对应宽 116 mm、高 55 mm；大装甲为宽 200 mm、高 55 mm，其中宽度是配置中明确标注的占位量。对象坐标为板心原点、x 向右、y 向下、z=0 装甲平面，点序为左下、左上、右上、右下。NPU 张量点序为左上、左下、右下、右上，PnP 前以 <code>[1,0,3,2]</code> 重排。相机到车体系使用配置中的示例旋转矩阵 <code>[[0,0,1],[-1,0,0],[0,-1,0]]</code> 和平移 <code>[0.052,0,0]</code> m。以上是固定基准假设，不是实机标定。</p>
+<p>PnP 调用 <code>cv::solvePnPGeneric(..., cv::SOLVEPNP_IPPE)</code>，保留所有对象点正深度且重投影 RMS 最小的解。生产 selected 规则为 score threshold <code>0.5</code>、NMS IoU threshold <code>0.2</code>、<code>my_color=2</code>（同时保留红蓝两队颜色）、未配置 <code>allowed_class_ids</code>；检测按分数降序稳定排序，首个 PnP 有效的可用检测成为 selected。helper 以 <code>detections[selected.detection_rank]</code> 对 selected 的 class/color/size/score、PnP 和 <code>corners_px</code> 做位级绑定校验；scorer 另以唯一 class/color/size 和同 class/color 正 IoU 一对一关联判定 selected 是否指向同一目标。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>路径</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结评分 aggregate</td>
+<td><a href="../evidence/scoring/aggregate.json">aggregate.json</a></td>
+<td><code>d4fffad79066191df685d966d3d2af81c8c5d279d0d1d1a7a0e2d9a46e3a32d8</code></td>
+</tr>
+<tr>
+<td>详细分析</td>
+<td><a href="../evidence/analysis/full-video-analysis.json">full-video-analysis.json</a></td>
+<td><code>7374e986f837e94e6f30386ed1aebff644d4ac553fdc79db1dc6c0425cd05218</code></td>
+</tr>
+<tr>
+<td>分析摘要</td>
+<td><a href="../evidence/analysis/full-video-analysis-summary.json">full-video-analysis-summary.json</a></td>
+<td><code>bca37c832f1010a4735a471175bdaaac20c2710f1468042e9bdc058a975611c3</code></td>
+</tr>
+<tr>
+<td>28 frame-side parity v1</td>
+<td><a href="../evidence/parity/new-evaluation14-board-parity.json">new-evaluation14-board-parity.json</a></td>
+<td><code>df000c0cef469922c8de3a9d0f07023aab2733951a6592e8686608ec48346dff</code></td>
+</tr>
+<tr>
+<td>selected 生产 corners 绑定 v2</td>
+<td><a href="../evidence/parity/new-evaluation14-production-corner-binding-v2.json">new-evaluation14-production-corner-binding-v2.json</a></td>
+<td><code>edfe4bf0ecec4597486b63395c384c346efbde10b4ab005aac3e79c8399596e7</code></td>
+</tr>
+<tr>
+<td>BF16 采集 host receipt</td>
+<td><a href="../evidence/capture/baseline_bf16.20261102T215524-baseline.host-receipt.json">baseline host receipt</a></td>
+<td><code>09e926ea7ba3e699e58de1485f7b7cfc9995024576c8b8a3d3051560d3a3bbd1</code></td>
+</tr>
+<tr>
+<td>Candidate C 采集 host receipt</td>
+<td><a href="../evidence/capture/candidate_c_strategy1.20261102T215524-candidate.host-receipt.json">candidate host receipt</a></td>
+<td><code>a1d882f6f232e5f692eb5408d094cc4b9c8b5f6ae457d9438f98ba11c58f0a69</code></td>
+</tr>
+<tr>
+<td>评分真实退出码</td>
+<td><a href="../evidence/scoring/runner.exit.txt">runner.exit.txt</a></td>
+<td>内容为 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>冻结输入 SHA-256：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../evidence/frozen/data/full-video-manifest.json">full-video-manifest.json</a></td>
+<td><code>cb24949a0311f7488c9dcd0c8800abe4d28cef587b3d967177b880781f27e16a</code></td>
+</tr>
+<tr>
+<td><a href="../evidence/frozen/protocol/full-video-protocol.json">full-video-protocol.json</a></td>
+<td><code>b03bff8997ac1abfb8242c329c9e47fc167e13e008f9654b746f4598d5c47892</code></td>
+</tr>
+<tr>
+<td><a href="../evidence/frozen/protocol/CONTRACT.md">CONTRACT.md</a></td>
+<td><code>5085d3e36235defbcadc969d1481cbd8e3cbafc9e25a74d8660f432307927814</code></td>
+</tr>
+<tr>
+<td><a href="../evidence/frozen/scoring/score_full_video.py">score_full_video.py</a></td>
+<td><code>c7d7217e8a30dea4a10100e5b481bc6dbd961176135083aa77e31d0d9f535077</code></td>
+</tr>
+</tbody>
+</table>
+<p>固定 PnP、生产 selected 与 helper 绑定来源（包内证据或原始运行路径）：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../evidence/frozen/config/npu-vision.json">npu-vision.json</a></td>
+<td><code>485ab561d72dc8ae75aabeb8beec09e69fd3eee6c375b7bb8aaa16017df2a729</code></td>
+</tr>
+<tr>
+<td>原始运行路径（包外）<code>simulation/companion/src/rm_auto_aim.cpp</code></td>
+<td><code>8786d9e69482c17ec44c4c0e867725016b15d99101e061617f13d68298059b33</code></td>
+</tr>
+<tr>
+<td>原始运行路径（包外）<code>simulation/companion/src/npu_vision.cpp</code></td>
+<td><code>f9aa77ecd7b4e95857c30372d7971a1f297cdd2701faacdc6ae1d82aafc47c88</code></td>
+</tr>
+<tr>
+<td>原始运行路径（包外）<code>work/npu-aim-fps-20261102/candidate-c-accuracy-acceptance/board/full-video/collector/raw_acceptance_helper_batch.cpp</code></td>
+<td><code>697d0c06705078a7eb095b55103bc99ab60a0943a25455493503d976d711a510</code></td>
+</tr>
+<tr>
+<td>原始运行路径（包外）<code>work/npu-aim-fps-20261102/candidate-c-accuracy-acceptance/board/full-video/sigbus-diagnostic/source/npu_armor_decode.hpp</code></td>
+<td><code>7408637ffa700fead9f8c71a589ff4ab76f0fd08eea36ca0a2de33eb3a32241d</code></td>
+</tr>
+<tr>
+<td>原始运行路径（包外）<code>work/npu-aim-fps-20261102/candidate-c-accuracy-acceptance/board/full-video/sigbus-diagnostic/source/npu_armor_decode.cpp</code></td>
+<td><code>bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0</code></td>
+</tr>
+</tbody>
+</table>
+<p>图表 PNG 均保留同名的可导出 PDF：</p>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>PNG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>selected LOS/位置向量差随帧</td>
+<td><code>figures/selected_los_tvec_by_frame.png</code></td>
+</tr>
+<tr>
+<td>selected LOS/位置向量差直方图</td>
+<td><code>figures/selected_los_tvec_histograms.png</code></td>
+</tr>
+<tr>
+<td>分组 selected 汇总</td>
+<td><code>figures/group_selected_summary.png</code></td>
+</tr>
+<tr>
+<td>35 帧换目标事件</td>
+<td><code>figures/target_change_events.png</code></td>
+</tr>
+<tr>
+<td>帧 1080 换目标</td>
+<td><code>figures/overlay_frame_001080.png</code></td>
+</tr>
+<tr>
+<td>帧 878 最大 selected LOS</td>
+<td><code>figures/overlay_frame_000878.png</code></td>
+</tr>
+<tr>
+<td>帧 863 最大 selected 位置向量差</td>
+<td><code>figures/overlay_frame_000863.png</code></td>
+</tr>
+<tr>
+<td>帧 843 最大关联关键点差</td>
+<td><code>figures/overlay_frame_000843_associated_keypoint.png</code></td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

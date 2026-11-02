@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "name": "candidate_c_strategy1_relative_fidelity_full_video",
+  "scope": "All 1684 source-video frames, scored relative to historical BF16; descriptive fidelity only, never an absolute-precision pass.",
+  "source_video": {
+    "path": "D:\\Robomaster code\\drone\\build\\downloads\\npu-models\\armor_plates.mp4",
+    "sha256": "a1e2f8ba8aeed2843bd5e6b6aa6f75aab7089eb061dc8baf0eee2c904c4e8c1d",
+    "frame_count": 1684,
+    "fps": 24.0,
+    "width": 640,
+    "height": 480,
+    "fourcc": "h264",
+    "backend": "FFMPEG"
+  },
+  "decoder": {
+    "library": "opencv-python",
+    "version": "5.0.0",
+    "backend": "FFMPEG",
+    "read": "sequential VideoCapture.read, frame indices 0..1683",
+    "seeking": "none",
+    "decoded_frame_layout": "BGR uint8 HxWx3",
+    "canonical_frame_layout": "RGB uint8 HxWx3, C row-major"
+  },
+  "preprocessing": {
+    "source": "D:\\Robomaster code\\drone\\scripts\\npu_armor_datasets.py",
+    "source_sha256": "2b8f99707dc92b969cf377e727bbb312b7168211c881644133fb9682a4bbbe66",
+    "source_color": "BGR video frame",
+    "network_color": "RGB",
+    "resize": "cv2.INTER_LINEAR",
+    "letterbox": "keep aspect ratio, centered, 640x480, fill 124",
+    "dtype": "float32",
+    "normalization": "channel value / 255.0",
+    "layout": "NCHW",
+    "shape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "f32_bytes_per_frame": 3686400
+  },
+  "models": {
+    "reference": {
+      "name": "historical_bf16",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-target-shift\\baseline\\infantry_v8n_cv181x_BF16.cvimodel",
+      "sha256": "dab544c5f8ff986d2afd937b7b9211ea10e4854546a097d6289d02df6e531d88"
+    },
+    "candidate": {
+      "name": "candidate_c_strategy1",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\npu-forward-strategy1\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    }
+  },
+  "decode_contract": {
+    "score_threshold": 0.5,
+    "nms_iou_threshold": 0.2,
+    "features": 21,
+    "candidate_rows": 6300,
+    "output_name": "graph_output_cast_0_Concat_f32",
+    "detection_semantics": "Preserve every detection, order, score, class/color/size, grid index when emitted, four points, and selected PnP in the board helper output."
+  },
+  "association": {
+    "name": "same_class_color_positive_iou_one_to_one",
+    "reference_iteration_order": "decoded reference detection order",
+    "candidate_eligible": "same class_id and color_id, positive bbox IoU, not already consumed",
+    "choice": "maximum IoU; ties use lower candidate detection order",
+    "duplicate_pairing": "forbidden",
+    "semantic_limit": "A positive-IoU association is a reference-relative heuristic, not physical ground truth or a true-positive label."
+  },
+  "selected_identity": {
+    "key": [
+      "class_id",
+      "color_id",
+      "size"
+    ],
+    "uniqueness": "The selected class/color/size must occur exactly once among the post-decode detections after score/color/NMS filtering and before allowed-class and PnP selection on each side.",
+    "geometry": "The unique selected detections on both sides must be the same positive-IoU one-to-one associated pair.",
+    "matched_success": "Requires both selected PnP results valid, both identities unique, equal class/color/size, and a geometry-confirmed association.",
+    "nonmatch_categories": [
+      "no_detection",
+      "invalid_pnp",
+      "ambiguous_identity",
+      "missing_identity",
+      "selected_changed",
+      "selected_geometry_unconfirmed"
+    ],
+    "outcome_counts": [
+      "both_no_target",
+      "one_side_no_target",
+      "both_missing_selected",
+      "ambiguous_identity",
+      "both_invalid",
+      "one_side_invalid",
+      "same_associated_selected",
+      "different_selected",
+      "same_identity_association_unconfirmed",
+      "other_unresolved"
+    ]
+  },
+  "keypoint_metrics": {
+    "single_coordinate_abs_px": "legacy absolute x or y component difference",
+    "euclidean_point_px": "sqrt(dx^2 + dy^2) for each associated corner",
+    "euclidean_summary": [
+      "rms",
+      "p50",
+      "p95",
+      "max"
+    ]
+  },
+  "pnp_metrics": {
+    "associated_all": "Every one-to-one associated pair with both detection-level PnP results valid is summarized separately.",
+    "selected_associated": "Selected identity and association match, and both selected PnP results are valid.",
+    "mixing_rule": "Different selected objects remain selected-outcome records and are excluded from selected PnP geometry summaries.",
+    "translation": "position_camera_m difference; norm tvec, XY norm, absolute depth, and norm tvec divided by finite positive reference range",
+    "reprojection_error": {
+      "signed_delta_px": "candidate reprojection error minus reference",
+      "absolute_delta_px": "absolute value of the signed difference"
+    },
+    "rotation": {
+      "field": "rotation_camera_from_object",
+      "metric": "SO(3) geodesic angle in degrees",
+      "source": "diagnostic R from a repeated IPPE solve using the same parameters and bit-checked against the production tvec, reprojection RMS, and corners",
+      "production_api_output": false,
+      "missing_policy": "count as unavailable; never infer rotation from rvec component differences",
+      "interpretation": "Armor orientation difference; it is not the camera LOS aiming direction difference and is not directly consumed by production."
+    },
+    "camera_los_angle": {
+      "definition": "atan2(norm(t_ref cross t_cand), dot(t_ref, t_cand)) in degrees for the same associated target with both PnP results valid",
+      "availability": "both tvec norms finite and greater than zero",
+      "summary": [
+        "count",
+        "mean",
+        "p50",
+        "p95",
+        "max"
+      ],
+      "distinction": "camera LOS direction difference, separate from armor SO(3) orientation difference"
+    }
+  },
+  "groups": {
+    "calibration": {
+      "frames": [
+        73,
+        87,
+        101,
+        115,
+        129,
+        143,
+        157,
+        171,
+        185,
+        199,
+        213,
+        227,
+        362,
+        375,
+        389,
+        403,
+        417,
+        431,
+        445,
+        459,
+        473,
+        487,
+        501,
+        515,
+        529,
+        543,
+        556,
+        570,
+        584,
+        598,
+        612,
+        626,
+        761,
+        775,
+        910,
+        924,
+        938,
+        952,
+        965,
+        979,
+        993,
+        1007,
+        1021,
+        1035,
+        1170,
+        1184,
+        1198,
+        1212,
+        1226,
+        1240,
+        1254,
+        1267,
+        1281,
+        1295,
+        1309,
+        1323,
+        1337,
+        1472,
+        1486,
+        1500,
+        1514,
+        1528,
+        1663,
+        1677
+      ],
+      "count": 64,
+      "source": "D:\\Robomaster code\\drone\\docs\\research-20261101\\npu-aim\\calibration-manifest.json",
+      "source_sha256": "b745f00bc70b1358c39b8b281bef94ac36011b75e216407c66c1c848ab035982"
+    },
+    "fixed7": {
+      "frames": [
+        6,
+        300,
+        700,
+        842,
+        1100,
+        1400,
+        1600
+      ],
+      "count": 7,
+      "source": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-target-shift\\heldout-index.json",
+      "source_sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+    },
+    "development14": {
+      "frames": [
+        18,
+        24,
+        255,
+        270,
+        655,
+        670,
+        797,
+        812,
+        1055,
+        1070,
+        1355,
+        1370,
+        1555,
+        1570
+      ],
+      "count": 14,
+      "source": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-target-shift\\heldout-index.json",
+      "source_sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+    },
+    "prior_evaluation14": {
+      "frames": [
+        36,
+        51,
+        330,
+        345,
+        730,
+        745,
+        872,
+        887,
+        1130,
+        1145,
+        1430,
+        1445,
+        1630,
+        1645
+      ],
+      "count": 14,
+      "source": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-target-shift\\heldout-index.json",
+      "source_sha256": "ec78dcccdf6def9109682197da4d91bb80323b0234cdace30f94d4853c28ba59"
+    },
+    "new_evaluation14": {
+      "frames": [
+        0,
+        26,
+        280,
+        320,
+        680,
+        720,
+        822,
+        862,
+        1080,
+        1120,
+        1380,
+        1420,
+        1580,
+        1620
+      ],
+      "count": 14,
+      "source": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\quantization-activation-only\\evaluation-index-frozen.json",
+      "source_sha256": "80182ebe544ddadd29130c1e134e18941ccc8f4d8d3d3facf67688236c07273b"
+    }
+  },
+  "group_flags_are_non_exclusive": true,
+  "remainder_rule": "remainder_not_in_known_subsets is true only when calibration, fixed7, development14, prior_evaluation14, and new_evaluation14 are all false",
+  "group_counts": {
+    "calibration": 64,
+    "fixed7": 7,
+    "development14": 14,
+    "prior_evaluation14": 14,
+    "new_evaluation14": 14,
+    "all_frames": 1684,
+    "remainder_not_in_known_subsets": 1571
+  },
+  "storage_policy": {
+    "stored_frame_format": "lossless RGB24 raw bytes",
+    "stored_rgb_bytes": 1551974400,
+    "f32_full_copy_bytes_avoided": 6207897600,
+    "f32_tensor_storage": "hash only; regenerate from RGB with frozen preprocessing"
+  },
+  "legacy_selection_gates": {
+    "scope": "fixed7 plus development14 only, exactly as originally defined",
+    "gates": [
+      "frames 842 and 1100 select the same legacy selected identity as BF16",
+      "development selected agreement is not lower than INT8 v2",
+      "development matched detection count is not lower than INT8 v2",
+      "development matched score max is not greater than INT8 v2 plus 0.02",
+      "development matched keypoint single-coordinate max is not greater than INT8 v2 plus 1.0 px"
+    ],
+    "deployment_gate": false,
+    "raw_grid_identity": "Historical gate records may retain the original candidate/grid identity; full-frame selected identity uses class/color/size uniqueness plus geometry."
+  },
+  "results_layout": {
+    "root_argument": "--results-root",
+    "reference_label": "baseline_bf16",
+    "candidate_label": "candidate_c_strategy1",
+    "helper_json": "<label>/frame_%06d.helper.json",
+    "tensor": "<label>/frame_%06d.raw.bin",
+    "helper_json_fallback": "<label>/frame_%06d.json",
+    "tensor_fallback": [
+      "<label>/frame_%06d.bin",
+      "<label>/frame_%06d.npz"
+    ]
+  },
+  "precision_pass": null,
+  "absolute_accuracy_claim": false,
+  "current_named_subset_coverage": "The five named subsets are disjoint and cover 113 frames; the current remainder contains the other 1571 frames.",
+  "precision_status": "not_assessed",
+  "absolute_gate": null
+}

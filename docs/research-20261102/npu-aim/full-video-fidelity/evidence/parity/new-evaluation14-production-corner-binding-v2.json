@@ -1,0 +1,1242 @@
+{
+  "schema": "candidate-c-new-eval14-production-corner-binding-audit/v2",
+  "v1_receipt_retained": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\candidate-c-accuracy-acceptance\\full-video-final-review\\evidence\\new-evaluation14-board-parity.json",
+  "definition": "selected.corners_px is compared with detections[selected.detection_rank].pnp.corners_px; detection.points is the unsorted tensor keypoint list and is not the production-corner binding target",
+  "comparison_count": 28,
+  "matching_count": 28,
+  "all_match": true,
+  "rows": [
+    {
+      "label": "baseline_bf16",
+      "frame": 0,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000000.helper.json",
+      "helper_sha256": "496d44e31dacd8c14b515be7aa7fec6488dc672b40a361cd63a1d839ac79bcc9",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          338.0,
+          332.0
+        ],
+        [
+          338.0,
+          310.0
+        ],
+        [
+          394.0,
+          310.0
+        ],
+        [
+          394.0,
+          330.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          338.0,
+          332.0
+        ],
+        [
+          338.0,
+          310.0
+        ],
+        [
+          394.0,
+          310.0
+        ],
+        [
+          394.0,
+          330.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 26,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000026.helper.json",
+      "helper_sha256": "928446a7313c03e59283b59052898da5712297f17c28619232af7b4810aa1b6c",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          316.0,
+          342.0
+        ],
+        [
+          314.0,
+          318.0
+        ],
+        [
+          370.0,
+          318.0
+        ],
+        [
+          372.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          316.0,
+          342.0
+        ],
+        [
+          314.0,
+          318.0
+        ],
+        [
+          370.0,
+          318.0
+        ],
+        [
+          372.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 280,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000280.helper.json",
+      "helper_sha256": "681ea3169e80121597eca605790bedf379d3dc7ff9dee763cff0ea47bebf88d7",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          310.0,
+          340.0
+        ],
+        [
+          310.0,
+          320.0
+        ],
+        [
+          364.0,
+          318.0
+        ],
+        [
+          366.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          310.0,
+          340.0
+        ],
+        [
+          310.0,
+          320.0
+        ],
+        [
+          364.0,
+          318.0
+        ],
+        [
+          366.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 320,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000320.helper.json",
+      "helper_sha256": "11cc8986bdec913aa29b5999e5c1733ac8ae2abd3f59a6f2ecec0fe9b3b84a1a",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          212.0,
+          342.0
+        ],
+        [
+          210.0,
+          320.0
+        ],
+        [
+          268.0,
+          318.0
+        ],
+        [
+          268.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          212.0,
+          342.0
+        ],
+        [
+          210.0,
+          320.0
+        ],
+        [
+          268.0,
+          318.0
+        ],
+        [
+          268.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 680,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000680.helper.json",
+      "helper_sha256": "ac6c80a1ae1cb5003aea3bd01a8081b23b461cceab5e9593c35d3736aa1c4e80",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          370.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          370.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 720,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000720.helper.json",
+      "helper_sha256": "c65038e4b02cd91b0ff7b6dd9efc3cd457f049ad569a68cec4c4478844d72376",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 822,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000822.helper.json",
+      "helper_sha256": "e73375f21c8e290e1560222181c17b48adca3b968dbeec40c7a5a7ea9071ff29",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          314.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          370.0,
+          318.0
+        ],
+        [
+          370.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          314.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          370.0,
+          318.0
+        ],
+        [
+          370.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 862,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_000862.helper.json",
+      "helper_sha256": "bcabf1ebc5dfce29d8eeee7828185833e62498317d8fe34865d43423f8a6b63d",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          516.0,
+          330.0
+        ],
+        [
+          520.0,
+          310.0
+        ],
+        [
+          604.0,
+          326.0
+        ],
+        [
+          600.0,
+          346.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          516.0,
+          330.0
+        ],
+        [
+          520.0,
+          310.0
+        ],
+        [
+          604.0,
+          326.0
+        ],
+        [
+          600.0,
+          346.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1080,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001080.helper.json",
+      "helper_sha256": "a34579f9dfccebdf5081ffafd4501ba3517001faac63f4e68f2f9487534b1443",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          410.0,
+          344.0
+        ],
+        [
+          410.0,
+          322.0
+        ],
+        [
+          464.0,
+          320.0
+        ],
+        [
+          466.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          410.0,
+          344.0
+        ],
+        [
+          410.0,
+          322.0
+        ],
+        [
+          464.0,
+          320.0
+        ],
+        [
+          466.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1120,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001120.helper.json",
+      "helper_sha256": "aa89006e3a1aa58b225dc38f9f6ffad822b455bb113164579d7560c25b4d63e4",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          318.0,
+          342.0
+        ],
+        [
+          316.0,
+          320.0
+        ],
+        [
+          372.0,
+          320.0
+        ],
+        [
+          374.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          318.0,
+          342.0
+        ],
+        [
+          316.0,
+          320.0
+        ],
+        [
+          372.0,
+          320.0
+        ],
+        [
+          374.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1380,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001380.helper.json",
+      "helper_sha256": "07fc84f1b712f08b46bffc568d142c783ba70eb21151d44c02231d9ab82549a1",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          251.0,
+          342.0
+        ],
+        [
+          250.0,
+          320.0
+        ],
+        [
+          306.0,
+          320.0
+        ],
+        [
+          306.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          251.0,
+          342.0
+        ],
+        [
+          250.0,
+          320.0
+        ],
+        [
+          306.0,
+          320.0
+        ],
+        [
+          306.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1420,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001420.helper.json",
+      "helper_sha256": "1239be39f82bb79c5734de4e01a6ea272ab909f882aaed54bfe708d59c45285e",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          152.0,
+          346.0
+        ],
+        [
+          151.0,
+          324.0
+        ],
+        [
+          208.0,
+          322.0
+        ],
+        [
+          210.0,
+          344.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          152.0,
+          346.0
+        ],
+        [
+          151.0,
+          324.0
+        ],
+        [
+          208.0,
+          322.0
+        ],
+        [
+          210.0,
+          344.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1580,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001580.helper.json",
+      "helper_sha256": "6ad01209e2e7b18b9adf67169cf0e28d1160b3361bb177b3b5744c7ab0256817",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          155.0,
+          346.0
+        ],
+        [
+          155.0,
+          324.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          212.0,
+          344.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          155.0,
+          346.0
+        ],
+        [
+          155.0,
+          324.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          212.0,
+          344.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "baseline_bf16",
+      "frame": 1620,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\baseline_bf16\\frame_001620.helper.json",
+      "helper_sha256": "8a9f9a0cbaa6eae76cbecb652769ff7f1e158726a67a0be1aac8db777ac50a2a",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          156.0,
+          346.0
+        ],
+        [
+          155.0,
+          324.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          212.0,
+          344.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          156.0,
+          346.0
+        ],
+        [
+          155.0,
+          324.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          212.0,
+          344.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 0,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000000.helper.json",
+      "helper_sha256": "f334a2ca46a011d29e378f03dfa261f697ab0a5e4e55cf0a1efa99728fdbde8b",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          338.0,
+          332.0
+        ],
+        [
+          338.0,
+          312.0
+        ],
+        [
+          394.0,
+          308.0
+        ],
+        [
+          394.0,
+          330.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          338.0,
+          332.0
+        ],
+        [
+          338.0,
+          312.0
+        ],
+        [
+          394.0,
+          308.0
+        ],
+        [
+          394.0,
+          330.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 26,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000026.helper.json",
+      "helper_sha256": "4a8f463045c119b77497b66623caf0868d1327f657dc9fe79455cd3fc7333285",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          316.0,
+          342.0
+        ],
+        [
+          316.0,
+          320.0
+        ],
+        [
+          372.0,
+          318.0
+        ],
+        [
+          372.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          316.0,
+          342.0
+        ],
+        [
+          316.0,
+          320.0
+        ],
+        [
+          372.0,
+          318.0
+        ],
+        [
+          372.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 280,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000280.helper.json",
+      "helper_sha256": "6ff17fb749e1af4313a6e2ed5fb44710834021d27c32d01ffebadb0bc31c4036",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          310.0,
+          340.0
+        ],
+        [
+          310.0,
+          320.0
+        ],
+        [
+          364.0,
+          318.0
+        ],
+        [
+          364.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          310.0,
+          340.0
+        ],
+        [
+          310.0,
+          320.0
+        ],
+        [
+          364.0,
+          318.0
+        ],
+        [
+          364.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 320,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000320.helper.json",
+      "helper_sha256": "29c062c30abb3ea4ddb719d272d12502e09a16e8a5e39f8adaab3899dc32cdcc",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          212.0,
+          342.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          268.0,
+          318.0
+        ],
+        [
+          268.0,
+          340.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          212.0,
+          342.0
+        ],
+        [
+          212.0,
+          322.0
+        ],
+        [
+          268.0,
+          318.0
+        ],
+        [
+          268.0,
+          340.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 680,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000680.helper.json",
+      "helper_sha256": "ab654308c818adc0504bff517def4a73ec6797a56fddbe6a98f017dbdc019279",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          370.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          370.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 720,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000720.helper.json",
+      "helper_sha256": "e2fc7fe78f568e84e39ec39275f42f2024975043e5dcca70df2cb4c0a6a04309",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          320.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 822,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000822.helper.json",
+      "helper_sha256": "2fb63abaee489bf09566e47d3b6ac4ec3959fb79f5d70ed2d80bfa90ab5739f0",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          322.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          342.0
+        ],
+        [
+          312.0,
+          322.0
+        ],
+        [
+          368.0,
+          318.0
+        ],
+        [
+          368.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 862,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_000862.helper.json",
+      "helper_sha256": "d12e8a0ce26195fcc6202b52d3b8fb6e86815ff5b5ece1eec67738b5c6d0313a",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          512.0,
+          330.0
+        ],
+        [
+          516.0,
+          310.0
+        ],
+        [
+          608.0,
+          326.0
+        ],
+        [
+          600.0,
+          348.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          512.0,
+          330.0
+        ],
+        [
+          516.0,
+          310.0
+        ],
+        [
+          608.0,
+          326.0
+        ],
+        [
+          600.0,
+          348.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1080,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001080.helper.json",
+      "helper_sha256": "cd319681a08d636f41dfbe0c543acfbea06e155ce2c4443752f45a634036d9ee",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          312.0,
+          346.0
+        ],
+        [
+          310.0,
+          322.0
+        ],
+        [
+          368.0,
+          320.0
+        ],
+        [
+          370.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          312.0,
+          346.0
+        ],
+        [
+          310.0,
+          322.0
+        ],
+        [
+          368.0,
+          320.0
+        ],
+        [
+          370.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1120,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001120.helper.json",
+      "helper_sha256": "f324d5bec2b98628a049e2cb6374bedbd733e3e2a2f623823c931c73ad22fbd7",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          318.0,
+          342.0
+        ],
+        [
+          318.0,
+          322.0
+        ],
+        [
+          372.0,
+          320.0
+        ],
+        [
+          372.0,
+          338.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          318.0,
+          342.0
+        ],
+        [
+          318.0,
+          322.0
+        ],
+        [
+          372.0,
+          320.0
+        ],
+        [
+          372.0,
+          338.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1380,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001380.helper.json",
+      "helper_sha256": "8163e3ed28449f1b2ca4b7ed5934fce9de41ff090853dd993cb673dff20ee28b",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          252.0,
+          344.0
+        ],
+        [
+          250.0,
+          320.0
+        ],
+        [
+          306.0,
+          320.0
+        ],
+        [
+          308.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          252.0,
+          344.0
+        ],
+        [
+          250.0,
+          320.0
+        ],
+        [
+          306.0,
+          320.0
+        ],
+        [
+          308.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1420,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001420.helper.json",
+      "helper_sha256": "9be8ce3496497010d7f67494ddfb0b2add64893d67c844c9e41ae04ee7286afd",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          151.0,
+          324.0
+        ],
+        [
+          208.0,
+          322.0
+        ],
+        [
+          211.0,
+          344.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          151.0,
+          324.0
+        ],
+        [
+          208.0,
+          322.0
+        ],
+        [
+          211.0,
+          344.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1580,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001580.helper.json",
+      "helper_sha256": "a9b796b403063df2624207006b149b1ba3a1989d7c024b93ed37433ef9f64339",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          155.0,
+          322.0
+        ],
+        [
+          213.0,
+          320.0
+        ],
+        [
+          212.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          155.0,
+          322.0
+        ],
+        [
+          213.0,
+          320.0
+        ],
+        [
+          212.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    },
+    {
+      "label": "candidate_c_strategy1",
+      "frame": 1620,
+      "helper_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\results\\candidate_c_strategy1\\frame_001620.helper.json",
+      "helper_sha256": "463afbfc021977a252c480459fc826c59ce023a7f7b021944ef9d330e9d4c2cc",
+      "selected_detection_rank": 0,
+      "selected_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          155.0,
+          322.0
+        ],
+        [
+          213.0,
+          320.0
+        ],
+        [
+          212.0,
+          342.0
+        ]
+      ],
+      "detections_rank_pnp_corners_px": [
+        [
+          154.0,
+          346.0
+        ],
+        [
+          155.0,
+          322.0
+        ],
+        [
+          213.0,
+          320.0
+        ],
+        [
+          212.0,
+          342.0
+        ]
+      ],
+      "selected_corners_equal_detections_rank_pnp_corners": true
+    }
+  ]
+}

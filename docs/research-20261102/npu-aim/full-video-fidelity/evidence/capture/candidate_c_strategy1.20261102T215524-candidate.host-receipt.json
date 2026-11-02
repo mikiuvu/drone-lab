@@ -1,0 +1,85 @@
+{
+  "schema": "npu-stream-capture-host-receipt/v1",
+  "label": "candidate_c_strategy1",
+  "status": "complete",
+  "complete": true,
+  "failure_reasons": [],
+  "protocol": {
+    "magic": "NAC1",
+    "version": 1,
+    "expected_frame_count": 1684,
+    "frame_range": [
+      0,
+      1683
+    ],
+    "raw_bytes_per_frame": 529200,
+    "json_max_bytes": 1048576,
+    "exit_status_timeout_s": 30.0
+  },
+  "source_kind": "board",
+  "elapsed_s": 656.1410000000033,
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "stderr": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video\\stderr\\candidate_c_strategy1.20261102T215524-candidate.stderr.bin",
+    "bytes": 1365,
+    "sha256": "5353d4bac587a3b2a9e0433060186ef54a72db714b7a6d8a8f92d21561331ad7"
+  },
+  "board_exit": {
+    "status": 0,
+    "unknown": false,
+    "error": null
+  },
+  "progress": {
+    "next_frame": 1684,
+    "raw_frame_count": 1684,
+    "helper_frame_count": 1684,
+    "report_count": 1,
+    "decode_false_frames": [],
+    "no_target_frames": [],
+    "state": "trailer",
+    "offset": 902077572,
+    "current_frame": null,
+    "current_kind": null
+  },
+  "source_identity": {
+    "expected": {
+      "model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+      "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+      "config_sha256": "485ab561d72dc8ae75aabeb8beec09e69fd3eee6c375b7bb8aaa16017df2a729",
+      "input_manifest_sha256": "7c0fb95fee5d7d8f6285ef1b23d06ee7e7e0dcc17111a080a4e2d222cb06e25d",
+      "source_manifest_sha256": "cb24949a0311f7488c9dcd0c8800abe4d28cef587b3d967177b880781f27e16a",
+      "collector_sha256": "e42483de5295bdbe0d577afe313af83fc5f3bd62363d3b2cd9f094f137a01223"
+    },
+    "report": {
+      "model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+      "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+      "config_sha256": "485ab561d72dc8ae75aabeb8beec09e69fd3eee6c375b7bb8aaa16017df2a729",
+      "input_manifest_sha256": "7c0fb95fee5d7d8f6285ef1b23d06ee7e7e0dcc17111a080a4e2d222cb06e25d",
+      "source_manifest_sha256": "cb24949a0311f7488c9dcd0c8800abe4d28cef587b3d967177b880781f27e16a",
+      "collector_sha256": "e42483de5295bdbe0d577afe313af83fc5f3bd62363d3b2cd9f094f137a01223"
+    },
+    "match": true,
+    "error": null
+  },
+  "decode_ok_false": {
+    "count": 0,
+    "frames": []
+  },
+  "selected_valid_false": {
+    "count": 0,
+    "frames": []
+  },
+  "capture_timing_not_for_fps": true,
+  "root_cause_claim": false,
+  "session_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\board-sessions\\20261102T215524-full-video",
+  "session_id": "20261102T215524-candidate",
+  "remote_command": "sh /root/nac1-full-20261102T070419-7192cf08-candidate/run_remote.sh candidate_c_strategy1",
+  "host": "10.132.85.1",
+  "known_hosts": {
+    "path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+    "bytes": 94,
+    "sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1"
+  },
+  "host_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+}
