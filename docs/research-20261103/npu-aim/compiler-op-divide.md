@@ -15,21 +15,13 @@
 | `infantry_v8n_cv181x_cali_table` | `ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0` |
 | `int8_bf16io_qtable.txt` | `39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10` |
 
-实验使用原 `wsl.exe`、TPU-MLIR `v1.30.2-20260831` 和原解析器入口。新增后实际部署参数为：
-
-```text
-model_deploy --op_divide --mlir infantry_v8n.mlir --chip cv181x --quantize INT8 \
-  --calibration_table infantry_v8n_cv181x_cali_table \
-  --quantize_table int8_bf16io_qtable.txt --quant_input \
-  --shape_secs_search_strategy 1 \
-  --model infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel
-```
+实验使用原 `wsl.exe`、TPU-MLIR `v1.30.2-20260831` 和原解析器入口。完整单行 argv 见 [op_divide argv](results/op-divide/model_deploy.argv.json)，相对原构建仅增加 `--op_divide`。
 
 实际 `tpuc-opt` 日志包含 `--op-divide`，同时保留原 `layer-group="opt=2 ... compress_mode=none"`。CV181X 的压缩模式由工具链强制为 `none`。
 
 ## 编译结果
 
-`model_deploy` 退出码为 0，stderr SHA-256 为 `f3d4cbc4338f928b29043c0002549fba36a251a19ef20d42334d1fd61ed3c213`。除 `tg-op-divide op set failed` 外，原校准数据的 `inf in calibration result` 警告仍存在。
+`model_deploy` 退出码为 0，stderr SHA-256 为 `f3d4cbc4338f928b29043c0002549fba36a251a19ef20d42334d1fd61ed3c213`。除 `tg-op-divide op set failed` 外，编译日志仍记录 `inf in calibration result`；触发原因未确定。
 
 `sym_tpu.mlir`、addressed weights、tensor_info、weight map 和 layer-group 配置与原构建同 SHA。最终 MLIR 的原始 diff 保留两处有序调度属性变化：
 
