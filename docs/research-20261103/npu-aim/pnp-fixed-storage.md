@@ -70,8 +70,7 @@ pass checksum 相同。原始结果见
 `completed_frame_fps` 定义为 `worker_completed / elapsed`；`polled_fps` 定义为
 `polled_results / elapsed`。六次运行中有三次存在 1 个已由 worker 完成但未在采样
 窗口内取走的结果，stage samples 按 polled 结果统计。
-process CPU 是同一单核进程基准下的百分比，不是整机利用率。
-其定义为进程 CPU 时间除以采样 elapsed，单核满载记为 `100%`。
+进程 CPU 为采样窗口内进程 CPU 时间 / `elapsed`，单核满载记为 `100%`。
 
 ## 校验回执
 
