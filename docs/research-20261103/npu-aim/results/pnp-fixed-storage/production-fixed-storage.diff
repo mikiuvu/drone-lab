@@ -1,0 +1,58 @@
+diff --git a/simulation/companion/src/rm_auto_aim.cpp b/simulation/companion/src/rm_auto_aim.cpp
+index 8eff3da8b5bf524706873910548a26549c477a0a..344e9fe3c67e3b05e9cd20b80f98ca3770282243 100644
+--- a/simulation/companion/src/rm_auto_aim.cpp
++++ b/simulation/companion/src/rm_auto_aim.cpp
+@@ -202,12 +202,15 @@ RmArmorDetection solveIppeMinimumRms(const std::array<Eigen::Vector3d, 4>& objec
+                                      const std::array<Eigen::Vector2d, 4>& pixels_px,
+                                      const cv::Matx33d& intrinsics, cv::InputArray distortion) {
+   RmArmorDetection result;
+-  std::vector<cv::Point3d> model;
+-  std::vector<cv::Point2d> pixels;
++  alignas(cv::Point3d) std::array<cv::Point3d, 4> model_storage;
++  alignas(cv::Point2d) std::array<cv::Point2d, 4> pixel_storage;
+   for (size_t k = 0; k < 4; ++k) {
+-    model.emplace_back(object_points_m[k].x(), object_points_m[k].y(), object_points_m[k].z());
+-    pixels.emplace_back(pixels_px[k].x(), pixels_px[k].y());
++    model_storage[k] =
++        cv::Point3d(object_points_m[k].x(), object_points_m[k].y(), object_points_m[k].z());
++    pixel_storage[k] = cv::Point2d(pixels_px[k].x(), pixels_px[k].y());
+   }
++  const cv::Mat model(4, 1, CV_64FC3, model_storage.data());
++  const cv::Mat pixels(4, 1, CV_64FC2, pixel_storage.data());
+   std::vector<cv::Mat> rotations, translations;
+   cv::solvePnPGeneric(model, pixels, intrinsics, distortion, rotations, translations,
+                       false, cv::SOLVEPNP_IPPE);
+@@ -217,24 +220,26 @@ RmArmorDetection solveIppeMinimumRms(const std::array<Eigen::Vector3d, 4>& objec
+     cv::Matx33d rotation;
+     cv::Rodrigues(rotations[i], rotation);
+     bool in_front = t[2] > 0;
+-    for (const auto& point : model) {
++    for (const auto& point : model_storage) {
+       const cv::Vec3d transformed = rotation * cv::Vec3d(point.x, point.y, point.z) + t;
+       in_front = in_front && transformed[2] > 0;
+     }
+     if (!in_front) continue;
+-    std::vector<cv::Point2d> projected;
++    alignas(cv::Point2d) std::array<cv::Point2d, 4> projected_storage;
++    cv::Mat projected(4, 1, CV_64FC2, projected_storage.data());
+     cv::projectPoints(model, rotations[i], translations[i], intrinsics, distortion, projected);
+     double squared_error = 0.0;
+-    for (size_t k = 0; k < pixels.size(); ++k) {
+-      const auto difference = projected[k] - pixels[k];
++    for (size_t k = 0; k < pixel_storage.size(); ++k) {
++      const auto difference =
++          projected.at<cv::Point2d>(static_cast<int>(k)) - pixel_storage[k];
+       squared_error += difference.dot(difference);
+     }
+-    const double error = std::sqrt(squared_error / pixels.size());
++    const double error = std::sqrt(squared_error / pixel_storage.size());
+     if (!std::isfinite(error) || error >= result.reprojection_error_px) continue;
+     result.reprojection_error_px = error;
+     result.position_camera_m = Eigen::Vector3d(t[0], t[1], t[2]);
+-    for (size_t k = 0; k < pixels.size(); ++k) {
+-      result.corners[k] = Eigen::Vector2d(pixels[k].x, pixels[k].y);
++    for (size_t k = 0; k < pixel_storage.size(); ++k) {
++      result.corners[k] = Eigen::Vector2d(pixel_storage[k].x, pixel_storage[k].y);
+     }
+   }
+   result.valid = result.position_camera_m.allFinite() && result.position_camera_m.z() > 0 &&

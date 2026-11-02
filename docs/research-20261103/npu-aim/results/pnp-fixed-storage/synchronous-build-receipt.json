@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "compiler": {
+    "argv": [
+      "wsl.exe",
+      "--exec",
+      "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+      "--version"
+    ],
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\r\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\n\u0000\r\n\u0000\r\n",
+    "exit_status": 0,
+    "stdout": "riscv64-unknown-linux-musl-g++ (Xuantie-900 linux-5.10.4 musl gcc Toolchain V2.6.1 B-20220906) 10.2.0\nCopyright (C) 2020 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "compile": {
+    "argv": [
+      "wsl.exe",
+      "--exec",
+      "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+      "-DCOMPANION_WITH_CVI_NPU=1",
+      "-DCOMPANION_WITH_OPENCV=1",
+      "-DJSON_DIAGNOSTICS=0",
+      "-DJSON_USE_IMPLICIT_CONVERSIONS=1",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/companion/include",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/research",
+      "-isystem",
+      "/usr/include/eigen3",
+      "-I",
+      "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++17",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.cpp",
+      "-c",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.o"
+    ],
+    "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\r\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\n\u0000\r\n\u0000\r\n",
+    "exit_status": 0,
+    "stdout": null
+  },
+  "links": [
+    {
+      "case": "control",
+      "argv": [
+        "wsl.exe",
+        "--exec",
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-I",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers",
+        "-O3",
+        "-DNDEBUG",
+        "-Wl,-rpath-link,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.o",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.control",
+        "-Wl,-rpath,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010",
+        "/A_original.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_periodic_worker.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_vision_worker.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_npu_vision.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010",
+        "/A_original.a",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_core.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_imgproc.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_calib3d.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_imgcodecs.so.409",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_armor_detector.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_runtime.a",
+        "-ldl",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_armor_decode.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_core.a",
+        "-latomic"
+      ],
+      "exit_status": 0,
+      "stdout": null,
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\r\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\n\u0000\r\n\u0000\r\n"
+    },
+    {
+      "case": "candidate",
+      "argv": [
+        "wsl.exe",
+        "--exec",
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-I",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/headers",
+        "-O3",
+        "-DNDEBUG",
+        "-Wl,-rpath-link,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.o",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/semantic-sync-20261103T055244/worker_frame_probe_body.candidate",
+        "-Wl,-rpath,/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010",
+        "/B_fixed_storage.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_periodic_worker.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_vision_worker.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_npu_vision.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010",
+        "/B_fixed_storage.a",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_core.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_imgproc.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_calib3d.so.409",
+        "/home/devcontainers/.cache/drone-nano-opencv-8475a135c75f/lib/libopencv_imgcodecs.so.409",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_armor_detector.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_runtime.a",
+        "-ldl",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libnpu_armor_decode.a",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_core.a",
+        "-latomic"
+      ],
+      "exit_status": 0,
+      "stdout": null,
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\r\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\n\u0000\r\n\u0000\r\n"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\control.json",
+      "bytes": 52285,
+      "sha256": "61bcf5ab5283e5f85d3eba109bc3c3540d366465043f68b925beec7edf4f05c4"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\candidate.json",
+      "bytes": 52302,
+      "sha256": "bb329a26553126c0966ecdc8338fa13427221119f25e5856d5d200f835a04c17"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.cpp",
+      "bytes": 15713,
+      "sha256": "0ef5bfc9b9e421c28e5599f98e0823bb52cc83b9541ab89319a2af9c88bdbede"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.o",
+      "bytes": 888512,
+      "sha256": "54cef4ced98e2bbd8cc5f8c2eec13029e0607299bee5c12be9deacea453c602a"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.control",
+      "bytes": 421088,
+      "sha256": "30ab6241890bd9f23558c74a852c838719bbd3e8c5c7a98b341926beadc64c28"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.candidate",
+      "bytes": 421088,
+      "sha256": "74c55d9fb4c88899732d985de258dbc5b6c988cdae8bab48406211a270833584"
+    }
+  ],
+  "source_link_bindings": [
+    {
+      "case": "control",
+      "archive": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010/A_original.a",
+      "archive_sha256": "93ef3ace7fc4e2bf7c2d62c5b6d0635c00eae3967bd6eb17206224d4f064593f",
+      "source": "work\\npu-aim-fps-20261103\\pnp-audit\\prototype\\baseline\\rm_auto_aim.cpp"
+    },
+    {
+      "case": "candidate",
+      "archive": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/pnp-audit/full-pipeline/build-ab-retry1-20261103T054010/B_fixed_storage.a",
+      "archive_sha256": "3b678808f017c1c4fd7d7b87d321f758605dc84d0bbbe88c8c7453ed32b70be9",
+      "source": "simulation\\companion\\src\\rm_auto_aim.cpp"
+    }
+  ]
+}

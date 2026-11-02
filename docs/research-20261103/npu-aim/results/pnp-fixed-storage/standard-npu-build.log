@@ -1,0 +1,41 @@
+gmake: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[1]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[2]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[  9%] Built target companion_periodic_worker
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+Consolidate compiler generated dependencies of target npu_armor_decode
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 19%] Built target npu_armor_decode
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 38%] Built target companion_core
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 47%] Built target npu_runtime
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 57%] Built target npu_armor_detector
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 61%] Building CXX object CMakeFiles/companion_rm_auto_aim.dir/src/rm_auto_aim.cpp.o
+[ 66%] Linking CXX static library libcompanion_rm_auto_aim.a
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 66%] Built target companion_rm_auto_aim
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 76%] Built target companion_npu_vision
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 85%] Built target companion_vision_worker
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[3]: Entering directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[ 90%] Linking CXX executable algorithm_load_test
+gmake[3]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+[100%] Built target algorithm_load_test
+gmake[2]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake[1]: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'
+gmake: Leaving directory '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv'

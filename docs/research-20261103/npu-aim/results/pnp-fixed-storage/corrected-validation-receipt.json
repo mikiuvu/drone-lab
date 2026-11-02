@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "original_failed_session": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\session-fixed-storage-20261103T054346",
+  "original_status": "failed",
+  "original_error": "RuntimeError: semantic pipeline outputs differ between runs",
+  "correction": "The original semantic SHA compared throughput-dependent totals across runs with different completed/polled counts. Per-run invariants plus a synchronous same-PPM A/B field gate replace that invalid cross-run equality check.",
+  "throughput_dependent_fields_observed_different": [
+    "decoded_candidates",
+    "detected",
+    "pnp_selector_calls",
+    "pnp_valid",
+    "pnp_valid_by_class_id",
+    "world_projection_calls",
+    "world_valid"
+  ],
+  "full_pipeline_invariants_status": "pass",
+  "synchronous_semantic_gate": {
+    "status": "pass",
+    "alignment": "exact input PPM filename and source SHA-256, never completion ordinal",
+    "frame_count": 7,
+    "mismatch_count": 0,
+    "input_frames": [
+      {
+        "input_ppm": "frame_000006.ppm",
+        "input_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_000300.ppm",
+        "input_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_000700.ppm",
+        "input_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_000842.ppm",
+        "input_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_001100.ppm",
+        "input_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_001400.ppm",
+        "input_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+        "mismatches": []
+      },
+      {
+        "input_ppm": "frame_001600.ppm",
+        "input_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+        "mismatches": []
+      }
+    ]
+  },
+  "completed_frame_fps": {
+    "control": {
+      "runs": 3,
+      "completed_frame_fps": {
+        "values": [
+          26.349885377998604,
+          26.399880355742226,
+          26.399876976573292
+        ],
+        "mean": 26.383214236771376
+      },
+      "polled_fps": {
+        "values": [
+          26.29988559549766,
+          26.399880355742226,
+          26.399876976573292
+        ],
+        "mean": 26.36654764260439
+      }
+    },
+    "candidate": {
+      "runs": 3,
+      "completed_frame_fps": {
+        "values": [
+          26.449882350923303,
+          26.44985489609604,
+          26.449807498301027
+        ],
+        "mean": 26.449848248440123
+      },
+      "polled_fps": {
+        "values": [
+          26.449882350923303,
+          26.399855170394535,
+          26.39980786219838
+        ],
+        "mean": 26.41651512783874
+      }
+    }
+  },
+  "evidence": {
+    "validation_summary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\validation-summary.json",
+      "sha256": "aa52208982ad34eee746a9067c099f7b7094bdca22f59033a0b454e71d3e7f0c"
+    },
+    "synchronous_receipt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\semantic-sync-receipt.json",
+      "sha256": "a0b154360272c554861d4d9c57a859306e2255893630810918f0428c621f7aca"
+    },
+    "build_receipt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\build-receipt.json",
+      "sha256": "4d01dbf4c07e259c973cfe4c4f5a932cb29756e2b32666beb935ca4f845324ae"
+    },
+    "control_output": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\control.json",
+      "sha256": "61bcf5ab5283e5f85d3eba109bc3c3540d366465043f68b925beec7edf4f05c4"
+    },
+    "candidate_output": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\candidate.json",
+      "sha256": "bb329a26553126c0966ecdc8338fa13427221119f25e5856d5d200f835a04c17"
+    }
+  }
+}

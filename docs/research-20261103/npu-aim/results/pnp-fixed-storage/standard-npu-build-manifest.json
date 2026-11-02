@@ -1,0 +1,106 @@
+{
+  "schema": "standard-npu-build-sync/v1",
+  "status": "pass",
+  "build_dir": "work/npu-aim-fps-20261102/two-slot-board/build-rvv",
+  "cmake_home_directory": "/mnt/d/Robomaster code/drone/simulation/companion",
+  "build_type": "Release",
+  "companion_with_cvi_npu": true,
+  "generator": "Unix Makefiles",
+  "compiler": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+  "command_argv": [
+    "wsl.exe",
+    "--exec",
+    "gmake",
+    "-C",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-board/build-rvv",
+    "algorithm_load_test",
+    "-j2"
+  ],
+  "exit_status": 0,
+  "before": [
+    {
+      "name": "algorithm_load_test",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\algorithm_load_test",
+      "exists": true,
+      "bytes": 733760,
+      "last_write": "2026-11-02T05:57:57.0037410+08:00",
+      "sha256": "68d960a57db15953aa4bf1eda88200b6987f01607ca5948bead8f84e5f6e7eca"
+    },
+    {
+      "name": "libcompanion_rm_auto_aim.a",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\libcompanion_rm_auto_aim.a",
+      "exists": true,
+      "bytes": 62364,
+      "last_write": "2026-11-02T02:59:44.0336019+08:00",
+      "sha256": "a337082264e1b544ce6e47d94d22bf26081f92f31933e4989633ff3fe6edecaf"
+    },
+    {
+      "name": "rm_auto_aim.cpp.o",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\CMakeFiles\\companion_rm_auto_aim.dir\\src\\rm_auto_aim.cpp.o",
+      "exists": true,
+      "bytes": 61704,
+      "last_write": "2026-11-02T02:59:43.9893547+08:00",
+      "sha256": "f374b35f75fd7cf680d362e5f407acef83b781d21b4a44fc6561908006b4c2ab"
+    }
+  ],
+  "after": [
+    {
+      "name": "algorithm_load_test",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\algorithm_load_test",
+      "exists": true,
+      "bytes": 733760,
+      "last_write": "2026-11-03T06:10:28.0444376+08:00",
+      "sha256": "5196e4dcd7d8d02242aa86f486796cc760ac52b42014ce61d9de5361f8e3ffff"
+    },
+    {
+      "name": "libcompanion_rm_auto_aim.a",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\libcompanion_rm_auto_aim.a",
+      "exists": true,
+      "bytes": 60092,
+      "last_write": "2026-11-03T06:10:25.7087672+08:00",
+      "sha256": "72a51dbc80a54576c0d4c4276051dbd276f2fb9d7f8e461c0a1a983d89785c5f"
+    },
+    {
+      "name": "rm_auto_aim.cpp.o",
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\CMakeFiles\\companion_rm_auto_aim.dir\\src\\rm_auto_aim.cpp.o",
+      "exists": true,
+      "bytes": 59432,
+      "last_write": "2026-11-03T06:10:25.5500962+08:00",
+      "sha256": "b79b7c7f0b6025ba9699289737136ed71a232a161e03bc9aa234c8f30c2be506"
+    }
+  ],
+  "changed": [
+    {
+      "name": "algorithm_load_test",
+      "before_sha256": "68d960a57db15953aa4bf1eda88200b6987f01607ca5948bead8f84e5f6e7eca",
+      "after_sha256": "5196e4dcd7d8d02242aa86f486796cc760ac52b42014ce61d9de5361f8e3ffff",
+      "changed": true
+    },
+    {
+      "name": "libcompanion_rm_auto_aim.a",
+      "before_sha256": "a337082264e1b544ce6e47d94d22bf26081f92f31933e4989633ff3fe6edecaf",
+      "after_sha256": "72a51dbc80a54576c0d4c4276051dbd276f2fb9d7f8e461c0a1a983d89785c5f",
+      "changed": true
+    },
+    {
+      "name": "rm_auto_aim.cpp.o",
+      "before_sha256": "f374b35f75fd7cf680d362e5f407acef83b781d21b4a44fc6561908006b4c2ab",
+      "after_sha256": "b79b7c7f0b6025ba9699289737136ed71a232a161e03bc9aa234c8f30c2be506",
+      "changed": true
+    }
+  ],
+  "build_inputs": [
+    {
+      "path": "work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\CMakeCache.txt",
+      "sha256": "3f62a9c6383fbecf5e3bec63afd288f80d3b418c369e2516125a74ea678d2dd1"
+    },
+    {
+      "path": "work\\npu-aim-fps-20261102\\two-slot-board\\build-rvv\\Makefile",
+      "sha256": "2ee64ada5f7a94f681eda97e35c4925bdbaa10433ff64ed75891d38917221410"
+    },
+    {
+      "path": "simulation/companion/src/rm_auto_aim.cpp",
+      "sha256": "8e3f44e6ab3e69750fced455e82f9e33504aeced3e9d61b9898e7d43e27a62ef"
+    }
+  ]
+}

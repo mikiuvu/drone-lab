@@ -1,0 +1,16 @@
+[OUTPUT] 
+Internal ctest changing into directory: /mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-worker/build-host
+
+[HANDLER_OUTPUT] 
+Test project /mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/two-slot-worker/build-host
+
+    Start 25: rm_auto_aim
+1/3 Test #25: rm_auto_aim ......................   Passed    0.14 sec
+    Start 26: armor_corner_pnp
+2/3 Test #26: armor_corner_pnp .................   Passed    0.01 sec
+    Start 27: npu_vision
+3/3 Test #27: npu_vision .......................   Passed    0.83 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.02 sec

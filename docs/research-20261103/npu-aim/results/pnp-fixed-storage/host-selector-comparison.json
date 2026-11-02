@@ -1,0 +1,77 @@
+{
+  "schema": "pnp-fixed-storage-comparison/v1",
+  "status": "pass",
+  "baseline": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\prototype\\results\\replay-real-baseline.json",
+    "bytes": 2460836,
+    "sha256": "7fd1d42aaa5ffc389bade3f9ce2769e70c6191e70d05d989df2d7baedb28a3b1"
+  },
+  "variant": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\prototype\\results\\replay-real-variant.json",
+    "bytes": 2460836,
+    "sha256": "7fd1d42aaa5ffc389bade3f9ce2769e70c6191e70d05d989df2d7baedb28a3b1"
+  },
+  "byte_identical": true,
+  "full": {
+    "frame_count": 1684,
+    "detection_count": 4124,
+    "valid_detection_count": 4124,
+    "selected_count": 1684
+  },
+  "synthetic": {
+    "case_count": 12,
+    "cases": [
+      {
+        "name": "valid_small_nonzero_distortion",
+        "valid": true
+      },
+      {
+        "name": "valid_small_zero_distortion",
+        "valid": true
+      },
+      {
+        "name": "valid_large_nonzero_distortion",
+        "valid": true
+      },
+      {
+        "name": "invalid_focal_nan",
+        "valid": false
+      },
+      {
+        "name": "invalid_distortion_inf",
+        "valid": false
+      },
+      {
+        "name": "invalid_object_zero",
+        "valid": false
+      },
+      {
+        "name": "invalid_object_nonplanar",
+        "valid": false
+      },
+      {
+        "name": "invalid_pixel_nan",
+        "valid": false
+      },
+      {
+        "name": "invalid_pixel_self_intersect",
+        "valid": false
+      },
+      {
+        "name": "fallback_invalid_first_to_valid_second",
+        "valid": true
+      },
+      {
+        "name": "score_tie_stable_fallback",
+        "valid": true
+      },
+      {
+        "name": "class_filter_skips_all",
+        "valid": false
+      }
+    ]
+  },
+  "field_count_compared": 43346,
+  "mismatch_count": 0,
+  "mismatches": []
+}

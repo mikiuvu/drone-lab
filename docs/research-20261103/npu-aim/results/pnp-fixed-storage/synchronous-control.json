@@ -1,0 +1,2365 @@
+{
+  "burst30": {
+    "accepted": 30,
+    "attempted": 30,
+    "attempts": [
+      {
+        "accepted": true,
+        "frame": "frame_000006.ppm",
+        "sequence": 1001,
+        "stamp": 1303662
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000300.ppm",
+        "sequence": 1002,
+        "stamp": 1336997
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000700.ppm",
+        "sequence": 1003,
+        "stamp": 1370328
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000842.ppm",
+        "sequence": 1004,
+        "stamp": 1403663
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001100.ppm",
+        "sequence": 1005,
+        "stamp": 1436996
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001400.ppm",
+        "sequence": 1006,
+        "stamp": 1470328
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001600.ppm",
+        "sequence": 1007,
+        "stamp": 1503661
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000006.ppm",
+        "sequence": 1008,
+        "stamp": 1536992
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000300.ppm",
+        "sequence": 1009,
+        "stamp": 1570327
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000700.ppm",
+        "sequence": 1010,
+        "stamp": 1603660
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000842.ppm",
+        "sequence": 1011,
+        "stamp": 1636992
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001100.ppm",
+        "sequence": 1012,
+        "stamp": 1670327
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001400.ppm",
+        "sequence": 1013,
+        "stamp": 1703659
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001600.ppm",
+        "sequence": 1014,
+        "stamp": 1736993
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000006.ppm",
+        "sequence": 1015,
+        "stamp": 1770324
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000300.ppm",
+        "sequence": 1016,
+        "stamp": 1803657
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000700.ppm",
+        "sequence": 1017,
+        "stamp": 1836991
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000842.ppm",
+        "sequence": 1018,
+        "stamp": 1870325
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001100.ppm",
+        "sequence": 1019,
+        "stamp": 1903655
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001400.ppm",
+        "sequence": 1020,
+        "stamp": 1936991
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001600.ppm",
+        "sequence": 1021,
+        "stamp": 1970321
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000006.ppm",
+        "sequence": 1022,
+        "stamp": 2003656
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000300.ppm",
+        "sequence": 1023,
+        "stamp": 2036989
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000700.ppm",
+        "sequence": 1024,
+        "stamp": 2070323
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000842.ppm",
+        "sequence": 1025,
+        "stamp": 2103654
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001100.ppm",
+        "sequence": 1026,
+        "stamp": 2136988
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001400.ppm",
+        "sequence": 1027,
+        "stamp": 2170320
+      },
+      {
+        "accepted": true,
+        "frame": "frame_001600.ppm",
+        "sequence": 1028,
+        "stamp": 2203655
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000006.ppm",
+        "sequence": 1029,
+        "stamp": 2236985
+      },
+      {
+        "accepted": true,
+        "frame": "frame_000300.ppm",
+        "sequence": 1030,
+        "stamp": 2270319
+      }
+    ],
+    "drain_complete": true,
+    "duration_s": 1.05972236,
+    "observed": [
+      {
+        "compute_ms": 37.59,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.64004,
+        "npu_stage_ms": [
+          2.42888,
+          33.18808,
+          0.0,
+          0.2862
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1001,
+        "stamp": 1303662,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.88784,
+        "error": "",
+        "frame": "frame_000300.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.50296,
+        "npu_stage_ms": [
+          2.8128,
+          33.16972,
+          0.0,
+          0.35816
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              212.0,
+              342.0
+            ],
+            [
+              212.0,
+              322.0
+            ],
+            [
+              268.0,
+              318.0
+            ],
+            [
+              270.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.16018532091367904,
+            0.18609936952344092,
+            1.039798638615217
+          ],
+          "reprojection_error_px": 0.5609519498293795,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.091798638615217,
+          0.16018532091367904,
+          -0.18609936952344092
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1002,
+        "stamp": 1336997,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.46848,
+        "error": "",
+        "frame": "frame_000700.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 2,
+        "npu_pnp_ms": 1.3678,
+        "npu_stage_ms": [
+          2.63324,
+          33.16404,
+          0.0,
+          0.2588
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              320.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.042489064644962514,
+            0.18768957186375354,
+            1.0625258781916123
+          ],
+          "reprojection_error_px": 0.6250247810810596,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1145258781916123,
+          -0.042489064644962514,
+          -0.18768957186375354
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.95703125,
+        "selected_size": 0,
+        "sequence": 1003,
+        "stamp": 1370328,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.80648,
+        "error": "",
+        "frame": "frame_000842.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.53248,
+        "npu_stage_ms": [
+          2.75552,
+          33.1886,
+          0.0,
+          0.28416
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              322.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04245917843250274,
+            0.1883780260840884,
+            1.0604141678049726
+          ],
+          "reprojection_error_px": 0.4220048050131761,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1124141678049726,
+          -0.04245917843250274,
+          -0.1883780260840884
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9609375,
+        "selected_size": 0,
+        "sequence": 1004,
+        "stamp": 1403663,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.7154,
+        "error": "",
+        "frame": "frame_001100.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.6012,
+        "npu_stage_ms": [
+          2.61124,
+          33.18436,
+          0.0,
+          0.27472
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              344.0
+            ],
+            [
+              314.0,
+              322.0
+            ],
+            [
+              372.0,
+              318.0
+            ],
+            [
+              372.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04696424680152194,
+            0.18375607344189385,
+            1.0226694044510432
+          ],
+          "reprojection_error_px": 0.4053188781744318,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0746694044510432,
+          -0.04696424680152194,
+          -0.18375607344189385
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1005,
+        "stamp": 1436996,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.80172,
+        "error": "",
+        "frame": "frame_001400.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.615,
+        "npu_stage_ms": [
+          2.69356,
+          33.16408,
+          0.0,
+          0.28392
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              250.0,
+              344.0
+            ],
+            [
+              249.0,
+              320.0
+            ],
+            [
+              306.0,
+              320.0
+            ],
+            [
+              308.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.08257420624632053,
+            0.18637649321446229,
+            1.0342998721149197
+          ],
+          "reprojection_error_px": 0.4585966219880249,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0862998721149197,
+          0.08257420624632053,
+          -0.18637649321446229
+        ],
+        "selected_class_id": 4,
+        "selected_color_id": 0,
+        "selected_score": 0.94921875,
+        "selected_size": 0,
+        "sequence": 1006,
+        "stamp": 1470328,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.69064,
+        "error": "",
+        "frame": "frame_001600.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.56416,
+        "npu_stage_ms": [
+          2.58728,
+          33.17668,
+          0.0,
+          0.31804
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              154.0,
+              346.0
+            ],
+            [
+              155.0,
+              322.0
+            ],
+            [
+              213.0,
+              320.0
+            ],
+            [
+              212.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.2668666989268147,
+            0.18499208066936906,
+            0.9951377557337888
+          ],
+          "reprojection_error_px": 0.5132216832444044,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0471377557337889,
+          0.2668666989268147,
+          -0.18499208066936906
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1007,
+        "stamp": 1503661,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.5618,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.76236,
+        "npu_stage_ms": [
+          3.26872,
+          33.20104,
+          0.0,
+          0.28476
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1008,
+        "stamp": 1536992,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.96208,
+        "error": "",
+        "frame": "frame_000700.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 2,
+        "npu_pnp_ms": 1.81296,
+        "npu_stage_ms": [
+          2.61448,
+          33.16224,
+          0.0,
+          0.32608
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              320.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.042489064644962514,
+            0.18768957186375354,
+            1.0625258781916123
+          ],
+          "reprojection_error_px": 0.6250247810810596,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1145258781916123,
+          -0.042489064644962514,
+          -0.18768957186375354
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.95703125,
+        "selected_size": 0,
+        "sequence": 1010,
+        "stamp": 1603660,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.94584,
+        "error": "",
+        "frame": "frame_000842.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.5694,
+        "npu_stage_ms": [
+          2.9066,
+          33.14632,
+          0.0,
+          0.27932
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              322.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04245917843250274,
+            0.1883780260840884,
+            1.0604141678049726
+          ],
+          "reprojection_error_px": 0.4220048050131761,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1124141678049726,
+          -0.04245917843250274,
+          -0.1883780260840884
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9609375,
+        "selected_size": 0,
+        "sequence": 1011,
+        "stamp": 1636992,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.49588,
+        "error": "",
+        "frame": "frame_001100.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.4246,
+        "npu_stage_ms": [
+          2.58624,
+          33.17228,
+          0.0,
+          0.26888
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              344.0
+            ],
+            [
+              314.0,
+              322.0
+            ],
+            [
+              372.0,
+              318.0
+            ],
+            [
+              372.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04696424680152194,
+            0.18375607344189385,
+            1.0226694044510432
+          ],
+          "reprojection_error_px": 0.4053188781744318,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0746694044510432,
+          -0.04696424680152194,
+          -0.18375607344189385
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1012,
+        "stamp": 1670327,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.6828,
+        "error": "",
+        "frame": "frame_001400.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.42212,
+        "npu_stage_ms": [
+          2.73584,
+          33.16256,
+          0.0,
+          0.31568
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              250.0,
+              344.0
+            ],
+            [
+              249.0,
+              320.0
+            ],
+            [
+              306.0,
+              320.0
+            ],
+            [
+              308.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.08257420624632053,
+            0.18637649321446229,
+            1.0342998721149197
+          ],
+          "reprojection_error_px": 0.4585966219880249,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0862998721149197,
+          0.08257420624632053,
+          -0.18637649321446229
+        ],
+        "selected_class_id": 4,
+        "selected_color_id": 0,
+        "selected_score": 0.94921875,
+        "selected_size": 0,
+        "sequence": 1013,
+        "stamp": 1703659,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.57,
+        "error": "",
+        "frame": "frame_001600.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.3592,
+        "npu_stage_ms": [
+          2.6522,
+          33.1738,
+          0.0,
+          0.33936
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              154.0,
+              346.0
+            ],
+            [
+              155.0,
+              322.0
+            ],
+            [
+              213.0,
+              320.0
+            ],
+            [
+              212.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.2668666989268147,
+            0.18499208066936906,
+            0.9951377557337888
+          ],
+          "reprojection_error_px": 0.5132216832444044,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0471377557337889,
+          0.2668666989268147,
+          -0.18499208066936906
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1014,
+        "stamp": 1736993,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.6112,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.3662,
+        "npu_stage_ms": [
+          2.71064,
+          33.17816,
+          0.0,
+          0.31208
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1015,
+        "stamp": 1770324,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.5566,
+        "error": "",
+        "frame": "frame_000300.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 2.25304,
+        "npu_stage_ms": [
+          2.79532,
+          33.18548,
+          0.0,
+          0.278
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              212.0,
+              342.0
+            ],
+            [
+              212.0,
+              322.0
+            ],
+            [
+              268.0,
+              318.0
+            ],
+            [
+              270.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.16018532091367904,
+            0.18609936952344092,
+            1.039798638615217
+          ],
+          "reprojection_error_px": 0.5609519498293795,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.091798638615217,
+          0.16018532091367904,
+          -0.18609936952344092
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1016,
+        "stamp": 1803657,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.75184,
+        "error": "",
+        "frame": "frame_000842.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.47884,
+        "npu_stage_ms": [
+          2.76676,
+          33.17764,
+          0.0,
+          0.28248
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              322.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04245917843250274,
+            0.1883780260840884,
+            1.0604141678049726
+          ],
+          "reprojection_error_px": 0.4220048050131761,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1124141678049726,
+          -0.04245917843250274,
+          -0.1883780260840884
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9609375,
+        "selected_size": 0,
+        "sequence": 1018,
+        "stamp": 1870325,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.90908,
+        "error": "",
+        "frame": "frame_001100.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.72448,
+        "npu_stage_ms": [
+          2.42712,
+          33.16516,
+          0.0,
+          0.27216
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              344.0
+            ],
+            [
+              314.0,
+              322.0
+            ],
+            [
+              372.0,
+              318.0
+            ],
+            [
+              372.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04696424680152194,
+            0.18375607344189385,
+            1.0226694044510432
+          ],
+          "reprojection_error_px": 0.4053188781744318,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0746694044510432,
+          -0.04696424680152194,
+          -0.18375607344189385
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1019,
+        "stamp": 1903655,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.82792,
+        "error": "",
+        "frame": "frame_001400.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.5748,
+        "npu_stage_ms": [
+          2.7706,
+          33.15356,
+          0.0,
+          0.28324
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              250.0,
+              344.0
+            ],
+            [
+              249.0,
+              320.0
+            ],
+            [
+              306.0,
+              320.0
+            ],
+            [
+              308.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.08257420624632053,
+            0.18637649321446229,
+            1.0342998721149197
+          ],
+          "reprojection_error_px": 0.4585966219880249,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0862998721149197,
+          0.08257420624632053,
+          -0.18637649321446229
+        ],
+        "selected_class_id": 4,
+        "selected_color_id": 0,
+        "selected_score": 0.94921875,
+        "selected_size": 0,
+        "sequence": 1020,
+        "stamp": 1936991,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.1102,
+        "error": "",
+        "frame": "frame_001600.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.86308,
+        "npu_stage_ms": [
+          2.69276,
+          33.15216,
+          0.0,
+          0.35748
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              154.0,
+              346.0
+            ],
+            [
+              155.0,
+              322.0
+            ],
+            [
+              213.0,
+              320.0
+            ],
+            [
+              212.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.2668666989268147,
+            0.18499208066936906,
+            0.9951377557337888
+          ],
+          "reprojection_error_px": 0.5132216832444044,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0471377557337889,
+          0.2668666989268147,
+          -0.18499208066936906
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1021,
+        "stamp": 1970321,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.17012,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.8818,
+        "npu_stage_ms": [
+          2.80232,
+          33.16028,
+          0.0,
+          0.28096
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1022,
+        "stamp": 2003656,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.80588,
+        "error": "",
+        "frame": "frame_000300.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.4804,
+        "npu_stage_ms": [
+          2.7748,
+          33.15488,
+          0.0,
+          0.35024
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              212.0,
+              342.0
+            ],
+            [
+              212.0,
+              322.0
+            ],
+            [
+              268.0,
+              318.0
+            ],
+            [
+              270.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.16018532091367904,
+            0.18609936952344092,
+            1.039798638615217
+          ],
+          "reprojection_error_px": 0.5609519498293795,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.091798638615217,
+          0.16018532091367904,
+          -0.18609936952344092
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1023,
+        "stamp": 2036989,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.9116,
+        "error": "",
+        "frame": "frame_000700.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 2,
+        "npu_pnp_ms": 2.67584,
+        "npu_stage_ms": [
+          2.64468,
+          33.27916,
+          0.0,
+          0.2668
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              320.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.042489064644962514,
+            0.18768957186375354,
+            1.0625258781916123
+          ],
+          "reprojection_error_px": 0.6250247810810596,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1145258781916123,
+          -0.042489064644962514,
+          -0.18768957186375354
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.95703125,
+        "selected_size": 0,
+        "sequence": 1024,
+        "stamp": 2070323,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.54964,
+        "error": "",
+        "frame": "frame_001100.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.37584,
+        "npu_stage_ms": [
+          2.66308,
+          33.19448,
+          0.0,
+          0.27284
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              344.0
+            ],
+            [
+              314.0,
+              322.0
+            ],
+            [
+              372.0,
+              318.0
+            ],
+            [
+              372.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04696424680152194,
+            0.18375607344189385,
+            1.0226694044510432
+          ],
+          "reprojection_error_px": 0.4053188781744318,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0746694044510432,
+          -0.04696424680152194,
+          -0.18375607344189385
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1026,
+        "stamp": 2136988,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.78572,
+        "error": "",
+        "frame": "frame_001400.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.52892,
+        "npu_stage_ms": [
+          2.70148,
+          33.22516,
+          0.0,
+          0.28576
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              250.0,
+              344.0
+            ],
+            [
+              249.0,
+              320.0
+            ],
+            [
+              306.0,
+              320.0
+            ],
+            [
+              308.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.08257420624632053,
+            0.18637649321446229,
+            1.0342998721149197
+          ],
+          "reprojection_error_px": 0.4585966219880249,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0862998721149197,
+          0.08257420624632053,
+          -0.18637649321446229
+        ],
+        "selected_class_id": 4,
+        "selected_color_id": 0,
+        "selected_score": 0.94921875,
+        "selected_size": 0,
+        "sequence": 1027,
+        "stamp": 2170320,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.7406,
+        "error": "",
+        "frame": "frame_001600.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.56988,
+        "npu_stage_ms": [
+          2.67752,
+          33.1646,
+          0.0,
+          0.28484
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              154.0,
+              346.0
+            ],
+            [
+              155.0,
+              322.0
+            ],
+            [
+              213.0,
+              320.0
+            ],
+            [
+              212.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.2668666989268147,
+            0.18499208066936906,
+            0.9951377557337888
+          ],
+          "reprojection_error_px": 0.5132216832444044,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0471377557337889,
+          0.2668666989268147,
+          -0.18499208066936906
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1028,
+        "stamp": 2203655,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.69536,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.53204,
+        "npu_stage_ms": [
+          2.66724,
+          33.1704,
+          0.0,
+          0.28056
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1029,
+        "stamp": 2236985,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 38.06668,
+        "error": "",
+        "frame": "frame_000300.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.78892,
+        "npu_stage_ms": [
+          2.79164,
+          33.1642,
+          0.0,
+          0.27732
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              212.0,
+              342.0
+            ],
+            [
+              212.0,
+              322.0
+            ],
+            [
+              268.0,
+              318.0
+            ],
+            [
+              270.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.16018532091367904,
+            0.18609936952344092,
+            1.039798638615217
+          ],
+          "reprojection_error_px": 0.5609519498293795,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.091798638615217,
+          0.16018532091367904,
+          -0.18609936952344092
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 1030,
+        "stamp": 2270319,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      }
+    ],
+    "requested": 30,
+    "stats": {
+      "completed": 34,
+      "failed": 0,
+      "fatal": 0,
+      "fatal_error": "",
+      "forward_decode_overlap_samples": 0,
+      "future": 0,
+      "max_inflight": 1,
+      "max_ready": 0,
+      "pending_replaced": 3,
+      "poll_busy": 1,
+      "result_replaced": 0,
+      "stale": 0,
+      "submit_busy": 0,
+      "submit_invalid": 0,
+      "submit_stopped": 0,
+      "submitted": 37
+    },
+    "submit_busy": 0,
+    "submit_invalid": 0
+  },
+  "frames": [
+    "frame_000006.ppm",
+    "frame_000300.ppm",
+    "frame_000700.ppm",
+    "frame_000842.ppm",
+    "frame_001100.ppm",
+    "frame_001400.ppm",
+    "frame_001600.ppm"
+  ],
+  "model_path": "/root/npu-pnp-semantic-20261103T055244/model-c.cvimodel",
+  "pipeline_slots": 1,
+  "pointer_probe": {
+    "first": {
+      "input": "0x3ff0e67000",
+      "input_tensor": {
+        "count": 921600,
+        "format": 3,
+        "mem_size": 1843200,
+        "name": "images",
+        "name_present": true,
+        "pixel_format": 100,
+        "qscale": 1.0,
+        "shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "zero_point": 0
+      },
+      "model_target": "cv181x",
+      "output": "0x3ff0de5000",
+      "output_tensor": {
+        "count": 132300,
+        "format": 0,
+        "mem_size": 529200,
+        "name": "graph_output_cast_0_Concat_f32",
+        "name_present": true,
+        "pixel_format": 100,
+        "qscale": 1.0,
+        "shape": [
+          1,
+          21,
+          6300,
+          1
+        ],
+        "zero_point": 0
+      }
+    },
+    "inputs_distinct": true,
+    "outputs_distinct": true,
+    "scope": "independent probe RuntimeModel instances; not worker pointers",
+    "second": {
+      "input": "0x3ff0867000",
+      "input_tensor": {
+        "count": 921600,
+        "format": 3,
+        "mem_size": 1843200,
+        "name": "images",
+        "name_present": true,
+        "pixel_format": 100,
+        "qscale": 1.0,
+        "shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "zero_point": 0
+      },
+      "model_target": "cv181x",
+      "output": "0x3ff07e5000",
+      "output_tensor": {
+        "count": 132300,
+        "format": 0,
+        "mem_size": 529200,
+        "name": "graph_output_cast_0_Concat_f32",
+        "name_present": true,
+        "pixel_format": 100,
+        "qscale": 1.0,
+        "shape": [
+          1,
+          21,
+          6300,
+          1
+        ],
+        "zero_point": 0
+      }
+    }
+  },
+  "seven": {
+    "observed": [
+      {
+        "compute_ms": 39.61612,
+        "error": "",
+        "frame": "frame_000006.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 2.55464,
+        "npu_stage_ms": [
+          3.54416,
+          33.18396,
+          0.0,
+          0.28472
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              338.0
+            ],
+            [
+              312.0,
+              316.0
+            ],
+            [
+              370.0,
+              314.0
+            ],
+            [
+              372.0,
+              336.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04459016044059123,
+            0.1742875993600384,
+            1.0267970754869034
+          ],
+          "reprojection_error_px": 0.40215981393359373,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0787970754869034,
+          -0.04459016044059123,
+          -0.1742875993600384
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 1,
+        "stamp": 1000002,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.4344,
+        "error": "",
+        "frame": "frame_000300.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.37148,
+        "npu_stage_ms": [
+          2.5162,
+          33.15244,
+          0.0,
+          0.34708
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              212.0,
+              342.0
+            ],
+            [
+              212.0,
+              322.0
+            ],
+            [
+              268.0,
+              318.0
+            ],
+            [
+              270.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.16018532091367904,
+            0.18609936952344092,
+            1.039798638615217
+          ],
+          "reprojection_error_px": 0.5609519498293795,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.091798638615217,
+          0.16018532091367904,
+          -0.18609936952344092
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 2,
+        "stamp": 1040105,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.28596,
+        "error": "",
+        "frame": "frame_000700.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 2,
+        "npu_pnp_ms": 1.36108,
+        "npu_stage_ms": [
+          2.3842,
+          33.16572,
+          0.0,
+          0.3288
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              320.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.042489064644962514,
+            0.18768957186375354,
+            1.0625258781916123
+          ],
+          "reprojection_error_px": 0.6250247810810596,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1145258781916123,
+          -0.042489064644962514,
+          -0.18768957186375354
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.95703125,
+        "selected_size": 0,
+        "sequence": 3,
+        "stamp": 1078495,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.60044,
+        "error": "",
+        "frame": "frame_000842.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.577,
+        "npu_stage_ms": [
+          2.48728,
+          33.14148,
+          0.0,
+          0.34756
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              312.0,
+              342.0
+            ],
+            [
+              312.0,
+              322.0
+            ],
+            [
+              368.0,
+              318.0
+            ],
+            [
+              368.0,
+              338.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04245917843250274,
+            0.1883780260840884,
+            1.0604141678049726
+          ],
+          "reprojection_error_px": 0.4220048050131761,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.1124141678049726,
+          -0.04245917843250274,
+          -0.1883780260840884
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9609375,
+        "selected_size": 0,
+        "sequence": 4,
+        "stamp": 1116779,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.64656,
+        "error": "",
+        "frame": "frame_001100.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.66636,
+        "npu_stage_ms": [
+          2.40212,
+          33.15332,
+          0.0,
+          0.33704
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              314.0,
+              344.0
+            ],
+            [
+              314.0,
+              322.0
+            ],
+            [
+              372.0,
+              318.0
+            ],
+            [
+              372.0,
+              340.0
+            ]
+          ],
+          "position_camera_m": [
+            0.04696424680152194,
+            0.18375607344189385,
+            1.0226694044510432
+          ],
+          "reprojection_error_px": 0.4053188781744318,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0746694044510432,
+          -0.04696424680152194,
+          -0.18375607344189385
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.953125,
+        "selected_size": 0,
+        "sequence": 5,
+        "stamp": 1155203,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.593,
+        "error": "",
+        "frame": "frame_001400.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.56188,
+        "npu_stage_ms": [
+          2.48164,
+          33.15132,
+          0.0,
+          0.35084
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              250.0,
+              344.0
+            ],
+            [
+              249.0,
+              320.0
+            ],
+            [
+              306.0,
+              320.0
+            ],
+            [
+              308.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.08257420624632053,
+            0.18637649321446229,
+            1.0342998721149197
+          ],
+          "reprojection_error_px": 0.4585966219880249,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0862998721149197,
+          0.08257420624632053,
+          -0.18637649321446229
+        ],
+        "selected_class_id": 4,
+        "selected_color_id": 0,
+        "selected_score": 0.94921875,
+        "selected_size": 0,
+        "sequence": 6,
+        "stamp": 1193531,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      },
+      {
+        "compute_ms": 37.48196,
+        "error": "",
+        "frame": "frame_001600.ppm",
+        "frame_valid": true,
+        "npu": true,
+        "npu_detections": 3,
+        "npu_pnp_ms": 1.50544,
+        "npu_stage_ms": [
+          2.42204,
+          33.14572,
+          0.0,
+          0.36148
+        ],
+        "npu_world_ms": -1.0,
+        "pnp": {
+          "corners": [
+            [
+              154.0,
+              346.0
+            ],
+            [
+              155.0,
+              322.0
+            ],
+            [
+              213.0,
+              320.0
+            ],
+            [
+              212.0,
+              342.0
+            ]
+          ],
+          "position_camera_m": [
+            -0.2668666989268147,
+            0.18499208066936906,
+            0.9951377557337888
+          ],
+          "reprojection_error_px": 0.5132216832444044,
+          "valid": true
+        },
+        "pnp_body_m": [
+          1.0471377557337889,
+          0.2668666989268147,
+          -0.18499208066936906
+        ],
+        "selected_class_id": 3,
+        "selected_color_id": 0,
+        "selected_score": 0.9453125,
+        "selected_size": 0,
+        "sequence": 7,
+        "stamp": 1231867,
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_valid": false
+      }
+    ],
+    "stats": {
+      "completed": 7,
+      "failed": 0,
+      "fatal": 0,
+      "fatal_error": "",
+      "forward_decode_overlap_samples": 0,
+      "future": 0,
+      "max_inflight": 1,
+      "max_ready": 0,
+      "pending_replaced": 0,
+      "poll_busy": 0,
+      "result_replaced": 0,
+      "stale": 0,
+      "submit_busy": 0,
+      "submit_invalid": 0,
+      "submit_stopped": 0,
+      "submitted": 7
+    }
+  }
+}

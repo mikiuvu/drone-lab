@@ -1,0 +1,886 @@
+{
+  "semantic_sync_gate": {
+    "status": "pass",
+    "alignment": "exact input PPM filename and source SHA-256, never completion ordinal",
+    "frame_count": 7,
+    "mismatch_count": 0,
+    "fields": [
+      {
+        "input_ppm": "frame_000006.ppm",
+        "input_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+        "control_sequence": 1,
+        "candidate_sequence": 1,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3fee400000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "3fa6d48581a1a7a9",
+          "3fc64f0e59acc37a",
+          "3ff06dc2c52d83dd"
+        ],
+        "reprojection_error_px_bits": "3fd9bcfc84270e03",
+        "corners": [
+          [
+            314.0,
+            338.0
+          ],
+          [
+            312.0,
+            316.0
+          ],
+          [
+            370.0,
+            314.0
+          ],
+          [
+            372.0,
+            336.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff142c0b8e3c97f",
+          "bfa6d48581a1a7a9",
+          "bfc64f0e59acc37a"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_000300.ppm",
+        "input_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+        "control_sequence": 2,
+        "candidate_sequence": 2,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3fee800000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "bfc480f3dd4fcf62",
+          "3fc7d21aa8f46726",
+          "3ff0a303e5b47160"
+        ],
+        "reprojection_error_px_bits": "3fe1f35180e4a0b5",
+        "corners": [
+          [
+            212.0,
+            342.0
+          ],
+          [
+            212.0,
+            322.0
+          ],
+          [
+            268.0,
+            318.0
+          ],
+          [
+            270.0,
+            340.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff17801d96ab702",
+          "3fc480f3dd4fcf62",
+          "bfc7d21aa8f46726"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_000700.ppm",
+        "input_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+        "control_sequence": 3,
+        "candidate_sequence": 3,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3feea00000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "3fa5c1206e2cecc3",
+          "3fc806363e7a3f83",
+          "3ff1001b229fc956"
+        ],
+        "reprojection_error_px_bits": "3fe40033f83dd8c4",
+        "corners": [
+          [
+            312.0,
+            342.0
+          ],
+          [
+            312.0,
+            320.0
+          ],
+          [
+            368.0,
+            318.0
+          ],
+          [
+            368.0,
+            338.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff1d51916560ef8",
+          "bfa5c1206e2cecc3",
+          "bfc806363e7a3f83"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_000842.ppm",
+        "input_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+        "control_sequence": 4,
+        "candidate_sequence": 4,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3feec00000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "3fa5bd359d90b498",
+          "3fc81cc56aa87911",
+          "3ff0f774d8aeffa5"
+        ],
+        "reprojection_error_px_bits": "3fdb02207112552b",
+        "corners": [
+          [
+            312.0,
+            342.0
+          ],
+          [
+            312.0,
+            322.0
+          ],
+          [
+            368.0,
+            318.0
+          ],
+          [
+            368.0,
+            338.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff1cc72cc654547",
+          "bfa5bd359d90b498",
+          "bfc81cc56aa87911"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_001100.ppm",
+        "input_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+        "control_sequence": 5,
+        "candidate_sequence": 5,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3fee800000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "3fa80bb2a03007c7",
+          "3fc78551aaefe955",
+          "3ff05cda97ebcadd"
+        ],
+        "reprojection_error_px_bits": "3fd9f0be978d7a5a",
+        "corners": [
+          [
+            314.0,
+            344.0
+          ],
+          [
+            314.0,
+            322.0
+          ],
+          [
+            372.0,
+            318.0
+          ],
+          [
+            372.0,
+            340.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff131d88ba2107f",
+          "bfa80bb2a03007c7",
+          "bfc78551aaefe955"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_001400.ppm",
+        "input_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+        "control_sequence": 6,
+        "candidate_sequence": 6,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 4,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3fee600000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "bfb523954b5233fa",
+          "3fc7db2f578cb541",
+          "3ff08c7e05cfd958"
+        ],
+        "reprojection_error_px_bits": "3fdd59a5a55fa835",
+        "corners": [
+          [
+            250.0,
+            344.0
+          ],
+          [
+            249.0,
+            320.0
+          ],
+          [
+            306.0,
+            320.0
+          ],
+          [
+            308.0,
+            342.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff1617bf9861efa",
+          "3fb523954b5233fa",
+          "bfc7db2f578cb541"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      },
+      {
+        "input_ppm": "frame_001600.ppm",
+        "input_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+        "control_sequence": 7,
+        "candidate_sequence": 7,
+        "fields_compared": 24,
+        "mismatches": [],
+        "selected": {
+          "class_id": 3,
+          "color_id": 0,
+          "size": 0,
+          "score_bits": "3fee400000000000"
+        },
+        "pnp_valid": true,
+        "position_camera_m_bits": [
+          "bfd1145810120eb4",
+          "3fc7add20c3f393a",
+          "3fefd82b227c86d6"
+        ],
+        "reprojection_error_px_bits": "3fe06c4fe1243fcd",
+        "corners": [
+          [
+            154.0,
+            346.0
+          ],
+          [
+            155.0,
+            322.0
+          ],
+          [
+            213.0,
+            320.0
+          ],
+          [
+            212.0,
+            342.0
+          ]
+        ],
+        "pnp_body_m_bits": [
+          "3ff0c11384f4890d",
+          "3fd1145810120eb4",
+          "bfc7add20c3f393a"
+        ],
+        "error": "",
+        "world_status": "not generated in synchronous gate (pose_valid=false)"
+      }
+    ],
+    "source_control_sha256": "61bcf5ab5283e5f85d3eba109bc3c3540d366465043f68b925beec7edf4f05c4",
+    "source_candidate_sha256": "bb329a26553126c0966ecdc8338fa13427221119f25e5856d5d200f835a04c17",
+    "world_note": "The reviewed synchronous correctness probe uses pose_valid=false, so world projection is not part of this PnP field gate. Full-chain world_valid is validated separately as a polled-result invariant."
+  },
+  "full_pipeline_invariant_review": {
+    "source_receipt": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\session-fixed-storage-20261103T054346\\receipt.json",
+    "source_receipt_sha256": "77719737e279863b3c75c5cc6cbad28fd9ddb08debf06c7776392ae8ad3d4760",
+    "original_status": "failed",
+    "original_error": "RuntimeError: semantic pipeline outputs differ between runs",
+    "original_semantic_hash_validation": "invalid for cross-throughput equality: semantic_output includes totals that depend on worker_completed/polled counts",
+    "throughput_dependent_fields_observed_different_across_runs": [
+      "decoded_candidates",
+      "detected",
+      "pnp_selector_calls",
+      "pnp_valid",
+      "pnp_valid_by_class_id",
+      "world_projection_calls",
+      "world_valid"
+    ],
+    "runs": [
+      {
+        "schedule_index": 1,
+        "case": "control",
+        "run": 1,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.349885377998604,
+        "polled_fps": 26.29988559549766,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 527,
+        "polled": 526,
+        "unpolled_completed": 1,
+        "detected": 526,
+        "pnp_selector_calls": 526,
+        "pnp_valid": 526,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            450
+          ],
+          [
+            4,
+            76
+          ]
+        ],
+        "world_projection_calls": 526,
+        "world_valid": 526,
+        "pnp_stage_samples": 526,
+        "world_stage_samples": 526,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 140.0,
+          "mean_ms": 59.847908745247146,
+          "over_10ms": 526,
+          "over_20ms": 526,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 526
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      },
+      {
+        "schedule_index": 2,
+        "case": "candidate",
+        "run": 1,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.449882350923303,
+        "polled_fps": 26.449882350923303,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 529,
+        "polled": 529,
+        "unpolled_completed": 0,
+        "detected": 529,
+        "pnp_selector_calls": 529,
+        "pnp_valid": 529,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            453
+          ],
+          [
+            4,
+            76
+          ]
+        ],
+        "world_projection_calls": 529,
+        "world_valid": 529,
+        "pnp_stage_samples": 529,
+        "world_stage_samples": 529,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 110.0,
+          "mean_ms": 59.603024574669185,
+          "over_10ms": 529,
+          "over_20ms": 529,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 529
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      },
+      {
+        "schedule_index": 3,
+        "case": "candidate",
+        "run": 2,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.44985489609604,
+        "polled_fps": 26.399855170394535,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 529,
+        "polled": 528,
+        "unpolled_completed": 1,
+        "detected": 528,
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            450
+          ],
+          [
+            4,
+            78
+          ]
+        ],
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "pnp_stage_samples": 528,
+        "world_stage_samples": 528,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 130.0,
+          "mean_ms": 59.35606060606061,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      },
+      {
+        "schedule_index": 4,
+        "case": "control",
+        "run": 2,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.399880355742226,
+        "polled_fps": 26.399880355742226,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 528,
+        "polled": 528,
+        "unpolled_completed": 0,
+        "detected": 528,
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            452
+          ],
+          [
+            4,
+            76
+          ]
+        ],
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "pnp_stage_samples": 528,
+        "world_stage_samples": 528,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 120.0,
+          "mean_ms": 59.791666666666664,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      },
+      {
+        "schedule_index": 5,
+        "case": "control",
+        "run": 3,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.399876976573292,
+        "polled_fps": 26.399876976573292,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 528,
+        "polled": 528,
+        "unpolled_completed": 0,
+        "detected": 528,
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            452
+          ],
+          [
+            4,
+            76
+          ]
+        ],
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "pnp_stage_samples": 528,
+        "world_stage_samples": 528,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 120.0,
+          "mean_ms": 59.41287878787879,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      },
+      {
+        "schedule_index": 6,
+        "case": "candidate",
+        "run": 3,
+        "exit_status": 0,
+        "stderr_empty": true,
+        "completed_frame_fps": 26.449807498301027,
+        "polled_fps": 26.39980786219838,
+        "completed_frame_fps_definition": "worker_completed / sample_elapsed_s",
+        "polled_fps_definition": "polled_results / sample_elapsed_s",
+        "worker_completed": 529,
+        "polled": 528,
+        "unpolled_completed": 1,
+        "detected": 528,
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_by_class_id": [
+          [
+            3,
+            451
+          ],
+          [
+            4,
+            77
+          ]
+        ],
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "pnp_stage_samples": 528,
+        "world_stage_samples": 528,
+        "frame_age_ms": {
+          "accepted": 0,
+          "max_ms": 110.0,
+          "mean_ms": 59.54545454545455,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "checks": {
+          "errors_zero": true,
+          "fatal_zero": true,
+          "submit_rejected_zero": true,
+          "submit_busy_zero": true,
+          "stale_zero": true,
+          "future_zero": true,
+          "deadline_misses_zero": true,
+          "skipped_ticks_zero": true,
+          "stopped_early_false": true,
+          "worker_completed_ge_polled": true,
+          "detected_eq_selector_calls": true,
+          "pnp_partition": true,
+          "world_calls_eq_pnp_valid": true,
+          "world_partition": true,
+          "class_counts_sum_to_pnp_valid": true,
+          "pnp_stage_samples_eq_polled": true,
+          "world_stage_samples_eq_polled": true,
+          "frame_age_samples_eq_polled": true
+        },
+        "all_checks_pass": true
+      }
+    ],
+    "all_invariants_pass": true,
+    "case_summary": {
+      "control": {
+        "runs": 3,
+        "completed_frame_fps": {
+          "values": [
+            26.349885377998604,
+            26.399880355742226,
+            26.399876976573292
+          ],
+          "mean": 26.383214236771376
+        },
+        "polled_fps": {
+          "values": [
+            26.29988559549766,
+            26.399880355742226,
+            26.399876976573292
+          ],
+          "mean": 26.36654764260439
+        }
+      },
+      "candidate": {
+        "runs": 3,
+        "completed_frame_fps": {
+          "values": [
+            26.449882350923303,
+            26.44985489609604,
+            26.449807498301027
+          ],
+          "mean": 26.449848248440123
+        },
+        "polled_fps": {
+          "values": [
+            26.449882350923303,
+            26.399855170394535,
+            26.39980786219838
+          ],
+          "mean": 26.41651512783874
+        }
+      }
+    },
+    "scheduling_dependent_measurements": {
+      "world": [
+        {
+          "case": "control",
+          "run": 1,
+          "pnp_valid": 526,
+          "world_projection_calls": 526,
+          "world_valid": 526,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        },
+        {
+          "case": "candidate",
+          "run": 1,
+          "pnp_valid": 529,
+          "world_projection_calls": 529,
+          "world_valid": 529,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        },
+        {
+          "case": "candidate",
+          "run": 2,
+          "pnp_valid": 528,
+          "world_projection_calls": 528,
+          "world_valid": 528,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        },
+        {
+          "case": "control",
+          "run": 2,
+          "pnp_valid": 528,
+          "world_projection_calls": 528,
+          "world_valid": 528,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        },
+        {
+          "case": "control",
+          "run": 3,
+          "pnp_valid": 528,
+          "world_projection_calls": 528,
+          "world_valid": 528,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        },
+        {
+          "case": "candidate",
+          "run": 3,
+          "pnp_valid": 528,
+          "world_projection_calls": 528,
+          "world_valid": 528,
+          "scope": "per-polled-result counts; world coordinates are not stored in the full-chain JSON"
+        }
+      ],
+      "frame_age_ms": [
+        {
+          "case": "control",
+          "run": 1,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "max_ms": 140.0,
+          "samples": 526,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        },
+        {
+          "case": "candidate",
+          "run": 1,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "max_ms": 110.0,
+          "samples": 529,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        },
+        {
+          "case": "candidate",
+          "run": 2,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "max_ms": 130.0,
+          "samples": 528,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        },
+        {
+          "case": "control",
+          "run": 2,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "max_ms": 120.0,
+          "samples": 528,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        },
+        {
+          "case": "control",
+          "run": 3,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "max_ms": 120.0,
+          "samples": 528,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        },
+        {
+          "case": "candidate",
+          "run": 3,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "max_ms": 110.0,
+          "samples": 528,
+          "scope": "polled results; exposure-time to consumption-age distribution"
+        }
+      ]
+    }
+  }
+}

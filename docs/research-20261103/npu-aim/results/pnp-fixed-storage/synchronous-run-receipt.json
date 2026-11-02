@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "started": "2026-11-03T05:55:24+0800",
+  "host": "10.132.85.1",
+  "remote_dir": "/root/npu-pnp-semantic-20261103T055244",
+  "known_hosts": {
+    "path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+    "bytes": 94,
+    "sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1"
+  },
+  "inputs": {
+    "control_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.control",
+      "bytes": 421088,
+      "sha256": "30ab6241890bd9f23558c74a852c838719bbd3e8c5c7a98b341926beadc64c28"
+    },
+    "candidate_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.candidate",
+      "bytes": 421088,
+      "sha256": "74c55d9fb4c88899732d985de258dbc5b6c988cdae8bab48406211a270833584"
+    },
+    "model": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\npu-forward-strategy1\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "bytes": 3637520,
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    },
+    "source_config": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\session-fixed-storage-20261103T054346\\npu-control-slots1.json",
+      "bytes": 2975,
+      "sha256": "d7bc586d168a317d34ffd084e577de2e3209e45398b225cc036e0a1ae83fc3bf"
+    },
+    "frame_frame_000006": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    "frame_frame_000300": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    "frame_frame_000700": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    "frame_frame_000842": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    "frame_frame_001100": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    "frame_frame_001400": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    "frame_frame_001600": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  },
+  "runs": [
+    {
+      "case": "control",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.control --npu-config /root/npu-pnp-semantic-20261103T055244/npu-semantic-slots1.json --frames-dir /root/npu-pnp-semantic-20261103T055244/frames --output /root/npu-pnp-semantic-20261103T055244/control.json --burst-frames 30",
+      "exit_status": 0,
+      "elapsed_s": 1.5929999999934807,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\n",
+      "stderr": "",
+      "local_output": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\control.json",
+        "bytes": 52285,
+        "sha256": "61bcf5ab5283e5f85d3eba109bc3c3540d366465043f68b925beec7edf4f05c4"
+      }
+    },
+    {
+      "case": "candidate",
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.candidate --npu-config /root/npu-pnp-semantic-20261103T055244/npu-semantic-slots1.json --frames-dir /root/npu-pnp-semantic-20261103T055244/frames --output /root/npu-pnp-semantic-20261103T055244/candidate.json --burst-frames 30",
+      "exit_status": 0,
+      "elapsed_s": 1.5159999999741558,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\n",
+      "stderr": "",
+      "local_output": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\candidate.json",
+        "bytes": 52302,
+        "sha256": "bb329a26553126c0966ecdc8338fa13427221119f25e5856d5d200f835a04c17"
+      }
+    }
+  ],
+  "cleanup": {
+    "command": "rm -rf /root/npu-pnp-semantic-20261103T055244",
+    "exit_status": 0,
+    "elapsed_s": 0.046999999991385266,
+    "stdout": "",
+    "stderr": ""
+  },
+  "remote_config": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\npu-semantic-slots1.json",
+    "bytes": 2962,
+    "sha256": "82d08be59d16a297a1d9ebaefcc5d0e4793b4a84fb16b1e57ae0c957f44d4905"
+  },
+  "identity": {
+    "command": "uname -a",
+    "exit_status": 0,
+    "elapsed_s": 0.0629999999946449,
+    "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+    "stderr": ""
+  },
+  "preflight": {
+    "command": "ps",
+    "exit_status": 0,
+    "elapsed_s": 0.0779999999795109,
+    "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n  598 root     [kworker/0:0-eve]\n  686 root     [kworker/u2:1-fl]\n  688 root     [kworker/0:1H]\n  751 root     [kworker/0:1-eve]\n  782 root     [kworker/0:2-eve]\n  797 root     sshd: root@notty\n  800 root     ps\n 1310 root     [kworker/0:0H-mm]\n 3564 root     [kworker/u2:2-fl]\n",
+    "stderr": ""
+  },
+  "create_remote": {
+    "command": "mkdir -m 0700 /root/npu-pnp-semantic-20261103T055244 && mkdir -m 0700 /root/npu-pnp-semantic-20261103T055244/frames",
+    "exit_status": 0,
+    "elapsed_s": 0.015000000013969839,
+    "stdout": "",
+    "stderr": ""
+  },
+  "uploads": [
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.control",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.control",
+      "local_sha256": "30ab6241890bd9f23558c74a852c838719bbd3e8c5c7a98b341926beadc64c28",
+      "bytes": 421088
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\worker_frame_probe_body.candidate",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.candidate",
+      "local_sha256": "74c55d9fb4c88899732d985de258dbc5b6c988cdae8bab48406211a270833584",
+      "bytes": 421088
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\npu-forward-strategy1\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/model-c.cvimodel",
+      "local_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+      "bytes": 3637520
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\semantic-sync-20261103T055244\\npu-semantic-slots1.json",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/npu-semantic-slots1.json",
+      "local_sha256": "82d08be59d16a297a1d9ebaefcc5d0e4793b4a84fb16b1e57ae0c957f44d4905",
+      "bytes": 2962
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_000006.ppm",
+      "local_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+      "bytes": 921629
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_000300.ppm",
+      "local_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+      "bytes": 921631
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_000700.ppm",
+      "local_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+      "bytes": 921631
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_000842.ppm",
+      "local_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+      "bytes": 921631
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_001100.ppm",
+      "local_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+      "bytes": 921632
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_001400.ppm",
+      "local_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+      "bytes": 921632
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+      "remote": "/root/npu-pnp-semantic-20261103T055244/frames/frame_001600.ppm",
+      "local_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+      "bytes": 921632
+    }
+  ],
+  "remote_hash_check": {
+    "command": "sha256sum /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.control /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.candidate /root/npu-pnp-semantic-20261103T055244/model-c.cvimodel /root/npu-pnp-semantic-20261103T055244/npu-semantic-slots1.json /root/npu-pnp-semantic-20261103T055244/frames/frame_000006.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_000300.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_000700.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_000842.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_001100.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_001400.ppm /root/npu-pnp-semantic-20261103T055244/frames/frame_001600.ppm",
+    "exit_status": 0,
+    "elapsed_s": 1.0789999999979045,
+    "stdout": "30ab6241890bd9f23558c74a852c838719bbd3e8c5c7a98b341926beadc64c28  /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.control\n74c55d9fb4c88899732d985de258dbc5b6c988cdae8bab48406211a270833584  /root/npu-pnp-semantic-20261103T055244/worker_frame_probe_body.candidate\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/npu-pnp-semantic-20261103T055244/model-c.cvimodel\n82d08be59d16a297a1d9ebaefcc5d0e4793b4a84fb16b1e57ae0c957f44d4905  /root/npu-pnp-semantic-20261103T055244/npu-semantic-slots1.json\ndba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1  /root/npu-pnp-semantic-20261103T055244/frames/frame_000006.ppm\n3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463  /root/npu-pnp-semantic-20261103T055244/frames/frame_000300.ppm\n74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150  /root/npu-pnp-semantic-20261103T055244/frames/frame_000700.ppm\n142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d  /root/npu-pnp-semantic-20261103T055244/frames/frame_000842.ppm\n51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721  /root/npu-pnp-semantic-20261103T055244/frames/frame_001100.ppm\n9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860  /root/npu-pnp-semantic-20261103T055244/frames/frame_001400.ppm\n684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb  /root/npu-pnp-semantic-20261103T055244/frames/frame_001600.ppm\n",
+    "stderr": ""
+  },
+  "finished": "2026-11-03T05:55:32+0800"
+}

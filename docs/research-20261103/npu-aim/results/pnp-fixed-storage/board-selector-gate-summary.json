@@ -1,0 +1,82 @@
+{
+  "schema": "pnp-fixed-storage-board-gate-summary/v1",
+  "status": "pass",
+  "derivation": "compact projection of the original gate-baseline.json and gate-variant.json; original files and board run remain immutable in work",
+  "original_board_run": {
+    "path": "work/npu-aim-fps-20261103/pnp-audit/prototype/board-run-20261103T052700/board-run.json",
+    "sha256": "aba9bb8ab34f8b6cfac1efaab72638810ccc9b1df2b7dff5998220287a40cc7e",
+    "bytes": 107727
+  },
+  "baseline_gate": {
+    "path": "work/npu-aim-fps-20261103/pnp-audit/prototype/board-run-20261103T052700/gate-baseline.json",
+    "sha256": "07577d7468499fd68802c00ad9d940a05c8f9fc8227b0b68ed2564964c74a97e",
+    "bytes": 2460836
+  },
+  "variant_gate": {
+    "path": "work/npu-aim-fps-20261103/pnp-audit/prototype/board-run-20261103T052700/gate-variant.json",
+    "sha256": "07577d7468499fd68802c00ad9d940a05c8f9fc8227b0b68ed2564964c74a97e",
+    "bytes": 2460836
+  },
+  "byte_identical": true,
+  "selection_path": "linked companion::parseNpuVisionConfig and companion::selectNpuArmorPose",
+  "opencv_runtime": "4.9.0",
+  "full": {
+    "helper_count": 1684,
+    "frame_count": 1684,
+    "valid_selected_count": 1684,
+    "valid_detection_pnp_count": 4124
+  },
+  "synthetic": {
+    "cases": [
+      {
+        "name": "valid_small_nonzero_distortion",
+        "valid": true
+      },
+      {
+        "name": "valid_small_zero_distortion",
+        "valid": true
+      },
+      {
+        "name": "valid_large_nonzero_distortion",
+        "valid": true
+      },
+      {
+        "name": "invalid_focal_nan",
+        "valid": false
+      },
+      {
+        "name": "invalid_distortion_inf",
+        "valid": false
+      },
+      {
+        "name": "invalid_object_zero",
+        "valid": false
+      },
+      {
+        "name": "invalid_object_nonplanar",
+        "valid": false
+      },
+      {
+        "name": "invalid_pixel_nan",
+        "valid": false
+      },
+      {
+        "name": "invalid_pixel_self_intersect",
+        "valid": false
+      },
+      {
+        "name": "fallback_invalid_first_to_valid_second",
+        "valid": true
+      },
+      {
+        "name": "score_tie_stable_fallback",
+        "valid": true
+      },
+      {
+        "name": "class_filter_skips_all",
+        "valid": false
+      }
+    ],
+    "case_count": 12
+  }
+}

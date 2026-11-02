@@ -1,0 +1,107 @@
+{
+  "schema": "standard-npu-consumers/v1",
+  "cmake": "simulation/companion/CMakeLists.txt",
+  "consumers": [
+    {
+      "target": "algorithm_load_test",
+      "cmake_lines": [
+        54,
+        55,
+        130,
+        131
+      ],
+      "npu_enabled": true,
+      "artifact_path": "work/npu-aim-fps-20261102/two-slot-board/build-rvv/algorithm_load_test",
+      "artifact_present": true
+    },
+    {
+      "target": "drone_companion_runner",
+      "cmake_lines": [
+        84,
+        89,
+        134,
+        135
+      ],
+      "npu_enabled": true,
+      "artifact_path": null,
+      "artifact_present": false
+    },
+    {
+      "target": "companion_benchmark",
+      "cmake_lines": [
+        51,
+        52
+      ],
+      "npu_enabled": false,
+      "artifact_path": null,
+      "artifact_present": false
+    },
+    {
+      "target": "companion_npu_vision",
+      "cmake_lines": [
+        118,
+        119
+      ],
+      "npu_enabled": true,
+      "artifact_path": "work/npu-aim-fps-20261102/two-slot-board/build-rvv/libcompanion_npu_vision.a",
+      "artifact_present": true
+    },
+    {
+      "target": "test_rm_auto_aim",
+      "cmake_lines": [
+        238
+      ],
+      "npu_enabled": true,
+      "artifact_path": "work/npu-aim-fps-20261102/two-slot-worker/build-host/test_rm_auto_aim",
+      "artifact_present": true
+    },
+    {
+      "target": "test_armor_corner_pnp",
+      "cmake_lines": [
+        245
+      ],
+      "npu_enabled": true,
+      "artifact_path": "work/npu-aim-fps-20261102/two-slot-worker/build-host/test_armor_corner_pnp",
+      "artifact_present": true
+    },
+    {
+      "target": "test_npu_vision",
+      "cmake_lines": [
+        254,
+        256
+      ],
+      "npu_enabled": true,
+      "artifact_path": "work/npu-aim-fps-20261102/two-slot-worker/build-host/test_npu_vision",
+      "artifact_present": true
+    }
+  ],
+  "default_run_entries": [
+    {
+      "path": "scripts/run_nano_algorithm_load.py",
+      "line": 74,
+      "default_binary": "build/nano-algorithms/algorithm_load_test",
+      "npu_enabled": false
+    },
+    {
+      "path": "scripts/run_research_nano.py",
+      "line": 22,
+      "default_binary": "build/nano-algorithms/algorithm_load_test",
+      "npu_enabled": false
+    }
+  ],
+  "generic_build": {
+    "build_type": "Release",
+    "companion_with_cvi_npu": false,
+    "path": "build/nano-algorithms",
+    "binary_sha256": "7504d47064aba51de2ab46beedca00f96aacb1895815374b7a3ec0cb155f1fbd",
+    "binary_last_write": "2026-10-26T18:32:56.6628864+08:00",
+    "binary": "build/nano-algorithms/algorithm_load_test"
+  },
+  "npu_build": {
+    "path": "work/npu-aim-fps-20261102/two-slot-board/build-rvv",
+    "binary_sha256": "5196e4dcd7d8d02242aa86f486796cc760ac52b42014ce61d9de5361f8e3ffff",
+    "binary": "work/npu-aim-fps-20261102/two-slot-board/build-rvv/algorithm_load_test",
+    "companion_with_cvi_npu": true,
+    "build_type": "Release"
+  }
+}
