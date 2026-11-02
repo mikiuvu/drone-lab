@@ -1,0 +1,217 @@
+{
+  "schema": "two-model-preprocess-evaluation-summary/v1",
+  "status": "completed",
+  "decision": "reject_two_model_prefix",
+  "numeric_gate": "PASS",
+  "numeric_gate_summary": {
+    "production_vs_cpu_diff": 0,
+    "prefix_vs_production_diff": 0,
+    "prefix_vs_cpu_diff": 0,
+    "handoff_diff": 0,
+    "c_diff": 0,
+    "nonfinite": 0,
+    "status": "PASS"
+  },
+  "contracts": {
+    "prefix_input": "images_raw u8 1x3x480x640 qscale=1 qzero=0 RGB_PLANAR",
+    "prefix_output": "scaled_input_Conv bf16 1x3x480x640 qscale=1 qzero=0",
+    "detector_input": "images bf16 1x3x480x640 qscale=1 qzero=0",
+    "detector_output": "f32 132300 elements per case",
+    "cases": 8,
+    "real_ppm_cases": 7,
+    "synthetic_rgb_all256_cases": 1,
+    "prefix_elements_per_case": 921600,
+    "detector_elements_per_case": 132300,
+    "prefix_bit_diff_total": 0,
+    "handoff_bit_diff_total": 0,
+    "detector_uint32_bit_diff_total": 0,
+    "nonfinite_total": 0
+  },
+  "models": {
+    "prefix": {
+      "path": "work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/build-quant-output/prep_only_dwconv_bf16_direct.cvimodel",
+      "bytes": 66680,
+      "sha256": "1f501e8ecc03b1b4f88d6f1372438ed69235b8c8aa17227b09355aac0d630e8c"
+    },
+    "detector": {
+      "path": "work/npu-aim-fps-20261102/stream-capture/prepared-sessions/20261102T070419-7192cf08-candidate/model.cvimodel",
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    }
+  },
+  "board": {
+    "host": "10.132.85.1",
+    "known_hosts_sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1",
+    "trusted_local_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+    "remote_identity_verified": true,
+    "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "ssh_connection_count": 1
+  },
+  "cases": [
+    {
+      "case": "frame_000006",
+      "production_bf16_sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190",
+      "production_expanded_uint32_sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_000300",
+      "production_bf16_sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338",
+      "production_expanded_uint32_sha256": "1d76e42749afb15e59581cc06e68fa574dd9f9139240bd750781d869165034cd",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_000700",
+      "production_bf16_sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091",
+      "production_expanded_uint32_sha256": "41de11080d7d9832a5217563c6dbbb6ae9f586985e3d0424e7322ac44fef7408",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_000842",
+      "production_bf16_sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44",
+      "production_expanded_uint32_sha256": "1bd31e5842e28da91c504ab217e6c384f0032eff58b93a70c448248e24bcd9e9",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_001100",
+      "production_bf16_sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e",
+      "production_expanded_uint32_sha256": "7f9b492737d74a37d76ce380fd3ea4108af4db5c604c87301ec15652fa155cd5",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_001400",
+      "production_bf16_sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347",
+      "production_expanded_uint32_sha256": "f906a1c8cc84af8db30bae5730cdd319eb9917ca50d3036127cf56d742c8a3e2",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "frame_001600",
+      "production_bf16_sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3",
+      "production_expanded_uint32_sha256": "236996d385700fa5ce8df787a9206be76a67bfa5455b87f7e3250f2b6dab9713",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    },
+    {
+      "case": "sweep_all256_rgb",
+      "production_bf16_sha256": "db084fe47378579c3fab17cd23f69a031e4b2f2e31edce830ee742ae79ef2d17",
+      "production_expanded_uint32_sha256": "0c78aa84d341e28d09184e85b2e8853d1b4a261938a7a24d0b1ea3f9ad80bea7",
+      "production_vs_prefix": true,
+      "production_vs_handoff": true,
+      "c_a_vs_c_b": true,
+      "production_vs_offline_expected": true
+    }
+  ],
+  "numeric_anchor": {
+    "normalized_fp32_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "72479082faa7f799151331fd762cb92adfb664edf4fd3a67ea9f8b40af02121a"
+    },
+    "truncated_fp32_high16_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18"
+    },
+    "bf16_uint16_bytes": {
+      "elements": 921600,
+      "bytes": 1843200,
+      "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+    },
+    "bf16_expanded_to_fp32_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18"
+    }
+  },
+  "microbench": {
+    "measurement_scope": "RGB input write start through the same C model forward return",
+    "excluded": [
+      "PPM loading",
+      "output checksum calculation",
+      "decode",
+      "PnP",
+      "model loading"
+    ],
+    "interpretation": "two-model concatenation-stage timing; includes CPU input write and handoff copy; not end-to-end visual FPS",
+    "schedule": [
+      "a",
+      "b",
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "warmup_per_run": 10,
+    "iterations_per_run": 100,
+    "all_three_models_registered_in_both_cases": true,
+    "case_a": {
+      "runs": 3,
+      "total_mean_ms": [
+        35.437,
+        35.4264,
+        35.427
+      ],
+      "mean_of_run_means_ms": 35.43013333333334,
+      "min_run_mean_ms": 35.4264,
+      "max_run_mean_ms": 35.437,
+      "write_mean_ms": 2.3073,
+      "prefix_forward_mean_ms": 0.0,
+      "handoff_mean_ms": 0.0,
+      "c_forward_mean_ms": 33.11416666666667
+    },
+    "case_b": {
+      "runs": 3,
+      "total_mean_ms": [
+        46.282,
+        46.2782,
+        46.2702
+      ],
+      "mean_of_run_means_ms": 46.2768,
+      "min_run_mean_ms": 46.2702,
+      "max_run_mean_ms": 46.282,
+      "write_mean_ms": 6.871026666666666,
+      "prefix_forward_mean_ms": 5.0742,
+      "handoff_mean_ms": 1.2025766666666666,
+      "c_forward_mean_ms": 33.115833333333335
+    },
+    "b_minus_a_total_mean_ms": 10.846666666666664,
+    "b_minus_a_percent": 30.6142417377298,
+    "prefix_plus_c_forward_mean_ms": 38.19003333333333,
+    "stable_benefit_strong_gate": false,
+    "recommend_full_pipeline": false,
+    "aggregate_output_checksum": {
+      "value": "4553780080197114",
+      "equal_across_all_six_runs": true,
+      "legacy_json_key": "aggregate_output_fnv1a64",
+      "note": "Reported as an aggregate output checksum; the implementation offset constant is not claimed to be the standard 64-bit FNV offset basis."
+    }
+  },
+  "compile_receipt": "compile-receipt.json",
+  "evidence": {
+    "numeric_gate": "numeric-gate-final.json",
+    "microbench": "microbench-summary.json",
+    "raw_fingerprints": "key-raw-fingerprints.json",
+    "model_info": "model-info.txt",
+    "exit_statuses": "exit-statuses.json",
+    "direct_bf16_deploy": "model-deploy-quant-output-receipt.json"
+  }
+}

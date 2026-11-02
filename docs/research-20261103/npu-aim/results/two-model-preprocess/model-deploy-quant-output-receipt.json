@@ -1,0 +1,72 @@
+{
+  "schema": "two-model-preprocess-direct-bf16-deploy/v1",
+  "variant": "direct_bf16_output",
+  "input_mlir": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\build-quant-output\\prep_only_dwconv_fusedid.mlir",
+    "bytes": 1861,
+    "sha256": "8a885b947baf30ca141907bb2c10f7732dbe1ef81f4426a91a6371180d3860e1"
+  },
+  "command": {
+    "original_invocation_evidence": {
+      "source": "current handle rollout function_call",
+      "timestamp_utc": "2026-11-02T19:06:58.550Z",
+      "ordinal": 6428
+    },
+    "wrapper": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--cd",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/build-quant-output",
+      "--exec"
+    ],
+    "argv": [
+      "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+      "--mlir",
+      "prep_only_dwconv_fusedid.mlir",
+      "--chip",
+      "cv181x",
+      "--quantize",
+      "BF16",
+      "--fuse_preprocess",
+      "--customization_format",
+      "RGB_PLANAR",
+      "--quant_output",
+      "--quant_output_bf16",
+      "--model",
+      "prep_only_dwconv_bf16_direct.cvimodel"
+    ],
+    "exit_status": 0,
+    "stdout": "model-deploy-quant-output.stdout.txt",
+    "stdout_bytes": 6492,
+    "stdout_sha256": "c2fedbf568f91f8f4da1db12dfb19de556a4a8054b0bfd922fefcfd2f50bd1cf",
+    "stderr": "model-deploy-quant-output.stderr.txt",
+    "stderr_bytes": 660,
+    "stderr_sha256": "7b4059032c4e1ebe7b2ea474632339fa0e71a7e3a96ee001de816c7d8c7ad6c3",
+    "exit_file": "model-deploy-quant-output.exit.txt",
+    "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "output": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\build-quant-output\\prep_only_dwconv_bf16_direct.cvimodel",
+    "bytes": 66680,
+    "sha256": "1f501e8ecc03b1b4f88d6f1372438ed69235b8c8aa17227b09355aac0d630e8c"
+  },
+  "native_pass_binding": {
+    "fuse_preprocess": "mode=BF16 customization_format=RGB_PLANAR align=False",
+    "strip_io_quant": "quant_input=False quant_output=True quant_output_list= quant_output_bf16=True quant_input_int8=False quant_output_int8=False",
+    "builder": "TPU-MLIR v1.30.2-20260831",
+    "cvimodel_version": "1.4.0"
+  },
+  "external_tensors": {
+    "input": "images_raw uint8 1x3x480x640 qscale=1 qzero=0 RGB_PLANAR io_mem",
+    "output": "scaled_input_Conv bf16 1x3x480x640 qscale=1 qzero=0 io_mem"
+  },
+  "model_info": {
+    "path": "model-info.txt",
+    "bytes": 1780,
+    "sha256": "229c4368de8a167dce6b835fa7effb30a7bef838e91917eaecdbe2a662f9300c",
+    "tool_exit": "model-tool-info-quant-output.exit.txt",
+    "tool_exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "note": "The direct BF16 variant removes the intermediate scaled_input_Conv_f32 FP32 buffer observed in the earlier eb418231 variant."
+}

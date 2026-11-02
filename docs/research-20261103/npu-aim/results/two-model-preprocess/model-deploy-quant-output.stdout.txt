@@ -1,0 +1,125 @@
+2026/11/03 03:07:03 - INFO : TPU-MLIR v1.30.2-20260831
+Dumping LgConfig!
+Global Configs:
+  shape_secs_search_strategy = 0
+  structure_detect_opt = 1
+Search Method Config: sc_method_quick_search
+  CSECS_SEARCH_RECORD_THRESHOLD = -1
+  DSECS_SEARCH_RECORD_THRESHOLD = -1
+  HSECS_SEARCH_RECORD_THRESHOLD = -1
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = -1
+  WSECS_SEARCH_RECORD_THRESHOLD = -1
+Search Method Config: sc_method_search_better_v1
+  CSECS_SEARCH_RECORD_THRESHOLD = 3
+  DSECS_SEARCH_RECORD_THRESHOLD = 3
+  HSECS_SEARCH_RECORD_THRESHOLD = 3
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 3
+  WSECS_SEARCH_RECORD_THRESHOLD = 3
+Search Method Config: sc_method_search_better_v2
+  CSECS_SEARCH_RECORD_THRESHOLD = 2
+  DSECS_SEARCH_RECORD_THRESHOLD = 2
+  HSECS_SEARCH_RECORD_THRESHOLD = 2
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 2
+  WSECS_SEARCH_RECORD_THRESHOLD = 2
+Load debugger file "prep_only_dwconv_fusedid_cv181x_bf16.layer_group_config.json" success!
+==---------------------------==
+Run LayerGroupSearchPass : 
+    Searching the optimal layer groups
+==---------------------------==
+
+=======================================================
+***** Dynamic Programming layer group with cluster ****
+=======================================================
+total num of base_group is 4
+process base group 0, layer_num=2, cluster_num=2
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 1, layer_num=1, cluster_num=1
+process base group 2, layer_num=2, cluster_num=2
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 3, layer_num=1, cluster_num=1
+==---------------------------==
+Run GroupPostTransformPass : 
+    Some transform after layer groups is determined
+==---------------------------==
+==---------------------------==
+Run TimeStepAssignmentPass : 
+    Assign timestep task for each group.
+==---------------------------==
+==---------------------------==
+Run LocalMemoryAllocationPass : 
+    Allocate local memory for all layer groups
+==---------------------------==
+==---------------------------==
+Run TimeStepCombinePass : 
+    Combine time step for better parallel balance
+==---------------------------==
+==---------------------------==
+Run GroupDataMoveOverlapPass : 
+    Overlap data move between two layer group
+==---------------------------==
+GmemAllocator use FitFirstAssign
+[Success] Create config file 'prep_only_dwconv_fusedid_cv181x_bf16.layer_group_config.json'.
+Content:
+{
+  "shape_secs_search_strategy": 0,
+  "structure_detect_opt": true,
+  "sc_method_configs": [
+    {
+      "sc_method": "sc_method_quick_search",
+      "MAX_TRY_NUM": 20
+    },
+    {
+      "sc_method": "sc_method_search_better_v1",
+      "NSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 3
+    },
+    {
+      "sc_method": "sc_method_search_better_v2",
+      "MAX_NSECS": 32,
+      "MAX_CSECS": 32,
+      "MAX_DSECS": 32,
+      "MAX_HSECS": 32,
+      "MAX_WSECS": 32,
+      "NSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 2
+    }
+  ]
+}
+[Running]: tpuc-opt prep_only_dwconv_fusedid.mlir --processor-assign="chip=cv181x mode=BF16 num_device=1 num_core=1 addr_mode=auto high_precision=False" --processor-top-optimize --fuse-preprocess="mode=BF16 customization_format=RGB_PLANAR align=False" --convert-top-to-tpu="weightFileName=prep_only_dwconv_fusedid_cv181x_bf16_tpu_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o prep_only_dwconv_fusedid_cv181x_bf16_tpu.mlir
+[Success]: tpuc-opt prep_only_dwconv_fusedid.mlir --processor-assign="chip=cv181x mode=BF16 num_device=1 num_core=1 addr_mode=auto high_precision=False" --processor-top-optimize --fuse-preprocess="mode=BF16 customization_format=RGB_PLANAR align=False" --convert-top-to-tpu="weightFileName=prep_only_dwconv_fusedid_cv181x_bf16_tpu_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o prep_only_dwconv_fusedid_cv181x_bf16_tpu.mlir
+[Running]: tpuc-opt prep_only_dwconv_fusedid_cv181x_bf16_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=False quant_output=True quant_input_list= quant_output_list= quant_output_bf16=True quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o prep_only_dwconv_fusedid_cv181x_bf16_final.mlir --debug_cmd=
+[Success]: tpuc-opt prep_only_dwconv_fusedid_cv181x_bf16_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=False quant_output=True quant_input_list= quant_output_list= quant_output_bf16=True quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o prep_only_dwconv_fusedid_cv181x_bf16_final.mlir --debug_cmd=
+[Running]: tpuc-opt prep_only_dwconv_fusedid_cv181x_bf16_final.mlir --codegen="model_file=prep_only_dwconv_bf16_direct.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null
+[Success]: tpuc-opt prep_only_dwconv_fusedid_cv181x_bf16_final.mlir --codegen="model_file=prep_only_dwconv_bf16_direct.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null

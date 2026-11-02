@@ -1,0 +1,52 @@
+{
+  "schema": "npu-two-model-numeric-anchor-audit/v1",
+  "frame": "frame_000006",
+  "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_000006.ppm",
+  "source_ppm_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+  "source_HWC_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+  "derived_NCHW_sha256": "3ed284aa314283c7f0aa86ce425d63b26759b767de23b56dc77bb83f8d27edc1",
+  "expected_values": {
+    "source_ppm_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+    "source_HWC_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e"
+  },
+  "representations": {
+    "normalized_fp32_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "72479082faa7f799151331fd762cb92adfb664edf4fd3a67ea9f8b40af02121a"
+    },
+    "truncated_fp32_high16_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18"
+    },
+    "bf16_uint16_bytes": {
+      "elements": 921600,
+      "bytes": 1843200,
+      "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+    },
+    "bf16_expanded_to_fp32_uint32_bytes": {
+      "elements": 921600,
+      "bytes": 3686400,
+      "sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18"
+    }
+  },
+  "old_report": {
+    "path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/cmodel/full-cstrategy1-repair2-corrected.json",
+    "baseline_input_sha256": "72479082faa7f799151331fd762cb92adfb664edf4fd3a67ea9f8b40af02121a",
+    "baseline_input_high16_sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18",
+    "matches_truncated_fp32_high16_uint32": true,
+    "matches_bf16_uint16": false
+  },
+  "new_report": {
+    "path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/receipts/prefix-c-offline-8case.json",
+    "expected_bf16_sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190",
+    "matches_bf16_uint16": true
+  },
+  "conclusion": {
+    "same_numeric_values": true,
+    "different_hash_domain": true,
+    "old_field_hashes": "truncated_fp32_high16_uint32_bytes",
+    "new_field_hashes": "bf16_uint16_bytes"
+  }
+}

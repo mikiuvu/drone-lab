@@ -1,0 +1,427 @@
+{
+  "schema": "two-model-benchmark-summary/v1",
+  "schedule": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b"
+  ],
+  "warmup_per_run": 10,
+  "iterations_per_run": 100,
+  "runs": [
+    {
+      "schedule_index": 1,
+      "case": "a",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-01-a.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 5.532,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":2.31069,\"p50_ms\":2.31164,\"p95_ms\":2.35824,\"max_ms\":2.58292},\"prefix_forward\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"handoff\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"c_forward\":{\"mean_ms\":33.1175,\"p50_ms\":33.1052,\"p95_ms\":33.1843,\"max_ms\":33.3037},\"total\":{\"mean_ms\":35.437,\"p50_ms\":35.4301,\"p95_ms\":35.5165,\"max_ms\":35.7289}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-01-a.stdout.txt",
+        "stdout_bytes": 915,
+        "stdout_sha256": "9edbde43d974a5a9e377a5b5a95f3779f914ef85190a123ff58b0dd4a24c2eab",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-01-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-01-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-01-a.json",
+        "bytes": 500,
+        "sha256": "9e5fba96ea0efd2f278fa599ce558e920fa1f758799e66c3449f5045061d9d2f"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 2.31069,
+          "p50_ms": 2.31164,
+          "p95_ms": 2.35824,
+          "max_ms": 2.58292
+        },
+        "prefix_forward": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "handoff": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "c_forward": {
+          "mean_ms": 33.1175,
+          "p50_ms": 33.1052,
+          "p95_ms": 33.1843,
+          "max_ms": 33.3037
+        },
+        "total": {
+          "mean_ms": 35.437,
+          "p50_ms": 35.4301,
+          "p95_ms": 35.5165,
+          "max_ms": 35.7289
+        }
+      }
+    },
+    {
+      "schedule_index": 2,
+      "case": "b",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-02-b.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 5.953,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":6.87131,\"p50_ms\":6.86624,\"p95_ms\":6.94756,\"max_ms\":7.10928},\"prefix_forward\":{\"mean_ms\":5.07204,\"p50_ms\":5.07012,\"p95_ms\":5.08416,\"max_ms\":5.16124},\"handoff\":{\"mean_ms\":1.20139,\"p50_ms\":1.18852,\"p95_ms\":1.23176,\"max_ms\":1.256},\"c_forward\":{\"mean_ms\":33.1234,\"p50_ms\":33.1062,\"p95_ms\":33.1748,\"max_ms\":33.7933},\"total\":{\"mean_ms\":46.282,\"p50_ms\":46.264,\"p95_ms\":46.4316,\"max_ms\":46.9178}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-02-b.stdout.txt",
+        "stdout_bytes": 960,
+        "stdout_sha256": "cbecb00fc1da67f59103105fdc5773e56b9d57c627fa74d9cf248b8b033f842d",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-02-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-02-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-02-b.json",
+        "bytes": 545,
+        "sha256": "e78cb69e7a0006014443567be9b37caa3dcac66527e91d482e1edb19562bc0db"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 6.87131,
+          "p50_ms": 6.86624,
+          "p95_ms": 6.94756,
+          "max_ms": 7.10928
+        },
+        "prefix_forward": {
+          "mean_ms": 5.07204,
+          "p50_ms": 5.07012,
+          "p95_ms": 5.08416,
+          "max_ms": 5.16124
+        },
+        "handoff": {
+          "mean_ms": 1.20139,
+          "p50_ms": 1.18852,
+          "p95_ms": 1.23176,
+          "max_ms": 1.256
+        },
+        "c_forward": {
+          "mean_ms": 33.1234,
+          "p50_ms": 33.1062,
+          "p95_ms": 33.1748,
+          "max_ms": 33.7933
+        },
+        "total": {
+          "mean_ms": 46.282,
+          "p50_ms": 46.264,
+          "p95_ms": 46.4316,
+          "max_ms": 46.9178
+        }
+      }
+    },
+    {
+      "schedule_index": 3,
+      "case": "b",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-03-b.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 5.938,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":6.87284,\"p50_ms\":6.85892,\"p95_ms\":7.02508,\"max_ms\":7.49584},\"prefix_forward\":{\"mean_ms\":5.07723,\"p50_ms\":5.07264,\"p95_ms\":5.10804,\"max_ms\":5.2068},\"handoff\":{\"mean_ms\":1.20176,\"p50_ms\":1.18492,\"p95_ms\":1.26048,\"max_ms\":1.33708},\"c_forward\":{\"mean_ms\":33.1133,\"p50_ms\":33.1058,\"p95_ms\":33.1706,\"max_ms\":33.1882},\"total\":{\"mean_ms\":46.2782,\"p50_ms\":46.2573,\"p95_ms\":46.4454,\"max_ms\":47.014}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-03-b.stdout.txt",
+        "stdout_bytes": 962,
+        "stdout_sha256": "a1551386851a992c5d1370eaf07d89fb9eb368d3b4831c697340e4bea4135f79",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-03-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-03-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-03-b.json",
+        "bytes": 547,
+        "sha256": "a9c35942e48c3cf9f7eafe009a5c4b34c20b040f96aa26c617c9d09d2f7f6442"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 6.87284,
+          "p50_ms": 6.85892,
+          "p95_ms": 7.02508,
+          "max_ms": 7.49584
+        },
+        "prefix_forward": {
+          "mean_ms": 5.07723,
+          "p50_ms": 5.07264,
+          "p95_ms": 5.10804,
+          "max_ms": 5.2068
+        },
+        "handoff": {
+          "mean_ms": 1.20176,
+          "p50_ms": 1.18492,
+          "p95_ms": 1.26048,
+          "max_ms": 1.33708
+        },
+        "c_forward": {
+          "mean_ms": 33.1133,
+          "p50_ms": 33.1058,
+          "p95_ms": 33.1706,
+          "max_ms": 33.1882
+        },
+        "total": {
+          "mean_ms": 46.2782,
+          "p50_ms": 46.2573,
+          "p95_ms": 46.4454,
+          "max_ms": 47.014
+        }
+      }
+    },
+    {
+      "schedule_index": 4,
+      "case": "a",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-04-a.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 4.75,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":2.30463,\"p50_ms\":2.30532,\"p95_ms\":2.35964,\"max_ms\":2.54156},\"prefix_forward\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"handoff\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"c_forward\":{\"mean_ms\":33.1136,\"p50_ms\":33.108,\"p95_ms\":33.1425,\"max_ms\":33.3502},\"total\":{\"mean_ms\":35.4264,\"p50_ms\":35.4245,\"p95_ms\":35.4814,\"max_ms\":35.9005}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-04-a.stdout.txt",
+        "stdout_bytes": 915,
+        "stdout_sha256": "9fb8a3ee0c41a70a5113367b756225c494159f75879c59587fe09d64497b58fe",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-04-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-04-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-04-a.json",
+        "bytes": 500,
+        "sha256": "7aacb8b21acae0ece0f4c587097161bb92fceb114741d2c789c297b0ec848119"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 2.30463,
+          "p50_ms": 2.30532,
+          "p95_ms": 2.35964,
+          "max_ms": 2.54156
+        },
+        "prefix_forward": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "handoff": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "c_forward": {
+          "mean_ms": 33.1136,
+          "p50_ms": 33.108,
+          "p95_ms": 33.1425,
+          "max_ms": 33.3502
+        },
+        "total": {
+          "mean_ms": 35.4264,
+          "p50_ms": 35.4245,
+          "p95_ms": 35.4814,
+          "max_ms": 35.9005
+        }
+      }
+    },
+    {
+      "schedule_index": 5,
+      "case": "a",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-05-a.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 4.734,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":2.30658,\"p50_ms\":2.30808,\"p95_ms\":2.35148,\"max_ms\":2.45116},\"prefix_forward\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"handoff\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"c_forward\":{\"mean_ms\":33.1114,\"p50_ms\":33.1062,\"p95_ms\":33.1563,\"max_ms\":33.1937},\"total\":{\"mean_ms\":35.427,\"p50_ms\":35.4257,\"p95_ms\":35.4765,\"max_ms\":35.565}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-05-a.stdout.txt",
+        "stdout_bytes": 914,
+        "stdout_sha256": "b13eab1449d3f705063ff5937fbfb6299bcecb394111e30dd2f0a93064bd0b78",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-05-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-05-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-05-a.json",
+        "bytes": 499,
+        "sha256": "a1df0e97a68908c7cdec6d0c55eafa4a90e22685601c7315eb50ed5e80f6460c"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 2.30658,
+          "p50_ms": 2.30808,
+          "p95_ms": 2.35148,
+          "max_ms": 2.45116
+        },
+        "prefix_forward": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "handoff": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "c_forward": {
+          "mean_ms": 33.1114,
+          "p50_ms": 33.1062,
+          "p95_ms": 33.1563,
+          "max_ms": 33.1937
+        },
+        "total": {
+          "mean_ms": 35.427,
+          "p50_ms": 35.4257,
+          "p95_ms": 35.4765,
+          "max_ms": 35.565
+        }
+      }
+    },
+    {
+      "schedule_index": 6,
+      "case": "b",
+      "exit_status": 0,
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/two-model-preprocess-20261103T031650052526/two_model_preprocess --library /usr/bin/lib/libcviruntime.so --prefix-model /root/two-model-preprocess-20261103T031650052526/prefix_bf16_direct.cvimodel --c-model /root/two-model-preprocess-20261103T031650052526/cstrategy1.cvimodel --fixture-root /root/two-model-preprocess-20261103T031650052526/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/two-model-preprocess-20261103T031650052526/bench/run-06-b.json",
+        "exit_status": 0,
+        "timed_out": false,
+        "elapsed_seconds": 5.937,
+        "stdout": "version: 1.4.0\nprep_only_dwconv_fusedid Build at 2026-11-03 03:07:04 For platform cv181x\nMax SharedMem size:5529600\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \nversion: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(5529600),  saved:3686400 \n{\"schema\":\"two-model-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"aggregate_output_fnv1a64\":\"4553780080197114\",\"write\":{\"mean_ms\":6.86893,\"p50_ms\":6.85616,\"p95_ms\":6.93616,\"max_ms\":7.5574},\"prefix_forward\":{\"mean_ms\":5.07333,\"p50_ms\":5.07056,\"p95_ms\":5.10528,\"max_ms\":5.18076},\"handoff\":{\"mean_ms\":1.20458,\"p50_ms\":1.19024,\"p95_ms\":1.24528,\"max_ms\":1.28652},\"c_forward\":{\"mean_ms\":33.1108,\"p50_ms\":33.104,\"p95_ms\":33.1564,\"max_ms\":33.1787},\"total\":{\"mean_ms\":46.2702,\"p50_ms\":46.2604,\"p95_ms\":46.3684,\"max_ms\":47.0545}}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-06-b.stdout.txt",
+        "stdout_bytes": 962,
+        "stdout_sha256": "337bc2c5b4924d65e69e342711855a6e125a576c8192eade35305910745fbc02",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\remote-commands\\bench-06-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/two-model-preprocess-20261103T031650052526/bench/run-06-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-run-20261103T031650\\downloads\\bench\\run-06-b.json",
+        "bytes": 547,
+        "sha256": "9ed218793af2fa5bb2536dc5bf8c963f707f1a9f8c8d049d147e8f90f131a0c9"
+      },
+      "metrics": {
+        "schema": "two-model-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "aggregate_output_fnv1a64": "4553780080197114",
+        "write": {
+          "mean_ms": 6.86893,
+          "p50_ms": 6.85616,
+          "p95_ms": 6.93616,
+          "max_ms": 7.5574
+        },
+        "prefix_forward": {
+          "mean_ms": 5.07333,
+          "p50_ms": 5.07056,
+          "p95_ms": 5.10528,
+          "max_ms": 5.18076
+        },
+        "handoff": {
+          "mean_ms": 1.20458,
+          "p50_ms": 1.19024,
+          "p95_ms": 1.24528,
+          "max_ms": 1.28652
+        },
+        "c_forward": {
+          "mean_ms": 33.1108,
+          "p50_ms": 33.104,
+          "p95_ms": 33.1564,
+          "max_ms": 33.1787
+        },
+        "total": {
+          "mean_ms": 46.2702,
+          "p50_ms": 46.2604,
+          "p95_ms": 46.3684,
+          "max_ms": 47.0545
+        }
+      }
+    }
+  ],
+  "case_a": {
+    "runs": 3,
+    "total_mean_ms": [
+      35.437,
+      35.4264,
+      35.427
+    ],
+    "mean_of_run_means_ms": 35.43013333333334,
+    "min_run_mean_ms": 35.4264,
+    "max_run_mean_ms": 35.437,
+    "write_mean_ms": 2.3073,
+    "prefix_forward_mean_ms": 0.0,
+    "handoff_mean_ms": 0.0,
+    "c_forward_mean_ms": 33.11416666666667
+  },
+  "case_b": {
+    "runs": 3,
+    "total_mean_ms": [
+      46.282,
+      46.2782,
+      46.2702
+    ],
+    "mean_of_run_means_ms": 46.2768,
+    "min_run_mean_ms": 46.2702,
+    "max_run_mean_ms": 46.282,
+    "write_mean_ms": 6.871026666666666,
+    "prefix_forward_mean_ms": 5.0742,
+    "handoff_mean_ms": 1.2025766666666666,
+    "c_forward_mean_ms": 33.115833333333335
+  },
+  "b_minus_a_total_mean_ms": 10.846666666666664,
+  "stable_benefit_strong_gate": false,
+  "aggregate_output_fnv1a64": "4553780080197114",
+  "recommend_full_pipeline": false
+}

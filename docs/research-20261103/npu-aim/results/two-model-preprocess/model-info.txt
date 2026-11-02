@@ -1,0 +1,38 @@
+Mlir Version: v1.30.2-20260831
+Cvimodel Version: 1.4.0
+prep_only_dwconv_fusedid Build at 2026-11-03 03:07:04
+For cv181x chip ONLY
+CviModel Need ION Memory Size: (7.97 MB)
+
+Sections:
+ID   TYPE      NAME                     SIZE        OFFSET      MD5
+000  weight    weight                   80          0           ad16c4a0482f2506522c771e2e7b9742
+001  cmdbuf    subfunc_0                64632       80          58a73f0a40ad9770c67e24fd66811962
+
+WeightMap:
+ID   OFFSET    SIZE      TYPE    N    C    H    W    NAME
+000  64        6         bf16    1    3    1    1    images_preprocess_dwconv_filter_reordered
+001  48        12        uint16  2    3    1    1    images_preprocess_dwconv_bias_reordered
+002  32        2         bf16    1    1    1    1    mask_relu_Relu_mask_relu_Relu_const_val_bf16
+003  16        6         bf16    1    3    1    1    scaled_input_Conv_filter_reordered
+004  0         12        uint16  2    3    1    1    scaled_input_Conv_bias_reordered
+
+Program #0
+    batch_num   : 0
+    private_gmem_size: 0
+    shared_gmem_size: 5529600
+    inputs      : images_raw
+    outputs     : scaled_input_Conv
+    routines    :
+     #00  tpu
+        inputs  : images_raw
+        outputs : scaled_input_Conv
+        section : subfunc_0
+
+    tensor_map  :
+        ID   OFFSET      TYPE  N    C    H    W    QSCALE     MEM     NAME
+        000  0           uint8 1    3    480  640  1.000000   io_mem  images_raw
+        001  0           bf16  1    3    480  640  1.000000   shared  images_preprocess_dwconv
+        002  1843200     bf16  1    3    480  640  1.000000   shared  mask_relu_Relu
+        003  3686400     bf16  1    3    480  640  1.000000   shared  sum_u8_mask_Add
+        004  0           bf16  1    3    480  640  1.000000   io_mem  scaled_input_Conv

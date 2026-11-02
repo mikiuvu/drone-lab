@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "session": "work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030",
+  "source_script": "docs/research-20261024/results/npu-normalization-isolation-20261024/scripts/make_prep_only_dwconv_onnx.py",
+  "source_script_sha256": "418432f405c83fd4e6579f0b0f002dd2561e824436497728983c13882df0e177",
+  "source_copy": "docs/research-20261024/results/npu-normalization-isolation-20261024/scripts/make_prep_only_dwconv_onnx.py",
+  "onnx": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\build\\prep_only_dwconv_onnx.uint8_nchw.onnx",
+    "sha256": "813ba90ffe97b65f04b442ec3dcf4aa240733e089b9acdb34acfa871160d7612",
+    "bytes": 751
+  },
+  "mlir": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\build\\prep_only_dwconv_fusedid.mlir",
+    "sha256": "8a885b947baf30ca141907bb2c10f7732dbe1ef81f4426a91a6371180d3860e1",
+    "bytes": 1861
+  },
+  "cvimodel": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\build\\prep_only_dwconv_bf16_output.cvimodel",
+    "sha256": "eb418231dec3e84b0edda2e7f68e1926ff9b12d0c7b5862f9fcd21360745977e",
+    "bytes": 89936
+  },
+  "commands": {
+    "onnx": [
+      "wsl.exe",
+      "onnx.checker: OK\ndwconv weight bf16 bits: 3B80\nwrote /mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/build/prep_only_dwconv_onnx.uint8_nchw.onnx bytes 751\nnodes: [('Cast', ['images'], ['u8_as_f32']), ('Sub', ['u8_as_f32', 'const_254'], ['shifted_254']), ('Relu', ['shifted_254'], ['mask_relu']), ('Add', ['u8_as_f32', 'mask_relu'], ['sum_u8_mask']), ('Conv', ['sum_u8_mask', 'dw_weight', 'dw_bias'], ['scaled_input'])]"
+    ],
+    "transform": [
+      "-d",
+      "Ubuntu-22.04",
+      "--cd",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/build",
+      "--exec",
+      "/home/devcontainers/tpumlir-venv/bin/model_transform",
+      "--model_name",
+      "prep_only_dwconv_fusedid",
+      "--model_def",
+      "prep_only_dwconv_onnx.uint8_nchw.onnx",
+      "--input_shapes",
+      "[[1,3,480,640]]",
+      "--input_types",
+      "uint8",
+      "--pixel_format",
+      "rgb",
+      "--channel_format",
+      "nchw",
+      "--mean",
+      "0,0,0",
+      "--scale",
+      "1,1,1",
+      "--mlir",
+      "prep_only_dwconv_fusedid.mlir"
+    ],
+    "deploy": [
+      "-d",
+      "Ubuntu-22.04",
+      "--cd",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/build",
+      "--exec",
+      "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+      "--mlir",
+      "prep_only_dwconv_fusedid.mlir",
+      "--chip",
+      "cv181x",
+      "--quantize",
+      "BF16",
+      "--fuse_preprocess",
+      "--customization_format",
+      "RGB_PLANAR",
+      "--quant_output_bf16",
+      "--model",
+      "prep_only_dwconv_bf16_output.cvimodel"
+    ]
+  },
+  "exits": {
+    "onnx": 0,
+    "transform": 0,
+    "deploy": 0
+  }
+}

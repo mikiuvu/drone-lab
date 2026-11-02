@@ -1,0 +1,104 @@
+{
+  "schema": "two-model-preprocess-compile-receipt/v1",
+  "binary": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\board-target\\two_model_preprocess",
+    "bytes": 99016,
+    "sha256": "60860ad7b11af0884ebfd2c126d30b5cbec6b5850d3eda5782b56744722c6254"
+  },
+  "source": {
+    "prototype_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\prototype\\two_model_preprocess.cpp",
+    "prototype_sha256": "3db523039d6b83ee62d20a8f4e9f5f88a73b9f9fe6927af694061357b3620bb4",
+    "production_writer_path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.cpp",
+    "production_writer_sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0",
+    "production_header_path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.hpp",
+    "production_header_sha256": "7408637ffa700fead9f8c71a589ff4ab76f0fd08eea36ca0a2de33eb3a32241d",
+    "translation_units": [
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/prototype/two_model_preprocess.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp"
+    ],
+    "prototype_includes": [
+      {
+        "line": 1,
+        "include": "cviruntime.h"
+      },
+      {
+        "line": 2,
+        "include": "npu_armor_decode.hpp"
+      }
+    ],
+    "implementation_boundary": "The prototype includes npu_armor_decode.hpp and calls writeArmorInputRgbBf16To/writeArmorInputRgbU8To. The implementation is compiled from the separate npu_armor_decode.cpp translation unit in the same compiler invocation.",
+    "intermediate_objects_or_archives": [],
+    "assert_calls": 0
+  },
+  "compiler": {
+    "path": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+    "sha256": "3a7ca66d4265516109e20788d415580580e200c9c8536054ccfd8c01b3a24a8d",
+    "version": "riscv64-unknown-linux-musl-g++ (Xuantie-900 linux-5.10.4 musl gcc Toolchain V2.6.1 B-20220906) 10.2.0",
+    "host_format": "ELF 64-bit LSB executable, x86-64"
+  },
+  "launch": {
+    "original_invocation_evidence": {
+      "source": "current handle rollout function_call",
+      "timestamp_utc": "2026-11-02T19:15:17.568Z",
+      "ordinal": 6536
+    },
+    "working_directory": "/mnt/d/Robomaster code/drone",
+    "wrapper": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec"
+    ],
+    "compiler_argv": [
+      "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+      "-std=c++17",
+      "-O3",
+      "-mcpu=c906fdv",
+      "-DNPU_ARMOR_DECODE_C906_RVV07",
+      "-Wall",
+      "-Wextra",
+      "-I",
+      "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+      "-I",
+      "/mnt/d/Robomaster code/drone/simulation/research",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/prototype/two_model_preprocess.cpp",
+      "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+      "-ldl",
+      "-Wl,-rpath,/usr/bin/lib",
+      "-o",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/two-model-preprocess/20261103T030030/board-target/two_model_preprocess"
+    ],
+    "runtime_library_linkage": "libcviruntime is loaded at runtime through dlopen; the executable links libdl and sets rpath /usr/bin/lib.",
+    "exit_status": 0,
+    "compile_exit_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\receipts\\board-prototype-compile.exit.txt",
+    "compiler_version_exit_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\receipts\\compiler-version-two-model.exit.txt"
+  },
+  "target": {
+    "elf": "ELF64 little-endian RISC-V",
+    "riscv_arch": "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_v0p7_zfh1p0_zvamo0p7_zvlsseg0p7_xtheadc2p0",
+    "rvv_macro": "NPU_ARMOR_DECODE_C906_RVV07",
+    "rvv_instruction_counts_in_production_writer": {
+      "vlseg3e_v": 1,
+      "vwcvtu_x_x_v": 3,
+      "vsll_vx": 3,
+      "vlxe_v": 3,
+      "vse_v": 3,
+      "vsetvli": 6
+    },
+    "disassembly_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\two-model-preprocess\\20261103T030030\\receipts\\prototype-writer-disassembly.stdout.txt"
+  },
+  "reference_baseline_comparison": {
+    "reference_path": "D:\\Robomaster code\\drone\\docs\\research-20261103\\npu-aim\\results\\rvv-preprocess-scheduling\\source-fingerprints.json",
+    "reference_source_sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0",
+    "same_optimization": "-O3",
+    "same_cpu_target": "-mcpu=c906fdv",
+    "reference_rvv_macro": "NPU_ARMOR_DECODE_C906_RVV07=1",
+    "current_rvv_macro": "NPU_ARMOR_DECODE_C906_RVV07",
+    "reference_only_flags": [
+      "-DNDEBUG",
+      "-Wpedantic"
+    ],
+    "conclusion": "Same production source, optimization level, CPU target, RVV macro effect, and RVV 0.7 toolchain. No assert calls are present; the reference-only define and diagnostic warning flag do not select a scalar implementation."
+  },
+  "note": "The original compiler invocation compiles both translation units directly and creates no object or archive intermediate. It produced the uploaded board binary with exit 0; the receipt summarizes the original exit files and ELF/disassembly evidence."
+}
