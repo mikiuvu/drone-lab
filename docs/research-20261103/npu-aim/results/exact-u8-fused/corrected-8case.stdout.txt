@@ -1,0 +1,39 @@
+frame_000006             bit_diff=125642   nonfinite=0 max_abs_diff=136
+frame_000300             bit_diff=126514   nonfinite=0 max_abs_diff=136
+frame_000700             bit_diff=126149   nonfinite=0 max_abs_diff=148.5
+frame_000842             bit_diff=126427   nonfinite=0 max_abs_diff=145
+frame_001100             bit_diff=126395   nonfinite=0 max_abs_diff=134
+frame_001400             bit_diff=126349   nonfinite=0 max_abs_diff=134
+frame_001600             bit_diff=126003   nonfinite=0 max_abs_diff=130
+sweep_all256_rgb         bit_diff=127079   nonfinite=0 max_abs_diff=108
+report: /mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/cmodel/full-cstrategy1-repair2-corrected.json
+failed cases (bit_diff or nonfinite): frame_000006, frame_000300, frame_000700, frame_000842, frame_001100, frame_001400, frame_001600, sweep_all256_rgb
+setenv:cv181x
+Start TPU Simulator for cv181x
+device[0] opened, 4294967296
+version: 1.4.0
+infantry_v8n_exact_u8_cstrategy1_repair1 Build at 2026-11-03 02:24:34 For platform cv181x
+Cmodel: bm_load_cmdbuf
+Max SharedMem size:5529600
+version: 1.4.0
+infantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x
+Cmodel: bm_load_cmdbuf
+Max SharedMem size:3686400
+find shared memory(5529600),  saved:3686400 
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+Cmodel: bm_run_cmdbuf
+device[0] closed

@@ -1,0 +1,46 @@
+{
+  "schema": "exact-u8-cstrategy1-terminal-result/v1",
+  "generated_at": "2026-11-03T02:29:45.0822471+08:00",
+  "initial_contract_failure": {
+    "candidate_model": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\build\\infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8.cvimodel",
+    "candidate_model_sha256": "ce5215120e9894b80dbe26f9f20aa2f564db78e0a2f33c57c436651b4194bb5c",
+    "final_mlir": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\build\\infantry_v8n_exact_u8_cstrategy1_cv181x_int8_sym_final.mlir",
+    "final_mlir_sha256": "3bfc976372592838b356c3dc640c6fed1b72654163c58b964bd32a2c4188b50c",
+    "external_input_name_observed": "images_raw_raw",
+    "first_boundary_quantization_observed": "INT8; final MLIR used quant.uniform<i8:f32, 1.0078740157480315>",
+    "verdict": "contract fail; not promoted"
+  },
+  "repair1_numeric_failure": {
+    "tpu_mlir_sha256": "cd8ceb29cd4c8f749c3c9f3949f75372e675d08366d569cbe32abf884f681a32",
+    "full_report": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair1\\cmodel\\full-cstrategy1-repair1.json",
+    "full_report_sha256": "8778989aab83865a36a3b4ad2e5f351c14dcb8293b844c61a4be37df3675943c",
+    "input_layout_audit": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair2\\receipts\\fixture-layout-audit.json",
+    "input_layout_audit_sha256": "bcaa3cc4e6511925613c2f8b6bd2ae784f5ecb99c5ab53643e5247cc5991569d",
+    "case_count": 8,
+    "failed_cases": 8,
+    "verdict": "numeric fail; preprocess LUT remains INT8-derived before BF16 prefix arithmetic"
+  },
+  "repair2_phase_mode_experiment": {
+    "changed_option": "--fuse-preprocess mode INT8 -> BF16",
+    "all_other_pass_options_equal": true,
+    "pass_exits": [
+      0,
+      0,
+      0
+    ],
+    "tpu_mlir_sha256": "cd8ceb29cd4c8f749c3c9f3949f75372e675d08366d569cbe32abf884f681a32",
+    "tpu_mlir_identical_to_repair1": true,
+    "int8_lut_still_present": true,
+    "corrected_full_report": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair2\\cmodel\\full-cstrategy1-repair2-corrected.json",
+    "corrected_full_report_sha256": "b926c30cc6d4d974a8070a03afd31961fc74129fb943173fe99af3079ad4deaf",
+    "corrected_gate_exit": 1,
+    "corrected_case_count": 8,
+    "corrected_failed_cases": 8,
+    "verdict": "mode override accepted but produced no prefix/lowering change; full output gate fails"
+  },
+  "scope": "The current global-INT8 fused-preprocess path is not numerically equivalent in this trial. This result does not establish that every uint8 input path is impossible.",
+  "board_connected": false,
+  "full_1684_run": false,
+  "production_changed": false,
+  "commit_created": false
+}

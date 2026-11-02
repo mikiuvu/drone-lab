@@ -1,0 +1,30 @@
+{
+  "schema": "npu-exact-u8-repair2-native-pass-commands/v1",
+  "executable": "/home/devcontainers/tpumlir-venv/bin/tpuc-opt",
+  "base_mlir": "infantry_v8n_exact_u8_cstrategy1_repair1.mlir",
+  "output_tpu_mlir": "infantry_v8n_exact_u8_cstrategy1_repair2_tpu.mlir",
+  "normalized_repair1_args": [
+    "--processor-assign=chip=cv181x mode=INT8 num_device=1 num_core=1 addr_mode=auto high_precision=False",
+    "--import-calibration-table=file=infantry_v8n_cv181x_cali_table asymmetric=False",
+    "--processor-top-optimize",
+    "--fuse-preprocess=mode=INT8 customization_format=RGB_PLANAR align=False",
+    "--convert-top-to-tpu=qtable=int8_bf16io_exact_u8_qtable.txt weightFileName=infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_tpu_qtable_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal",
+    "--canonicalize",
+    "--weight-fold"
+  ],
+  "normalized_repair2_args": [
+    "--processor-assign=chip=cv181x mode=INT8 num_device=1 num_core=1 addr_mode=auto high_precision=False",
+    "--import-calibration-table=file=infantry_v8n_cv181x_cali_table asymmetric=False",
+    "--processor-top-optimize",
+    "--fuse-preprocess=mode=BF16 customization_format=RGB_PLANAR align=False",
+    "--convert-top-to-tpu=qtable=int8_bf16io_exact_u8_qtable.txt weightFileName=infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_tpu_qtable_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal",
+    "--canonicalize",
+    "--weight-fold"
+  ],
+  "changed_index": 3,
+  "changed_pass": "--fuse-preprocess",
+  "old_value": "mode=INT8",
+  "new_value": "mode=BF16",
+  "other_arguments_equal": true,
+  "output_path_note": "Only -o uses a repair2 filename to avoid overwriting repair1 evidence."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "exact-u8-cstrategy1-fixture-layout-audit/v1",
+  "generated_at": "2026-11-03T02:29:45.0559324+08:00",
+  "repair1_script": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair1\\cmodel\\compare_full_cstrategy1.py",
+  "repair1_script_sha256": "fd7ac6f6e808842bdbfd9a78e20ec3d1937df5b9a490940f2be9f1f1440a5cdf",
+  "repair1_input_transform": "np.frombuffer(payload, uint8).reshape(480,640,3); np.ascontiguousarray(transpose(hwc,(2,0,1)))",
+  "repair1_fed_reinterpreted_HWC_as_NCHW": false,
+  "repair1_report": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair1\\cmodel\\full-cstrategy1-repair1.json",
+  "repair1_report_sha256": "8778989aab83865a36a3b4ad2e5f351c14dcb8293b844c61a4be37df3675943c",
+  "repair1_report_layout_field": "HWC->NCHW",
+  "repair1_report_input_sha_role": "SHA-256 of source HWC payload, not of derived NCHW bytes",
+  "repair1_report_missing_fields": [
+    "source_PPM_sha256",
+    "source_HWC_sha256 as a separately named field",
+    "derived_NCHW_sha256"
+  ],
+  "repair1_report_error": "A derived gate receipt named the source .bin path rgb_nchw_source and reused the HWC SHA as input_sha256; the report did not expose separate HWC and derived NCHW hashes.",
+  "repair1_result_preserved": true,
+  "repair2_report": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair2\\cmodel\\full-cstrategy1-repair2-corrected.json",
+  "repair2_report_sha256": "b926c30cc6d4d974a8070a03afd31961fc74129fb943173fe99af3079ad4deaf",
+  "repair2_script": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\exact-u8-cstrategy1\\repair2\\cmodel\\compare_full_cstrategy1_repair2.py",
+  "repair2_script_sha256": "87f29b9b7081a047f500b9e686b73fae217631119b6b2d4302b15574b244ff2d",
+  "repair2_case_count": 8,
+  "repair2_fixture_count": 7,
+  "repair2_all_fixture_HWC_and_NCHW_SHA_recorded_separately": true,
+  "repair2_all_fixture_derived_NCHW_distinct_from_HWC": true,
+  "repair2_all_baseline_input_bit_diff_zero": true,
+  "conclusion": "repair1 executed a real HWC-to-NCHW transpose in memory, but its report failed to preserve separate source and derived input identities. repair2 supplies the missing PPM-HWC-NCHW binding. Neither result passes output equivalence."
+}

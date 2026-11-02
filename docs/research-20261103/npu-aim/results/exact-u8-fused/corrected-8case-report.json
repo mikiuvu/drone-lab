@@ -1,0 +1,329 @@
+{
+  "new": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build/infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8_repair2.cvimodel",
+  "old": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+  "new_sha256": "84d0d318a82782a63bb6d97f9f56f2d825173eaab9ad9469299e5d7ac552efb7",
+  "old_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+  "new_tensors": {
+    "inputs": [
+      {
+        "name": "images_raw",
+        "dtype": "u8",
+        "size": 921600,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ],
+    "outputs": [
+      {
+        "name": "graph_output_cast_0_Concat_f32",
+        "dtype": "f32",
+        "size": 132300,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ]
+  },
+  "old_tensors": {
+    "inputs": [
+      {
+        "name": "images",
+        "dtype": "bf16",
+        "size": 921600,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ],
+    "outputs": [
+      {
+        "name": "graph_output_cast_0_Concat_f32",
+        "dtype": "f32",
+        "size": 132300,
+        "qscale": 1.0,
+        "qzero_point": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "input": "frame_000006",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_000006",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_000006.ppm",
+      "source_ppm_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+      "source_HWC_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+      "derived_NCHW_sha256": "3ed284aa314283c7f0aa86ce425d63b26759b767de23b56dc77bb83f8d27edc1",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "72479082faa7f799151331fd762cb92adfb664edf4fd3a67ea9f8b40af02121a",
+      "baseline_input_high16_sha256": "ae921de28b121c02fcb2213ebe2e4bea9b670b2cad29ae073bc936e7b896ce18",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 125642,
+        "numeric_equal": 6658,
+        "max_abs_diff": 136.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1803,
+        "old_distinct_values": 2070
+      }
+    },
+    {
+      "input": "frame_000300",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_000300",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_000300.ppm",
+      "source_ppm_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+      "source_HWC_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+      "derived_NCHW_sha256": "ebb3983f7332f7100128c87435317d5f3a2ff6db22f6c348bc2414d3807c1e45",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "ac191c96e757e2b2d1a5cc82fc89af65aa85761d13b8fcad82ed595e16a110b4",
+      "baseline_input_high16_sha256": "1d76e42749afb15e59581cc06e68fa574dd9f9139240bd750781d869165034cd",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126514,
+        "numeric_equal": 5786,
+        "max_abs_diff": 136.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1869,
+        "old_distinct_values": 2063
+      }
+    },
+    {
+      "input": "frame_000700",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_000700",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_000700.ppm",
+      "source_ppm_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+      "source_HWC_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+      "derived_NCHW_sha256": "1139dd601a87e0743195eadbd53495dd73af3240fc02f11ef623ca51afba4d36",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "fb4e54b11653eeb10ad7485e56e10dd8f9e4f0d99b2c065f078ed2e5917151be",
+      "baseline_input_high16_sha256": "41de11080d7d9832a5217563c6dbbb6ae9f586985e3d0424e7322ac44fef7408",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126149,
+        "numeric_equal": 6151,
+        "max_abs_diff": 148.5,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1831,
+        "old_distinct_values": 2083
+      }
+    },
+    {
+      "input": "frame_000842",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_000842",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_000842.ppm",
+      "source_ppm_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+      "source_HWC_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+      "derived_NCHW_sha256": "ba37869d4a8e914dabfbf3a8b7843106fc7fe9b0ba43b4a1409874f078caf53f",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "f86bdc4981920afc25060e772449c34ed16a0311a993331dd5638ed98d5eb724",
+      "baseline_input_high16_sha256": "1bd31e5842e28da91c504ab217e6c384f0032eff58b93a70c448248e24bcd9e9",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126427,
+        "numeric_equal": 5873,
+        "max_abs_diff": 145.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1846,
+        "old_distinct_values": 2063
+      }
+    },
+    {
+      "input": "frame_001100",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_001100",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_001100.ppm",
+      "source_ppm_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+      "source_HWC_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+      "derived_NCHW_sha256": "48c11ba3902b6c76b09d17abcb47e017df1e6e4d4900cadd7bdf7db7a25e6746",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "e474e1912f86c706eed81dd8c5df8b40af8512b2795ada7999cc781bcfa8bd6a",
+      "baseline_input_high16_sha256": "7f9b492737d74a37d76ce380fd3ea4108af4db5c604c87301ec15652fa155cd5",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126395,
+        "numeric_equal": 5905,
+        "max_abs_diff": 134.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1801,
+        "old_distinct_values": 2057
+      }
+    },
+    {
+      "input": "frame_001400",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_001400",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_001400.ppm",
+      "source_ppm_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+      "source_HWC_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+      "derived_NCHW_sha256": "2cc71e5ce306959a1635efa73f07c64c9653105558bd781466b24da2d2efe08f",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "64230d0b5bcb9dee03e20d0aa0abba1dc55cf51519e46c70c95c5eec04989aca",
+      "baseline_input_high16_sha256": "f906a1c8cc84af8db30bae5730cdd319eb9917ca50d3036127cf56d742c8a3e2",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126349,
+        "numeric_equal": 5951,
+        "max_abs_diff": 134.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1824,
+        "old_distinct_values": 2067
+      }
+    },
+    {
+      "input": "frame_001600",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "frame_001600",
+      "ppm_path": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261101/fixture/frame_001600.ppm",
+      "source_ppm_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+      "source_HWC_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+      "derived_NCHW_sha256": "0c4ef1555871a7203c28fa8f4c3bb3607b9ca0ec55a854509eebb549994bb010",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "8bf48724cb2fcae0daf099288ab423272ea9b2fbfaa25e58e01b9671a7a32acb",
+      "baseline_input_high16_sha256": "236996d385700fa5ce8df787a9206be76a67bfa5455b87f7e3250f2b6dab9713",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 126003,
+        "numeric_equal": 6297,
+        "max_abs_diff": 130.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1738,
+        "old_distinct_values": 2077
+      }
+    },
+    {
+      "input": "sweep_all256_rgb",
+      "input_dtype": "u8",
+      "output": "graph_output_cast_0_Concat_f32",
+      "frame": "sweep_all256_rgb",
+      "ppm_path": null,
+      "source_ppm_sha256": null,
+      "source_HWC_sha256": "48a2913019d0f598150d03825d6493c7b2b7a39d9a0944ab8ee359f612e2d4fb",
+      "derived_NCHW_sha256": "627b496153826cfb9a23bebbb34df740412637b2be50cb75cdf28d43bc82a0b5",
+      "source_HWC_shape": [
+        480,
+        640,
+        3
+      ],
+      "derived_NCHW_shape": [
+        3,
+        480,
+        640
+      ],
+      "pattern": "R=x%256, G=255-R, B=(197*R)%256",
+      "layout_transform": "reshape(480,640,3).transpose(2,0,1)",
+      "baseline_input_sha256": "7ecc2c649dbce092d94fc073d08fc97f9a93fa041239cb8ea728d111de011c31",
+      "baseline_input_high16_sha256": "0c78aa84d341e28d09184e85b2e8853d1b4a261938a7a24d0b1ea3f9ad80bea7",
+      "baseline_input_bit_diff": 0,
+      "comparison": {
+        "elements": 132300,
+        "bit_diff": 127079,
+        "numeric_equal": 5221,
+        "max_abs_diff": 108.0,
+        "nonfinite": 0,
+        "new_negative_zero": 0,
+        "old_negative_zero": 0,
+        "new_distinct_values": 1725,
+        "old_distinct_values": 1812
+      }
+    }
+  ]
+}

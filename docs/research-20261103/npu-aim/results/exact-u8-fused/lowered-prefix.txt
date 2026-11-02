@@ -1,0 +1,13 @@
+#loc = loc(unknown)
+module @infantry_v8n_exact_u8_cstrategy1_repair1 attributes {module.FLOPs = 6564899100 : i64, module.addr_mode = "basic", module.asymmetric = false, module.chip = "cv181x", module.cores = 1 : i64, module.devices = 1 : i64, module.high_precision = false, module.mode = "INT8", module.platform = "ONNX", module.q_group_size = 0 : i64, module.q_symmetric = false, module.state = "TPU_LOWERED", module.top_run_mode = "STATIC", module.weight_file = "infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_tpu_qtable_weights.npz"} {
+  func.func @main(%arg0: tensor<1x3x480x640xui8> loc(unknown)) -> tensor<1x21x6300xf32> {
+    %0 = "top.None"() : () -> none loc(#loc)
+    %1 = "top.Input"(%arg0) {channel_format = "nchw", customization_format = "RGB_PLANAR", do_preprocess = true, keep_aspect_ratio = false, keep_ratio_mode = "letterbox", mean = [0.000000e+00, 0.000000e+00, 0.000000e+00], pad_type = "center", pad_value = 0 : i64, pixel_format = "rgb", resize_dims = [480, 640], scale = [1.000000e+00, 1.000000e+00, 1.000000e+00], yuv_type = ""} : (tensor<1x3x480x640xui8>) -> tensor<1x3x480x640x!quant.uniform<u8:f32, 1.000000e+00>> loc(#loc1)
+    %2 = "top.Weight"() : () -> tensor<1x1x16x16xi8> loc(#loc2)
+    %3 = "tpu.Lut"(%1, %2) : (tensor<1x3x480x640x!quant.uniform<u8:f32, 1.000000e+00>>, tensor<1x1x16x16xi8>) -> tensor<1x3x480x640x!quant.uniform<i8:f32, 0.0076413874015748033>> loc(#loc3)
+    %4 = "tpu.Cast"(%3) {round_mode = #tpu<round_mode HalfAwayFromZero>, with_scale = true} : (tensor<1x3x480x640x!quant.uniform<i8:f32, 0.0076413874015748033>>) -> tensor<1x3x480x640xbf16> loc(#loc4)
+    %5 = "top.Weight"() : () -> tensor<1xbf16> loc(#loc5)
+    %6 = "tpu.Add"(%4, %5) {const_val = -2.540000e+02 : f64, do_relu = true, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xbf16>, tensor<1xbf16>) -> tensor<1x3x480x640xbf16> loc(#loc6)
+    %7 = "tpu.Add"(%4, %6) {do_relu = false, is_scalar = false, relu_limit = -1.000000e+00 : f64} : (tensor<1x3x480x640xbf16>, tensor<1x3x480x640xbf16>) -> tensor<1x3x480x640xbf16> loc(#loc7)
+    %8 = "top.Weight"() : () -> tensor<3xf32> loc(#loc8)
+    %9 = "top.Weight"() : () -> tensor<3x1x1x1xbf16> loc(#loc9)

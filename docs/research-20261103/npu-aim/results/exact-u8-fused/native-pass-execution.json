@@ -1,0 +1,68 @@
+{
+  "schema": "exact-u8-cstrategy1-repair2-native-pass-execution/v1",
+  "working_directory_wsl": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build",
+  "commands": [
+    {
+      "pass": "processor_top_optimize_fuse_preprocess_convert_top_to_tpu",
+      "argv": [
+        "/home/devcontainers/tpumlir-venv/bin/tpuc-opt",
+        "infantry_v8n_exact_u8_cstrategy1_repair1.mlir",
+        "--processor-assign=chip=cv181x mode=INT8 num_device=1 num_core=1 addr_mode=auto high_precision=False",
+        "--import-calibration-table=file=infantry_v8n_cv181x_cali_table asymmetric=False",
+        "--processor-top-optimize",
+        "--fuse-preprocess=mode=BF16 customization_format=RGB_PLANAR align=False",
+        "--convert-top-to-tpu=qtable=int8_bf16io_exact_u8_qtable.txt weightFileName=infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_tpu_qtable_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal",
+        "--canonicalize",
+        "--weight-fold",
+        "-o",
+        "infantry_v8n_exact_u8_cstrategy1_repair2_tpu.mlir"
+      ],
+      "exit_file": "receipts/pass1.exit.txt",
+      "stdout": "receipts/pass1.stdout.txt",
+      "stderr": "receipts/pass1.stderr.txt"
+    },
+    {
+      "pass": "tpu_optimize_layer_group_codegen_prepare",
+      "argv": [
+        "/home/devcontainers/tpumlir-venv/bin/tpuc-opt",
+        "infantry_v8n_exact_u8_cstrategy1_repair2_tpu.mlir",
+        "--mlir-disable-threading",
+        "--strip-io-quant=quant_input=False quant_output=False quant_input_list= quant_output_list= quant_output_bf16=False quant_input_int8=False quant_output_int8=False ",
+        "--processor-tpu-optimize",
+        "--dev-parallel",
+        "--weight-reorder",
+        "--subnet-divide=dynamic=False",
+        "--op-reorder",
+        "--topo-sort",
+        "--layer-group=opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=",
+        "--affine-opt",
+        "--core-parallel",
+        "--after-layergroup-weight-reorder",
+        "--address-assign",
+        "-o",
+        "infantry_v8n_exact_u8_cstrategy1_repair2_final.mlir",
+        "--debug_cmd="
+      ],
+      "exit_file": "receipts/pass2.exit.txt",
+      "stdout": "receipts/pass2.stdout.txt",
+      "stderr": "receipts/pass2.stderr.txt"
+    },
+    {
+      "pass": "codegen",
+      "argv": [
+        "/home/devcontainers/tpumlir-venv/bin/tpuc-opt",
+        "infantry_v8n_exact_u8_cstrategy1_repair2_final.mlir",
+        "--codegen=model_file=infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8_repair2.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_file": "receipts/pass3.exit.txt",
+      "stdout": "receipts/pass3.stdout.txt",
+      "stderr": "receipts/pass3.stderr.txt"
+    }
+  ],
+  "pass1_phase_mode": "BF16",
+  "global_conversion_mode": "INT8",
+  "all_other_pass_options_equal_to_repair1": true,
+  "output_paths_changed_only_to_avoid_overwrite": true
+}

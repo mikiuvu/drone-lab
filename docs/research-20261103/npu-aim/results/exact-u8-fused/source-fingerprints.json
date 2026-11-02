@@ -1,0 +1,119 @@
+{
+  "schema": "exact-u8-fused-source-fingerprints/v1",
+  "records": [
+    {
+      "role": "upstream_half_precision_onnx",
+      "path": "build/downloads/npu-models/Infantry-v8n-fp16-20260726-D1.8w-B16.onnx",
+      "bytes": 6429469,
+      "sha256": "8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e"
+    },
+    {
+      "role": "current_cstrategy1_top_mlir",
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    {
+      "role": "current_cstrategy1_fp32_weights",
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    {
+      "role": "cstrategy1_calibration",
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/inputs/infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0"
+    },
+    {
+      "role": "cstrategy1_qtable_33_entries",
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/int8_bf16io_qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    },
+    {
+      "role": "repair1_exact_u8_top_mlir",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair1/build/infantry_v8n_exact_u8_cstrategy1_repair1.mlir",
+      "bytes": 74153,
+      "sha256": "f8b7413d626434df1403812443ebb8363f158735a8c4354bce1bb60ca500a626"
+    },
+    {
+      "role": "repair1_exact_u8_top_weights",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair1/build/infantry_v8n_exact_u8_cstrategy1_repair1_top_f32_all_weight.npz",
+      "bytes": 12722558,
+      "sha256": "3c03e448c9535347ceb8b0c6cbb31440722941ac74db3d24820379a1d2f311b1"
+    },
+    {
+      "role": "repair2_input_qtable",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build/int8_bf16io_exact_u8_qtable.txt",
+      "bytes": 2006,
+      "sha256": "575e04dd3bb03eb55f18bbebb1b61279676ac3ea6bf4b04e603dcfbc99d46be1"
+    },
+    {
+      "role": "repair1_tpu_mlir",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair1/build/infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_tpu.mlir",
+      "bytes": 218148,
+      "sha256": "cd8ceb29cd4c8f749c3c9f3949f75372e675d08366d569cbe32abf884f681a32"
+    },
+    {
+      "role": "repair2_tpu_mlir",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build/infantry_v8n_exact_u8_cstrategy1_repair2_tpu.mlir",
+      "bytes": 218148,
+      "sha256": "cd8ceb29cd4c8f749c3c9f3949f75372e675d08366d569cbe32abf884f681a32"
+    },
+    {
+      "role": "repair1_final_mlir",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair1/build/infantry_v8n_exact_u8_cstrategy1_repair1_cv181x_int8_sym_final.mlir",
+      "bytes": 451006,
+      "sha256": "02606d5420b83763eda222b48e032ad68b351b8132b8d016b1650015d7865bcc"
+    },
+    {
+      "role": "repair2_final_mlir",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build/infantry_v8n_exact_u8_cstrategy1_repair2_final.mlir",
+      "bytes": 450833,
+      "sha256": "d4944e0adc418541ef03aa0d8996395c11f12d0df7df1931a3a6fee6c53b3710"
+    },
+    {
+      "role": "initial_contract_failure_model",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/build/infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8.cvimodel",
+      "bytes": 3686072,
+      "sha256": "ce5215120e9894b80dbe26f9f20aa2f564db78e0a2f33c57c436651b4194bb5c"
+    },
+    {
+      "role": "repair1_model",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair1/build/infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8_repair1.cvimodel",
+      "bytes": 3687696,
+      "sha256": "313359b8550524dac49c2c315f842639180678eff8a3596d3599ce437d63c15e"
+    },
+    {
+      "role": "repair2_model",
+      "path": "work/npu-aim-fps-20261103/exact-u8-cstrategy1/repair2/build/infantry_v8n_cv181x_INT8_u8input_C_p3stem_silu_strategy1_exact_u8_repair2.cvimodel",
+      "bytes": 3674904,
+      "sha256": "84d0d318a82782a63bb6d97f9f56f2d825173eaab9ad9469299e5d7ac552efb7"
+    },
+    {
+      "role": "current_cstrategy1_reference_model",
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "bytes": 3637520,
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    },
+    {
+      "role": "historical_prefix_only_bf16_reference",
+      "path": "build/npu-normalization-isolation-20261024/prep_only_dwconv_cv181x_bf16.cvimodel",
+      "bytes": 78408,
+      "sha256": "bfa4788b324fb49aef68f184bf76b237760278eb41f486e38713bb18a2973507"
+    }
+  ],
+  "initial_contract": {
+    "external_input_name": "images_raw_raw",
+    "first_boundary": "INT8",
+    "final_mlir_boundary_quantization": "quant.uniform<i8:f32, 1.0078740157480315>"
+  },
+  "lowered_prefix": {
+    "declared_input": "tensor<1x3x480x640xui8>, qscale=1",
+    "actual_first_conversion": "tpu.Lut u8 qscale=1 -> i8 qscale=0.0076413874015748033",
+    "bf16_entry": "tpu.Cast with_scale=true to bf16",
+    "required_direct_cast_observed": false
+  },
+  "scope": "current_global_INT8_fused_preprocess_path_only"
+}
