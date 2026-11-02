@@ -93,6 +93,21 @@ python scripts/build_npu_runner.py --output-dir work/npu-runtime-20261025/riscv-
 if ($LASTEXITCODE -ne 0) { throw "build_npu_runner failed: $LASTEXITCODE" }
 ```
 
+转换脚本默认 variant 为 FP32 输入的 BF16。运行时由 `NpuVisionConfig.model_path` 显式选择模型。
+需要 native BF16 输入并启用层调度策略 1 时，使用独立 work 目录：
+
+```powershell
+$ErrorActionPreference = 'Stop'
+python scripts/convert_npu_armor.py --variants bf16in --shape-secs-search-strategy 1 `
+  --work-dir work/npu-converter-strategy1
+if ($LASTEXITCODE -ne 0) { throw "convert_npu_armor failed: $LASTEXITCODE" }
+```
+
+输出、中间文件、`conversion-report.json` 和 `conversion-status.json` 位于
+`work/npu-converter-strategy1/strategy1`。`conversion-status.json` 记录当前运行状态；失败时保存已执行
+步骤、`failed_step` 和错误信息。其中的 `run_id`、`report_path` 与最终报告关联；完整成功步骤的 argv
+和退出码在报告中记录。报告还记录实际工具版本与入口 SHA 以及源文件和生成模型 SHA。
+
 逐帧检测适配器只包含 `npu_runtime.hpp` 与 `npu_armor_decode.hpp`，交叉编译不需要 SDK 头，可直接
 用 `config/toolchain.json` 中的 musl 工具链产出 RISC-V 目标文件：
 
