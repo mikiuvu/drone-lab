@@ -68,3 +68,13 @@ BF16 strategy1 可作为可选编译策略：固定七帧 raw 输出与历史模
 | [BF16 session manifest](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/fullchain-ab/sessions/20261102T082249-d6cbd48d/manifest.json) | `59aa105b0e5bb315880fbb2c4a1bb13d78f28e9556dfb2503defd52e5259f31a` |
 | [BF16 七帧 raw 与 host 下游门](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/board-gate/sessions/20261102T081439-646a60d4/receipt.json) | `27d97c056f94f3139e08c46f3a4188fae749b586152b5a349166766d0c108050` |
 | [BF16 模拟器初筛](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/offline-gate/results-v2/gate-summary.json) | `6a95612dcaaaa94547d0827422bcad5bf2a793da694ea6f7b1898e4546800cec` |
+
+## 输出合同与运行库接口
+
+`v8-21` 的 21 行由颜色 4 行、类别 9 行和四个关键点坐标 8 行组成。固定 ONNX 图审计确认输出前四行来自 `cvcolor`，其后是 `cvarmor` 和 `cv4`，与上游提交 `ccb5dfe` 的 README 中的输出合同一致；图证据见 [ONNX 图审计](../../../work/npu-aim-fps-20261102/unused-head-onnx-audit/graph-receipt.json)（`04c24b5e…`）。
+
+前四行参与颜色 argmax、有限值和己方颜色过滤。bbox 由关键点行 `13..20` 重新生成，不是 raw 前四行；删除颜色分支或将其置零会改变候选过滤和最终检测。本地解码与下游消费路径见 [consumer audit](../../../work/npu-aim-fps-20261102/unused-head-consumer-audit/consumer-audit.md)。
+
+板端 idle 快照中，CPU `cpufreq` 和 `/sys/class/devfreq/*` 路径不存在；`clk_tpu` 为 700 MHz，`clk_tpu_fab` 为 900 MHz，二者使能计数均为 0。`soc_thermal_0` 为 55.982 °C，cooling 当前状态为 0。该快照不能推断负载下的限频或额定最大值，证据见 [clock receipt](../../../work/npu-aim-fps-20261102/board-frequency-audit/receipt.json)（`f7a51f84…`）。
+
+公开且非弃用的 `CVI_NN_SetConfig` varargs 合同为 all-tensor（`bool`）和 program index（`unsigned int`），未包含 PMU 枚举。PMU 名称只出现在运行库二进制字符串中，缺少开关值、读取时机、buffer 格式、单位和 CV181X 支持合同，因此 NPU 利用率保持 `unavailable`；接口证据见 [runtime profile receipt](../../../work/npu-aim-fps-20261102/runtime-profile-interface-audit/interface-receipt.json)（`7565f57d…`）。
