@@ -1,0 +1,231 @@
+{
+  "schema": "npu-op-divide/v1",
+  "created_at": "2026-11-03T01:26:29.7019984+08:00",
+  "repo_head": "2b8861660849da7dd0806bfc415cf53ee41ab0f7",
+  "git": {
+    "tracked_dirty_count": 12,
+    "index_count": 0,
+    "production_modified": false
+  },
+  "scope": {
+    "variant_count": 1,
+    "sole_added_option": "--op_divide",
+    "board_connected": false,
+    "full_video_rerun": false,
+    "production_modified": false
+  },
+  "prior_experiment_search": {
+    "query": "--op_divide|--op-divide|op_divide",
+    "matched_files": [
+      "work/npu-aim-fps-20261102/npu-forward-scout/tpuc_opt-help.log",
+      "work/npu-aim-fps-20261102/npu-forward-scout/model_deploy.py",
+      "work/npu-aim-fps-20261102/npu-forward-scout/model_deploy-help.log"
+    ],
+    "used_by_existing_build": false
+  },
+  "argv": {
+    "baseline_file": "baseline-model_deploy.argv.json",
+    "experiment_file": "model_deploy.argv.json",
+    "beyond_op_divide_and_target_cd_identical": true,
+    "executable_sha256": "087f22b5d376617d141570a3248fb41fe9b047e315cfbf640c7cd0da430b6ad0",
+    "model_deploy_py_sha256": "02555a91d1617ff70a18cbe53b3e32acd19546812224090ada0c5de4052c7e9c"
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "model_deploy.stdout.txt",
+    "stderr": "model_deploy.stderr.txt",
+    "op_divide_seen_in_tpuc_opt": true,
+    "stderr_has_nul_byte": true,
+    "op_divide_status": "tg-op-divide op set failed",
+    "exit_zero_with_pass_warning": true,
+    "calibration_warning_present": true
+  },
+  "inputs": [
+    {
+      "name": "infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    {
+      "name": "infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    {
+      "name": "infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0"
+    },
+    {
+      "name": "int8_bf16io_qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    }
+  ],
+  "artifact_comparison": [
+    {
+      "name": "infantry_v8n.mlir",
+      "baseline_bytes": 73068,
+      "op_divide_bytes": 73068,
+      "baseline_sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a",
+      "op_divide_sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_tpu_addressed_cv181x_int8_sym_weight.npz",
+      "baseline_bytes": 3359784,
+      "op_divide_bytes": 3359784,
+      "baseline_sha256": "0f4e9227210d452a4bf33af5dc8233e3fbca8c2e854b2a63a94544ac9b5248ae",
+      "op_divide_sha256": "0f4e9227210d452a4bf33af5dc8233e3fbca8c2e854b2a63a94544ac9b5248ae",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_tpu_addressed_cv181x_int8_sym_weight_fix.npz",
+      "baseline_bytes": 3359784,
+      "op_divide_bytes": 3359784,
+      "baseline_sha256": "f46715d44c0a4a2b5d9402654a685ec866200b1413842b5201948265a787cc42",
+      "op_divide_sha256": "f46715d44c0a4a2b5d9402654a685ec866200b1413842b5201948265a787cc42",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_cv181x_int8_sym_tpu.mlir",
+      "baseline_bytes": 216356,
+      "op_divide_bytes": 216356,
+      "baseline_sha256": "82646ac6490cdf7c12650eb07d78fef7cad22902189d28953f24b2825868afa6",
+      "op_divide_sha256": "82646ac6490cdf7c12650eb07d78fef7cad22902189d28953f24b2825868afa6",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_cv181x_int8_sym_final.mlir",
+      "baseline_bytes": 448450,
+      "op_divide_bytes": 448450,
+      "baseline_sha256": "21d967a427673620db070e427ac88121640fc6f36b332ede6e255738f6ed5bad",
+      "op_divide_sha256": "6761ccec9c31539813b870639a9f8829356d73d1711f764d415079af6db69c2f",
+      "same_sha256": false
+    },
+    {
+      "name": "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_tensor_info.txt",
+      "baseline_bytes": 152827,
+      "op_divide_bytes": 152827,
+      "baseline_sha256": "ec2b85b95052a59cfc064544aa3e0356ab0aba5502e601104f0b4f587ab2c7ee",
+      "op_divide_sha256": "ec2b85b95052a59cfc064544aa3e0356ab0aba5502e601104f0b4f587ab2c7ee",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "baseline_bytes": 3637520,
+      "op_divide_bytes": 3637520,
+      "baseline_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+      "op_divide_sha256": "2fa8d33634a34b454dde2facd0391af58269d4309819f556c07b48ed7f0df713",
+      "same_sha256": false
+    },
+    {
+      "name": "_weight_map.csv",
+      "baseline_bytes": 22328,
+      "op_divide_bytes": 22328,
+      "baseline_sha256": "7b9f6eff10f9142c161a1c1a3e0b4ceb1efbc6f67a88ef26b4a345ff5ba12716",
+      "op_divide_sha256": "7b9f6eff10f9142c161a1c1a3e0b4ceb1efbc6f67a88ef26b4a345ff5ba12716",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_cv181x_int8.layer_group_config.json",
+      "baseline_bytes": 837,
+      "op_divide_bytes": 837,
+      "baseline_sha256": "4af13d423f516c5d9bae244db3be80c135d33ae7e9942a7478359e68fbd22f0d",
+      "op_divide_sha256": "4af13d423f516c5d9bae244db3be80c135d33ae7e9942a7478359e68fbd22f0d",
+      "same_sha256": true
+    },
+    {
+      "name": "infantry_v8n_cv181x_int8.layer_group_cache.json",
+      "baseline_bytes": 38511,
+      "op_divide_bytes": 38511,
+      "baseline_sha256": "00a4a84b19eb7cdc57f6aaf30959ca247cdc8c492da31af0139484d9f6ce30de",
+      "op_divide_sha256": "00a4a84b19eb7cdc57f6aaf30959ca247cdc8c492da31af0139484d9f6ce30de",
+      "same_sha256": true
+    }
+  ],
+  "final_mlir": {
+    "raw_diff_only_scheduling_metadata": true,
+    "changed_fields": [
+      "self_up_overlap_op[0,2,1]->[0,1,2]",
+      "self_up_overlap_op[1,2,0]->[1,0,2]"
+    ],
+    "baseline_scheduling_normalized_sha256": "802940e7a44fa3de922e00fff65978ee011a0d7d71ecf2c309547bbf19206380",
+    "op_divide_scheduling_normalized_sha256": "802940e7a44fa3de922e00fff65978ee011a0d7d71ecf2c309547bbf19206380",
+    "scheduling_normalized_identical": true,
+    "diff_file": "final-mlir.diff",
+    "scheduling_normalized_analysis_only": true,
+    "raw_diff_retained": true
+  },
+  "codegen": {
+    "weight_section_md5": "7a29182f897e0b48118a1c1fc6aa78c5",
+    "cmdbuf_section_md5": "772c4bc5029d87dad7e5227a0b7a5e10",
+    "weight_section_bytes": 3296816,
+    "cmdbuf_bytes": 295944,
+    "sections_same_as_baseline": true,
+    "model_info_normalized_identical": true,
+    "baseline_model_info_normalized_sha256": "561a3f8965b8523a14989889f22c0141e669c6bba0b8c3df20ea5708a70e180c",
+    "op_divide_model_info_normalized_sha256": "561a3f8965b8523a14989889f22c0141e669c6bba0b8c3df20ea5708a70e180c",
+    "proof_source": "model_tool --extract byte-for-byte section comparison"
+  },
+  "interface": {
+    "input": {
+      "name": "images",
+      "dtype": "bf16",
+      "shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "qscale": 1.0,
+      "memory": "io_mem"
+    },
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "dtype": "fp32",
+      "shape": [
+        1,
+        21,
+        6300,
+        1
+      ],
+      "qscale": 1.0,
+      "memory": "io_mem"
+    },
+    "identical_to_baseline": true
+  },
+  "conclusion": {
+    "status": "no_substantive_change",
+    "op_divide_rejected_for_board_test": true,
+    "reason": "The compiler reported tg-op-divide op set failed. Raw final MLIR differs only in two self_up_overlap_op ordering arrays; that raw diff remains explicit. model_tool --extract succeeded for both models and the 295944-byte cmdbuf and 3296816-byte weight sections are byte-for-byte identical. No compute payload difference was found, so this variant does not enter board testing."
+  },
+  "payload_comparison": {
+    "tool": "model_tool --extract",
+    "baseline_exit_code": 0,
+    "op_divide_exit_code": 0,
+    "files": [
+      {
+        "name": "infantry_v8n_program_0_cmdbuf_subfunc_0.bin",
+        "baseline_bytes": 295944,
+        "op_divide_bytes": 295944,
+        "baseline_sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c",
+        "op_divide_sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c",
+        "sha_equal": true,
+        "byte_equal": true
+      },
+      {
+        "name": "infantry_v8n_weight.bin",
+        "baseline_bytes": 3296816,
+        "op_divide_bytes": 3296816,
+        "baseline_sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e",
+        "op_divide_sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e",
+        "sha_equal": true,
+        "byte_equal": true
+      }
+    ],
+    "all_section_bytes_identical": true,
+    "cmdbuf_sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c",
+    "weight_sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "op-divide-evidence-fingerprints/v1",
+  "source_work": "work/npu-aim-fps-20261103/npu-op-divide",
+  "original_receipt": "result.json",
+  "input_files": [
+    {
+      "name": "infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    {
+      "name": "infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    {
+      "name": "infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0"
+    },
+    {
+      "name": "int8_bf16io_qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    }
+  ],
+  "compile": {
+    "exit_code": 0,
+    "pass_warning": "tg-op-divide op set failed",
+    "stdout": {
+      "path": "work/npu-aim-fps-20261103/npu-op-divide/model_deploy.stdout.txt",
+      "bytes": 10559,
+      "sha256": "f135059cfdc86a4df199ffbc8e5de5d5c4652067d257e186dbb075bd773d1430"
+    },
+    "stderr": {
+      "path": "work/npu-aim-fps-20261103/npu-op-divide/model_deploy.stderr.txt",
+      "bytes": 14479,
+      "sha256": "f3d4cbc4338f928b29043c0002549fba36a251a19ef20d42334d1fd61ed3c213"
+    }
+  },
+  "mlir": {
+    "raw_diff": "final-mlir.diff",
+    "raw_diff_sha256": "d3ee87411c8d3d45dc236d7617a815b97fa1ff5f7cd49e661ceea484e03e3c77",
+    "changed_attributes": [
+      "self_up_overlap_op [0,2,1] -> [0,1,2]",
+      "self_up_overlap_op [1,2,0] -> [1,0,2]"
+    ],
+    "scheduling_normalized_outputs_are_analysis_only": true
+  },
+  "payload_extract": {
+    "command": "model_tool --extract <cvimodel>",
+    "baseline_exit_code": 0,
+    "op_divide_exit_code": 0,
+    "cmdbuf": {
+      "bytes": 295944,
+      "sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c"
+    },
+    "weight": {
+      "bytes": 3296816,
+      "sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+    },
+    "byte_equal": true
+  },
+  "interface": {
+    "input": {
+      "name": "images",
+      "dtype": "bf16",
+      "shape": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "qscale": 1.0,
+      "memory": "io_mem"
+    },
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "dtype": "fp32",
+      "shape": [
+        1,
+        21,
+        6300,
+        1
+      ],
+      "qscale": 1.0,
+      "memory": "io_mem"
+    },
+    "identical_to_baseline": true
+  },
+  "conclusion": "No compute payload difference; no board test and no new FPS measurement."
+}

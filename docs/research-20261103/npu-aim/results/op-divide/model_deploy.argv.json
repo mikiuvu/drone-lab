@@ -1,0 +1,32 @@
+{
+  "executable": "wsl.exe",
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/npu-op-divide/build",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+    "--op_divide",
+    "--mlir",
+    "infantry_v8n.mlir",
+    "--chip",
+    "cv181x",
+    "--quantize",
+    "INT8",
+    "--calibration_table",
+    "infantry_v8n_cv181x_cali_table",
+    "--quantize_table",
+    "int8_bf16io_qtable.txt",
+    "--quant_input",
+    "--shape_secs_search_strategy",
+    "1",
+    "--model",
+    "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel"
+  ],
+  "working_directory": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/npu-op-divide/build",
+  "sole_compile_option_change": "--op_divide",
+  "baseline_argv_file": "baseline-model_deploy.argv.json",
+  "baseline_model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+}
