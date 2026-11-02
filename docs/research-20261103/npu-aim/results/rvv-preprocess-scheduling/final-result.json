@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "status": "completed_rejected_regression",
+  "decision": "reject_grouped_m2_schedule",
+  "production_source_reverted": true,
+  "full_ab_skipped": true,
+  "full_ab_skip_reason": "microbench gate requires grouped not worse and beneficial; grouped was 8.304% slower",
+  "production_gate": {
+    "byte_identical": true,
+    "target_production_comparisons": 33,
+    "production_disassembly": {
+      "vector_stack_accesses": 0,
+      "lut_gathers": 3,
+      "stores": 3,
+      "widen_ops": 3,
+      "segmented_loads": 1,
+      "baseline_inner_vsetvli": 6,
+      "vector_spill": "none_observed",
+      "grouped_inner_vsetvli": 2
+    },
+    "target_equivalence_cases": 33,
+    "target_guard_rejection_cases": 1,
+    "host_tests_exit": 0
+  },
+  "board": {
+    "thermal_millideg_c": 58779,
+    "host": "10.132.85.1",
+    "postflight_active_processes": 0,
+    "boot_id": "a377cfc8-9d14-40ba-9095-a09980c0cbf8",
+    "host_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+    "preflight_active_processes": 0,
+    "uptime_s": 11766.0,
+    "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "host_key_type": "ssh-ed25519"
+  },
+  "microbench": {
+    "baseline_worst_max_ms": 3.22728,
+    "schedule": [
+      "baseline",
+      "grouped",
+      "grouped",
+      "baseline",
+      "baseline",
+      "grouped"
+    ],
+    "warmup_per_run": 20,
+    "baseline_mean_of_run_means_ms": 2.31598,
+    "grouped_p95_range_ms": [
+      2.54524,
+      2.55048
+    ],
+    "baseline_p50_range_ms": [
+      2.32016,
+      2.32336
+    ],
+    "baseline_p95_range_ms": [
+      2.34336,
+      2.35532
+    ],
+    "grouped_mean_of_run_means_ms": 2.5083033333333336,
+    "baseline_run_mean_ms": [
+      2.31264,
+      2.31869,
+      2.31661
+    ],
+    "iterations_per_run": 500,
+    "grouped_p50_range_ms": [
+      2.51052,
+      2.51468
+    ],
+    "grouped_percent_change": 8.304188003926338,
+    "output_fnv1a": 16769546571030694188,
+    "grouped_minus_baseline_ms": 0.1923233333333334,
+    "grouped_worst_max_ms": 2.73816,
+    "grouped_run_mean_ms": [
+      2.50603,
+      2.50773,
+      2.51115
+    ]
+  },
+  "repository": {
+    "index_entries": 0,
+    "tracked_dirty_count": 12,
+    "production_source_sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0",
+    "preexisting_dirty_hash_mismatches": 0,
+    "target_diff_lines": 0
+  },
+  "files": {
+    "baseline_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\baseline\\npu_armor_decode.before.cpp",
+      "bytes": 26476,
+      "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0"
+    },
+    "grouped_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\npu_armor_decode.grouped.cpp",
+      "bytes": 26694,
+      "sha256": "2d77e08d3064d58d0f90546b406f6ef0c6ea75e1bc2e62d36611ec208152ddf4"
+    },
+    "diff": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\grouped.diff",
+      "bytes": 2377,
+      "sha256": "18861b91fe25a7c2b88465e0fe9c9cf42415d47852f89a90c2dcaecdb6f3aed6"
+    },
+    "baseline_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\algorithm_load_test.baseline",
+      "bytes": 733760,
+      "sha256": "a33c6c69f153738e88c43dd242c0626ccd2bcf69c1478572fee882f0c731470d"
+    },
+    "grouped_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\algorithm_load_test.grouped",
+      "bytes": 733760,
+      "sha256": "10e371f4ac767389de9df22887aaa8e413d302dbb9357ec8ef49886cc635c96f"
+    },
+    "baseline_object": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\npu_armor_decode.baseline.o",
+      "bytes": 123488,
+      "sha256": "dd5946f8dfc69439899e2d82bcff136558e8c9abd4e57b5901742f02528cfa36"
+    },
+    "grouped_object": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\npu_armor_decode.grouped.o",
+      "bytes": 123472,
+      "sha256": "f5f0dd3b246cc129f3628af400fe58e6e6cb4b50753e0e379d3d75df15d23da8"
+    },
+    "baseline_lib": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\libnpu_armor_decode.baseline.a",
+      "bytes": 125256,
+      "sha256": "81b37b6095a994bd6eb4d4a681f548afc02f24bd666a6788d082ff4fe5c9ce4b"
+    },
+    "grouped_lib": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\libnpu_armor_decode.grouped.a",
+      "bytes": 125240,
+      "sha256": "2f80223a457838c4d62f2f0c5771eaf2e2d023fb619575a53b30aa14a2101070"
+    },
+    "baseline_disassembly": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\npu_armor_decode.baseline.disassembly.utf8.txt",
+      "bytes": 558817,
+      "sha256": "20ff120af7244a4da58cae88c857e33cc369f47b90e586a694c6553c6ca15fa4"
+    },
+    "grouped_disassembly": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\build\\npu_armor_decode.grouped.disassembly.utf8.txt",
+      "bytes": 558658,
+      "sha256": "421fcf41f6f1cf773532878f362548e846a96f5cc7f5c28b0c713c950c95ad39"
+    },
+    "host_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\host-tests\\test_npu_armor_decode",
+      "bytes": 92576,
+      "sha256": "afdaf323edd4018f5e4f3cf9bd0dfc708a89fbfed954fd67d51b0443dc93da0e"
+    },
+    "target_equivalence_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\rvv_grouped_equivalence",
+      "bytes": 65528,
+      "sha256": "9e73af43634a137f07e41b887d3fbf5d9aee05eeea7a2c5940bb1e648e94fb82"
+    },
+    "target_equivalence_result": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\equivalence.json",
+      "bytes": 2816,
+      "sha256": "e92d7a5a1fdb238670f33457d17db039a3c544c7d16350f0124d1448ed16b1c4"
+    },
+    "microbench_baseline_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_baseline",
+      "bytes": 51152,
+      "sha256": "3c521551bd8c7db336d7617b01446e88a8249b2c2ebb4554bdb27f2ba8f421d3"
+    },
+    "microbench_grouped_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_grouped",
+      "bytes": 51152,
+      "sha256": "e38ea276ee673b938cd01f8d45bd761470b2c2cb0244c9ae48508880b2a71e5e"
+    },
+    "hardware_receipt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\receipts\\hardware-stage.json",
+      "bytes": 15842,
+      "sha256": "e9a84701a6783128c6c79dac39de563214a7c9148c5b0b56de30af35fe1672fb"
+    }
+  },
+  "notes": [
+    "Grouped scheduling removed four vsetvli instructions per chunk and passed byte-equivalence, but the production microbench was consistently slower.",
+    "No 1684-frame run, scorer, model, protocol, config, CMake, runner, threshold, network, clock, or power change was made.",
+    "The full 20 s ABBAAB pipeline was intentionally not started after the failed microbench gate."
+  ]
+}

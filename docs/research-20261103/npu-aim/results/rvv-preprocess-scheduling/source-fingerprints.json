@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "experiment": "rvv-grouped-preprocess",
+  "session": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab",
+  "decision": "reject_grouped_m2_schedule",
+  "production_source": {
+    "path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.cpp",
+    "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0",
+    "restored_to_baseline": true,
+    "target_diff_lines": 0
+  },
+  "equivalence_build": {
+    "original_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\rvv-segment-prototype\\rvv_segment_proto.cpp",
+      "bytes": 23493,
+      "sha256": "6a8559341f31894007dc3bf9c8852a3a049804fb972bbb68914c5e92e9172d70"
+    },
+    "work_snapshot": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\rvv_segment_proto.equivalence-used.cpp",
+      "bytes": 23493,
+      "sha256": "6a8559341f31894007dc3bf9c8852a3a049804fb972bbb68914c5e92e9172d70"
+    },
+    "production_grouped_source_directly_compiled": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\npu_armor_decode.grouped.cpp",
+      "bytes": 26694,
+      "sha256": "2d77e08d3064d58d0f90546b406f6ef0c6ea75e1bc2e62d36611ec208152ddf4"
+    },
+    "recorded_compiler_target": "-O3 -mcpu=c906fdv",
+    "binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\rvv_grouped_equivalence",
+      "bytes": 65528,
+      "sha256": "9e73af43634a137f07e41b887d3fbf5d9aee05eeea7a2c5940bb1e648e94fb82"
+    },
+    "result": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\equivalence.json",
+      "bytes": 2816,
+      "sha256": "e92d7a5a1fdb238670f33457d17db039a3c544c7d16350f0124d1448ed16b1c4"
+    },
+    "linking": "The equivalence binary directly compiled the work-only prototype and grouped production source. It did not link libnpu_armor_decode.grouped.a."
+  },
+  "production_microbench_build": {
+    "build_mode": "Each benchmark binary directly compiled preprocess_bench.cpp with one production source variant. No libnpu_armor_decode archive was linked into either benchmark.",
+    "compiler": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+    "driver": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench.cpp",
+      "bytes": 4567,
+      "sha256": "ac0f7fa80b33ac5131bf5a5cef8a81a2b6a9968e5ba3fd97e0f2a762f29d713f"
+    },
+    "baseline": {
+      "source": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\baseline\\npu_armor_decode.before.cpp",
+        "bytes": 26476,
+        "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0"
+      },
+      "argv": [
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-std=c++17",
+        "-O3",
+        "-DNDEBUG",
+        "-DNPU_ARMOR_DECODE_C906_RVV07=1",
+        "-mcpu=c906fdv",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-I/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/microbench/preprocess_bench.cpp",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/baseline/npu_armor_decode.before.cpp",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/microbench/preprocess_bench_baseline"
+      ],
+      "exit_status": 0,
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_baseline",
+        "bytes": 51152,
+        "sha256": "3c521551bd8c7db336d7617b01446e88a8249b2c2ebb4554bdb27f2ba8f421d3"
+      }
+    },
+    "grouped": {
+      "source": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\npu_armor_decode.grouped.cpp",
+        "bytes": 26694,
+        "sha256": "2d77e08d3064d58d0f90546b406f6ef0c6ea75e1bc2e62d36611ec208152ddf4"
+      },
+      "argv": [
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-std=c++17",
+        "-O3",
+        "-DNDEBUG",
+        "-DNPU_ARMOR_DECODE_C906_RVV07=1",
+        "-mcpu=c906fdv",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-I/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/microbench/preprocess_bench.cpp",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/source/npu_armor_decode.grouped.cpp",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/rvv-grouped-preprocess/20261103T001737-full-ab/microbench/preprocess_bench_grouped"
+      ],
+      "exit_status": 0,
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_grouped",
+        "bytes": 51152,
+        "sha256": "e38ea276ee673b938cd01f8d45bd761470b2c2cb0244c9ae48508880b2a71e5e"
+      }
+    },
+    "diff": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\source\\grouped.diff",
+      "bytes": 2377,
+      "sha256": "18861b91fe25a7c2b88465e0fe9c9cf42415d47852f89a90c2dcaecdb6f3aed6"
+    },
+    "invocation_provenance": "The original PowerShell command expanded this argv and executed it through wsl.exe --exec; compile-baseline.exit.txt and compile-grouped.exit.txt each contain 0."
+  },
+  "frozen_receipts": {
+    "final_result_sha256": "d064ad84e67e9d14bdc5e9b2eb0ac3c1d486cfecf06c84dc556a85950eb27adb",
+    "hardware_stage_sha256": "e9a84701a6783128c6c79dac39de563214a7c9148c5b0b56de30af35fe1672fb",
+    "equivalence_sha256": "e92d7a5a1fdb238670f33457d17db039a3c544c7d16350f0124d1448ed16b1c4",
+    "grouped_diff_sha256": "18861b91fe25a7c2b88465e0fe9c9cf42415d47852f89a90c2dcaecdb6f3aed6",
+    "preprocess_bench_sha256": "ac0f7fa80b33ac5131bf5a5cef8a81a2b6a9968e5ba3fd97e0f2a762f29d713f"
+  }
+}

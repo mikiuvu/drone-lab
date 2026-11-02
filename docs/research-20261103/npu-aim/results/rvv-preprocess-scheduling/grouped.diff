@@ -1,0 +1,42 @@
+diff --git a/simulation/research/npu_armor_decode.cpp b/simulation/research/npu_armor_decode.cpp
+index cc90d12..8aa5a8f 100644
+--- a/simulation/research/npu_armor_decode.cpp
++++ b/simulation/research/npu_armor_decode.cpp
+@@ -98,17 +98,17 @@ bool Aligned16(const void *pointer) {
+           (kBf16RvvAlignment - 1)) == 0;
+ }
+ 
+-// RVV 0.7 的索引 load 使用字节偏移；u8 索引先扩展到 u16，再左移一位读取
++// RVV 0.7 的索引 load 使用字节偏移；已扩展到 u16 的采样索引左移一位读取
+ // uint16_t 转换表。
+-inline void StoreBf16ValuesRvv(vuint8m2_t samples, std::uint16_t *destination,
++inline void StoreBf16ValuesRvv(vuint16m4_t indexes, std::uint16_t *destination,
+                                word_type vl, const std::uint16_t *lut) {
+-  const vuint16m4_t indexes = vwcvtu_x_x_v_u16m4(samples, vl);
+   const vuint16m4_t byte_offsets = vsll_vx_u16m4(indexes, 1, vl);
+   const vuint16m4_t converted = vloxei16_v_u16m4(lut, byte_offsets, vl);
+   vse16_v_u16m4(destination, converted, vl);
+ }
+ 
+-// 一次三通道 segment load 读取 RGB，再分别经原 LUT 写入三个 NCHW 平面。
++// 一次三通道 segment load 读取 RGB，集中在 e8/m2 下扩展三通道，再统一切到
++// e16/m4 经原 LUT 写入三个 NCHW 平面。
+ void StoreBf16RgbRvv(const std::uint8_t *source, std::uint16_t *red,
+                      std::uint16_t *green, std::uint16_t *blue, int width,
+                      const std::uint16_t *lut) {
+@@ -117,9 +117,12 @@ void StoreBf16RgbRvv(const std::uint8_t *source, std::uint16_t *red,
+     vuint8m2_t samples_red, samples_green, samples_blue;
+     vlseg3e8_v_u8m2(&samples_red, &samples_green, &samples_blue,
+                     source + static_cast<std::size_t>(x) * 3, vl);
+-    StoreBf16ValuesRvv(samples_red, red + x, vl, lut);
+-    StoreBf16ValuesRvv(samples_green, green + x, vl, lut);
+-    StoreBf16ValuesRvv(samples_blue, blue + x, vl, lut);
++    const vuint16m4_t indexes_red = vwcvtu_x_x_v_u16m4(samples_red, vl);
++    const vuint16m4_t indexes_green = vwcvtu_x_x_v_u16m4(samples_green, vl);
++    const vuint16m4_t indexes_blue = vwcvtu_x_x_v_u16m4(samples_blue, vl);
++    StoreBf16ValuesRvv(indexes_red, red + x, vl, lut);
++    StoreBf16ValuesRvv(indexes_green, green + x, vl, lut);
++    StoreBf16ValuesRvv(indexes_blue, blue + x, vl, lut);
+     x += static_cast<int>(vl);
+   }
+ }

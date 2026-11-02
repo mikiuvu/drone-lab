@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "started": "2026-11-02T16:30:26.713611+00:00",
+  "host": "10.132.85.1",
+  "remote_dir": "/root/rvv-grouped-preprocess-20261103T003026-e156b2c5",
+  "known_hosts": {
+    "path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+    "sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1"
+  },
+  "parameters": {
+    "equivalence_iterations": 20,
+    "equivalence_warmup": 5,
+    "benchmark_iterations": 500,
+    "benchmark_warmup": 20,
+    "schedule": [
+      {
+        "index": 1,
+        "case": "baseline",
+        "run": 1
+      },
+      {
+        "index": 2,
+        "case": "grouped",
+        "run": 1
+      },
+      {
+        "index": 3,
+        "case": "grouped",
+        "run": 2
+      },
+      {
+        "index": 4,
+        "case": "baseline",
+        "run": 2
+      },
+      {
+        "index": 5,
+        "case": "baseline",
+        "run": 3
+      },
+      {
+        "index": 6,
+        "case": "grouped",
+        "run": 3
+      }
+    ]
+  },
+  "commands": {
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": "",
+      "name": "boot_id"
+    },
+    "uptime": {
+      "command": "cat /proc/uptime",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.014999999999417923,
+      "stdout": "11766.00 10448.82\n",
+      "stderr": "",
+      "name": "uptime"
+    },
+    "date": {
+      "command": "date",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "Thu Jan  1 03:16:06 UTC 1970\n",
+      "stderr": "",
+      "name": "date"
+    },
+    "uname": {
+      "command": "uname -a",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.06199999999080319,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": "",
+      "name": "uname"
+    },
+    "ps": {
+      "command": "ps",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.03200000000651926,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   54 root     [kworker/u2:1-fl]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-kb]\n 1431 root     [kworker/u2:2]\n 1432 root     [kworker/0:1H]\n 1915 root     [kworker/0:0-eve]\n 2208 root     [kworker/0:2-eve]\n 2233 root     [kworker/0:1-eve]\n 2256 root     sshd: root@notty\n 2262 root     ps\n",
+      "stderr": "",
+      "name": "ps"
+    },
+    "runtime_hash": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.07799999999406282,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": "",
+      "name": "runtime_hash"
+    },
+    "thermal": {
+      "command": "cat /sys/class/thermal/thermal_zone*/temp",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.0,
+      "stdout": "58779\n",
+      "stderr": "",
+      "name": "thermal"
+    },
+    "remote_dir_absent": {
+      "command": "test ! -e /root/rvv-grouped-preprocess-20261103T003026-e156b2c5",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "",
+      "stderr": "",
+      "name": "remote_dir_absent"
+    },
+    "mkdir": {
+      "command": "mkdir -m 0700 /root/rvv-grouped-preprocess-20261103T003026-e156b2c5",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "",
+      "stderr": "",
+      "name": "mkdir"
+    },
+    "upload_hashes": {
+      "command": "sha256sum /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/rvv_grouped_equivalence /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_baseline /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_grouped",
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.04700000000593718,
+      "stdout": "9e73af43634a137f07e41b887d3fbf5d9aee05eeea7a2c5940bb1e648e94fb82  /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/rvv_grouped_equivalence\n3c521551bd8c7db336d7617b01446e88a8249b2c2ebb4554bdb27f2ba8f421d3  /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_baseline\ne38ea276ee673b938cd01f8d45bd761470b2c2cb0244c9ae48508880b2a71e5e  /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_grouped\n",
+      "stderr": "",
+      "name": "upload_hashes"
+    },
+    "equivalence": {
+      "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/rvv_grouped_equivalence --iterations 20 --warmup 5 --output /root/rvv-grouped-preprocess-20261103T003026-e156b2c5/equivalence.json",
+      "timeout_seconds": 90,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.46899999999732245,
+      "stdout": "",
+      "stderr": "PASS: byte-identical old/new outputs; iterations=20 warmup=5\n",
+      "name": "equivalence"
+    },
+    "postflight_ps": {
+      "command": "ps",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_status": 0,
+      "elapsed_s": 0.04700000000593718,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   54 root     [kworker/u2:1-fl]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-kb]\n 1431 root     [kworker/u2:2]\n 1432 root     [kworker/0:1H]\n 1915 root     [kworker/0:0-eve]\n 2208 root     [kworker/0:2-eve]\n 2233 root     [kworker/0:1-eve]\n 2256 root     sshd: root@notty\n 2277 root     ps\n",
+      "stderr": "",
+      "name": "postflight_ps"
+    }
+  },
+  "uploads": [
+    {
+      "key": "equivalence",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\rvv_grouped_equivalence",
+      "remote": "/root/rvv-grouped-preprocess-20261103T003026-e156b2c5/rvv_grouped_equivalence",
+      "bytes": 65528,
+      "sha256": "9e73af43634a137f07e41b887d3fbf5d9aee05eeea7a2c5940bb1e648e94fb82"
+    },
+    {
+      "key": "benchmark_baseline",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_baseline",
+      "remote": "/root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_baseline",
+      "bytes": 51152,
+      "sha256": "3c521551bd8c7db336d7617b01446e88a8249b2c2ebb4554bdb27f2ba8f421d3"
+    },
+    {
+      "key": "benchmark_grouped",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\microbench\\preprocess_bench_grouped",
+      "remote": "/root/rvv-grouped-preprocess-20261103T003026-e156b2c5/preprocess_bench_grouped",
+      "bytes": 51152,
+      "sha256": "e38ea276ee673b938cd01f8d45bd761470b2c2cb0244c9ae48508880b2a71e5e"
+    }
+  ],
+  "runs": [
+    {
+      "schedule_index": 1,
+      "case": "baseline",
+      "run": 1,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "baseline-run-1",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.31264,
+        "p50_ms": 2.32016,
+        "p95_ms": 2.34336,
+        "p99_ms": 2.39172,
+        "max_ms": 2.64032,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    },
+    {
+      "schedule_index": 2,
+      "case": "grouped",
+      "run": 1,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "grouped-run-1",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.50603,
+        "p50_ms": 2.51052,
+        "p95_ms": 2.54524,
+        "p99_ms": 2.64048,
+        "max_ms": 2.72128,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    },
+    {
+      "schedule_index": 3,
+      "case": "grouped",
+      "run": 2,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "grouped-run-2",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.50773,
+        "p50_ms": 2.51228,
+        "p95_ms": 2.54584,
+        "p99_ms": 2.6346,
+        "max_ms": 2.73264,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    },
+    {
+      "schedule_index": 4,
+      "case": "baseline",
+      "run": 2,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "baseline-run-2",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.31869,
+        "p50_ms": 2.32224,
+        "p95_ms": 2.35532,
+        "p99_ms": 2.4662,
+        "max_ms": 3.22728,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    },
+    {
+      "schedule_index": 5,
+      "case": "baseline",
+      "run": 3,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "baseline-run-3",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.31661,
+        "p50_ms": 2.32336,
+        "p95_ms": 2.35352,
+        "p99_ms": 2.39336,
+        "max_ms": 2.53916,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    },
+    {
+      "schedule_index": 6,
+      "case": "grouped",
+      "run": 3,
+      "exit": 0,
+      "timed_out": false,
+      "metrics": {
+        "label": "grouped-run-3",
+        "iterations": 500,
+        "warmup": 20,
+        "mean_ms": 2.51115,
+        "p50_ms": 2.51468,
+        "p95_ms": 2.55048,
+        "p99_ms": 2.66564,
+        "max_ms": 2.73816,
+        "output_fnv1a": 16769546571030694188,
+        "sink": 0
+      }
+    }
+  ],
+  "host_key": {
+    "type": "ssh-ed25519",
+    "fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+  },
+  "preflight_active_processes": [],
+  "equivalence": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\rvv-grouped-preprocess\\20261103T001737-full-ab\\target-tests\\equivalence.json",
+    "sha256": "e92d7a5a1fdb238670f33457d17db039a3c544c7d16350f0124d1448ed16b1c4",
+    "supported_cases": 33,
+    "production_comparisons": 33,
+    "guard_rejection_cases": 1,
+    "batch_hash": {
+      "old": 16769546571030694188,
+      "new": 16769546571030694188
+    }
+  },
+  "output_fnv1a": 16769546571030694188,
+  "postflight_active_processes": [],
+  "finished": "2026-11-02T16:30:36.159571+00:00"
+}
