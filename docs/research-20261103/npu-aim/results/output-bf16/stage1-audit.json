@@ -1,0 +1,130 @@
+{
+  "schema": "npu-detector-output-bf16-audit/v1",
+  "current_model": {
+    "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+    "bytes": 3637520,
+    "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+    "output": {
+      "name": "graph_output_cast_0_Concat_f32",
+      "shape": [
+        1,
+        21,
+        6300,
+        1
+      ],
+      "dtype": "f32",
+      "elements": 132300,
+      "bytes": 529200,
+      "qscale": 1.0,
+      "qzero_point": 0
+    },
+    "final_cast_present": true,
+    "final_mlir": {
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1/final.mlir",
+      "bytes": 448450,
+      "sha256": "21d967a427673620db070e427ac88121640fc6f36b332ede6e255738f6ed5bad"
+    },
+    "tensor_info": {
+      "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_tensor_info.txt",
+      "bytes": 152827,
+      "sha256": "ec2b85b95052a59cfc064544aa3e0356ab0aba5502e601104f0b4f587ab2c7ee"
+    }
+  },
+  "candidate_model": {
+    "path": "work/npu-aim-fps-20261103/output-bf16/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel",
+    "bytes": 3634752,
+    "sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef",
+    "output": {
+      "name": "graph_output_cast_0_Concat",
+      "shape": [
+        1,
+        21,
+        6300,
+        1
+      ],
+      "dtype": "bf16",
+      "elements": 132300,
+      "bytes": 264600,
+      "qscale": 1.0,
+      "qzero_point": 0
+    },
+    "final_cast_present": false,
+    "final_mlir": {
+      "path": "work/npu-aim-fps-20261103/output-bf16/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16/final.mlir",
+      "bytes": 448458,
+      "sha256": "62f5e01ee3e04815c08d5e5e1d7872f170f04bf4c2b124aa8e95f6dc00558b2f"
+    },
+    "tensor_info": {
+      "path": "work/npu-aim-fps-20261103/output-bf16/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16_tensor_info.txt",
+      "bytes": 152747,
+      "sha256": "ffc098e4fb8a1120952c05f2ab5cd842a928fc0aeecfda519e037ca46b0f3c0a"
+    }
+  },
+  "code_contract": {
+    "runtime_output_data": "simulation/research/npu_runtime.cpp:339 returns SDK output TensorPtr as void*",
+    "runtime_contract": "simulation/research/npu_runtime.cpp:139-163 requires CVI_FMT_FP32, shape 1x21x6300x1, and 4-byte elements",
+    "detector_consumer": "simulation/research/npu_armor_detector.cpp:206 casts outputData() to const float* and passes it to decodeArmorV8",
+    "conclusion": "SDK exposes the tensor bytes directly, but current production wrapper and decoder consume only FP32; a production BF16 path would require explicit output-contract and decode changes."
+  },
+  "build": {
+    "option_delta": [
+      "--quant_output",
+      "--quant_output_bf16"
+    ],
+    "exit": 0,
+    "stdout": {
+      "path": "work\\npu-aim-fps-20261103\\output-bf16\\receipts\\model-deploy.stdout.txt",
+      "sha256": "2bcd1ba3d6bec6507a88925fb485dcd0154c5846e78de5065938be567fd2cd15"
+    },
+    "stderr": {
+      "path": "work\\npu-aim-fps-20261103\\output-bf16\\receipts\\model-deploy.stderr.txt",
+      "sha256": "ccd5b3ee57edd20e93d97c7645381a790657b69c9e05836fb0cc8fae6aa4f7fc"
+    },
+    "weight_payload_equal": true
+  },
+  "offline_gate": {
+    "report": "work\\npu-aim-fps-20261103\\output-bf16\\receipts\\output-bf16-compare.json",
+    "cases": 8,
+    "elements_per_case": 132300,
+    "total_elements": 1058400,
+    "bit_diff": 0,
+    "nonfinite": 0,
+    "baseline_handoff_diff": 0,
+    "candidate_handoff_diff": 0,
+    "pass": true
+  },
+  "payload_difference": {
+    "report": "work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\payload-sha256.json",
+    "command": {
+      "item": "command",
+      "current": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\current\\infantry_v8n_program_0_cmdbuf_subfunc_0.bin",
+        "bytes": 295944,
+        "sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c"
+      },
+      "candidate": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\candidate\\infantry_v8n_program_0_cmdbuf_subfunc_0.bin",
+        "bytes": 293328,
+        "sha256": "9de4962ccaa1b0131b620afed9d84968d136d0c0ad15ff32bcd7f15fe2ce4cfa"
+      },
+      "byte_diff_count": 3093,
+      "first_diff_offset": 152496
+    },
+    "weight": {
+      "item": "weight",
+      "current": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\current\\infantry_v8n_weight.bin",
+        "bytes": 3296816,
+        "sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+      },
+      "candidate": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\candidate\\infantry_v8n_weight.bin",
+        "bytes": 3296816,
+        "sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+      },
+      "byte_diff_count": 0,
+      "first_diff_offset": null
+    }
+  },
+  "assessment": "The BF16 variant removes exactly the final BF16-to-FP32 representation cast in the tested graph. Eight offline cases are bit-identical after BF16 high-half expansion. Command payload changes and weight payload is identical. The production runtime/decoder remains FP32-only, so no production or performance claim is made."
+}

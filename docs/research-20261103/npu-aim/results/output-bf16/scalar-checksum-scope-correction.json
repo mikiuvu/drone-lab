@@ -1,0 +1,20 @@
+{
+  "schema": "output-bf16-scalar-checksum-scope-correction/v1",
+  "scalar_run": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113",
+  "scalar_board_run_sha256": "302473ad3c0649a933215abfa7df794eb890c9a02e462da76bf9236f48850e46",
+  "scalar_microbench_sha256": "9c5b4ca8cd6322ccbbbe361e15840e6cb18efa0428cee09c4f8fff834b46b04b",
+  "reported_field": "aggregate_output_fnv1a64",
+  "actual_scope": "last measured frame only in each run",
+  "all_100_measured_frames_included": false,
+  "reason": "The scalar execute_once implementation overwrote the FNV value with fnv1a64(checksum_data, bytes) after each measured frame instead of chaining the previous hash.",
+  "numeric_gate_affected": false,
+  "scalar_result_preserved": true,
+  "scalar_total_mean_a_ms": 35.425000000000004,
+  "scalar_total_mean_b_ms": 36.3215,
+  "scalar_breakdown_unchanged": true,
+  "rvv_final_checksum_scope": "rolling FNV across exactly 100 measured frames per run",
+  "rvv_measured_frames_per_run": 100,
+  "rvv_rolling_hashes": [
+    "c3067297d2cdfca6"
+  ]
+}

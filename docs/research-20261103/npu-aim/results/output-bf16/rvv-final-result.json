@@ -1,0 +1,132 @@
+{
+  "schema": "output-bf16-rvv-final-result/v1",
+  "status": "stopped_no_stable_total_benefit",
+  "candidate_model_sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef",
+  "measured_model_sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef",
+  "conversion": {
+    "implementation": "u16 vector load -> unsigned widen u32 -> shift 16 -> uint32-to-float vector reinterpret -> float vector store",
+    "destination_object": "preallocated std::vector<float>",
+    "tail_handling": "vsetvl_e16m2(count - offset)",
+    "exhaustive_bf16_patterns": 65536,
+    "exhaustive_bit_diff": 0,
+    "tail_cases": 13,
+    "tail_bit_diff": 0,
+    "guard_bit_diff": 0,
+    "prefix_negative_detected": 13,
+    "suffix_negative_detected": 13,
+    "restore_guard_bit_diff": 0
+  },
+  "network_gate": {
+    "cases": 8,
+    "elements_per_case": 132300,
+    "total_elements": 1058400,
+    "input_u16_diff": 0,
+    "output_fp32_bit_diff": 0,
+    "baseline_nonfinite": 0,
+    "candidate_nonfinite": 0,
+    "status": "PASS"
+  },
+  "benchmark": {
+    "schedule": [
+      "a",
+      "b",
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "warmup_per_run": 10,
+    "iterations_per_run": 100,
+    "rolling_checksum_measured_frames_per_run": 100,
+    "rolling_output_fnv1a64": "c3067297d2cdfca6",
+    "case_a": {
+      "runs": 3,
+      "total_mean_ms": [
+        35.4367,
+        35.4329,
+        35.434
+      ],
+      "mean_of_run_means_ms": 35.43453333333333,
+      "min_run_mean_ms": 35.4329,
+      "max_run_mean_ms": 35.4367,
+      "input_write_mean_ms": 2.30711,
+      "forward_mean_ms": 33.114066666666666,
+      "output_pointer_mean_ms": 0.0016854666666666666,
+      "expansion_mean_ms": 0.0
+    },
+    "case_b": {
+      "runs": 3,
+      "total_mean_ms": [
+        35.4896,
+        35.4953,
+        35.4941
+      ],
+      "mean_of_run_means_ms": 35.493,
+      "min_run_mean_ms": 35.4896,
+      "max_run_mean_ms": 35.4953,
+      "input_write_mean_ms": 2.306486666666667,
+      "forward_mean_ms": 32.86906666666667,
+      "output_pointer_mean_ms": 0.0017505333333333335,
+      "expansion_mean_ms": 0.301002
+    },
+    "input_write_delta_ms": -0.0006233333333334201,
+    "forward_saving_ms": 0.24499999999999744,
+    "expansion_cost_ms": 0.301002,
+    "total_delta_b_minus_a_ms": 0.05846666666667488,
+    "total_delta_percent": 0.1649991157402239,
+    "stable_benefit": false
+  },
+  "scalar_reference": {
+    "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113",
+    "case_a_mean_ms": 35.425000000000004,
+    "case_b_mean_ms": 36.3215,
+    "expansion_mean_ms": 1.1407366666666665,
+    "total_delta_b_minus_a_ms": 0.8964999999999961,
+    "checksum_scope_correction": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\receipts\\board\\scalar-checksum-scope-correction.json"
+  },
+  "test_harness_history": [
+    {
+      "revision": "rvv-v2-nan-guard",
+      "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-20261103T041153",
+      "result": "conversion-test failed",
+      "conversion_values": "65536 patterns and 13 valid offsets with zero bit diff",
+      "guard_diff": 55,
+      "cause": "NaN guard sentinel plus prefix guard range checked from element zero",
+      "used_for_final_conclusion": false
+    },
+    {
+      "revision": "rvv-v2b-guard-range",
+      "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-v2b-20261103T041329",
+      "result": "conversion-test failed",
+      "conversion_values": "65536 patterns and 13 valid offsets with zero bit diff",
+      "guard_diff": 55,
+      "cause": "finite guard sentinel, but prefix guard still included legal output positions",
+      "used_for_final_conclusion": false
+    },
+    {
+      "revision": "rvv-v2c-pre-guard-layout",
+      "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-v2c-20261103T041452",
+      "result": "completed",
+      "guard_diff": 0,
+      "cause": "guard range corrected, but layout not yet changed to fixed 8+offset+length+8",
+      "used_for_final_conclusion": false
+    },
+    {
+      "revision": "rvv-testfix",
+      "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658",
+      "result": "completed",
+      "cause": "fixed 8 guard + offset + length + 8 guard harness; conversion implementation unchanged",
+      "used_for_final_conclusion": true
+    },
+    {
+      "revision": "rvv-guard-coverage",
+      "run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\conversion-test-only-20261103T042129",
+      "result": "conversion-test-only PASS",
+      "cause": "checked all prefix guard elements through destination_value_begin and all suffix elements through destination.size(), with deliberate corruption and restore probes",
+      "used_for_final_conclusion": true
+    }
+  ],
+  "decision": "The RVV expansion is faster than the scalar expansion, but B total still exceeds A total. Do not proceed to lazy decoder or a full pipeline.",
+  "production_modified": false,
+  "committed": false
+}

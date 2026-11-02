@@ -1,0 +1,59 @@
+{
+  "schema": "output-bf16-rvv-testfix-compile/v1",
+  "compiler": {
+    "path": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+    "version": "riscv64-unknown-linux-musl-g++ (Xuantie-900 linux-5.10.4 musl gcc Toolchain V2.6.1 B-20220906) 10.2.0",
+    "version_exit": 0
+  },
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+    "-std=c++17",
+    "-O3",
+    "-mcpu=c906fdv",
+    "-DNPU_ARMOR_DECODE_C906_RVV07",
+    "-Wall",
+    "-Wextra",
+    "-I",
+    "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+    "-I",
+    "/mnt/d/Robomaster code/drone/simulation/research",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/prototype/output_bf16_board_rvv_v2d.cpp",
+    "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+    "-ldl",
+    "-Wl,-rpath,/usr/bin/lib",
+    "-o",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/board-target/output_bf16_board_rvv_testfix"
+  ],
+  "exit_status": 0,
+  "optimization": "-O3",
+  "cpu_target": "-mcpu=c906fdv",
+  "rvv_macro": "NPU_ARMOR_DECODE_C906_RVV07",
+  "translation_units": [
+    {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2d.cpp",
+      "bytes": 31153,
+      "sha256": "a3d0c5f6dcccd68f6aa601c7812e8d79266f0b5649e5896d0c34000de06d32a0"
+    },
+    {
+      "path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.cpp",
+      "bytes": 26476,
+      "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0"
+    }
+  ],
+  "binary": {
+    "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-target\\output_bf16_board_rvv_testfix",
+    "bytes": 104104,
+    "sha256": "79006688f2bb321c57893944ed7d337e1b486ae5dd17d136fd3f940af43c4117",
+    "file_inspection": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/board-target/output_bf16_board_rvv_testfix: ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64v0p7_xthead.so.1, with debug_info, not stripped"
+  },
+  "intrinsic_header": {
+    "path": "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/lib/gcc/riscv64-unknown-linux-musl/10.2.0/include/riscv_vector.h",
+    "sha256": "73722c119b7a74bd39016223e33f32ff12a770577e61c5b3e650d1c9ca8a25c8",
+    "load_store_evidence": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\receipts\\board\\rvv-v2\\intrinsic-header-grep.stdout.txt",
+    "shift_evidence": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\receipts\\board\\rvv-v2\\intrinsic-shift-header-grep.stdout.txt"
+  }
+}

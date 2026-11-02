@@ -1,0 +1,336 @@
+{
+  "report": {
+    "remote": "/root/output-bf16-20261103T040113673151/gate-raw/gate-report.json",
+    "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\gate-report.json",
+    "bytes": 2606,
+    "sha256": "6f2cb1ec2f64abf280592607d3f2f1985f713ec5abacbc070b95f622045a73e0"
+  },
+  "remote_summary": {
+    "cases": 8,
+    "elements_per_case": 132300,
+    "total_elements": 1058400,
+    "input_u16_diff": 0,
+    "output_fp32_bit_diff": 0,
+    "baseline_nonfinite": 0,
+    "candidate_nonfinite": 0,
+    "status": "PASS"
+  },
+  "host_checks": [
+    {
+      "case": "frame_000006",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_000300",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_000700",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_000842",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_001100",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_001400",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "frame_001600",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    },
+    {
+      "case": "sweep_all256_rgb",
+      "input_u16_equal": true,
+      "baseline_vs_candidate_expanded_equal": true,
+      "independent_bf16_expansion_equal": true,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0
+    }
+  ],
+  "raw_file_records": {
+    "inputs-baseline": {
+      "frame_000006": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000006.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000006.u16.bin",
+        "bytes": 1843200,
+        "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+      },
+      "frame_000300": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000300.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000300.u16.bin",
+        "bytes": 1843200,
+        "sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338"
+      },
+      "frame_000700": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000700.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000700.u16.bin",
+        "bytes": 1843200,
+        "sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091"
+      },
+      "frame_000842": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000842.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000842.u16.bin",
+        "bytes": 1843200,
+        "sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44"
+      },
+      "frame_001100": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001100.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001100.u16.bin",
+        "bytes": 1843200,
+        "sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e"
+      },
+      "frame_001400": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001400.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001400.u16.bin",
+        "bytes": 1843200,
+        "sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347"
+      },
+      "frame_001600": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001600.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001600.u16.bin",
+        "bytes": 1843200,
+        "sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3"
+      },
+      "sweep_all256_rgb": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/sweep_all256_rgb.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\sweep_all256_rgb.u16.bin",
+        "bytes": 1843200,
+        "sha256": "db084fe47378579c3fab17cd23f69a031e4b2f2e31edce830ee742ae79ef2d17"
+      }
+    },
+    "inputs-candidate": {
+      "frame_000006": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000006.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000006.u16.bin",
+        "bytes": 1843200,
+        "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+      },
+      "frame_000300": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000300.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000300.u16.bin",
+        "bytes": 1843200,
+        "sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338"
+      },
+      "frame_000700": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000700.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000700.u16.bin",
+        "bytes": 1843200,
+        "sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091"
+      },
+      "frame_000842": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000842.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000842.u16.bin",
+        "bytes": 1843200,
+        "sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44"
+      },
+      "frame_001100": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001100.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001100.u16.bin",
+        "bytes": 1843200,
+        "sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e"
+      },
+      "frame_001400": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001400.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001400.u16.bin",
+        "bytes": 1843200,
+        "sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347"
+      },
+      "frame_001600": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001600.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001600.u16.bin",
+        "bytes": 1843200,
+        "sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3"
+      },
+      "sweep_all256_rgb": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/sweep_all256_rgb.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\sweep_all256_rgb.u16.bin",
+        "bytes": 1843200,
+        "sha256": "db084fe47378579c3fab17cd23f69a031e4b2f2e31edce830ee742ae79ef2d17"
+      }
+    },
+    "outputs-baseline-fp32": {
+      "frame_000006": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000006.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000006.f32.bin",
+        "bytes": 529200,
+        "sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420"
+      },
+      "frame_000300": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000300.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000300.f32.bin",
+        "bytes": 529200,
+        "sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06"
+      },
+      "frame_000700": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000700.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000700.f32.bin",
+        "bytes": 529200,
+        "sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc"
+      },
+      "frame_000842": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000842.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000842.f32.bin",
+        "bytes": 529200,
+        "sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd"
+      },
+      "frame_001100": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001100.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001100.f32.bin",
+        "bytes": 529200,
+        "sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f"
+      },
+      "frame_001400": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001400.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001400.f32.bin",
+        "bytes": 529200,
+        "sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058"
+      },
+      "frame_001600": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001600.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001600.f32.bin",
+        "bytes": 529200,
+        "sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1"
+      },
+      "sweep_all256_rgb": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/sweep_all256_rgb.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\sweep_all256_rgb.f32.bin",
+        "bytes": 529200,
+        "sha256": "3cd0829135bf53dc729487584baaebaef8a408555882ae7376ce3365323b4e7d"
+      }
+    },
+    "outputs-candidate-bf16": {
+      "frame_000006": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000006.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000006.u16.bin",
+        "bytes": 264600,
+        "sha256": "40ac120401b22e862c74715f770b9c90e61b7d18c8789262905976ee037f6bf7"
+      },
+      "frame_000300": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000300.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000300.u16.bin",
+        "bytes": 264600,
+        "sha256": "e79febe05a29ff7ea32fccd42d231c0dec2d5d32987f20cad20786b61c9d5315"
+      },
+      "frame_000700": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000700.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000700.u16.bin",
+        "bytes": 264600,
+        "sha256": "4e1b73ccd92dd63b667d0c6231727dcf43eaaa1cde14e98cad78ba74a87a9fa4"
+      },
+      "frame_000842": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000842.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000842.u16.bin",
+        "bytes": 264600,
+        "sha256": "11c82afc1f378832e8a68accc8cad4640a50a72525243694ad2b5d1ea6a37cd9"
+      },
+      "frame_001100": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001100.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001100.u16.bin",
+        "bytes": 264600,
+        "sha256": "9af1165a379382130cb8912855642e20879e8584db1582e892c610b9005ba52f"
+      },
+      "frame_001400": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001400.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001400.u16.bin",
+        "bytes": 264600,
+        "sha256": "ebf430a077ff722d4b4e1b2184fd78118a2c226a7e377eaf52feedee21ab6255"
+      },
+      "frame_001600": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001600.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001600.u16.bin",
+        "bytes": 264600,
+        "sha256": "84bce3db9f64285036193b6705978914a643600acadc71af66ac9e627e4730dc"
+      },
+      "sweep_all256_rgb": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/sweep_all256_rgb.u16.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\sweep_all256_rgb.u16.bin",
+        "bytes": 264600,
+        "sha256": "a7aee4e399c9c4f79e3d1c2b0f58e40f4d62018416b00c6c5032a397f00c00c8"
+      }
+    },
+    "outputs-candidate-expanded-fp32": {
+      "frame_000006": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000006.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000006.f32.bin",
+        "bytes": 529200,
+        "sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420"
+      },
+      "frame_000300": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000300.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000300.f32.bin",
+        "bytes": 529200,
+        "sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06"
+      },
+      "frame_000700": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000700.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000700.f32.bin",
+        "bytes": 529200,
+        "sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc"
+      },
+      "frame_000842": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000842.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000842.f32.bin",
+        "bytes": 529200,
+        "sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd"
+      },
+      "frame_001100": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001100.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001100.f32.bin",
+        "bytes": 529200,
+        "sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f"
+      },
+      "frame_001400": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001400.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001400.f32.bin",
+        "bytes": 529200,
+        "sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058"
+      },
+      "frame_001600": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001600.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001600.f32.bin",
+        "bytes": 529200,
+        "sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1"
+      },
+      "sweep_all256_rgb": {
+        "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/sweep_all256_rgb.f32.bin",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\sweep_all256_rgb.f32.bin",
+        "bytes": 529200,
+        "sha256": "3cd0829135bf53dc729487584baaebaef8a408555882ae7376ce3365323b4e7d"
+      }
+    }
+  }
+}

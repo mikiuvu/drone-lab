@@ -1,0 +1,29 @@
+{
+  "executable": "wsl.exe",
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/npu-forward-strategy1/build",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+    "--mlir",
+    "infantry_v8n.mlir",
+    "--chip",
+    "cv181x",
+    "--quantize",
+    "INT8",
+    "--calibration_table",
+    "infantry_v8n_cv181x_cali_table",
+    "--quantize_table",
+    "int8_bf16io_qtable.txt",
+    "--quant_input",
+    "--shape_secs_search_strategy",
+    "1",
+    "--model",
+    "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel"
+  ],
+  "working_directory": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/npu-forward-strategy1/build",
+  "sole_compile_option_change": "--shape_secs_search_strategy 1"
+}

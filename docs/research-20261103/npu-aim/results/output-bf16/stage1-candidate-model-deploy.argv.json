@@ -1,0 +1,31 @@
+{
+  "source": "work/npu-aim-fps-20261103/output-bf16/receipts/build-plan.json#candidate_argv",
+  "source_sha256": "0411817b9f9c913680c57612cfb0213dd68bd884539724fb041ffa746caa967c",
+  "classification": "candidate model build argv",
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/build",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+    "--mlir",
+    "infantry_v8n.mlir",
+    "--chip",
+    "cv181x",
+    "--quantize",
+    "INT8",
+    "--calibration_table",
+    "infantry_v8n_cv181x_cali_table",
+    "--quantize_table",
+    "int8_bf16io_qtable.txt",
+    "--quant_input",
+    "--shape_secs_search_strategy",
+    "1",
+    "--quant_output",
+    "--quant_output_bf16",
+    "--model",
+    "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel"
+  ]
+}

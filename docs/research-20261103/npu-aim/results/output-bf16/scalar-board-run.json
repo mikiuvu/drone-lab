@@ -1,0 +1,1232 @@
+{
+  "schema": "output-bf16-board-run/v1",
+  "started_local": "2026-11-03T04:01:13.664+08:00",
+  "host": "10.132.85.1",
+  "local_run_root": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113",
+  "known_hosts_path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+  "known_hosts_sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1",
+  "trusted_local_key_fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ",
+  "trusted_local_key_fingerprint_matches": true,
+  "remote_host_key_received": true,
+  "remote_identity_verified": true,
+  "ssh_connection_count": 1,
+  "gate_status": "PASS",
+  "benchmark_status": "PASS",
+  "status": "completed",
+  "remote_root": "/root/output-bf16-20261103T040113673151",
+  "remote_host_key": {
+    "type": "ssh-ed25519",
+    "fingerprint": "SHA256:SlxnDOeQoFunLSOMW9tch6nRiAfVplHvDZpmRXuMOfQ"
+  },
+  "pre_commands": {
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "elapsed_seconds": 0.016,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-boot-id.stdout.txt",
+      "stdout_bytes": 37,
+      "stdout_sha256": "3214339929c0c0b06bc05d5af809355bab2e18b3ce644aedafb55ef1ca93525d",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-boot-id.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "uptime": {
+      "command": "cat /proc/uptime",
+      "exit_status": 0,
+      "elapsed_seconds": 0.062,
+      "stdout": "24414.08 23030.58\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-uptime.stdout.txt",
+      "stdout_bytes": 18,
+      "stdout_sha256": "17a54805caf6ab674880646349aca5a1a29b78901f77da414f8d896878525f07",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-uptime.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "date": {
+      "command": "date",
+      "exit_status": 0,
+      "elapsed_seconds": 0.031,
+      "stdout": "Thu Jan  1 06:46:54 UTC 1970\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-date.stdout.txt",
+      "stdout_bytes": 29,
+      "stdout_sha256": "80821ae191ad68c92b2b6b1bb3fc0c6d59b64210b3b59a370c5f5f1e35a61ec8",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-date.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "exit_status": 0,
+      "elapsed_seconds": 0.063,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-runtime.stdout.txt",
+      "stdout_bytes": 96,
+      "stdout_sha256": "fda73086d04af1cadad8ac8343c51b518d6aad4e72ca898aa3249d56926ad048",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-runtime.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "temperature": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_seconds": 0.047,
+      "stdout": "56681\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-temperature.stdout.txt",
+      "stdout_bytes": 6,
+      "stdout_sha256": "e8cfd758202f6273d67dec77b4e57a370f5c5db6b568877daf4caf1ac2630db9",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-temperature.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "loadavg": {
+      "command": "cat /proc/loadavg",
+      "exit_status": 0,
+      "elapsed_seconds": 0.016,
+      "stdout": "3.00 3.00 3.00 1/81 3560\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-loadavg.stdout.txt",
+      "stdout_bytes": 25,
+      "stdout_sha256": "d1c552c0d073808973541b7ec5d632508ac39b6cd344dbf0d969af44cbd38e7d",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-loadavg.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ps": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_seconds": 0.094,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   54 root     [kworker/u2:1-fl]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 2975 root     [kworker/0:0-eve]\n 3289 root     [kworker/u2:0-ex]\n 3292 root     [kworker/0:2H]\n 3500 root     [kworker/0:1-eve]\n 3529 root     [kworker/0:2-eve]\n 3552 root     sshd: root@notty\n 3554 root     /usr/libexec/sftp-server\n 3561 root     ps\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-ps.stdout.txt",
+      "stdout_bytes": 2744,
+      "stdout_sha256": "4f64df9a3fea9a116734339d43ebbc8bd67031c40db9f2effa68dc214701c5e9",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-ps.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "file_nr": {
+      "command": "cat /proc/sys/fs/file-nr",
+      "exit_status": 0,
+      "elapsed_seconds": 0.015,
+      "stdout": "220\t0\t12770\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-file-nr.stdout.txt",
+      "stdout_bytes": 12,
+      "stdout_sha256": "23a79897a9aebd665a501605a55810f3e9c8ff213a6ef4a24891ecb91dfb2d50",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\pre-file-nr.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remote_absent": {
+      "command": "test ! -e /root/output-bf16-20261103T040113673151",
+      "exit_status": 0,
+      "elapsed_seconds": 0.063,
+      "stdout": "",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\remote-absent.stdout.txt",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\remote-absent.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "pre_command_exits": {
+    "boot_id": 0,
+    "uptime": 0,
+    "date": 0,
+    "runtime": 0,
+    "temperature": 0,
+    "loadavg": 0,
+    "ps": 0,
+    "file_nr": 0,
+    "remote_absent": 0
+  },
+  "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+  "pre_leftover_process_lines": [],
+  "uploads": [
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-target\\output_bf16_board",
+      "remote": "/root/output-bf16-20261103T040113673151/output_bf16_board",
+      "bytes": 99872,
+      "sha256": "7b16e3a0d628c567a12faefb8ffe769e83a7a3d892566da95ca496e1101cd069"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\stream-capture\\prepared-sessions\\20261102T070419-7192cf08-candidate\\model.cvimodel",
+      "remote": "/root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel",
+      "bytes": 3637520,
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel",
+      "remote": "/root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel",
+      "bytes": 3634752,
+      "sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+      "remote": "/root/output-bf16-20261103T040113673151/fixtures/frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    }
+  ],
+  "upload_sha_command": {
+    "command": "sha256sum /root/output-bf16-20261103T040113673151/output_bf16_board /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel /root/output-bf16-20261103T040113673151/fixtures/frame_000006.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_000300.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_000700.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_000842.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_001100.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_001400.ppm /root/output-bf16-20261103T040113673151/fixtures/frame_001600.ppm",
+    "exit_status": 0,
+    "elapsed_seconds": 1.328,
+    "stdout": "7b16e3a0d628c567a12faefb8ffe769e83a7a3d892566da95ca496e1101cd069  /root/output-bf16-20261103T040113673151/output_bf16_board\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel\n5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef  /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel\ndba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1  /root/output-bf16-20261103T040113673151/fixtures/frame_000006.ppm\n3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463  /root/output-bf16-20261103T040113673151/fixtures/frame_000300.ppm\n74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150  /root/output-bf16-20261103T040113673151/fixtures/frame_000700.ppm\n142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d  /root/output-bf16-20261103T040113673151/fixtures/frame_000842.ppm\n51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721  /root/output-bf16-20261103T040113673151/fixtures/frame_001100.ppm\n9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860  /root/output-bf16-20261103T040113673151/fixtures/frame_001400.ppm\n684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb  /root/output-bf16-20261103T040113673151/fixtures/frame_001600.ppm\n",
+    "stderr": "",
+    "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\uploaded-sha256.stdout.txt",
+    "stdout_bytes": 1320,
+    "stdout_sha256": "53ccae84b8c98dca91d843f95d028765f8459c3c621e9a8e553c5b41ba5d1c61",
+    "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\uploaded-sha256.stderr.txt",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upload_sha_mismatches": [],
+  "gate_command": {
+    "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode gate --output /root/output-bf16-20261103T040113673151/gate-raw",
+    "exit_status": 0,
+    "elapsed_seconds": 2.89,
+    "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \nframe_000006 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_000300 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_000700 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_000842 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_001100 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_001400 input_diff=0 output_bit_diff=0 nonfinite=0\nframe_001600 input_diff=0 output_bit_diff=0 nonfinite=0\nsweep_all256_rgb input_diff=0 output_bit_diff=0 nonfinite=0\n",
+    "stderr": "",
+    "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\numeric-gate.stdout.txt",
+    "stdout_bytes": 705,
+    "stdout_sha256": "f61f3ac4057fd93edadcc6d840f79cbda347476a457ceaede68edd08e6aaa916",
+    "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\numeric-gate.stderr.txt",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gate_temperature_before": {
+    "command": "cat /sys/class/thermal/thermal_zone0/temp",
+    "exit_status": 0,
+    "elapsed_seconds": 2.157,
+    "stdout": "57380\n",
+    "stderr": "",
+    "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\gate-temperature-before.stdout.txt",
+    "stdout_bytes": 6,
+    "stdout_sha256": "ed999f7d4eedf0fae53c5ce6eea88a4a4ffd77f35dc9edac351bfd768df2c8ab",
+    "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\gate-temperature-before.stderr.txt",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gate_temperature_after": {
+    "command": "cat /sys/class/thermal/thermal_zone0/temp",
+    "exit_status": 0,
+    "elapsed_seconds": 0.016,
+    "stdout": "57380\n",
+    "stderr": "",
+    "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\gate-temperature-after.stdout.txt",
+    "stdout_bytes": 6,
+    "stdout_sha256": "ed999f7d4eedf0fae53c5ce6eea88a4a4ffd77f35dc9edac351bfd768df2c8ab",
+    "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\gate-temperature-after.stderr.txt",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "numeric_gate": {
+    "report": {
+      "remote": "/root/output-bf16-20261103T040113673151/gate-raw/gate-report.json",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\gate-report.json",
+      "bytes": 2606,
+      "sha256": "6f2cb1ec2f64abf280592607d3f2f1985f713ec5abacbc070b95f622045a73e0"
+    },
+    "remote_summary": {
+      "cases": 8,
+      "elements_per_case": 132300,
+      "total_elements": 1058400,
+      "input_u16_diff": 0,
+      "output_fp32_bit_diff": 0,
+      "baseline_nonfinite": 0,
+      "candidate_nonfinite": 0,
+      "status": "PASS"
+    },
+    "host_checks": [
+      {
+        "case": "frame_000006",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_000300",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_000700",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_000842",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_001100",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_001400",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "frame_001600",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      },
+      {
+        "case": "sweep_all256_rgb",
+        "input_u16_equal": true,
+        "baseline_vs_candidate_expanded_equal": true,
+        "independent_bf16_expansion_equal": true,
+        "baseline_nonfinite": 0,
+        "candidate_nonfinite": 0
+      }
+    ],
+    "raw_file_records": {
+      "inputs-baseline": {
+        "frame_000006": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000006.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000006.u16.bin",
+          "bytes": 1843200,
+          "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+        },
+        "frame_000300": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000300.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000300.u16.bin",
+          "bytes": 1843200,
+          "sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338"
+        },
+        "frame_000700": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000700.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000700.u16.bin",
+          "bytes": 1843200,
+          "sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091"
+        },
+        "frame_000842": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_000842.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_000842.u16.bin",
+          "bytes": 1843200,
+          "sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44"
+        },
+        "frame_001100": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001100.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001100.u16.bin",
+          "bytes": 1843200,
+          "sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e"
+        },
+        "frame_001400": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001400.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001400.u16.bin",
+          "bytes": 1843200,
+          "sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347"
+        },
+        "frame_001600": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/frame_001600.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\frame_001600.u16.bin",
+          "bytes": 1843200,
+          "sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3"
+        },
+        "sweep_all256_rgb": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-baseline/sweep_all256_rgb.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-baseline\\sweep_all256_rgb.u16.bin",
+          "bytes": 1843200,
+          "sha256": "db084fe47378579c3fab17cd23f69a031e4b2f2e31edce830ee742ae79ef2d17"
+        }
+      },
+      "inputs-candidate": {
+        "frame_000006": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000006.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000006.u16.bin",
+          "bytes": 1843200,
+          "sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190"
+        },
+        "frame_000300": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000300.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000300.u16.bin",
+          "bytes": 1843200,
+          "sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338"
+        },
+        "frame_000700": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000700.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000700.u16.bin",
+          "bytes": 1843200,
+          "sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091"
+        },
+        "frame_000842": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_000842.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_000842.u16.bin",
+          "bytes": 1843200,
+          "sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44"
+        },
+        "frame_001100": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001100.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001100.u16.bin",
+          "bytes": 1843200,
+          "sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e"
+        },
+        "frame_001400": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001400.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001400.u16.bin",
+          "bytes": 1843200,
+          "sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347"
+        },
+        "frame_001600": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/frame_001600.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\frame_001600.u16.bin",
+          "bytes": 1843200,
+          "sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3"
+        },
+        "sweep_all256_rgb": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/inputs-candidate/sweep_all256_rgb.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\inputs-candidate\\sweep_all256_rgb.u16.bin",
+          "bytes": 1843200,
+          "sha256": "db084fe47378579c3fab17cd23f69a031e4b2f2e31edce830ee742ae79ef2d17"
+        }
+      },
+      "outputs-baseline-fp32": {
+        "frame_000006": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000006.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000006.f32.bin",
+          "bytes": 529200,
+          "sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420"
+        },
+        "frame_000300": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000300.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000300.f32.bin",
+          "bytes": 529200,
+          "sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06"
+        },
+        "frame_000700": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000700.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000700.f32.bin",
+          "bytes": 529200,
+          "sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc"
+        },
+        "frame_000842": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_000842.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_000842.f32.bin",
+          "bytes": 529200,
+          "sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd"
+        },
+        "frame_001100": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001100.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001100.f32.bin",
+          "bytes": 529200,
+          "sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f"
+        },
+        "frame_001400": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001400.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001400.f32.bin",
+          "bytes": 529200,
+          "sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058"
+        },
+        "frame_001600": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/frame_001600.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\frame_001600.f32.bin",
+          "bytes": 529200,
+          "sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1"
+        },
+        "sweep_all256_rgb": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-baseline-fp32/sweep_all256_rgb.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-baseline-fp32\\sweep_all256_rgb.f32.bin",
+          "bytes": 529200,
+          "sha256": "3cd0829135bf53dc729487584baaebaef8a408555882ae7376ce3365323b4e7d"
+        }
+      },
+      "outputs-candidate-bf16": {
+        "frame_000006": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000006.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000006.u16.bin",
+          "bytes": 264600,
+          "sha256": "40ac120401b22e862c74715f770b9c90e61b7d18c8789262905976ee037f6bf7"
+        },
+        "frame_000300": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000300.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000300.u16.bin",
+          "bytes": 264600,
+          "sha256": "e79febe05a29ff7ea32fccd42d231c0dec2d5d32987f20cad20786b61c9d5315"
+        },
+        "frame_000700": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000700.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000700.u16.bin",
+          "bytes": 264600,
+          "sha256": "4e1b73ccd92dd63b667d0c6231727dcf43eaaa1cde14e98cad78ba74a87a9fa4"
+        },
+        "frame_000842": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_000842.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_000842.u16.bin",
+          "bytes": 264600,
+          "sha256": "11c82afc1f378832e8a68accc8cad4640a50a72525243694ad2b5d1ea6a37cd9"
+        },
+        "frame_001100": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001100.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001100.u16.bin",
+          "bytes": 264600,
+          "sha256": "9af1165a379382130cb8912855642e20879e8584db1582e892c610b9005ba52f"
+        },
+        "frame_001400": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001400.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001400.u16.bin",
+          "bytes": 264600,
+          "sha256": "ebf430a077ff722d4b4e1b2184fd78118a2c226a7e377eaf52feedee21ab6255"
+        },
+        "frame_001600": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/frame_001600.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\frame_001600.u16.bin",
+          "bytes": 264600,
+          "sha256": "84bce3db9f64285036193b6705978914a643600acadc71af66ac9e627e4730dc"
+        },
+        "sweep_all256_rgb": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-bf16/sweep_all256_rgb.u16.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-bf16\\sweep_all256_rgb.u16.bin",
+          "bytes": 264600,
+          "sha256": "a7aee4e399c9c4f79e3d1c2b0f58e40f4d62018416b00c6c5032a397f00c00c8"
+        }
+      },
+      "outputs-candidate-expanded-fp32": {
+        "frame_000006": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000006.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000006.f32.bin",
+          "bytes": 529200,
+          "sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420"
+        },
+        "frame_000300": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000300.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000300.f32.bin",
+          "bytes": 529200,
+          "sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06"
+        },
+        "frame_000700": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000700.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000700.f32.bin",
+          "bytes": 529200,
+          "sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc"
+        },
+        "frame_000842": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_000842.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_000842.f32.bin",
+          "bytes": 529200,
+          "sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd"
+        },
+        "frame_001100": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001100.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001100.f32.bin",
+          "bytes": 529200,
+          "sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f"
+        },
+        "frame_001400": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001400.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001400.f32.bin",
+          "bytes": 529200,
+          "sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058"
+        },
+        "frame_001600": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/frame_001600.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\frame_001600.f32.bin",
+          "bytes": 529200,
+          "sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1"
+        },
+        "sweep_all256_rgb": {
+          "remote": "/root/output-bf16-20261103T040113673151/gate-raw/outputs-candidate-expanded-fp32/sweep_all256_rgb.f32.bin",
+          "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\gate-raw\\outputs-candidate-expanded-fp32\\sweep_all256_rgb.f32.bin",
+          "bytes": 529200,
+          "sha256": "3cd0829135bf53dc729487584baaebaef8a408555882ae7376ce3365323b4e7d"
+        }
+      }
+    }
+  },
+  "benchmark_runs": [
+    {
+      "schedule_index": 1,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.032,
+        "stdout": "58080\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "cdcb49a1f90767a8900ce3757841c636968c26c907d75e1d3014b3d9bfd2fb38",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "61226\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5e3f38a01f2ed8d62d7dfd2cdab6a882cd0c5d430eb8efc7bdb961a00f746fc5",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-01-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.797,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.29737,\"p50_ms\":2.29536,\"p95_ms\":2.36984,\"max_ms\":2.41676},\"forward\":{\"mean_ms\":33.1164,\"p50_ms\":33.1094,\"p95_ms\":33.1504,\"max_ms\":33.2969},\"output_pointer\":{\"mean_ms\":0.0015116,\"p50_ms\":0.00148,\"p95_ms\":0.00164,\"max_ms\":0.0018},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.4264,\"p50_ms\":35.4162,\"p95_ms\":35.503,\"max_ms\":35.6055},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a.stdout.txt",
+        "stdout_bytes": 787,
+        "stdout_sha256": "72a38efa2563bb583fdbdd0468655da173b59d71575566c1194e76e2c1258a06",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-01-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-01-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-01-a.json",
+        "bytes": 533,
+        "sha256": "e1b650737290e3f17e77be8aa842deef9046a3aa823afc203fe4614647f22700"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.29737,
+          "p50_ms": 2.29536,
+          "p95_ms": 2.36984,
+          "max_ms": 2.41676
+        },
+        "forward": {
+          "mean_ms": 33.1164,
+          "p50_ms": 33.1094,
+          "p95_ms": 33.1504,
+          "max_ms": 33.2969
+        },
+        "output_pointer": {
+          "mean_ms": 0.0015116,
+          "p50_ms": 0.00148,
+          "p95_ms": 0.00164,
+          "max_ms": 0.0018
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.4264,
+          "p50_ms": 35.4162,
+          "p95_ms": 35.503,
+          "max_ms": 35.6055
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    },
+    {
+      "schedule_index": 2,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.031,
+        "stdout": "61226\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5e3f38a01f2ed8d62d7dfd2cdab6a882cd0c5d430eb8efc7bdb961a00f746fc5",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "61925\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "22af4a8420ab10d68de6c9f27d04e4207923bc256e8cd3a82efa2a1893b98163",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-02-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.891,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.2976,\"p50_ms\":2.29556,\"p95_ms\":2.36676,\"max_ms\":2.40176},\"forward\":{\"mean_ms\":32.8666,\"p50_ms\":32.8627,\"p95_ms\":32.899,\"max_ms\":32.919},\"output_pointer\":{\"mean_ms\":0.001556,\"p50_ms\":0.0016,\"p95_ms\":0.00176,\"max_ms\":0.00188},\"expansion\":{\"mean_ms\":1.13995,\"p50_ms\":1.12588,\"p95_ms\":1.19808,\"max_ms\":1.20188},\"total\":{\"mean_ms\":36.3193,\"p50_ms\":36.3106,\"p95_ms\":36.3862,\"max_ms\":36.4496},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b.stdout.txt",
+        "stdout_bytes": 808,
+        "stdout_sha256": "1aaa72df298b09c3f4e3b754c2a2db9949225df0c2cc48830fb83cfd43d93c26",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-02-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-02-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-02-b.json",
+        "bytes": 554,
+        "sha256": "b73188ce9c80dc6237c8a0929d21bbfc1771f7af946b3fa57435fcd6bc103115"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.2976,
+          "p50_ms": 2.29556,
+          "p95_ms": 2.36676,
+          "max_ms": 2.40176
+        },
+        "forward": {
+          "mean_ms": 32.8666,
+          "p50_ms": 32.8627,
+          "p95_ms": 32.899,
+          "max_ms": 32.919
+        },
+        "output_pointer": {
+          "mean_ms": 0.001556,
+          "p50_ms": 0.0016,
+          "p95_ms": 0.00176,
+          "max_ms": 0.00188
+        },
+        "expansion": {
+          "mean_ms": 1.13995,
+          "p50_ms": 1.12588,
+          "p95_ms": 1.19808,
+          "max_ms": 1.20188
+        },
+        "total": {
+          "mean_ms": 36.3193,
+          "p50_ms": 36.3106,
+          "p95_ms": 36.3862,
+          "max_ms": 36.4496
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    },
+    {
+      "schedule_index": 3,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "61925\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "22af4a8420ab10d68de6c9f27d04e4207923bc256e8cd3a82efa2a1893b98163",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62275\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "b2d8c789cda5c297b64f8657a183c937efab4bab753a101f838e6df6875c9203",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-03-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.875,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.29707,\"p50_ms\":2.2928,\"p95_ms\":2.36172,\"max_ms\":2.53176},\"forward\":{\"mean_ms\":32.8691,\"p50_ms\":32.8661,\"p95_ms\":32.8953,\"max_ms\":32.9359},\"output_pointer\":{\"mean_ms\":0.0016784,\"p50_ms\":0.00164,\"p95_ms\":0.0018,\"max_ms\":0.002},\"expansion\":{\"mean_ms\":1.13965,\"p50_ms\":1.12592,\"p95_ms\":1.18472,\"max_ms\":1.28892},\"total\":{\"mean_ms\":36.3215,\"p50_ms\":36.3061,\"p95_ms\":36.413,\"max_ms\":36.5432},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b.stdout.txt",
+        "stdout_bytes": 808,
+        "stdout_sha256": "30324691e318c0141b9e00b5bf81ebc974d032f3dd95c44c0785f463fe4bdb4a",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-03-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-03-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-03-b.json",
+        "bytes": 554,
+        "sha256": "a64a834afb42ecf7ab52060d4fc5505741c2e49997ed048833654fcf6fd14e20"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.29707,
+          "p50_ms": 2.2928,
+          "p95_ms": 2.36172,
+          "max_ms": 2.53176
+        },
+        "forward": {
+          "mean_ms": 32.8691,
+          "p50_ms": 32.8661,
+          "p95_ms": 32.8953,
+          "max_ms": 32.9359
+        },
+        "output_pointer": {
+          "mean_ms": 0.0016784,
+          "p50_ms": 0.00164,
+          "p95_ms": 0.0018,
+          "max_ms": 0.002
+        },
+        "expansion": {
+          "mean_ms": 1.13965,
+          "p50_ms": 1.12592,
+          "p95_ms": 1.18472,
+          "max_ms": 1.28892
+        },
+        "total": {
+          "mean_ms": 36.3215,
+          "p50_ms": 36.3061,
+          "p95_ms": 36.413,
+          "max_ms": 36.5432
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    },
+    {
+      "schedule_index": 4,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "62275\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "b2d8c789cda5c297b64f8657a183c937efab4bab753a101f838e6df6875c9203",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62974\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5059badd3ef8cd52b8128aac94283acffe5c64da4b86c1f395d1b80b86c1da1c",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-04-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.797,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.29583,\"p50_ms\":2.29148,\"p95_ms\":2.37892,\"max_ms\":2.5106},\"forward\":{\"mean_ms\":33.1187,\"p50_ms\":33.1083,\"p95_ms\":33.1594,\"max_ms\":33.3067},\"output_pointer\":{\"mean_ms\":0.0015044,\"p50_ms\":0.00144,\"p95_ms\":0.0018,\"max_ms\":0.00196},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.4273,\"p50_ms\":35.415,\"p95_ms\":35.5778,\"max_ms\":35.679},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a.stdout.txt",
+        "stdout_bytes": 785,
+        "stdout_sha256": "befb822c35b6fcf7f924395fbd4489628c3725cf6c91af13da624d46e36fc41f",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-04-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-04-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-04-a.json",
+        "bytes": 531,
+        "sha256": "e390ce9c6e264828e1dc6676b4faef524b58dfd0be2929ca6bfa4c61cea9b182"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.29583,
+          "p50_ms": 2.29148,
+          "p95_ms": 2.37892,
+          "max_ms": 2.5106
+        },
+        "forward": {
+          "mean_ms": 33.1187,
+          "p50_ms": 33.1083,
+          "p95_ms": 33.1594,
+          "max_ms": 33.3067
+        },
+        "output_pointer": {
+          "mean_ms": 0.0015044,
+          "p50_ms": 0.00144,
+          "p95_ms": 0.0018,
+          "max_ms": 0.00196
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.4273,
+          "p50_ms": 35.415,
+          "p95_ms": 35.5778,
+          "max_ms": 35.679
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    },
+    {
+      "schedule_index": 5,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "62974\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5059badd3ef8cd52b8128aac94283acffe5c64da4b86c1f395d1b80b86c1da1c",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62974\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5059badd3ef8cd52b8128aac94283acffe5c64da4b86c1f395d1b80b86c1da1c",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-05-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.797,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.29579,\"p50_ms\":2.29428,\"p95_ms\":2.39068,\"max_ms\":2.42064},\"forward\":{\"mean_ms\":33.1131,\"p50_ms\":33.1077,\"p95_ms\":33.1432,\"max_ms\":33.2696},\"output_pointer\":{\"mean_ms\":0.0015404,\"p50_ms\":0.00152,\"p95_ms\":0.0018,\"max_ms\":0.00204},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.4213,\"p50_ms\":35.4118,\"p95_ms\":35.5179,\"max_ms\":35.5789},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a.stdout.txt",
+        "stdout_bytes": 788,
+        "stdout_sha256": "0a5ef08dd30b6c7503aa80b6a6bea8a4ed3444b7cc5b988d95346ba744ca52ed",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-05-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-05-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-05-a.json",
+        "bytes": 534,
+        "sha256": "1184d391da37a242202d19d58371338f672aa19289f0455263b3f1cc0005e4a1"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.29579,
+          "p50_ms": 2.29428,
+          "p95_ms": 2.39068,
+          "max_ms": 2.42064
+        },
+        "forward": {
+          "mean_ms": 33.1131,
+          "p50_ms": 33.1077,
+          "p95_ms": 33.1432,
+          "max_ms": 33.2696
+        },
+        "output_pointer": {
+          "mean_ms": 0.0015404,
+          "p50_ms": 0.00152,
+          "p95_ms": 0.0018,
+          "max_ms": 0.00204
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.4213,
+          "p50_ms": 35.4118,
+          "p95_ms": 35.5179,
+          "max_ms": 35.5789
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    },
+    {
+      "schedule_index": 6,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "62974\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5059badd3ef8cd52b8128aac94283acffe5c64da4b86c1f395d1b80b86c1da1c",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "63324\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-20261103T040113673151/output_bf16_board --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-20261103T040113673151/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-20261103T040113673151/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-20261103T040113673151/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-20261103T040113673151/bench/run-06-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.891,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.29735,\"p50_ms\":2.29408,\"p95_ms\":2.36732,\"max_ms\":2.4092},\"forward\":{\"mean_ms\":32.8671,\"p50_ms\":32.8619,\"p95_ms\":32.8945,\"max_ms\":32.9763},\"output_pointer\":{\"mean_ms\":0.0017908,\"p50_ms\":0.00176,\"p95_ms\":0.00196,\"max_ms\":0.0028},\"expansion\":{\"mean_ms\":1.14261,\"p50_ms\":1.12544,\"p95_ms\":1.19936,\"max_ms\":1.34376},\"total\":{\"mean_ms\":36.3237,\"p50_ms\":36.3115,\"p95_ms\":36.406,\"max_ms\":36.502},\"aggregate_output_fnv1a64\":\"f564bbe6854903f7\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b.stdout.txt",
+        "stdout_bytes": 809,
+        "stdout_sha256": "846fa81fa76b680d50d4804fe054e39740fae08ff79d243cb2e9819aafc06829",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\bench-06-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-20261103T040113673151/bench/run-06-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\downloads\\bench\\run-06-b.json",
+        "bytes": 555,
+        "sha256": "44992ecbf35203ba5270d659ad8b5a31ee775ad5a1322b7fd53ba946f50af149"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.29735,
+          "p50_ms": 2.29408,
+          "p95_ms": 2.36732,
+          "max_ms": 2.4092
+        },
+        "forward": {
+          "mean_ms": 32.8671,
+          "p50_ms": 32.8619,
+          "p95_ms": 32.8945,
+          "max_ms": 32.9763
+        },
+        "output_pointer": {
+          "mean_ms": 0.0017908,
+          "p50_ms": 0.00176,
+          "p95_ms": 0.00196,
+          "max_ms": 0.0028
+        },
+        "expansion": {
+          "mean_ms": 1.14261,
+          "p50_ms": 1.12544,
+          "p95_ms": 1.19936,
+          "max_ms": 1.34376
+        },
+        "total": {
+          "mean_ms": 36.3237,
+          "p50_ms": 36.3115,
+          "p95_ms": 36.406,
+          "max_ms": 36.502
+        },
+        "aggregate_output_fnv1a64": "f564bbe6854903f7"
+      }
+    }
+  ],
+  "benchmark_summary": {
+    "case_a": {
+      "runs": 3,
+      "total_mean_ms": [
+        35.4264,
+        35.4273,
+        35.4213
+      ],
+      "mean_of_run_means_ms": 35.425000000000004,
+      "min_run_mean_ms": 35.4213,
+      "max_run_mean_ms": 35.4273,
+      "input_write_mean_ms": 2.2963299999999998,
+      "forward_mean_ms": 33.11606666666666,
+      "output_pointer_mean_ms": 0.0015188,
+      "expansion_mean_ms": 0.0
+    },
+    "case_b": {
+      "runs": 3,
+      "total_mean_ms": [
+        36.3193,
+        36.3215,
+        36.3237
+      ],
+      "mean_of_run_means_ms": 36.3215,
+      "min_run_mean_ms": 36.3193,
+      "max_run_mean_ms": 36.3237,
+      "input_write_mean_ms": 2.29734,
+      "forward_mean_ms": 32.8676,
+      "output_pointer_mean_ms": 0.0016750666666666668,
+      "expansion_mean_ms": 1.1407366666666665
+    },
+    "b_minus_a_total_mean_ms": 0.8964999999999961,
+    "stable_benefit_strong_gate": false,
+    "recommend_full_pipeline": false,
+    "aggregate_output_fnv1a64": "f564bbe6854903f7"
+  },
+  "post_commands": {
+    "temperature": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_seconds": 0.016,
+      "stdout": "63324\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-temperature.stdout.txt",
+      "stdout_bytes": 6,
+      "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-temperature.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "loadavg": {
+      "command": "cat /proc/loadavg",
+      "exit_status": 0,
+      "elapsed_seconds": 0.062,
+      "stdout": "3.25 3.09 3.03 1/84 3594\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-loadavg.stdout.txt",
+      "stdout_bytes": 25,
+      "stdout_sha256": "8caa1a90ae7c7a2681a0411ee1ed8f4b0819651dcc136c892f49bc3ac4b6ded5",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-loadavg.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ps": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_seconds": 0.047,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   54 root     [kworker/u2:1-fl]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 2975 root     [kworker/0:0-eve]\n 3289 root     [kworker/u2:0-ex]\n 3292 root     [kworker/0:2H]\n 3529 root     [kworker/0:2-eve]\n 3552 root     sshd: root@notty\n 3554 root     /usr/libexec/sftp-server\n 3564 root     [kworker/u2:2-ex]\n 3565 root     [kworker/0:1H]\n 3571 root     [kworker/0:1-eve]\n 3588 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 3595 root     ps\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-ps.stdout.txt",
+      "stdout_bytes": 2878,
+      "stdout_sha256": "af68d41f39281505a9201d6a4bb02ab9219b5667e707b32dbb615bb9d93a5fb1",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-ps.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "file_nr": {
+      "command": "cat /proc/sys/fs/file-nr",
+      "exit_status": 0,
+      "elapsed_seconds": 0.016,
+      "stdout": "224\t0\t12770\n",
+      "stderr": "",
+      "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-file-nr.stdout.txt",
+      "stdout_bytes": 12,
+      "stdout_sha256": "31b69fa977df371352dd02b90205bf8489adf05e11774cfd770f74ef2982628e",
+      "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-20261103T040113\\remote-commands\\post-file-nr.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "post_command_exits": {
+    "temperature": 0,
+    "loadavg": 0,
+    "ps": 0,
+    "file_nr": 0
+  },
+  "post_leftover_process_lines": [],
+  "finished_local": "2026-11-03T04:02:08.275+08:00"
+}

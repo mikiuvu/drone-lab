@@ -1,0 +1,52 @@
+{
+  "schema": "npu-output-bf16-payload-compare/v1",
+  "current_model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+  "candidate_model_sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef",
+  "sections": [
+    {
+      "item": "model",
+      "current": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\current\\model.cvimodel",
+        "bytes": 3637520,
+        "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+      },
+      "candidate": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\candidate\\model.cvimodel",
+        "bytes": 3634752,
+        "sha256": "5ab0e73d3506d404c9353296d025c1674d221d0f69cce075e955ad34c30d11ef"
+      },
+      "byte_diff_count": 2771503,
+      "first_diff_offset": 8
+    },
+    {
+      "item": "command",
+      "current": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\current\\infantry_v8n_program_0_cmdbuf_subfunc_0.bin",
+        "bytes": 295944,
+        "sha256": "4712a547c506446109710b01247f9c142b49cb21e650b1e7425d97bc2dd2695c"
+      },
+      "candidate": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\candidate\\infantry_v8n_program_0_cmdbuf_subfunc_0.bin",
+        "bytes": 293328,
+        "sha256": "9de4962ccaa1b0131b620afed9d84968d136d0c0ad15ff32bcd7f15fe2ce4cfa"
+      },
+      "byte_diff_count": 3093,
+      "first_diff_offset": 152496
+    },
+    {
+      "item": "weight",
+      "current": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\current\\infantry_v8n_weight.bin",
+        "bytes": 3296816,
+        "sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+      },
+      "candidate": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\payload-compare\\candidate\\infantry_v8n_weight.bin",
+        "bytes": 3296816,
+        "sha256": "5b0fc72f9466d98ad09e65cc0613bf51fe0d8ddc12130aa291367940a48f154e"
+      },
+      "byte_diff_count": 0,
+      "first_diff_offset": null
+    }
+  ]
+}

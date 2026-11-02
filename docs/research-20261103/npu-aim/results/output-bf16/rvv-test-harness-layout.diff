@@ -1,0 +1,76 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2c.cpp" "b/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2d.cpp"
+index 0ef9c4c..a9f3d9d 100644
+--- "a/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2c.cpp"	
++++ "b/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2d.cpp"	
+@@ -633,38 +633,44 @@ int run_conversion_test(const fs::path &output_root) {
+     const std::size_t source_offset = case_index % 4;
+     const std::size_t destination_offset = (case_index * 3) % 7;
+     const std::size_t guard_count = 8;
+-    std::vector<std::uint16_t> source(source_offset + length + guard_count);
++    std::vector<std::uint16_t> source(guard_count + source_offset + length +
++                                      guard_count);
+     for (std::size_t index = 0; index < source.size(); ++index) {
+       source[index] =
+           static_cast<std::uint16_t>((index * 40503u + 17u) & 0xffffu);
+     }
++    const std::size_t source_value_begin = guard_count + source_offset;
+     for (std::size_t index = 0; index < edge_patterns.size(); ++index) {
+-      if (source_offset + index < source_offset + length) {
+-        source[source_offset + index] = edge_patterns[index];
++      if (index < length) {
++        source[source_value_begin + index] = edge_patterns[index];
+       }
+     }
+ 
+-    std::vector<float> destination(destination_offset + length + guard_count);
++    std::vector<float> destination(guard_count + destination_offset + length +
++                                   guard_count);
+     const std::uint32_t guard_bits = 0x3f800000u;
+     for (float &value : destination) {
+       std::memcpy(&value, &guard_bits, sizeof(guard_bits));
+     }
+-    expand_bf16_to_fp32_rvv(source.data() + source_offset,
+-                            destination.data() + destination_offset, length);
++    const std::size_t destination_value_begin =
++        guard_count + destination_offset;
++    expand_bf16_to_fp32_rvv(source.data() + source_value_begin,
++                            destination.data() + destination_value_begin,
++                            length);
+ 
+     std::int64_t value_diff = 0;
+     for (std::size_t index = 0; index < length; ++index) {
+       const std::uint32_t expected =
+-          static_cast<std::uint32_t>(source[source_offset + index]) << 16;
++          static_cast<std::uint32_t>(source[source_value_begin + index]) << 16;
+       value_diff +=
+-          float_bits(destination[destination_offset + index]) != expected;
++          float_bits(destination[destination_value_begin + index]) != expected;
+     }
+     std::int64_t guard_diff = 0;
+-    for (std::size_t index = 0; index < destination_offset; ++index) {
++    for (std::size_t index = 0; index < guard_count; ++index) {
+       guard_diff += float_bits(destination[index]) != guard_bits;
+     }
+     for (std::size_t index = 0; index < guard_count; ++index) {
+-      guard_diff += float_bits(destination[destination_offset + length +
++      guard_diff += float_bits(destination[destination_value_begin + length +
+                                            index]) != guard_bits;
+     }
+     total_offset_diff += value_diff;
+@@ -677,6 +683,8 @@ int run_conversion_test(const fs::path &output_root) {
+     cases << "{\"length\":" << length
+           << ",\"source_offset\":" << source_offset
+           << ",\"destination_offset\":" << destination_offset
++          << ",\"source_value_begin\":" << source_value_begin
++          << ",\"destination_value_begin\":" << destination_value_begin
+           << ",\"bit_diff\":" << value_diff
+           << ",\"guard_bit_diff\":" << guard_diff << '}';
+   }
+@@ -687,6 +695,7 @@ int run_conversion_test(const fs::path &output_root) {
+   report << "{\"schema\":\"output-bf16-rvv-conversion-test/v1\","
+          << "\"implementation\":\"vle16_v_u16m2 + vwcvtu_x_x_v_u32m4 + "
+             "vsll_vx_u32m4 + vreinterpret_v_u32m4_f32m4 + vse32_v_f32m4\","
++         << "\"tail_layout\":\"8 guard + offset + length + 8 guard\","
+          << "\"exhaustive_bf16_patterns\":" << all_values.size()
+          << ",\"exhaustive_bit_diff\":" << exhaustive_diff
+          << ",\"tail_cases\":[" << cases.str() << ']'

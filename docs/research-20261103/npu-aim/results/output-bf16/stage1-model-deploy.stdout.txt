@@ -1,0 +1,253 @@
+2026/11/03 03:50:03 - INFO : TPU-MLIR v1.30.2-20260831
+2026/11/03 03:50:03 - INFO : 
+  load_config Preprocess args : 
+	resize_dims           : [480, 640]
+	keep_aspect_ratio     : False
+	keep_ratio_mode       : letterbox
+	pad_value             : 0
+	pad_type              : center
+	input_dims            : [480, 640]
+	--------------------------
+	mean                  : [0.0, 0.0, 0.0]
+	scale                 : [1.0, 1.0, 1.0]
+	--------------------------
+	pixel_format          : bgr
+	channel_format        : nchw
+	yuv_type              : 
+
+Dumping LgConfig!
+Global Configs:
+  shape_secs_search_strategy = 1
+  structure_detect_opt = 1
+Search Method Config: sc_method_quick_search
+  CSECS_SEARCH_RECORD_THRESHOLD = -1
+  DSECS_SEARCH_RECORD_THRESHOLD = -1
+  HSECS_SEARCH_RECORD_THRESHOLD = -1
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = -1
+  WSECS_SEARCH_RECORD_THRESHOLD = -1
+Search Method Config: sc_method_search_better_v1
+  CSECS_SEARCH_RECORD_THRESHOLD = 3
+  DSECS_SEARCH_RECORD_THRESHOLD = 3
+  HSECS_SEARCH_RECORD_THRESHOLD = 3
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 3
+  WSECS_SEARCH_RECORD_THRESHOLD = 3
+Search Method Config: sc_method_search_better_v2
+  CSECS_SEARCH_RECORD_THRESHOLD = 2
+  DSECS_SEARCH_RECORD_THRESHOLD = 2
+  HSECS_SEARCH_RECORD_THRESHOLD = 2
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 2
+  WSECS_SEARCH_RECORD_THRESHOLD = 2
+Load debugger file "infantry_v8n_cv181x_int8.layer_group_config.json" success!
+==---------------------------==
+Run LayerGroupSearchPass : 
+    Searching the optimal layer groups
+==---------------------------==
+
+=======================================================
+***** Dynamic Programming layer group with cluster ****
+=======================================================
+total num of base_group is 46
+process base group 0, layer_num=7, cluster_num=7
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 1, layer_num=1, cluster_num=1
+process base group 2, layer_num=1, cluster_num=1
+process base group 3, layer_num=12, cluster_num=12
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 4, layer_num=1, cluster_num=1
+process base group 5, layer_num=1, cluster_num=1
+process base group 6, layer_num=17, cluster_num=17
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 7, layer_num=1, cluster_num=1
+process base group 8, layer_num=1, cluster_num=1
+process base group 9, layer_num=17, cluster_num=17
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 10, layer_num=1, cluster_num=1
+process base group 11, layer_num=1, cluster_num=1
+process base group 12, layer_num=12, cluster_num=12
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 13, layer_num=1, cluster_num=1
+process base group 14, layer_num=6, cluster_num=6
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 15, layer_num=1, cluster_num=1
+process base group 16, layer_num=1, cluster_num=1
+process base group 17, layer_num=11, cluster_num=11
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 18, layer_num=1, cluster_num=1
+process base group 19, layer_num=1, cluster_num=1
+process base group 20, layer_num=30, cluster_num=30
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 21, layer_num=1, cluster_num=1
+process base group 22, layer_num=1, cluster_num=1
+process base group 23, layer_num=1, cluster_num=1
+process base group 24, layer_num=1, cluster_num=1
+process base group 25, layer_num=1, cluster_num=1
+process base group 26, layer_num=30, cluster_num=30
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 27, layer_num=1, cluster_num=1
+process base group 28, layer_num=1, cluster_num=1
+process base group 29, layer_num=1, cluster_num=1
+process base group 30, layer_num=1, cluster_num=1
+process base group 31, layer_num=1, cluster_num=1
+process base group 32, layer_num=25, cluster_num=25
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 33, layer_num=1, cluster_num=1
+process base group 34, layer_num=1, cluster_num=1
+process base group 35, layer_num=1, cluster_num=1
+process base group 36, layer_num=1, cluster_num=1
+process base group 37, layer_num=1, cluster_num=1
+process base group 38, layer_num=1, cluster_num=1
+process base group 39, layer_num=1, cluster_num=1
+process base group 40, layer_num=3, cluster_num=3
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 41, layer_num=1, cluster_num=1
+process base group 42, layer_num=1, cluster_num=1
+process base group 43, layer_num=1, cluster_num=1
+process base group 44, layer_num=1, cluster_num=1
+process base group 45, layer_num=1, cluster_num=1
+==---------------------------==
+Run GroupPostTransformPass : 
+    Some transform after layer groups is determined
+==---------------------------==
+==---------------------------==
+Run TimeStepAssignmentPass : 
+    Assign timestep task for each group.
+==---------------------------==
+==---------------------------==
+Run LocalMemoryAllocationPass : 
+    Allocate local memory for all layer groups
+==---------------------------==
+==---------------------------==
+Run TimeStepCombinePass : 
+    Combine time step for better parallel balance
+==---------------------------==
+===group idx: 7
+merge timestep 2 to timestep 1
+merge timestep 3 to timestep 2
+===group idx: 14
+merge timestep 3 to timestep 2
+===group idx: 20
+merge timestep 5 to timestep 4
+===group idx: 27
+merge timestep 4 to timestep 3
+===group idx: 36
+merge timestep 4 to timestep 3
+===group idx: 54
+merge timestep 4 to timestep 3
+===group idx: 56
+merge timestep 2 to timestep 1
+===group idx: 57
+merge timestep 2 to timestep 1
+merge timestep 5 to timestep 4
+===group idx: 58
+merge timestep 2 to timestep 1
+merge timestep 4 to timestep 3
+===group idx: 69
+merge timestep 2 to timestep 1
+===group idx: 70
+merge timestep 7 to timestep 6
+==---------------------------==
+Run GroupDataMoveOverlapPass : 
+    Overlap data move between two layer group
+==---------------------------==
+GmemAllocator use FitFirstAssign
+[Success] Create config file 'infantry_v8n_cv181x_int8.layer_group_config.json'.
+Content:
+{
+  "shape_secs_search_strategy": 1,
+  "structure_detect_opt": true,
+  "sc_method_configs": [
+    {
+      "sc_method": "sc_method_quick_search",
+      "MAX_TRY_NUM": 20
+    },
+    {
+      "sc_method": "sc_method_search_better_v1",
+      "NSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 3
+    },
+    {
+      "sc_method": "sc_method_search_better_v2",
+      "MAX_NSECS": 32,
+      "MAX_CSECS": 32,
+      "MAX_DSECS": 32,
+      "MAX_HSECS": 32,
+      "MAX_WSECS": 32,
+      "NSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 2
+    }
+  ]
+}
+[Running]: tpuc-opt infantry_v8n.mlir --processor-assign="chip=cv181x mode=INT8 num_device=1 num_core=1 addr_mode=auto high_precision=False" --import-calibration-table="file=infantry_v8n_cv181x_cali_table asymmetric=False" --processor-top-optimize --convert-top-to-tpu="qtable=int8_bf16io_qtable.txt weightFileName=infantry_v8n_cv181x_int8_sym_tpu_qtable_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o infantry_v8n_cv181x_int8_sym_tpu.mlir
+[Success]: tpuc-opt infantry_v8n.mlir --processor-assign="chip=cv181x mode=INT8 num_device=1 num_core=1 addr_mode=auto high_precision=False" --import-calibration-table="file=infantry_v8n_cv181x_cali_table asymmetric=False" --processor-top-optimize --convert-top-to-tpu="qtable=int8_bf16io_qtable.txt weightFileName=infantry_v8n_cv181x_int8_sym_tpu_qtable_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o infantry_v8n_cv181x_int8_sym_tpu.mlir
+[Running]: tpuc-opt infantry_v8n_cv181x_int8_sym_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=True quant_output=True quant_input_list= quant_output_list= quant_output_bf16=True quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o infantry_v8n_cv181x_int8_sym_final.mlir --debug_cmd=
+[Success]: tpuc-opt infantry_v8n_cv181x_int8_sym_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=True quant_output=True quant_input_list= quant_output_list= quant_output_bf16=True quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o infantry_v8n_cv181x_int8_sym_final.mlir --debug_cmd=
+[Running]: tpuc-opt infantry_v8n_cv181x_int8_sym_final.mlir --codegen="model_file=infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null
+[Success]: tpuc-opt infantry_v8n_cv181x_int8_sym_final.mlir --codegen="model_file=infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null

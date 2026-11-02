@@ -1,0 +1,94 @@
+diff --git "a/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2d.cpp" "b/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2e.cpp"
+index a9f3d9d..568e949 100644
+--- "a/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2d.cpp"	
++++ "b/D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\prototype\\output_bf16_board_rvv_v2e.cpp"	
+@@ -628,6 +628,9 @@ int run_conversion_test(const fs::path &output_root) {
+   bool first_case = true;
+   std::int64_t total_offset_diff = 0;
+   std::int64_t total_guard_diff = 0;
++  std::int64_t total_prefix_negative_detected = 0;
++  std::int64_t total_suffix_negative_detected = 0;
++  std::int64_t total_restore_guard_diff = 0;
+   for (std::size_t case_index = 0; case_index < lengths.size(); ++case_index) {
+     const std::size_t length = lengths[case_index];
+     const std::size_t source_offset = case_index % 4;
+@@ -665,17 +668,41 @@ int run_conversion_test(const fs::path &output_root) {
+       value_diff +=
+           float_bits(destination[destination_value_begin + index]) != expected;
+     }
+-    std::int64_t guard_diff = 0;
+-    for (std::size_t index = 0; index < guard_count; ++index) {
+-      guard_diff += float_bits(destination[index]) != guard_bits;
+-    }
+-    for (std::size_t index = 0; index < guard_count; ++index) {
+-      guard_diff += float_bits(destination[destination_value_begin + length +
+-                                           index]) != guard_bits;
+-    }
++    auto count_guard_diff = [&]() {
++      std::int64_t count = 0;
++      for (std::size_t index = 0; index < destination_value_begin; ++index) {
++        count += float_bits(destination[index]) != guard_bits;
++      }
++      for (std::size_t index = destination_value_begin + length;
++           index < destination.size(); ++index) {
++        count += float_bits(destination[index]) != guard_bits;
++      }
++      return count;
++    };
++    const std::int64_t guard_diff = count_guard_diff();
+     total_offset_diff += value_diff;
+     total_guard_diff += guard_diff;
+ 
++    auto write_float_bits = [&](std::size_t index, std::uint32_t bits) {
++      std::memcpy(&destination[index], &bits, sizeof(bits));
++    };
++    const std::size_t prefix_probe = destination_value_begin - 1;
++    const std::uint32_t prefix_saved = float_bits(destination[prefix_probe]);
++    write_float_bits(prefix_probe, prefix_saved ^ 1u);
++    const std::int64_t prefix_negative_diff = count_guard_diff();
++    write_float_bits(prefix_probe, prefix_saved);
++
++    const std::size_t suffix_probe = destination_value_begin + length;
++    const std::uint32_t suffix_saved = float_bits(destination[suffix_probe]);
++    write_float_bits(suffix_probe, suffix_saved ^ 1u);
++    const std::int64_t suffix_negative_diff = count_guard_diff();
++    write_float_bits(suffix_probe, suffix_saved);
++
++    const std::int64_t restore_guard_diff = count_guard_diff();
++    total_prefix_negative_detected += prefix_negative_diff > 0;
++    total_suffix_negative_detected += suffix_negative_diff > 0;
++    total_restore_guard_diff += restore_guard_diff;
++
+     if (!first_case) {
+       cases << ',';
+     }
+@@ -686,11 +713,17 @@ int run_conversion_test(const fs::path &output_root) {
+           << ",\"source_value_begin\":" << source_value_begin
+           << ",\"destination_value_begin\":" << destination_value_begin
+           << ",\"bit_diff\":" << value_diff
+-          << ",\"guard_bit_diff\":" << guard_diff << '}';
++          << ",\"guard_bit_diff\":" << guard_diff
++          << ",\"prefix_negative_detected\":" << (prefix_negative_diff > 0)
++          << ",\"suffix_negative_detected\":" << (suffix_negative_diff > 0)
++          << ",\"restore_guard_bit_diff\":" << restore_guard_diff << '}';
+   }
+ 
+   const bool passed =
+-      exhaustive_diff == 0 && total_offset_diff == 0 && total_guard_diff == 0;
++      exhaustive_diff == 0 && total_offset_diff == 0 && total_guard_diff == 0 &&
++      total_prefix_negative_detected == static_cast<std::int64_t>(lengths.size()) &&
++      total_suffix_negative_detected == static_cast<std::int64_t>(lengths.size()) &&
++      total_restore_guard_diff == 0;
+   std::ostringstream report;
+   report << "{\"schema\":\"output-bf16-rvv-conversion-test/v1\","
+          << "\"implementation\":\"vle16_v_u16m2 + vwcvtu_x_x_v_u32m4 + "
+@@ -701,6 +734,9 @@ int run_conversion_test(const fs::path &output_root) {
+          << ",\"tail_cases\":[" << cases.str() << ']'
+          << ",\"tail_bit_diff\":" << total_offset_diff
+          << ",\"guard_bit_diff\":" << total_guard_diff
++         << ",\"prefix_negative_detected\":" << total_prefix_negative_detected
++         << ",\"suffix_negative_detected\":" << total_suffix_negative_detected
++         << ",\"restore_guard_bit_diff\":" << total_restore_guard_diff
+          << ",\"status\":\"" << (passed ? "PASS" : "FAIL") << "\"}";
+   const std::string report_text = report.str();
+   write_bytes(output_root / "conversion-test.json", report_text.data(),

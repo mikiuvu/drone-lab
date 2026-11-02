@@ -1,0 +1,584 @@
+{
+  "schema": "output-bf16-benchmark-summary/v1",
+  "schedule": [
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b"
+  ],
+  "warmup_per_run": 10,
+  "iterations_per_run": 100,
+  "runs": [
+    {
+      "schedule_index": 1,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "58429\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "8f30229bc13ef69ee5156dcbb318b34b82f4473dae1e41b4c9a9e66e6e01932a",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "61576\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "632614faf827804989b311ed8b42d536af66df673a372980d747c862468c319b",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-01-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.812,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30865,\"p50_ms\":2.30204,\"p95_ms\":2.3982,\"max_ms\":2.51928},\"forward\":{\"mean_ms\":33.1151,\"p50_ms\":33.1074,\"p95_ms\":33.1553,\"max_ms\":33.3016},\"output_pointer\":{\"mean_ms\":0.001724,\"p50_ms\":0.00168,\"p95_ms\":0.00188,\"max_ms\":0.002},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.4367,\"p50_ms\":35.4281,\"p95_ms\":35.5175,\"max_ms\":35.6655},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a.stdout.txt",
+        "stdout_bytes": 810,
+        "stdout_sha256": "c27583a518e53e25542fc6513f22bbe2c72845a9dcf00869e43c03f079a942c9",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-01-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-01-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-01-a.json",
+        "bytes": 556,
+        "sha256": "2bb0a3fd60c2a02883e4ae9aedde1eabce391798df86c327203d3deac187533d"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30865,
+          "p50_ms": 2.30204,
+          "p95_ms": 2.3982,
+          "max_ms": 2.51928
+        },
+        "forward": {
+          "mean_ms": 33.1151,
+          "p50_ms": 33.1074,
+          "p95_ms": 33.1553,
+          "max_ms": 33.3016
+        },
+        "output_pointer": {
+          "mean_ms": 0.001724,
+          "p50_ms": 0.00168,
+          "p95_ms": 0.00188,
+          "max_ms": 0.002
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.4367,
+          "p50_ms": 35.4281,
+          "p95_ms": 35.5175,
+          "max_ms": 35.6655
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    },
+    {
+      "schedule_index": 2,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "61226\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5e3f38a01f2ed8d62d7dfd2cdab6a882cd0c5d430eb8efc7bdb961a00f746fc5",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62275\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "b2d8c789cda5c297b64f8657a183c937efab4bab753a101f838e6df6875c9203",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-02-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.781,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30468,\"p50_ms\":2.30348,\"p95_ms\":2.36336,\"max_ms\":2.47048},\"forward\":{\"mean_ms\":32.8691,\"p50_ms\":32.8648,\"p95_ms\":32.9104,\"max_ms\":32.9416},\"output_pointer\":{\"mean_ms\":0.0016396,\"p50_ms\":0.0016,\"p95_ms\":0.00188,\"max_ms\":0.00208},\"expansion\":{\"mean_ms\":0.300117,\"p50_ms\":0.29516,\"p95_ms\":0.33828,\"max_ms\":0.37616},\"total\":{\"mean_ms\":35.4896,\"p50_ms\":35.48,\"p95_ms\":35.552,\"max_ms\":35.6412},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b.stdout.txt",
+        "stdout_bytes": 835,
+        "stdout_sha256": "9206e410b5eb6bdedc62a8d87aa1c0b2355fd9421c26b3feb56987affc36ca89",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-02-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-02-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-02-b.json",
+        "bytes": 581,
+        "sha256": "4273812420d315587367ede8961d7cdf19849250133741f436b34339a73ebeb0"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30468,
+          "p50_ms": 2.30348,
+          "p95_ms": 2.36336,
+          "max_ms": 2.47048
+        },
+        "forward": {
+          "mean_ms": 32.8691,
+          "p50_ms": 32.8648,
+          "p95_ms": 32.9104,
+          "max_ms": 32.9416
+        },
+        "output_pointer": {
+          "mean_ms": 0.0016396,
+          "p50_ms": 0.0016,
+          "p95_ms": 0.00188,
+          "max_ms": 0.00208
+        },
+        "expansion": {
+          "mean_ms": 0.300117,
+          "p50_ms": 0.29516,
+          "p95_ms": 0.33828,
+          "max_ms": 0.37616
+        },
+        "total": {
+          "mean_ms": 35.4896,
+          "p50_ms": 35.48,
+          "p95_ms": 35.552,
+          "max_ms": 35.6412
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    },
+    {
+      "schedule_index": 3,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62275\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "b2d8c789cda5c297b64f8657a183c937efab4bab753a101f838e6df6875c9203",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "62625\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "2a6e6deb24e3c56a2762f4871ff35a583feea58d9583555bf8af4b745605db5b",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-03-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.797,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30571,\"p50_ms\":2.3006,\"p95_ms\":2.3754,\"max_ms\":2.55776},\"forward\":{\"mean_ms\":32.871,\"p50_ms\":32.8656,\"p95_ms\":32.9004,\"max_ms\":33.0834},\"output_pointer\":{\"mean_ms\":0.0016912,\"p50_ms\":0.00164,\"p95_ms\":0.002,\"max_ms\":0.00212},\"expansion\":{\"mean_ms\":0.302834,\"p50_ms\":0.2972,\"p95_ms\":0.34216,\"max_ms\":0.3796},\"total\":{\"mean_ms\":35.4953,\"p50_ms\":35.4886,\"p95_ms\":35.5633,\"max_ms\":35.7624},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b.stdout.txt",
+        "stdout_bytes": 832,
+        "stdout_sha256": "d64a945092768d41f1e28933c1c9fde18867901c3e62353d3736adc6cbaabbc2",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-03-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-03-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-03-b.json",
+        "bytes": 578,
+        "sha256": "38fadf0c85bd0109d353dc0c9239bd4b21bda84476b42d10702caf8aba59cbba"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30571,
+          "p50_ms": 2.3006,
+          "p95_ms": 2.3754,
+          "max_ms": 2.55776
+        },
+        "forward": {
+          "mean_ms": 32.871,
+          "p50_ms": 32.8656,
+          "p95_ms": 32.9004,
+          "max_ms": 33.0834
+        },
+        "output_pointer": {
+          "mean_ms": 0.0016912,
+          "p50_ms": 0.00164,
+          "p95_ms": 0.002,
+          "max_ms": 0.00212
+        },
+        "expansion": {
+          "mean_ms": 0.302834,
+          "p50_ms": 0.2972,
+          "p95_ms": 0.34216,
+          "max_ms": 0.3796
+        },
+        "total": {
+          "mean_ms": 35.4953,
+          "p50_ms": 35.4886,
+          "p95_ms": 35.5633,
+          "max_ms": 35.7624
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    },
+    {
+      "schedule_index": 4,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "62625\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "2a6e6deb24e3c56a2762f4871ff35a583feea58d9583555bf8af4b745605db5b",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.062,
+        "stdout": "63324\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-04-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.781,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30625,\"p50_ms\":2.30168,\"p95_ms\":2.37416,\"max_ms\":2.55664},\"forward\":{\"mean_ms\":33.113,\"p50_ms\":33.1071,\"p95_ms\":33.1515,\"max_ms\":33.1945},\"output_pointer\":{\"mean_ms\":0.0016536,\"p50_ms\":0.0016,\"p95_ms\":0.00188,\"max_ms\":0.00204},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.4329,\"p50_ms\":35.4256,\"p95_ms\":35.503,\"max_ms\":35.7646},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a.stdout.txt",
+        "stdout_bytes": 811,
+        "stdout_sha256": "720a6a706742ac1db6f905447caf03eb74a177d23aad88e5e0a824ee5399ffb0",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-04-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-04-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-04-a.json",
+        "bytes": 557,
+        "sha256": "fcd60a636178d696262a9b7ac72de7422883474faeefefcee9529488f5dddc0c"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30625,
+          "p50_ms": 2.30168,
+          "p95_ms": 2.37416,
+          "max_ms": 2.55664
+        },
+        "forward": {
+          "mean_ms": 33.113,
+          "p50_ms": 33.1071,
+          "p95_ms": 33.1515,
+          "max_ms": 33.1945
+        },
+        "output_pointer": {
+          "mean_ms": 0.0016536,
+          "p50_ms": 0.0016,
+          "p95_ms": 0.00188,
+          "max_ms": 0.00204
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.4329,
+          "p50_ms": 35.4256,
+          "p95_ms": 35.503,
+          "max_ms": 35.7646
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    },
+    {
+      "schedule_index": 5,
+      "case": "a",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "63324\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.032,
+        "stdout": "63324\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case a --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-05-a.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.781,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"a\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30643,\"p50_ms\":2.30544,\"p95_ms\":2.37112,\"max_ms\":2.45332},\"forward\":{\"mean_ms\":33.1141,\"p50_ms\":33.1069,\"p95_ms\":33.1716,\"max_ms\":33.2014},\"output_pointer\":{\"mean_ms\":0.0016788,\"p50_ms\":0.00164,\"p95_ms\":0.00192,\"max_ms\":0.00204},\"expansion\":{\"mean_ms\":0,\"p50_ms\":0,\"p95_ms\":0,\"max_ms\":0},\"total\":{\"mean_ms\":35.434,\"p50_ms\":35.4295,\"p95_ms\":35.5132,\"max_ms\":35.5852},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a.stdout.txt",
+        "stdout_bytes": 813,
+        "stdout_sha256": "a9c492438a21d3b0965aabf563ce72aee39bb15d05a60c350c688008b49fce35",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-05-a.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-05-a.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-05-a.json",
+        "bytes": 559,
+        "sha256": "d657efcff812df82699782c25b6db233f7a0b4290eab0cf4f42b4197a3aa3d6c"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "a",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30643,
+          "p50_ms": 2.30544,
+          "p95_ms": 2.37112,
+          "max_ms": 2.45332
+        },
+        "forward": {
+          "mean_ms": 33.1141,
+          "p50_ms": 33.1069,
+          "p95_ms": 33.1716,
+          "max_ms": 33.2014
+        },
+        "output_pointer": {
+          "mean_ms": 0.0016788,
+          "p50_ms": 0.00164,
+          "p95_ms": 0.00192,
+          "max_ms": 0.00204
+        },
+        "expansion": {
+          "mean_ms": 0,
+          "p50_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0
+        },
+        "total": {
+          "mean_ms": 35.434,
+          "p50_ms": 35.4295,
+          "p95_ms": 35.5132,
+          "max_ms": 35.5852
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    },
+    {
+      "schedule_index": 6,
+      "case": "b",
+      "exit_status": 0,
+      "temperature_before": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.016,
+        "stdout": "63324\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b-temperature-before.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "1f2b24939d8c0a49c8e68c751c6f8852b4271e4d532da67bd274a9e0281cca11",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b-temperature-before.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "temperature_after": {
+        "command": "cat /sys/class/thermal/thermal_zone0/temp",
+        "exit_status": 0,
+        "elapsed_seconds": 0.015,
+        "stdout": "63673\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b-temperature-after.stdout.txt",
+        "stdout_bytes": 6,
+        "stdout_sha256": "5bc37ff6113796eb6dcbbaf69f3a6e02e641f670dd9173d1dcec05c7db834499",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b-temperature-after.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": {
+        "command": "env LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib /root/output-bf16-rvv-testfix-20261103T041658991806/output_bf16_board_rvv_testfix --library /usr/bin/lib/libcviruntime.so --baseline-model /root/output-bf16-rvv-testfix-20261103T041658991806/baseline_cstrategy1.cvimodel --candidate-model /root/output-bf16-rvv-testfix-20261103T041658991806/candidate_output_bf16.cvimodel --fixture-root /root/output-bf16-rvv-testfix-20261103T041658991806/fixtures --mode bench --case b --warmup 10 --iterations 100 --output /root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-06-b.json",
+        "exit_status": 0,
+        "elapsed_seconds": 4.797,
+        "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\nversion: 1.4.0\ninfantry_v8n Build at 2026-11-03 03:50:09 For platform cv181x\nMax SharedMem size:3686400\nfind shared memory(3686400),  saved:3686400 \n{\"schema\":\"output-bf16-benchmark/v1\",\"case\":\"b\",\"warmup\":10,\"iterations\":100,\"fixture_count\":7,\"input_write\":{\"mean_ms\":2.30907,\"p50_ms\":2.30284,\"p95_ms\":2.3816,\"max_ms\":2.64984},\"forward\":{\"mean_ms\":32.8671,\"p50_ms\":32.8627,\"p95_ms\":32.898,\"max_ms\":32.9924},\"output_pointer\":{\"mean_ms\":0.0019208,\"p50_ms\":0.00164,\"p95_ms\":0.00176,\"max_ms\":0.03064},\"expansion\":{\"mean_ms\":0.300055,\"p50_ms\":0.29592,\"p95_ms\":0.33472,\"max_ms\":0.34392},\"total\":{\"mean_ms\":35.4941,\"p50_ms\":35.4799,\"p95_ms\":35.5676,\"max_ms\":35.9959},\"measured_frame_count\":100,\"rolling_output_fnv1a64\":\"c3067297d2cdfca6\"}\n",
+        "stderr": "",
+        "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b.stdout.txt",
+        "stdout_bytes": 837,
+        "stdout_sha256": "3a0cf054317217e9c3d3a3c505b2c275bb2f59ddb2501647572190df4a30cb22",
+        "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\remote-commands\\bench-06-b.stderr.txt",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "remote": "/root/output-bf16-rvv-testfix-20261103T041658991806/bench/run-06-b.json",
+        "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\output-bf16\\board-run-rvv-testfix-20261103T041658\\downloads\\bench\\run-06-b.json",
+        "bytes": 583,
+        "sha256": "683a2192856e142c95aa5beeb167da6a567bead7916a826aedb46e69cf34bb77"
+      },
+      "metrics": {
+        "schema": "output-bf16-benchmark/v1",
+        "case": "b",
+        "warmup": 10,
+        "iterations": 100,
+        "fixture_count": 7,
+        "input_write": {
+          "mean_ms": 2.30907,
+          "p50_ms": 2.30284,
+          "p95_ms": 2.3816,
+          "max_ms": 2.64984
+        },
+        "forward": {
+          "mean_ms": 32.8671,
+          "p50_ms": 32.8627,
+          "p95_ms": 32.898,
+          "max_ms": 32.9924
+        },
+        "output_pointer": {
+          "mean_ms": 0.0019208,
+          "p50_ms": 0.00164,
+          "p95_ms": 0.00176,
+          "max_ms": 0.03064
+        },
+        "expansion": {
+          "mean_ms": 0.300055,
+          "p50_ms": 0.29592,
+          "p95_ms": 0.33472,
+          "max_ms": 0.34392
+        },
+        "total": {
+          "mean_ms": 35.4941,
+          "p50_ms": 35.4799,
+          "p95_ms": 35.5676,
+          "max_ms": 35.9959
+        },
+        "measured_frame_count": 100,
+        "rolling_output_fnv1a64": "c3067297d2cdfca6"
+      }
+    }
+  ],
+  "case_a": {
+    "runs": 3,
+    "total_mean_ms": [
+      35.4367,
+      35.4329,
+      35.434
+    ],
+    "mean_of_run_means_ms": 35.43453333333333,
+    "min_run_mean_ms": 35.4329,
+    "max_run_mean_ms": 35.4367,
+    "input_write_mean_ms": 2.30711,
+    "forward_mean_ms": 33.114066666666666,
+    "output_pointer_mean_ms": 0.0016854666666666666,
+    "expansion_mean_ms": 0.0
+  },
+  "case_b": {
+    "runs": 3,
+    "total_mean_ms": [
+      35.4896,
+      35.4953,
+      35.4941
+    ],
+    "mean_of_run_means_ms": 35.493,
+    "min_run_mean_ms": 35.4896,
+    "max_run_mean_ms": 35.4953,
+    "input_write_mean_ms": 2.306486666666667,
+    "forward_mean_ms": 32.86906666666667,
+    "output_pointer_mean_ms": 0.0017505333333333335,
+    "expansion_mean_ms": 0.301002
+  },
+  "b_minus_a_total_mean_ms": 0.05846666666667488,
+  "stable_benefit_strong_gate": false,
+  "rolling_output_fnv1a64": "c3067297d2cdfca6",
+  "measured_frames_per_run": 100,
+  "recommend_full_pipeline": false
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "npu-output-bf16-build-plan/v1",
+  "baseline_model": {
+    "path": "work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+    "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+  },
+  "source_inputs": [
+    {
+      "path": "infantry_v8n.mlir",
+      "bytes": 73068,
+      "sha256": "4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a"
+    },
+    {
+      "path": "infantry_v8n_top_f32_all_weight.npz",
+      "bytes": 12722150,
+      "sha256": "bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976"
+    },
+    {
+      "path": "infantry_v8n_cv181x_cali_table",
+      "bytes": 14347,
+      "sha256": "ad86f5856ed73d01c3d6686d7132f1de1ebf0355fcc7324193f5c209a78f90a0"
+    },
+    {
+      "path": "int8_bf16io_qtable.txt",
+      "bytes": 1924,
+      "sha256": "39b1b3298de392ef2b91e25026ff6e960090db62dfa3ce8c5280e56800087d10"
+    }
+  ],
+  "original_argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/build",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+    "--mlir",
+    "infantry_v8n.mlir",
+    "--chip",
+    "cv181x",
+    "--quantize",
+    "INT8",
+    "--calibration_table",
+    "infantry_v8n_cv181x_cali_table",
+    "--quantize_table",
+    "int8_bf16io_qtable.txt",
+    "--quant_input",
+    "--shape_secs_search_strategy",
+    "1",
+    "--model",
+    "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel"
+  ],
+  "candidate_argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--cd",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/output-bf16/build",
+    "--exec",
+    "/home/devcontainers/tpumlir-venv/bin/model_deploy",
+    "--mlir",
+    "infantry_v8n.mlir",
+    "--chip",
+    "cv181x",
+    "--quantize",
+    "INT8",
+    "--calibration_table",
+    "infantry_v8n_cv181x_cali_table",
+    "--quantize_table",
+    "int8_bf16io_qtable.txt",
+    "--quant_input",
+    "--shape_secs_search_strategy",
+    "1",
+    "--quant_output",
+    "--quant_output_bf16",
+    "--model",
+    "infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1_output_bf16.cvimodel"
+  ],
+  "only_option_delta": [
+    "--quant_output",
+    "--quant_output_bf16"
+  ]
+}
