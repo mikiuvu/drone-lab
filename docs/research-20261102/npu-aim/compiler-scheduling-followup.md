@@ -6,7 +6,7 @@
 
 ### 结论
 
-不采用 Candidate C strategy2。固定七帧回放上，strategy2 与 strategy1 的 raw 输出完全一致；六跑完整管线中，完成视觉结果 FPS 仅从 26.316516 变为 26.333201（+0.016685，+0.0634%），两组单跑范围重叠。forward、CPU、帧龄和 RSS 没有形成一致收益。Candidate C 继续使用 strategy1，保持 `experimental`、`precision_pass=false`；生产默认仍为 BF16、`pipeline_slots=1`。
+不采用 Candidate C strategy2。固定七帧回放上，strategy2 与 strategy1 的 raw 输出完全一致；六跑完整管线中，完成视觉结果 FPS 仅从 26.316516 变为 26.333201（+0.016685，+0.0634%），两组单跑范围重叠。forward、CPU、帧龄和 RSS 没有形成一致收益。Candidate C 继续使用 strategy1，保持 `experimental`、`precision_pass=false`；转换脚本默认 BF16，部署模型由 `model_path` 指定，`pipeline_slots` 默认 1。
 
 ### 编译与等价门
 
@@ -58,16 +58,43 @@ BF16 strategy1 可作为可选编译策略：固定七帧 raw 输出与历史模
 
 六次运行均 exit 0；cleanup 和最终进程检查通过。errors、fatal 与 result replacement 均为 0。historical 第 1 跑为 `skipped_ticks=1`、`deadline_misses=1`、`stale=1`，其余五跑为 0；最高温度两边均为 65.072 °C。
 
+## BF16 strategy2
+
+### 结论
+
+BF16 strategy2 可作为可选编译策略：固定七帧 raw 输出与 strategy1 一致；六跑完成视觉结果 FPS 从 8.533296 变为 8.799960（+3.1250%），forward mean 从 111.308727 ms 降至 108.243171 ms（-2.7541%）。候选不替换历史 BF16 文件；结果只覆盖固定七帧回放、单槽和 20 s 独立进程窗口。
+
+### 编译依据与等价门
+
+沿用 strategy1 的 BF16 源材料：ONNX `8b735d0e68faf330e351e353be9f792954512cfaf64f054123c466f755a6fe1e`、MLIR `4410f6f4247eab90ba532eaa1b69de359c609db89c1204daaf74a34f8068c28a`、权重 `bd6884258ac5e6b403588e2174068e8b2198cc30a1f3eb427736cf4d0a697976`，仅改 `--shape_secs_search_strategy 2`。模型为 [strategy2 cvimodel](../../../work/npu-aim-fps-20261102/bf16-forward-strategy2/build/infantry_v8n_cv181x_BF16_quantinput_strategy2.cvimodel)，SHA-256 `b3eff88e23a7267b277aabb28fe47f52885f15e89f859a3739a1419248f989d0`；构建 exit 0，argv 见 [build receipt](../../../work/npu-aim-fps-20261102/bf16-forward-strategy2/receipts/build-receipt.json)。输入 BF16 `1x3x480x640`，输出 FP32 `1x21x6300x1`。
+
+板端 raw gate 使用 `npu_forward_runner` `849391a17808fbf88f9b72af717fdd69be0028b77bb825053861a6d6def3ead4` 和 RGB HWC uint8 `--image-rgb` 输入。7/7 帧逐 `uint32` 一致，共 926100 个元素、零差异；14 次 runner 与 14 次 host helper 均 exit 0，OpenCV 4.5.4 下 binary64 比较 7/7 一致。该门只覆盖这七帧。
+
+### 完整管线六跑
+
+固定同一 Release binary `68d960a57db15953aa4bf1eda88200b6987f01607ca5948bead8f84e5f6e7eca`、七张 PPM、pose、terrain、配置和 `pipeline_slots=1`，仅替换模型。两模型各三次 ABBAAB，每次独立进程 20 s；camera 30 Hz、ToF 每路 15 Hz、`frames_preload=1`。
+
+| 指标 | BF16 strategy1 | BF16 strategy2 | 变化 |
+|---|---:|---:|---:|
+| 完成视觉结果 FPS，均值（范围） | 8.533296（8.499963–8.549963） | 8.799960（8.799960–8.799960） | +0.266664（+3.1250%） |
+| CPU，均值（范围） | 10.5470%（10.4015–10.7754%） | 10.5129%（10.4814–10.5342%） | -0.0342 pp |
+| forward mean（p95 范围） | 111.308727 ms（111.39052–111.46776 ms） | 108.243171 ms（108.29492–108.33720 ms） | -3.065556 ms（-2.7541%） |
+| frame age mean | 138.159567 ms | 135.359848 ms | -2.799719 ms |
+| 帧龄 p95 范围 / 最大值 | 160 ms / 220 ms | 150 ms / 230 ms | 分布重叠 |
+| 峰值 RSS，均值（范围） | 54533.3 KiB（52756–55440） | 55352.0 KiB（55252–55412） | +818.7 KiB |
+
+六次运行均 exit 0；cleanup 和最终进程检查通过。errors、fatal、result replacement 均为 0。strategy1 第 1 跑为 `skipped_ticks=3`、`stale=1`、`deadline_misses=1`；strategy2 第 3 跑 `deadline_misses=1`。`pending_replaced` 各为 428/427/427 和 422/422/422；最高温度 65.072/65.421 °C，NPU 利用率 `null`，编译器 cycle 估算不作为运行时性能证据。
+
 ## 证据
 
 | 证据 | SHA-256 |
 |---|---|
 | [C strategy2 证据索引](../../../work/npu-aim-fps-20261102/npu-forward-strategy2/fullchain-ab/index.json) | `86ce29e209d572bc7aaf6f43dbc9e4dcbede1cbf81109e1977af3f8ddf4d15c6` |
 | [C strategy2 六跑 annotated receipt](../../../work/npu-aim-fps-20261102/npu-forward-strategy2/fullchain-ab/sessions/strategy1-vs-strategy2-abbaab/receipt.json) | `4bca8bbe1c30449e7cde4b78d7e814f916d771ef8e337fdadf3340fa166e20e9` |
-| [BF16 final index](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/fullchain-ab/sessions/20261102T082249-d6cbd48d/final-index.json) | `aeb43e586a91d2c96ea8c2b4cd43085ea0d9a30c94e8acc50397b7b5b0312761` |
-| [BF16 session manifest](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/fullchain-ab/sessions/20261102T082249-d6cbd48d/manifest.json) | `59aa105b0e5bb315880fbb2c4a1bb13d78f28e9556dfb2503defd52e5259f31a` |
-| [BF16 七帧 raw 与 host 下游门](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/board-gate/sessions/20261102T081439-646a60d4/receipt.json) | `27d97c056f94f3139e08c46f3a4188fae749b586152b5a349166766d0c108050` |
-| [BF16 模拟器初筛](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/offline-gate/results-v2/gate-summary.json) | `6a95612dcaaaa94547d0827422bcad5bf2a793da694ea6f7b1898e4546800cec` |
+| [BF16 strategy1 七帧 raw 与 host 下游门](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/board-gate/sessions/20261102T081439-646a60d4/receipt.json) | `27d97c056f94f3139e08c46f3a4188fae749b586152b5a349166766d0c108050` |
+| [BF16 strategy1 模拟器初筛](../../../work/npu-aim-fps-20261102/bf16-forward-strategy1/offline-gate/results-v2/gate-summary.json) | `6a95612dcaaaa94547d0827422bcad5bf2a793da694ea6f7b1898e4546800cec` |
+| [BF16 strategy2 最终索引与六跑摘要](../../../work/npu-aim-fps-20261102/bf16-forward-strategy2/fullchain-ab/sessions/20261102T103024-bf16s1-s2/final-manifest.json) | `9dbbd70efff7e2d72898cbbcd1c409971397e2675b421241a7f3cf67abafb95b` |
+| [BF16 strategy2 独立校验回执](../../../work/npu-aim-fps-20261102/bf16-forward-strategy2/fullchain-ab/sessions/20261102T103024-bf16s1-s2/validation-receipt.json) | `4e5ab3cccafd9763044940a64ae7aabf9e1c427a5f4ae935523f3c92a31349a2` |
 
 ## 输出合同与运行库接口
 
