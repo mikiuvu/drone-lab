@@ -1,0 +1,14 @@
+{
+  "action": "verify-absence",
+  "trees": {},
+  "mock": {},
+  "post_delete": {
+    "trees": {
+      "/root/npu-defer-regression-20261103T003531-122b655c": true,
+      "/root/npu-defer-regression-20261103T003552-340b5119": true,
+      "/root/\\mnt\\d\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\test-build": true
+    },
+    "mock": true
+  },
+  "verified_absent": true
+}

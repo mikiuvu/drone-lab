@@ -1,0 +1,1353 @@
+{
+  "schema": "npu-defer-final-summary/v1",
+  "status": "complete",
+  "session": "20261103T085449-fbf5b0e8",
+  "run_order": [
+    "S",
+    "D",
+    "D",
+    "S",
+    "S",
+    "D"
+  ],
+  "balanced_positions": {
+    "S": [
+      1,
+      4,
+      5
+    ],
+    "D": [
+      2,
+      3,
+      6
+    ]
+  },
+  "configs": {
+    "S": {
+      "runs": [
+        {
+          "ordinal": 1,
+          "config": "S",
+          "started": "2026-11-03T08:55:11.293536+08:00",
+          "finished": "2026-11-03T08:55:38.009909+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 26.719000000011874,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-01-S.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.json",
+              "bytes": 25415,
+              "sha256": "366bb7c6a7e99352b58dc2bfbe857c3cbc498aadb242369b7275504c1a167d0a"
+            },
+            "run-01-S.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.stdout.txt",
+              "bytes": 25557,
+              "sha256": "3a34dfc0fad7e9774118ff5c0576de2d04a7e1ffbd2158371ef03abc8519973d"
+            },
+            "run-01-S.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00009724,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 525,
+            "worker_completed_fps": 26.249872373120525,
+            "polled": 523,
+            "polled_fps": 26.149872859318158,
+            "process_cpu_percent": 18.44518531950898,
+            "peak_rss_kib": 53948,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 80.0,
+              "mean_ms": 59.216061185468455,
+              "over_10ms": 523,
+              "over_20ms": 523,
+              "p50_ms": 60.0,
+              "p95_ms": 70.0,
+              "p99_ms": 80.0,
+              "rejected": 0,
+              "samples": 523
+            },
+            "pending_replaced": 74,
+            "result_replaced": 0,
+            "stale": 1,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 523,
+            "pnp_valid": 523,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 523,
+            "world_valid": 523,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 58.779,
+            "temperature_c_max": 64.722,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 43.59084,
+                "mean_ms": 37.63830638623327,
+                "p50_ms": 37.46512,
+                "p95_ms": 38.62352,
+                "p99_ms": 39.02284,
+                "samples": 523
+              },
+              "npu_decode_ms": {
+                "max_ms": 2.53148,
+                "mean_ms": 0.33291571701720846,
+                "p50_ms": 0.28144,
+                "p95_ms": 0.43352,
+                "p99_ms": 1.56024,
+                "samples": 523
+              },
+              "npu_forward_ms": {
+                "max_ms": 34.56724,
+                "mean_ms": 33.24237820267683,
+                "p50_ms": 33.19688,
+                "p95_ms": 33.41772,
+                "p99_ms": 34.05536,
+                "samples": 523
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 523
+              },
+              "npu_pnp_ms": {
+                "max_ms": 7.79664,
+                "mean_ms": 1.518819120458891,
+                "p50_ms": 1.41124,
+                "p95_ms": 2.19476,
+                "p99_ms": 2.83928,
+                "samples": 523
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 6.24452,
+                "mean_ms": 2.476919082217973,
+                "p50_ms": 2.329,
+                "p95_ms": 3.51632,
+                "p99_ms": 3.89612,
+                "samples": 523
+              },
+              "npu_world_ms": {
+                "max_ms": 0.0732,
+                "mean_ms": 0.013329942638623292,
+                "p50_ms": 0.0132,
+                "p95_ms": 0.01352,
+                "p99_ms": 0.01368,
+                "samples": 523
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        },
+        {
+          "ordinal": 4,
+          "config": "S",
+          "started": "2026-11-03T08:56:27.410894+08:00",
+          "finished": "2026-11-03T08:56:51.770158+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 24.35999999998603,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-04-S.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.json",
+              "bytes": 25426,
+              "sha256": "11c0ee2e95b4acecea2f3d0b42139c06789a3244b73fea1f9acd22e73bc4b785"
+            },
+            "run-04-S.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.stdout.txt",
+              "bytes": 25568,
+              "sha256": "67af0e7abadc93f19b0a86994c0f5e69e38e3e3ca23ddd1af36b8b7e7eedc2be"
+            },
+            "run-04-S.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00008776,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 528,
+            "worker_completed_fps": 26.399884157308318,
+            "polled": 528,
+            "polled_fps": 26.399884157308318,
+            "process_cpu_percent": 18.534118672287267,
+            "peak_rss_kib": 55140,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 140.0,
+              "mean_ms": 59.791666666666664,
+              "over_10ms": 528,
+              "over_20ms": 528,
+              "p50_ms": 60.0,
+              "p95_ms": 70.0,
+              "p99_ms": 80.0,
+              "rejected": 0,
+              "samples": 528
+            },
+            "pending_replaced": 71,
+            "result_replaced": 0,
+            "stale": 0,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 528,
+            "pnp_valid": 528,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 528,
+            "world_valid": 528,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 62.974,
+            "temperature_c_max": 67.169,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 129.92748,
+                "mean_ms": 37.796820151515156,
+                "p50_ms": 37.4518,
+                "p95_ms": 38.64312,
+                "p99_ms": 39.03096,
+                "samples": 528
+              },
+              "npu_decode_ms": {
+                "max_ms": 1.71256,
+                "mean_ms": 0.31896977272727284,
+                "p50_ms": 0.28264,
+                "p95_ms": 0.41716,
+                "p99_ms": 0.55372,
+                "samples": 528
+              },
+              "npu_forward_ms": {
+                "max_ms": 38.86668,
+                "mean_ms": 33.265566969696934,
+                "p50_ms": 33.197,
+                "p95_ms": 33.48432,
+                "p99_ms": 34.43184,
+                "samples": 528
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 528
+              },
+              "npu_pnp_ms": {
+                "max_ms": 92.63884,
+                "mean_ms": 1.6894753030303022,
+                "p50_ms": 1.4062,
+                "p95_ms": 2.49816,
+                "p99_ms": 2.89664,
+                "samples": 528
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 7.98492,
+                "mean_ms": 2.457784696969696,
+                "p50_ms": 2.31736,
+                "p95_ms": 3.15068,
+                "p99_ms": 3.82808,
+                "samples": 528
+              },
+              "npu_world_ms": {
+                "max_ms": 0.1996,
+                "mean_ms": 0.013674015151515142,
+                "p50_ms": 0.01332,
+                "p95_ms": 0.01356,
+                "p99_ms": 0.01364,
+                "samples": 528
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        },
+        {
+          "ordinal": 5,
+          "config": "S",
+          "started": "2026-11-03T08:56:52.054719+08:00",
+          "finished": "2026-11-03T08:57:16.774535+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 24.719000000011874,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-05-S.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.json",
+              "bytes": 25416,
+              "sha256": "624a4d9fee5b8476061f57eb1aafb13ac7d05e4a74bf53a07ac9d31d37a8282f"
+            },
+            "run-05-S.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.stdout.txt",
+              "bytes": 25558,
+              "sha256": "e63a966961529d39a80a5d8ad864979f301f676b6a903aaa74ba0d514d0ba1d7"
+            },
+            "run-05-S.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00011028,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 528,
+            "worker_completed_fps": 26.399854431202666,
+            "polled": 528,
+            "polled_fps": 26.399854431202666,
+            "process_cpu_percent": 18.635267245136408,
+            "peak_rss_kib": 55084,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 150.0,
+              "mean_ms": 59.92424242424242,
+              "over_10ms": 528,
+              "over_20ms": 528,
+              "p50_ms": 60.0,
+              "p95_ms": 70.0,
+              "p99_ms": 80.0,
+              "rejected": 0,
+              "samples": 528
+            },
+            "pending_replaced": 71,
+            "result_replaced": 0,
+            "stale": 0,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 528,
+            "pnp_valid": 528,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 528,
+            "world_valid": 528,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 63.324,
+            "temperature_c_max": 67.519,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 144.02588,
+                "mean_ms": 37.82791969696973,
+                "p50_ms": 37.42008,
+                "p95_ms": 38.68268,
+                "p99_ms": 39.469,
+                "samples": 528
+              },
+              "npu_decode_ms": {
+                "max_ms": 1.9192,
+                "mean_ms": 0.32608977272727246,
+                "p50_ms": 0.28472,
+                "p95_ms": 0.42408,
+                "p99_ms": 0.77656,
+                "samples": 528
+              },
+              "npu_forward_ms": {
+                "max_ms": 34.38172,
+                "mean_ms": 33.23157234848484,
+                "p50_ms": 33.19624,
+                "p95_ms": 33.38504,
+                "p99_ms": 33.66924,
+                "samples": 528
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 528
+              },
+              "npu_pnp_ms": {
+                "max_ms": 105.24308,
+                "mean_ms": 1.6930715151515165,
+                "p50_ms": 1.40356,
+                "p95_ms": 2.467,
+                "p99_ms": 2.85752,
+                "samples": 528
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 7.567,
+                "mean_ms": 2.506483636363635,
+                "p50_ms": 2.33008,
+                "p95_ms": 3.62148,
+                "p99_ms": 4.0096,
+                "samples": 528
+              },
+              "npu_world_ms": {
+                "max_ms": 0.37292,
+                "mean_ms": 0.014131212121212131,
+                "p50_ms": 0.01328,
+                "p95_ms": 0.0136,
+                "p99_ms": 0.01376,
+                "samples": 528
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        }
+      ],
+      "metrics": {
+        "worker_completed_fps": {
+          "values": [
+            26.249872373120525,
+            26.399884157308318,
+            26.399854431202666
+          ],
+          "count": 3,
+          "min": 26.249872373120525,
+          "max": 26.399884157308318,
+          "mean": 26.34987032054384
+        },
+        "polled_fps": {
+          "values": [
+            26.149872859318158,
+            26.399884157308318,
+            26.399854431202666
+          ],
+          "count": 3,
+          "min": 26.149872859318158,
+          "max": 26.399884157308318,
+          "mean": 26.31653714927638
+        },
+        "process_cpu_percent": {
+          "values": [
+            18.44518531950898,
+            18.534118672287267,
+            18.635267245136408
+          ],
+          "count": 3,
+          "min": 18.44518531950898,
+          "max": 18.635267245136408,
+          "mean": 18.538190412310886
+        },
+        "peak_rss_kib": {
+          "values": [
+            53948.0,
+            55140.0,
+            55084.0
+          ],
+          "count": 3,
+          "min": 53948.0,
+          "max": 55140.0,
+          "mean": 54724.0
+        },
+        "frame_age_p95_ms": {
+          "values": [
+            70.0,
+            70.0,
+            70.0
+          ],
+          "count": 3,
+          "min": 70.0,
+          "max": 70.0,
+          "mean": 70.0
+        },
+        "frame_age_mean_ms": {
+          "values": [
+            59.216061185468455,
+            59.791666666666664,
+            59.92424242424242
+          ],
+          "count": 3,
+          "min": 59.216061185468455,
+          "max": 59.92424242424242,
+          "mean": 59.64399009212585
+        },
+        "preprocess_mean_ms": {
+          "values": [
+            2.476919082217973,
+            2.457784696969696,
+            2.506483636363635
+          ],
+          "count": 3,
+          "min": 2.457784696969696,
+          "max": 2.506483636363635,
+          "mean": 2.480395805183768
+        },
+        "forward_mean_ms": {
+          "values": [
+            33.24237820267683,
+            33.265566969696934,
+            33.23157234848484
+          ],
+          "count": 3,
+          "min": 33.23157234848484,
+          "max": 33.265566969696934,
+          "mean": 33.246505840286204
+        },
+        "decode_mean_ms": {
+          "values": [
+            0.33291571701720846,
+            0.31896977272727284,
+            0.32608977272727246
+          ],
+          "count": 3,
+          "min": 0.31896977272727284,
+          "max": 0.33291571701720846,
+          "mean": 0.32599175415725123
+        },
+        "pnp_mean_ms": {
+          "values": [
+            1.518819120458891,
+            1.6894753030303022,
+            1.6930715151515165
+          ],
+          "count": 3,
+          "min": 1.518819120458891,
+          "max": 1.6930715151515165,
+          "mean": 1.63378864621357
+        },
+        "world_mean_ms": {
+          "values": [
+            0.013329942638623292,
+            0.013674015151515142,
+            0.014131212121212131
+          ],
+          "count": 3,
+          "min": 0.013329942638623292,
+          "max": 0.014131212121212131,
+          "mean": 0.013711723303783521
+        },
+        "temperature_c_min": {
+          "values": [
+            58.779,
+            62.974,
+            63.324
+          ],
+          "count": 3,
+          "min": 58.779,
+          "max": 63.324,
+          "mean": 61.69233333333333
+        },
+        "temperature_c_max": {
+          "values": [
+            64.722,
+            67.169,
+            67.519
+          ],
+          "count": 3,
+          "min": 64.722,
+          "max": 67.519,
+          "mean": 66.47
+        }
+      }
+    },
+    "D": {
+      "runs": [
+        {
+          "ordinal": 2,
+          "config": "D",
+          "started": "2026-11-03T08:55:38.453648+08:00",
+          "finished": "2026-11-03T08:56:02.580347+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 24.125,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-02-D.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.json",
+              "bytes": 25451,
+              "sha256": "33483324ebc27984f888bec4f4eb4f24ccedb48a0e03da103fbdd532c7993ced"
+            },
+            "run-02-D.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.stdout.txt",
+              "bytes": 25742,
+              "sha256": "61a2a3a21f2aa092bbf4c9f911de210301acf5cbb65b2a59c044586db939c9ad"
+            },
+            "run-02-D.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00011256,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 547,
+            "worker_completed_fps": 27.34984607506629,
+            "polled": 546,
+            "polled_fps": 27.299846356464705,
+            "process_cpu_percent": 21.1901157420286,
+            "peak_rss_kib": 55704,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 110.0,
+              "mean_ms": 62.472527472527474,
+              "over_10ms": 546,
+              "over_20ms": 546,
+              "p50_ms": 60.0,
+              "p95_ms": 80.0,
+              "p99_ms": 80.0,
+              "rejected": 0,
+              "samples": 546
+            },
+            "pending_replaced": 51,
+            "result_replaced": 1,
+            "stale": 0,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 546,
+            "pnp_valid": 546,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 546,
+            "world_valid": 546,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 61.226,
+            "temperature_c_max": 65.771,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 104.43032,
+                "mean_ms": 41.75476212454212,
+                "p50_ms": 41.29868,
+                "p95_ms": 44.0008,
+                "p99_ms": 45.06068,
+                "samples": 546
+              },
+              "npu_decode_ms": {
+                "max_ms": 4.32628,
+                "mean_ms": 0.5399599999999998,
+                "p50_ms": 0.4718,
+                "p95_ms": 0.74084,
+                "p99_ms": 2.48504,
+                "samples": 546
+              },
+              "npu_forward_ms": {
+                "max_ms": 38.20884,
+                "mean_ms": 33.602057802197805,
+                "p50_ms": 33.49228,
+                "p95_ms": 34.7344,
+                "p99_ms": 35.22212,
+                "samples": 546
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 546
+              },
+              "npu_pnp_ms": {
+                "max_ms": 5.81828,
+                "mean_ms": 2.2413948717948746,
+                "p50_ms": 2.15492,
+                "p95_ms": 3.62572,
+                "p99_ms": 5.45872,
+                "samples": 546
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 6.29088,
+                "mean_ms": 2.412366373626374,
+                "p50_ms": 2.29368,
+                "p95_ms": 3.41388,
+                "p99_ms": 3.65576,
+                "samples": 546
+              },
+              "npu_world_ms": {
+                "max_ms": 0.2132,
+                "mean_ms": 0.01888014652014653,
+                "p50_ms": 0.01596,
+                "p95_ms": 0.03076,
+                "p99_ms": 0.03196,
+                "samples": 546
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        },
+        {
+          "ordinal": 3,
+          "config": "D",
+          "started": "2026-11-03T08:56:02.851240+08:00",
+          "finished": "2026-11-03T08:56:27.124567+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 24.280999999988126,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-03-D.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.json",
+              "bytes": 25407,
+              "sha256": "64ff27eb39e11c4e41745ccf57de5d5e0e8b24c2f7d2bf55f9c8a959b5de7887"
+            },
+            "run-03-D.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.stdout.txt",
+              "bytes": 25698,
+              "sha256": "2f9c19462082e7875721526f9dbda2c607a5dd58dc10317e34545eb08fcfb5a1"
+            },
+            "run-03-D.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00011068,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 548,
+            "worker_completed_fps": 27.399848369239127,
+            "polled": 546,
+            "polled_fps": 27.299848922636063,
+            "process_cpu_percent": 21.710714852904005,
+            "peak_rss_kib": 55508,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 110.0,
+              "mean_ms": 63.35164835164835,
+              "over_10ms": 546,
+              "over_20ms": 546,
+              "p50_ms": 60.0,
+              "p95_ms": 80.0,
+              "p99_ms": 90.0,
+              "rejected": 0,
+              "samples": 546
+            },
+            "pending_replaced": 51,
+            "result_replaced": 1,
+            "stale": 0,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 546,
+            "pnp_valid": 546,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 546,
+            "world_valid": 546,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 62.275,
+            "temperature_c_max": 66.82,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 107.50532,
+                "mean_ms": 41.983820732600776,
+                "p50_ms": 41.5066,
+                "p95_ms": 44.42116,
+                "p99_ms": 45.25168,
+                "samples": 546
+              },
+              "npu_decode_ms": {
+                "max_ms": 3.82772,
+                "mean_ms": 0.5159711355311355,
+                "p50_ms": 0.46744,
+                "p95_ms": 0.59704,
+                "p99_ms": 2.29004,
+                "samples": 546
+              },
+              "npu_forward_ms": {
+                "max_ms": 36.83196,
+                "mean_ms": 33.567227912087915,
+                "p50_ms": 33.49408,
+                "p95_ms": 33.60176,
+                "p99_ms": 36.126,
+                "samples": 546
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 546
+              },
+              "npu_pnp_ms": {
+                "max_ms": 6.16688,
+                "mean_ms": 2.37620454212454,
+                "p50_ms": 2.2676,
+                "p95_ms": 3.65728,
+                "p99_ms": 5.89144,
+                "samples": 546
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 6.06756,
+                "mean_ms": 2.4807381684981684,
+                "p50_ms": 2.33396,
+                "p95_ms": 3.46996,
+                "p99_ms": 3.80852,
+                "samples": 546
+              },
+              "npu_world_ms": {
+                "max_ms": 0.22268,
+                "mean_ms": 0.017368498168498153,
+                "p50_ms": 0.01488,
+                "p95_ms": 0.02296,
+                "p99_ms": 0.0324,
+                "samples": 546
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        },
+        {
+          "ordinal": 6,
+          "config": "D",
+          "started": "2026-11-03T08:57:17.269653+08:00",
+          "finished": "2026-11-03T08:57:41.251433+08:00",
+          "execution": {
+            "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.stderr.txt",
+            "exit_status": 0,
+            "elapsed_s": 23.98399999999674,
+            "stdout": "",
+            "stderr": ""
+          },
+          "files": {
+            "run-06-D.json": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.json",
+              "bytes": 25416,
+              "sha256": "e73066edd81516c4a21ead083cfebfa166b759f57c45ab20726916a670d5f6e2"
+            },
+            "run-06-D.stdout.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.stdout.txt",
+              "bytes": 25707,
+              "sha256": "360c1a452c64952e0022a36d3311911d33f0cf23ce9e84b50febed158a6ddf5d"
+            },
+            "run-06-D.stderr.txt": {
+              "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.stderr.txt",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "summary": {
+            "elapsed_s": 20.00008884,
+            "completed_ticks": 2000,
+            "worker_submitted": 600,
+            "worker_completed": 548,
+            "worker_completed_fps": 27.399878289740638,
+            "polled": 548,
+            "polled_fps": 27.399878289740638,
+            "process_cpu_percent": 21.711793556213024,
+            "peak_rss_kib": 55240,
+            "frame_age": {
+              "accepted": 0,
+              "max_ms": 140.0,
+              "mean_ms": 62.71897810218978,
+              "over_10ms": 548,
+              "over_20ms": 548,
+              "p50_ms": 60.0,
+              "p95_ms": 80.0,
+              "p99_ms": 90.0,
+              "rejected": 0,
+              "samples": 548
+            },
+            "pending_replaced": 51,
+            "result_replaced": 0,
+            "stale": 0,
+            "failed": 0,
+            "fatal": 0,
+            "errors": 0,
+            "error_reasons": {},
+            "pnp_selector_calls": 548,
+            "pnp_valid": 548,
+            "pnp_valid_without_world": 0,
+            "world_projection_calls": 548,
+            "world_valid": 548,
+            "world_invariants": {
+              "world_valid_equals_projection_calls": true,
+              "pnp_valid_without_world_is_zero": true,
+              "world_projection_calls_equals_polled": true
+            },
+            "deadline_misses": 0,
+            "skipped_ticks": 0,
+            "stopped_early": false,
+            "temperature_c_min": 64.023,
+            "temperature_c_max": 67.869,
+            "npu_stage_ms": {
+              "frame_compute_ms": {
+                "max_ms": 133.0368,
+                "mean_ms": 41.9748690510949,
+                "p50_ms": 41.38616,
+                "p95_ms": 44.06452,
+                "p99_ms": 45.21684,
+                "samples": 548
+              },
+              "npu_decode_ms": {
+                "max_ms": 4.30404,
+                "mean_ms": 0.5052140145985401,
+                "p50_ms": 0.4654,
+                "p95_ms": 0.64448,
+                "p99_ms": 2.18268,
+                "samples": 548
+              },
+              "npu_forward_ms": {
+                "max_ms": 36.20432,
+                "mean_ms": 33.51657824817519,
+                "p50_ms": 33.49904,
+                "p95_ms": 33.6416,
+                "p99_ms": 34.90624,
+                "samples": 548
+              },
+              "npu_output_copy_ms": {
+                "max_ms": 0.0,
+                "mean_ms": 0.0,
+                "p50_ms": 0.0,
+                "p95_ms": 0.0,
+                "p99_ms": 0.0,
+                "samples": 548
+              },
+              "npu_pnp_ms": {
+                "max_ms": 95.87616,
+                "mean_ms": 2.562019489051096,
+                "p50_ms": 2.23108,
+                "p95_ms": 3.70872,
+                "p99_ms": 5.93704,
+                "samples": 548
+              },
+              "npu_preprocess_ms": {
+                "max_ms": 4.61668,
+                "mean_ms": 2.405599781021898,
+                "p50_ms": 2.30648,
+                "p95_ms": 3.38556,
+                "p99_ms": 3.68256,
+                "samples": 548
+              },
+              "npu_world_ms": {
+                "max_ms": 0.19156,
+                "mean_ms": 0.017312481751824822,
+                "p50_ms": 0.01524,
+                "p95_ms": 0.03044,
+                "p99_ms": 0.0324,
+                "samples": 548
+              }
+            },
+            "stage_ms_scope": "polled_results",
+            "steady_request_subset": null,
+            "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+          }
+        }
+      ],
+      "metrics": {
+        "worker_completed_fps": {
+          "values": [
+            27.34984607506629,
+            27.399848369239127,
+            27.399878289740638
+          ],
+          "count": 3,
+          "min": 27.34984607506629,
+          "max": 27.399878289740638,
+          "mean": 27.38319091134868
+        },
+        "polled_fps": {
+          "values": [
+            27.299846356464705,
+            27.299848922636063,
+            27.399878289740638
+          ],
+          "count": 3,
+          "min": 27.299846356464705,
+          "max": 27.399878289740638,
+          "mean": 27.333191189613803
+        },
+        "process_cpu_percent": {
+          "values": [
+            21.1901157420286,
+            21.710714852904005,
+            21.711793556213024
+          ],
+          "count": 3,
+          "min": 21.1901157420286,
+          "max": 21.711793556213024,
+          "mean": 21.537541383715208
+        },
+        "peak_rss_kib": {
+          "values": [
+            55704.0,
+            55508.0,
+            55240.0
+          ],
+          "count": 3,
+          "min": 55240.0,
+          "max": 55704.0,
+          "mean": 55484.0
+        },
+        "frame_age_p95_ms": {
+          "values": [
+            80.0,
+            80.0,
+            80.0
+          ],
+          "count": 3,
+          "min": 80.0,
+          "max": 80.0,
+          "mean": 80.0
+        },
+        "frame_age_mean_ms": {
+          "values": [
+            62.472527472527474,
+            63.35164835164835,
+            62.71897810218978
+          ],
+          "count": 3,
+          "min": 62.472527472527474,
+          "max": 63.35164835164835,
+          "mean": 62.847717975455204
+        },
+        "preprocess_mean_ms": {
+          "values": [
+            2.412366373626374,
+            2.4807381684981684,
+            2.405599781021898
+          ],
+          "count": 3,
+          "min": 2.405599781021898,
+          "max": 2.4807381684981684,
+          "mean": 2.4329014410488132
+        },
+        "forward_mean_ms": {
+          "values": [
+            33.602057802197805,
+            33.567227912087915,
+            33.51657824817519
+          ],
+          "count": 3,
+          "min": 33.51657824817519,
+          "max": 33.602057802197805,
+          "mean": 33.56195465415364
+        },
+        "decode_mean_ms": {
+          "values": [
+            0.5399599999999998,
+            0.5159711355311355,
+            0.5052140145985401
+          ],
+          "count": 3,
+          "min": 0.5052140145985401,
+          "max": 0.5399599999999998,
+          "mean": 0.5203817167098918
+        },
+        "pnp_mean_ms": {
+          "values": [
+            2.2413948717948746,
+            2.37620454212454,
+            2.562019489051096
+          ],
+          "count": 3,
+          "min": 2.2413948717948746,
+          "max": 2.562019489051096,
+          "mean": 2.3932063009901703
+        },
+        "world_mean_ms": {
+          "values": [
+            0.01888014652014653,
+            0.017368498168498153,
+            0.017312481751824822
+          ],
+          "count": 3,
+          "min": 0.017312481751824822,
+          "max": 0.01888014652014653,
+          "mean": 0.017853708813489837
+        },
+        "temperature_c_min": {
+          "values": [
+            61.226,
+            62.275,
+            64.023
+          ],
+          "count": 3,
+          "min": 61.226,
+          "max": 64.023,
+          "mean": 62.508
+        },
+        "temperature_c_max": {
+          "values": [
+            65.771,
+            66.82,
+            67.869
+          ],
+          "count": 3,
+          "min": 65.771,
+          "max": 67.869,
+          "mean": 66.82
+        }
+      }
+    },
+    "comparisons": {
+      "S_vs_D": {
+        "worker_completed_fps": {
+          "left": {
+            "values": [
+              26.249872373120525,
+              26.399884157308318,
+              26.399854431202666
+            ],
+            "count": 3,
+            "min": 26.249872373120525,
+            "max": 26.399884157308318,
+            "mean": 26.34987032054384
+          },
+          "right": {
+            "values": [
+              27.34984607506629,
+              27.399848369239127,
+              27.399878289740638
+            ],
+            "count": 3,
+            "min": 27.34984607506629,
+            "max": 27.399878289740638,
+            "mean": 27.38319091134868
+          },
+          "ranges_separated": true
+        },
+        "polled_fps": {
+          "left": {
+            "values": [
+              26.149872859318158,
+              26.399884157308318,
+              26.399854431202666
+            ],
+            "count": 3,
+            "min": 26.149872859318158,
+            "max": 26.399884157308318,
+            "mean": 26.31653714927638
+          },
+          "right": {
+            "values": [
+              27.299846356464705,
+              27.299848922636063,
+              27.399878289740638
+            ],
+            "count": 3,
+            "min": 27.299846356464705,
+            "max": 27.399878289740638,
+            "mean": 27.333191189613803
+          },
+          "ranges_separated": true
+        },
+        "frame_age_p95_ms": {
+          "left": {
+            "values": [
+              70.0,
+              70.0,
+              70.0
+            ],
+            "count": 3,
+            "min": 70.0,
+            "max": 70.0,
+            "mean": 70.0
+          },
+          "right": {
+            "values": [
+              80.0,
+              80.0,
+              80.0
+            ],
+            "count": 3,
+            "min": 80.0,
+            "max": 80.0,
+            "mean": 80.0
+          },
+          "ranges_separated": true
+        },
+        "process_cpu_percent": {
+          "left": {
+            "values": [
+              18.44518531950898,
+              18.534118672287267,
+              18.635267245136408
+            ],
+            "count": 3,
+            "min": 18.44518531950898,
+            "max": 18.635267245136408,
+            "mean": 18.538190412310886
+          },
+          "right": {
+            "values": [
+              21.1901157420286,
+              21.710714852904005,
+              21.711793556213024
+            ],
+            "count": 3,
+            "min": 21.1901157420286,
+            "max": 21.711793556213024,
+            "mean": 21.537541383715208
+          },
+          "ranges_separated": true
+        }
+      }
+    }
+  },
+  "gate_reference": {
+    "gate_binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\gate-clean\\slot_defer_gate_clean",
+      "bytes": 403960,
+      "sha256": "9fc39d8a78922140aa420ad3abef83ce046a935bee8906b1b852eebbf542f9ac"
+    },
+    "binary_sha256": "660cd380ca7a1fb4f15928878530a0ca37e959e83d33124f6d952cfa563943ae",
+    "golden": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\profile-baseline\\board-run-20261103T071338-ad45741a\\gate-slots1.json",
+      "bytes": 8962,
+      "sha256": "30d9f434b77b457679cf745f24199d6b85eae385ce3ffc60083f0d1adaf649a8"
+    },
+    "semantic_mismatches": 0,
+    "projected_sha256": "93453ccf46bad7006c343e5d2e725ffaab76c1d453b652d77b153e15b6a3d1c8",
+    "max_inflight": 2
+  },
+  "protection": {
+    "head": "13265433224f1e7d9b5a2feaf4ff7f83088c2ca3",
+    "index_count": 0,
+    "dirty_hash_matches": 12,
+    "dirty_hash_total": 12,
+    "dirty_hashes": [
+      {
+        "path": ".vscode/settings.json",
+        "expected": "b11b0802b9b25a3ba32942897cd5545545cd5d8b4d7c5ccce42feadb13f79b07",
+        "actual": "b11b0802b9b25a3ba32942897cd5545545cd5d8b4d7c5ccce42feadb13f79b07",
+        "match": true
+      },
+      {
+        "path": "simulation/companion/CMakeLists.txt",
+        "expected": "4bf4f7c6d80b2f336f9b271b108878a983826501bfacd3d214903f822c2a7835",
+        "actual": "4bf4f7c6d80b2f336f9b271b108878a983826501bfacd3d214903f822c2a7835",
+        "match": true
+      },
+      {
+        "path": "simulation/companion/src/runner.cpp",
+        "expected": "45dfe0ecdbd038368c0e44ff30316a931bc4db1b094f70214562e51a9ce12a41",
+        "actual": "45dfe0ecdbd038368c0e44ff30316a931bc4db1b094f70214562e51a9ce12a41",
+        "match": true
+      },
+      {
+        "path": "simulation/contact_evaluation.py",
+        "expected": "e92c3c85f698378f76e2f5433441482fb458c69d42374ac7c671ff6ecb5bda96",
+        "actual": "e92c3c85f698378f76e2f5433441482fb458c69d42374ac7c671ff6ecb5bda96",
+        "match": true
+      },
+      {
+        "path": "simulation/docs/drone-visual-mesh.md",
+        "expected": "ddc715c001d01b1969db0a2b583067377c81e606215449ed0da624959cb86eb9",
+        "actual": "ddc715c001d01b1969db0a2b583067377c81e606215449ed0da624959cb86eb9",
+        "match": true
+      },
+      {
+        "path": "simulation/docs/visual-armor.html",
+        "expected": "243b41567c8e0b4f7e979d336fe1f88591085d20bcdc13df26da73f1436225fa",
+        "actual": "243b41567c8e0b4f7e979d336fe1f88591085d20bcdc13df26da73f1436225fa",
+        "match": true
+      },
+      {
+        "path": "simulation/evaluate_linux.py",
+        "expected": "929ba42798c1127af460b0689a1bd08bde6e0b097127723d2033746e9a0591c9",
+        "actual": "929ba42798c1127af460b0689a1bd08bde6e0b097127723d2033746e9a0591c9",
+        "match": true
+      },
+      {
+        "path": "simulation/launch_linux.py",
+        "expected": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+        "actual": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+        "match": true
+      },
+      {
+        "path": "simulation/maps/rmuc_2026_sentry26.json",
+        "expected": "a4c75f01f106c75563c51a171b2c54cd8c9fa469a93126e82dd571840c59f25f",
+        "actual": "a4c75f01f106c75563c51a171b2c54cd8c9fa469a93126e82dd571840c59f25f",
+        "match": true
+      },
+      {
+        "path": "simulation/moving_armor.py",
+        "expected": "bf6b262a7194be3a5dee95341a93428c98ac3accc6b314261097fe2e9392c352",
+        "actual": "bf6b262a7194be3a5dee95341a93428c98ac3accc6b314261097fe2e9392c352",
+        "match": true
+      },
+      {
+        "path": "simulation/tests/test_moving_armor.py",
+        "expected": "1d63b7f9ee5ddc05129fbdc74566c5f5050dc7543b331d845776b1f4b8dc99e7",
+        "actual": "1d63b7f9ee5ddc05129fbdc74566c5f5050dc7543b331d845776b1f4b8dc99e7",
+        "match": true
+      },
+      {
+        "path": "simulation/trial_report.py",
+        "expected": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+        "actual": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+        "match": true
+      }
+    ],
+    "npu_source_diff": true,
+    "npu_paths_checked": [
+      "simulation/companion/src/npu_vision.cpp",
+      "simulation/companion/src/vision_worker.cpp",
+      "simulation/research/npu_armor_decode.cpp"
+    ],
+    "current_normal_binary_sha256": "660cd380ca7a1fb4f15928878530a0ca37e959e83d33124f6d952cfa563943ae"
+  },
+  "trace_disabled": true,
+  "steady_request_subset": {
+    "available": false,
+    "reason": "No per-request records are retained without slot tracing."
+  }
+}

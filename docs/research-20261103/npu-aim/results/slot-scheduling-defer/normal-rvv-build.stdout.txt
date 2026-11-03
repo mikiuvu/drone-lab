@@ -1,0 +1,30 @@
+[  4%] Building CXX object CMakeFiles/companion_core.dir/src/estimator.cpp.o
+[  9%] Building CXX object CMakeFiles/npu_armor_decode.dir/mnt/d/Robomaster_code/drone/simulation/research/npu_armor_decode.cpp.o
+[ 14%] Linking CXX static library libnpu_armor_decode.a
+[ 14%] Built target npu_armor_decode
+[ 19%] Building CXX object CMakeFiles/companion_periodic_worker.dir/src/periodic_motion_worker.cpp.o
+[ 23%] Linking CXX static library libcompanion_periodic_worker.a
+[ 23%] Built target companion_periodic_worker
+[ 28%] Building CXX object CMakeFiles/npu_runtime.dir/mnt/d/Robomaster_code/drone/simulation/research/npu_runtime.cpp.o
+[ 33%] Linking CXX static library libnpu_runtime.a
+[ 33%] Built target npu_runtime
+[ 38%] Building CXX object CMakeFiles/npu_armor_detector.dir/mnt/d/Robomaster_code/drone/simulation/research/npu_armor_detector.cpp.o
+[ 42%] Linking CXX static library libnpu_armor_detector.a
+[ 42%] Built target npu_armor_detector
+[ 47%] Building CXX object CMakeFiles/companion_core.dir/src/terrain.cpp.o
+[ 52%] Building CXX object CMakeFiles/companion_core.dir/src/vision.cpp.o
+[ 57%] Linking CXX static library libcompanion_core.a
+[ 57%] Built target companion_core
+[ 61%] Building CXX object CMakeFiles/companion_rm_auto_aim.dir/src/rm_auto_aim.cpp.o
+[ 66%] Linking CXX static library libcompanion_rm_auto_aim.a
+[ 66%] Built target companion_rm_auto_aim
+[ 71%] Building CXX object CMakeFiles/companion_npu_vision.dir/src/npu_vision.cpp.o
+[ 76%] Linking CXX static library libcompanion_npu_vision.a
+[ 76%] Built target companion_npu_vision
+[ 80%] Building CXX object CMakeFiles/companion_vision_worker.dir/src/vision_worker.cpp.o
+[ 85%] Linking CXX static library libcompanion_vision_worker.a
+[ 85%] Built target companion_vision_worker
+[ 90%] Building CXX object CMakeFiles/algorithm_load_test.dir/src/algorithm_load_test.cpp.o
+[ 95%] Building CXX object CMakeFiles/algorithm_load_test.dir/src/team_mission.cpp.o
+[100%] Linking CXX executable algorithm_load_test
+[100%] Built target algorithm_load_test

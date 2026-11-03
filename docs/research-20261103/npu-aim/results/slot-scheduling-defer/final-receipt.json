@@ -1,0 +1,1254 @@
+{
+  "schema": "npu-defer-final-six/v1",
+  "status": "complete",
+  "session": "20261103T085449-fbf5b0e8",
+  "started": "2026-11-03T08:54:49.104481+08:00",
+  "host": "10.132.85.1",
+  "remote_dir": "/root/npu-defer-final-20261103T085449-fbf5b0e8",
+  "preflight": {
+    "repo_root": "D:\\Robomaster code\\drone",
+    "head": "13265433224f1e7d9b5a2feaf4ff7f83088c2ca3",
+    "inputs": {
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\normal-build-rvv\\algorithm_load_test",
+        "bytes": 738832,
+        "sha256": "660cd380ca7a1fb4f15928878530a0ca37e959e83d33124f6d952cfa563943ae"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\npu-forward-strategy1\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+        "bytes": 3637520,
+        "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+      },
+      "config_source": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\session-fixed-storage-20261103T054346\\npu-control-slots1.json",
+        "bytes": 2975,
+        "sha256": "d7bc586d168a317d34ffd084e577de2e3209e45398b225cc036e0a1ae83fc3bf"
+      },
+      "known_hosts": {
+        "path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+        "bytes": 94,
+        "sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1"
+      },
+      "poses": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\poses.json",
+        "bytes": 356942,
+        "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+      },
+      "terrain": {
+        "path": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap",
+        "bytes": 40881892,
+        "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+      },
+      "gate_binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\gate-clean\\slot_defer_gate_clean",
+        "bytes": 403960,
+        "sha256": "9fc39d8a78922140aa420ad3abef83ce046a935bee8906b1b852eebbf542f9ac"
+      },
+      "golden": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\profile-baseline\\board-run-20261103T071338-ad45741a\\gate-slots1.json",
+        "bytes": 8962,
+        "sha256": "30d9f434b77b457679cf745f24199d6b85eae385ce3ffc60083f0d1adaf649a8"
+      },
+      "build_cache": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\normal-build-rvv\\CMakeCache.txt",
+        "bytes": 15684,
+        "sha256": "3bc7cea284d3ed44147694b032c64243fa971f125525d09d78aa74d95fa82945"
+      },
+      "frame_000006": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+        "bytes": 921629,
+        "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+      },
+      "frame_000300": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+        "bytes": 921631,
+        "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+      },
+      "frame_000700": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+        "bytes": 921631,
+        "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+      },
+      "frame_000842": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+        "bytes": 921631,
+        "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+      },
+      "frame_001100": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+        "bytes": 921632,
+        "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+      },
+      "frame_001400": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+        "bytes": 921632,
+        "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+      },
+      "frame_001600": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+        "bytes": 921632,
+        "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+      }
+    },
+    "build_settings": {
+      "build_type": "Release",
+      "release_flags": "-O3 -DNDEBUG",
+      "test_hooks": "OFF",
+      "cvi_npu": "ON",
+      "rvv07": "ON"
+    },
+    "trace_symbols_absent": true,
+    "strict_known_hosts": true
+  },
+  "configs": {
+    "S": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\config-S.json",
+      "bytes": 3021,
+      "sha256": "236a84b3c37af1fdc186ed7acb55f88265ebcc5153292844cbce96928d553031",
+      "pipeline_slots": 1,
+      "defer_decode_until_next_forward": false
+    },
+    "D": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\config-D.json",
+      "bytes": 3020,
+      "sha256": "5a042a4bdadd814437c010d704639bbebfbc819e22e391c8e6eb0bfc598a0802",
+      "pipeline_slots": 2,
+      "defer_decode_until_next_forward": true
+    }
+  },
+  "run_order": [
+    "S",
+    "D",
+    "D",
+    "S",
+    "S",
+    "D"
+  ],
+  "balanced_positions": {
+    "S": [
+      1,
+      4,
+      5
+    ],
+    "D": [
+      2,
+      3,
+      6
+    ]
+  },
+  "trace_disabled": true,
+  "host_commands": {
+    "identity": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "elapsed_s": 0.0779999999795109,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "elapsed_s": 0.015000000013969839,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": ""
+    },
+    "cpu_online": {
+      "command": "cat /sys/devices/system/cpu/online",
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    "runtime_sha": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "exit_status": 0,
+      "elapsed_s": 0.09399999998277053,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": ""
+    },
+    "ps_pre": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.0470000000204891,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-kb]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2130 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_pre": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.014999999984866008,
+      "stdout": "57730\n",
+      "stderr": ""
+    },
+    "create_remote": {
+      "command": "mkdir -p /root/npu-defer-final-20261103T085449-fbf5b0e8/frames",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "",
+      "stderr": ""
+    },
+    "upload_sha256": {
+      "command": "sha256sum /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test /root/npu-defer-final-20261103T085449-fbf5b0e8/slot_defer_gate_clean /root/npu-defer-final-20261103T085449-fbf5b0e8/model-c.cvimodel /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000006.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000300.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000700.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000842.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001100.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001400.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001600.ppm /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json",
+      "exit_status": 0,
+      "elapsed_s": 5.0,
+      "stdout": "660cd380ca7a1fb4f15928878530a0ca37e959e83d33124f6d952cfa563943ae  /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test\n9fc39d8a78922140aa420ad3abef83ce046a935bee8906b1b852eebbf542f9ac  /root/npu-defer-final-20261103T085449-fbf5b0e8/slot_defer_gate_clean\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/npu-defer-final-20261103T085449-fbf5b0e8/model-c.cvimodel\n434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f  /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json\n97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6  /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap\ndba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000006.ppm\n3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000300.ppm\n74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000700.ppm\n142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_000842.ppm\n51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001100.ppm\n9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001400.ppm\n684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb  /root/npu-defer-final-20261103T085449-fbf5b0e8/frames/frame_001600.ppm\n236a84b3c37af1fdc186ed7acb55f88265ebcc5153292844cbce96928d553031  /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json\n5a042a4bdadd814437c010d704639bbebfbc819e22e391c8e6eb0bfc598a0802  /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json\n",
+      "stderr": ""
+    },
+    "ps_after_gate": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-ex]\n 2144 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "ps_after_01": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-ex]\n 2147 root     [kworker/0:2H]\n 2154 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_01": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "64023\n",
+      "stderr": ""
+    },
+    "ps_after_02": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-ex]\n 2147 root     [kworker/0:2H]\n 2165 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_02": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.0470000000204891,
+      "stdout": "66121\n",
+      "stderr": ""
+    },
+    "ps_after_03": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.03200000000651926,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-ex]\n 2147 root     [kworker/0:2H]\n 2173 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2177 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_03": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "65771\n",
+      "stderr": ""
+    },
+    "ps_after_04": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-ex]\n 2147 root     [kworker/0:2H]\n 2186 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2190 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_04": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "67169\n",
+      "stderr": ""
+    },
+    "ps_after_05": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-fl]\n 2147 root     [kworker/0:2H]\n 2197 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2202 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_05": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "67519\n",
+      "stderr": ""
+    },
+    "ps_after_06": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.0470000000204891,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-fl]\n 2147 root     [kworker/0:2H]\n 2211 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2215 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_after_06": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "67869\n",
+      "stderr": ""
+    },
+    "ps_post": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1762 root     [kworker/u2:2-fl]\n 1763 root     [kworker/0:1H-kb]\n 2003 root     [kworker/u2:0-ex]\n 2086 root     [kworker/0:2-eve]\n 2118 root     [kworker/0:0-eve]\n 2124 root     sshd: root@notty\n 2134 root     [kworker/u2:1-fl]\n 2147 root     [kworker/0:2H]\n 2211 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 2217 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_post": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "67869\n",
+      "stderr": ""
+    }
+  },
+  "runs": [
+    {
+      "ordinal": 1,
+      "config": "S",
+      "started": "2026-11-03T08:55:11.293536+08:00",
+      "finished": "2026-11-03T08:55:38.009909+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-01-S.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 26.719000000011874,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-01-S.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.json",
+          "bytes": 25415,
+          "sha256": "366bb7c6a7e99352b58dc2bfbe857c3cbc498aadb242369b7275504c1a167d0a"
+        },
+        "run-01-S.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.stdout.txt",
+          "bytes": 25557,
+          "sha256": "3a34dfc0fad7e9774118ff5c0576de2d04a7e1ffbd2158371ef03abc8519973d"
+        },
+        "run-01-S.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-01-S.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00009724,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 525,
+        "worker_completed_fps": 26.249872373120525,
+        "polled": 523,
+        "polled_fps": 26.149872859318158,
+        "process_cpu_percent": 18.44518531950898,
+        "peak_rss_kib": 53948,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 80.0,
+          "mean_ms": 59.216061185468455,
+          "over_10ms": 523,
+          "over_20ms": 523,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 523
+        },
+        "pending_replaced": 74,
+        "result_replaced": 0,
+        "stale": 1,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 523,
+        "pnp_valid": 523,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 523,
+        "world_valid": 523,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 58.779,
+        "temperature_c_max": 64.722,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 43.59084,
+            "mean_ms": 37.63830638623327,
+            "p50_ms": 37.46512,
+            "p95_ms": 38.62352,
+            "p99_ms": 39.02284,
+            "samples": 523
+          },
+          "npu_decode_ms": {
+            "max_ms": 2.53148,
+            "mean_ms": 0.33291571701720846,
+            "p50_ms": 0.28144,
+            "p95_ms": 0.43352,
+            "p99_ms": 1.56024,
+            "samples": 523
+          },
+          "npu_forward_ms": {
+            "max_ms": 34.56724,
+            "mean_ms": 33.24237820267683,
+            "p50_ms": 33.19688,
+            "p95_ms": 33.41772,
+            "p99_ms": 34.05536,
+            "samples": 523
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 523
+          },
+          "npu_pnp_ms": {
+            "max_ms": 7.79664,
+            "mean_ms": 1.518819120458891,
+            "p50_ms": 1.41124,
+            "p95_ms": 2.19476,
+            "p99_ms": 2.83928,
+            "samples": 523
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 6.24452,
+            "mean_ms": 2.476919082217973,
+            "p50_ms": 2.329,
+            "p95_ms": 3.51632,
+            "p99_ms": 3.89612,
+            "samples": 523
+          },
+          "npu_world_ms": {
+            "max_ms": 0.0732,
+            "mean_ms": 0.013329942638623292,
+            "p50_ms": 0.0132,
+            "p95_ms": 0.01352,
+            "p99_ms": 0.01368,
+            "samples": 523
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    },
+    {
+      "ordinal": 2,
+      "config": "D",
+      "started": "2026-11-03T08:55:38.453648+08:00",
+      "finished": "2026-11-03T08:56:02.580347+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-02-D.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 24.125,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-02-D.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.json",
+          "bytes": 25451,
+          "sha256": "33483324ebc27984f888bec4f4eb4f24ccedb48a0e03da103fbdd532c7993ced"
+        },
+        "run-02-D.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.stdout.txt",
+          "bytes": 25742,
+          "sha256": "61a2a3a21f2aa092bbf4c9f911de210301acf5cbb65b2a59c044586db939c9ad"
+        },
+        "run-02-D.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-02-D.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00011256,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 547,
+        "worker_completed_fps": 27.34984607506629,
+        "polled": 546,
+        "polled_fps": 27.299846356464705,
+        "process_cpu_percent": 21.1901157420286,
+        "peak_rss_kib": 55704,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 110.0,
+          "mean_ms": 62.472527472527474,
+          "over_10ms": 546,
+          "over_20ms": 546,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 546
+        },
+        "pending_replaced": 51,
+        "result_replaced": 1,
+        "stale": 0,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 546,
+        "pnp_valid": 546,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 546,
+        "world_valid": 546,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 61.226,
+        "temperature_c_max": 65.771,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 104.43032,
+            "mean_ms": 41.75476212454212,
+            "p50_ms": 41.29868,
+            "p95_ms": 44.0008,
+            "p99_ms": 45.06068,
+            "samples": 546
+          },
+          "npu_decode_ms": {
+            "max_ms": 4.32628,
+            "mean_ms": 0.5399599999999998,
+            "p50_ms": 0.4718,
+            "p95_ms": 0.74084,
+            "p99_ms": 2.48504,
+            "samples": 546
+          },
+          "npu_forward_ms": {
+            "max_ms": 38.20884,
+            "mean_ms": 33.602057802197805,
+            "p50_ms": 33.49228,
+            "p95_ms": 34.7344,
+            "p99_ms": 35.22212,
+            "samples": 546
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 546
+          },
+          "npu_pnp_ms": {
+            "max_ms": 5.81828,
+            "mean_ms": 2.2413948717948746,
+            "p50_ms": 2.15492,
+            "p95_ms": 3.62572,
+            "p99_ms": 5.45872,
+            "samples": 546
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 6.29088,
+            "mean_ms": 2.412366373626374,
+            "p50_ms": 2.29368,
+            "p95_ms": 3.41388,
+            "p99_ms": 3.65576,
+            "samples": 546
+          },
+          "npu_world_ms": {
+            "max_ms": 0.2132,
+            "mean_ms": 0.01888014652014653,
+            "p50_ms": 0.01596,
+            "p95_ms": 0.03076,
+            "p99_ms": 0.03196,
+            "samples": 546
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    },
+    {
+      "ordinal": 3,
+      "config": "D",
+      "started": "2026-11-03T08:56:02.851240+08:00",
+      "finished": "2026-11-03T08:56:27.124567+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-03-D.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 24.280999999988126,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-03-D.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.json",
+          "bytes": 25407,
+          "sha256": "64ff27eb39e11c4e41745ccf57de5d5e0e8b24c2f7d2bf55f9c8a959b5de7887"
+        },
+        "run-03-D.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.stdout.txt",
+          "bytes": 25698,
+          "sha256": "2f9c19462082e7875721526f9dbda2c607a5dd58dc10317e34545eb08fcfb5a1"
+        },
+        "run-03-D.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-03-D.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00011068,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 548,
+        "worker_completed_fps": 27.399848369239127,
+        "polled": 546,
+        "polled_fps": 27.299848922636063,
+        "process_cpu_percent": 21.710714852904005,
+        "peak_rss_kib": 55508,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 110.0,
+          "mean_ms": 63.35164835164835,
+          "over_10ms": 546,
+          "over_20ms": 546,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "p99_ms": 90.0,
+          "rejected": 0,
+          "samples": 546
+        },
+        "pending_replaced": 51,
+        "result_replaced": 1,
+        "stale": 0,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 546,
+        "pnp_valid": 546,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 546,
+        "world_valid": 546,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 62.275,
+        "temperature_c_max": 66.82,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 107.50532,
+            "mean_ms": 41.983820732600776,
+            "p50_ms": 41.5066,
+            "p95_ms": 44.42116,
+            "p99_ms": 45.25168,
+            "samples": 546
+          },
+          "npu_decode_ms": {
+            "max_ms": 3.82772,
+            "mean_ms": 0.5159711355311355,
+            "p50_ms": 0.46744,
+            "p95_ms": 0.59704,
+            "p99_ms": 2.29004,
+            "samples": 546
+          },
+          "npu_forward_ms": {
+            "max_ms": 36.83196,
+            "mean_ms": 33.567227912087915,
+            "p50_ms": 33.49408,
+            "p95_ms": 33.60176,
+            "p99_ms": 36.126,
+            "samples": 546
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 546
+          },
+          "npu_pnp_ms": {
+            "max_ms": 6.16688,
+            "mean_ms": 2.37620454212454,
+            "p50_ms": 2.2676,
+            "p95_ms": 3.65728,
+            "p99_ms": 5.89144,
+            "samples": 546
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 6.06756,
+            "mean_ms": 2.4807381684981684,
+            "p50_ms": 2.33396,
+            "p95_ms": 3.46996,
+            "p99_ms": 3.80852,
+            "samples": 546
+          },
+          "npu_world_ms": {
+            "max_ms": 0.22268,
+            "mean_ms": 0.017368498168498153,
+            "p50_ms": 0.01488,
+            "p95_ms": 0.02296,
+            "p99_ms": 0.0324,
+            "samples": 546
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    },
+    {
+      "ordinal": 4,
+      "config": "S",
+      "started": "2026-11-03T08:56:27.410894+08:00",
+      "finished": "2026-11-03T08:56:51.770158+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-04-S.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 24.35999999998603,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-04-S.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.json",
+          "bytes": 25426,
+          "sha256": "11c0ee2e95b4acecea2f3d0b42139c06789a3244b73fea1f9acd22e73bc4b785"
+        },
+        "run-04-S.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.stdout.txt",
+          "bytes": 25568,
+          "sha256": "67af0e7abadc93f19b0a86994c0f5e69e38e3e3ca23ddd1af36b8b7e7eedc2be"
+        },
+        "run-04-S.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-04-S.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00008776,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 528,
+        "worker_completed_fps": 26.399884157308318,
+        "polled": 528,
+        "polled_fps": 26.399884157308318,
+        "process_cpu_percent": 18.534118672287267,
+        "peak_rss_kib": 55140,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 140.0,
+          "mean_ms": 59.791666666666664,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "pending_replaced": 71,
+        "result_replaced": 0,
+        "stale": 0,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 62.974,
+        "temperature_c_max": 67.169,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 129.92748,
+            "mean_ms": 37.796820151515156,
+            "p50_ms": 37.4518,
+            "p95_ms": 38.64312,
+            "p99_ms": 39.03096,
+            "samples": 528
+          },
+          "npu_decode_ms": {
+            "max_ms": 1.71256,
+            "mean_ms": 0.31896977272727284,
+            "p50_ms": 0.28264,
+            "p95_ms": 0.41716,
+            "p99_ms": 0.55372,
+            "samples": 528
+          },
+          "npu_forward_ms": {
+            "max_ms": 38.86668,
+            "mean_ms": 33.265566969696934,
+            "p50_ms": 33.197,
+            "p95_ms": 33.48432,
+            "p99_ms": 34.43184,
+            "samples": 528
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 528
+          },
+          "npu_pnp_ms": {
+            "max_ms": 92.63884,
+            "mean_ms": 1.6894753030303022,
+            "p50_ms": 1.4062,
+            "p95_ms": 2.49816,
+            "p99_ms": 2.89664,
+            "samples": 528
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 7.98492,
+            "mean_ms": 2.457784696969696,
+            "p50_ms": 2.31736,
+            "p95_ms": 3.15068,
+            "p99_ms": 3.82808,
+            "samples": 528
+          },
+          "npu_world_ms": {
+            "max_ms": 0.1996,
+            "mean_ms": 0.013674015151515142,
+            "p50_ms": 0.01332,
+            "p95_ms": 0.01356,
+            "p99_ms": 0.01364,
+            "samples": 528
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    },
+    {
+      "ordinal": 5,
+      "config": "S",
+      "started": "2026-11-03T08:56:52.054719+08:00",
+      "finished": "2026-11-03T08:57:16.774535+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-S.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-05-S.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 24.719000000011874,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-05-S.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.json",
+          "bytes": 25416,
+          "sha256": "624a4d9fee5b8476061f57eb1aafb13ac7d05e4a74bf53a07ac9d31d37a8282f"
+        },
+        "run-05-S.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.stdout.txt",
+          "bytes": 25558,
+          "sha256": "e63a966961529d39a80a5d8ad864979f301f676b6a903aaa74ba0d514d0ba1d7"
+        },
+        "run-05-S.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-05-S.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00011028,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 528,
+        "worker_completed_fps": 26.399854431202666,
+        "polled": 528,
+        "polled_fps": 26.399854431202666,
+        "process_cpu_percent": 18.635267245136408,
+        "peak_rss_kib": 55084,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 150.0,
+          "mean_ms": 59.92424242424242,
+          "over_10ms": 528,
+          "over_20ms": 528,
+          "p50_ms": 60.0,
+          "p95_ms": 70.0,
+          "p99_ms": 80.0,
+          "rejected": 0,
+          "samples": 528
+        },
+        "pending_replaced": 71,
+        "result_replaced": 0,
+        "stale": 0,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 528,
+        "pnp_valid": 528,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 528,
+        "world_valid": 528,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 63.324,
+        "temperature_c_max": 67.519,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 144.02588,
+            "mean_ms": 37.82791969696973,
+            "p50_ms": 37.42008,
+            "p95_ms": 38.68268,
+            "p99_ms": 39.469,
+            "samples": 528
+          },
+          "npu_decode_ms": {
+            "max_ms": 1.9192,
+            "mean_ms": 0.32608977272727246,
+            "p50_ms": 0.28472,
+            "p95_ms": 0.42408,
+            "p99_ms": 0.77656,
+            "samples": 528
+          },
+          "npu_forward_ms": {
+            "max_ms": 34.38172,
+            "mean_ms": 33.23157234848484,
+            "p50_ms": 33.19624,
+            "p95_ms": 33.38504,
+            "p99_ms": 33.66924,
+            "samples": 528
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 528
+          },
+          "npu_pnp_ms": {
+            "max_ms": 105.24308,
+            "mean_ms": 1.6930715151515165,
+            "p50_ms": 1.40356,
+            "p95_ms": 2.467,
+            "p99_ms": 2.85752,
+            "samples": 528
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 7.567,
+            "mean_ms": 2.506483636363635,
+            "p50_ms": 2.33008,
+            "p95_ms": 3.62148,
+            "p99_ms": 4.0096,
+            "samples": 528
+          },
+          "npu_world_ms": {
+            "max_ms": 0.37292,
+            "mean_ms": 0.014131212121212131,
+            "p50_ms": 0.01328,
+            "p95_ms": 0.0136,
+            "p99_ms": 0.01376,
+            "samples": 528
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    },
+    {
+      "ordinal": 6,
+      "config": "D",
+      "started": "2026-11-03T08:57:17.269653+08:00",
+      "finished": "2026-11-03T08:57:41.251433+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --frames-preload 1 --terrain /root/npu-defer-final-20261103T085449-fbf5b0e8/terrain.sah.rmtmap --poses /root/npu-defer-final-20261103T085449-fbf5b0e8/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/run-06-D.stderr.txt",
+        "exit_status": 0,
+        "elapsed_s": 23.98399999999674,
+        "stdout": "",
+        "stderr": ""
+      },
+      "files": {
+        "run-06-D.json": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.json",
+          "bytes": 25416,
+          "sha256": "e73066edd81516c4a21ead083cfebfa166b759f57c45ab20726916a670d5f6e2"
+        },
+        "run-06-D.stdout.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.stdout.txt",
+          "bytes": 25707,
+          "sha256": "360c1a452c64952e0022a36d3311911d33f0cf23ce9e84b50febed158a6ddf5d"
+        },
+        "run-06-D.stderr.txt": {
+          "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\run-06-D.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "summary": {
+        "elapsed_s": 20.00008884,
+        "completed_ticks": 2000,
+        "worker_submitted": 600,
+        "worker_completed": 548,
+        "worker_completed_fps": 27.399878289740638,
+        "polled": 548,
+        "polled_fps": 27.399878289740638,
+        "process_cpu_percent": 21.711793556213024,
+        "peak_rss_kib": 55240,
+        "frame_age": {
+          "accepted": 0,
+          "max_ms": 140.0,
+          "mean_ms": 62.71897810218978,
+          "over_10ms": 548,
+          "over_20ms": 548,
+          "p50_ms": 60.0,
+          "p95_ms": 80.0,
+          "p99_ms": 90.0,
+          "rejected": 0,
+          "samples": 548
+        },
+        "pending_replaced": 51,
+        "result_replaced": 0,
+        "stale": 0,
+        "failed": 0,
+        "fatal": 0,
+        "errors": 0,
+        "error_reasons": {},
+        "pnp_selector_calls": 548,
+        "pnp_valid": 548,
+        "pnp_valid_without_world": 0,
+        "world_projection_calls": 548,
+        "world_valid": 548,
+        "world_invariants": {
+          "world_valid_equals_projection_calls": true,
+          "pnp_valid_without_world_is_zero": true,
+          "world_projection_calls_equals_polled": true
+        },
+        "deadline_misses": 0,
+        "skipped_ticks": 0,
+        "stopped_early": false,
+        "temperature_c_min": 64.023,
+        "temperature_c_max": 67.869,
+        "npu_stage_ms": {
+          "frame_compute_ms": {
+            "max_ms": 133.0368,
+            "mean_ms": 41.9748690510949,
+            "p50_ms": 41.38616,
+            "p95_ms": 44.06452,
+            "p99_ms": 45.21684,
+            "samples": 548
+          },
+          "npu_decode_ms": {
+            "max_ms": 4.30404,
+            "mean_ms": 0.5052140145985401,
+            "p50_ms": 0.4654,
+            "p95_ms": 0.64448,
+            "p99_ms": 2.18268,
+            "samples": 548
+          },
+          "npu_forward_ms": {
+            "max_ms": 36.20432,
+            "mean_ms": 33.51657824817519,
+            "p50_ms": 33.49904,
+            "p95_ms": 33.6416,
+            "p99_ms": 34.90624,
+            "samples": 548
+          },
+          "npu_output_copy_ms": {
+            "max_ms": 0.0,
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "samples": 548
+          },
+          "npu_pnp_ms": {
+            "max_ms": 95.87616,
+            "mean_ms": 2.562019489051096,
+            "p50_ms": 2.23108,
+            "p95_ms": 3.70872,
+            "p99_ms": 5.93704,
+            "samples": 548
+          },
+          "npu_preprocess_ms": {
+            "max_ms": 4.61668,
+            "mean_ms": 2.405599781021898,
+            "p50_ms": 2.30648,
+            "p95_ms": 3.38556,
+            "p99_ms": 3.68256,
+            "samples": 548
+          },
+          "npu_world_ms": {
+            "max_ms": 0.19156,
+            "mean_ms": 0.017312481751824822,
+            "p50_ms": 0.01524,
+            "p95_ms": 0.03044,
+            "p99_ms": 0.0324,
+            "samples": 548
+          }
+        },
+        "stage_ms_scope": "polled_results",
+        "steady_request_subset": null,
+        "steady_request_subset_reason": "No per-request records are retained without slot tracing."
+      }
+    }
+  ],
+  "cleanup": {
+    "root": "/root/npu-defer-final-20261103T085449-fbf5b0e8",
+    "existed": true,
+    "files": [
+      "algorithm_load_test",
+      "config-D.json",
+      "config-S.json",
+      "frames/frame_000006.ppm",
+      "frames/frame_000300.ppm",
+      "frames/frame_000700.ppm",
+      "frames/frame_000842.ppm",
+      "frames/frame_001100.ppm",
+      "frames/frame_001400.ppm",
+      "frames/frame_001600.ppm",
+      "gate.json",
+      "gate.stderr.txt",
+      "gate.stdout.txt",
+      "model-c.cvimodel",
+      "poses.json",
+      "run-01-S.json",
+      "run-01-S.stderr.txt",
+      "run-01-S.stdout.txt",
+      "run-02-D.json",
+      "run-02-D.stderr.txt",
+      "run-02-D.stdout.txt",
+      "run-03-D.json",
+      "run-03-D.stderr.txt",
+      "run-03-D.stdout.txt",
+      "run-04-S.json",
+      "run-04-S.stderr.txt",
+      "run-04-S.stdout.txt",
+      "run-05-S.json",
+      "run-05-S.stderr.txt",
+      "run-05-S.stdout.txt",
+      "run-06-D.json",
+      "run-06-D.stderr.txt",
+      "run-06-D.stdout.txt",
+      "slot_defer_gate_clean",
+      "terrain.sah.rmtmap"
+    ],
+    "directories": [
+      "frames"
+    ],
+    "removed": true
+  },
+  "remote_binary_mode": "0o700",
+  "remote_gate_mode": "0o700",
+  "gate": {
+    "execution": {
+      "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-final-20261103T085449-fbf5b0e8/slot_defer_gate_clean --npu-config /root/npu-defer-final-20261103T085449-fbf5b0e8/config-D.json --frames-dir /root/npu-defer-final-20261103T085449-fbf5b0e8/frames --output /root/npu-defer-final-20261103T085449-fbf5b0e8/gate.json >/root/npu-defer-final-20261103T085449-fbf5b0e8/gate.stdout.txt 2>/root/npu-defer-final-20261103T085449-fbf5b0e8/gate.stderr.txt",
+      "exit_status": 0,
+      "elapsed_s": 0.5,
+      "stdout": "",
+      "stderr": ""
+    },
+    "binary": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\gate-clean\\slot_defer_gate_clean",
+      "bytes": 403960,
+      "sha256": "9fc39d8a78922140aa420ad3abef83ce046a935bee8906b1b852eebbf542f9ac"
+    },
+    "golden": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\profile-baseline\\board-run-20261103T071338-ad45741a\\gate-slots1.json",
+      "bytes": 8962,
+      "sha256": "30d9f434b77b457679cf745f24199d6b85eae385ce3ffc60083f0d1adaf649a8"
+    },
+    "gate.json": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\gate.json",
+      "bytes": 9515,
+      "sha256": "b7bf75c15dcc7244177dc0ac06d4d5cd88ed9bd341c308f0d195a6813b08d544"
+    },
+    "gate.stdout.txt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\gate.stdout.txt",
+      "bytes": 253,
+      "sha256": "921fce10af7007cad24f331654e2e0bb510419fb0ef82525b2f42e17e694182a"
+    },
+    "gate.stderr.txt": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\final-run-20261103T085449-fbf5b0e8\\gate.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "comparison": {
+      "equal": true,
+      "fields": [
+        "frame",
+        "frame_valid",
+        "npu",
+        "npu_detections",
+        "selected_class_id",
+        "selected_color_id",
+        "selected_size",
+        "selected_score",
+        "pnp",
+        "pnp_body_m",
+        "world_valid",
+        "world",
+        "error"
+      ],
+      "mismatches": [],
+      "projected_sha256": "93453ccf46bad7006c343e5d2e725ffaab76c1d453b652d77b153e15b6a3d1c8"
+    },
+    "stats": {
+      "completed": 7,
+      "failed": 0,
+      "fatal": 0,
+      "fatal_error": "",
+      "forward_decode_overlap_samples": 0,
+      "future": 0,
+      "max_inflight": 2,
+      "max_ready": 1,
+      "pending_replaced": 0,
+      "poll_busy": 0,
+      "result_replaced": 0,
+      "stale": 0,
+      "submit_busy": 0,
+      "submit_invalid": 0,
+      "submit_stopped": 0,
+      "submitted": 7
+    }
+  },
+  "residue_cleanup": {
+    "error": "RuntimeError: unexpected residue files under /root/npu-defer-regression-20261103T003531-122b655c: ['test_npu_defer', 'test_npu_vision', 'test_vision_worker']",
+    "preserved": true
+  },
+  "finished": "2026-11-03T08:57:41.882075+08:00"
+}

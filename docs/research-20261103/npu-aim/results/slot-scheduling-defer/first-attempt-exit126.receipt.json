@@ -1,0 +1,326 @@
+{
+  "schema": "npu-defer-formal-balanced/v1",
+  "status": "failed",
+  "session": "20261103T081310-79c95d0b",
+  "started": "2026-11-03T08:13:10.419577+08:00",
+  "host": "10.132.85.1",
+  "remote_dir": "/root/npu-defer-formal-20261103T081310-79c95d0b",
+  "preflight": {
+    "repo_root": "D:\\Robomaster code\\drone",
+    "head": "13265433224f1e7d9b5a2feaf4ff7f83088c2ca3",
+    "inputs": {
+      "binary": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\board-diag\\build-cross\\algorithm_load_test",
+        "bytes": 2317816,
+        "sha256": "fb844253197ccc6223fbea9be8df585700e72474b3ee6bc01ceb15ed2ef08f36"
+      },
+      "model": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261102\\npu-forward-strategy1\\build\\infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+        "bytes": 3637520,
+        "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+      },
+      "config_source": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\pnp-audit\\full-pipeline\\session-fixed-storage-20261103T054346\\npu-control-slots1.json",
+        "bytes": 2975,
+        "sha256": "d7bc586d168a317d34ffd084e577de2e3209e45398b225cc036e0a1ae83fc3bf"
+      },
+      "known_hosts": {
+        "path": "D:\\Robomaster code\\drone\\downloads\\nano-ram-recovery\\known_hosts",
+        "bytes": 94,
+        "sha256": "7635cc51f0a6c2ac51a13b875d47369179587d008ea7c931b5f5847dd8b18ea1"
+      },
+      "poses": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\poses.json",
+        "bytes": 356942,
+        "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+      },
+      "terrain": {
+        "path": "D:\\Robomaster code\\drone\\simulation\\models\\terrain\\rmuc_2027\\terrain.sah.rmtmap",
+        "bytes": 40881892,
+        "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+      },
+      "gate_receipt": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\board-diag\\board-run-20261103T080249-d3510ab0\\receipt.json",
+        "bytes": 76108,
+        "sha256": "285277f680cf6fa81fdcac5370f820a6fb4ed8d39b6ddb3100c5066cac9c4644"
+      },
+      "build_cache": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\board-diag\\build-cross\\CMakeCache.txt",
+        "bytes": 15753,
+        "sha256": "50a054967cc7286ab7306cd5e611682fc00d0d40e1271c0dd8a37c13957f0288"
+      },
+      "frame_000006": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000006.ppm",
+        "bytes": 921629,
+        "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+      },
+      "frame_000300": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000300.ppm",
+        "bytes": 921631,
+        "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+      },
+      "frame_000700": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000700.ppm",
+        "bytes": 921631,
+        "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+      },
+      "frame_000842": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_000842.ppm",
+        "bytes": 921631,
+        "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+      },
+      "frame_001100": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001100.ppm",
+        "bytes": 921632,
+        "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+      },
+      "frame_001400": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001400.ppm",
+        "bytes": 921632,
+        "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+      },
+      "frame_001600": {
+        "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261101\\fixture\\frame_001600.ppm",
+        "bytes": 921632,
+        "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+      }
+    },
+    "build_settings": {
+      "build_type": "Release",
+      "release_flags": "-O3 -DNDEBUG",
+      "test_hooks": "OFF",
+      "cvi_npu": "ON",
+      "rvv07": "ON"
+    },
+    "gate_binary_match": true,
+    "strict_known_hosts": true
+  },
+  "configs": {
+    "S": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\config-S.json",
+      "bytes": 3022,
+      "sha256": "baf9176236dcfe62209082a700efb0895c617f789b0b5de5f0973b41dc0e2e39",
+      "pipeline_slots": 1,
+      "defer_decode_until_next_forward": false
+    },
+    "U": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\config-U.json",
+      "bytes": 3022,
+      "sha256": "5f127b03e9ae14ba8a479cda317738ec9308e101893cabdc6cfe728a6da3a819",
+      "pipeline_slots": 2,
+      "defer_decode_until_next_forward": false
+    },
+    "D": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\config-D.json",
+      "bytes": 3021,
+      "sha256": "cd3607ca4a01c929ae7f46c2fc2f6de6f6c0f7c00bf6c7d2eaa53cfc0851b967",
+      "pipeline_slots": 2,
+      "defer_decode_until_next_forward": true
+    }
+  },
+  "run_order": [
+    "S",
+    "U",
+    "D",
+    "U",
+    "D",
+    "S",
+    "D",
+    "S",
+    "U"
+  ],
+  "balanced_positions": {
+    "S": [
+      1,
+      6,
+      8
+    ],
+    "U": [
+      2,
+      4,
+      9
+    ],
+    "D": [
+      3,
+      5,
+      7
+    ]
+  },
+  "trace_disabled": true,
+  "host_commands": {
+    "identity": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": ""
+    },
+    "cpu_online": {
+      "command": "cat /sys/devices/system/cpu/online",
+      "exit_status": 0,
+      "elapsed_s": 0.015000000013969839,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    "runtime_sha": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "exit_status": 0,
+      "elapsed_s": 0.07899999999790452,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": ""
+    },
+    "ps_pre": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.030999999988125637,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n  686 root     [kworker/u2:1-fl]\n 1310 root     [kworker/0:0H-mm]\n 1472 root     [kworker/0:1-eve]\n 1648 root     [kworker/u2:0-ex]\n 1651 root     [kworker/0:2H]\n 1714 root     [kworker/0:2-eve]\n 1746 root     [kworker/0:0-eve]\n 1751 root     sshd: root@notty\n 1758 root     ps\n",
+      "stderr": "",
+      "forbidden_processes": []
+    },
+    "temperature_pre": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.015000000013969839,
+      "stdout": "57031\n",
+      "stderr": ""
+    },
+    "create_remote": {
+      "command": "mkdir -p /root/npu-defer-formal-20261103T081310-79c95d0b/frames",
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "",
+      "stderr": ""
+    },
+    "upload_sha256": {
+      "command": "sha256sum /root/npu-defer-formal-20261103T081310-79c95d0b/algorithm_load_test /root/npu-defer-formal-20261103T081310-79c95d0b/model-c.cvimodel /root/npu-defer-formal-20261103T081310-79c95d0b/poses.json /root/npu-defer-formal-20261103T081310-79c95d0b/terrain.sah.rmtmap /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000006.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000300.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000700.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000842.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001100.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001400.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001600.ppm /root/npu-defer-formal-20261103T081310-79c95d0b/config-S.json /root/npu-defer-formal-20261103T081310-79c95d0b/config-U.json /root/npu-defer-formal-20261103T081310-79c95d0b/config-D.json",
+      "exit_status": 0,
+      "elapsed_s": 5.10999999998603,
+      "stdout": "fb844253197ccc6223fbea9be8df585700e72474b3ee6bc01ceb15ed2ef08f36  /root/npu-defer-formal-20261103T081310-79c95d0b/algorithm_load_test\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/npu-defer-formal-20261103T081310-79c95d0b/model-c.cvimodel\n434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f  /root/npu-defer-formal-20261103T081310-79c95d0b/poses.json\n97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6  /root/npu-defer-formal-20261103T081310-79c95d0b/terrain.sah.rmtmap\ndba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000006.ppm\n3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000300.ppm\n74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000700.ppm\n142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000842.ppm\n51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001100.ppm\n9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001400.ppm\n684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb  /root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001600.ppm\nbaf9176236dcfe62209082a700efb0895c617f789b0b5de5f0973b41dc0e2e39  /root/npu-defer-formal-20261103T081310-79c95d0b/config-S.json\n5f127b03e9ae14ba8a479cda317738ec9308e101893cabdc6cfe728a6da3a819  /root/npu-defer-formal-20261103T081310-79c95d0b/config-U.json\ncd3607ca4a01c929ae7f46c2fc2f6de6f6c0f7c00bf6c7d2eaa53cfc0851b967  /root/npu-defer-formal-20261103T081310-79c95d0b/config-D.json\n",
+      "stderr": ""
+    }
+  },
+  "runs": [
+    {
+      "ordinal": 1,
+      "config": "S",
+      "started": "2026-11-03T08:13:32.852512+08:00",
+      "finished": "2026-11-03T08:13:32.868066+08:00",
+      "execution": {
+        "command": "unset NPU_SLOT_TRACE_PATH\nexport LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib\nexec /root/npu-defer-formal-20261103T081310-79c95d0b/algorithm_load_test --vision-backend npu --npu-config /root/npu-defer-formal-20261103T081310-79c95d0b/config-S.json --frames-dir /root/npu-defer-formal-20261103T081310-79c95d0b/frames --frames-preload 1 --terrain /root/npu-defer-formal-20261103T081310-79c95d0b/terrain.sah.rmtmap --poses /root/npu-defer-formal-20261103T081310-79c95d0b/poses.json --mode paced --camera-hz 30 --tof-hz 15 --seconds 20 --output /root/npu-defer-formal-20261103T081310-79c95d0b/run-01-S.json >/root/npu-defer-formal-20261103T081310-79c95d0b/run-01-S.stdout.txt 2>/root/npu-defer-formal-20261103T081310-79c95d0b/run-01-S.stderr.txt",
+        "exit_status": 126,
+        "elapsed_s": 0.014999999984866008,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "cleanup": {},
+  "error": "RuntimeError: run-01-S failed with exit 126",
+  "remote_retained": "/root/npu-defer-formal-20261103T081310-79c95d0b",
+  "rescue": [
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/run-01-S.stdout.txt",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\run-01-S.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/poses.json",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\poses.json",
+      "bytes": 356942,
+      "sha256": "434676823c2793466884e1330b233e8a4c25a4d0d7e551d8a5795ac870e0e95f"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/config-D.json",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\config-D.json",
+      "bytes": 3021,
+      "sha256": "cd3607ca4a01c929ae7f46c2fc2f6de6f6c0f7c00bf6c7d2eaa53cfc0851b967"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/run-01-S.stderr.txt",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\run-01-S.stderr.txt",
+      "bytes": 105,
+      "sha256": "34af99f7e45b09d0e6fd50ce1255855089cc79eb23cdd5889bc81b6824aa952c"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/algorithm_load_test",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\algorithm_load_test",
+      "bytes": 2317816,
+      "sha256": "fb844253197ccc6223fbea9be8df585700e72474b3ee6bc01ceb15ed2ef08f36"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/terrain.sah.rmtmap",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\terrain.sah.rmtmap",
+      "bytes": 40881892,
+      "sha256": "97c4700f0225c21f7d50f19362a382adbc8333e3fbf045a86139de0fd26fedb6"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/config-U.json",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\config-U.json",
+      "bytes": 3022,
+      "sha256": "5f127b03e9ae14ba8a479cda317738ec9308e101893cabdc6cfe728a6da3a819"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/model-c.cvimodel",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\model-c.cvimodel",
+      "bytes": 3637520,
+      "sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/config-S.json",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\config-S.json",
+      "bytes": 3022,
+      "sha256": "baf9176236dcfe62209082a700efb0895c617f789b0b5de5f0973b41dc0e2e39"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000700.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_000700.ppm",
+      "bytes": 921631,
+      "sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001400.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_001400.ppm",
+      "bytes": 921632,
+      "sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000006.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_000006.ppm",
+      "bytes": 921629,
+      "sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000842.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_000842.ppm",
+      "bytes": 921631,
+      "sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001600.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_001600.ppm",
+      "bytes": 921632,
+      "sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_000300.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_000300.ppm",
+      "bytes": 921631,
+      "sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463"
+    },
+    {
+      "remote": "/root/npu-defer-formal-20261103T081310-79c95d0b/frames/frame_001100.ppm",
+      "local": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\formal-balanced\\formal-run-20261103T081310-79c95d0b\\remote-rescue\\frames\\frame_001100.ppm",
+      "bytes": 921632,
+      "sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721"
+    }
+  ],
+  "finished": "2026-11-03T08:13:48.196683+08:00"
+}

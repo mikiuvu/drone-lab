@@ -1,0 +1,87 @@
+{
+  "head": "13265433224f1e7d9b5a2feaf4ff7f83088c2ca3",
+  "index_count": 0,
+  "dirty_hash_matches": 12,
+  "dirty_hash_total": 12,
+  "dirty_hashes": [
+    {
+      "path": ".vscode/settings.json",
+      "expected": "b11b0802b9b25a3ba32942897cd5545545cd5d8b4d7c5ccce42feadb13f79b07",
+      "actual": "b11b0802b9b25a3ba32942897cd5545545cd5d8b4d7c5ccce42feadb13f79b07",
+      "match": true
+    },
+    {
+      "path": "simulation/companion/CMakeLists.txt",
+      "expected": "4bf4f7c6d80b2f336f9b271b108878a983826501bfacd3d214903f822c2a7835",
+      "actual": "4bf4f7c6d80b2f336f9b271b108878a983826501bfacd3d214903f822c2a7835",
+      "match": true
+    },
+    {
+      "path": "simulation/companion/src/runner.cpp",
+      "expected": "45dfe0ecdbd038368c0e44ff30316a931bc4db1b094f70214562e51a9ce12a41",
+      "actual": "45dfe0ecdbd038368c0e44ff30316a931bc4db1b094f70214562e51a9ce12a41",
+      "match": true
+    },
+    {
+      "path": "simulation/contact_evaluation.py",
+      "expected": "e92c3c85f698378f76e2f5433441482fb458c69d42374ac7c671ff6ecb5bda96",
+      "actual": "e92c3c85f698378f76e2f5433441482fb458c69d42374ac7c671ff6ecb5bda96",
+      "match": true
+    },
+    {
+      "path": "simulation/docs/drone-visual-mesh.md",
+      "expected": "ddc715c001d01b1969db0a2b583067377c81e606215449ed0da624959cb86eb9",
+      "actual": "ddc715c001d01b1969db0a2b583067377c81e606215449ed0da624959cb86eb9",
+      "match": true
+    },
+    {
+      "path": "simulation/docs/visual-armor.html",
+      "expected": "243b41567c8e0b4f7e979d336fe1f88591085d20bcdc13df26da73f1436225fa",
+      "actual": "243b41567c8e0b4f7e979d336fe1f88591085d20bcdc13df26da73f1436225fa",
+      "match": true
+    },
+    {
+      "path": "simulation/evaluate_linux.py",
+      "expected": "929ba42798c1127af460b0689a1bd08bde6e0b097127723d2033746e9a0591c9",
+      "actual": "929ba42798c1127af460b0689a1bd08bde6e0b097127723d2033746e9a0591c9",
+      "match": true
+    },
+    {
+      "path": "simulation/launch_linux.py",
+      "expected": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+      "actual": "514fbc34590b5a453c0bd8edf7b0f2aeb67c5484ddf07851f15b35cd15110e33",
+      "match": true
+    },
+    {
+      "path": "simulation/maps/rmuc_2026_sentry26.json",
+      "expected": "a4c75f01f106c75563c51a171b2c54cd8c9fa469a93126e82dd571840c59f25f",
+      "actual": "a4c75f01f106c75563c51a171b2c54cd8c9fa469a93126e82dd571840c59f25f",
+      "match": true
+    },
+    {
+      "path": "simulation/moving_armor.py",
+      "expected": "bf6b262a7194be3a5dee95341a93428c98ac3accc6b314261097fe2e9392c352",
+      "actual": "bf6b262a7194be3a5dee95341a93428c98ac3accc6b314261097fe2e9392c352",
+      "match": true
+    },
+    {
+      "path": "simulation/tests/test_moving_armor.py",
+      "expected": "1d63b7f9ee5ddc05129fbdc74566c5f5050dc7543b331d845776b1f4b8dc99e7",
+      "actual": "1d63b7f9ee5ddc05129fbdc74566c5f5050dc7543b331d845776b1f4b8dc99e7",
+      "match": true
+    },
+    {
+      "path": "simulation/trial_report.py",
+      "expected": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+      "actual": "94332a37e5715fcd0ab17a71b2def51d75cf63495aeb76ca13ccc156704bc8df",
+      "match": true
+    }
+  ],
+  "npu_source_diff": true,
+  "npu_paths_checked": [
+    "simulation/companion/src/npu_vision.cpp",
+    "simulation/companion/src/vision_worker.cpp",
+    "simulation/research/npu_armor_decode.cpp"
+  ],
+  "current_normal_binary_sha256": "660cd380ca7a1fb4f15928878530a0ca37e959e83d33124f6d952cfa563943ae"
+}

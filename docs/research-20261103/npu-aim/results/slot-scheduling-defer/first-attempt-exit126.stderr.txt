@@ -1,0 +1,1 @@
+sh: exec: line 2: /root/npu-defer-formal-20261103T081310-79c95d0b/algorithm_load_test: Permission denied

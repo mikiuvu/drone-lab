@@ -1,0 +1,16 @@
+{
+  "kind": "cmake-build",
+  "argv": [
+    "/usr/bin/cmake",
+    "--build",
+    "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/slot-scheduling-audit/defer-prototype/production-integration/normal-build-rvv",
+    "--target",
+    "algorithm_load_test",
+    "--parallel",
+    "2"
+  ],
+  "exit_status": 0,
+  "elapsed_s": 50.534174,
+  "stdout_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\normal-rvv-build.stdout.txt",
+  "stderr_path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\normal-rvv-build.stderr.txt"
+}

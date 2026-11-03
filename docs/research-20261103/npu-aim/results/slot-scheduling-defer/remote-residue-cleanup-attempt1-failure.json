@@ -1,0 +1,47 @@
+{
+  "action": "explicit-file-cleanup",
+  "trees": {
+    "/root/npu-defer-regression-20261103T003531-122b655c": {
+      "before": {
+        "files": [
+          "test_npu_defer",
+          "test_npu_vision",
+          "test_vision_worker"
+        ],
+        "directories": []
+      }
+    },
+    "/root/npu-defer-regression-20261103T003552-340b5119": {
+      "before": {
+        "files": [
+          "test_npu_defer",
+          "test_npu_vision",
+          "test_vision_worker"
+        ],
+        "directories": []
+      }
+    },
+    "/root/\\mnt\\d\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\slot-scheduling-audit\\defer-prototype\\production-integration\\test-build": {
+      "before": {
+        "files": [],
+        "directories": []
+      }
+    }
+  },
+  "mock": {
+    "before": {
+      "files": [
+        "libmock_cviruntime.so"
+      ],
+      "directories": []
+    }
+  },
+  "deleted": false,
+  "hash_command": {
+    "command": "sha256sum /root/npu-defer-regression-20261103T003531-122b655c/test_npu_defer /root/npu-defer-regression-20261103T003531-122b655c/test_npu_vision /root/npu-defer-regression-20261103T003531-122b655c/test_vision_worker /root/npu-defer-regression-20261103T003552-340b5119/test_npu_defer /root/npu-defer-regression-20261103T003552-340b5119/test_npu_vision /root/npu-defer-regression-20261103T003552-340b5119/test_vision_worker '/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/slot-scheduling-audit/defer-prototype/production-integration/test-build/libmock_cviruntime.so'",
+    "exit_status": 0,
+    "stdout": "923df331d16fbad60c28ebaeb72d2838f9d6b6ba6a22185d9616a2ab666648ce  /root/npu-defer-regression-20261103T003531-122b655c/test_npu_defer\nbc5a67eac02eeb2af68d4cfe48668c63920eff77ead650d391cbd39ee02f28ed  /root/npu-defer-regression-20261103T003531-122b655c/test_npu_vision\naea04eef90db76261114ccde40bc517ae5cc64be1b190cbed15bd18292e58504  /root/npu-defer-regression-20261103T003531-122b655c/test_vision_worker\n923df331d16fbad60c28ebaeb72d2838f9d6b6ba6a22185d9616a2ab666648ce  /root/npu-defer-regression-20261103T003552-340b5119/test_npu_defer\nbc5a67eac02eeb2af68d4cfe48668c63920eff77ead650d391cbd39ee02f28ed  /root/npu-defer-regression-20261103T003552-340b5119/test_npu_vision\naea04eef90db76261114ccde40bc517ae5cc64be1b190cbed15bd18292e58504  /root/npu-defer-regression-20261103T003552-340b5119/test_vision_worker\n09b07cfbc632cb4de482480df386b33bca617688f61bfdf6378f9450575a9204  /mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/slot-scheduling-audit/defer-prototype/production-integration/test-build/libmock_cviruntime.so\n",
+    "stderr": ""
+  },
+  "error": "KeyError: 'libmock_cviruntime.so'"
+}
