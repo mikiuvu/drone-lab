@@ -13,6 +13,10 @@
 
 #include <Eigen/Core>
 #include <array>
+#ifdef COMPANION_DEFER_TEST_HOOKS
+#include <cstdint>
+#include <functional>
+#endif
 #include <nlohmann/json.hpp>
 #include <optional>
 #include <string>
@@ -42,6 +46,9 @@ constexpr drone_sim::research::ArmorSelfColor kArmorSelfColorUnspecified =
  *       默认 kArmorSelfColorUnspecified 会被校验拒绝，缺字段不自动沿用离线演示的 both。
  *       pipeline_slots 为常驻检测器槽数：1 使用原有单线程链路，2 使用两个独立检测器、一个
  *       前向线程和一个解码/PnP 线程；两种取值下都只保留一份外部待处理帧。
+ *       defer_decode_until_next_forward 为 false 时保持原有双槽调度；为 true 时，若下一帧已在
+ *       内存且存在空闲槽，上一帧 decode/PnP 延后到下一帧预处理完成、SDK forward 前。
+ *       最后一帧、无空闲槽及文件加载等路径立即解码。
  */
 struct NpuVisionConfig {
   std::string model_path;
@@ -66,6 +73,19 @@ struct NpuVisionConfig {
   std::vector<int> allowed_class_ids;
   int anchor_class_id{-1};
   int pipeline_slots{1};
+  bool defer_decode_until_next_forward{false};
+#ifdef COMPANION_DEFER_TEST_HOOKS
+  int test_decode_delay_ms{0};
+  int test_throw_decode_sequence{-1};
+  int test_defer_arm_delay_ms{0};
+  bool test_throw_after_defer_arm{false};
+  std::uint64_t test_pause_decode_wait_sequence{0};
+  std::function<void()> test_after_defer_arm;
+  std::function<void()> test_before_decode_wait;
+  std::function<void()> test_before_defer_release;
+  std::function<void()> test_after_unlocked_defer_release;
+  bool test_unlocked_defer_release{false};
+#endif
 };
 
 /**
@@ -83,7 +103,8 @@ void validateNpuVisionConfig(const NpuVisionConfig& config);
  *        small_object_points_m、large_object_points_m、object_points_definition、
  *        camera_to_body_rotation、camera_to_body_translation_m、position_variance_m2 必须显式给出。
  *        my_color 必须显式给出；library_path、score_threshold、nms_threshold、
- *        allowed_class_ids、anchor_class_id、pipeline_slots 可选。
+ *        allowed_class_ids、anchor_class_id、pipeline_slots、
+ *        defer_decode_until_next_forward 可选。
  * @throw std::invalid_argument 字段缺失、类型或长度不符，或校验失败。
  */
 NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node);

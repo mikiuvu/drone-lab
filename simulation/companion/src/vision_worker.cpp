@@ -8,6 +8,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <deque>
+#include <functional>
 #include <mutex>
 #include <stdexcept>
 #include <thread>
@@ -268,11 +269,17 @@ struct VisionWorker::Impl {
     Completed done;
   };
   int pipeline_slots{1};
+  bool defer_decode_until_next_forward{false};
   std::array<std::unique_ptr<NpuSlot>, 2> npu_slots;
   std::deque<std::unique_ptr<NpuJob>> npu_ready;
   std::mutex pipeline_mutex;
   std::condition_variable pipeline_wake, decode_wake;
   bool pipeline_stopping{false};
+#ifdef COMPANION_DEFER_TEST_HOOKS
+  std::atomic<bool> decode_permit{true};
+#else
+  bool decode_permit{true};
+#endif
   std::atomic<bool> decode_active{false};
   std::thread infer_thread, decode_thread;
 #endif
@@ -281,7 +288,8 @@ struct VisionWorker::Impl {
   }
 #ifdef COMPANION_WITH_CVI_NPU
   Impl(NpuVisionConfig config, bool record)
-      : asynchronous(true), record_timings(record), pipeline_slots(config.pipeline_slots) {
+      : asynchronous(true), record_timings(record), pipeline_slots(config.pipeline_slots),
+        defer_decode_until_next_forward(config.defer_decode_until_next_forward) {
     if (pipeline_slots == 1) {
       npu = std::make_unique<NpuContext>(std::move(config));
       thread = std::thread([this] { run(); });
@@ -359,6 +367,20 @@ struct VisionWorker::Impl {
       if (!npu_slots[index]->busy) return index;
     return -1;
   }
+  bool decodePermit() const {
+#ifdef COMPANION_DEFER_TEST_HOOKS
+    return decode_permit.load(std::memory_order_acquire);
+#else
+    return decode_permit;
+#endif
+  }
+  void setDecodePermit(bool permit) {
+#ifdef COMPANION_DEFER_TEST_HOOKS
+    decode_permit.store(permit, std::memory_order_release);
+#else
+    decode_permit = permit;
+#endif
+  }
   void markFatal(const char* message) noexcept {
     stopPipelineThreads();
     try {
@@ -385,6 +407,7 @@ struct VisionWorker::Impl {
       {
         std::lock_guard<std::mutex> lock(pipeline_mutex);
         pipeline_stopping = true;
+        setDecodePermit(true);
       }
       pipeline_wake.notify_all();
       decode_wake.notify_all();
@@ -441,6 +464,37 @@ struct VisionWorker::Impl {
       stats.worker_nice = 5;
     }
 #endif
+    bool deferred_decode_active = false;
+    auto release_deferred_decode = [&]() noexcept {
+      if (!deferred_decode_active) return;
+      deferred_decode_active = false;
+      try {
+#ifdef COMPANION_DEFER_TEST_HOOKS
+        const auto& config = npu_slots[0]->context->config;
+        if (config.test_before_defer_release) config.test_before_defer_release();
+        if (config.test_unlocked_defer_release) {
+          setDecodePermit(true);
+          decode_wake.notify_one();
+          if (config.test_after_unlocked_defer_release)
+            config.test_after_unlocked_defer_release();
+          return;
+        }
+#endif
+        {
+          std::lock_guard<std::mutex> lock(pipeline_mutex);
+          setDecodePermit(true);
+        }
+        decode_wake.notify_one();
+      } catch (...) {
+        markFatal("deferred decode release failed");
+        decode_wake.notify_all();
+      }
+    };
+    struct DeferredDecodeGuard {
+      std::function<void()> release;
+      ~DeferredDecodeGuard() noexcept { release(); }
+    } deferred_guard{release_deferred_decode};
+
     for (;;) {
       int slot_index = -1;
       {
@@ -476,10 +530,17 @@ struct VisionWorker::Impl {
       auto job = std::make_unique<NpuJob>();
       job->slot_index = slot_index;
       job->request = std::move(*request);
+#ifdef COMPANION_DEFER_TEST_HOOKS
+      const std::uint64_t job_sequence = job->request.sequence;
+#endif
       job->started = Clock::now();
+      if (deferred_decode_active && !job->request.image)
+        release_deferred_decode();
       try {
         auto prepared = prepareNpu(job->request, *npu_slots[slot_index]->context);
         job->done = std::move(prepared.done);
+        if (deferred_decode_active && !prepared.can_infer)
+          release_deferred_decode();
         if (prepared.can_infer) {
           const auto& image = *prepared.image;
           const drone_sim::research::ArmorImage view{
@@ -489,7 +550,9 @@ struct VisionWorker::Impl {
             ++stats.forward_decode_overlap_samples;
           }
           auto inference = npu_slots[slot_index]->context->detector.beginInfer(
-              view, image.rgb.size(), npu_slots[slot_index]->context->config.decode);
+              view, image.rgb.size(), npu_slots[slot_index]->context->config.decode,
+              [&] { release_deferred_decode(); });
+          release_deferred_decode();
           if (inference.token) {
             job->inference =
                 std::make_unique<drone_sim::research::NpuArmorInferenceStart>(
@@ -503,11 +566,13 @@ struct VisionWorker::Impl {
           }
         }
       } catch (const std::exception& error) {
+        release_deferred_decode();
         job->done.result.stamp = job->request.stamp;
         job->done.result.sequence = job->request.sequence;
         job->done.result.npu = true;
         job->done.result.error = error.what();
       } catch (...) {
+        release_deferred_decode();
         job->done.result.stamp = job->request.stamp;
         job->done.result.sequence = job->request.sequence;
         job->done.result.npu = true;
@@ -516,14 +581,25 @@ struct VisionWorker::Impl {
 
       bool queued = false;
       int ready_size = 0;
+      bool defer_this_ready = false;
+      bool pending_has_image = false;
+      {
+        std::lock_guard<std::mutex> lock(mutex);
+        pending_has_image = pending.has_value() && pending->image != nullptr;
+      }
       {
         std::lock_guard<std::mutex> lock(pipeline_mutex);
         if (!pipeline_stopping) {
           npu_ready.push_back(std::move(job));
           ready_size = static_cast<int>(npu_ready.size());
           queued = true;
+          defer_this_ready =
+              defer_decode_until_next_forward && pending_has_image &&
+              freeSlotLocked() >= 0;
+          setDecodePermit(!defer_this_ready);
         } else {
           npu_slots[slot_index]->busy = false;
+          setDecodePermit(true);
           pipeline_wake.notify_all();
         }
       }
@@ -532,7 +608,22 @@ struct VisionWorker::Impl {
         stats.max_ready = std::max<uint64_t>(stats.max_ready, ready_size);
       }
       if (!queued) return;
-      decode_wake.notify_one();
+      if (defer_this_ready) {
+        deferred_decode_active = true;
+#ifdef COMPANION_DEFER_TEST_HOOKS
+        const auto& config = npu_slots[slot_index]->context->config;
+        if (config.test_pause_decode_wait_sequence == job_sequence)
+          decode_wake.notify_one();
+        if (config.test_after_defer_arm) config.test_after_defer_arm();
+        if (config.test_defer_arm_delay_ms > 0)
+          std::this_thread::sleep_for(
+              std::chrono::milliseconds(config.test_defer_arm_delay_ms));
+        if (config.test_throw_after_defer_arm)
+          throw std::runtime_error("test fatal after defer arm");
+#endif
+      } else {
+        decode_wake.notify_one();
+      }
     }
   }
   void runDecode() {
@@ -546,9 +637,23 @@ struct VisionWorker::Impl {
       std::unique_ptr<NpuJob> job;
       {
         std::unique_lock<std::mutex> lock(pipeline_mutex);
-        decode_wake.wait(lock, [&] {
-          return pipeline_stopping || !npu_ready.empty();
-        });
+        for (;;) {
+          if (pipeline_stopping ||
+              (!npu_ready.empty() && decodePermit()))
+            break;
+#ifdef COMPANION_DEFER_TEST_HOOKS
+          if (!npu_ready.empty()) {
+            const NpuJob& front = *npu_ready.front();
+            const auto& config =
+                npu_slots[front.slot_index]->context->config;
+            if (front.request.sequence ==
+                    config.test_pause_decode_wait_sequence &&
+                config.test_before_decode_wait)
+              config.test_before_decode_wait();
+          }
+#endif
+          decode_wake.wait(lock);
+        }
         if (pipeline_stopping) return;
         job = std::move(npu_ready.front());
         npu_ready.pop_front();
@@ -558,6 +663,14 @@ struct VisionWorker::Impl {
       try {
         if (job->inference && job->inference->token) {
           auto& context = *npu_slots[job->slot_index]->context;
+#ifdef COMPANION_DEFER_TEST_HOOKS
+          if (context.config.test_decode_delay_ms > 0)
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds(context.config.test_decode_delay_ms));
+          if (job->request.sequence ==
+              static_cast<std::uint64_t>(context.config.test_throw_decode_sequence))
+            throw std::runtime_error("test decode failure");
+#endif
           auto frame = context.detector.finishInfer(
               std::move(*job->inference->token));
           applyNpuFrame(job->request, context, std::move(frame), job->done);

@@ -120,7 +120,8 @@ NpuArmorDetector::InferenceToken::operator bool() const noexcept {
 
 NpuArmorInferenceStart NpuArmorDetector::beginInfer(
     const ArmorImage &image, std::size_t rgb_bytes,
-    const ArmorDecodeOptions &options) {
+    const ArmorDecodeOptions &options,
+    const std::function<void()> &before_forward) {
   // pending 检查必须先于任何运行时张量或元数据访问。
   const std::uint64_t lease_id = impl_->AcquireLease();
   struct LeaseGuard {
@@ -198,6 +199,7 @@ NpuArmorInferenceStart NpuArmorDetector::beginInfer(
     throw std::runtime_error("armor input direct write failed");
   }
 
+  if (before_forward) before_forward();
   const auto forward_begin = Clock::now();
   impl_->runtime.forward();
   const double forward_ms = ElapsedMs(forward_begin);

@@ -396,10 +396,22 @@ void CheckConfigValidation() {
   assert(parsed.small_object_points_m[0] == kSmallPlate[0]);
   assert(parsed.anchor_class_id == -1 && parsed.allowed_class_ids.empty());
   assert(parsed.pipeline_slots == 1);
+  assert(!parsed.defer_decode_until_next_forward);
 
   auto two_slots = ValidJson();
   two_slots["pipeline_slots"] = 2;
   assert(parseNpuVisionConfig(two_slots).pipeline_slots == 2);
+  auto deferred = two_slots;
+  deferred["defer_decode_until_next_forward"] = true;
+  assert(parseNpuVisionConfig(deferred).defer_decode_until_next_forward);
+  auto deferred_single_slot = ValidJson();
+  deferred_single_slot["defer_decode_until_next_forward"] = true;
+  ExpectThrows("defer_requires_two_slots",
+               [&] { parseNpuVisionConfig(deferred_single_slot); });
+  auto deferred_wrong_type = two_slots;
+  deferred_wrong_type["defer_decode_until_next_forward"] = "true";
+  ExpectThrows("defer_wrong_type",
+               [&] { parseNpuVisionConfig(deferred_wrong_type); });
   auto zero_slots = ValidJson();
   zero_slots["pipeline_slots"] = 0;
   ExpectThrows("pipeline_slots_zero", [&] { parseNpuVisionConfig(zero_slots); });

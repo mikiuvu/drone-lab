@@ -15,6 +15,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -88,6 +89,8 @@ class NpuArmorDetector {
    * @param options 解码参数；features 须为 21，candidates 须为 6300，tensor_length 为 0 或
    *        真实输出元素数，score_threshold 与 nms_threshold 须有限且落在 [0,1]，my_color
    *        须为 kRed、kBlue 或 kBoth。
+   * @param before_forward 输入张量写完后的同步回调；用于在 SDK forward 前放行上一帧 CPU 解码。
+   *        回调抛出的异常与 forward 异常采用相同传播规则。
    * @return 前置验证失败时 validation.ok=false、token 为空、stage_ms 全为 -1，不读取张量；
    *         成功时 validation.ok=true、stage_ms[0..1] 为 preprocess/forward，token 非空。
    * @throw std::logic_error 同一实例已有未消费 token。
@@ -96,7 +99,8 @@ class NpuArmorDetector {
    *       暴露裸指针。
    */
   NpuArmorInferenceStart beginInfer(const ArmorImage &image, std::size_t rgb_bytes,
-                                    const ArmorDecodeOptions &options);
+                                    const ArmorDecodeOptions &options,
+                                    const std::function<void()> &before_forward = {});
 
   /**
    * @brief 消费 token，仅执行 CPU decode。

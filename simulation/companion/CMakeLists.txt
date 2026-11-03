@@ -9,6 +9,10 @@ option(COMPANION_BUILD_RUNNER "Build the UDP/MAVLink desktop companion runner" O
 option(COMPANION_BUILD_TESTS "Build companion algorithm tests" ON)
 option(COMPANION_BUILD_LOAD_TEST "Build the recorded-input algorithm load test" OFF)
 option(COMPANION_WITH_CVI_NPU "Build the CVI NPU armor vision backend" OFF)
+option(COMPANION_DEFER_TEST_HOOKS "Enable defer-decode lifecycle test hooks" OFF)
+if(COMPANION_DEFER_TEST_HOOKS AND (NOT COMPANION_BUILD_TESTS OR NOT COMPANION_WITH_CVI_NPU))
+  message(FATAL_ERROR "COMPANION_DEFER_TEST_HOOKS requires tests and the CVI NPU backend")
+endif()
 if(CMAKE_CROSSCOMPILING)
   option(COMPANION_WITH_OPENCV "Build OpenCV RM armor detection" OFF)
 else()
@@ -120,6 +124,9 @@ if(COMPANION_WITH_CVI_NPU)
   target_compile_features(companion_npu_vision PUBLIC cxx_std_17)
   # 该宏公开 NPU 构造与配置声明；VisionResult 的 NPU 字段无条件存在，不随该宏变化。
   target_compile_definitions(companion_npu_vision PUBLIC COMPANION_WITH_CVI_NPU=1)
+  if(COMPANION_DEFER_TEST_HOOKS)
+    target_compile_definitions(companion_npu_vision PUBLIC COMPANION_DEFER_TEST_HOOKS=1)
+  endif()
   target_compile_options(companion_npu_vision PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>)
 
@@ -255,6 +262,32 @@ if(COMPANION_BUILD_TESTS)
     target_compile_definitions(test_npu_vision PRIVATE
       MOCK_CVIRUNTIME_PATH="$<TARGET_FILE:mock_cviruntime>")
     add_test(NAME npu_vision COMMAND test_npu_vision)
+    if(COMPANION_DEFER_TEST_HOOKS)
+      add_executable(test_npu_defer ../tests/test_npu_defer.cpp)
+      target_compile_options(test_npu_defer PRIVATE -UNDEBUG)
+      target_link_libraries(test_npu_defer PRIVATE
+        companion_npu_vision companion_vision_worker)
+      add_dependencies(test_npu_defer mock_cviruntime)
+      target_compile_definitions(test_npu_defer PRIVATE
+        MOCK_CVIRUNTIME_PATH="$<TARGET_FILE:mock_cviruntime>")
+      foreach(defer_case
+          normal
+          last_empty
+          invalid_next
+          begin_infer_validation_reject
+          forward_failure
+          file_backed_next
+          release_wait_race_locked
+          release_wait_race_unlocked_control
+          decode_failure
+          no_free_slot
+          stop
+          fatal)
+        add_test(NAME defer_${defer_case}
+                 COMMAND test_npu_defer ${defer_case})
+        set_tests_properties(defer_${defer_case} PROPERTIES TIMEOUT 30)
+      endforeach()
+    endif()
   endif()
   add_executable(test_variable_team ../tests/test_variable_team.cpp)
   target_compile_options(test_variable_team PRIVATE -UNDEBUG)

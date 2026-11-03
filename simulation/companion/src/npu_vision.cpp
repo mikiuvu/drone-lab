@@ -239,6 +239,9 @@ void validateNpuVisionConfig(const NpuVisionConfig& config) {
         "companion.vision.npu.anchor_class_id must be listed in allowed_class_ids");
   if (config.pipeline_slots != 1 && config.pipeline_slots != 2)
     throw std::invalid_argument("companion.vision.npu.pipeline_slots must be 1 or 2");
+  if (config.defer_decode_until_next_forward && config.pipeline_slots != 2)
+    throw std::invalid_argument(
+        "companion.vision.npu.defer_decode_until_next_forward requires pipeline_slots=2");
 }
 
 NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node) {
@@ -274,6 +277,13 @@ NpuVisionConfig parseNpuVisionConfig(const nlohmann::json& node) {
     config.anchor_class_id = RequireInteger(node, "anchor_class_id");
   if (node.contains("pipeline_slots"))
     config.pipeline_slots = RequireInteger(node, "pipeline_slots");
+  if (node.contains("defer_decode_until_next_forward")) {
+    const auto& value = node.at("defer_decode_until_next_forward");
+    if (!value.is_boolean())
+      throw std::invalid_argument(
+          FieldError("defer_decode_until_next_forward", "must be a boolean"));
+    config.defer_decode_until_next_forward = value.get<bool>();
+  }
   if (node.contains("score_threshold"))
     config.decode.score_threshold = static_cast<float>(RequireNumber(node, "score_threshold"));
   if (node.contains("nms_threshold"))

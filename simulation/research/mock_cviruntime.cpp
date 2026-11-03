@@ -9,6 +9,7 @@
  */
 #include <cstddef>
 #include <cstdint>
+#include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -44,9 +45,11 @@ struct ModelContext {
   alignas(float) uint8_t input_storage[kImageCount * sizeof(float)]{};
   float output_storage[kOutputCount]{};
   std::size_t frame{0};
+  std::size_t forward_calls{0};
 };
 
 std::mutex g_trace_mutex;
+std::atomic<std::size_t> g_fail_second_forward_calls{0};
 
 void Trace(const char *line) {
   const char *path = std::getenv("NPU_RUNTIME_MOCK_TRACE");
@@ -302,15 +305,22 @@ CVI_RC CVI_NN_Forward(CVI_MODEL_HANDLE model, CVI_TENSOR inputs[], int32_t input
   auto *context = FromHandle(model);
   Trace("forward");
   if (context == nullptr) return 9;
-  if (context->scenario.rfind("tensor-file:", 0) == 0) {
+  ++context->forward_calls;
+  const bool fail_second =
+      context->scenario.rfind("tensor-file-fail-second:", 0) == 0;
+  if (fail_second &&
+      g_fail_second_forward_calls.fetch_add(1, std::memory_order_relaxed) + 1 == 2)
+    return 8;
+  if (context->scenario.rfind("tensor-file:", 0) == 0 || fail_second) {
     // 张量句柄仍按真实 ABI 核对；输入内容由调用方决定，本场景不做像素校验。
     if (inputs != &context->input || outputs != &context->output ||
         input_num != 1 || output_num != 1) {
       Trace("input_mismatch");
       return 9;
     }
-    const std::string path =
-        context->scenario.substr(std::strlen("tensor-file:"));
+    const char *prefix =
+        fail_second ? "tensor-file-fail-second:" : "tensor-file:";
+    const std::string path = context->scenario.substr(std::strlen(prefix));
     if (path.empty() || path.front() != '/') return 10;
     std::FILE *file = std::fopen(path.c_str(), "rb");
     if (file == nullptr) return 10;
