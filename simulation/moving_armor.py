@@ -97,9 +97,12 @@ def add_moving_armor(world, config, output=None, source=None):
     node(node(node(housing, "surface"), "contact"), "collide_bitmask", 2)
     # 关节约束板与原轨道的相对运动，避免两份原装配接触网格互相挤压；飞机仍与二者碰撞。
     node(node(node(plate_collision, "surface"), "contact"), "collide_bitmask", 2)
+    # 板面压力开关：接触系统按 update_rate 发布板面受力，评估器按力度门限判定命中。
+    # gz 的 contact 传感器忽略 <topic>，实际话题固定为
+    # /world/<world>/model/enemy_base_moving_armor/link/armor/sensor/armor_contact/contact。
     sensor = node(armor, "sensor", name="armor_contact", type="contact")
     node(sensor, "always_on", "true")
-    node(sensor, "topic", "/evaluation/enemy_base_moving_armor/contacts")
+    node(sensor, "update_rate", 200)
     node(node(sensor, "contact"), "collision", "armor_plate")
     stationary = config["moving_armor"].get("motion_profile") == "fixed"
     joint = node(model, "joint", name="armor_slide", type="fixed" if stationary else "prismatic")

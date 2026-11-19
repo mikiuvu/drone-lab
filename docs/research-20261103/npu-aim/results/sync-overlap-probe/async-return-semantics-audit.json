@@ -1,0 +1,151 @@
+{
+  "schema": "npu-async-prep-return-semantics-audit/v1",
+  "run": "run-20261103T093927",
+  "status": "return_semantics_unverified",
+  "production_conclusion": "withheld",
+  "raw_observation": {
+    "measured_rows": 160,
+    "async_submit_rc_values": [
+      0
+    ],
+    "async_wait_rc_values": [
+      1
+    ],
+    "compared_fp32_elements": 21168000,
+    "sync_vs_async_output_mismatch_bytes": 0,
+    "probe_exit_status": 0,
+    "raw_csv": {
+      "path": "downloaded/results.csv",
+      "bytes": 32445,
+      "sha256": "e3c27c1538469193696006147134bfeff58c27e10c3af0c9323fa6ed69edaedb"
+    },
+    "raw_meta": {
+      "path": "downloaded/probe-meta.txt",
+      "bytes": 583,
+      "sha256": "d62d4f415b42aa2adca25d547898f8abe9ec987e67100d1b811092442ca76241"
+    },
+    "interpretation": "The board returned rc=1 for ForwardWait while asynchronous and synchronous outputs matched bit-for-bit. This is a capability observation only; output equality does not establish the API success-code contract."
+  },
+  "public_source_check": {
+    "repository": "https://github.com/sophgo/cviruntime",
+    "revision": "ef8044988c2b4a5d491125d13e6f048b5f8a1389",
+    "revision_utc": "2024-10-10T06:53:16Z",
+    "revision_url": "https://github.com/sophgo/cviruntime/commit/ef8044988c2b4a5d491125d13e6f048b5f8a1389",
+    "files": [
+      {
+        "path": "include/cvitpu_debug.h",
+        "url": "https://github.com/sophgo/cviruntime/blob/ef8044988c2b4a5d491125d13e6f048b5f8a1389/include/cvitpu_debug.h#L8-L16",
+        "sha256": "7c410adc7d3138a41b8879915cc4dc468a7ef0af24db1a070951946f6e69aec8",
+        "lines": "8-16",
+        "facts": [
+          "#define CVI_SUCCESS 0",
+          "#define CVI_RC_SUCCESS CVI_SUCCESS"
+        ]
+      },
+      {
+        "path": "include/cviruntime.h",
+        "url": "https://github.com/sophgo/cviruntime/blob/ef8044988c2b4a5d491125d13e6f048b5f8a1389/include/cviruntime.h#L125",
+        "sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1",
+        "lines": "125,203",
+        "facts": [
+          "typedef int CVI_RC;",
+          "CVI_RC CVI_NN_ForwardWait(CVI_MODEL_HANDLE model, void *task_no);"
+        ]
+      },
+      {
+        "path": "samples/runner/model_runner.cpp",
+        "url": "https://github.com/sophgo/cviruntime/blob/ef8044988c2b4a5d491125d13e6f048b5f8a1389/samples/runner/model_runner.cpp#L353-L354",
+        "sha256": "fbec23df7502d0e0174e7dad9084c6c459d492fb15ff75840fe7dd6fc1092c31",
+        "lines": "353-354",
+        "facts": [
+          "ret = CVI_NN_ForwardWait(model, task);",
+          "EXIT_IF_ERROR(ret != CVI_RC_SUCCESS, \"forward wait failed\");"
+        ]
+      }
+    ],
+    "public_success_rc": 0,
+    "conclusion": "The independent public SDK header and sample define success through CVI_RC_SUCCESS, whose numeric value is 0. No public source was found for a ForwardWait success value of 1.",
+    "limitations": [
+      "The bounded public check covered the exact header files and SDK sample at the cited revision.",
+      "No public implementation artifact was tied to board runtime hash 805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f."
+    ]
+  },
+  "version_match": {
+    "local_cviruntime_header": {
+      "path": "build/npu-handoff/tpumlir/include/cviruntime.h",
+      "sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1",
+      "byte_identical_to_public_revision": true
+    },
+    "local_cvitpu_debug_header": {
+      "path": "build/npu-handoff/tpumlir/include/cvitpu_debug.h",
+      "sha256": "7a32bb7298a0ff7998b9e6d08c62ef9539a18838dbf1400fbc8264a63a7be212",
+      "byte_identical_to_public_revision": false,
+      "relevant_success_definitions_match_public": true
+    },
+    "board_runtime_binary": {
+      "sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+      "mapped_to_public_source_revision": false,
+      "match_state": "unverified"
+    },
+    "interpretation": "The local runtime interface header is byte-identical to the cited public revision, but no artifact ties the board runtime binary implementation to that source revision. The public contract contradicts the observed rc=1 return."
+  },
+  "prebinding": {
+    "hardcoded_wait_success_rc": 1,
+    "decided_before_first_current_probe_compile": true,
+    "adjusted_after_board_observation": false,
+    "probe_source": {
+      "path": "work/npu-aim-fps-20261103/async-prep-probe/src/probe.cpp",
+      "sha256": "cb96502c761878fbb1368d9d978028415179f4141bc364cf94089cfacdd6db9c",
+      "wait_success_meta_line": 264,
+      "success_assertion_line": 544,
+      "created_utc": "2026-11-03T01:35:38.2885849Z"
+    },
+    "mock_source": {
+      "path": "work/npu-aim-fps-20261103/async-prep-probe/src/mock_cviruntime.cpp",
+      "sha256": "50d6a3e14ae45758c3dac0db5aa5709963def1484c6675567ba0ff6b20ef635f",
+      "return_one_line": 177,
+      "created_utc": "2026-11-03T01:35:38.2895592Z"
+    },
+    "parser_source": {
+      "path": "work/npu-aim-fps-20261103/async-prep-probe/scripts/run_probe.py",
+      "sha256": "e403f30988aa34764f737b55a438c97905aebc14cbb4212680375bae4248116e",
+      "non_success_rule": "async_wait_rc != 1",
+      "line": 199
+    },
+    "prior_basis": {
+      "path": "work/npu-aim-fps-20261102/pipeline/analysis/stage-review.json",
+      "sha256": "bb219e8980cb01799018959100eac1ebbb71caa5a169c6ee7b7ac3eb01637ec5",
+      "created_utc": "2026-11-01T17:24:46.929245Z",
+      "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+      "stated_basis": "shipped runtime disassembly; no vendor prose found in the available package",
+      "stated_semantics": "CVI_NN_ForwardWait returns 1 on success and 0 on failure"
+    },
+    "interpretation": "The rc=1 success rule existed before the current probe was compiled and was copied from an earlier disassembly note for the same runtime hash. It was not learned from, or relaxed after, the current board run. That earlier note is not an independent public SDK source or example.",
+    "first_current_probe_run_utc": "2026-11-03T01:36:13.2899604Z",
+    "early_run_meta_evidence": {
+      "path": "work/npu-aim-fps-20261103/async-prep-probe/run-20261103T093613/host-smoke-output/probe-meta.txt",
+      "sha256": "c8d6f001d2c7ff3ae83d21b437a3a9521f95daebdc6212c3ff5177f1d0667b3d",
+      "wait_success_rc_line": "wait_success_rc=1"
+    },
+    "mock_gate_credibility": {
+      "tests_assumed_rc_control_flow": true,
+      "validates_public_return_contract": false,
+      "explanation": "The mock and parser reproduce the pre-bound rc=1 assumption. They can validate harness control flow under that assumption, but they are not independent evidence that rc=1 is a public SDK success value."
+    }
+  },
+  "corrected_assessment": {
+    "public_contract_success_rc": 0,
+    "observed_board_wait_rc": 1,
+    "observe_matches_public_success_contract": false,
+    "strict_pass_original_harness": true,
+    "strict_pass_corrected": false,
+    "strict_pass_production_eligible": false,
+    "allowed_use": "capability observation and raw timing/input/output evidence only",
+    "forbidden_use": "production acceptance, public-API conformance claim, or proof that rc=1 is a supported success status"
+  },
+  "timing_correction": {
+    "statement_en": "ForwardAsync call cost 0.2835 ms; the following ForwardWait cost 32.9010 ms.",
+    "statement_zh": "ForwardAsync 调用耗时中位数为 0.2835 ms；随后 ForwardWait 耗时中位数为 32.9010 ms。",
+    "boundary": "The measurements establish an asynchronous API boundary. Concurrent input preparation during ForwardWait was not measured."
+  }
+}

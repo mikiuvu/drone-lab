@@ -1,71 +1,109 @@
 /**
  * @file platform.h
- * @brief ST VL53L5CX ULD 的 Linux I²C 平台接口与每设备状态。
- * @note 此接口访问真实设备；研究模型的合成距离不经过此层。
+ * @brief ST VL53L5CX 官方驱动（ULD）的 Linux I²C 硬件抽象层头文件
+ * @note ST 官方驱动源码（vl53l5cx_api.c）不直接操作硬件外设，而是固定包含本文件名为
+ *       "platform.h" 的头文件，并通过调用下方声明的 RdMulti / WrMulti / WaitMs / SwapBuffer
+ *       完成全部寄存器读写、延时与字节序转换。此接口访问真实总线，离线仿真不经过此层。
  */
 #ifndef DRONE_PLATFORM_H
 #define DRONE_PLATFORM_H
+
 #include <stdint.h>
 #include <string.h>
 #include <signal.h>
-/** @brief 每颗传感器独立的总线句柄、停止条件和累计传输量。 */
+
+/* ===================== 传感器底层总线句柄 ===================== */
+
+/**
+ * @brief 单颗 VL53L5CX 传感器的底层总线与运行状态句柄
+ * @note 该结构体会被内嵌在每个传感器的 VL53L5CX_Configuration.platform 成员中，
+ *       多颗传感器各自独立持有一份实例，互不干扰。
+ */
 typedef struct {
-    uint16_t address; // ULD 的 8 位地址形式；I2C_RDWR 时右移一位得到 7 位地址。
-    int fd; // 已打开的 /dev/i2c-N 文件描述符；生命周期由采集器管理。
-    const volatile sig_atomic_t *running; // 非空时，指向信号处理函数更新的运行标志。
-    uint64_t deadline_us; // CLOCK_MONOTONIC 绝对微秒期限；0 禁用，仅在系统调用之间检查。
-    int io_errno; // 锁存首个错误，阻止 ULD 在失败后继续发起传输；调用方负责清零。
-    uint64_t read_payload_bytes, write_payload_bytes; // 成功分块的载荷字节数，不含地址、寄存器和 ACK。
+    uint16_t address;                    // ULD 8 位设备地址（即 7 位 I²C 地址左移 1 位，例如 0x29 << 1 = 0x52）
+    int fd;                              // Linux 打开 /dev/i2c-N 后返回的文件描述符；未打开时为 -1
+    const volatile sig_atomic_t *running;// 指向全局运行标志的指针；收到退出信号变为 0 时中止后续总线传输
+    uint64_t deadline_us;                // 操作超时截止时刻（单调时钟微秒）；0 表示不限时，用于防止固件下载或停机卡死
+    int io_errno;                        // 错误锁存器：记录首次发生的系统 errno，阻止驱动在断线后继续盲目收发；重用前由调用方清零
+    uint64_t read_payload_bytes;         // 累计成功读取的有效寄存器数据字节数（不含设备地址、寄存器号及 ACK 开销）
+    uint64_t write_payload_bytes;        // 累计成功写入的有效寄存器数据字节数（不含设备地址、寄存器号及 ACK 开销）
 } VL53L5CX_Platform;
-// 每区保留一个目标；关闭未用于 JSONL 的结果字段以控制帧载荷。
-// 单帧 I2C 读取字节数完全由下面这组宏决定：只关 spads/反射率时是 1116 B，
-// 其中运动指示块独占 144 B，而本工程从不读取它（motion_indicator 插件没有参与编译），
-// 所以一并关闭，降到 972 B，10 Hz 下每秒少读约 1.4 kB。
+
+/* ===================== ST ULD 驱动输出裁剪宏 ===================== */
+/*
+ * VL53L5CX 每帧结果包含多个可选数据块，单帧需要通过 I²C 读取的总字节数完全由下方宏决定：
+ *   - 每个测距分区（共 8×8 = 64 区）仅保留最近/最强的 1 个目标；
+ *   - 关闭未写入 JSONL 的有效 SPAD 数量、反射率百分比与运动指示器块；
+ *   - 仅关闭 SPAD 和反射率时单帧为 1116 B，关闭占 144 B 的运动指示块后降至 972 B，
+ *     在 10 Hz 采样下每颗传感器每秒可减少约 1.4 kB 的 I²C 总线占用。
+ */
 #define VL53L5CX_NB_TARGET_PER_ZONE 1U
 #define VL53L5CX_DISABLE_NB_SPADS_ENABLED
 #define VL53L5CX_DISABLE_REFLECTANCE_PERCENT
 #define VL53L5CX_DISABLE_MOTION_INDICATOR
-// 字节序由 platform.c 的 SwapBuffer 无条件按 4 字节组翻转实现；ST 参考头里的
-// PROCESSOR_LITTLE_ENDIAN / SWAP_UINT16 / SWAP_UINT32 在本版 ULD 中没有任何引用，
-// VL53L5CX_DISABLE_AMBIENT_DMAX 同理（该版本已无 dmax 输出块），均已删除。
+
+/* ===================== ST ULD 要求的底层接口函数 ===================== */
+
 /**
- * @brief 读取一个寄存器字节，使用 RdMulti 的错误与取消规则。
- * @param p 设备平台状态，须包含有效总线句柄。
- * @param reg 16 位寄存器地址。
- * @param v 可写的单字节输出。
- * @return 0 成功，1 失败。
+ * @brief 读取单个 16 位寄存器地址处的 1 字节数据
+ * @param p   传感器底层平台句柄指针（须已打开有效 fd）
+ * @param reg 传感器内部 16 位寄存器地址
+ * @param v   用于接收读取字节的输出指针
+ * @return 0 表示成功，1 表示取消、超时或总线传输失败
  */
-uint8_t RdByte(VL53L5CX_Platform *, uint16_t, uint8_t *);
-/** @brief 写入一个寄存器字节；参数依次为设备状态、寄存器地址和值，返回 0 成功、1 失败。 */
-uint8_t WrByte(VL53L5CX_Platform *, uint16_t, uint8_t);
+uint8_t RdByte(VL53L5CX_Platform *p, uint16_t reg, uint8_t *v);
+
 /**
- * @brief 分块读取连续寄存器；每块以组合事务发送寄存器地址再读取载荷。
- * @param p 设备平台状态；实际传输时不得为空。
- * @param reg 起始寄存器地址，分块后递增。
- * @param data 至少容纳 count 字节的可写缓冲区。
- * @param count 载荷字节数；每次最多读取 256 字节。
- * @return 0 成功，1 失败；失败时整个输出缓冲区清零。
- * @note 截止时间不能中断正在执行的 ioctl；成功计数不包含协议开销。
+ * @brief 向单个 16 位寄存器地址写入 1 字节数据
+ * @param p   传感器底层平台句柄指针（须已打开有效 fd）
+ * @param reg 传感器内部 16 位寄存器地址
+ * @param v   待写入的单字节数值
+ * @return 0 表示成功，1 表示取消、超时或总线传输失败
  */
-uint8_t RdMulti(VL53L5CX_Platform *, uint16_t, uint8_t *, uint32_t);
+uint8_t WrByte(VL53L5CX_Platform *p, uint16_t reg, uint8_t v);
+
 /**
- * @brief 分块写入连续寄存器；每块将大端寄存器地址与最多 256 字节载荷一起发送。
- * @param p 设备平台状态；实际传输时不得为空。
- * @param reg 起始寄存器地址。
- * @param data 至少包含 count 字节的输入缓冲区。
- * @param count 待写载荷字节数。
- * @return 0 成功，1 失败；先前成功写入的分块不会回滚。
+ * @brief 连续读取多个寄存器字节（超过 256 字节时自动分块）
+ * @param p     传感器底层平台句柄指针（不得为空）
+ * @param reg   起始 16 位寄存器地址，每读完一块自动向后递增
+ * @param data  接收数据的缓冲区（容量至少为 count 字节）
+ * @param count 需要读取的总字节数
+ * @return 0 表示全部读取成功；1 表示失败（失败时整个输出缓冲区会被清零）
+ * @attention 每块使用一次 I2C_RDWR 组合事务（写寄存器地址 + Repeated Start + 读数据）；
+ *            deadline_us 仅在两次系统调用之间检查，无法强行打断内核正在执行的单次 ioctl。
  */
-uint8_t WrMulti(VL53L5CX_Platform *, uint16_t, uint8_t *, uint32_t);
+uint8_t RdMulti(VL53L5CX_Platform *p, uint16_t reg, uint8_t *data, uint32_t count);
+
 /**
- * @brief 以毫秒等待，并在等待前后和信号打断后检查取消与期限。
- * @param p 设备状态；可为空，此时信号可提前结束等待。
- * @param ms 等待毫秒数。
- * @return 0 等待完成或空状态的等待被信号打断，1 平台或睡眠失败。
+ * @brief 连续向多个寄存器写入数据（用于常规配置及约 84 KB 的传感器固件烧录）
+ * @param p     传感器底层平台句柄指针（不得为空）
+ * @param reg   起始 16 位寄存器地址，每写完一块自动向后递增
+ * @param data  待发送的数据源缓冲区（至少包含 count 字节）
+ * @param count 需要写入的总字节数（内部按每块最多 256 字节拆分发送）
+ * @return 0 表示全部写入成功；1 表示失败（中途失败时已成功写入的前序分块无法回滚）
  */
-uint8_t WaitMs(VL53L5CX_Platform *, uint32_t);
-/** @brief 原地逆序每组 4 字节；参数为可写缓冲区及字节数，末尾不足 4 字节保持原样。 */
-void SwapBuffer(uint8_t *, uint16_t);
-/** @brief 读取本机单调时钟微秒数；失败打印错误并返回 0，不是 UTC 或飞控启动时间。 */
+uint8_t WrMulti(VL53L5CX_Platform *p, uint16_t reg, uint8_t *data, uint32_t count);
+
+/**
+ * @brief 毫秒级延时等待，支持退出信号唤醒与超时截止检查
+ * @param p  传感器平台句柄指针；传 NULL 时作为主循环通用休眠（被信号打断后直接返回 0 以便主循环退出）
+ * @param ms 需要等待的毫秒数
+ * @return 0 表示等待正常结束（或 p==NULL 时被退出信号唤醒）；1 表示检测到平台错误、超时或取消
+ */
+uint8_t WaitMs(VL53L5CX_Platform *p, uint32_t ms);
+
+/**
+ * @brief 按 4 字节（32 位字）为单位原地翻转字节序（大端 <-> 小端互转）
+ * @param data 待翻转的可写字节缓冲区
+ * @param size 缓冲区字节长度；末尾不足 4 字节的余数部分保持原样不动
+ */
+void SwapBuffer(uint8_t *data, uint16_t size);
+
+/**
+ * @brief 获取 Linux 系统单调递增时钟（CLOCK_MONOTONIC）的微秒计数值
+ * @return 自系统启动以来的微秒数；系统调用异常时打印错误并返回 0
+ * @note 单调递增且不受系统日历时间跳变影响；与飞控开机时钟相互独立，二者不可直接相减
+ */
 uint64_t monotonic_us(void);
+
 #endif

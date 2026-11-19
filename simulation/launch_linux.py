@@ -703,7 +703,10 @@ def main():
     source_model = model_root / "micro_0/model.sdf"
     for i in micro_variants_to_materialize(count, args.model_dir is not None):
         destination = ROOT / "models" / model_folder / f"micro_{i}"
-        if not (destination / "model.sdf").exists():
+        target = destination / "model.sdf"
+        # micro_0 是模板；它被重新生成过（例如接入真实机体网格）时，其余各机也必须刷新，
+        # 否则旧模型会一直留在磁盘上，看起来像「改了模型却没生效」。
+        if not target.exists() or target.stat().st_mtime < source_model.stat().st_mtime:
             destination.mkdir(parents=True, exist_ok=True)
             tree = ET.parse(source_model)
             for element in tree.iter():

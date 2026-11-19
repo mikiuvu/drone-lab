@@ -1,0 +1,92 @@
+{
+  "schema": "npu-sync-overlap-analysis/v1",
+  "run": "run-20261103T100253",
+  "gate": {
+    "frame_rows": 640,
+    "cycles": 4,
+    "case_distribution": {
+      "frame_000006": 80,
+      "frame_000300": 80,
+      "frame_000700": 80,
+      "frame_000842": 80,
+      "frame_001100": 80,
+      "frame_001400": 80,
+      "frame_001600": 80,
+      "rgb_distinct_all256": 80
+    },
+    "input_mismatch_bytes": 0,
+    "output_mismatch_bytes": 0,
+    "output_nonfinite": 0,
+    "forward_rc_failures": 0,
+    "worker_exception_failures": 0,
+    "final_drain_frames": 4,
+    "serial_private_copy_frames": 0,
+    "overlap_private_copy_frames": 318,
+    "overlap_thread_start_frames": 320,
+    "pass": true
+  },
+  "cycle_order": [
+    "A=serial",
+    "B=overlap",
+    "B=overlap",
+    "A=serial"
+  ],
+  "cycle_totals": {
+    "serial_wall_ms": [
+      15895.7617,
+      15866.3996
+    ],
+    "overlap_wall_ms": [
+      16150.7807,
+      16147.203
+    ],
+    "serial_wall_mean_ms": 15881.08065,
+    "overlap_wall_mean_ms": 16148.991849999999,
+    "overlap_minus_serial_wall_ms": 267.91119999999864,
+    "overlap_minus_serial_wall_per_frame_ms": 1.6744449999999915,
+    "overlap_minus_serial_wall_percent": 1.686983435853269,
+    "serial_process_cpu_ms": [
+      10570.5265,
+      10568.4847
+    ],
+    "overlap_process_cpu_ms": [
+      10846.2883,
+      10846.831
+    ],
+    "serial_process_cpu_mean_ms": 10569.5056,
+    "overlap_process_cpu_mean_ms": 10846.55965,
+    "overlap_minus_serial_process_cpu_ms": 277.0540499999988,
+    "overlap_minus_serial_process_cpu_per_frame_ms": 1.7315878124999926,
+    "overlap_minus_serial_process_cpu_percent": 2.6212583680356705
+  },
+  "operation_accounting": {
+    "serial_mode": "Direct BF16 write into the SDK input tensor followed by synchronous CVI_NN_Forward in the caller thread; no private input copy.",
+    "overlap_mode": "Private next-case BF16 preparation in the caller thread while one background thread executes synchronous CVI_NN_Forward; join precedes output read and private-buffer copy into the SDK input tensor.",
+    "serial_private_copy_total_ms": 0.0,
+    "overlap_private_copy_total_ms": 396.40292,
+    "overlap_private_copy_mean_per_copied_frame_ms": 1.2465500628930817,
+    "overlap_thread_start_total_ms": 44.318479999999994,
+    "overlap_thread_start_mean_per_frame_ms": 0.13849525
+  },
+  "timing_scope": {
+    "cycle_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "phase_cpu_clock": "CLOCK_THREAD_CPUTIME_ID",
+    "rgb_fixture_loading": "outside timing",
+    "golden_generation": "outside timing",
+    "input_byte_validation_and_hash": "inside cycle total",
+    "output_snapshot_validation_nonfinite_and_hash": "inside cycle total",
+    "extra_input_chain_fnv_traversal": "inside cycle total; not included in input_verify_total_ms",
+    "extra_output_chain_fnv_traversal": "inside cycle total; not included in output_verify_total_ms",
+    "interpretation": "The complete cycle includes validation and hash work in both A and B. It is a micro cost gate, not pure inference and not end-to-end FPS."
+  },
+  "decision": {
+    "candidate_rejected": true,
+    "reason": "Overlap cycle mean is higher than serial in both wall time and process CPU, with non-overlapping wall-time ranges.",
+    "complete_worker_started": false,
+    "production_changed": false
+  },
+  "failed_pre_run": {
+    "path": "work/npu-aim-fps-20261103/sync-overlap-probe/run-20261103T100225",
+    "reason": "runner receipt field KeyError during host-summary bookkeeping; no SSH connection or board execution"
+  }
+}

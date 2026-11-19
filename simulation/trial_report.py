@@ -70,8 +70,19 @@ def summarize(folder):
         if time_s > landing_phase and row.get("landed"):
             land.setdefault(i, time_s)
     contacts = {i: [] for i in homes}
+    pressure = {i: [] for i in homes}
     for row in rows(folder / "truth_evaluation_only_contacts.jsonl"):
-        if row.get("enemy_base_contact"):
+        if row.get("kind") == "armor_pressure":
+            # 板端压力传感器的每次接触事件；qualified 表示力峰值达到命中门限。
+            # 旧版评估器没有这两个字段，保持 None 而不是当成「不达标」。
+            pressure.setdefault(row["vehicle"], []).append(
+                {
+                    "time_s": row["sim_time_us"] / 1e6,
+                    "force_n": row.get("force_n"),
+                    "qualified": row.get("qualified"),
+                }
+            )
+        elif row.get("enemy_base_contact"):
             contacts[row["vehicle"]].append(row["sim_time_us"] / 1e6)
     vehicles = []
     for i, home in homes.items():
@@ -82,6 +93,8 @@ def summarize(folder):
             if row["kind"] == "stop":
                 stopped = row["armed_at_stop"]
         point = final.get(i)
+        hits = pressure.get(i, [])
+        graded = [h for h in hits if h["qualified"] is not None]
         vehicles.append(
             {
                 "id": i,
@@ -91,6 +104,14 @@ def summarize(folder):
                 "physical_contact_confirmed": bool(impacts)
                 and all(
                     any(abs(t - other) < 0.3 for other in contacts[i]) for t in impacts
+                ),
+                "pressure_events": hits,
+                "qualified_impacts": sum(1 for h in graded if h["qualified"])
+                if graded
+                else None,
+                "peak_force_n": max(
+                    (h["force_n"] for h in hits if h["force_n"] is not None),
+                    default=None,
                 ),
                 "home_error_m": math.hypot(
                     point["x_m"] - home["x"], point["y_m"] - home["y"]

@@ -1,0 +1,600 @@
+{
+  "schema": "npu-sync-overlap-handshake-delay-probe/v1",
+  "status": "complete",
+  "scope": {
+    "work_only": true,
+    "production_modified": false,
+    "queue_modified": false,
+    "async_api_used": false,
+    "single_outstanding_forward": true
+  },
+  "expected": {
+    "model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+    "header_sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1",
+    "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "case_count": 8,
+    "iterations_per_case": 20,
+    "cycles": "A,B,B,A",
+    "startup_handshake": "worker_ready_before_forward",
+    "handoff_block_ms": 1.0
+  },
+  "inputs": {
+    "schema": "npu-async-prep-inputs/v1",
+    "cases": [
+      {
+        "case_id": "frame_000006",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000006.ppm",
+        "source_bytes": 921629,
+        "source_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000006.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000300",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000300.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000300.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000700",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000700.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000700.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000842",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000842.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000842.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001100",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001100.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001100.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001400",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001400.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001400.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001600",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001600.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001600.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "rgb_distinct_all256",
+        "kind": "synthetic",
+        "formula": "R=k,G=255-k,B=(197*k)%256,k=(x+7*y)%256",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/rgb_distinct_all256.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "c5c99dbea722bdb453e73cd63f25d6b3d665f0942b290c13cd4d0fdb7d02a380",
+        "layout": "RGB HWC uint8 480x640x3"
+      }
+    ]
+  },
+  "commands": {
+    "host_mock_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-fPIC",
+        "-shared",
+        "-pthread",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/src/mock_cviruntime.cpp",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/libmockcviruntime_probe.so"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 0.9219999999913853
+    },
+    "host_probe_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-pthread",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "-I",
+        "/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/src/sync_overlap_probe_handshake_delay.cpp",
+        "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+        "-ldl",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/sync_overlap_probe_handshake_delay"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 4.0310000000172295
+    },
+    "host_smoke": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/sync_overlap_probe_handshake_delay",
+        "--model",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+        "--library",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/libmockcviruntime_probe.so",
+        "--cases",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/run-handshake-delay-20261103T101601/host-cases.txt",
+        "--iterations",
+        "1",
+        "--out-dir",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/run-handshake-delay-20261103T101601/host-smoke-output"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 0.875
+    },
+    "cross_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-std=c++17",
+        "-O3",
+        "-mcpu=c906fdv",
+        "-DNPU_ARMOR_DECODE_C906_RVV07",
+        "-Wall",
+        "-Wextra",
+        "-pthread",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "-I",
+        "/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/src/sync_overlap_probe_handshake_delay.cpp",
+        "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+        "-ldl",
+        "-Wl,-rpath,/usr/bin/lib",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-cross/sync_overlap_probe_handshake_delay"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 8.703000000008615
+    }
+  },
+  "remote": {
+    "root": "/root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601",
+    "identity": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "elapsed_s": 0.015000000013969839,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": ""
+    },
+    "cpu_online": {
+      "command": "cat /sys/devices/system/cpu/online",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    "runtime_sha": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": ""
+    },
+    "ps_pre": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-kb]\n 2134 root     [kworker/u2:1-fl]\n 2264 root     [kworker/0:0-eve]\n 3006 root     [kworker/0:1-eve]\n 3037 root     [kworker/u2:0-ex]\n 3267 root     [kworker/0:2H]\n 3378 root     [kworker/0:2-eve]\n 3407 root     sshd: root@notty\n 3413 root     ps\n",
+      "stderr": ""
+    },
+    "temperature_pre": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.0470000000204891,
+      "stdout": "58779\n",
+      "stderr": ""
+    },
+    "create_remote": {
+      "command": "mkdir -p /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/out",
+      "exit_status": 0,
+      "elapsed_s": 0.0159999999741558,
+      "stdout": "",
+      "stderr": ""
+    },
+    "binary_chmod": {
+      "command": "chmod 0700 /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/sync_overlap_probe_handshake_delay",
+      "exit_status": 0,
+      "elapsed_s": 0.03200000000651926,
+      "stdout": "",
+      "stderr": ""
+    },
+    "binary_mode": {
+      "mode_octal": "0700",
+      "size": 114744,
+      "sftp": true
+    },
+    "uploaded_sha256": {
+      "command": "sha256sum /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/sync_overlap_probe_handshake_delay /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/model.cvimodel /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000006.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000300.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000700.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000842.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001100.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001400.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001600.rgb /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/rgb_distinct_all256.rgb",
+      "exit_status": 0,
+      "elapsed_s": 1.0780000000086147,
+      "stdout": "07eb5b95acec643468ce21afafeed59239e6466821e5ac7cd6a1e86c17a71173  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/sync_overlap_probe_handshake_delay\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/model.cvimodel\n6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000006.rgb\n1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000300.rgb\n139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000700.rgb\n62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_000842.rgb\n27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001100.rgb\n9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001400.rgb\na867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/frame_001600.rgb\nc5c99dbea722bdb453e73cd63f25d6b3d665f0942b290c13cd4d0fdb7d02a380  /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601/inputs/rgb_distinct_all256.rgb\n",
+      "stderr": ""
+    },
+    "probe_run": {
+      "command": "cd /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601 && LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib ./sync_overlap_probe_handshake_delay --model model.cvimodel --library /usr/bin/lib/libcviruntime.so --cases cases.txt --iterations 20 --out-dir out",
+      "exit_status": 0,
+      "elapsed_s": 64.43799999999464,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\ncycle_complete=0 order=A mode=serial frames=160 wall_ms=15890.6 process_cpu_ms=10558.7\ncycle_complete=1 order=B mode=overlap frames=160 wall_ms=15975.1 process_cpu_ms=10933\ncycle_complete=2 order=B mode=overlap frames=160 wall_ms=15975.1 process_cpu_ms=10931.4\ncycle_complete=3 order=A mode=serial frames=160 wall_ms=15838.6 process_cpu_ms=10554.3\ncleanup_rc=0\n",
+      "stderr": ""
+    },
+    "ps_post": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.0470000000204891,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 2134 root     [kworker/u2:1-ex]\n 2264 root     [kworker/0:0-eve]\n 3037 root     [kworker/u2:0-ex]\n 3267 root     [kworker/0:2H]\n 3378 root     [kworker/0:2-eve]\n 3407 root     sshd: root@notty\n 3418 root     [kworker/u2:2-ex]\n 3649 root     [kworker/0:1H]\n 3718 root     [kworker/0:1-eve]\n 3757 root     /sbin/getty -L ttyGS0 0 vt100 -l /etc/ttyGS0_handler.sh\n 3758 root     ps\n",
+      "stderr": ""
+    },
+    "temperature_post": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "62275\n",
+      "stderr": ""
+    },
+    "cleanup": {
+      "command": "rm -rf /root/npu-sync-overlap-handshake-delay-probe-run-handshake-delay-20261103T101601",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "host_smoke": {
+    "gate_pass": true
+  },
+  "host_exception_check": {
+    "argv": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-22.04",
+      "--exec",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/sync_overlap_probe_handshake_delay",
+      "--model",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261102/npu-forward-strategy1/build/infantry_v8n_cv181x_INT8_bf16input_C_p3stem_silu_strategy1.cvimodel",
+      "--library",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-host/libmockcviruntime_probe.so",
+      "--cases",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/run-handshake-delay-20261103T101601/host-cases.txt",
+      "--iterations",
+      "1",
+      "--out-dir",
+      "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/run-handshake-delay-20261103T101601/host-smoke-exception",
+      "--inject-worker-exception"
+    ],
+    "exit_status": 2,
+    "elapsed_s": 0.39100000000325963,
+    "expected_nonzero": true
+  },
+  "artifacts": {
+    "probe_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\sync-overlap-probe\\src\\sync_overlap_probe_handshake_delay.cpp",
+      "bytes": 38027,
+      "sha256": "f77867825dd316eb4042dea732f8f71d531f390db80494a0a1694ad29193ef72"
+    },
+    "mock_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\src\\mock_cviruntime.cpp",
+      "bytes": 5812,
+      "sha256": "50d6a3e14ae45758c3dac0db5aa5709963def1484c6675567ba0ff6b20ef635f"
+    },
+    "armor_decode_source": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.cpp",
+      "bytes": 26476,
+      "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0"
+    },
+    "host_mock": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\sync-overlap-probe\\build-handshake-delay-host\\libmockcviruntime_probe.so",
+      "bytes": 16808,
+      "sha256": "f4f4b07f404b0a4790f32e4144568c1ac1a9a78709e3e31c04e01b5d84ceaac3"
+    },
+    "host_probe": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\sync-overlap-probe\\build-handshake-delay-host\\sync_overlap_probe_handshake_delay",
+      "bytes": 123728,
+      "sha256": "7d61564e68f0d11acc38618a2c58b6ff5d19c9c34ff625d65fab1d0c1cbc21a4"
+    },
+    "cross_probe": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\sync-overlap-probe\\build-handshake-delay-cross\\sync_overlap_probe_handshake_delay",
+      "bytes": 114744,
+      "sha256": "07eb5b95acec643468ce21afafeed59239e6466821e5ac7cd6a1e86c17a71173"
+    },
+    "cross_file": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/sync-overlap-probe/build-handshake-delay-cross/sync_overlap_probe_handshake_delay: ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64v0p7_xthead.so.1, with debug_info, not stripped"
+  },
+  "results": {
+    "cycle_count": 4,
+    "frame_rows": 640,
+    "cycles": [
+      {
+        "cycle_index": "0",
+        "order_label": "A",
+        "mode": "serial",
+        "iterations_per_case": "20",
+        "total_frames": "160",
+        "cycle_wall_ms": "15890.583",
+        "cycle_process_cpu_ms": "10558.6622",
+        "cycle_main_thread_cpu_ms": "10558.6636",
+        "cycle_worker_thread_cpu_ms": "0",
+        "initial_prepare_wall_ms": "2.30568",
+        "initial_prepare_threadcpu_ms": "2.3082",
+        "startup_total_wall_ms": "31.1022",
+        "handshake_wait_total_ms": "0",
+        "handoff_delay_total_ms": "0",
+        "input_verify_total_ms": "4636.77956",
+        "forward_total_ms": "5303.15324",
+        "thread_start_total_ms": "0",
+        "next_prepare_total_ms": "366.30972",
+        "join_total_ms": "0",
+        "next_copy_total_ms": "0",
+        "output_snapshot_total_ms": "58.65036",
+        "output_verify_total_ms": "1792.29604",
+        "final_drain_total_wall_ms": "11.50912",
+        "actual_overlap_total_ms": "0",
+        "overlap_positive_frames": "0",
+        "input_mismatch_total": "0",
+        "output_mismatch_total": "0",
+        "output_nonfinite_total": "0",
+        "forward_rc_failures": "0",
+        "worker_exception_failures": "0",
+        "input_chain_fnv1a64": "11475759253346289557",
+        "output_chain_fnv1a64": "7167469355919313605",
+        "strict_pass": "1"
+      },
+      {
+        "cycle_index": "1",
+        "order_label": "B",
+        "mode": "overlap",
+        "iterations_per_case": "20",
+        "total_frames": "160",
+        "cycle_wall_ms": "15975.0598",
+        "cycle_process_cpu_ms": "10933.0332",
+        "cycle_main_thread_cpu_ms": "10881.5145",
+        "cycle_worker_thread_cpu_ms": "42.52872",
+        "initial_prepare_wall_ms": "2.34048",
+        "initial_prepare_threadcpu_ms": "2.34452",
+        "startup_total_wall_ms": "31.15464",
+        "handshake_wait_total_ms": "12.673",
+        "handoff_delay_total_ms": "179.81156",
+        "input_verify_total_ms": "4620.25456",
+        "forward_total_ms": "5516.06808",
+        "thread_start_total_ms": "21.85784",
+        "next_prepare_total_ms": "462.0354",
+        "join_total_ms": "4892.04224",
+        "next_copy_total_ms": "191.27988",
+        "output_snapshot_total_ms": "59.90912",
+        "output_verify_total_ms": "1796.74916",
+        "final_drain_total_wall_ms": "43.67652",
+        "actual_overlap_total_ms": "462.0354",
+        "overlap_positive_frames": "159",
+        "input_mismatch_total": "0",
+        "output_mismatch_total": "0",
+        "output_nonfinite_total": "0",
+        "forward_rc_failures": "0",
+        "worker_exception_failures": "0",
+        "input_chain_fnv1a64": "11475759253346289557",
+        "output_chain_fnv1a64": "7167469355919313605",
+        "strict_pass": "1"
+      },
+      {
+        "cycle_index": "2",
+        "order_label": "B",
+        "mode": "overlap",
+        "iterations_per_case": "20",
+        "total_frames": "160",
+        "cycle_wall_ms": "15975.0814",
+        "cycle_process_cpu_ms": "10931.4293",
+        "cycle_main_thread_cpu_ms": "10880.0254",
+        "cycle_worker_thread_cpu_ms": "42.5108",
+        "initial_prepare_wall_ms": "2.35808",
+        "initial_prepare_threadcpu_ms": "2.36248",
+        "startup_total_wall_ms": "31.1112",
+        "handshake_wait_total_ms": "9.77864",
+        "handoff_delay_total_ms": "179.81548",
+        "input_verify_total_ms": "4616.89804",
+        "forward_total_ms": "5515.7004",
+        "thread_start_total_ms": "21.81408",
+        "next_prepare_total_ms": "461.79308",
+        "join_total_ms": "4891.38656",
+        "next_copy_total_ms": "192.60416",
+        "output_snapshot_total_ms": "59.90696",
+        "output_verify_total_ms": "1795.59644",
+        "final_drain_total_wall_ms": "43.70636",
+        "actual_overlap_total_ms": "461.79308",
+        "overlap_positive_frames": "159",
+        "input_mismatch_total": "0",
+        "output_mismatch_total": "0",
+        "output_nonfinite_total": "0",
+        "forward_rc_failures": "0",
+        "worker_exception_failures": "0",
+        "input_chain_fnv1a64": "11475759253346289557",
+        "output_chain_fnv1a64": "7167469355919313605",
+        "strict_pass": "1"
+      },
+      {
+        "cycle_index": "3",
+        "order_label": "A",
+        "mode": "serial",
+        "iterations_per_case": "20",
+        "total_frames": "160",
+        "cycle_wall_ms": "15838.6285",
+        "cycle_process_cpu_ms": "10554.322",
+        "cycle_main_thread_cpu_ms": "10554.3255",
+        "cycle_worker_thread_cpu_ms": "0",
+        "initial_prepare_wall_ms": "2.36092",
+        "initial_prepare_threadcpu_ms": "2.36516",
+        "startup_total_wall_ms": "31.17004",
+        "handshake_wait_total_ms": "0",
+        "handoff_delay_total_ms": "0",
+        "input_verify_total_ms": "4611.59212",
+        "forward_total_ms": "5300.02752",
+        "thread_start_total_ms": "0",
+        "next_prepare_total_ms": "365.96696",
+        "join_total_ms": "0",
+        "next_copy_total_ms": "0",
+        "output_snapshot_total_ms": "58.6986",
+        "output_verify_total_ms": "1783.38716",
+        "final_drain_total_wall_ms": "11.4954",
+        "actual_overlap_total_ms": "0",
+        "overlap_positive_frames": "0",
+        "input_mismatch_total": "0",
+        "output_mismatch_total": "0",
+        "output_nonfinite_total": "0",
+        "forward_rc_failures": "0",
+        "worker_exception_failures": "0",
+        "input_chain_fnv1a64": "11475759253346289557",
+        "output_chain_fnv1a64": "7167469355919313605",
+        "strict_pass": "1"
+      }
+    ],
+    "case_counts": {
+      "frame_000006": 80,
+      "frame_000300": 80,
+      "frame_000700": 80,
+      "frame_000842": 80,
+      "frame_001100": 80,
+      "frame_001400": 80,
+      "frame_001600": 80,
+      "rgb_distinct_all256": 80
+    },
+    "input_mismatch_bytes": 0,
+    "output_mismatch_bytes": 0,
+    "output_nonfinite": 0,
+    "forward_rc_failures": 0,
+    "worker_exception_failures": 0,
+    "final_drain_frames": 4,
+    "serial_private_copy_frames": 0,
+    "overlap_private_copy_frames": 318,
+    "overlap_thread_start_frames": 320,
+    "overlap_handoff_delay_frames": 320,
+    "overlap_timestamp_failures": 0,
+    "next_prepare_timestamp_failures": 0,
+    "gate_pass": true,
+    "by_mode": {
+      "serial": {
+        "cycle_wall_ms": [
+          15890.583,
+          15838.6285
+        ],
+        "cycle_wall_mean_ms": 15864.60575,
+        "cycle_wall_median_ms": 15864.60575,
+        "cycle_wall_min_ms": 15838.6285,
+        "cycle_wall_max_ms": 15890.583,
+        "cycle_process_cpu_ms": [
+          10558.6622,
+          10554.322
+        ],
+        "cycle_process_cpu_mean_ms": 10556.4921,
+        "cycle_process_cpu_median_ms": 10556.4921,
+        "cycle_process_cpu_min_ms": 10554.322,
+        "cycle_process_cpu_max_ms": 10558.6622,
+        "frames": 320
+      },
+      "overlap": {
+        "cycle_wall_ms": [
+          15975.0598,
+          15975.0814
+        ],
+        "cycle_wall_mean_ms": 15975.0706,
+        "cycle_wall_median_ms": 15975.0706,
+        "cycle_wall_min_ms": 15975.0598,
+        "cycle_wall_max_ms": 15975.0814,
+        "cycle_process_cpu_ms": [
+          10933.0332,
+          10931.4293
+        ],
+        "cycle_process_cpu_mean_ms": 10932.23125,
+        "cycle_process_cpu_median_ms": 10932.23125,
+        "cycle_process_cpu_min_ms": 10931.4293,
+        "cycle_process_cpu_max_ms": 10933.0332,
+        "frames": 320
+      }
+    },
+    "overlap_minus_serial_wall_mean_ms": 110.46484999999848,
+    "overlap_minus_serial_cpu_mean_ms": 375.73915000000125,
+    "candidate_net_benefit": false,
+    "actual_overlap_total_ms_by_cycle": [
+      0.0,
+      462.0354,
+      461.79308,
+      0.0
+    ],
+    "actual_overlap_positive_frames_by_cycle": [
+      0,
+      159,
+      159,
+      0
+    ],
+    "handoff_delay_total_ms_by_cycle": [
+      0.0,
+      179.81156,
+      179.81548,
+      0.0
+    ],
+    "usage_scope": "Single-cycle pipeline cost with RGB fixtures preloaded, goldens outside timing, worker-ready handshake and fixed 1 ms blocking handoff inside timing; not end-to-end visual FPS."
+  }
+}

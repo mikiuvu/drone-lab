@@ -12,5 +12,6 @@
   "files.encoding": "utf8",
   "python.testing.pytestArgs": [
     "tests"
-  ]
+  ],
+  "cmake.sourceDirectory": "D:/Robomaster code/drone/nano"
 }

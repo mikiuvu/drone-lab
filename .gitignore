@@ -64,3 +64,22 @@ Robomaster codedronedownloadssitl-git*/
 /build/research-*/*
 !/build/research-*/localization-transit.json
 /work/
+# 本地工具索引与归档记录
+/.codegraph/
+/.agentcad/
+/.ai-archive/
+
+# 临时目录、本地分析导出与单元测试临时文件
+/tmp/
+/outputs/
+/npu_vision_*.f32
+/npu_vision_*.trace
+/npu_vision_*.fifo
+
+# 大体积赛场 CAD 原件与官方规则手册原版 PDF（保留 Markdown 与 sources.json 索引）
+docs/RMUC2027_V1.0.0装配体版本/
+docs/**/*.stp
+docs/**/*.step
+docs/**/*.SLDASM
+docs/**/*.SLDPRT
+docs/rules/**/*.pdf

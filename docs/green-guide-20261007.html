@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>绿色引导灯视觉观测</title>
+<style>body{font:16px/1.8 sans-serif;max-width:900px;margin:40px auto;padding:20px}td,th{border:1px solid #ccc;padding:8px}table{border-collapse:collapse}</style>
+<h1>绿色引导灯视觉观测</h1>
+<p>蓝色灯条 PnP 优先提供位置。PnP 无效时，在固定滑轨投影区域或近期跟踪位置附近搜索绿色亮斑。筛选使用绿色通道优势、面积、紧凑度和边缘裁切条件；多个合格候选时拒绝更新。</p>
+<p>绿色观测利用曝光时刻本机姿态，将像素视线与已知滑轨 X 平面相交。绿灯到装甲中心的世界坐标偏移约为 (0.08427, 0, 0.08056) m。滑轨只沿世界 Y 移动；换地图或改变模块朝向时必须更新这些外参。该方法依赖定位和固定结构先验，不使用真实目标的实时位置。</p>
+<p>绿灯观测方差为 0.0064 m²，蓝灯条 PnP 为 0.0009 m²。通过关联的测量进入同一个 ArmorTracker 和周期学习器。日志 measurement 区分 green_rail_plane 和 blue_pnp，aim_source 区分 nominal、linear 和 periodic。</p>
+<h2>实景记录</h2>
+<p>运行 run_20261007_154927 的前 42.88 秒飞行记录如下；统计来自每机日志前 40 MB。</p>
+<table><tr><th>机号</th><th>接受绿灯测量</th><th>接受蓝灯 PnP</th><th>冻结瞄准点</th></tr>
+<tr><td>0</td><td>24</td><td>23</td><td>linear 2 次</td></tr>
+<tr><td>1</td><td>219</td><td>15</td><td>linear 1 次，nominal 4 次</td></tr>
+<tr><td>2</td><td>352</td><td>12</td><td>linear 1 次</td></tr>
+<tr><td>3</td><td>515</td><td>0</td><td>尚未进入俯冲</td></tr></table>
+<p>绿灯已向世界坐标跟踪和线性预测提供测量。测试中 0、1 号机超时被跳过，完成列表为空，因此不能据此宣称撞击成功率提高。近距离遮挡、名义中心回退和完整任务的接触结果仍需解决。</p>
+<p>C++ 测试 12/12 通过，覆盖绿灯定位、装甲偏移、多目标歧义、搜索区域和斜灯条连通性。</p></html>

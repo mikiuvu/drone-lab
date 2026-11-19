@@ -1,0 +1,47 @@
+{
+  "schema": "npu-async-prep-verification-corrected/v1",
+  "run": "run-20261103T093927",
+  "supersedes": {
+    "path": "verification.json",
+    "sha256": "dfb33921b81f7a4fe0dcc39eb2be4959cd8197aabf05dfd0db4ecca7072905d1",
+    "scope": "return-code semantics and stated conclusion only"
+  },
+  "correction_reasons": [
+    "The public SDK contract defines ForwardWait success as CVI_RC_SUCCESS with numeric value 0; the board observation returned 1.",
+    "The original strict_pass accepted rc=1 from a pre-existing shipped-runtime disassembly note rather than an independent public success-code contract.",
+    "Bit-identical asynchronous and synchronous outputs do not independently establish the ForwardWait return-code contract."
+  ],
+  "measured_rows": 160,
+  "compared_fp32_elements": 21168000,
+  "input_and_output_bit_gates": {
+    "input_byte_mismatch_total": 0,
+    "sync_vs_async_output_mismatch_bytes": 0,
+    "nonfinite_async_outputs": 0,
+    "missing_async_outputs": 0
+  },
+  "return_semantics": {
+    "public_contract_success_rc": 0,
+    "observed_board_wait_rc": 1,
+    "return_semantics_unverified": true,
+    "runtime_binary_match_to_public_revision": "unverified"
+  },
+  "gate_scope": {
+    "strict_pass_original_harness": true,
+    "strict_pass_corrected": false,
+    "strict_pass_production_eligible": false,
+    "production_conclusion": "withheld"
+  },
+  "timing_statement_en": "ForwardAsync call cost 0.2835 ms; the following ForwardWait cost 32.9010 ms.",
+  "timing_statement_zh": "ForwardAsync 调用耗时中位数为 0.2835 ms；随后 ForwardWait 耗时中位数为 32.9010 ms。",
+  "preserved_raw_data": {
+    "results_csv_sha256": "e3c27c1538469193696006147134bfeff58c27e10c3af0c9323fa6ed69edaedb",
+    "probe_meta_sha256": "d62d4f415b42aa2adca25d547898f8abe9ec987e67100d1b811092442ca76241",
+    "receipt_sha256": "c42e550aa83bed4caa147a123441373948a0d6dc48d47d50e8bbc66c34a069da",
+    "note": "Original CSV, meta, receipt, binaries, and output files are unchanged."
+  },
+  "audit": {
+    "path": "return-semantics-audit.json"
+  },
+  "strict_pass": false,
+  "original_verification_sha256": "df8946088b646ea6ccde4bb6c3d717a47804110c41a52536a8ef812b9826cdd2"
+}

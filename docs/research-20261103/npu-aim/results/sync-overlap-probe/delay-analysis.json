@@ -1,0 +1,120 @@
+{
+  "schema": "npu-sync-overlap-handshake-delay-analysis/v1",
+  "run": "run-handshake-delay-20261103T101601",
+  "gate": {
+    "frame_rows": 640,
+    "cycles": 4,
+    "input_mismatch_bytes": 0,
+    "output_mismatch_bytes": 0,
+    "output_nonfinite": 0,
+    "forward_rc_failures": 0,
+    "worker_exception_failures": 0,
+    "final_drain_frames": 4,
+    "serial_private_copy_frames": 0,
+    "overlap_private_copy_frames": 318,
+    "overlap_thread_start_frames": 320,
+    "overlap_handoff_delay_frames": 320,
+    "overlap_timestamp_failures": 0,
+    "next_prepare_timestamp_failures": 0,
+    "pass": true
+  },
+  "cycle_order": [
+    "A=serial",
+    "B=overlap",
+    "B=overlap",
+    "A=serial"
+  ],
+  "cycle_totals": {
+    "serial_wall_ms": [
+      15890.583,
+      15838.6285
+    ],
+    "overlap_wall_ms": [
+      15975.0598,
+      15975.0814
+    ],
+    "serial_wall_mean_ms": 15864.60575,
+    "overlap_wall_mean_ms": 15975.0706,
+    "overlap_minus_serial_wall_ms": 110.46484999999848,
+    "overlap_minus_serial_wall_per_frame_ms": 0.6904053124999905,
+    "overlap_minus_serial_wall_percent": 0.69629747968996,
+    "serial_process_cpu_ms": [
+      10558.6622,
+      10554.322
+    ],
+    "overlap_process_cpu_ms": [
+      10933.0332,
+      10931.4293
+    ],
+    "serial_process_cpu_mean_ms": 10556.4921,
+    "overlap_process_cpu_mean_ms": 10932.23125,
+    "overlap_minus_serial_process_cpu_ms": 375.73915000000125,
+    "overlap_minus_serial_process_cpu_per_frame_ms": 2.348369687500008,
+    "overlap_minus_serial_process_cpu_percent": 3.559318251183092
+  },
+  "actual_overlap": {
+    "overlap_frames": 320,
+    "overlap_frames_with_next": 318,
+    "positive_overlap_frames": 318,
+    "prepare_start_within_forward_frames": 318,
+    "prepare_end_within_forward_frames": 318,
+    "overlap_equals_prepare_frames": 318,
+    "actual_overlap_total_ms": 923.8284799999999,
+    "handoff_delay_ms": {
+      "min": 1.09484,
+      "median": 1.12202,
+      "mean": 1.1238344999999998,
+      "max": 1.17136
+    },
+    "handshake_wait_ms": {
+      "min": 0.05812,
+      "median": 0.05996,
+      "mean": 0.07016137499999993,
+      "max": 3.07052
+    },
+    "worker_signal_to_forward_start_ms": {
+      "min": 0.05776,
+      "median": 0.0666,
+      "mean": 0.06694237499999998,
+      "max": 0.199
+    },
+    "next_prepare_ms": {
+      "min": 2.81976,
+      "median": 2.90584,
+      "mean": 2.9051210062893063,
+      "max": 3.21196
+    }
+  },
+  "operation_accounting": {
+    "serial_mode": "Direct BF16 write into the SDK input tensor followed by synchronous CVI_NN_Forward in the caller thread; no private input copy.",
+    "overlap_mode": "Worker signals ready immediately before Forward; caller performs a fixed blocking 1 ms handoff delay, prepares the next case privately, then joins before output read and SDK input copy.",
+    "overlap_private_copy_total_ms": 383.88404,
+    "overlap_thread_start_total_ms": 43.67192,
+    "overlap_handshake_wait_total_ms": 22.451639999999998,
+    "overlap_handoff_delay_total_ms": 359.62703999999997,
+    "overlap_join_total_ms": 9783.4288
+  },
+  "timing_scope": {
+    "cycle_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "phase_cpu_clock": "CLOCK_THREAD_CPUTIME_ID",
+    "rgb_fixture_loading": "outside timing",
+    "golden_generation": "outside timing",
+    "input_byte_validation_and_hash": "inside cycle total",
+    "output_snapshot_validation_nonfinite_and_hash": "inside cycle total",
+    "extra_input_chain_fnv_traversal": "inside cycle total; not included in input_verify_total_ms",
+    "extra_output_chain_fnv_traversal": "inside cycle total; not included in output_verify_total_ms",
+    "interpretation": "Complete micro-cycle includes validation and hash work in both A and B; timestamp intersection is an API interval observation, not proof of hardware execution."
+  },
+  "decision": {
+    "candidate_rejected": true,
+    "scope": "Single online CPU, one new worker thread per frame, worker-ready handshake, fixed 1 ms blocking handoff, private next-input preparation, join before output read and SDK copy.",
+    "reason": "All 318 prepared-next frames have a positive time interval intersection and prepare is fully inside Forward, but complete wall time and process CPU remain higher than direct serial.",
+    "complete_worker_started": false,
+    "production_changed": false
+  },
+  "provenance": {
+    "outer_shell_note": "The outer command wrapper was invoked through bash by mistake after the Python driver had already started. The driver completed and wrote a complete receipt; the outer shell returned 2 only on the subsequent PowerShell-style variable/if lines.",
+    "remote_probe_exit": 0,
+    "remote_cleanup_exit": 0
+  }
+}

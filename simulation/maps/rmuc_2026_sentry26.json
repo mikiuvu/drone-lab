@@ -182,6 +182,7 @@
       }
     ],
     "loss_abort_s": 15,
+    "stage_timeout_s": 40,
     "body_clearance_m": 0.016,
     "contact_radius_m": 0.052,
     "position_gain": 2.5,
@@ -206,6 +207,7 @@
     "directional_impact": true,
     "impact_roll_rad": 0.12,
     "contact_exit_side": -1,
+    "retreat_holding_direct": true,
     "completed_holding": [
       {
         "id": 0,
@@ -236,18 +238,65 @@
     "visual_lateral_gate_m": 0.1,
     "visual_vertical_gate_m": 0.075,
     "contact_confirmation": "armor_pressure",
+    "armor_pressure": {
+      "min_force_n": 50.0,
+      "release_ms": 150,
+      "weak_hold_ms": 600
+    },
+    "contact_timeout_s": 12.0,
+    "stranded_s": 1.0,
+    "pinned_range_m": 0.6,
+    "pinned_speed_mps": 0.15,
+    "dive_attack": {
+      "enabled": true,
+      "entry_standoff_m": 1.35,
+      "entry_height_m": 0.55,
+      "entry_tolerance_m": 0.2,
+      "entry_height_tolerance_m": 0.12,
+      "entry_yaw_tolerance_rad": 0.35,
+      "approach_timeout_s": 20.0,
+      "impact_speed_mps": 3.0,
+      "min_forward_speed_mps": 1.2,
+      "commit_range_m": 0.9,
+      "descent_limit_mps": 1.5,
+      "lateral_limit_mps": 1.5,
+      "predict_horizon_s": 0.6,
+      "predict_horizon_fraction": 0.25,
+      "predict_confidence": 0.7,
+      "learn_span_s": 12.0,
+      "aim_lateral_limit_m": 0.32,
+      "dive_timeout_s": 1.2,
+      "weak_retreat_s": 1.2,
+      "max_weak_contacts": 4,
+      "calibration": "min_force_n 取 50 N。正面命中压力面的实测峰值：run_20261007_175503 三次命中分别为 212.2 / 227.6 / 238.1 N（俯冲合速约 3 m/s），约合 73 N 每 m/s；旧式 0.35 m/s 爬行接触按同比例只有约 25 N，静止顶住板面约 1.8 N。50 N 比爬行高 2 倍、比正面命中低 4 倍，两侧都有余量。 刚体自由落体标定（0.31 m/s→58 N，3.12 m/s→563 N）给的是刚性碰撞上界，机体受推力控制时偏软，不作为主依据。 落点来源的实测（三次运行、只统计已提交的落点，见 scripts/aim_source_accuracy.py）：linear 9 次中位 33 mm（5..250），nominal 5 次中位 138 mm（66..178），periodic 7 次中位 126 mm（0.7..154）。periodic 的误差几乎完全由学到的周期准不准决定：窗口 60 s 时周期偏差 0.3%，模板对真值的误差中位 25 mm、最大 73 mm（见 scripts/periodic_model_accuracy.py），远好于跟踪本身的约 100 mm；而窗口只有 12–16 s 时周期偏差达 ±4%，落点误差 125–177 mm，还不如线性外推。因此 predict_confidence 维持 0.7、learn_span_s 维持 12 s：靠共享观测把窗口拉长是唯一出路，但在窗口够长之前不该放宽门限去用模型。"
+    },
     "intercept_enabled": true,
     "intercept_speed_mps": 0.8,
     "intercept_accel_mps2": 1.5,
     "intercept_horizon_s": 0.3,
-    "visual_approach_speed_mps": 0.8,
+    "visual_approach_speed_mps": 3.0,
+    "visual_search_speed_mps": 2.0,
     "visual_no_reverse_range_m": 1.2,
     "visual_fresh_age_s": 0.1,
     "visual_stale_age_s": 0.4,
     "visual_ready_age_s": 0.15,
     "visual_min_forward_scale": 0.3,
     "visual_lost_push_mps": 0.18,
-    "visual_lost_coast_s": 1.0
+    "visual_lost_coast_s": 1.0,
+    "visual_max_pair_aspect": 6.0,
+    "green_guide": {
+      "enabled": true,
+      "center_world_m": [
+        11.499825477600098,
+        0.0012046676129102707,
+        1.4440803527832031
+      ],
+      "to_armor_world_m": [
+        0.08427143096923828,
+        3.818422555923462e-07,
+        0.08055853843688965
+      ]
+    }
   },
   "optical_flow": {
     "enabled": true,

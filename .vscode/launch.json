@@ -1,15 +1,53 @@
 {
+  "version": "0.2.0",
   "configurations": [
     {
-      "python": "D:\\Robomaster code\\drone\\.venv\\Scripts\\python.exe",
-      "justMyCode": true,
-      "module": "app.main",
-      "request": "launch",
-      "console": "internalConsole",
+      "name": "Drone Lab 图形实验台",
       "type": "debugpy",
-      "cwd": "D:\\Robomaster code\\drone",
-      "name": "Drone Lab 图形实验台"
+      "request": "launch",
+      "module": "app.main",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "justMyCode": true
+    },
+    {
+      "name": "Nano: 一键编译 + 下载 + 实机监控调试",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\scripts\\nano_cli.py",
+      "args": [
+        "run",
+        "--deploy"
+      ],
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "编译 Nano 采集程序",
+      "justMyCode": true
+    },
+    {
+      "name": "Nano: 实机连接与外设体检",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\scripts\\nano_cli.py",
+      "args": [
+        "inspect"
+      ],
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Nano: 本地无板模拟自检 (WSL)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\scripts\\check_collector.py",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
     }
-  ],
-  "version": "0.2.0"
+  ]
 }

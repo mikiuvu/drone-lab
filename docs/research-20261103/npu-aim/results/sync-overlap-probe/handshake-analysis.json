@@ -1,0 +1,118 @@
+{
+  "schema": "npu-sync-overlap-handshake-analysis/v1",
+  "run": "run-handshake-20261103T100956",
+  "gate": {
+    "frame_rows": 640,
+    "cycles": 4,
+    "input_mismatch_bytes": 0,
+    "output_mismatch_bytes": 0,
+    "output_nonfinite": 0,
+    "forward_rc_failures": 0,
+    "worker_exception_failures": 0,
+    "final_drain_frames": 4,
+    "serial_private_copy_frames": 0,
+    "overlap_private_copy_frames": 318,
+    "overlap_thread_start_frames": 320,
+    "overlap_timestamp_failures": 0,
+    "next_prepare_timestamp_failures": 0,
+    "pass": true
+  },
+  "cycle_order": [
+    "A=serial",
+    "B=overlap",
+    "B=overlap",
+    "A=serial"
+  ],
+  "cycle_totals": {
+    "serial_wall_ms": [
+      15886.9429,
+      15850.8139
+    ],
+    "overlap_wall_ms": [
+      16126.584,
+      16131.2684
+    ],
+    "serial_wall_mean_ms": 15868.8784,
+    "overlap_wall_mean_ms": 16128.926200000002,
+    "overlap_minus_serial_wall_ms": 260.0478000000021,
+    "overlap_minus_serial_wall_per_frame_ms": 1.6252987500000131,
+    "overlap_minus_serial_wall_percent": 1.638728292227648,
+    "serial_process_cpu_ms": [
+      10561.9853,
+      10559.0773
+    ],
+    "overlap_process_cpu_ms": [
+      10825.3047,
+      10825.4359
+    ],
+    "serial_process_cpu_mean_ms": 10560.5313,
+    "overlap_process_cpu_mean_ms": 10825.3703,
+    "overlap_minus_serial_process_cpu_ms": 264.83899999999994,
+    "overlap_minus_serial_process_cpu_per_frame_ms": 1.6552437499999997,
+    "overlap_minus_serial_process_cpu_percent": 2.5078189011191125
+  },
+  "actual_overlap": {
+    "overlap_frames": 320,
+    "overlap_frames_with_next": 318,
+    "positive_overlap_frames": 0,
+    "actual_overlap_total_ms": 0.0,
+    "prep_finished_before_forward_start_frames": 318,
+    "handshake_wait_ms": {
+      "min": 0.05448,
+      "median": 0.05652,
+      "mean": 0.05696528301886789,
+      "max": 0.10176
+    },
+    "worker_signal_to_forward_start_ms": {
+      "min": 2.33948,
+      "median": 2.3982,
+      "mean": 2.390100377358492,
+      "max": 2.86216
+    },
+    "next_prepare_end_to_forward_start_ms": {
+      "min": 0.03752,
+      "median": 0.04286,
+      "mean": 0.04315408805031449,
+      "max": 0.08884
+    },
+    "next_prepare_ms": {
+      "min": 2.2576,
+      "median": 2.31208,
+      "mean": 2.3038430188679246,
+      "max": 2.7692
+    },
+    "worker_forward_ms": {
+      "min": 33.09692,
+      "median": 33.113020000000006,
+      "mean": 33.126474842767294,
+      "max": 35.18448
+    }
+  },
+  "operation_accounting": {
+    "serial_mode": "Direct BF16 write into the SDK input tensor followed by synchronous CVI_NN_Forward in the caller thread; no private input copy.",
+    "overlap_mode": "Worker signals ready immediately before Forward; caller then prepares the next case privately; caller joins before reading output and copying into the SDK input tensor.",
+    "overlap_private_copy_total_ms": 382.91496,
+    "overlap_thread_start_total_ms": 44.533559999999994,
+    "overlap_handshake_wait_total_ms": 18.228839999999998,
+    "overlap_join_total_ms": 10651.96748
+  },
+  "timing_scope": {
+    "cycle_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "phase_cpu_clock": "CLOCK_THREAD_CPUTIME_ID",
+    "rgb_fixture_loading": "outside timing",
+    "golden_generation": "outside timing",
+    "input_byte_validation_and_hash": "inside cycle total",
+    "output_snapshot_validation_nonfinite_and_hash": "inside cycle total",
+    "extra_input_chain_fnv_traversal": "inside cycle total; not included in input_verify_total_ms",
+    "extra_output_chain_fnv_traversal": "inside cycle total; not included in output_verify_total_ms",
+    "interpretation": "Complete micro-cycle includes validation and hash work in both A and B; not pure inference and not end-to-end FPS."
+  },
+  "decision": {
+    "candidate_rejected": true,
+    "scope": "Worker-ready handshake with one new thread spawned and joined per frame on the single online CPU.",
+    "reason": "All 318 prepared-next frames have zero actual Forward/prepare interval intersection; wall and process CPU are higher than direct serial.",
+    "true_overlap_not_established": "This result does not reject architectures that keep a prepared worker preemptible or otherwise demonstrate a positive executed interval intersection.",
+    "complete_worker_started": false,
+    "production_changed": false
+  }
+}

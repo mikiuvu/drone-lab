@@ -1,0 +1,161 @@
+{
+  "schema": "npu-async-prep-verification/v1",
+  "run": "run-20261103T093927",
+  "status": "superseded",
+  "superseded_by": {
+    "path": "verification-corrected.json",
+    "reason": "ForwardWait return-code success semantics are unverified against the public SDK contract."
+  },
+  "strict_pass": false,
+  "strict_pass_original_harness": true,
+  "strict_pass_corrected": false,
+  "strict_pass_production_eligible": false,
+  "return_semantics_unverified": true,
+  "public_contract_success_rc": 0,
+  "observed_board_wait_rc": 1,
+  "production_conclusion": "withheld",
+  "original_record": {
+    "sha256": "df8946088b646ea6ccde4bb6c3d717a47804110c41a52536a8ef812b9826cdd2",
+    "strict_pass": true
+  },
+  "measured_rows": 160,
+  "timing_ms": {
+    "directwrite_wall_ms": 2.3022400000000003,
+    "directwrite_threadcpu_ms": 2.3014,
+    "private_prep_wall_ms": 2.38232,
+    "private_prep_threadcpu_ms": 2.38176,
+    "memcpy_wall_ms": 1.2308599999999998,
+    "memcpy_threadcpu_ms": 1.23012,
+    "sync_forward_wall_ms": 33.11906,
+    "sync_forward_threadcpu_ms": 0.25992,
+    "async_submit_wall_ms": 0.2835,
+    "async_submit_threadcpu_ms": 0.046740000000000004,
+    "async_wait_wall_ms": 32.900999999999996,
+    "async_wait_threadcpu_ms": 0.02944,
+    "sync_total_wall_ms": 35.41966,
+    "sync_total_threadcpu_ms": 2.5622,
+    "async_forward_total_wall_ms": 33.18558,
+    "async_forward_total_threadcpu_ms": 0.07633999999999999,
+    "candidate_total_wall_ms": 36.80054,
+    "candidate_total_threadcpu_ms": 3.6894
+  },
+  "async_boundary": {
+    "submit_median_ms": 0.2835,
+    "wait_median_ms": 32.900999999999996,
+    "submit_returns_before_wait_completion": true,
+    "interpretation": "ForwardAsync call cost 0.2835 ms; the following ForwardWait cost 32.9010 ms. This establishes an asynchronous API boundary; concurrent overlap with input preparation was not measured by this probe.",
+    "original_interpretation": "The async API call returned about 0.284 ms before ForwardWait, which then blocked about 32.901 ms. This establishes an asynchronous API boundary; concurrent overlap with input preparation is not measured by this probe."
+  },
+  "copy_cost": {
+    "bytes": 1843200,
+    "memcpy_wall_mean_of_case_medians_ms": 1.2310575
+  },
+  "cases": {
+    "frame_000006": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "fa4aa92fb59ba766eac012286f330f7ca873eedbfda3dcfe7c06bcfd6a85e420",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_000300": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "42220857d8be6c2050c1b4dab3ade814557c44657937d66208fa274ca469a338",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "0940f2ea97eb218953751fdeb5d228c79c84e41408eac520fe150931c3c3cb06",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_000700": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "e113f1a9a575f5b874f60ce306965c986a124001eff342334b3862933ea9b091",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "c94cf47b2a3eb163c43b641728d0497a64641ce34187483662b6a4656c5492cc",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_000842": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "cebcc513db4cbb49c1064a628f70d343444bb1f3d76d75f1333d8aeb4b6f9c44",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "8f8790a89a31eb8f262877be1ccf2d617a3d297598f31f28675804a390c507dd",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_001100": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "5f96e9291d872d5a99074c3fc85ab9bfcd986cb604042a9b6618b3745ea4a68e",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "9f0076672400e60b385ecc470204264755884c1dbc8e628c764516afc361230f",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_001400": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "612afc0c9ec6f2221f306479e0e406797e8f9940f0fac57badb980033cd05347",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "72952d4b7af9b8bde058097126c54e9427f0019050730b1efad456c2de617058",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "frame_001600": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "db2ea690182f8c04036adfd20fabff797968155cce9d3e2a57f8ffba01724ec3",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "1fa9c6ee7717ddbdec03f11b10e79446724646f41ecf1ad13faf4a1a68848cd1",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    },
+    "rgb_distinct_all256": {
+      "input_bf16_bytes": 1843200,
+      "input_bf16_sha256": "b0775de0df6e59f791006f322fc41025c3740c25c2561e07437fb77c10071b66",
+      "reference_f32_bytes": 529200,
+      "reference_f32_sha256": "3491251ba7cfb32c52dcc1a2002b56b4d2acdad7767dea57c5ca73fdba3d5079",
+      "async_final_f32_bytes": 529200,
+      "async_final_f32_sha256": "3491251ba7cfb32c52dcc1a2002b56b4d2acdad7767dea57c5ca73fdba3d5079",
+      "output_mismatch_bytes": 0,
+      "reference_nonfinite": 0,
+      "async_final_nonfinite": 0
+    }
+  },
+  "failed_preflight": {
+    "run_dir": "work/npu-aim-fps-20261103/async-prep-probe/run-20261103T093842",
+    "status": "failed before probe execution",
+    "reason": "BusyBox stat does not support -c; corrected verifier used SFTP mode on the single retry"
+  },
+  "anchor_match": {
+    "frame_000006_input_bf16_sha256": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190",
+    "expected_from_prior_audit": "950fa50ed78e21a45fb0a50312bd3a7d1bade528bef752372b478057e694d190",
+    "equal": true
+  },
+  "decision_math": {
+    "serialized_staging_candidate_total_ms": 36.80054,
+    "sync_total_ms": 35.41966,
+    "serialized_penalty_ms": 1.3808799999999977,
+    "hypothetical_if_prepare_fully_overlaps_wait_ms": 34.41644,
+    "hypothetical_saving_vs_sync_ms": 1.003219999999999,
+    "status": "arithmetic estimate only; concurrent preparation during ForwardWait was not run"
+  }
+}

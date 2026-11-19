@@ -17,9 +17,9 @@ from gz.msgs10.pose_v_pb2 import Pose_V
 from gz.transport13 import Node
 
 try:
-    from simulation.contact_evaluation import PressureSwitch, armor_contact
+    from simulation.contact_evaluation import PressureSwitch, armor_contact, armor_impact
 except ModuleNotFoundError:
-    from contact_evaluation import PressureSwitch, armor_contact
+    from contact_evaluation import PressureSwitch, armor_contact, armor_impact
 
 
 # 创建独占的新日志并订阅异步消息；主线程等待退出信号，取消订阅后关闭文件。
@@ -34,6 +34,7 @@ def main():
     event_output = args.output.with_name(args.output.stem + "_contacts.jsonl").open(
         "x", encoding="utf-8"
     )
+    armor_output = args.output.with_name("armor_truth.jsonl").open("x", encoding="utf-8")
     config_path = args.output.parent / "map.json"
     config = (
         json.loads(config_path.read_text(encoding="utf-8"))
@@ -44,6 +45,7 @@ def main():
     target = config.get("team_mission", {}).get("target")
     visual_contact = config.get("team_mission", {}).get("visual_contact", False)
     body_clearance = config.get("team_mission", {}).get("body_clearance_m", 0.0125)
+    pressure = config.get("team_mission", {}).get("armor_pressure", {})
     homes = {s["id"]: s for s in config.get("spawns", []) if type(s.get("id")) is int}
     vehicle_count = (
         args.vehicle_count
@@ -61,7 +63,12 @@ def main():
     mutex = threading.Lock()
     stop = threading.Event()
     pressure_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    pressure_switch = PressureSwitch()
+    # 板端压力开关：门限和判分离时间来自地图，缺省值只在没有配置时生效。
+    pressure_switch = PressureSwitch(
+        min_force_n=pressure.get("min_force_n", 50.0),
+        release_us=int(pressure.get("release_ms", 150) * 1000),
+        weak_hold_us=int(pressure.get("weak_hold_ms", 600) * 1000),
+    )
     last = -1
 
     # 处理世界位姿消息，以微秒时间戳按至少 20 ms 间隔记录；四元数转换得到偏航角（rad）。
@@ -73,6 +80,26 @@ def main():
             return
         last = stamp
         for pose in message.pose:
+            # 移动装甲的真值单独记一份：俯冲精度只能对着板子真实位置才算得出来，
+            # 落点日志里的 y 是估计值，拿它当基准会把估计误差算成控制误差。
+            # 板子的位移在 armor 连杆上（模型位姿固定在原点），而连杆的碰撞网格用的是
+            # 绝对世界坐标，所以世界 y = 连杆 y + 装甲板中心的模型内偏移。
+            if pose.name == "armor" or pose.name.endswith("::armor"):
+                with mutex:
+                    armor_output.write(
+                        json.dumps(
+                            {
+                                "kind": "armor_truth",
+                                "link": pose.name,
+                                "sim_time_us": stamp,
+                                "x_m": pose.position.x,
+                                "y_m": pose.position.y,
+                                "z_m": pose.position.z,
+                            }
+                        )
+                        + chr(10)
+                    )
+                    armor_output.flush()
             match = re.fullmatch(r"micro_(\d+)", pose.name)
             if match is None:
                 continue
@@ -103,6 +130,31 @@ def main():
                 output.write(json.dumps(row) + chr(10))
                 output.flush()
 
+    # 板端压力传感器：把板面受力送进压力开关，达标与力度不足都发事件。
+    # 这是命中判定的唯一来源；机身接触只用于地面判定和日志交叉核对。
+    def plate_contacts(message):
+        stamp = message.header.stamp.sec * 1000000 + message.header.stamp.nsec // 1000
+        for vehicle, force_n in armor_impact(message.contact).items():
+            packet = pressure_switch.update(vehicle, stamp, force_n)
+            if packet is None:
+                continue
+            pressure_socket.sendto(
+                json.dumps(packet).encode("utf-8"), ("127.0.0.1", 19000 + vehicle)
+            )
+            with mutex:
+                event_output.write(json.dumps(packet) + "\n")
+                event_output.flush()
+
+    def flush_pressure(stamp):
+        """@brief 把已分离的接触事件收尾；板端传感器无接触时不一定发消息。"""
+        for packet in pressure_switch.sweep(stamp):
+            pressure_socket.sendto(
+                json.dumps(packet).encode("utf-8"), ("127.0.0.1", 19000 + packet["vehicle"])
+            )
+            with mutex:
+                event_output.write(json.dumps(packet) + "\n")
+                event_output.flush()
+
     # 结合最近位姿、接触法向和接触点高度判断地面接触。
     # 移动装甲命中核对碰撞体身份；静态历史场景保留原有近基地几何标签。
     def contacts(vehicle, message):
@@ -120,16 +172,6 @@ def main():
         if ground_contact:
             ground_contact_until[vehicle] = stamp + 100000
         hit_armor = armor_contact(message.contact)
-        # 板端触压开关的仿真等效输入：只报告接触身份，不传板位置或运动真值。
-        # 连续接触合并成一次事件，避免一次撞击产生多个成功计数。
-        packet = pressure_switch.update(vehicle, stamp, hit_armor)
-        if packet is not None:
-            pressure_socket.sendto(
-                json.dumps(packet).encode("utf-8"), ("127.0.0.1", 19000 + vehicle)
-            )
-            with mutex:
-                event_output.write(json.dumps(packet) + "\n")
-                event_output.flush()
         contact_key = (vehicle, hit_armor)
         if stamp - contact_times.get(contact_key, -1000000) < 50000:
             return
@@ -179,11 +221,20 @@ def main():
             f"/world/{args.world}/model/micro_{vehicle}/link/base_link/sensor/body_contact/contact",
             lambda msg, i=vehicle: contacts(i, msg),
         )
+    plate_topic = (
+        f"/world/{args.world}/model/enemy_base_moving_armor/link/armor"
+        "/sensor/armor_contact/contact"
+    )
+    if not node.subscribe(Contacts, plate_topic, plate_contacts):
+        raise RuntimeError("Armor pressure sensor subscription failed")
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     signal.signal(signal.SIGINT, lambda *_: stop.set())
-    while not stop.wait(0.2):
-        pass
+    # 板端传感器没有接触时不一定发消息，因此分离判定要靠主循环按仿真时间推进。
+    while not stop.wait(0.05):
+        if last >= 0:
+            flush_pressure(last)
     node.unsubscribe(f"/world/{args.world}/dynamic_pose/info")
+    node.unsubscribe(plate_topic)
     for vehicle in vehicle_ids:
         node.unsubscribe(
             f"/world/{args.world}/model/micro_{vehicle}/link/base_link/sensor/body_contact/contact"
@@ -191,6 +242,7 @@ def main():
     with mutex:
         output.close()
         event_output.close()
+        armor_output.close()
     pressure_socket.close()
 
 

@@ -1,0 +1,482 @@
+{
+  "schema": "npu-async-prep-probe/v1",
+  "status": "complete",
+  "scope": {
+    "work_only": true,
+    "production_modified": false,
+    "queue_modified": false,
+    "performance_only": true
+  },
+  "expected": {
+    "model_sha256": "60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a",
+    "header_sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1",
+    "runtime_sha256": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f",
+    "case_count": 8,
+    "iterations_per_case": 20
+  },
+  "inputs": {
+    "schema": "npu-async-prep-inputs/v1",
+    "cases": [
+      {
+        "case_id": "frame_000006",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000006.ppm",
+        "source_bytes": 921629,
+        "source_sha256": "dba75dfee0e06cac017e0815849728d8c66f73b160462e5c002a4da19aab2ef1",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000006.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000300",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000300.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "3ab82383bef85eb90c7f69b63597d209540fefddb79ff5fc058db7e47e97b463",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000300.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000700",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000700.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "74209a6e17ad73f2727fa7df014331b664d0063f548413603cb322b2556d9150",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000700.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_000842",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_000842.ppm",
+        "source_bytes": 921631,
+        "source_sha256": "142d622fed74d5a9861100c23de42baf4b35735d39dec5667c071d9ee3946f9d",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_000842.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001100",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001100.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "51a731a287d7d4dd6728b24915c829ce178cc9a2918c78ccc113b405073e2721",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001100.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001400",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001400.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "9743932d8b73c4f9b6439d16ac93b16bec3b212dfcae670430a9d9558690c860",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001400.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "frame_001600",
+        "kind": "fixed_ppm",
+        "source": "work/npu-aim-fps-20261101/fixture/frame_001600.ppm",
+        "source_bytes": 921632,
+        "source_sha256": "684d92f8206cc6b8d9368ff2804f1451fe283c3221557dbe21bc6ef6860b44bb",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/frame_001600.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "a867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b",
+        "layout": "RGB HWC uint8 480x640x3"
+      },
+      {
+        "case_id": "rgb_distinct_all256",
+        "kind": "synthetic",
+        "formula": "R=k,G=255-k,B=(197*k)%256,k=(x+7*y)%256",
+        "derived": "work/npu-aim-fps-20261103/async-prep-probe/inputs/rgb_distinct_all256.rgb",
+        "derived_bytes": 921600,
+        "derived_sha256": "c5c99dbea722bdb453e73cd63f25d6b3d665f0942b290c13cd4d0fdb7d02a380",
+        "layout": "RGB HWC uint8 480x640x3"
+      }
+    ]
+  },
+  "commands": {
+    "host_mock_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-fPIC",
+        "-shared",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/src/mock_cviruntime.cpp",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/build-host/libmockcviruntime_probe.so"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 4.594000000011874
+    },
+    "host_probe_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "-I",
+        "/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/src/probe.cpp",
+        "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+        "-ldl",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/build-host/async_prep_probe"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 3.937999999994645
+    },
+    "cross_compile": {
+      "argv": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-22.04",
+        "--exec",
+        "/home/devcontainers/.local/share/drone-lab-toolchain/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-g++",
+        "-std=c++17",
+        "-O3",
+        "-mcpu=c906fdv",
+        "-DNPU_ARMOR_DECODE_C906_RVV07",
+        "-Wall",
+        "-Wextra",
+        "-I",
+        "/mnt/d/Robomaster code/drone/build/npu-handoff/tpumlir/include",
+        "-I",
+        "/mnt/d/Robomaster code/drone/simulation/research",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/src/probe.cpp",
+        "/mnt/d/Robomaster code/drone/simulation/research/npu_armor_decode.cpp",
+        "-ldl",
+        "-Wl,-rpath,/usr/bin/lib",
+        "-o",
+        "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/build-cross/async_prep_probe"
+      ],
+      "exit_status": 0,
+      "elapsed_s": 5.359000000025844
+    }
+  },
+  "remote": {
+    "root": "/root/npu-async-prep-probe-run-20261103T093927",
+    "identity": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "elapsed_s": 0.062000000005355105,
+      "stdout": "Linux licheervnano-8455 5.10.4-tag- #14 PREEMPT Thu Jan 22 14:08:28 CST 2026 riscv64 GNU/Linux\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "a377cfc8-9d14-40ba-9095-a09980c0cbf8\n",
+      "stderr": ""
+    },
+    "cpu_online": {
+      "command": "cat /sys/devices/system/cpu/online",
+      "exit_status": 0,
+      "elapsed_s": 0.014999999984866008,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    "runtime_sha": {
+      "command": "sha256sum /usr/bin/lib/libcviruntime.so",
+      "exit_status": 0,
+      "elapsed_s": 0.09400000001187436,
+      "stdout": "805bc676d86923653d0693257d420e5980019b38f6f354774b19d352883b244f  /usr/bin/lib/libcviruntime.so\n",
+      "stderr": ""
+    },
+    "ps_pre": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-kb]\n 1762 root     [kworker/u2:2-ex]\n 2134 root     [kworker/u2:1-fl]\n 2147 root     [kworker/0:2H]\n 2264 root     [kworker/0:0-eve]\n 2416 root     [kworker/0:2-eve]\n 2445 root     [kworker/0:1-eve]\n 2482 root     [kworker/u2:0-ex]\n 2488 root     sshd: root@notty\n 2494 root     ps\n",
+      "stderr": ""
+    },
+    "temperature_pre": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.01600000000325963,
+      "stdout": "58779\n",
+      "stderr": ""
+    },
+    "create_remote": {
+      "command": "mkdir -p /root/npu-async-prep-probe-run-20261103T093927/inputs /root/npu-async-prep-probe-run-20261103T093927/out",
+      "exit_status": 0,
+      "elapsed_s": 0.015000000013969839,
+      "stdout": "",
+      "stderr": ""
+    },
+    "binary_chmod": {
+      "command": "chmod 0700 /root/npu-async-prep-probe-run-20261103T093927/async_prep_probe",
+      "exit_status": 0,
+      "elapsed_s": 0.0159999999741558,
+      "stdout": "",
+      "stderr": ""
+    },
+    "binary_mode": {
+      "mode_octal": "0700",
+      "size": 94768,
+      "sftp": true
+    },
+    "uploaded_sha256": {
+      "command": "sha256sum /root/npu-async-prep-probe-run-20261103T093927/async_prep_probe /root/npu-async-prep-probe-run-20261103T093927/model.cvimodel /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000006.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000300.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000700.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000842.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001100.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001400.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001600.rgb /root/npu-async-prep-probe-run-20261103T093927/inputs/rgb_distinct_all256.rgb",
+      "exit_status": 0,
+      "elapsed_s": 1.0780000000086147,
+      "stdout": "5add554a7f4eeaa3336ccb345a5626e3c0cac61d374ef6f0c25320cae6fac8b1  /root/npu-async-prep-probe-run-20261103T093927/async_prep_probe\n60c11309bf124c8fb978b15dd9fa46c993620c2b0db5b2aa539fd5fc38c8648a  /root/npu-async-prep-probe-run-20261103T093927/model.cvimodel\n6c919cf4fb478536dbaaca33d647c8e287d27108684df69ae74c6eb4a879fc8e  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000006.rgb\n1c213bfa640b01524a5ab97786ef90b24c32525ca5a470aba742a0ad04951ac1  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000300.rgb\n139fa0927bd129fded513602d6559921526f1de4fe03b993502b303eb7e215e5  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000700.rgb\n62c47fe710194f8382e7e9252e27ac7c345f48163abe97fe21dec7c7a42e432f  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_000842.rgb\n27a8f1fa3e7ac569c9263db626cbb4e3b813cca76a8ee6e386c081a1534e5ed9  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001100.rgb\n9175c1c9c2cc5df4f1840a25c4f33e041c9e4e335664cab3d30260bbf2f2b008  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001400.rgb\na867ec86a1fe8b952c7f80237edd2518a353290244969dad47f7dc876f63162b  /root/npu-async-prep-probe-run-20261103T093927/inputs/frame_001600.rgb\nc5c99dbea722bdb453e73cd63f25d6b3d665f0942b290c13cd4d0fdb7d02a380  /root/npu-async-prep-probe-run-20261103T093927/inputs/rgb_distinct_all256.rgb\n",
+      "stderr": ""
+    },
+    "probe_run": {
+      "command": "cd /root/npu-async-prep-probe-run-20261103T093927 && LD_LIBRARY_PATH=/usr/lib:/usr/bin/lib ./async_prep_probe --model model.cvimodel --library /usr/bin/lib/libcviruntime.so --cases cases.txt --iterations 20 --out-dir out",
+      "exit_status": 0,
+      "elapsed_s": 23.71899999998277,
+      "stdout": "version: 1.4.0\ninfantry_v8n Build at 2026-11-02 06:46:53 For platform cv181x\nMax SharedMem size:3686400\ncase_complete=frame_000006 iterations=20\ncase_complete=frame_000300 iterations=20\ncase_complete=frame_000700 iterations=20\ncase_complete=frame_000842 iterations=20\ncase_complete=frame_001100 iterations=20\ncase_complete=frame_001400 iterations=20\ncase_complete=frame_001600 iterations=20\ncase_complete=rgb_distinct_all256 iterations=20\ncleanup_rc=0\n",
+      "stderr": ""
+    },
+    "ps_post": {
+      "command": "ps",
+      "exit_status": 0,
+      "elapsed_s": 0.046999999991385266,
+      "stdout": "PID   USER     COMMAND\n    1 root     init [3]\n    2 root     [kthreadd]\n    3 root     [rcu_gp]\n    4 root     [rcu_par_gp]\n    8 root     [mm_percpu_wq]\n    9 root     [ksoftirqd/0]\n   10 root     [rcu_preempt]\n   11 root     [kdevtmpfs]\n   12 root     [netns]\n   13 root     [rcu_tasks_kthre]\n   15 root     [oom_reaper]\n   16 root     [writeback]\n   17 root     [kcompactd0]\n   45 root     [kblockd]\n   46 root     [watchdogd]\n   48 root     [rpciod]\n   49 root     [kworker/u3:0-hc]\n   50 root     [xprtiod]\n   51 root     [kswapd0]\n   52 root     [nfsiod]\n   55 root     [spi0]\n   56 root     [spi1]\n   57 root     [spi2]\n   58 root     [spi3]\n   59 root     [stmmac_wq]\n   92 root     [irq/49-cviusb-o]\n   93 root     [irq/50-cd-gpio-]\n   94 root     [sdhci]\n   95 root     [irq/26-mmc0]\n   96 root     [sdhci]\n   97 root     [irq/27-mmc1]\n   99 root     [ion_system_heap]\n  104 root     [ipv6_addrconf]\n  105 root     [krfcommd]\n  106 root     [mmc_complete]\n  119 root     [jbd2/mmcblk0p2-]\n  120 root     [ext4-rsv-conver]\n  167 root     [cvitask_isp_pre]\n  168 root     [cvitask_isp_bla]\n  169 root     [cvitask_isp_err]\n  171 root     [cvitask_vpss_0]\n  172 root     [cvitask_vpss_1]\n  174 root     [gdc_work]\n  178 root     [cvitask_tpu_wor]\n  197 root     /sbin/syslogd -n\n  220 root     /sbin/klogd -n\n  244 root     [cvi_mon_work]\n  260 root     /sbin/udevd -d\n  310 root     /usr/sbin/haveged -w 1024 -r 0\n  312 root     /usr/sbin/haveged -w 1024 -r 0\n  318 root     [cfg80211]\n  321 root     [aicwf_bustx_thr]\n  322 root     [aicwf_busrx_thr]\n  323 root     [aicwf_bustx_thr]\n  324 root     [aicwf_busrx_thr]\n  325 root     [cmd_wq]\n  326 root     [apmStaloss_wq]\n  329 root     [kworker/u3:1-hc]\n  337 dbus     dbus-daemon --system\n  390 root     udhcpd -S /etc/udhcpd.usb0.conf\n  429 root     udhcpd -S /etc/udhcpd.usb1.conf\n  438 root     wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf\n  451 root     /usr/libexec/bluetooth/bluetoothd -n\n  463 root     /usr/sbin/ntpd -g -p /var/run/ntpd.pid\n  470 avahi    avahi-daemon: running [licheervnano-8455.local]\n  475 nobody   ssdpd\n  480 root     sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups\n  485 root     /usr/sbin/vsftpd\n  517 root     /sbin/getty -L console 0 vt100 -l /etc/console_handler.sh\n  527 root     udhcpc -i wlan0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.wlan0.pid\n  529 root     udhcpc -i eth0 -t 10 -T 1 -A 5 -b -p /run/udhcpc.eth0.pid\n 1310 root     [kworker/0:0H-mm]\n 1762 root     [kworker/u2:2-ex]\n 2134 root     [kworker/u2:1-ex]\n 2147 root     [kworker/0:2H]\n 2264 root     [kworker/0:0-eve]\n 2445 root     [kworker/0:1-eve]\n 2482 root     [kworker/u2:0-ex]\n 2488 root     sshd: root@notty\n 2508 root     ps\n",
+      "stderr": ""
+    },
+    "temperature_post": {
+      "command": "cat /sys/class/thermal/thermal_zone0/temp",
+      "exit_status": 0,
+      "elapsed_s": 0.046000000002095476,
+      "stdout": "61576\n",
+      "stderr": ""
+    },
+    "cleanup": {
+      "command": "rm -rf /root/npu-async-prep-probe-run-20261103T093927",
+      "exit_status": 0,
+      "elapsed_s": 0.0629999999946449,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "host_smoke": {
+    "rows": 42,
+    "measured_rows": 40,
+    "iterations_per_case": 20,
+    "phase_medians_ms": {
+      "directwrite_wall_ms": 0.2728455,
+      "directwrite_threadcpu_ms": 0.2727705,
+      "private_prep_wall_ms": 0.2736205,
+      "private_prep_threadcpu_ms": 0.273076,
+      "memcpy_wall_ms": 0.1082205,
+      "memcpy_threadcpu_ms": 0.107844,
+      "sync_forward_wall_ms": 2.7134975,
+      "sync_forward_threadcpu_ms": 0.6339195,
+      "async_submit_wall_ms": 0.002619,
+      "async_submit_threadcpu_ms": 0.0017575,
+      "async_wait_wall_ms": 2.746157,
+      "async_wait_threadcpu_ms": 0.6725245,
+      "sync_total_wall_ms": 2.98779,
+      "sync_total_threadcpu_ms": 0.908303,
+      "async_forward_total_wall_ms": 2.748,
+      "async_forward_total_threadcpu_ms": 0.675082,
+      "candidate_total_wall_ms": 3.1519945,
+      "candidate_total_threadcpu_ms": 1.0685
+    },
+    "strict_totals": {
+      "directwrite_mismatch_bytes": 0,
+      "private_mismatch_bytes": 0,
+      "copy_mismatch_bytes": 0,
+      "sync_output_mismatch_bytes": 0,
+      "async_output_mismatch_bytes": 0,
+      "sync_rc": 0,
+      "async_submit_rc": 0,
+      "async_wait_non_success": 0,
+      "task_null": 0,
+      "input_ptr_changed": 0,
+      "output_ptr_changed": 0
+    },
+    "strict_pass": true,
+    "by_case": {
+      "frame_000006": {
+        "private_prep_wall_ms": 0.2522315,
+        "memcpy_wall_ms": 0.101383,
+        "sync_forward_wall_ms": 2.696921,
+        "async_submit_wall_ms": 0.002145,
+        "async_wait_wall_ms": 2.7285304999999997,
+        "async_forward_total_wall_ms": 2.730248
+      },
+      "rgb_distinct_all256": {
+        "private_prep_wall_ms": 0.2750345,
+        "memcpy_wall_ms": 0.11496100000000001,
+        "sync_forward_wall_ms": 2.7229085,
+        "async_submit_wall_ms": 0.0033245,
+        "async_wait_wall_ms": 2.7602395,
+        "async_forward_total_wall_ms": 2.763487
+      }
+    },
+    "async_submit_lt_wait": true,
+    "async_forward_delta_ms_vs_sync": 0.034502500000000325
+  },
+  "artifacts": {
+    "probe_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\src\\probe.cpp",
+      "bytes": 23095,
+      "sha256": "cb96502c761878fbb1368d9d978028415179f4141bc364cf94089cfacdd6db9c"
+    },
+    "mock_source": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\src\\mock_cviruntime.cpp",
+      "bytes": 5812,
+      "sha256": "50d6a3e14ae45758c3dac0db5aa5709963def1484c6675567ba0ff6b20ef635f"
+    },
+    "armor_decode_source": {
+      "path": "D:\\Robomaster code\\drone\\simulation\\research\\npu_armor_decode.cpp",
+      "bytes": 26476,
+      "sha256": "bef4b9b233ed12c41c8996edcd0f71cfb242339e7f2a040c15e78282c211f6b0"
+    },
+    "host_mock": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\build-host\\libmockcviruntime_probe.so",
+      "bytes": 16808,
+      "sha256": "f4f4b07f404b0a4790f32e4144568c1ac1a9a78709e3e31c04e01b5d84ceaac3"
+    },
+    "host_probe": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\build-host\\async_prep_probe",
+      "bytes": 103584,
+      "sha256": "9a0f5f6a25f23c57b6991a360b66fae669456b4528b97012da39f4a644775345"
+    },
+    "cross_probe": {
+      "path": "D:\\Robomaster code\\drone\\work\\npu-aim-fps-20261103\\async-prep-probe\\build-cross\\async_prep_probe",
+      "bytes": 94768,
+      "sha256": "5add554a7f4eeaa3336ccb345a5626e3c0cac61d374ef6f0c25320cae6fac8b1"
+    },
+    "cross_file": "/mnt/d/Robomaster code/drone/work/npu-aim-fps-20261103/async-prep-probe/build-cross/async_prep_probe: ELF 64-bit LSB executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-riscv64v0p7_xthead.so.1, with debug_info, not stripped"
+  },
+  "results": {
+    "rows": 168,
+    "measured_rows": 160,
+    "iterations_per_case": 20,
+    "phase_medians_ms": {
+      "directwrite_wall_ms": 2.3022400000000003,
+      "directwrite_threadcpu_ms": 2.3014,
+      "private_prep_wall_ms": 2.38232,
+      "private_prep_threadcpu_ms": 2.38176,
+      "memcpy_wall_ms": 1.2308599999999998,
+      "memcpy_threadcpu_ms": 1.23012,
+      "sync_forward_wall_ms": 33.11906,
+      "sync_forward_threadcpu_ms": 0.25992,
+      "async_submit_wall_ms": 0.2835,
+      "async_submit_threadcpu_ms": 0.046740000000000004,
+      "async_wait_wall_ms": 32.900999999999996,
+      "async_wait_threadcpu_ms": 0.02944,
+      "sync_total_wall_ms": 35.41966,
+      "sync_total_threadcpu_ms": 2.5622,
+      "async_forward_total_wall_ms": 33.18558,
+      "async_forward_total_threadcpu_ms": 0.07633999999999999,
+      "candidate_total_wall_ms": 36.80054,
+      "candidate_total_threadcpu_ms": 3.6894
+    },
+    "strict_totals": {
+      "directwrite_mismatch_bytes": 0,
+      "private_mismatch_bytes": 0,
+      "copy_mismatch_bytes": 0,
+      "sync_output_mismatch_bytes": 0,
+      "async_output_mismatch_bytes": 0,
+      "sync_rc": 0,
+      "async_submit_rc": 0,
+      "async_wait_non_success": 0,
+      "task_null": 0,
+      "input_ptr_changed": 0,
+      "output_ptr_changed": 0
+    },
+    "strict_pass": true,
+    "by_case": {
+      "frame_000006": {
+        "private_prep_wall_ms": 2.37936,
+        "memcpy_wall_ms": 1.23096,
+        "sync_forward_wall_ms": 33.11786,
+        "async_submit_wall_ms": 0.28368,
+        "async_wait_wall_ms": 32.89976,
+        "async_forward_total_wall_ms": 33.184619999999995
+      },
+      "frame_000300": {
+        "private_prep_wall_ms": 2.38232,
+        "memcpy_wall_ms": 1.23114,
+        "sync_forward_wall_ms": 33.122879999999995,
+        "async_submit_wall_ms": 0.28358,
+        "async_wait_wall_ms": 32.90392,
+        "async_forward_total_wall_ms": 33.189139999999995
+      },
+      "frame_000700": {
+        "private_prep_wall_ms": 2.3842600000000003,
+        "memcpy_wall_ms": 1.23092,
+        "sync_forward_wall_ms": 33.11722,
+        "async_submit_wall_ms": 0.28380000000000005,
+        "async_wait_wall_ms": 32.90102,
+        "async_forward_total_wall_ms": 33.1847
+      },
+      "frame_000842": {
+        "private_prep_wall_ms": 2.3780799999999997,
+        "memcpy_wall_ms": 1.23082,
+        "sync_forward_wall_ms": 33.11864,
+        "async_submit_wall_ms": 0.28378000000000003,
+        "async_wait_wall_ms": 32.89996,
+        "async_forward_total_wall_ms": 33.18412
+      },
+      "frame_001100": {
+        "private_prep_wall_ms": 2.3848599999999998,
+        "memcpy_wall_ms": 1.23162,
+        "sync_forward_wall_ms": 33.11586,
+        "async_submit_wall_ms": 0.28296,
+        "async_wait_wall_ms": 32.90274,
+        "async_forward_total_wall_ms": 33.187
+      },
+      "frame_001400": {
+        "private_prep_wall_ms": 2.38454,
+        "memcpy_wall_ms": 1.2313,
+        "sync_forward_wall_ms": 33.12482,
+        "async_submit_wall_ms": 0.2832,
+        "async_wait_wall_ms": 32.90056,
+        "async_forward_total_wall_ms": 33.1845
+      },
+      "frame_001600": {
+        "private_prep_wall_ms": 2.38584,
+        "memcpy_wall_ms": 1.2317399999999998,
+        "sync_forward_wall_ms": 33.119,
+        "async_submit_wall_ms": 0.28300000000000003,
+        "async_wait_wall_ms": 32.901700000000005,
+        "async_forward_total_wall_ms": 33.186580000000006
+      },
+      "rgb_distinct_all256": {
+        "private_prep_wall_ms": 2.3979999999999997,
+        "memcpy_wall_ms": 1.22996,
+        "sync_forward_wall_ms": 33.117999999999995,
+        "async_submit_wall_ms": 0.28336,
+        "async_wait_wall_ms": 32.900819999999996,
+        "async_forward_total_wall_ms": 33.18634
+      }
+    },
+    "async_submit_lt_wait": true,
+    "async_forward_delta_ms_vs_sync": 0.06652000000000413,
+    "csv_rows": 168
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "index_date": "2026-10-15",
+  "page_numbering": "PDF file order, cover is page 1; text uses === Page N === markers",
+  "files": [
+    {
+      "id": "M27",
+      "season": 2027,
+      "version": "V1.0.0",
+      "published_date": "2026-10-15",
+      "file": "2027/RoboMaster 2027 机甲大师高校系列赛机器人制作规范手册V1.0.0（20261015）.pdf",
+      "format": "pdf",
+      "pages": 91,
+      "sha256": "3287fe5f521f8801ce69632032ea17a9c8d8a099091558f58618cd7721154a3c",
+      "original_path": "E:\\Downloads\\RoboMaster 2027 机甲大师高校系列赛机器人制作规范手册V1.0.0（20261015）.pdf"
+    },
+    {
+      "id": "U27",
+      "season": 2027,
+      "version": "V1.0.0",
+      "published_date": "2026-10-15",
+      "file": "2027/RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.0.0（20261015）.pdf",
+      "format": "pdf",
+      "pages": 144,
+      "sha256": "9e2eed9295536c6fd547b62d634df1d5e70a2e1e2250e5dff3521d557e5d54be",
+      "original_path": "E:\\Downloads\\RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.0.0（20261015） (1).pdf"
+    },
+    {
+      "id": "L27",
+      "season": 2027,
+      "version": "V1.0.0",
+      "published_date": "2026-10-15",
+      "file": "2027/RoboMaster 2027 机甲大师高校联盟赛比赛规则手册 V1.0.0（20261015）.pdf",
+      "format": "pdf",
+      "pages": 68,
+      "sha256": "a8fd7b7f6ea5212b9e4dfa590b478827992598d91912ed671653c8bdd9727fd6",
+      "original_path": "E:\\Downloads\\RoboMaster 2027 机甲大师高校联盟赛比赛规则手册 V1.0.0（20261015）.pdf"
+    },
+    {
+      "id": "U26",
+      "season": 2026,
+      "version": "V2.2.0",
+      "published_date": "2026-08-07",
+      "file": "2026/RoboMaster 2026 机甲大师超级对抗赛比赛规则手册V2.2.0（20260807）.pdf",
+      "format": "pdf",
+      "pages": 159,
+      "sha256": "88ae3c7d0bbd7312c8095eff2603910437e292a0b53f46c9378f26144c09a6f5",
+      "original_path": "E:\\Downloads\\RoboMaster 2026 机甲大师超级对抗赛比赛规则手册V2.2.0（20260807）.pdf"
+    },
+    {
+      "id": "L26",
+      "season": 2026,
+      "version": "V1.2.0",
+      "published_date": "2026-01-09",
+      "file": "2026/RoboMaster 2026 机甲大师高校联盟赛比赛规则手册 V1.2.0（20260109）.pdf",
+      "format": "pdf",
+      "pages": 82,
+      "sha256": "8d825c9eb62238288ddcf1cc962cbab3e25d7c683c2355f230b5930f18fe60d1",
+      "original_path": "D:\\Robomaster code\\用户手册、大疆工具\\RoboMaster 2026 机甲大师高校联盟赛比赛规则手册 V1.2.0（20260109）.pdf"
+    },
+    {
+      "id": "M26early",
+      "season": 2026,
+      "version": "V1.0.0",
+      "published_date": "2025-10-21",
+      "file": "2026/RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册V1.0.0（20251021）.pdf",
+      "format": "pdf",
+      "pages": 103,
+      "sha256": "6ed0048ad741cd069983658e8dfe57ab68c137a00ecf629863ba93bc9c6fad87",
+      "original_path": "D:\\Robomaster code\\裁判系统\\RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册V1.0.0（20251021）.pdf"
+    },
+    {
+      "id": "M26",
+      "season": 2026,
+      "version": "V2.0.0",
+      "published_date": "2026-06-26",
+      "file": "2026/RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册V2.0.0（20260626）-文本镜像.txt",
+      "format": "page_marked_text",
+      "sha256": "364e785046cfcf9e0f5d4e14a70aba7667a4445cc2d795519e3782d7cb1eae44",
+      "source_repository": "https://github.com/striken-delta/rm-rules-kb",
+      "source_path": "rm_knowledge/26/RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册V2.0.0（20260626）.txt",
+      "github_blob_sha": "f5f13c32c070866981430e9d654d4537f9daa548",
+      "retrieved_date": "2026-10-15"
+    }
+  ]
+}

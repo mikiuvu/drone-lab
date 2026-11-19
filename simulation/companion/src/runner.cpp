@@ -18,6 +18,7 @@
 #include "companion/latest_tof.hpp"
 #include "companion/vision_delay.hpp"
 #include "companion/flight_feedback.hpp"
+#include "companion/ingress_budget.hpp"
 #include "companion/imu_attitude.hpp"
 #include "companion/imu_clock.hpp"
 #include "companion/gyro_yaw_increment.hpp"
@@ -577,34 +578,38 @@ int main(int argc,char**argv){try{
     }
     emit(entry);
   };
-  // 单线程轮询：各通道每轮限制包数，避免繁忙通道使其他输入长期得不到处理。
+  // 单线程轮询：各通道保留包数上限，并共享本轮 wall 预算。检查只落在完整 datagram 之间；
+  // 单个包的处理不可抢占；主机 deschedule 不受预算控制，已解锁时 500 ms setpoint gap 保护仍有效。
+  // 各通道内保持 FIFO，不同通道按轮次交错处理。
   while(running && (o.duration==0||age(start)<o.duration)){
+    const auto loop_start=Clock::now();
+    const companion::IngressBudget ingress_budget(std::min(
+        loop_start+std::chrono::milliseconds(5),last_publish+std::chrono::milliseconds(20)));
+    const auto ingress_now=[]{return Clock::now();};
     auto flight=native_feedback.state(Clock::now());
     runtime_profile.armed=flight.armed&&flight.heartbeat_fresh;profile_sim_us=sim_us;
     auto loop_timing=runtime_profile.measure(RuntimeProfile::Loop,&sim_us);
     // 2. 接收协调器目标；只接受递增 sequence，记录进入接触阶段的时刻。
-    if(team)for(int n=0;n<32;++n){
-      auto packet=team->receive();if(packet.empty())break;
+    if(team)ingress_budget.poll(32,ingress_now,[&](){return team->receive();},[&](std::string packet){
       try{auto cmd=json::parse(packet);
-        if(cmd.value("kind","")!="team_command"||cmd.value("vehicle",-1)!=o.vehicle)continue;
-        auto sequence=cmd.at("sequence").get<uint64_t>();if(sequence<=team_sequence)continue;
+        if(cmd.value("kind","")!="team_command"||cmd.value("vehicle",-1)!=o.vehicle)return;
+        auto sequence=cmd.at("sequence").get<uint64_t>();if(sequence<=team_sequence)return;
         bool finite=true;for(const char*key:{"target_x_m","target_y_m","target_z_m","target_yaw_rad","contact_speed_mps"})finite=finite&&cmd.contains(key)&&cmd.at(key).is_number()&&std::isfinite(cmd.at(key).get<double>());
-        if(!finite)continue;
+        if(!finite)return;
         if(cmd.contains("contact_deadline_us")&&(!cmd.at("contact_deadline_us").is_number_integer()||
-            (!cmd.at("contact_deadline_us").is_number_unsigned()&&cmd.at("contact_deadline_us").get<int64_t>()<0)))continue;
+            (!cmd.at("contact_deadline_us").is_number_unsigned()&&cmd.at("contact_deadline_us").get<int64_t>()<0)))return;
         if(cmd.value("phase","")=="CONTACT"&&team_command.value("phase","")!="CONTACT"){contact_enter_us=cmd.at("sim_time_us").get<uint64_t>();dive_committed=false;dive_retry_entry=false;dive_commit_us=0;dive_alignment_since_us=0;last_alignment_report_us=0;last_commit_gate_report_us=0;weak_contacts=0;weak_until_us=0;dive_aim_source.clear();}
         // 返航或降落后禁止解锁及重新接管；HOLD 仍须检查全队阶段。
         for(const auto& phase:{cmd.value("phase",std::string{}),cmd.value("mission_phase",std::string{})})
           if(phase=="RETURN_ALL"||phase=="ABORT_RETURN"||phase=="LAND_ALL"||phase=="COMPLETE"||phase=="ABORTED")team_restart_blocked=true;
         team_command=std::move(cmd);team_sequence=sequence;team_rx=Clock::now();
       }catch(const std::exception&){}
-    }
+    });
     // 板端压力开关只用于命中反馈，不参与视觉定位或轨迹预测。
     // 力度不足的事件不算命中，但会触发一次退避重来，避免机体一直顶在板上。
-    if(visual_contact)for(int n=0;n<16;++n){
-      auto packet=pressure.receive();if(packet.empty())break;
+    if(visual_contact)ingress_budget.poll(16,ingress_now,[&](){return pressure.receive();},[&](std::string packet){
       try{auto j=json::parse(packet);const auto seq=j.at("sequence").get<uint64_t>();const auto stamp=j.at("sim_time_us").get<uint64_t>();
-        if(j.value("kind","")!="armor_pressure"||j.value("source","")!="SIM_ARMOR_PRESSURE_SENSOR"||j.value("vehicle",-1)!=o.vehicle||!j.value("pressed",false)||seq<=pressure_sequence)continue;
+        if(j.value("kind","")!="armor_pressure"||j.value("source","")!="SIM_ARMOR_PRESSURE_SENSOR"||j.value("vehicle",-1)!=o.vehicle||!j.value("pressed",false)||seq<=pressure_sequence)return;
         pressure_sequence=seq;
         const bool qualified=j.value("qualified",true);
         const double force=j.value("force_n",0.0);
@@ -616,13 +621,16 @@ int main(int argc,char**argv){try{
             dive_committed=false;dive_retry_entry=true;dive_alignment_since_us=0;}
         }
       }catch(const std::exception&){}
-    }
+    });
     // 3. 测量按 kind 分流；ToF 帧经队列限流后交给融合器。
     // 碰撞后 0.4 s 暂不使用 ToF，避免剧烈姿态变化时错误的结构匹配。
     {auto measured=runtime_profile.measure(RuntimeProfile::Observations,&sim_us);
-    for(int n=0;n<256;++n){uint64_t recv_wall_us=0;auto s=observation.receive(record_tof_input?&recv_wall_us:nullptr);if(s.empty())break;try{
+    uint64_t recv_wall_us=0;
+    ingress_budget.poll(256,ingress_now,[&](){
+      recv_wall_us=0;return observation.receive(record_tof_input?&recv_wall_us:nullptr);
+    },[&](std::string s){try{
       auto j=json::parse(s);uint64_t stamp=j.value("sim_time_us",uint64_t(0));
-      if(j.value("vehicle",-1)!=o.vehicle||!stamp)continue;
+      if(j.value("vehicle",-1)!=o.vehicle||!stamp)return;
       sim_us=std::max(sim_us,stamp);profile_sim_us=sim_us;obs_rx=Clock::now();
       if(auto flow=companion::parseOpticalFlowDatagram(s,o.vehicle)){
         // 诊断开关：记录原始光流与融合前后的估计，用于离线核对门控拒绝的是否为真实动态。
@@ -675,22 +683,23 @@ int main(int argc,char**argv){try{
           emit(std::move(entry));fusion(report,"height_assist",stamp);
         }else fusion(estimator.fuseHeightAssist(*h),"height_assist",stamp);
       }
-    }catch(const std::exception&){} }}
+    }catch(const std::exception&){}});}
     // 4. 更新邻机缓存；只保存配置机群成员，是否新鲜由视觉/避碰消费端在使用时判断。
     //    同一通道还承载滑轨观测样本：滑轨全周期 5.6 s，学成一个模型需要两个以上完整
     //    周期（>11 s）的连续观测，而单机一次回合的视觉窗最长只有 9–10 s，谁都学不成，
     //    所以共享的是原始观测而不是学成的模型——合入队友样本后才够长。
-    for(int n=0;n<64;++n){auto s=peers.receive();if(s.empty())break;
+    ingress_budget.poll(64,ingress_now,[&](){return peers.receive();},[&](std::string s){
       if(auto p=companion::parsePeerEstimateDatagram(s,o.vehicle)){if(std::find(vehicle_ids.begin(),vehicle_ids.end(),p->vehicle_id)!=vehicle_ids.end())peer_cache[p->vehicle_id]=*p;}
       else if(dive_enabled){
         if(auto shared=companion::parsePeriodicSamplesDatagram(s,o.vehicle)){
           periodic_motion.merge(*shared);
         }
       }
-    }
+    });
     // 5. MAVLink 是字节流协议，一包 UDP 可能含多个消息，解析器需跨包保留状态。
     {auto measured=runtime_profile.measure(RuntimeProfile::Mavlink,&sim_us);
-    for(int n=0;n<64;++n){auto bytes=mav.receive();if(bytes.empty())break;static mavlink_message_t msg{};static mavlink_status_t status{};for(unsigned char byte:bytes)if(mavlink_parse_char(MAVLINK_COMM_0,byte,&msg,&status)){
+    ingress_budget.poll(64,ingress_now,[&](){return mav.receive();},[&](std::string bytes){
+      static mavlink_message_t msg{};static mavlink_status_t status{};for(unsigned char byte:bytes)if(mavlink_parse_char(MAVLINK_COMM_0,byte,&msg,&status)){
       if(msg.msgid==MAVLINK_MSG_ID_HEARTBEAT){
         mavlink_heartbeat_t h;mavlink_msg_heartbeat_decode(&msg,&h);
         if(h.autopilot==MAV_AUTOPILOT_PX4&&msg.sysid!=0&&msg.compid==MAV_COMP_ID_AUTOPILOT1&&
@@ -869,7 +878,7 @@ int main(int argc,char**argv){try{
         imu_rx=Clock::now();
       }      else if(msg.msgid==MAVLINK_MSG_ID_COMMAND_ACK){mavlink_command_ack_t a;mavlink_msg_command_ack_decode(&msg,&a);emit({{"kind","command_ack"},{"command",a.command},{"result",a.result},{"sim_time_us",sim_us}});}
       // No positions, GPS, simulator states, or PX4 velocity estimates are consumed.
-    }}}
+    }});}
     // 已解锁失效保护、心跳或控制流中断均终止任务；排队的健康心跳不能恢复原任务。
     flight=native_feedback.state(Clock::now());
     if((flight.failsafe_latched||flight.heartbeat_gap_latched||flight.setpoint_gap_latched||

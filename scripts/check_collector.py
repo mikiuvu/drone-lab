@@ -62,6 +62,8 @@ def linux_tests(root):
     case("ready-fail", code=4, stop=1)
     bad_read = case("read-fail", code=4, stop=1)
     assert not bad_read.stdout
+    timeout = case("no-data", code=4, stop=1)
+    assert b"no new data for 5 seconds" in timeout.stderr and not timeout.stdout
     case("stop-fail", code=4, stop=1)
     for flag, value in [("--hz", "10junk"), ("--hz", "-1"), ("--hz", "4294967306"),
                         ("--baud", "115200x"), ("--baud", "9600"), ("--mavlink", ""),
@@ -114,18 +116,22 @@ def linux_tests(root):
             time.sleep(0.01)
         else:
             raise AssertionError("UART was not configured raw")
-        # MAVLink v1 ATTITUDE built locally, using standard CRC-extra 39.
         import math
         import struct
-        def attitude(sequence, boot, roll=0.1):
-            payload = struct.pack("<Iffffff", boot, roll, 0.2, 0.3, 0.0, 0.0, 0.0)
-            packet = bytes([len(payload), sequence, 1, 1, 30]) + payload
+
+        def mavlink_v1(sequence, message_id, payload, crc_extra):
+            packet = bytes([len(payload), sequence, 1, 1, message_id]) + payload
             crc = 0xffff
-            for byte in packet + bytes([39]):
+            for byte in packet + bytes([crc_extra]):
                 tmp = byte ^ (crc & 0xff)
                 tmp ^= (tmp << 4) & 0xff
                 crc = ((crc >> 8) ^ (tmp << 8) ^ (tmp << 3) ^ (tmp >> 4)) & 0xffff
             return b"\xfe" + packet + struct.pack("<H", crc)
+
+        def attitude(sequence, boot, roll=0.1):
+            payload = struct.pack("<Iffffff", boot, roll, 0.2, 0.3, 0.0, 0.0, 0.0)
+            return mavlink_v1(sequence, 30, payload, 39)
+
         frame = attitude(10, 120000)
         os.write(master, frame[:9])
         time.sleep(0.02)
@@ -141,6 +147,16 @@ def linux_tests(root):
         assert reset["source_time_us"] == 100000 and reset["mavlink_sequence"] == 13
         assert reset["nano_rx_monotonic_us"] >= first["nano_rx_monotonic_us"]
         assert reset["uart_bytes_total"] == 4 * len(frame)
+        heartbeat = mavlink_v1(14, 0, struct.pack("<IBBBBB", 0, 2, 12, 128, 4, 3), 50)
+        os.write(master, heartbeat)
+        state = receive_line(proc)
+        assert list(state) == [
+            "schema", "type", "source", "vehicle", "system_id", "component_id",
+            "armed", "autopilot", "nano_rx_monotonic_us", "mavlink_sequence", "uart_bytes_total",
+        ]
+        assert state["schema"] == 1 and state["type"] == "heartbeat" and state["source"] == "NANO"
+        assert state["armed"] is True and state["autopilot"] == 12 and state["mavlink_sequence"] == 14
+        assert state["uart_bytes_total"] == 4 * len(frame) + len(heartbeat)
         assert not select.select([master], [], [], 0)[0], "Collector wrote UART bytes"
         os.close(master); master = -1
         _, error = proc.communicate(timeout=8)
@@ -151,7 +167,7 @@ def linux_tests(root):
         if master >= 0:
             os.close(master)
         os.close(slave)
-    print("PASS collector: strict CLI, dual sensor, fault exit codes, init stop, cleanup, atomic full/broken pipe, PTY split/CRC/NaN/boot reset/hangup")
+    print("PASS collector: strict CLI, dual sensor, fault exit codes, init stop, frame timeout, cleanup, atomic full/broken pipe, PTY split/CRC/NaN/boot reset/heartbeat/hangup")
 
 
 def main():
