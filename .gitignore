@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+build/
+logs/
+tools/
+work/
+tmp/
+.codegraph/
+
+# 本机连接配置、SSH 密钥与交叉工具链路径（切勿提交到仓库）
+config/local.json
+config/known_hosts
+config/drone_lab_ed25519
+config/drone_lab_ed25519.pub
+config/paired_boards.json
+config/toolchain.json
+
+# 大体积模型权重文件（仅保留 README 说明，权重二进制不入库）
+models/**/*.cvimodel
+models/**/*.onnx
+*.cvimodel
+*.onnx
+*.mlir
+*.npz
