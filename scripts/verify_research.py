@@ -1,6 +1,7 @@
 """@file verify_research.py
-@brief 串联离线测试、WSL 原生检查、Nano 交叉编译与研究报告生成。
-@note 会更新构建产物、研究结果、图表、总览和 docs/research/verification.json；不是只读检查。
+@brief 串联离线研究单元测试、研究运行器、报告生成与审计脚本。
+@note 仅覆盖离线研究链路（不包含真机/WSL/Nano 交叉编译，板端构建请使用 scripts/build_onboard.py）；
+      会更新研究结果、图表、总览和 docs/research/verification.json，不是只读检查。
 """
 
 import hashlib
@@ -20,17 +21,23 @@ def main():
     """
     result = {
         "verified_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "PC/offline research, collector and native build checks",
+        "scope": "Offline research tests and report generation",
         "checks": [],
         "hardware_verified": False,
     }
     commands = [
-        ["-m", "pytest", "-q"],
-        ["scripts/check_collector.py"],
-        ["scripts/check_native.py"],
-        ["scripts/build_nano.py"],
+        [
+            "-m", "pytest", "-q", "-p", "no:cacheprovider",
+            "tests/test_research_report.py",
+            "tests/test_research_runner.py",
+            "tests/test_compute_research.py",
+            "tests/test_integration_research.py",
+            "tests/test_control_policy.py",
+            "tests/test_uncertainty.py",
+        ],
         ["scripts/run_research.py"],
         ["scripts/build_research_report.py"],
+        ["scripts/audit_research.py"],
     ]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     for args in commands:
@@ -58,11 +65,6 @@ def main():
         print("PASS " + " ".join(args), flush=True)
     paths = [
         *list((ROOT / "research").glob("*.py")),
-        ROOT / "nano" / "main.c",
-        ROOT / "nano" / "platform.c",
-        ROOT / "nano" / "platform.h",
-        ROOT / "app" / "research_panel.py",
-        ROOT / "build" / "nano-riscv64" / "drone-nano",
     ]
     result["sha256"] = {
         p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

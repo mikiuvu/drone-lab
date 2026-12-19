@@ -121,7 +121,8 @@ NpuArmorDetector::InferenceToken::operator bool() const noexcept {
 NpuArmorInferenceStart NpuArmorDetector::beginInfer(
     const ArmorImage &image, std::size_t rgb_bytes,
     const ArmorDecodeOptions &options,
-    const std::function<void()> &before_forward) {
+    const std::function<void()> &before_forward,
+    const std::function<bool()> &after_preprocess_verify) {
   // pending 检查必须先于任何运行时张量或元数据访问。
   const std::uint64_t lease_id = impl_->AcquireLease();
   struct LeaseGuard {
@@ -198,6 +199,10 @@ NpuArmorInferenceStart NpuArmorDetector::beginInfer(
   if (!written) {
     throw std::runtime_error("armor input direct write failed");
   }
+  if (after_preprocess_verify && !after_preprocess_verify()) {
+    start.stage_ms[0] = preprocess_ms;
+    return reject("camera_frame_torn");
+  }
 
   if (before_forward) before_forward();
   const auto forward_begin = Clock::now();
@@ -243,8 +248,10 @@ NpuArmorFrameResult NpuArmorDetector::finishInfer(InferenceToken &&token) {
 
 NpuArmorFrameResult NpuArmorDetector::detect(const ArmorImage &image,
                                              std::size_t rgb_bytes,
-                                             const ArmorDecodeOptions &options) {
-  NpuArmorInferenceStart start = beginInfer(image, rgb_bytes, options);
+                                             const ArmorDecodeOptions &options,
+                                             const std::function<bool()> &after_preprocess_verify) {
+  NpuArmorInferenceStart start =
+      beginInfer(image, rgb_bytes, options, {}, after_preprocess_verify);
   if (!start.token) {
     NpuArmorFrameResult result;
     result.decoded = std::move(start.validation);

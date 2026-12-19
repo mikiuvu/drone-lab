@@ -64,7 +64,7 @@ def capture_lab(app, out, dark, size):
     window.resize(*size)
     window.show()
     suffix = "-dark" if dark else ""
-    # 先喂入演示数据，让热图、趋势和姿态都有内容，否则截到的全是空状态。
+    # 用演示数据填充姿态仪表和角度指标。
     try:
         window.start_demo()
         QTest.qWait(3000)
@@ -140,7 +140,7 @@ def main():
     # Windows 的 offscreen 插件不枚举系统字体，显式注册已安装字体以显示中文。
     if sys.platform == "win32" and app.platformName() == "offscreen":
         fonts = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
-        for name in ("msyh.ttc", "msyhbd.ttc", "segoeui.ttf"):
+        for name in ("msyh.ttc", "msyhbd.ttc", "segoeui.ttf", "seguisym.ttf", "seguiemj.ttf"):
             path = fonts / name
             if path.is_file():
                 QFontDatabase.addApplicationFont(str(path))

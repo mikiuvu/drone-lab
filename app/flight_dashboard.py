@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 from app import theme
 from app.flight_plot_data import LatestSnapshot, prepare_plot, smooth
+from app.ui_motion import apply_pointing_cursors
 from simulation.flight_data import FlightHistory, aligned_samples, export_csv
 
 # 阶段中文名与配色由 app.theme 提供，通过同名常量供外部读取。
@@ -238,6 +239,7 @@ class FlightDashboard(QDialog):
         self.canvas.mpl_connect("motion_notify_event", self.hover)
         self.start_time = 0.0
         self.end_time = 0.0
+        apply_pointing_cursors(self)
         if folder:
             self.load_folder(folder)
 

@@ -845,6 +845,61 @@ void testConfidenceHelperAndCornerOrder() {
   CHECK(ordered[3].x == detection.points[2].x && ordered[3].y == detection.points[2].y);
 }
 
+void testPlanarRgbEquivalence() {
+  struct Case {
+    int width;
+    int height;
+    int offset;
+  };
+  const Case cases[] = {
+      {640, 480, 0},
+      {640, 480, 1},
+      {640, 360, 0},
+      {320, 480, 0},
+      {800, 600, 0},
+  };
+  for (const auto &c : cases) {
+    const size_t plane = static_cast<size_t>(c.width) * c.height;
+    std::vector<uint8_t> packed(plane * 3 + static_cast<size_t>(c.offset), 0);
+    std::vector<uint8_t> planar(plane * 3 + static_cast<size_t>(c.offset), 0);
+    uint8_t *packed_ptr = packed.data() + c.offset;
+    uint8_t *planar_ptr = planar.data() + c.offset;
+    for (size_t i = 0; i < plane; ++i) {
+      const uint8_t r = static_cast<uint8_t>((i * 7 + 13) & 0xFF);
+      const uint8_t g = static_cast<uint8_t>((i * 11 + 59) & 0xFF);
+      const uint8_t b = static_cast<uint8_t>((i * 19 + 197) & 0xFF);
+      packed_ptr[i * 3] = r;
+      packed_ptr[i * 3 + 1] = g;
+      packed_ptr[i * 3 + 2] = b;
+      planar_ptr[i] = r;
+      planar_ptr[plane + i] = g;
+      planar_ptr[2 * plane + i] = b;
+    }
+    const ArmorImage img_packed{packed_ptr, c.width, c.height, ArmorPixelLayout::kRgbPacked};
+    const ArmorImage img_planar{planar_ptr, c.width, c.height, ArmorPixelLayout::kRgbPlanar};
+    const ArmorLetterbox box = armorLetterbox(img_packed, kArmorInputWidth, kArmorInputHeight);
+    CHECK(box.valid);
+
+    std::vector<uint8_t> u8_packed;
+    std::vector<uint8_t> u8_planar;
+    CHECK(writeArmorInputRgbU8(img_packed, box, &u8_packed));
+    CHECK(writeArmorInputRgbU8(img_planar, box, &u8_planar));
+    CHECK(u8_packed == u8_planar);
+
+    std::vector<float> f32_packed;
+    std::vector<float> f32_planar;
+    CHECK(writeArmorInputRgbFloat(img_packed, box, &f32_packed));
+    CHECK(writeArmorInputRgbFloat(img_planar, box, &f32_planar));
+    CHECK(f32_packed == f32_planar);
+
+    std::vector<uint16_t> bf16_packed;
+    std::vector<uint16_t> bf16_planar;
+    CHECK(writeArmorInputRgbBf16(img_packed, box, &bf16_packed));
+    CHECK(writeArmorInputRgbBf16(img_planar, box, &bf16_planar));
+    CHECK(bf16_packed == bf16_planar);
+  }
+}
+
 }  // namespace
 
 int main() {
@@ -865,6 +920,7 @@ int main() {
   testAbnormalArguments();
   testBoundingRectMatchesCv();
   testConfidenceHelperAndCornerOrder();
+  testPlanarRgbEquivalence();
 
   if (g_failures != 0) {
     std::printf("npu armor decode: %d check(s) failed\n", g_failures);

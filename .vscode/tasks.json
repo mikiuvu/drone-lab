@@ -2,11 +2,12 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "编译 Nano 采集程序",
+      "label": "编译真机机载主控程序 (onboard)",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
-        "${workspaceFolder}\\scripts\\build_nano.py"
+        "${workspaceFolder}\\scripts\\build_onboard.py",
+        "cross"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -25,18 +26,20 @@
       }
     },
     {
-      "label": "一键编译并下载到 Nano",
+      "label": "一键编译并下载真机主控程序到 Nano",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
         "${workspaceFolder}\\scripts\\nano_cli.py",
-        "deploy"
+        "deploy",
+        "--program",
+        "onboard"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
       "dependsOn": [
-        "编译 Nano 采集程序"
+        "编译真机机载主控程序 (onboard)"
       ],
       "dependsOrder": "sequence",
       "problemMatcher": [],
@@ -48,19 +51,37 @@
       }
     },
     {
-      "label": "一键编译 + 下载 + 实机监控调试",
+      "label": "无线 Nano: 局域网扫描并自动填入 Nano IP",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
         "${workspaceFolder}\\scripts\\nano_cli.py",
-        "run",
-        "--deploy"
+        "discover",
+        "--use"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "无线 Nano: 一键免密配对与安装发现信标",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\scripts\\nano_cli.py",
+        "pair"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
       "dependsOn": [
-        "编译 Nano 采集程序"
+        "编译 Nano 发现信标 (drone-beacon)"
       ],
       "dependsOrder": "sequence",
       "problemMatcher": [],
@@ -72,45 +93,7 @@
       }
     },
     {
-      "label": "下载程序到 Nano (SSH 部署校验)",
-      "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": [
-        "${workspaceFolder}\\scripts\\nano_cli.py",
-        "deploy"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "focus": true,
-        "clear": true
-      }
-    },
-    {
-      "label": "调试 Nano: 实机运行并监控数据",
-      "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": [
-        "${workspaceFolder}\\scripts\\nano_cli.py",
-        "run"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "focus": true,
-        "clear": true
-      }
-    },
-    {
-      "label": "调试 Nano: 检查板端连接与外设 (/dev/i2c, /dev/tty)",
+      "label": "调试 Nano: 检查板端连接与外设",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
@@ -129,30 +112,11 @@
       }
     },
     {
-      "label": "调试 Nano: 停止板端采集进程",
+      "label": "编译 Nano 发现信标 (drone-beacon)",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
-        "${workspaceFolder}\\scripts\\nano_cli.py",
-        "stop"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "focus": true,
-        "clear": true
-      }
-    },
-    {
-      "label": "调试 Nano: 本地无板模拟自检 (WSL)",
-      "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": [
-        "${workspaceFolder}\\scripts\\check_collector.py"
+        "${workspaceFolder}\\scripts\\build_nano.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -160,24 +124,7 @@
       "problemMatcher": [
         "$gcc"
       ],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared",
-        "clear": true
-      }
-    },
-    {
-      "label": "清理 Nano 编译产物",
-      "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": [
-        "${workspaceFolder}\\scripts\\nano_cli.py",
-        "clean"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
+      "group": "build",
       "presentation": {
         "reveal": "always",
         "panel": "shared",
@@ -191,15 +138,6 @@
       "args": [
         "${workspaceFolder}\\start_lab.pyw"
       ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "打开 MobaXterm 终端工具",
-      "type": "process",
-      "command": "${workspaceFolder}\\tools\\MobaXterm\\MobaXterm_Personal_26.5.exe",
       "options": {
         "cwd": "${workspaceFolder}"
       },

@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+from pathlib import Path
+import tempfile
 
 # 1. 设计令牌：颜色、圆角、间距、字号。浅色与深色两套键名完全一致，
 #    面板只引用键名，不关心当前是哪种主题。
@@ -14,6 +16,7 @@ LIGHT = {
     "bg": "#eef1f6",
     "surface": "#ffffff",
     "surface_alt": "#f5f8fb",
+    "surface_hover": "#edf3fa",
     "surface_sunken": "#e7ecf3",
     "border": "#dbe3ec",
     "border_strong": "#c2cddb",
@@ -22,6 +25,7 @@ LIGHT = {
     "ink_muted": "#8595a7",
     "ink_on_accent": "#ffffff",
     "accent": "#1668c4",
+    "accent_top": "#2177d8",
     "accent_hover": "#1b7ae0",
     "accent_press": "#11529b",
     "accent_soft": "#e2edfb",
@@ -31,6 +35,9 @@ LIGHT = {
     "warn": "#b5730d",
     "warn_soft": "#fbf0d9",
     "danger": "#c7364a",
+    "danger_top": "#d84459",
+    "danger_hover": "#dc455a",
+    "danger_press": "#a5293a",
     "danger_soft": "#fbe4e7",
     "grid": "#e6ebf1",
     "grid_strong": "#cfd8e3",
@@ -40,6 +47,7 @@ DARK = {
     "bg": "#11161d",
     "surface": "#1a212b",
     "surface_alt": "#202936",
+    "surface_hover": "#263244",
     "surface_sunken": "#151b23",
     "border": "#2c3745",
     "border_strong": "#3b4859",
@@ -48,6 +56,7 @@ DARK = {
     "ink_muted": "#74869a",
     "ink_on_accent": "#ffffff",
     "accent": "#4a9bf0",
+    "accent_top": "#5ca8f6",
     "accent_hover": "#6cb0f5",
     "accent_press": "#3684d8",
     "accent_soft": "#1d2b3d",
@@ -57,6 +66,9 @@ DARK = {
     "warn": "#e0a53c",
     "warn_soft": "#33270f",
     "danger": "#f0736f",
+    "danger_top": "#f68682",
+    "danger_hover": "#f58985",
+    "danger_press": "#d45955",
     "danger_soft": "#3a1c1f",
     "grid": "#252f3c",
     "grid_strong": "#36434f",
@@ -65,7 +77,7 @@ DARK = {
 # 2. 两套主题共用的几何与排版常量，单位 px。
 RADIUS = {"sm": 6, "md": 9, "lg": 14}
 SPACE = {"xs": 4, "sm": 8, "md": 14, "lg": 20, "xl": 28}
-FONT_STACK = "Microsoft YaHei UI, Microsoft YaHei, Segoe UI, sans-serif"
+FONT_STACK = "Microsoft YaHei UI, Microsoft YaHei, Segoe UI, Segoe UI Symbol, Segoe UI Emoji, sans-serif"
 MONO_STACK = "Cascadia Mono, Consolas, JetBrains Mono, monospace"
 
 # 3. 分类色板：多机曲线按机号取色，机号同时显示在标签和图例中。
@@ -90,15 +102,8 @@ CATEGORICAL_DARK = [
     "#93a6c4",
 ]
 
-# 4. 距离热图使用「近亮远暗」的连续色标，控制点取自 viridis 并反转，
-#    使同一亮度序列在灰度打印和色觉异常下仍保持单调。
-DISTANCE_STOPS = ["#fde725", "#5ec962", "#21918c", "#3b528b", "#440154"]
-# 高度地形使用「低暗高亮」的连续色标，方向与距离相反。
+# 4. 高度地形使用「低暗高亮」的连续色标。
 HEIGHT_STOPS = ["#2b3a4a", "#3d6b7d", "#4f9c8c", "#9dc36a", "#e8d98a"]
-
-INVALID_CELL = {"light": "#dfe5ed", "dark": "#2a333f"}
-INVALID_TEXT = {"light": "#93a1b2", "dark": "#5f6d7e"}
-
 
 def lerp_color(stops, t):
     """@brief 在一组十六进制颜色控制点之间做线性插值。
@@ -167,6 +172,35 @@ def categorical(dark=False):
     return CATEGORICAL_DARK if dark else CATEGORICAL
 
 
+_CHEVRON_CACHE: dict[tuple[str, str], str] = {}
+
+
+def _chevron_svg_url(direction: str, color: str) -> str:
+    """@brief 生成并缓存极简矢量尖角 SVG，返回可直接用于 QSS url(...) 的路径。"""
+    key = (direction, color.lower())
+    cached = _CHEVRON_CACHE.get(key)
+    if cached and Path(cached).is_file():
+        return cached
+    tag = color.lstrip("#").lower()
+    path_d = "M1.5 4.5 L5 1.5 L8.5 4.5" if direction == "up" else "M1.5 1.5 L5 4.5 L8.5 1.5"
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6">'
+        f'<path d="{path_d}" fill="none" stroke="{color}" stroke-width="1.6" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    )
+    try:
+        icon_dir = Path(tempfile.gettempdir()) / "drone_lab_theme_icons"
+        icon_dir.mkdir(parents=True, exist_ok=True)
+        icon_path = icon_dir / f"chevron_{direction}_{tag}.svg"
+        if not icon_path.is_file() or icon_path.read_text(encoding="utf-8") != svg:
+            icon_path.write_text(svg, encoding="utf-8")
+        posix = icon_path.as_posix()
+        _CHEVRON_CACHE[key] = posix
+        return posix
+    except OSError:
+        return ""
+
+
 def stylesheet(dark=False):
     """@brief 生成应用级 Qt 样式表。
     @param dark 为真时使用深色令牌。
@@ -174,6 +208,16 @@ def stylesheet(dark=False):
     @note 只使用 Qt 支持的属性；QSS 不支持 box-shadow，卡片阴影靠边框与底色层次表达。
     """
     t = tokens(dark)
+    up_icon = _chevron_svg_url("up", t["ink_soft"])
+    dn_icon = _chevron_svg_url("down", t["ink_soft"])
+    up_hover = _chevron_svg_url("up", t["accent"])
+    dn_hover = _chevron_svg_url("down", t["accent"])
+    up_arrow_rule = f'image: url("{up_icon}"); width: 9px; height: 6px;' if up_icon else ""
+    dn_arrow_rule = f'image: url("{dn_icon}"); width: 9px; height: 6px;' if dn_icon else ""
+    up_arrow_hover = f'image: url("{up_hover}");' if up_hover else ""
+    dn_arrow_hover = f'image: url("{dn_hover}");' if dn_hover else ""
+    combo_arrow_rule = f'image: url("{dn_icon}"); width: 10px; height: 6px;' if dn_icon else ""
+    combo_arrow_hover = f'image: url("{dn_hover}");' if dn_hover else ""
     return f"""
 QWidget {{
     background: {t['bg']};
@@ -202,15 +246,14 @@ QGroupBox::title {{
 }}
 
 QLabel {{ background: transparent; }}
-QWidget#sensorCard {{
-    background: {t['surface']};
-    border: 1px solid {t['border']};
-    border-radius: {RADIUS['lg']}px;
-}}
 QWidget#statTile {{
     background: {t['surface_alt']};
     border: 1px solid {t['border']};
     border-radius: {RADIUS['md']}px;
+}}
+QWidget#statTile:hover {{
+    background: {t['surface']};
+    border-color: {t['accent_border']};
 }}
 QLabel[role="pageTitle"] {{
     font-size: 22px;
@@ -260,28 +303,48 @@ QPushButton {{
     padding: 7px 14px;
     min-height: 20px;
 }}
-QPushButton:hover  {{ background: {t['accent_soft']}; border-color: {t['accent_border']}; }}
-QPushButton:pressed{{ background: {t['surface_sunken']}; }}
+QPushButton:hover {{
+    background: {t['accent_soft']};
+    border-color: {t['accent_border']};
+    color: {t['ink']};
+}}
+QPushButton:pressed {{
+    background: {t['surface_sunken']};
+    border-color: {t['accent']};
+}}
 QPushButton:disabled {{
     color: {t['ink_muted']};
     background: {t['surface_alt']};
     border-color: {t['border']};
 }}
 QPushButton[variant="primary"] {{
-    background: {t['accent']};
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {t['accent_top']}, stop:1 {t['accent']});
     color: {t['ink_on_accent']};
     border-color: {t['accent']};
     font-weight: 600;
 }}
-QPushButton[variant="primary"]:hover   {{ background: {t['accent_hover']}; }}
-QPushButton[variant="primary"]:pressed {{ background: {t['accent_press']}; }}
+QPushButton[variant="primary"]:hover {{
+    background: {t['accent_hover']};
+    border-color: {t['accent_hover']};
+}}
+QPushButton[variant="primary"]:pressed {{
+    background: {t['accent_press']};
+    border-color: {t['accent_press']};
+}}
 QPushButton[variant="danger"] {{
-    background: {t['danger']};
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {t['danger_top']}, stop:1 {t['danger']});
     color: {t['ink_on_accent']};
     border-color: {t['danger']};
     font-weight: 600;
 }}
-QPushButton[variant="danger"]:hover {{ background: {t['danger']}; }}
+QPushButton[variant="danger"]:hover {{
+    background: {t['danger_hover']};
+    border-color: {t['danger_hover']};
+}}
+QPushButton[variant="danger"]:pressed {{
+    background: {t['danger_press']};
+    border-color: {t['danger_press']};
+}}
 QPushButton[variant="ghost"] {{
     background: transparent;
     border-color: transparent;
@@ -291,6 +354,9 @@ QPushButton[variant="ghost"] {{
 QPushButton[variant="ghost"]:hover {{
     background: {t['accent_soft']};
     border-color: {t['accent_border']};
+}}
+QPushButton[variant="ghost"]:pressed {{
+    background: {t['surface_sunken']};
 }}
 QPushButton:checked {{
     background: {t['accent_soft']};
@@ -308,6 +374,9 @@ QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QAbstractSpinBox {{
     selection-background-color: {t['accent']};
     selection-color: {t['ink_on_accent']};
 }}
+QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover {{
+    border-color: {t['accent_border']};
+}}
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {{
     border-color: {t['accent']};
 }}
@@ -315,7 +384,47 @@ QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabl
     background: {t['surface_alt']};
     color: {t['ink_muted']};
 }}
-QComboBox::drop-down {{ border: none; width: 22px; }}
+QSpinBox, QDoubleSpinBox, QAbstractSpinBox {{
+    padding-right: 22px;
+}}
+QComboBox {{
+    padding-right: 24px;
+}}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {{
+    subcontrol-origin: border;
+    width: 19px;
+    border-left: 1px solid {t['border']};
+    background: {t['surface_alt']};
+}}
+QAbstractSpinBox::up-button {{
+    subcontrol-position: top right;
+    margin: 1px 1px 0px 0px;
+    border-top-right-radius: {RADIUS['sm'] - 1}px;
+    border-bottom: 1px solid {t['border']};
+}}
+QAbstractSpinBox::down-button {{
+    subcontrol-position: bottom right;
+    margin: 0px 1px 1px 0px;
+    border-bottom-right-radius: {RADIUS['sm'] - 1}px;
+}}
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover {{
+    background: {t['accent_soft']};
+}}
+QAbstractSpinBox::up-button:pressed, QAbstractSpinBox::down-button:pressed {{
+    background: {t['accent_border']};
+}}
+QAbstractSpinBox::up-arrow {{ {up_arrow_rule} }}
+QAbstractSpinBox::down-arrow {{ {dn_arrow_rule} }}
+QAbstractSpinBox::up-arrow:hover {{ {up_arrow_hover} }}
+QAbstractSpinBox::down-arrow:hover {{ {dn_arrow_hover} }}
+QComboBox::drop-down {{
+    subcontrol-origin: border;
+    subcontrol-position: center right;
+    border: none;
+    width: 22px;
+}}
+QComboBox::down-arrow {{ {combo_arrow_rule} }}
+QComboBox::down-arrow:hover {{ {combo_arrow_hover} }}
 QComboBox QAbstractItemView {{
     background: {t['surface']};
     border: 1px solid {t['border_strong']};
@@ -345,19 +454,35 @@ QTabWidget::pane {{
 QTabBar::tab {{
     background: transparent;
     color: {t['ink_muted']};
-    border: 1px solid transparent;
+    border: none;
     border-top-left-radius: {RADIUS['sm']}px;
     border-top-right-radius: {RADIUS['sm']}px;
-    padding: 10px 18px;
-    margin-right: 2px;
+    padding: 9px 18px 10px 18px;
+    margin-right: 4px;
     font-weight: 600;
 }}
-QTabBar::tab:hover {{ color: {t['ink']}; background: {t['surface_alt']}; }}
+QTabBar::tab:hover {{
+    color: {t['ink']};
+    background: {t['surface_hover']};
+}}
 QTabBar::tab:selected {{
-    background: {t['surface']};
+    background: {t['accent_soft']};
     color: {t['accent']};
-    border-color: {t['border']};
-    border-bottom-color: {t['surface']};
+}}
+QSplitter::handle {{
+    background: {t['border']};
+    border-radius: 3px;
+}}
+QSplitter::handle:horizontal {{
+    width: 4px;
+    margin: 4px 1px;
+}}
+QSplitter::handle:vertical {{
+    height: 4px;
+    margin: 1px 4px;
+}}
+QSplitter::handle:hover {{
+    background: {t['accent']};
 }}
 
 QSlider::groove:horizontal {{
@@ -374,6 +499,10 @@ QSlider::handle:horizontal {{
     margin: -6px 0;
     border-radius: 8px;
 }}
+QSlider::handle:horizontal:hover {{
+    background: {t['accent']};
+    border-color: {t['accent_hover']};
+}}
 
 QCheckBox, QRadioButton {{ spacing: 7px; background: transparent; }}
 QCheckBox::indicator, QRadioButton::indicator {{
@@ -383,25 +512,29 @@ QCheckBox::indicator, QRadioButton::indicator {{
 }}
 QCheckBox::indicator {{ border-radius: 4px; }}
 QRadioButton::indicator {{ border-radius: 8px; }}
+QCheckBox::indicator:hover, QRadioButton::indicator:hover {{
+    border-color: {t['accent']};
+}}
 QCheckBox::indicator:checked, QRadioButton::indicator:checked {{
     background: {t['accent']};
     border-color: {t['accent']};
 }}
 
 QScrollArea {{ border: none; background: transparent; }}
-QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
+QScrollBar:vertical {{ background: transparent; width: 8px; margin: 2px; }}
 QScrollBar::handle:vertical {{
     background: {t['border_strong']};
-    border-radius: 5px;
+    border-radius: 4px;
     min-height: 30px;
 }}
-QScrollBar::handle:vertical:hover {{ background: {t['ink_muted']}; }}
-QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
+QScrollBar::handle:vertical:hover {{ background: {t['accent']}; }}
+QScrollBar:horizontal {{ background: transparent; height: 8px; margin: 2px; }}
 QScrollBar::handle:horizontal {{
     background: {t['border_strong']};
-    border-radius: 5px;
+    border-radius: 4px;
     min-width: 30px;
 }}
+QScrollBar::handle:horizontal:hover {{ background: {t['accent']}; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 
@@ -422,6 +555,9 @@ QTableWidget, QTableView {{
     gridline-color: {t['grid']};
     selection-background-color: {t['accent_soft']};
     selection-color: {t['ink']};
+}}
+QTableWidget::item:hover, QTableView::item:hover {{
+    background: {t['surface_hover']};
 }}
 QHeaderView::section {{
     background: {t['surface_alt']};
@@ -444,10 +580,44 @@ def apply_theme(app, dark=False):
     @return 实际使用的主题令牌字典。
     @note Fusion 样式在两种主题下表现一致，因此固定使用 Fusion 而不是跟随系统样式。
     """
-    from PySide6.QtGui import QColor, QFont, QPalette
+    from PySide6.QtCore import QPointF, Qt
+    from PySide6.QtGui import QColor, QFont, QPainter, QPalette, QPen
+    from PySide6.QtWidgets import QProxyStyle, QStyle
 
     t = tokens(dark)
-    app.setStyle("Fusion")
+
+    class _CrispFusionStyle(QProxyStyle):
+        """在 Fusion 基础上为 SpinBox / ComboBox 绘制居中抗锯齿矢量箭头。"""
+
+        def drawPrimitive(self, element, option, painter, widget=None):
+            pe = QStyle.PrimitiveElement
+            if element in (pe.PE_IndicatorSpinUp, pe.PE_IndicatorSpinDown, pe.PE_IndicatorArrowDown):
+                painter.save()
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+                enabled = bool(option.state & QStyle.StateFlag.State_Enabled)
+                hovered = bool(option.state & QStyle.StateFlag.State_MouseOver)
+                color = QColor(
+                    t["ink_muted"] if not enabled else (t["accent"] if hovered else t["ink_soft"])
+                )
+                pen = QPen(color, 1.5)
+                pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+                pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+                painter.setPen(pen)
+                cx = option.rect.center().x() + 0.5
+                cy = option.rect.center().y() + 0.5
+                if element == pe.PE_IndicatorSpinUp:
+                    painter.drawLine(QPointF(cx - 3.0, cy + 1.5), QPointF(cx, cy - 1.5))
+                    painter.drawLine(QPointF(cx, cy - 1.5), QPointF(cx + 3.0, cy + 1.5))
+                else:
+                    span = 3.6 if element == pe.PE_IndicatorArrowDown else 3.0
+                    drop = 2.0 if element == pe.PE_IndicatorArrowDown else 1.5
+                    painter.drawLine(QPointF(cx - span, cy - drop), QPointF(cx, cy + drop))
+                    painter.drawLine(QPointF(cx, cy + drop), QPointF(cx + span, cy - drop))
+                painter.restore()
+                return
+            super().drawPrimitive(element, option, painter, widget)
+
+    app.setStyle(_CrispFusionStyle("Fusion"))
     app.setFont(QFont("Microsoft YaHei UI", 10))
     palette = QPalette()
     palette.setColor(QPalette.ColorRole.Window, QColor(t["bg"]))
@@ -525,11 +695,12 @@ def sensor_color(index, dark=False):
     @param dark 为真时返回深色主题下的变体。
     @return "#rrggbb" 颜色字符串。
     """
-    pair = ("#e07a1f", "#1668c4") if not dark else ("#f0a04b", "#5aa2f0")
-    return pair[index % 2]
-
-
-SENSOR_NAMES = ("传感器 1", "传感器 2")
+    palette = (
+        ("#f0a04b", "#5aa2f0", "#45c98d", "#c18bf4", "#ef7272", "#47c7d8")
+        if dark
+        else ("#c76211", "#1668c4", "#168259", "#833cba", "#c73548", "#087e96")
+    )
+    return palette[index % len(palette)]
 
 # 5. 任务阶段的中文名与配色：状态栏、阶段条和飞行曲线共用同一份定义，
 #    避免同一阶段在不同界面显示成不同颜色。
@@ -553,6 +724,19 @@ PHASE_NAMES = {
     "ABORT_RETURN": "中止返航",
     "ABORTED": "中止",
     "PAUSED": "任务暂停",
+    "HOLD": "悬停保持",
+    "HOLD_DELAY": "延后待命",
+    "WAYPOINT": "航点巡航",
+    "WAIT_SENSORS": "等待传感器",
+    "WAIT_TEAM": "等待协同指令",
+    "RECOVER_ODOMETRY": "等待里程计恢复",
+    "RECOVER_LAND": "保护降落",
+    "MANUAL_TAKEOFF": "人工起飞",
+    "MANUAL_GOTO": "人工指点",
+    "MANUAL_VELOCITY": "人工速度",
+    "MANUAL_HOLD": "人工悬停",
+    "MANUAL_RTL": "人工返航",
+    "MANUAL_LAND": "人工降落",
 }
 
 PHASE_COLORS = {
@@ -568,6 +752,14 @@ PHASE_COLORS = {
     "COMPLETE": "#3f9e63",
     "ABORT_RETURN": "#b5762a",
     "ABORTED": "#a8444c",
+    "HOLD": "#5a7d9a",
+    "WAYPOINT": "#2b78c5",
+    "MANUAL_TAKEOFF": "#1c9b82",
+    "MANUAL_GOTO": "#1668c4",
+    "MANUAL_VELOCITY": "#d96b27",
+    "MANUAL_HOLD": "#4b7bec",
+    "MANUAL_RTL": "#7c52c9",
+    "MANUAL_LAND": "#c7364a",
 }
 
 PHASE_COLORS_DARK = {
@@ -583,6 +775,14 @@ PHASE_COLORS_DARK = {
     "COMPLETE": "#5cbd82",
     "ABORT_RETURN": "#d99a45",
     "ABORTED": "#d4666c",
+    "HOLD": "#7aa0c0",
+    "WAYPOINT": "#5aa2f0",
+    "MANUAL_TAKEOFF": "#41c0ac",
+    "MANUAL_GOTO": "#6cb0f5",
+    "MANUAL_VELOCITY": "#f08c4b",
+    "MANUAL_HOLD": "#749ffc",
+    "MANUAL_RTL": "#a682eb",
+    "MANUAL_LAND": "#f0736f",
 }
 
 

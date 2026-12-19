@@ -1,16 +1,35 @@
 {
   "configurations": [
     {
-      "name": "Nano RISC-V Linux (C11)",
+      "name": "Nano Beacon RISC-V Linux (C11)",
       "includePath": [
         "${workspaceFolder}/nano",
-        "${workspaceFolder}/vendor/stm32-vl53l5cx/modules",
-        "${workspaceFolder}/vendor/mavlink",
         "${workspaceFolder}/tools/host-tools/gcc/riscv64-linux-musl-x86_64/sysroot/usr/include"
       ],
       "defines": [
         "_POSIX_C_SOURCE=200809L",
         "_DEFAULT_SOURCE"
+      ],
+      "cStandard": "c11",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "linux-gcc-x64"
+    },
+    {
+      "name": "Onboard Linux (C++17 + NanoArmorVision)",
+      "includePath": [
+        "${workspaceFolder}/onboard",
+        "${workspaceFolder}/build/nav-host-install/include",
+        "${workspaceFolder}/vendor/mavlink",
+        "//wsl.localhost/Ubuntu-22.04/usr/include/eigen3",
+        "//wsl.localhost/Ubuntu-22.04/usr/include"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE",
+        "ONBOARD_WITH_VISION=1",
+        "NANO_ARMOR_VISION_HAS_PNP=1",
+        "NANO_ARMOR_VISION_HAS_WORKER=1",
+        "NANO_ARMOR_VISION_HAS_JSON=1"
       ],
       "cStandard": "c11",
       "cppStandard": "c++17",

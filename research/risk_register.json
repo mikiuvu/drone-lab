@@ -50,34 +50,18 @@
     {
       "id": "P01",
       "area": "localization",
-      "problem": "当前三类设备缺少已证实的连续平移里程计",
+      "problem": "场地观测中断时连续平移里程计可能退化",
       "status": "prepared",
-      "action": "比较光流+下视测距、VIO、结构ToF+有界预测；依场地观测盲区选择",
+      "action": "比较光流与下视测距、VIO、结构观测与有界预测；根据航路观测盲区选择",
       "evidence_needed": "独立真值下轨迹误差、无观测时协方差增长、可恢复范围"
     },
     {
       "id": "P02",
       "area": "localization",
       "problem": "单墙沿墙平移、走廊纵向、空旷处几何退化",
-      "status": "pc_verified",
-      "action": "运行三维有限墙面射线/局部Jacobian仿真，输出rank和最弱方向；退化不输出虚假精度",
-      "evidence_needed": "解析几何测试、场地路径覆盖、真实墙角与动态物体试验"
-    },
-    {
-      "id": "P03",
-      "area": "localization",
-      "problem": "2.5m水平安装可能看不到低矮场地结构，4m规格不是可靠工作距离",
       "status": "hardware_gate",
-      "action": "用可靠量程、传感器真实俯仰和结构高度做覆盖，再用材料/光照/入射角测量修正",
-      "evidence_needed": "最终场地尺寸和路径、实物有效率/偏差分布"
-    },
-    {
-      "id": "P04",
-      "area": "localization",
-      "problem": "64区相关、边缘混合像素、多路径造成过度自信",
-      "status": "hardware_gate",
-      "action": "按墙面或帧级相关项建模，不能把64区当64个独立精确激光点；边缘降权",
-      "evidence_needed": "平板/边缘/反光材料数据、sigma与实际误差对应关系"
+      "action": "按实际传感器外参与场地几何评估观测覆盖、约束最弱方向和估计协方差",
+      "evidence_needed": "独立真值、可观测方向、真实墙角与动态遮挡试验"
     },
     {
       "id": "P05",
@@ -100,7 +84,7 @@
       "area": "interfaces",
       "problem": "ENU/NED、FLU/FRD、相机坐标、角速度正方向和单位混淆",
       "status": "pc_verified",
-      "action": "已增加离线旋转与位置协方差变换测试；实际安装外参另外标定",
+      "action": "用离线测试核对旋转和位置协方差变换，在板端标定安装外参",
       "evidence_needed": "research/integration.py、轴向单元测试、板上手动移动验证"
     },
     {
@@ -108,13 +92,13 @@
       "area": "interfaces",
       "problem": "测距就绪时间不是曝光时间；FC与Nano时钟不同且会重启",
       "status": "pc_verified",
-      "action": "已增加离线偏移/漂移/epoch/有效期、时间误差传播参考；实际TIMESYNC配对及曝光延迟仍需板上验证",
+      "action": "离线验证偏移、漂移、代次、有效期与误差传播，在板端检查 TIMESYNC 配对及曝光延迟",
       "evidence_needed": "同步误差分布、传输不对称、时钟重启/漂移和插值测试"
     },
     {
       "id": "I03",
       "area": "interfaces",
-      "problem": "15Hz ToF 被伪装成30–50Hz独立位置观测",
+      "problem": "重复发送同一测量会被估计器当作独立观测",
       "status": "prepared",
       "action": "根据固定版本固件验证输入；建立有时间传播/协方差的连续估计，不刷新重复测量的采样时间",
       "evidence_needed": "PX4 v1.15定制构建SITL/台架及估计创新量"
@@ -126,22 +110,6 @@
       "status": "prepared",
       "action": "分别监测连接、新鲜度、可观测性和任务状态；Offboard活性不作为飞行稳定证据",
       "evidence_needed": "失效状态表、断流/旧目标/乱序/跳变故障注入"
-    },
-    {
-      "id": "D01",
-      "area": "drivers",
-      "problem": "两颗默认0x29地址冲突、LPn配置随载板不同、多个上拉并联",
-      "status": "hardware_gate",
-      "action": "先独立总线；共总线需核对LPn与开机地址分配，测SDA/SCL电平与上升沿",
-      "evidence_needed": "具体载板电路、引脚占用表与总线波形"
-    },
-    {
-      "id": "D02",
-      "area": "drivers",
-      "problem": "阻塞I²C或stdout让串口积压、停止进程失效",
-      "status": "pc_verified",
-      "action": "已修复串口错误退出、stdout管道背压及I2C部分读取等问题，并以故障注入验证；内核I2C与磁盘阻塞仍是实测门槛",
-      "evidence_needed": "慢消费者、断管、串口拔出与I²C超时测试"
     },
     {
       "id": "D03",

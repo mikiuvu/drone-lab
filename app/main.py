@@ -4,10 +4,8 @@
 视觉样式统一由 app.theme 提供，界面不直接写死颜色。
 """
 
-import csv
 import json
 import os
-import statistics
 import subprocess
 import sys
 import time
@@ -29,12 +27,10 @@ from PySide6.QtWidgets import (
     QSpinBox,
     QDoubleSpinBox,
     QLineEdit,
-    QCheckBox,
     QTabWidget,
     QGroupBox,
     QFormLayout,
     QPlainTextEdit,
-    QTextBrowser,
     QFileDialog,
     QMessageBox,
     QSlider,
@@ -48,14 +44,22 @@ from . import theme
 from .data import (
     demonstration,
     validate_record,
-    valid_distances,
     Recorder,
     load_recording,
 )
-from .widgets import SensorCard, AttitudeView, StatTile, Trend
-from .workers import FCWorker, NanoWorker, sensor_arguments
-from .research_panel import ResearchPanel
+from .widgets import AttitudeView, StatTile
+from .nano_auth import find_paired_board, load_paired_boards
+from .nano_discovery import format_discovered_board_label
+from .workers import FCWorker, NanoDiscoveryWorker, NanoWorker
+from .onboard_panel import OnboardPanel
 from .simulation_panel import GazeboPanel
+from .ui_motion import (
+    AnimatedTabBar,
+    PulseDot,
+    SmoothDrawer,
+    apply_pointing_cursors,
+    fade_in_widget,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -128,7 +132,7 @@ class LabWindow(QMainWindow):
         @note replay_time 是日志相对秒数，replay_index 指向下一条未播放记录；previous_tick 用于测量真实刷新间隔。
         """
         super().__init__()
-        self.setWindowTitle("Drone Lab · DM-FC01 / LicheeRV Nano / 双 VL53L5CX")
+        self.setWindowTitle("Drone Lab · DM-FC01 / LicheeRV Nano")
         self.resize(1360, 940)
         # 各标签页都套了滚动区域，窗口最小尺寸由这里显式给出，不再受内容高度牵制。
         self.setMinimumSize(880, 560)
@@ -149,23 +153,64 @@ class LabWindow(QMainWindow):
         self._close_timer.timeout.connect(self.close)
         self.dark = self._system_dark()
         self.tabs = QTabWidget()
+        self.tab_bar = AnimatedTabBar(self.tabs)
+        self.tabs.setTabBar(self.tab_bar)
         self.setCentralWidget(self.tabs)
-        self.make_live()
-        self.make_nano()
-        self.make_replay()
-        self.make_tools()
-        self.make_help()
-        self.research_panel = ResearchPanel(ROOT)
-        self.tabs.addTab(scrollable(self.research_panel), "⑥ 预研与仿真")
+
+        corner = QWidget()
+        corner_layout = QHBoxLayout(corner)
+        corner_layout.setContentsMargins(0, 2, 8, 2)
+        corner_layout.setSpacing(6)
+        self.theme_button = button("🌙 深色外观", self.toggle_theme, "ghost", "切换深浅外观并保存偏好")
+        self.theme_button.setMinimumHeight(26)
+        corner_layout.addWidget(self.theme_button)
+        self.tabs.setCornerWidget(corner, Qt.Corner.TopRightCorner)
+
+        nano_page = self.make_nano()
+        self.onboard_panel = OnboardPanel(
+            ROOT,
+            lambda: (self.settings(), self.nano_password.text()),
+            target_setter=self.apply_discovered_board,
+            scan_requester=self.discover_nanos,
+        )
+        self.onboard_panel.set_attitude_widget(self.make_live())
+        self.onboard_panel.set_replay_bar_widget(self.make_replay())
         self.gazebo_panel = GazeboPanel(ROOT)
-        self.tabs.addTab(scrollable(self.gazebo_panel), "⑦ Gazebo 多机")
+
+        self.tabs.addTab(self.onboard_panel, "真机调试")
+        self.tabs.addTab(self.gazebo_panel, "多机仿真")
+        self.tabs.addTab(scrollable(nano_page), "设备与配网")
+        self.tabs.addTab(scrollable(self.make_tools()), "软件工具")
+        self.tabs.currentChanged.connect(self._on_tab_changed)
+        apply_pointing_cursors(self)
+
         self.load_settings()
+        self.seed_paired_boards_combo()
+        self.refresh_pair_status()
         self.apply_theme(self.dark)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.timer.start(100)
         self.refresh_ports()
-        self.log("准备就绪。点击“演示数据”查看界面。")
+
+    def _on_tab_changed(self, index):
+        page = self.tabs.widget(index)
+        if page is not None:
+            fade_in_widget(page, duration_ms=145, start_opacity=0.86)
+
+    def _sync_mode_dot(self):
+        if not hasattr(self, "mode_dot"):
+            return
+        if self.recorder is not None:
+            self.mode_dot.set_state("danger", True)
+        elif self.mode == "live":
+            self.mode_dot.set_state("ok", True)
+        elif self.mode == "demo":
+            self.mode_dot.set_state("accent", True)
+        elif self.mode == "replay":
+            self.mode_dot.set_state("accent", bool(self.replay_playing))
+        else:
+            self.mode_dot.set_state("muted", False)
 
     @staticmethod
     def _system_dark():
@@ -189,11 +234,19 @@ class LabWindow(QMainWindow):
         app = QApplication.instance()
         if app is not None:
             theme.apply_theme(app, dark)
-        for card in self.cards:
-            card.set_theme(dark)
         self.attitude.set_theme(dark)
-        self.trend.set_theme(dark)
-        for panel in (getattr(self, "research_panel", None), getattr(self, "gazebo_panel", None)):
+        if hasattr(self, "tab_bar"):
+            self.tab_bar.set_theme(dark)
+        for dot in (
+            getattr(self, "mode_dot", None),
+            getattr(self, "pair_dot", None),
+        ):
+            if dot is not None:
+                dot.set_theme(dark)
+        for panel in (
+            getattr(self, "gazebo_panel", None),
+            getattr(self, "onboard_panel", None),
+        ):
             if hasattr(panel, "set_theme"):
                 panel.set_theme(dark)
         if hasattr(self, "theme_button"):
@@ -205,68 +258,61 @@ class LabWindow(QMainWindow):
         self.save_settings(silent=True)
 
     def make_live(self):
-        """@brief 建立实时页，将数据源操作、测距热图、姿态和趋势控件连接起来。
-        """
+        """@brief 建立飞控直连与实时姿态视图。"""
         page = QWidget()
         outer = QVBoxLayout(page)
-        outer.setContentsMargins(18, 16, 18, 16)
-        outer.setSpacing(14)
+        outer.setContentsMargins(8, 6, 8, 8)
+        outer.setSpacing(8)
 
         header = QHBoxLayout()
-        header.setSpacing(10)
-        title = QLabel("实时数据")
-        title.setProperty("role", "pageTitle")
-        header.addWidget(title)
+        header.setSpacing(6)
+        self.mode_dot = PulseDot("muted", False)
+        header.addWidget(self.mode_dot)
         self.mode_label = QLabel("未连接 · 等待选择数据源")
         self.mode_label.setProperty("role", "hint")
         header.addWidget(self.mode_label)
         header.addStretch()
         self.demo_button = button(
-            "▶ 演示数据", self.start_demo, "primary", "用合成数据预览全部界面"
+            "▶ 演示", self.start_demo, "primary", "用合成数据预览飞控姿态"
         )
+        self.demo_button.setMinimumHeight(28)
         header.addWidget(self.demo_button)
-        header.addWidget(button("停止数据源", self.stop_sources))
-        self.record_button = button("● 开始录制", self.toggle_record)
+        stop_btn = button("停止", self.stop_sources)
+        stop_btn.setMinimumHeight(28)
+        header.addWidget(stop_btn)
+        self.record_button = button("● 录制", self.toggle_record)
+        self.record_button.setMinimumHeight(28)
         header.addWidget(self.record_button)
         outer.addLayout(header)
 
-        source = QGroupBox("数据源")
-        source_row = QHBoxLayout(source)
-        source_row.setContentsMargins(16, 14, 16, 14)
-        source_row.setSpacing(10)
-        source_row.addWidget(QLabel("DM-FC01 直连电脑"))
+        source_row = QHBoxLayout()
+        source_row.setSpacing(6)
+        source_row.addWidget(QLabel("飞控串口"))
         self.fc_port = QComboBox()
         self.fc_port.setEditable(True)
-        self.fc_port.setMinimumWidth(240)
-        self.fc_port.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
-        source_row.addWidget(self.fc_port)
-        source_row.addWidget(button("刷新串口", self.refresh_ports))
-        source_row.addWidget(QLabel("波特率"))
+        self.fc_port.setMinimumWidth(140)
+        self.fc_port.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        source_row.addWidget(self.fc_port, 1)
+        refresh_btn = button("刷新", self.refresh_ports)
+        refresh_btn.setMinimumHeight(28)
+        source_row.addWidget(refresh_btn)
         self.fc_baud = QComboBox()
         self.fc_baud.addItems(["115200", "57600", "230400", "460800", "921600"])
         source_row.addWidget(self.fc_baud)
-        source_row.addWidget(button("接收飞控数据", self.start_fc, "primary"))
-        source_row.addStretch()
-        outer.addWidget(source)
-        outer.addWidget(
-            note(
-                "串口同一时刻仅供一个软件使用：QGC 占用时请先断开。热力图为区域测距，未做定位或姿态补偿。"
-            )
-        )
+        fc_btn = button("直连飞控", self.start_fc, "primary", "串口仅允许单个软件占用，QGC 连接时请先断开")
+        fc_btn.setMinimumHeight(28)
+        source_row.addWidget(fc_btn)
+        outer.addLayout(source_row)
 
-        body = QHBoxLayout()
-        body.setSpacing(14)
-        self.cards = [SensorCard(0), SensorCard(1)]
-        for card in self.cards:
-            body.addWidget(card, 3)
         attitude_box = QGroupBox("飞控姿态")
         attitude_layout = QVBoxLayout(attitude_box)
-        attitude_layout.setContentsMargins(16, 14, 16, 16)
-        attitude_layout.setSpacing(10)
+        attitude_layout.setContentsMargins(10, 10, 10, 10)
+        attitude_layout.setSpacing(6)
         self.attitude = AttitudeView()
+        self.attitude.setMinimumHeight(140)
         attitude_layout.addWidget(self.attitude, 1)
         angles = QHBoxLayout()
-        angles.setSpacing(8)
+        angles.setSpacing(6)
         self.angle_tiles = {
             "roll": StatTile("横滚 Roll", "°"),
             "pitch": StatTile("俯仰 Pitch", "°"),
@@ -281,79 +327,42 @@ class LabWindow(QMainWindow):
         self.attitude_status = QLabel("等待数据")
         self.attitude_status.setProperty("role", "hint")
         attitude_layout.addWidget(self.attitude_status)
-        body.addWidget(attitude_box, 2)
-        outer.addLayout(body, 1)
+        outer.addWidget(attitude_box, 1)
 
-        options = QGroupBox("显示选项")
-        option_row = QHBoxLayout(options)
-        option_row.setContentsMargins(16, 14, 16, 14)
-        option_row.setSpacing(16)
-        self.flip = QCheckBox("热力图旋转 180°")
-        self.flip.setChecked(True)
-        self.flip.setToolTip("传感器光学反转时开启，仅影响显示方向。")
-        self.flip.toggled.connect(self.update_map_options)
-        option_row.addWidget(self.flip)
-        self.auto_range = QCheckBox("色标按本帧范围自动量程")
-        self.auto_range.setChecked(True)
-        self.auto_range.setToolTip("关闭后使用固定 0–上限量程，便于跨帧比较绝对距离。")
-        self.auto_range.toggled.connect(self.update_map_options)
-        option_row.addWidget(self.auto_range)
-        self.show_values = QCheckBox("在格内显示距离")
-        self.show_values.setChecked(True)
-        self.show_values.toggled.connect(self.update_map_options)
-        option_row.addWidget(self.show_values)
-        option_row.addWidget(QLabel("固定量程上限"))
-        self.maximum = QSpinBox()
-        self.maximum.setRange(100, 10000)
-        self.maximum.setValue(4000)
-        self.maximum.setSuffix(" mm")
-        self.maximum.valueChanged.connect(self.update_map_options)
-        option_row.addWidget(self.maximum)
+        option_row = QHBoxLayout()
         option_row.addStretch()
-        option_row.addWidget(
-            hint("灰色 = 无有效目标 · 行列标号为传感器原始区域坐标 · 悬停单元格查看状态码")
-        )
-        outer.addWidget(options)
+        live_log_btn = QPushButton("事件日志")
+        live_log_btn.setCheckable(True)
+        live_log_btn.setMinimumHeight(26)
+        option_row.addWidget(live_log_btn)
+        outer.addLayout(option_row)
 
-        trend_box = QGroupBox("中位距离趋势")
-        trend_layout = QVBoxLayout(trend_box)
-        trend_layout.setContentsMargins(16, 14, 16, 16)
-        self.trend = Trend()
-        trend_layout.addWidget(self.trend)
-        outer.addWidget(trend_box)
-
-        events_box = QGroupBox("事件日志")
-        events_layout = QVBoxLayout(events_box)
-        events_layout.setContentsMargins(16, 14, 16, 16)
         self.events = QPlainTextEdit()
         self.events.setReadOnly(True)
-        # 最小高度必须显式给出：QPlainTextEdit 的默认最小尺寸提示约 160 px，
-        # 只设 maximumHeight(120) 会被它压过去，反而把实时页最小高度抬到 1239 px。
         self.events.setMinimumHeight(72)
         self.events.setMaximumHeight(120)
         self.events.document().setMaximumBlockCount(500)
-        events_layout.addWidget(self.events)
-        outer.addWidget(events_box)
-        self.tabs.addTab(scrollable(page), "① 实时数据")
+        self.events.hide()
+        self.events_drawer = SmoothDrawer(self.events, max_height=120)
+        live_log_btn.toggled.connect(self.events_drawer.set_open)
+        outer.addWidget(self.events)
+        return scrollable(page)
 
     def make_nano(self):
-        """@brief 建立 SSH 与传感器配置表单；按钮将操作类型传给 start_nano。
-        """
+        """@brief 建立 Nano 的 SSH 连接、配对和无线网络配置表单。"""
         page = QWidget()
         outer = QVBoxLayout(page)
         outer.setContentsMargins(18, 16, 18, 16)
         outer.setSpacing(14)
-        title = QLabel("Nano 连接与部署")
+        title = QLabel("Nano 连接与配网")
         title.setProperty("role", "pageTitle")
         outer.addWidget(title)
         outer.addWidget(
             note(
-                "Nano 先完成镜像启动与联网。填入地址后可检查设备、上传已编译程序并采集。密码只保留在当前输入框，不写入配置文件。"
+                "新板子插上 USB 或连入局域网后，点击“扫描在线 Nano”或“识别 USB 直连”即可自动获取 IP。"
             )
         )
 
-        columns = QHBoxLayout()
-        columns.setSpacing(14)
         connection = QGroupBox("SSH 连接")
         form = QFormLayout(connection)
         form.setContentsMargins(16, 14, 16, 16)
@@ -368,120 +377,175 @@ class LabWindow(QMainWindow):
         self.nano_user = QLineEdit("root")
         self.nano_password = QLineEdit()
         self.nano_password.setEchoMode(QLineEdit.EchoMode.Password)
+        self.nano_password.setPlaceholderText("已配对免密可留空；首次连接填板端密码")
+        self.nano_host.textChanged.connect(self.refresh_pair_status)
         form.addRow("地址", self.nano_host)
         form.addRow("SSH 端口", self.nano_port)
         form.addRow("用户名", self.nano_user)
         form.addRow("密码", self.nano_password)
-        columns.addWidget(connection, 1)
-
-        settings = QGroupBox("采集设置 · 初次先启用一颗传感器")
-        grid = QGridLayout(settings)
-        grid.setContentsMargins(16, 14, 16, 16)
-        grid.setHorizontalSpacing(12)
-        grid.setVerticalSpacing(10)
-        self.sensor_enable = []
-        self.bus = []
-        self.address = []
-        for i in range(2):
-            enable = QCheckBox(f"传感器 {i + 1}")
-            enable.setChecked(i == 0)
-            if i == 0:
-                enable.setEnabled(False)
-                enable.setToolTip("先使用第一颗；第二颗可按需启用。")
-            bus = QComboBox()
-            bus.setEditable(True)
-            bus.setPlaceholderText("检查 Nano 后选择 /dev/i2c-*")
-            address = QLineEdit("0x29")
-            address.setMaximumWidth(90)
-            grid.addWidget(enable, i, 0)
-            grid.addWidget(bus, i, 1)
-            grid.addWidget(QLabel("7 位地址"), i, 2)
-            grid.addWidget(address, i, 3)
-            self.sensor_enable.append(enable)
-            self.bus.append(bus)
-            self.address.append(address)
-        self.nano_hz = QSpinBox()
-        self.nano_hz.setRange(1, 15)
-        self.nano_hz.setValue(10)
-        self.nano_hz.setSuffix(" Hz")
-        grid.addWidget(QLabel("8×8 帧率"), 2, 0)
-        grid.addWidget(self.nano_hz, 2, 1)
         self.nano_vehicle = QSpinBox()
         self.nano_vehicle.setRange(0, 245)
-        self.nano_vehicle.setValue(0)
-        self.nano_vehicle.setToolTip("与 companion runner 使用相同的无人机编号；ToF、姿态和心跳都会带上此编号。")
-        grid.addWidget(QLabel("无人机编号"), 2, 2)
-        grid.addWidget(self.nano_vehicle, 2, 3)
-        self.nano_tty = QComboBox()
-        self.nano_tty.setEditable(True)
-        self.nano_tty.setPlaceholderText("留空：不经 Nano 接收飞控")
-        self.nano_baud = QComboBox()
-        self.nano_baud.addItems(["115200", "57600", "230400", "460800", "921600"])
-        grid.addWidget(QLabel("Nano 飞控串口（可选）"), 3, 0)
-        grid.addWidget(self.nano_tty, 3, 1)
-        grid.addWidget(QLabel("波特率"), 3, 2)
-        grid.addWidget(self.nano_baud, 3, 3)
-        grid.setColumnStretch(1, 1)
-        columns.addWidget(settings, 2)
-        outer.addLayout(columns)
+        self.nano_vehicle.setToolTip("配对时绑定到局域网发现信标的无人机编号。")
+        form.addRow("无人机编号", self.nano_vehicle)
+        pair_row = QHBoxLayout()
+        pair_row.setSpacing(8)
+        self.pair_btn = button(
+            "🔑 一键免密配对 + 安装信标",
+            self.pair_nano,
+            "primary",
+            "写入本机 Ed25519 公钥、登记开发板主机指纹与机号，并部署开机自启局域网发现信标（后续无线连接免输密码）",
+        )
+        pair_row.addWidget(self.pair_btn)
+        form.addRow("免密配对", pair_row)
+        self.pair_status_label = QLabel("免密状态：尚未配对开发板")
+        self.pair_status_label.setProperty("role", "hint")
+        self.pair_status_label.setWordWrap(True)
+        pair_status_row = QHBoxLayout()
+        pair_status_row.setContentsMargins(0, 0, 0, 0)
+        pair_status_row.setSpacing(6)
+        self.pair_dot = PulseDot("muted", False)
+        pair_status_row.addWidget(self.pair_dot, 0, Qt.AlignmentFlag.AlignVCenter)
+        pair_status_row.addWidget(self.pair_status_label, 1)
+        form.addRow(pair_status_row)
+        outer.addWidget(connection)
 
         row = QHBoxLayout()
         row.setSpacing(10)
         row.addWidget(button("检查 Nano 与设备列表", lambda: self.start_nano("inspect")))
-        row.addWidget(button("上传采集程序", lambda: self.start_nano("deploy")))
         row.addWidget(button("保存连接配置", self.save_settings))
         row.addStretch()
-        row.addWidget(button("▶ 上传并开始采集", lambda: self.start_nano("stream"), "primary"))
-        row.addWidget(button("停止 Nano 操作", lambda: self.stop_worker("nano")))
+        row.addWidget(button("停止操作", lambda: self.stop_worker("nano")))
         outer.addLayout(row)
+        wifi_box = QGroupBox("无线 Wi-Fi 配网与连接切换（上机飞行免 USB 线）")
+        wifi_layout = QVBoxLayout(wifi_box)
+        wifi_layout.setContentsMargins(16, 12, 16, 12)
+        wifi_layout.setSpacing(8)
+        self.detected_wlan_ip = ""
+
+        discover_row = QHBoxLayout()
+        discover_row.setSpacing(8)
+        self.discover_btn = button(
+            "🔍 扫描在线 Nano（USB / 局域网）",
+            self.discover_nanos,
+            "primary",
+            "自动识别 USB 虚拟网卡新板（10.x.y.1）、mDNS 与局域网在线 Nano 开发板",
+        )
+        discover_row.addWidget(self.discover_btn)
+        self.discovered_combo = QComboBox()
+        self.discovered_combo.setMinimumWidth(280)
+        discover_row.addWidget(self.discovered_combo, 1)
+        self.apply_discovered_btn = button(
+            "填入选中开发板",
+            self.use_selected_discovered_board,
+        )
+        self.apply_discovered_btn.setEnabled(False)
+        discover_row.addWidget(self.apply_discovered_btn)
+        wifi_layout.addLayout(discover_row)
+
+        wifi_top = QHBoxLayout()
+        wifi_top.setSpacing(8)
+        self.wifi_status_label = QLabel("无线状态：点击上方“检查 Nano 与设备列表”读取板载 wlan0 地址与信号")
+        self.wifi_status_label.setProperty("role", "hint")
+        wifi_top.addWidget(self.wifi_status_label, 1)
+        self.use_wifi_ip_btn = button("填入检测到的 wlan0 IP", self.use_detected_wifi_ip)
+        self.use_wifi_ip_btn.setEnabled(False)
+        wifi_top.addWidget(self.use_wifi_ip_btn)
+        self.detect_usb_btn = button(
+            "🔌 识别 USB 直连 Nano",
+            self.detect_usb_nano,
+            "",
+            "自动识别已插入 USB 的 Nano 虚拟网卡（RNDIS / CDC-NCM）真实 IP 并填入地址框",
+        )
+        wifi_top.addWidget(self.detect_usb_btn)
+        wifi_layout.addLayout(wifi_top)
+
+        wifi_row = QHBoxLayout()
+        wifi_row.setSpacing(8)
+        wifi_row.addWidget(QLabel("无线模式"))
+        self.wifi_mode = QComboBox()
+        self.wifi_mode.addItem("STA 模式（连路由器 / 手机热点）", "sta")
+        self.wifi_mode.addItem("AP 模式（Nano 自发热点，固定 .1）", "ap")
+        wifi_row.addWidget(self.wifi_mode)
+        wifi_row.addWidget(QLabel("Wi-Fi 名称"))
+        self.wifi_ssid = QLineEdit()
+        self.wifi_ssid.setPlaceholderText("路由器/热点 SSID（例如实验室 5G 路由）")
+        wifi_row.addWidget(self.wifi_ssid, 1)
+        wifi_row.addWidget(QLabel("Wi-Fi 密码"))
+        self.wifi_psk = QLineEdit()
+        self.wifi_psk.setEchoMode(QLineEdit.EchoMode.Password)
+        self.wifi_psk.setPlaceholderText("8–63 位 WPA2 密码（不落盘）")
+        wifi_row.addWidget(self.wifi_psk, 1)
+        wifi_row.addWidget(QLabel("AP 网段"))
+        self.wifi_prefix = QLineEdit("192.168.42")
+        self.wifi_prefix.setMaximumWidth(105)
+        self.wifi_prefix.setToolTip("仅 AP 自发热点模式使用；例如 192.168.42 代表板端固定 IP 为 192.168.42.1")
+        wifi_row.addWidget(self.wifi_prefix)
+        wifi_row.addWidget(button("写入板端无线配置并生效", self.apply_nano_wifi, "primary"))
+        wifi_layout.addLayout(wifi_row)
+        outer.addWidget(wifi_box)
+
         outer.addWidget(
             note(
-                "两颗同地址模块请使用独立 I²C 总线，或先在硬件端完成 LPn 地址分配。连接前确认模块供电、3.3 V 信号电平和引脚复用。"
+                "若公共 Wi-Fi 启用了客户端隔离，请将电脑与 Nano 接入同一台实验室路由器，或让电脑连接 Nano 的 AP 热点。"
             )
         )
         self.nano_events = QPlainTextEdit()
         self.nano_events.setReadOnly(True)
         self.nano_events.document().setMaximumBlockCount(1000)
         outer.addWidget(self.nano_events, 1)
-        self.tabs.addTab(scrollable(page), "② Nano 连接与部署")
+        return page
 
     def make_replay(self):
-        """@brief 建立日志选择、播放倍率和进度条；拖动释放后才执行 seek。
+        """@brief 建立姿态日志回放条与定位/视觉日志入口。
         """
-        page = QWidget()
-        outer = QVBoxLayout(page)
-        outer.setContentsMargins(18, 16, 18, 16)
-        outer.setSpacing(14)
-        title = QLabel("日志回放")
-        title.setProperty("role", "pageTitle")
-        outer.addWidget(title)
-        outer.addWidget(
-            note(
-                "打开本程序保存的 JSONL 日志，播放时到“实时数据”页观察热力图与姿态。最大支持 128 MB。"
-            )
-        )
+        bar = QFrame()
+        outer = QVBoxLayout(bar)
+        outer.setContentsMargins(6, 4, 6, 4)
+        outer.setSpacing(6)
 
         row = QHBoxLayout()
-        row.setSpacing(10)
-        row.addWidget(button("打开日志", self.choose_replay, "primary"))
-        row.addWidget(
-            button(
-                "打开自带示例",
-                lambda: self.open_replay(ROOT / "samples" / "demo.jsonl"),
-            )
+        row.setSpacing(6)
+        open_btn = button("打开姿态日志", self.choose_replay, "primary", "打开 JSONL 姿态日志（最大 128 MB）")
+        open_btn.setMinimumHeight(28)
+        row.addWidget(open_btn)
+        onboard_log_btn = button(
+            "打开定位/视觉日志",
+            self.onboard_panel.load_jsonl_file,
+            "",
+            "加载真机主控 JSONL 日志到场地与视觉画布",
         )
+        onboard_log_btn.setMinimumHeight(28)
+        row.addWidget(onboard_log_btn)
         self.play_button = button("▶ 播放 / 暂停", self.play_pause)
+        self.play_button.setMinimumHeight(28)
         row.addWidget(self.play_button)
-        row.addWidget(button("导出区域明细 CSV", self.export_csv))
+        self.speed = QDoubleSpinBox()
+        self.speed.setRange(0.1, 4)
+        self.speed.setSingleStep(0.25)
+        self.speed.setValue(1)
+        self.speed.setSuffix(" ×")
+        row.addWidget(self.speed)
+        details_btn = QPushButton("详情")
+        details_btn.setCheckable(True)
+        details_btn.setMinimumHeight(28)
+        row.addWidget(details_btn)
         row.addStretch()
+        self.replay_label = QLabel("尚未选择日志")
+        self.replay_label.setProperty("role", "hint")
+        row.addWidget(self.replay_label)
         outer.addLayout(row)
 
-        info = QGroupBox("当前日志")
-        info_layout = QVBoxLayout(info)
-        info_layout.setContentsMargins(16, 14, 16, 16)
-        info_layout.setSpacing(10)
+        self.slider = QSlider(Qt.Orientation.Horizontal)
+        self.slider.setRange(0, 1000)
+        self.slider.sliderReleased.connect(self.seek)
+        outer.addWidget(self.slider)
+
+        details = QWidget()
+        details_layout = QVBoxLayout(details)
+        details_layout.setContentsMargins(0, 2, 0, 0)
+        details_layout.setSpacing(6)
         tiles = QHBoxLayout()
-        tiles.setSpacing(10)
+        tiles.setSpacing(8)
         self.replay_tiles = {
             "records": StatTile("记录条数", "条"),
             "duration": StatTile("日志时长", "s"),
@@ -489,33 +553,17 @@ class LabWindow(QMainWindow):
         }
         for tile in self.replay_tiles.values():
             tiles.addWidget(tile, 1)
-        info_layout.addLayout(tiles)
-        self.replay_label = QLabel("尚未选择日志")
-        self.replay_label.setProperty("role", "sectionTitle")
-        info_layout.addWidget(self.replay_label)
-        self.slider = QSlider(Qt.Orientation.Horizontal)
-        self.slider.setRange(0, 1000)
-        self.slider.sliderReleased.connect(self.seek)
-        info_layout.addWidget(self.slider)
-        speed_row = QHBoxLayout()
-        speed_row.setSpacing(10)
-        speed_row.addWidget(QLabel("播放速度"))
-        self.speed = QDoubleSpinBox()
-        self.speed.setRange(0.1, 4)
-        self.speed.setSingleStep(0.25)
-        self.speed.setValue(1)
-        self.speed.setSuffix(" ×")
-        speed_row.addWidget(self.speed)
-        speed_row.addStretch()
-        speed_row.addWidget(hint("拖动进度条定位；回放按电脑接收时间排列"))
-        info_layout.addLayout(speed_row)
-        outer.addWidget(info)
-
+        details_layout.addLayout(tiles)
         self.replay_info = QPlainTextEdit()
         self.replay_info.setReadOnly(True)
+        self.replay_info.setMaximumHeight(96)
         self.replay_info.setPlaceholderText("选择日志后在此显示文件概况。")
-        outer.addWidget(self.replay_info, 1)
-        self.tabs.addTab(scrollable(page), "③ 日志回放")
+        details_layout.addWidget(self.replay_info)
+        details.hide()
+        self.replay_details_drawer = SmoothDrawer(details, max_height=220)
+        details_btn.toggled.connect(self.replay_details_drawer.set_open)
+        outer.addWidget(details)
+        return bar
 
     def make_tools(self):
         """@brief 建立外部工具入口和异步编译输出区域。
@@ -536,7 +584,7 @@ class LabWindow(QMainWindow):
             ("QGroundControl · 飞控配置", lambda: self.launch_qgc()),
             ("MobaXterm · 远程终端与文件", lambda: self.launch_moba()),
             ("Rufus · TF 卡镜像写入", lambda: self.launch_rufus()),
-            ("打开官方镜像文件夹", lambda: self.open_path(ROOT / "images" / "nano-official")),
+            ("打开官方镜像文件夹", lambda: self.open_path(ROOT / "images")),
             ("打开飞控固件文件夹", lambda: self.open_path(ROOT / "firmware")),
             ("VS Code · 编辑项目", lambda: self.launch_code()),
             ("打开日志文件夹", lambda: self.open_path(ROOT / "logs")),
@@ -554,28 +602,16 @@ class LabWindow(QMainWindow):
         build_row = QHBoxLayout(build_box)
         build_row.setContentsMargins(16, 14, 16, 16)
         build_row.setSpacing(10)
-        build_row.addWidget(button("重新编译 Nano 程序", self.build_nano))
-        self.theme_button = button("🌙 深色外观", self.toggle_theme)
-        build_row.addWidget(self.theme_button)
+        build_row.addWidget(button("重新编译发现信标 (drone-beacon)", self.build_nano))
         build_row.addStretch()
-        build_row.addWidget(hint("主题选择会随连接配置一并保存"))
+        build_row.addWidget(hint("编译输出见下方日志；外观主题可在窗口右上角一键切换"))
         outer.addWidget(build_box)
 
         self.tool_log = QPlainTextEdit()
         self.tool_log.setReadOnly(True)
         self.tool_log.setPlaceholderText("编译输出会显示在这里。")
         outer.addWidget(self.tool_log, 1)
-        self.tabs.addTab(scrollable(page), "④ 软件工具")
-
-    def make_help(self):
-        """@brief 使用本地 quickstart.html 填充帮助页。
-        """
-        self.help = QTextBrowser()
-        self.help.setOpenExternalLinks(True)
-        guide = ROOT / "docs" / "quickstart.html"
-        if guide.exists():
-            self.help.setSource(QUrl.fromLocalFile(str(guide)))
-        self.tabs.addTab(scrollable(self.help), "⑤ 从这里开始")
+        return page
 
     def log(self, text, source="live"):
         """@brief 按来源写入日志框，并短暂显示在状态栏。
@@ -604,10 +640,8 @@ class LabWindow(QMainWindow):
             self.fc_port.setCurrentText(value)
 
     def reset_views(self):
-        """@brief 清除上个数据源的统计、姿态和趋势，防止切换后混用历史。
+        """@brief 在切换数据源时清除姿态与心跳。
         """
-        for card in self.cards:
-            card.reset()
         self.attitude.angles = None
         self.attitude.update()
         self.attitude_time = None
@@ -618,24 +652,12 @@ class LabWindow(QMainWindow):
         self.attitude_status.style().unpolish(self.attitude_status)
         self.attitude_status.style().polish(self.attitude_status)
         self.heartbeat.set_value(None)
-        self.trend.reset()
-
-    def update_map_options(self):
-        """@brief 将旋转、量程和数值显示选项传给两幅热图，并请求重绘。
-        """
-        for card in self.cards:
-            card.map.configure(
-                flip=self.flip.isChecked(),
-                maximum=self.maximum.value(),
-                auto_range=self.auto_range.isChecked(),
-                show_values=self.show_values.isChecked(),
-            )
 
     def start_demo(self):
-        """@brief 在设备线程全部退出后进入演示，重置录制和显示时间轴。
+        """@brief 开始合成姿态演示并重置显示时间轴。
         """
-        if self.workers:
-            self.error("请先停止真实设备连接，再开始演示。")
+        if "fc" in self.workers:
+            self.error("请先断开飞控串口，再开始演示。")
             return
         self.stop_record()
         self.mode = "demo"
@@ -644,15 +666,14 @@ class LabWindow(QMainWindow):
         self.replay_playing = False
         self.reset_views()
         self.mode_label.setText("演示模式 · 合成数据")
-        self.tabs.setCurrentIndex(0)
+        self._sync_mode_dot()
+        self.tabs.setCurrentWidget(self.onboard_panel)
+        self.onboard_panel.select_left_view(1)
 
     def start_fc(self):
-        """@brief 创建电脑直连飞控线程，并检查与 Nano 姿态来源的互斥条件。
+        """@brief 通过电脑串口连接飞控。
         """
         if "fc" in self.workers:
-            return
-        if "nano" in self.workers and self.nano_tty.currentText().strip():
-            self.error("Nano 已选择飞控串口，请只保留一条姿态数据来源。")
             return
         device = self.fc_port.currentData() or self.fc_port.currentText().strip()
         if not device:
@@ -663,8 +684,11 @@ class LabWindow(QMainWindow):
             self.reset_views()
         self.mode = "live"
         self.replay_playing = False
-        self.mode_label.setText("实测接收 · 数据源状态见各面板")
+        self.mode_label.setText("飞控直连")
+        self._sync_mode_dot()
         self.attach_worker("fc", FCWorker(device, int(self.fc_baud.currentText())))
+        self.tabs.setCurrentWidget(self.onboard_panel)
+        self.onboard_panel.select_left_view(1)
 
     def settings(self):
         """@return SSH 地址、端口和用户名组成的字典，不包含密码。
@@ -675,28 +699,9 @@ class LabWindow(QMainWindow):
             user=self.nano_user.text(),
         )
 
-    def sensor_config(self):
-        """@return 已启用传感器、Hz 帧率和可选飞控串口配置；后续由 sensor_arguments 校验。
-        """
-        sensors = [
-            dict(
-                bus=self.bus[i].currentText().strip(),
-                address=self.address[i].text().strip(),
-            )
-            for i in range(2)
-            if self.sensor_enable[i].isChecked()
-        ]
-        return dict(
-            sensors=sensors,
-            hz=self.nano_hz.value(),
-            vehicle=self.nano_vehicle.value(),
-            tty=self.nano_tty.currentText(),
-            baud=int(self.nano_baud.currentText()),
-        )
-
     def start_nano(self, action):
         """@brief 校验连接设置并启动指定 Nano 操作。
-        @param action inspect、deploy 或 stream；只有 stream 切换到实时数据模式。
+        @param action Nano 设备检查操作。
         @note 首次密钥确认在界面弹窗中完成，再通过事件通知后台线程继续。
         """
         if "nano" in self.workers:
@@ -704,24 +709,31 @@ class LabWindow(QMainWindow):
         if not self.nano_host.text().strip():
             self.error("请填写 Nano 的实际 IP 地址。", "nano")
             return
-        config = self.sensor_config()
-        if action == "stream":
-            try:
-                sensor_arguments(config)
-            except (ValueError, KeyError) as exc:
-                self.error(str(exc), "nano")
-                return
-            if config["tty"] and "fc" in self.workers:
-                self.error("请先停止电脑直连飞控，避免混合两条姿态来源。", "nano")
-                return
-            if self.mode != "live":
-                self.stop_record()
-                self.reset_views()
-            self.mode = "live"
-            self.replay_playing = False
-            self.mode_label.setText("实测接收 · 等待 Nano 测距")
+        worker = NanoWorker(ROOT, self.settings(), self.nano_password.text(), action)
+        worker.host_key.connect(
+            lambda host, key, w=worker: w.answer_key(
+                QMessageBox.question(
+                    self,
+                    "首次连接 Nano",
+                    f"主机：{host}\n密钥指纹：{key}\n请核对这是你的设备。是否信任并保存此密钥？",
+                )
+                == QMessageBox.StandardButton.Yes
+            )
+        )
+        worker.inspected.connect(self.nano_inspected)
+        self.attach_worker("nano", worker)
+        self.save_settings(silent=True)
+
+    def pair_nano(self):
+        """@brief 执行一键 SSH Ed25519 免密配对并向开发板安装开机自启局域网发现信标。"""
+        if "nano" in self.workers:
+            return
+        if not self.nano_host.text().strip():
+            self.error("请先填写 Nano 地址，或点击“识别 USB 直连 Nano” / “扫描在线 Nano”自动获取。", "nano")
+            return
+        cfg = {"vehicle": self.nano_vehicle.value(), "install_beacon": True}
         worker = NanoWorker(
-            ROOT, self.settings(), self.nano_password.text(), action, config
+            ROOT, self.settings(), self.nano_password.text(), "pair", cfg
         )
         worker.host_key.connect(
             lambda host, key, w=worker: w.answer_key(
@@ -737,20 +749,237 @@ class LabWindow(QMainWindow):
         self.attach_worker("nano", worker)
         self.save_settings(silent=True)
 
+    def seed_paired_boards_combo(self):
+        """@brief 启动时从本地 paired_boards.json 预填历史配对开发板列表。"""
+        boards = load_paired_boards(ROOT)
+        self.discovered_combo.clear()
+        if not boards:
+            self.discovered_combo.addItem("点击左侧“扫描在线 Nano”自动识别 USB 或局域网开发板", None)
+            self.apply_discovered_btn.setEnabled(False)
+            return
+        for b in boards:
+            ip = b.get("last_ip", "")
+            if not ip:
+                continue
+            entry = {
+                "ip": ip,
+                "wlan_ip": ip,
+                "usb_ip": "",
+                "hostname": b.get("hostname", ""),
+                "vehicle_id": b.get("vehicle_id"),
+                "mac": b.get("mac", ""),
+                "ssh_port": b.get("ssh_port", 22),
+                "ssh_user": b.get("ssh_user", "root"),
+                "paired": True,
+                "fingerprint": b.get("fingerprint", ""),
+                "via": "历史配对",
+            }
+            entry["display_label"] = format_discovered_board_label(entry)
+            self.discovered_combo.addItem(entry["display_label"], entry)
+        self.apply_discovered_btn.setEnabled(
+            self.discovered_combo.count() > 0 and self.discovered_combo.itemData(0) is not None
+        )
+
+    def refresh_pair_status(self):
+        """@brief 根据当前地址与本地配对库刷新免密状态标签，并同步真机面板显示。"""
+        boards = load_paired_boards(ROOT)
+        host = self.nano_host.text().strip()
+        matched = find_paired_board(ROOT, ip=host) if host else None
+        if matched:
+            vid = matched.get("vehicle_id")
+            veh_str = f"机号 #{vid} · " if vid is not None else ""
+            h_name = matched.get("hostname") or "Nano"
+            self.pair_status_label.setText(
+                f"已免密配对：{veh_str}{h_name}（密码框留空即可直连；共配对 {len(boards)} 块）"
+            )
+            if hasattr(self, "pair_dot") and "discover" not in self.workers:
+                self.pair_dot.set_state("ok", False)
+        elif boards:
+            self.pair_status_label.setText(
+                f"本地已配对 {len(boards)} 块开发板（已配对板换新 IP 时自动识别免密登录）"
+            )
+            if hasattr(self, "pair_dot") and "discover" not in self.workers:
+                self.pair_dot.set_state("accent", False)
+        else:
+            self.pair_status_label.setText(
+                "尚未配对：首次输入密码点击“一键免密配对”，后续无线调试免输密码"
+            )
+            if hasattr(self, "pair_dot") and "discover" not in self.workers:
+                self.pair_dot.set_state("muted", False)
+        if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+            self.onboard_panel.refresh_target_summary()
+
+    def discover_nanos(self):
+        """@brief 启动后台多通道发现线程（USB 虚拟网卡 + mDNS + UDP 信标），刷新开发板下拉框。"""
+        if "discover" in self.workers:
+            return
+        extra = [self.nano_host.text().strip()] if self.nano_host.text().strip() else []
+        self.discover_btn.setEnabled(False)
+        self.discover_btn.setText("扫描中…")
+        if hasattr(self, "pair_dot"):
+            self.pair_dot.set_state("accent", True)
+        if hasattr(self, "detect_usb_btn"):
+            self.detect_usb_btn.setEnabled(False)
+        if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+            self.onboard_panel.scan_btn.setEnabled(False)
+            self.onboard_panel.scan_btn.setText("扫描中…")
+        worker = NanoDiscoveryWorker(ROOT, timeout_s=1.2, extra_hosts=extra)
+
+        def _on_discovered(boards):
+            self.discovered_combo.clear()
+            if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+                self.onboard_panel.set_discovered_boards(boards)
+            if not boards:
+                self.discovered_combo.addItem("未发现在线 Nano（请检查 USB 连接、供电与局域网网段）", None)
+                self.apply_discovered_btn.setEnabled(False)
+                self.log("未扫描到在线 Nano 开发板。", "nano")
+                return
+            for item in boards:
+                self.discovered_combo.addItem(item["display_label"], item)
+            self.apply_discovered_btn.setEnabled(True)
+            self.log(
+                f"扫描发现 {len(boards)} 个可达 Nano 端点；首选：{boards[0]['display_label']}",
+                "nano",
+            )
+            if not self.nano_host.text().strip():
+                self.apply_discovered_board(boards[0])
+
+        worker.discovered.connect(_on_discovered)
+
+        def _restore_scan_buttons():
+            self.discover_btn.setEnabled(True)
+            self.discover_btn.setText("🔍 扫描在线 Nano（USB / 局域网）")
+            if hasattr(self, "detect_usb_btn"):
+                self.detect_usb_btn.setEnabled(True)
+            if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+                self.onboard_panel.scan_btn.setEnabled(True)
+                self.onboard_panel.scan_btn.setText("🔍 扫描在线 Nano")
+            self.refresh_pair_status()
+
+        worker.finished.connect(_restore_scan_buttons)
+        self.attach_worker("discover", worker)
+
+    def detect_usb_nano(self):
+        """@brief 仅探测已通过 USB 虚拟网卡直连本机的 Nano，识别到真实 10.x.y.1 后直接填入地址框。"""
+        if "discover" in self.workers:
+            return
+        self.discover_btn.setEnabled(False)
+        self.detect_usb_btn.setEnabled(False)
+        self.detect_usb_btn.setText("识别中…")
+        if hasattr(self, "pair_dot"):
+            self.pair_dot.set_state("accent", True)
+        worker = NanoDiscoveryWorker(ROOT, timeout_s=1.0, usb_only=True)
+
+        def _on_usb_found(boards):
+            if not boards:
+                self.log("未检测到 USB 直连的 Nano（请确认 Type-C 数据线已插好且板端已启动完成）。", "nano")
+                return
+            self.discovered_combo.clear()
+            for item in boards:
+                self.discovered_combo.addItem(item["display_label"], item)
+            self.apply_discovered_btn.setEnabled(True)
+            if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+                self.onboard_panel.set_discovered_boards(boards)
+            self.apply_discovered_board(boards[0])
+
+        def _restore():
+            self.discover_btn.setEnabled(True)
+            self.detect_usb_btn.setEnabled(True)
+            self.detect_usb_btn.setText("🔌 识别 USB 直连 Nano")
+            self.refresh_pair_status()
+
+        worker.discovered.connect(_on_usb_found)
+        worker.finished.connect(_restore)
+        self.attach_worker("discover", worker)
+
+    def apply_discovered_board(self, item):
+        """@brief 将选中开发板的 IP、端口、用户名与无人机编号同步写入连接表单并保存。"""
+        if not isinstance(item, dict) or not item.get("ip"):
+            return
+        self.nano_host.setText(str(item["ip"]).strip())
+        self.nano_port.setValue(int(item.get("ssh_port") or 22))
+        self.nano_user.setText(str(item.get("ssh_user") or "root").strip() or "root")
+        if item.get("vehicle_id") is not None:
+            self.nano_vehicle.setValue(int(item["vehicle_id"]))
+        self.save_settings(silent=True)
+        self.refresh_pair_status()
+        self.log(f"已填入开发板连接信息：{item.get('display_label') or item['ip']}", "nano")
+
+    def use_selected_discovered_board(self):
+        """@brief 将下拉框当前选中的开发板填入 SSH 连接框。"""
+        data = self.discovered_combo.currentData()
+        if data:
+            self.apply_discovered_board(data)
+
     def nano_inspected(self, info):
-        """@brief 用 Nano 实际设备列表更新下拉框，同时保留当前输入。
-        @param info 后台 inspected 信号提供的架构和设备字典。
+        """@brief 更新 Nano 无线状态和配对信息。
+        @param info 后台 inspected 信号提供的设备信息。
         """
-        for combo in self.bus:
-            previous = combo.currentText()
-            combo.clear()
-            combo.addItems([d for d in info["devices"] if "/i2c-" in d])
-            combo.setCurrentText(previous)
-        previous = self.nano_tty.currentText()
-        self.nano_tty.clear()
-        self.nano_tty.addItem("")
-        self.nano_tty.addItems([d for d in info["devices"] if "/tty" in d])
-        self.nano_tty.setCurrentText(previous)
+        wifi = info.get("wifi") or {}
+        wlan_ip = wifi.get("wlan_ip", "")
+        self.detected_wlan_ip = wlan_ip
+        self.use_wifi_ip_btn.setEnabled(bool(wlan_ip))
+        if wifi:
+            mode = wifi.get("mode", "disabled").upper()
+            ssid = wifi.get("ssid") or "未关联"
+            sig = f" · {wifi['signal_dbm']} dBm" if wifi.get("signal_dbm") is not None else ""
+            self.wifi_status_label.setText(
+                f"无线状态：{mode} · SSID={ssid}{sig} · wlan0={wlan_ip or '无 IPv4'}"
+            )
+            if wifi.get("ssid") and not self.wifi_ssid.text().strip():
+                self.wifi_ssid.setText(wifi["ssid"])
+        if info.get("pair_result"):
+            self.nano_password.clear()
+            self.seed_paired_boards_combo()
+            if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+                self.onboard_panel._seed_paired_targets()
+        self.refresh_pair_status()
+
+    def use_detected_wifi_ip(self):
+        """@brief 将最近检测到的板载 wlan0 IPv4 填入 SSH 连接地址框。"""
+        if self.detected_wlan_ip:
+            self.nano_host.setText(self.detected_wlan_ip)
+            self.log(f"已切换 SSH 目标地址为无线 IP：{self.detected_wlan_ip}", "nano")
+
+    def apply_nano_wifi(self):
+        """@brief 通过当前连接向板端写入 STA/AP 无线配置并热重启无线服务。"""
+        if "nano" in self.workers:
+            return
+        if not self.nano_host.text().strip():
+            self.error("请先填写 Nano 地址，或点击“识别 USB 直连 Nano”自动识别。", "nano")
+            return
+        from .nano_wifi import validate_wifi_params
+
+        mode = self.wifi_mode.currentData()
+        ssid = self.wifi_ssid.text().strip()
+        psk = self.wifi_psk.text()
+        prefix = self.wifi_prefix.text().strip() or "192.168.42"
+        try:
+            validate_wifi_params(mode, ssid, psk, prefix)
+        except ValueError as exc:
+            self.error(str(exc), "nano")
+            return
+        cfg = {
+            "wifi_mode": mode,
+            "wifi_ssid": ssid,
+            "wifi_psk": psk,
+            "wifi_prefix": prefix,
+        }
+        worker = NanoWorker(
+            ROOT, self.settings(), self.nano_password.text(), "wifi_config", cfg
+        )
+        worker.host_key.connect(
+            lambda host, key, w=worker: w.answer_key(
+                QMessageBox.question(
+                    self,
+                    "首次连接 Nano",
+                    f"主机：{host}\n密钥指纹：{key}\n请核对这是你的设备。是否信任并保存此密钥？",
+                )
+                == QMessageBox.StandardButton.Yes
+            )
+        )
+        worker.inspected.connect(self.nano_inspected)
+        self.attach_worker("nano", worker)
 
     def attach_worker(self, key, worker):
         """@brief 持有线程、连接数据与结束信号，然后启动。
@@ -782,14 +1011,14 @@ class LabWindow(QMainWindow):
             self.log(f"正在停止 {key}…", key)
 
     def stop_sources(self):
-        """@brief 进入空闲状态、请求设备退出并结束录制，保留最后画面。
+        """@brief 停止飞控接收、演示或回放，并结束录制。
         """
         self.mode = "idle"
         self.replay_playing = False
-        for worker in self.workers.values():
-            worker.stop()
+        self.stop_worker("fc")
         self.stop_record()
         self.mode_label.setText("已停止 · 面板保留最后数据")
+        self._sync_mode_dot()
 
     def receive(self, item):
         """@brief 实时、演示与回放共用的记录入口。
@@ -798,8 +1027,6 @@ class LabWindow(QMainWindow):
         """
         if self.mode == "idle":
             return
-        # 1. 显示与录制共用一次入口校验；先记录原始区域，再做显示统计，
-        #    保证无效区域和完整状态码也能用于离线检查。
         try:
             validate_record(item)
             if self.recorder:
@@ -808,14 +1035,7 @@ class LabWindow(QMainWindow):
             self.stop_record()
             self.log(f"数据/录制错误：{exc}")
             return
-        # 2. 按类型分发到界面缓存。update 只请求重绘，不在此处同步执行绘图。
-        if item["type"] == "tof":
-            self.cards[item["sensor"]].receive(item, historical=self.mode in ("demo", "replay"))
-            values = valid_distances(item)
-            if values:
-                self.trend.values[item["sensor"]].append(statistics.median(values))
-                self.trend.update()
-        elif item["type"] == "attitude":
+        if item["type"] == "attitude":
             for key, tile in self.angle_tiles.items():
                 tile.set_value(f"{item[f'{key}_deg']:.1f}")
             self.attitude.angles = [
@@ -855,6 +1075,7 @@ class LabWindow(QMainWindow):
         self.record_button.setProperty("variant", "danger")
         self.record_button.style().unpolish(self.record_button)
         self.record_button.style().polish(self.record_button)
+        self._sync_mode_dot()
         self.log(f"正在录制：{path.name}")
 
     def stop_record(self):
@@ -869,6 +1090,7 @@ class LabWindow(QMainWindow):
         self.record_button.setProperty("variant", "")
         self.record_button.style().unpolish(self.record_button)
         self.record_button.style().polish(self.record_button)
+        self._sync_mode_dot()
 
     def choose_replay(self):
         """@brief 从文件对话框取得 JSONL 路径并交给 open_replay。
@@ -884,8 +1106,8 @@ class LabWindow(QMainWindow):
         @param path JSONL 日志路径。
         @note 回放保留文件顺序，以电脑录制时间确定间隔；不直接对齐不同设备的启动时钟。
         """
-        if self.workers:
-            self.error("请先停止设备连接，再打开回放。")
+        if "fc" in self.workers:
+            self.error("请先断开飞控串口，再打开回放。")
             return
         try:
             records = load_recording(path)
@@ -900,15 +1122,20 @@ class LabWindow(QMainWindow):
         self.replay_playing = False
         self.reset_views()
         self.mode_label.setText("日志回放 · 历史记录")
+        self._sync_mode_dot()
         sources = sorted({r.get("source", "未知") for _, r in records})
         duration = records[-1][0]
         self.replay_tiles["records"].set_value(f"{len(records):,}")
         self.replay_tiles["duration"].set_value(f"{duration:.2f}")
         self.replay_tiles["sources"].set_value("、".join(map(str, sources)))
         self.replay_info.setPlainText(
-            f"文件：{path}\n记录：{len(records)}\n时长：{duration:.2f} 秒\n来源：{sources}\n回放按电脑接收时间排列；不同设备时钟尚未同步。"
+            f"文件：{path}\n记录：{len(records)}\n时长：{duration:.2f} 秒\n来源：{'、'.join(map(str, sources))}"
         )
         self.replay_label.setText(f"{Path(path).name} · 0.00 / {duration:.2f} 秒")
+        if hasattr(self, "onboard_panel") and self.onboard_panel is not None:
+            self.onboard_panel.show_replay_bar(True)
+            self.onboard_panel.select_left_view(1)
+            self.tabs.setCurrentWidget(self.onboard_panel)
         self.log("日志已加载，点击播放。")
 
     def play_pause(self):
@@ -921,10 +1148,10 @@ class LabWindow(QMainWindow):
             self.replay_time = 0
             self.reset_views()
         self.replay_playing = not self.replay_playing
+        self._sync_mode_dot()
 
     def seek(self):
         """@brief 将 0–1000 进度映射到日志秒数，并恢复目标时刻之前各类型的最新帧。
-        @note 按 (type, sensor) 保留最后一条；重建瞬时画面而不补画全部趋势历史。
         """
         if not self.replay or self.mode != "replay":
             return
@@ -933,63 +1160,17 @@ class LabWindow(QMainWindow):
         self.replay_index = 0
         latest = {}
         self.reset_views()
-        # 1. 从头扫描到目标秒数，按类型和传感器覆盖缓存，留下各路最近的一帧。
+        # 1. 从头扫描到目标秒数，留下每种记录的最新一条。
         while (
             self.replay_index < len(self.replay)
             and self.replay[self.replay_index][0] <= target
         ):
             item = self.replay[self.replay_index][1]
-            latest[(item["type"], item.get("sensor"))] = item
+            latest[item["type"]] = item
             self.replay_index += 1
         # 2. 通过统一入口恢复画面；索引已指向目标后的首条，继续播放不重复分发。
         for item in latest.values():
             self.receive(item)
-
-    def export_csv(self):
-        """@brief 将已加载日志的每个 ToF 区域展开为 CSV 一行。
-        @note 时间采用归零后的回放秒数；UTF-8 BOM 便于表格软件识别中文，原始无效距离也保留。
-        """
-        if not self.replay:
-            self.error("请先打开一个日志。")
-            return
-        path, _ = QFileDialog.getSaveFileName(
-            self, "导出测距明细", str(ROOT / "logs" / "tof_export.csv"), "CSV (*.csv)"
-        )
-        if not path:
-            return
-        try:
-            with open(path, "w", encoding="utf-8-sig", newline="") as f:
-                writer = csv.writer(f)
-                writer.writerow(
-                    [
-                        "record_time_s",
-                        "source",
-                        "sensor",
-                        "zone",
-                        "distance_mm",
-                        "status",
-                        "valid",
-                    ]
-                )
-                for stamp, item in self.replay:
-                    if item["type"] == "tof":
-                        for zone, (d, s) in enumerate(
-                            zip(item["distance_mm"], item["status"])
-                        ):
-                            writer.writerow(
-                                [
-                                    stamp,
-                                    item.get("source"),
-                                    item["sensor"],
-                                    zone,
-                                    d,
-                                    s,
-                                    int(s in (5, 9) and d > 0),
-                                ]
-                            )
-            self.log(f"CSV 已导出：{path}")
-        except OSError as exc:
-            self.error(str(exc))
 
     def tick(self):
         """@brief 推进演示或回放，并检查实时数据是否过期。
@@ -1022,34 +1203,21 @@ class LabWindow(QMainWindow):
             )
             if self.replay_index >= len(self.replay):
                 self.replay_playing = False
-        if self.mode != "replay":
-            for card in self.cards:
-                card.mark_stale()
-            if self.attitude_time and now - self.attitude_time > 2:
-                self.attitude_status.setText("姿态数据已过期")
-                self.attitude_status.setProperty("tone", "warn")
-                self.attitude_status.style().unpolish(self.attitude_status)
-                self.attitude_status.style().polish(self.attitude_status)
+                self._sync_mode_dot()
+        if self.mode != "replay" and self.attitude_time and now - self.attitude_time > 2:
+            self.attitude_status.setText("姿态数据已过期")
+            self.attitude_status.setProperty("tone", "warn")
+            self.attitude_status.style().unpolish(self.attitude_status)
+            self.attitude_status.style().polish(self.attitude_status)
 
     def save_settings(self, checked=False, silent=False):
-        """@brief 将连接、采集和外观设置保存为 config/local.json。
+        """@brief 将 SSH 连接、无人机编号和外观设置保存为 config/local.json。
         @param checked 接收按钮 clicked 的布尔参数，本方法不使用。
         @param silent 为真时省略成功日志。
         """
         value = {
             "ssh": self.settings(),
-            "sensors": [
-                dict(
-                    enabled=self.sensor_enable[i].isChecked(),
-                    bus=self.bus[i].currentText(),
-                    address=self.address[i].text(),
-                )
-                for i in range(2)
-            ],
-            "hz": self.nano_hz.value(),
             "vehicle": self.nano_vehicle.value(),
-            "tty": self.nano_tty.currentText(),
-            "baud": self.nano_baud.currentText(),
             "dark": self.dark,
         }
         try:
@@ -1074,15 +1242,7 @@ class LabWindow(QMainWindow):
             self.nano_host.setText(ssh.get("host", ""))
             self.nano_user.setText(ssh.get("user", "root"))
             self.nano_port.setValue(int(ssh.get("port", 22)))
-            for i, sensor in enumerate(value.get("sensors", [])[:2]):
-                self.sensor_enable[i].setChecked(sensor.get("enabled", False))
-                self.bus[i].setCurrentText(sensor.get("bus", ""))
-                self.address[i].setText(sensor.get("address", "0x29"))
-            self.sensor_enable[0].setChecked(True)
-            self.nano_hz.setValue(int(value.get("hz", 10)))
             self.nano_vehicle.setValue(int(value.get("vehicle", 0)))
-            self.nano_tty.setCurrentText(value.get("tty", ""))
-            self.nano_baud.setCurrentText(value.get("baud", "115200"))
             if isinstance(value.get("dark"), bool):
                 self.dark = value["dark"]
         except (ValueError, TypeError, OSError):
@@ -1137,7 +1297,7 @@ class LabWindow(QMainWindow):
             self.open_path(ROOT)
 
     def build_nano(self):
-        """@brief 通过 QProcess 异步编译 Nano，并将合并输出送到工具日志。
+        """@brief 通过 QProcess 异步编译 Nano 发现信标。
         @note process 引用同时作为并发编译门控；结束或启动错误回调释放该引用。
         """
         if self.build_process is not None:
@@ -1181,12 +1341,8 @@ class LabWindow(QMainWindow):
 
     def closeEvent(self, event):
         """@brief 在后台任务结束后关闭窗口、日志和飞行曲线对话框。
-        @param event Qt 关闭事件；仍有计算、连接或编译时忽略本次关闭。
+        @param event Qt 关闭事件；仍有连接或编译时忽略本次关闭。
         """
-        if self.research_panel.worker is not None:
-            self.log("离线仿真仍在计算，请待结果保存后关闭。")
-            event.ignore()
-            return
         if self.build_process is not None:
             self.error("编译仍在运行，请等待结束后关闭。")
             event.ignore()
@@ -1196,8 +1352,19 @@ class LabWindow(QMainWindow):
             self.tabs.setEnabled(False)
             self.stop_sources()
             self.timer.stop()
+            self.attitude.stop()
+            if hasattr(self, "tab_bar"):
+                self.tab_bar.stop()
+            for item in (
+                getattr(self, "mode_dot", None),
+                getattr(self, "pair_dot", None),
+                getattr(self, "events_drawer", None),
+                getattr(self, "replay_details_drawer", None),
+            ):
+                if item is not None:
+                    item.stop()
         # 关闭请求保持 Qt 事件循环运转；完成回调仍可安全访问主窗口及子控件。
-        ready = self.gazebo_panel.shutdown()
+        ready = self.gazebo_panel.shutdown() and self.onboard_panel.shutdown()
         if self.workers or not ready:
             self.statusBar().showMessage("正在关闭连接与日志读取…")
             self._close_timer.start(100)
@@ -1225,6 +1392,8 @@ def main():
         window.apply_theme(dark)
     if "--gazebo" in sys.argv:
         window.tabs.setCurrentWidget(window.gazebo_panel)
+    elif "--onboard" in sys.argv:
+        window.tabs.setCurrentWidget(window.onboard_panel)
     window.show()
     sys.exit(app.exec())
 

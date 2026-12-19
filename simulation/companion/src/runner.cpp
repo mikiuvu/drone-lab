@@ -130,7 +130,7 @@ struct Udp {
 };
 /** @brief 命令行配置；duration 为现实经过秒数，0 表示等停止信号。 */
 struct Options {
-  int vehicle=0,local=0,remote=0;
+  int vehicle=0,local=0,remote=0,operator_port=0;
   double duration=0,takeoff_height=1.8;
   bool offboard=false,arm=false;
   int mission_vehicle=0;
@@ -157,6 +157,7 @@ Options options(int argc,char**argv){
     else if(a=="--takeoff-height")o.takeoff_height=std::stod(v);
     else if(a=="--mavlink-local-port")o.local=std::stoi(v);
     else if(a=="--mavlink-remote-port")o.remote=std::stoi(v);
+    else if(a=="--operator-port")o.operator_port=std::stoi(v);
     else if(a=="--imu-clock")o.imu_clock=v;
     else throw std::runtime_error("unknown option "+a);
   }
@@ -165,7 +166,8 @@ Options options(int argc,char**argv){
   if(o.imu_clock!="arrival"&&o.imu_clock!="gazebo")throw std::runtime_error("invalid IMU clock domain");
   if(!o.local)o.local=14540+o.vehicle;
   if(!o.remote)o.remote=14580+o.vehicle;
-  if(o.local<1024||o.local>65535||o.remote<1024||o.remote>65535)throw std::runtime_error("invalid UDP port");
+  if(!o.operator_port)o.operator_port=20000+o.vehicle;
+  if(o.local<1024||o.local>65535||o.remote<1024||o.remote>65535||o.operator_port<1024||o.operator_port>65535)throw std::runtime_error("invalid UDP port");
   return o;
 }
 /**
@@ -547,8 +549,26 @@ int main(int argc,char**argv){try{
         {"xy_valid",e.xy_valid},{"flow_valid",e.flow_valid},
         {"xy_structural_valid",e.xy_structural_valid},{"z_valid",e.z_valid}};
   };
-  emit({{"kind","startup"},{"simulation_only",true},{"height_assist_allowed",true},{"map",o.map.string()},{"gnss_position_ignored",true},{"mavlink_local_port",o.local},{"mavlink_remote_port",o.remote}});
+  emit({{"kind","startup"},{"simulation_only",true},{"height_assist_allowed",true},{"map",o.map.string()},{"gnss_position_ignored",true},{"mavlink_local_port",o.local},{"mavlink_remote_port",o.remote},{"operator_port",o.operator_port}});
   Udp pressure(19000+o.vehicle);uint64_t pressure_sequence=0;
+  Udp operator_sock(o.operator_port);
+  struct OperatorOverride {
+    bool active{false};
+    bool allow_offboard{false};
+    bool allow_arm{false};
+    bool disarm_on_land{false};
+    bool hold_latch_pending{false};
+    std::string action;
+    uint64_t sequence{0};
+    Eigen::Vector3d target_enu{Eigen::Vector3d::Zero()};
+    double target_yaw_rad{0.0};
+    double max_speed_mps{0.8};
+    Eigen::Vector3d velocity_flu{Eigen::Vector3d::Zero()};
+    double yaw_rate_rad_s{0.0};
+    Clock::time_point velocity_deadline{};
+  } op_state;
+  op_state.target_enu = {config.initial_pose.x_m, config.initial_pose.y_m, o.takeoff_height};
+  op_state.target_yaw_rad = config.initial_pose.yaw_rad;
   Udp observation(16000+o.vehicle),peers(17000+o.vehicle),mav(o.local);std::map<int,companion::PeerEstimate>peer_cache;
   Eigen::Vector2d reliable_odometry_xy(config.initial_pose.x_m,config.initial_pose.y_m);
   uint64_t sim_us=0,frame_seq=0,camera_us=0;int target_sys=0,target_comp=0;int waypoint_index=0;companion::FlightFeedback native_feedback;companion::ArmorObservation target;companion::ArmorObservation npu_detection;companion::ArmorObservation npu_control;bool npu_world_valid=false;Eigen::Vector3d npu_world_target_m=Eigen::Vector3d::Zero();double npu_world_confidence=0;double yaw=0;Clock::time_point imu_rx{},attitude_rx{},obs_rx{},bias_start{};uint64_t first_imu=0,bias_samples=0;Eigen::Vector3d imu_linear_bias=Eigen::Vector3d::Zero();Eigen::Vector3d bias_sum=Eigen::Vector3d::Zero();bool bias_ready=false;companion::GyroYawSource gyro_yaw_source;bool attitude_raw_initialized=false;double last_attitude_raw_yaw=0,attitude_yaw_compensation=0;
@@ -589,6 +609,66 @@ int main(int argc,char**argv){try{
     auto flight=native_feedback.state(Clock::now());
     runtime_profile.armed=flight.armed&&flight.heartbeat_fresh;profile_sim_us=sim_us;
     auto loop_timing=runtime_profile.measure(RuntimeProfile::Loop,&sim_us);
+    // 1b. 接收实验台人工控制指令（兼容 1..N 架单机或编队下发），仅接受递增 sequence。
+    ingress_budget.poll(16,ingress_now,[&](){return operator_sock.receive();},[&](std::string packet){
+      try{
+        auto cmd=json::parse(packet);
+        if(cmd.value("schema",0)!=1||cmd.value("kind","")!="operator_command"||cmd.value("vehicle",-1)!=o.vehicle)return;
+        if(!cmd.contains("sequence")||!cmd.at("sequence").is_number_unsigned())return;
+        const uint64_t seq=cmd.at("sequence").get<uint64_t>();
+        if(seq<=op_state.sequence)return;
+        const std::string action=cmd.value("action","");
+        const auto cur=estimator.estimate();
+        const double fx=cur.xy_valid?cur.pose.x_m:config.initial_pose.x_m;
+        const double fy=cur.xy_valid?cur.pose.y_m:config.initial_pose.y_m;
+        const double fz=cur.z_valid?cur.pose.z_m:o.takeoff_height;
+        const double fyaw=cur.pose.yaw_rad;
+        if(action=="resume_mission"){
+          op_state.sequence=seq;op_state.active=false;op_state.disarm_on_land=false;op_state.hold_latch_pending=false;op_state.action=action;
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action}});
+        }else if(action=="arm_takeoff"){
+          const double zm=cmd.value("z_m",o.takeoff_height),yr=cmd.value("yaw_rad",fyaw);
+          if(!std::isfinite(zm)||!std::isfinite(yr))return;
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.allow_arm=true;op_state.disarm_on_land=false;op_state.hold_latch_pending=false;op_state.action=action;
+          op_state.target_enu={fx,fy,std::clamp(zm,0.3,3.5)};op_state.target_yaw_rad=yr;op_state.max_speed_mps=std::clamp(cmd.value("max_speed_mps",0.8),0.1,2.5);
+          team_restart_blocked=false;
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action},{"target_enu_m",{op_state.target_enu.x(),op_state.target_enu.y(),op_state.target_enu.z()}},{"target_yaw_rad",yr}});
+        }else if(action=="goto"){
+          for(const char* k:{"x_m","y_m","z_m"})if(!cmd.contains(k)||!cmd.at(k).is_number()||!std::isfinite(cmd.at(k).get<double>()))return;
+          const double xm=cmd.at("x_m").get<double>(),ym=cmd.at("y_m").get<double>(),zm=std::clamp(cmd.at("z_m").get<double>(),0.2,3.5);
+          const double yr=cmd.value("yaw_rad",fyaw),ms=cmd.value("max_speed_mps",0.8);
+          if(!std::isfinite(yr)||!std::isfinite(ms))return;
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.allow_arm=cmd.value("arm",true);op_state.disarm_on_land=false;op_state.hold_latch_pending=false;op_state.action=action;
+          op_state.target_enu={xm,ym,zm};op_state.target_yaw_rad=yr;op_state.max_speed_mps=std::clamp(ms,0.1,2.5);
+          if(op_state.allow_arm)team_restart_blocked=false;
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action},{"target_enu_m",{xm,ym,zm}},{"target_yaw_rad",yr},{"max_speed_mps",op_state.max_speed_mps}});
+        }else if(action=="velocity"){
+          for(const char* k:{"vx_flu_mps","vy_flu_mps","vz_flu_mps"})if(!cmd.contains(k)||!cmd.at(k).is_number()||!std::isfinite(cmd.at(k).get<double>()))return;
+          const double vx=std::clamp(cmd.at("vx_flu_mps").get<double>(),-2.0,2.0),vy=std::clamp(cmd.at("vy_flu_mps").get<double>(),-2.0,2.0),vz=std::clamp(cmd.at("vz_flu_mps").get<double>(),-1.0,1.0);
+          const double yr=std::clamp(cmd.value("yaw_rate_rad_s",0.0),-1.8,1.8),dur=std::clamp(cmd.value("duration_s",2.0),0.1,30.0);
+          if(!std::isfinite(yr)||!std::isfinite(dur))return;
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.allow_arm=cmd.value("arm",false);op_state.disarm_on_land=false;op_state.hold_latch_pending=false;op_state.action=action;
+          op_state.velocity_flu={vx,vy,vz};op_state.yaw_rate_rad_s=yr;
+          op_state.velocity_deadline=Clock::now()+std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(dur));
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action},{"velocity_flu_mps",{vx,vy,vz}},{"yaw_rate_rad_s",yr},{"duration_s",dur}});
+        }else if(action=="hold"){
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.disarm_on_land=false;op_state.hold_latch_pending=true;op_state.action=action;
+          op_state.target_enu={fx,fy,std::clamp(fz,0.2,3.5)};op_state.target_yaw_rad=fyaw;
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action},{"target_enu_m",{op_state.target_enu.x(),op_state.target_enu.y(),op_state.target_enu.z()}}});
+        }else if(action=="return_home"){
+          const double zm=std::clamp(cmd.value("z_m",o.takeoff_height),0.3,3.5);
+          if(!std::isfinite(zm))return;
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.allow_arm=cmd.value("arm",true);op_state.disarm_on_land=false;op_state.hold_latch_pending=false;op_state.action=action;
+          op_state.target_enu={config.initial_pose.x_m,config.initial_pose.y_m,zm};op_state.target_yaw_rad=config.initial_pose.yaw_rad;
+          op_state.max_speed_mps=std::clamp(cmd.value("max_speed_mps",0.8),0.1,2.5);
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action},{"target_enu_m",{op_state.target_enu.x(),op_state.target_enu.y(),op_state.target_enu.z()}}});
+        }else if(action=="land"){
+          op_state.sequence=seq;op_state.active=true;op_state.allow_offboard=true;op_state.allow_arm=false;op_state.disarm_on_land=true;op_state.hold_latch_pending=false;op_state.action=action;
+          op_state.target_enu={fx,fy,config.floor_z_m};op_state.target_yaw_rad=fyaw;
+          emit({{"kind","operator_command"},{"sim_time_us",sim_us},{"sequence",seq},{"action",action}});
+        }
+      }catch(const std::exception&){}
+    });
     // 2. 接收协调器目标；只接受递增 sequence，记录进入接触阶段的时刻。
     if(team)ingress_budget.poll(32,ingress_now,[&](){return team->receive();},[&](std::string packet){
       try{auto cmd=json::parse(packet);
@@ -1478,8 +1558,51 @@ int main(int argc,char**argv){try{
         team->send(json{{"schema",1},{"kind","team_status"},{"vehicle",o.vehicle},{"sim_time_us",sim_us},{"x_m",e.pose.x_m},{"y_m",e.pose.y_m},{"z_m",e.pose.z_m},{"yaw_rad",e.pose.yaw_rad},{"vx_mps",e.velocity_enu_mps.x()},{"vy_mps",e.velocity_enu_mps.y()},{"vz_mps",e.velocity_enu_mps.z()},{"xy_valid",e.xy_valid||e.flow_valid},{"z_valid",e.z_valid},{"ready",team_ready},{"xy_reason",e.localization_mode},{"flow_valid",e.flow_valid},{"visual_ready",visual_ready},{"position_confidence",e.position_confidence},{"armed",flight.armed},{"landed",flight.landed},{"heartbeat_fresh",flight.heartbeat_fresh},{"landed_fresh",flight.landed_fresh},{"native_failsafe_active",flight.failsafe_active},{"native_failsafe_latched",flight.failsafe_latched},{"heartbeat_gap_latched",flight.heartbeat_gap_latched},{"setpoint_gap_latched",flight.setpoint_gap_latched},{"attitude_inverted_latched",flight.attitude_inverted_latched},{"unrecoverable",unrecoverable},{"impact_seq",impact_seq}}.dump(),18100);
       }
       if(team_enabled&&flight.landed&&!landing_recorded&&(team_command.value("phase","")=="LAND_ALL"||team_complete)){emit({{"kind","contact_final"},{"sim_time_us",sim_us},{"landed",true},{"phase","LANDED"}});landing_recorded=true;}
-      if(unrecoverable)intention.safe_to_arm=false;
-      if(!intention.safe_to_arm){intention.mode=unrecoverable?"RECOVER_LAND":(flight.armed?"RECOVER_ODOMETRY":"WAIT_SENSORS");intention.velocity_flu_mps.setZero();intention.yaw_rate_ref_rad_s=0;}
+      bool has_target_enu=false;
+      Eigen::Vector3d target_enu_vis=Eigen::Vector3d::Zero();
+      double target_yaw_vis=e.pose.yaw_rad;
+      if(team_enabled&&!team_command.empty()&&team_command.contains("target_x_m")){
+        has_target_enu=true;
+        target_enu_vis={team_command.value("target_x_m",e.pose.x_m),team_command.value("target_y_m",e.pose.y_m),team_command.value("target_z_m",e.pose.z_m)};
+        target_yaw_vis=team_command.value("target_yaw_rad",e.pose.yaw_rad);
+      }else if(!team_enabled&&!config.safe_waypoints.empty()){
+        const int idx=std::clamp(waypoint_index,0,static_cast<int>(config.safe_waypoints.size())-1);
+        has_target_enu=true;
+        target_enu_vis={config.safe_waypoints[idx].x_m,config.safe_waypoints[idx].y_m,o.takeoff_height};
+        target_yaw_vis=config.safe_waypoints[idx].yaw_rad;
+      }
+      if(op_state.active){
+        if(op_state.action=="velocity"&&now>=op_state.velocity_deadline){op_state.action="hold";op_state.hold_latch_pending=true;}
+        if(op_state.hold_latch_pending&&(e.xy_valid||e.z_valid)){
+          op_state.target_enu={e.xy_valid?e.pose.x_m:config.initial_pose.x_m,e.xy_valid?e.pose.y_m:config.initial_pose.y_m,std::clamp(e.z_valid?e.pose.z_m:o.takeoff_height,0.2,3.5)};
+          op_state.target_yaw_rad=e.pose.yaw_rad;op_state.hold_latch_pending=false;
+        }
+        const bool op_ready=live&&e.z_valid&&(e.xy_valid||e.flow_valid||op_state.action=="land"||op_state.action=="arm_takeoff")&&
+            !flight.failsafe_active&&!flight.failsafe_latched&&!flight.heartbeat_gap_latched&&!flight.setpoint_gap_latched;
+        intention.safe_to_arm=op_ready;intention.target_valid=false;intention.waypoint_valid=false;intention.avoidance_active=false;
+        if(op_state.action=="velocity"){
+          intention.mode="MANUAL_VELOCITY";intention.velocity_flu_mps=op_state.velocity_flu;intention.yaw_rate_ref_rad_s=op_state.yaw_rate_rad_s;has_target_enu=false;
+        }else if(op_state.action=="land"){
+          intention.mode="MANUAL_LAND";Eigen::Vector3d desired=Eigen::Vector3d::Zero();
+          if(e.xy_valid&&!flight.landed){desired.x()=std::clamp((op_state.target_enu.x()-e.pose.x_m)*0.5,-0.25,0.25);desired.y()=std::clamp((op_state.target_enu.y()-e.pose.y_m)*0.5,-0.25,0.25);}
+          desired.z()=flight.landed?0.0:(e.pose.z_m<config.floor_z_m+0.25?-0.12:-0.22);
+          intention.velocity_flu_mps=rotation(0,0,-e.pose.yaw_rad)*desired;intention.yaw_rate_ref_rad_s=0.0;
+          has_target_enu=true;target_enu_vis={op_state.target_enu.x(),op_state.target_enu.y(),config.floor_z_m};target_yaw_vis=op_state.target_yaw_rad;
+        }else{
+          intention.mode=op_state.action=="arm_takeoff"?"MANUAL_TAKEOFF":(op_state.action=="goto"?"MANUAL_GOTO":(op_state.action=="return_home"?"MANUAL_RTL":"MANUAL_HOLD"));
+          Eigen::Vector3d delta=op_state.target_enu-Eigen::Vector3d(e.pose.x_m,e.pose.y_m,e.pose.z_m);
+          Eigen::Vector3d desired=delta*0.75;desired.head<2>()-=0.15*e.velocity_enu_mps.head<2>();
+          if(!e.xy_valid||(op_state.action=="arm_takeoff"&&e.pose.z_m<op_state.target_enu.z()-0.25))desired.head<2>().setZero();
+          const double horiz=desired.head<2>().norm(),cap=e.xy_valid?op_state.max_speed_mps:0.15;
+          if(horiz>cap)desired.head<2>()*=cap/horiz;
+          desired.z()=std::clamp(desired.z(),-0.35,0.50);
+          intention.velocity_flu_mps=rotation(0,0,-e.pose.yaw_rad)*desired;
+          intention.yaw_rate_ref_rad_s=std::clamp(companion::wrapAngle(op_state.target_yaw_rad-e.pose.yaw_rad)*0.8,-0.6,0.6);
+          has_target_enu=true;target_enu_vis=op_state.target_enu;target_yaw_vis=op_state.target_yaw_rad;
+        }
+      }
+      if(unrecoverable&&!op_state.active)intention.safe_to_arm=false;
+      if(!intention.safe_to_arm){intention.mode=(unrecoverable&&!op_state.active)?"RECOVER_LAND":(flight.armed?"RECOVER_ODOMETRY":"WAIT_SENSORS");intention.velocity_flu_mps.setZero();intention.yaw_rate_ref_rad_s=0;}
       auto message=companion::serializeEstimateDatagram(e);for(int i:vehicle_ids)if(i!=o.vehicle)peers.send(message,17000+i);log<<message<<'\n';
       // 本机的滑轨观测按 2 Hz 广播给队友：滑轨全周期 5.6 s，学成一个模型需要两个以上
       // 完整周期（>11 s）的连续观测，而单机一次回合的视觉窗最长只有 9–10 s，自己凑不满。
@@ -1498,16 +1621,22 @@ int main(int argc,char**argv){try{
           // 广播日志保留周期、解释度与模板误差，供质量核验。
           emit({{"kind","periodic_broadcast"},{"sim_time_us",sim_us},{"samples",samples.size()},{"span_s",periodic_motion.window_span()},{"ready",periodic_motion.ready()},{"period_s",periodic_motion.period_estimate()},{"explained",periodic_motion.explained()},{"template_error_m",periodic_motion.template_error()}});
         }
-      }auto control=json::parse(companion::serializeControlDatagram(intention));control["armed"]=flight.armed;control["landed"]=flight.landed;control["heartbeat_fresh"]=flight.heartbeat_fresh;control["landed_fresh"]=flight.landed_fresh;control["native_failsafe_active"]=flight.failsafe_active;control["native_failsafe_latched"]=flight.failsafe_latched;control["heartbeat_gap_latched"]=flight.heartbeat_gap_latched;control["setpoint_gap_latched"]=flight.setpoint_gap_latched;control["attitude_inverted_latched"]=flight.attitude_inverted_latched;control["offboard_active"]=flight.offboard;control["auto_land_active"]=flight.auto_land;control["imu_bias_ready"]=bias_ready;control["imu_bias_samples"]=bias_samples;emit(control);
+      }auto control=json::parse(companion::serializeControlDatagram(intention));
+      control["command_source"]=op_state.active?"operator":"mission";
+      control["yaw_rad"]=e.pose.yaw_rad;
+      if(has_target_enu){control["target_enu_m"]={target_enu_vis.x(),target_enu_vis.y(),target_enu_vis.z()};control["target_yaw_rad"]=target_yaw_vis;}
+      control["armed"]=flight.armed;control["landed"]=flight.landed;control["heartbeat_fresh"]=flight.heartbeat_fresh;control["landed_fresh"]=flight.landed_fresh;control["native_failsafe_active"]=flight.failsafe_active;control["native_failsafe_latched"]=flight.failsafe_latched;control["heartbeat_gap_latched"]=flight.heartbeat_gap_latched;control["setpoint_gap_latched"]=flight.setpoint_gap_latched;control["attitude_inverted_latched"]=flight.attitude_inverted_latched;control["offboard_active"]=flight.offboard;control["auto_land_active"]=flight.auto_land;control["imu_bias_ready"]=bias_ready;control["imu_bias_samples"]=bias_samples;emit(control);
       if(target_sys&&live&&e.z_valid)odometry(mav,o.remote,e,reliable_odometry_xy);
+      const bool effective_offboard=o.offboard||(op_state.active&&op_state.allow_offboard);
+      const bool effective_arm=(o.offboard&&o.arm)||(op_state.active&&op_state.allow_arm);
       // 9. 常规发送速度参考；碰撞恢复、定位失效保持或着地低推力阶段改发姿态参考。
-      if(o.offboard&&target_sys&&live&&!unrecoverable&&!native_feedback.state(Clock::now()).setpoint_gap_latched){
+      if(effective_offboard&&target_sys&&live&&(!unrecoverable||op_state.active)&&!native_feedback.state(Clock::now()).setpoint_gap_latched){
         mavlink_message_t msg;
         const auto disturbance=std::max(last_impact_us,last_collision_us);
-        const bool impact_recovery=team_enabled&&flight.armed&&disturbance&&sim_us<disturbance+static_cast<uint64_t>(team_settings.value("impact_recovery_s",0.0)*1e6);
-        const bool touchdown=team_enabled&&flight.armed&&team_command.value("phase","")=="LAND_ALL"&&team_settings.contains("touchdown_thrust")&&e.z_valid&&
+        const bool impact_recovery=!op_state.active&&team_enabled&&flight.armed&&disturbance&&sim_us<disturbance+static_cast<uint64_t>(team_settings.value("impact_recovery_s",0.0)*1e6);
+        const bool touchdown=!op_state.active&&team_enabled&&flight.armed&&team_command.value("phase","")=="LAND_ALL"&&team_settings.contains("touchdown_thrust")&&e.z_valid&&
             e.pose.z_m<team_settings.value("home_ground_z_m",.5)+team_settings.value("body_clearance_m",.016)+.015&&std::abs(e.velocity_enu_mps.z())<.25;
-        const bool attitude_hold=team_enabled&&flight.armed&&((!e.xy_valid&&!e.flow_valid)||impact_recovery||touchdown);
+        const bool attitude_hold=!op_state.active&&team_enabled&&flight.armed&&((!e.xy_valid&&!e.flow_valid)||impact_recovery||touchdown);
         if(attitude_hold){
           const Eigen::Vector3d body_velocity=rotation(0,0,-e.pose.yaw_rad)*e.velocity_enu_mps;
           double recovery_roll=0.0;
@@ -1541,15 +1670,20 @@ int main(int argc,char**argv){try{
         }
       }
       // 10. 命令请求至少间隔 1 s；持续发送参考与请求解锁是不同职责。落地确认后才解除武装。
-      if(o.offboard&&team_enabled&&unrecoverable&&flight.armed&&target_sys&&flight.heartbeat_fresh&&(flight.landed||!flight.auto_land)&&std::chrono::duration<double>(now-last_command).count()>1){
+      if(op_state.active&&op_state.disarm_on_land&&flight.armed&&target_sys&&flight.heartbeat_fresh&&flight.landed&&std::chrono::duration<double>(now-last_command).count()>1){
+        command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,0,0);
+        emit({{"kind","command_request"},{"command","DISARM"},{"sim_time_us",sim_us},{"reason","operator_land"}});
+        last_command=now;
+      }
+      if(!op_state.active&&o.offboard&&team_enabled&&unrecoverable&&flight.armed&&target_sys&&flight.heartbeat_fresh&&(flight.landed||!flight.auto_land)&&std::chrono::duration<double>(now-last_command).count()>1){
         if(flight.landed)command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,0,0);
         else command(mav,o.remote,target_sys,target_comp,MAV_CMD_NAV_LAND,0,0);
         emit({{"kind","command_request"},{"command",flight.landed?"DISARM":"LAND"},{"sim_time_us",sim_us},{"reason","unrecoverable"}});
         last_command=now;
       }
-      if(o.offboard&&team_enabled&&team_disarm&&flight.armed&&target_sys&&flight.heartbeat_fresh&&flight.landed&&std::chrono::duration<double>(now-last_command).count()>1){command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,0,0);emit({{"kind","command_request"},{"command","DISARM"},{"sim_time_us",sim_us},{"reason","team_disarm"}});last_command=now;}
-      const bool initial_takeoff=!team_enabled||team_command.value("mission_phase",team_command.value("phase",""))=="TAKEOFF";
-      if(o.offboard&&o.arm&&!unrecoverable&&!team_restart_blocked&&(flight.armed||initial_takeoff)&&intention.safe_to_arm&&!team_disarm&&!team_complete&&(!team_enabled||intention.mode!="WAIT_READY")&&age(start)>2&&std::chrono::duration<double>(now-last_command).count()>1){if(!flight.offboard){command(mav,o.remote,target_sys,target_comp,MAV_CMD_DO_SET_MODE,1,6);emit({{"kind","command_request"},{"command","OFFBOARD"},{"sim_time_us",sim_us}});}else if(!flight.armed&&flight.landed){command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,1,0);emit({{"kind","command_request"},{"command","ARM"},{"sim_time_us",sim_us}});}last_command=now;}
+      if(!op_state.active&&o.offboard&&team_enabled&&team_disarm&&flight.armed&&target_sys&&flight.heartbeat_fresh&&flight.landed&&std::chrono::duration<double>(now-last_command).count()>1){command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,0,0);emit({{"kind","command_request"},{"command","DISARM"},{"sim_time_us",sim_us},{"reason","team_disarm"}});last_command=now;}
+      const bool initial_takeoff=op_state.active||!team_enabled||team_command.value("mission_phase",team_command.value("phase",""))=="TAKEOFF";
+      if(effective_offboard&&effective_arm&&(!unrecoverable||op_state.active)&&(!team_restart_blocked||op_state.active)&&(flight.armed||initial_takeoff)&&intention.safe_to_arm&&(!team_disarm||op_state.active)&&(!team_complete||op_state.active)&&(op_state.active||!team_enabled||intention.mode!="WAIT_READY")&&age(start)>2&&std::chrono::duration<double>(now-last_command).count()>1){if(!flight.offboard){command(mav,o.remote,target_sys,target_comp,MAV_CMD_DO_SET_MODE,1,6);emit({{"kind","command_request"},{"command","OFFBOARD"},{"sim_time_us",sim_us}});}else if(!flight.armed&&flight.landed){command(mav,o.remote,target_sys,target_comp,MAV_CMD_COMPONENT_ARM_DISARM,1,0);emit({{"kind","command_request"},{"command","ARM"},{"sim_time_us",sim_us}});}last_command=now;}
     }
     if(navigation_due&&runtime_profile.enabled&&flight.armed&&flight.heartbeat_fresh)
       emit({{"kind","navigation_timing"},{"sim_time_us",sim_us},{"navigation_wall_us",navigation_wall_us},

@@ -1,157 +1,95 @@
-"""SSH transport test doubles validate deployment and stream handling, not hardware."""
+"""Nano SSH device inspection and Wi-Fi configuration."""
 
-import hashlib
 import io
-import json
-from app.workers import NanoWorker
-from app.data import demonstration
 
-
-class Exit:
-    def recv_exit_status(self):
-        return 0
-
-
-class Output(io.BytesIO):
-    channel = Exit()
-
-
-class Sftp:
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *args):
-        pass
-
-    def get_channel(self):
-        return self
-
-    def settimeout(self, t):
-        pass
-
-    def put(self, local, remote):
-        self.path = local
-
-    def chmod(self, path, mode):
-        pass
-
-
-class Stream:
-    def __init__(self):
-        frame = demonstration(1)[0]
-        frame["source"] = "NANO"
-        self.payload = (
-            b"DRONELAB_PID:1234"
-            + bytes([10])
-            + json.dumps(frame).encode()
-            + bytes([10])
-        )
-
-    def exec_command(self, command):
-        self.command = command
-
-    def recv_ready(self):
-        return bool(self.payload)
-
-    def recv(self, count):
-        data = self.payload
-        self.payload = b""
-        return data
-
-    def recv_stderr_ready(self):
-        return False
-
-    def exit_status_ready(self):
-        return not self.payload
-
-    def recv_exit_status(self):
-        return 0
-
-    def close(self):
-        pass
+from app import workers
+from app.nano_wifi import parse_board_wifi_status
 
 
 class Client:
-    arch = "riscv64"
-
     def __init__(self):
+        self.commands = []
         self.closed = False
-        self.stream = Stream()
-
-    def set_missing_host_key_policy(self, policy):
-        pass
-
-    def connect(self, *args, **kwargs):
-        pass
-
-    def get_transport(self):
-        return self
-
-    def set_keepalive(self, seconds):
-        pass
-
-    def is_active(self):
-        return True
-
-    def open_session(self, **kwargs):
-        return self.stream
-
-    def open_sftp(self):
-        return Sftp()
 
     def exec_command(self, command, **kwargs):
-        if command.startswith("uname"):
-            data = (
-                self.arch + chr(10) + "NAME=Buildroot" + chr(10) + "/dev/i2c-1"
-            ).encode()
-        elif command.startswith("mv "):
-            data = (
-                hashlib.sha256(b"test binary").hexdigest()
-                + "  /tmp/drone-lab/drone-nano"
-            ).encode()
-        else:
-            data = b""
-        return None, Output(data), Output(b"")
+        self.commands.append(command)
+        info = b"riscv64\nNAME=Buildroot\n/dev/i2c-1\n/dev/ttyS1\n/dev/ttyACM0\n"
+        return None, io.BytesIO(info), io.BytesIO()
 
     def close(self):
         self.closed = True
 
 
-def test_nano_upload_and_parse(tmp_path, monkeypatch):
-    import app.workers as workers
-
-    binary = tmp_path / "build" / "nano-riscv64" / "drone-nano"
-    binary.parent.mkdir(parents=True)
-    binary.write_bytes(b"test binary")
+def test_nano_inspect_reports_devices_and_wifi(tmp_path, monkeypatch):
     client = Client()
-    monkeypatch.setattr(workers.paramiko, "SSHClient", lambda: client)
-    worker = NanoWorker(
-        tmp_path,
-        dict(host="test", port=22, user="root"),
-        "password",
-        "stream",
-        dict(sensors=[dict(bus="/dev/i2c-1", address="0x29")], hz=10),
+    wifi = parse_board_wifi_status("") | {
+        "mode": "sta",
+        "ssid": "lab",
+        "wlan_ip": "192.168.1.42",
+    }
+    monkeypatch.setattr(workers, "connect_nano_ssh", lambda *args, **kwargs: client)
+    monkeypatch.setattr(workers, "get_client_server_fingerprint", lambda _: (None, "fp"))
+    monkeypatch.setattr(workers, "is_paired_fingerprint", lambda *_: True)
+    monkeypatch.setattr(workers, "query_wifi_status", lambda ssh: wifi if ssh is client else {})
+    worker = workers.NanoWorker(
+        tmp_path, {"host": "test", "port": 22, "user": "root"}, "secret", "inspect"
     )
-    records = []
-    errors = []
-    worker.record.connect(records.append)
+    inspections, messages, errors = [], [], []
+    worker.inspected.connect(inspections.append)
+    worker.message.connect(messages.append)
     worker.failure.connect(errors.append)
+
     worker.run()
-    assert len(records) == 1 and records[0]["source"] == "NANO" and not errors
+
+    assert not errors
+    assert inspections == [
+        {
+            "arch": "riscv64",
+            "devices": ["/dev/i2c-1", "/dev/ttyS1", "/dev/ttyACM0"],
+            "wifi": wifi,
+            "paired": True,
+            "fingerprint": "fp",
+        }
+    ]
+    assert "uname -m" in client.commands[0]
+    assert any("/dev/ttyACM0" in message for message in messages)
+    assert any("192.168.1.42" in message for message in messages)
     assert client.closed and worker.password == ""
-    assert "--sensor /dev/i2c-1:0x29" in client.stream.command
 
 
-def test_nano_reject_wrong_arch(tmp_path, monkeypatch):
-    import app.workers as workers
-
+def test_nano_wifi_config_reports_new_address(tmp_path, monkeypatch):
     client = Client()
-    client.arch = "aarch64"
-    monkeypatch.setattr(workers.paramiko, "SSHClient", lambda: client)
-    worker = NanoWorker(
-        tmp_path, dict(host="test", port=22, user="root"), "secret", "deploy"
+    applied = []
+    wifi = parse_board_wifi_status("") | {
+        "mode": "ap",
+        "ssid": "lab",
+        "wlan_ip": "192.168.42.1",
+    }
+    monkeypatch.setattr(workers, "connect_nano_ssh", lambda *args, **kwargs: client)
+    monkeypatch.setattr(workers, "get_client_server_fingerprint", lambda _: (None, "fp"))
+    monkeypatch.setattr(workers, "is_paired_fingerprint", lambda *_: False)
+    monkeypatch.setattr(workers, "query_wifi_status", lambda _: {"mode": "disabled"})
+
+    def apply_wifi(ssh, mode, ssid, password, *, ipv4_prefix):
+        applied.append((ssh, mode, ssid, password, ipv4_prefix))
+        return wifi
+
+    monkeypatch.setattr(workers, "apply_wifi_config", apply_wifi)
+    worker = workers.NanoWorker(
+        tmp_path,
+        {"host": "test", "port": 22, "user": "root"},
+        "secret",
+        "wifi_config",
+        {"wifi_mode": "ap", "wifi_ssid": "lab", "wifi_psk": "testing123"},
     )
-    errors = []
+    inspections, errors = [], []
+    worker.inspected.connect(inspections.append)
     worker.failure.connect(errors.append)
+
     worker.run()
-    assert len(errors) == 1 and "aarch64" in errors[0] and client.closed
+
+    assert not errors
+    assert applied == [(client, "ap", "lab", "testing123", "192.168.42")]
+    assert inspections[0]["wifi"] == wifi
+    assert worker.config["wifi_psk"] == ""
+    assert client.closed

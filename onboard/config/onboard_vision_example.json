@@ -1,0 +1,203 @@
+{
+  "fc": {
+    "device": "/dev/ttyS1",
+    "baud": 115200,
+    "system_id": 0,
+    "component_id": 1
+  },
+  "initial_position_m": [
+    1.0,
+    1.0,
+    0.2
+  ],
+  "initial_yaw_rad": 0.0,
+  "floor_z_m": 0.0,
+  "sensors": [],
+  "vision": {
+    "enabled": false,
+    "frame_path": "shm:///drone_camera_ring",
+    "poll_interval_us": 5000,
+    "timeout_us": 250000,
+    "model_path": "/root/models/infantry_v8n.cvimodel",
+    "library_path": "/usr/bin/lib/libcviruntime.so",
+    "width": 640,
+    "height": 480,
+    "fx_px": 520.0,
+    "fy_px": 515.0,
+    "cx_px": 319.5,
+    "cy_px": 239.5,
+    "distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "small_object_points_m": [
+      [
+        -0.0675,
+        0.0275,
+        0.0
+      ],
+      [
+        -0.0675,
+        -0.0275,
+        0.0
+      ],
+      [
+        0.0675,
+        -0.0275,
+        0.0
+      ],
+      [
+        0.0675,
+        0.0275,
+        0.0
+      ]
+    ],
+    "large_object_points_m": [
+      [
+        -0.1125,
+        0.0275,
+        0.0
+      ],
+      [
+        -0.1125,
+        -0.0275,
+        0.0
+      ],
+      [
+        0.1125,
+        -0.0275,
+        0.0
+      ],
+      [
+        0.1125,
+        0.0275,
+        0.0
+      ]
+    ],
+    "object_points_definition": "placeholder example: plate center in project corner order (LB, LT, RT, RB); replace with calibrated camera and physical plate dimensions",
+    "camera_to_body_rotation": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "camera_to_body_translation_m": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "allowed_class_ids": [],
+    "my_color": 1,
+    "score_threshold": 0.5,
+    "nms_threshold": 0.2,
+    "pipeline_slots": 1,
+    "defer_decode_until_next_forward": false,
+    "roi_tracker": {
+      "enabled": false,
+      "model_path": "/root/models/infantry_v8n_roi256x256.cvimodel",
+      "expand_scale": 2.4,
+      "min_size_px": 0,
+      "max_size_px": 0,
+      "max_misses": 1,
+      "full_refresh_frames": 15,
+      "max_reproj_error_px": 6.0,
+      "velocity_gain": 0.5,
+      "max_predict_shift_px": 80.0
+    }
+  },
+  "apriltag": {
+    "enabled": false,
+    "family": "tag36h11",
+    "quad_decimate": 3.0,
+    "nthreads": 1,
+    "refine_edges": true,
+    "min_white_black_diff": 38,
+    "min_cluster_pixels": 36,
+    "roi_tracking": true,
+    "roi_expand_scale": 1.8,
+    "roi_min_size_px": 128,
+    "roi_max_misses": 2,
+    "roi_full_refresh_frames": 15,
+    "min_decision_margin": 25.0,
+    "max_reprojection_error_px": 3.5,
+    "max_imu_rp_error_deg": 15.0,
+    "default_tag_size_m": 0.16,
+    "pre_takeoff_hz": 10.0,
+    "in_flight_hz": 4.0,
+    "calibration_mode": "both",
+    "init_frames": 5,
+    "init_spread_gate_rad": 0.08,
+    "yaw_sigma_rad": 0.05,
+    "yaw_gate_rad": 0.35,
+    "yaw_max_step_rad": 0.08,
+    "tags": [
+      {
+        "id": 0,
+        "size_m": 0.16,
+        "position_m": [
+          3.0,
+          1.5,
+          0.5
+        ],
+        "rpy_rad": [
+          1.5707963,
+          0.0,
+          -1.5707963
+        ]
+      }
+    ]
+  },
+  "vision_resource": {
+    "preset": "balanced",
+    "auto_flight_policy": true
+  },
+  "walls": [
+    {
+      "x1": 0,
+      "y1": 0,
+      "x2": 3,
+      "y2": 0,
+      "z_min": 0,
+      "z_max": 2
+    },
+    {
+      "x1": 3,
+      "y1": 0,
+      "x2": 3,
+      "y2": 3,
+      "z_min": 0,
+      "z_max": 2
+    },
+    {
+      "x1": 3,
+      "y1": 3,
+      "x2": 0,
+      "y2": 3,
+      "z_min": 0,
+      "z_max": 2
+    },
+    {
+      "x1": 0,
+      "y1": 3,
+      "x2": 0,
+      "y2": 0,
+      "z_min": 0,
+      "z_max": 2
+    }
+  ],
+  "log": "-"
+}

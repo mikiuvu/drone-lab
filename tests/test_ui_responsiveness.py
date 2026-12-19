@@ -12,10 +12,8 @@ from PySide6.QtGui import QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
-from app.data import demonstration
 from app.simulation_panel import GazeboPanel
 from app.simulation_reader import SimulationReader
-from app.widgets import SensorCard
 from app.workers import Worker
 
 
@@ -242,39 +240,6 @@ def test_main_close_keeps_child_reader_alive_until_finished(qt, tmp_path, monkey
         release.set()
         window.close()
         until(lambda: panel.flight_dashboard is None)
-
-
-def test_historical_rate_ignores_burst_delivery_and_clock_reset(qt):
-    card = SensorCard(0)
-    try:
-        for i in range(21):
-            card.receive(demonstration(i / 10, i)[0], historical=True)
-        assert card.tiles["rate"].value.text() == "10.0"
-        assert card.tiles["rate"].title.text() == "数据帧率"
-        card.receive(demonstration(0, 0)[0], historical=True)
-        assert card.tiles["rate"].value.text() == "—"
-        for i in range(1, 11):
-            card.receive(demonstration(i / 10, i)[0], historical=True)
-        assert card.tiles["rate"].value.text() == "10.0"
-    finally:
-        card.close()
-
-
-def test_live_rate_needs_time_window_and_does_not_invent_frequency(qt):
-    card = SensorCard(0)
-    try:
-        with patch("app.widgets.time.monotonic", return_value=100.0):
-            for i in range(30):
-                card.receive(demonstration(i / 10, i)[0])
-        assert card.tiles["rate"].value.text() == "—"
-        card.reset()
-        for i in range(21):
-            with patch("app.widgets.time.monotonic", return_value=100 + i / 10):
-                card.receive(demonstration(i / 10, i)[0])
-        assert card.tiles["rate"].value.text() == "10.0"
-        assert card.tiles["rate"].title.text() == "接收帧率"
-    finally:
-        card.close()
 
 
 def test_logs_are_routed_by_worker_source(qt, tmp_path, monkeypatch):

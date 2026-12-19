@@ -91,7 +91,10 @@ class NpuArmorDetector {
    *        须为 kRed、kBlue 或 kBoth。
    * @param before_forward 输入张量写完后的同步回调；用于在 SDK forward 前放行上一帧 CPU 解码。
    *        回调抛出的异常与 forward 异常采用相同传播规则。
+   * @param after_preprocess_verify 预处理写完输入张量后、forward 前的可选一致性校验回调；
+   *        返回 false 时以 camera_frame_torn 拒绝本帧，不执行 forward。
    * @return 前置验证失败时 validation.ok=false、token 为空、stage_ms 全为 -1，不读取张量；
+   *         预处理后校验失败时 validation.ok=false、token 为空、stage_ms[0] 为预处理耗时；
    *         成功时 validation.ok=true、stage_ms[0..1] 为 preprocess/forward，token 非空。
    * @throw std::logic_error 同一实例已有未消费 token。
    * @throw std::runtime_error 输入/输出张量指针为空、前向返回非零或输入写出失败。
@@ -100,7 +103,8 @@ class NpuArmorDetector {
    */
   NpuArmorInferenceStart beginInfer(const ArmorImage &image, std::size_t rgb_bytes,
                                     const ArmorDecodeOptions &options,
-                                    const std::function<void()> &before_forward = {});
+                                    const std::function<void()> &before_forward = {},
+                                    const std::function<bool()> &after_preprocess_verify = {});
 
   /**
    * @brief 消费 token，仅执行 CPU decode。
@@ -120,7 +124,8 @@ class NpuArmorDetector {
    * @note 不改变模型、归一化、decode 与 PnP 语义；不做 PnP、点序重排或时戳。
    */
   NpuArmorFrameResult detect(const ArmorImage &image, std::size_t rgb_bytes,
-                             const ArmorDecodeOptions &options);
+                             const ArmorDecodeOptions &options,
+                             const std::function<bool()> &after_preprocess_verify = {});
 
  private:
   std::shared_ptr<Impl> impl_;

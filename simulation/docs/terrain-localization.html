@@ -4,10 +4,9 @@
 <p><a href="team-mission.html">四机基地撞击、中央起飞点与返航操作</a></p>
 <p>当前重点：四架飞机如何利用稀疏测距和已知地图保持同一坐标系。</p>
 <section><h2>怎样打开</h2><ol>
-<li>双击项目根目录的 <b>四机定位仿真实验台</b> 快捷方式，即可直接进入第 ⑦ 页；原有 Drone Lab 快捷方式仍可使用。</li>
-<li>打开第 ⑦ 页 <b>Gazebo 四机</b>，地图选 <b>Sentry26 2026 全场地形</b>。</li>
-<li>先使用<b>启动四机环境</b>查看真实传感器和定位有效率。Gazebo 窗口可旋转、缩放查看地形。</li>
-<li>任务 <b>hover</b> 为悬停实验，<b>survey</b> 为实验航线。勾选<b>启用四机定位飞行</b>后再启动，才会发送虚拟解锁和飞行指令。默认未勾选。</li>
+<li>打开 Drone Lab 的“多机仿真”页，地图选择 <b>2026 全场参考 · Sentry26</b>。</li>
+<li>在“设置”中按需取消“自动解锁并执行任务（SITL）”，再点击“启动多机环境”，查看仿真传感器和定位有效率。</li>
+<li>要运行飞行任务，选择“定点悬停”或“地图航线”，启用“自动解锁并执行任务（SITL）”后启动。Gazebo 窗口支持旋转和缩放查看地形。</li>
 <li>观察每机误差、有效率和全队共同平移漂移；使用<b>保存报告</b>导出当前观察区间。</li>
 <li>结束时点击<b>停止</b>，本次日志保留在 simulation/runtime/run_日期时间。</li></ol>
 <p>一轮仿真运行期间先停止，再切换地图、安装角或任务。</p></section>
@@ -22,7 +21,7 @@
 <p class="note">2027 前瞻资料包含隧道、三级制高点、中央机库区的局部变化，但缺少完整场地坐标与全部三维尺寸。详见 <a href="terrain-source-review.json">来源核对记录</a>。</p></section>
 <section><h2>数据从哪里来</h2><table><tr><th>模块</th><th>输入和边界</th></tr>
 <tr><td>4 个 PX4 SITL</td><td>运行实际飞控程序；IMU 由物理引擎生成。GNSS 位置融合关闭。</td></tr>
-<tr><td>12 个 8×8 ToF</td><td>Gazebo 渲染深度图，包含遮挡；3 颗每机，视场与安装角有明确配置。尚未复现全部 VL53L5CX 光学误差。</td></tr>
+<tr><td>仿真 ToF</td><td>Gazebo 按各传感器的配置渲染带遮挡的深度图。视场、安装角和网格尺寸由仿真模型定义。</td></tr>
 <tr><td>4 个 GC4653 对应相机</td><td>实时 RGB 渲染；当前分辨率用于电脑联调，不等于相机硬件成像和 ISP 标定。</td></tr>
 <tr><td>RV companion</td><td>真实 C++ 算法进程：IMU 预测、ToF 与静态三角面匹配。可编译到 RISC-V。</td></tr>
 <tr><td>高度辅助</td><td>SIM_HEIGHT_ASSIST 向飞控/估计器提供世界坐标 z。</td></tr>
@@ -33,7 +32,7 @@
 <li><b>共同平移漂移</b>：四架是否一起漂离地图，距离误差很小也可能出现这种失败。</li>
 <li><b>结构有效</b>：当前依赖地形结构约束。</li>
 <li><b>路径长度与位移</b>：静止或很短的实验不能证明全场移动定位。</li></ul>
-<p class="note">3 颗 8×8 ToF 看见水平地面时，水平位置可能不可观测。准确高度也无法补足水平信息。这正是需要在此环境中研究的退化工况。</p></section>
+<p class="note">测距观测只有水平地面时，高度仍可受约束，横向平移可能不可观测。</p></section>
 <section><h2>2026-10-02 实测进度</h2>
 <p><b>完整地形、传感器和四机程序已接通；四机全场稳定移动定位尚未通过。</b></p>
 <table><tr><th>验证</th><th>实际结果</th></tr>
@@ -43,7 +42,7 @@
 <tr><td>构建与自动检查</td><td>126 项 Python 测试 + 29 项子测试通过；C++ companion 测试 1/1 通过；RISC-V 重新编译通过，未在 Nano 实机运行。</td></tr>
 <tr><td>静态网格资源</td><td>C++ 常驻容器容量约 4.89 MiB；电脑基准约 15 μs/射线。该基准在电脑运行，容量不含构建临时内存。</td></tr></table>
 <p>当前适合研究地形可观测性、失锁原因和恢复策略。survey 仍是实验功能。真实板卡、相机 ISP 与执行耗时待硬件接入后校准。</p>
-<p>完整报告：<a href="../runtime/run_20261002_200421/localization_report.json">30 秒悬停</a> · <a href="../runtime/run_20261002_195848/localization_report.json">失败航线</a> · <a href="terrain-verification.json">验证摘要</a></p></section>
+<p><a href="terrain-verification.json">悬停与航线实验验证摘要</a></p></section>
 <section><h2>复现和调试入口</h2><p>地图：simulation/maps/rmuc_2026_sentry26.json；地形导入：simulation/import_sentry26.py；场景启动：simulation/launch_linux.py；算法：simulation/companion；界面：app/simulation_panel.py。</p>
 <p>原始来源和哈希：simulation/models/terrain/rmuc_2026_sentry26/provenance.json。上游 Apache-2.0 文件已保留。</p>
 <p>传感器视角、完整地形、算法输入和评估真值分开记录，便于后续更换高度传感器与 Nano 硬件适配。</p></section></html>

@@ -14,9 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FUNCTIONS = {
-    "bandwidth": "run_bandwidth",
     "compute": "run_compute",
-    "geometry": "run_geometry",
     "integration": "run_integration",
     "control_policy": "run_control",
 }

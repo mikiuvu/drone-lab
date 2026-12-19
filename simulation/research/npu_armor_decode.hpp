@@ -76,11 +76,18 @@ enum class ArmorSelfColor : int {
   kBoth = 2,  ///< 离线演示，保留红蓝双方
 };
 
-/** @brief 行主序 RGB8 图像视图；不拥有像素。 */
+/** @brief RGB8 像素内存布局。 */
+enum class ArmorPixelLayout : int {
+  kRgbPacked = 0,  ///< 行主序交错排列 RGBRGB...（HWC）
+  kRgbPlanar = 1,  ///< 连续三平面排列 RRR...GGG...BBB...（CHW）
+};
+
+/** @brief RGB8 图像视图；不拥有像素。 */
 struct ArmorImage {
   const uint8_t *rgb{nullptr};
   int width{0};
   int height{0};
+  ArmorPixelLayout layout{ArmorPixelLayout::kRgbPacked};
 };
 
 /** @brief letterbox 变换；坐标还原使用 toOriginal。 */

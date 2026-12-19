@@ -196,7 +196,7 @@ void WriteTensorFifo(const std::string& path, const std::vector<float>& tensor) 
 }
 
 std::string ScratchPath(const std::string& name) {
-  const auto path = std::filesystem::absolute(name);
+  const auto path = std::filesystem::temp_directory_path() / name;
   assert(!path.string().empty() && path.string().front() == '/');
   return path.string();
 }

@@ -1,5 +1,5 @@
 {
-  "python.defaultInterpreterPath": "D:\\Robomaster code\\drone\\.venv\\Scripts\\python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
   "files.exclude": {
     "tools": true,
     ".codegraph": true,
@@ -13,5 +13,5 @@
   "python.testing.pytestArgs": [
     "tests"
   ],
-  "cmake.sourceDirectory": "D:/Robomaster code/drone/nano"
+  "cmake.sourceDirectory": "${workspaceFolder}/nano"
 }

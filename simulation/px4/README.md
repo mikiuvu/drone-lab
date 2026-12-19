@@ -32,7 +32,7 @@ if ($LASTEXITCODE -ne 0) { throw 'PX4 odometry retention build or test failed' }
 
 该模式重新编译 uORB 与 logger 相关对象。`--check-retention-contract` 额外构建原生库测试：基线应复现三条突发发布的历史缺失；候选应通过历史顺序、普通读取最新值、独立读取者、迟到订阅、溢出及 10 万次并发发布检查。结果保存在输出目录的 `retention-contract.json`，基线的预期断言失败不产生 core 文件。
 
-里程计公共队列深度保持 1，额外历史只通过 logger 使用的接口读取。验证范围与两组闭环结果见 [里程计发布历史与日志保留](../../docs/nano-logger-retention-20261016.md)。
+里程计公共队列深度保持 1，额外历史只通过 logger 使用的接口读取。验证范围与两组闭环结果见 [里程计发布历史与日志保留](../../docs/archive/nano-notes/nano-logger-retention-20261016.md)。
 
 ## 分析
 
@@ -48,4 +48,4 @@ if ($LASTEXITCODE -notin @(0,1)) { throw 'ULog audit failed' }
 
 将缺失输入之后的首条实际记录与 `subscription gap topic=... sample_us=...` 对照，可定位发生跳号的订阅。完整性检查覆盖 EKF2 索引输入；它不等同于所有话题的每次发布都已保存。
 
-实际复现与运行结果见 [里程计输入覆盖与 logger 订阅跳号](../../docs/nano-logger-coverage-20261016.md)。
+实际复现与运行结果见 [里程计输入覆盖与 logger 订阅跳号](../../docs/archive/nano-notes/nano-logger-coverage-20261016.md)。

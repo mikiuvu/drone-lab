@@ -10,5 +10,5 @@
 <tr><td>NPU样例</td><td>usr/bin/yolov5s_224_int8.cvimodel、mobilenet_v2_rgb_224_int8.cvimodel。</td><td>可以作为后续SDK自检样例；不是已训练的装甲模型，也不证明所选相机/任务达到目标精度或实时性。</td></tr>
 <tr><td>USB联网</td><td>boot分区存在 usb.dev、usb.rndis、usb.ncm；S30gadget_nic 提供RNDIS/NCM配置。</td><td>有线USB网络可能可用于初次调试。默认网段由device_key派生为10.x.y，不应写死某个常见开发板IP。按Windows新增网卡及实际配置核对。</td></tr>
 <tr><td>内存保留</td><td>boot.sd 的 DTS 保留内存与板端 /proc/meminfo 数据待核实。</td><td>计算报告的在线SDK ION数字不能直接作为这个镜像的可用内存。</td></tr></table>
-<p>只保存了针对性选择的配置到 research/image-inspection/selected，文件列表在 root-files.txt。所附脚本为镜像内容参考。后续可执行 scripts/profile_nano.py 采集设备资源，但不测 NPU 利用率或图像延迟，需要同时运行真实工作负载并记录各阶段时间。</p>
+<p>镜像配置节选位于 <code>research/image-inspection/selected</code>，文件列表见 <code>root-files.txt</code>。运行实际工作负载时，可用 <code>scripts/archive/profile_nano.py</code> 记录设备资源，并在视觉链路记录各阶段时间。</p>
 <p><a href="https://github.com/sipeed/LicheeRV-Nano-Build/releases/tag/20260114">官方发布来源</a> · <a href="compute.html">计算链路报告</a></p></html>

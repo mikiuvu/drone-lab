@@ -1,7 +1,7 @@
 """@file test_ui_theme.py
 @brief 界面主题、自绘控件与指标格式化的回归测试。
 覆盖两类内容：视觉令牌与配色映射这类纯函数，以及曾经出过缺陷的绘制与显示逻辑
-（色标控件误成顶层窗口、失联机号列表重复累积、平滑函数把缺失值抹平）。
+（失联机号列表重复累积、平滑函数把缺失值抹平）。
 """
 
 import math
@@ -15,7 +15,7 @@ try:
 
     from app.flight_dashboard import PHASE_COLORS, PHASE_NAMES, smooth
     from app.simulation_panel import GazeboPanel
-    from app.widgets import AttitudeView, Heatmap, SensorCard, Trend
+    from app.widgets import AttitudeView
 except ModuleNotFoundError:
     QApplication = None
     smooth = None
@@ -23,6 +23,8 @@ except ModuleNotFoundError:
 
 
 class ThemeTokenTests(unittest.TestCase):
+    COLOR_STOPS = ("#ffffff", "#599bca", "#102035")
+
     def test_light_and_dark_define_the_same_keys(self):
         self.assertEqual(set(theme.LIGHT), set(theme.DARK))
 
@@ -39,8 +41,15 @@ class ThemeTokenTests(unittest.TestCase):
         self.assertEqual(len(set(light)), len(light))
         self.assertEqual(len(set(dark)), len(dark))
 
+    def test_sensor_color_cycles_after_six_distinct_colors(self):
+        for dark in (False, True):
+            colors = [theme.sensor_color(index, dark) for index in range(6)]
+            self.assertEqual(len(set(colors)), 6)
+            self.assertEqual(theme.sensor_color(6, dark), colors[0])
+            self.assertEqual(theme.sensor_color(11, dark), colors[-1])
+
     def test_lerp_color_hits_endpoints_and_clamps(self):
-        stops = theme.DISTANCE_STOPS
+        stops = self.COLOR_STOPS
         self.assertEqual(
             theme.hex_of(theme.lerp_color(stops, 0.0)), stops[0].lower()
         )
@@ -57,15 +66,14 @@ class ThemeTokenTests(unittest.TestCase):
 
     def test_lerp_color_stays_in_gamut_across_the_ramp(self):
         for step in range(101):
-            rgb = theme.lerp_color(theme.DISTANCE_STOPS, step / 100)
+            rgb = theme.lerp_color(self.COLOR_STOPS, step / 100)
             self.assertTrue(all(0 <= channel <= 255 for channel in rgb), step)
 
     def test_readable_on_flips_at_the_luminance_threshold(self):
         self.assertEqual(theme.readable_on((255, 255, 255)), "#10161f")
         self.assertEqual(theme.readable_on((0, 0, 0)), "#ffffff")
-        # 距离色标的两端必须给出相反的文字色，否则近端或远端会读不清。
-        bright = theme.lerp_color(theme.DISTANCE_STOPS, 0.0)
-        dark = theme.lerp_color(theme.DISTANCE_STOPS, 1.0)
+        bright = theme.lerp_color(self.COLOR_STOPS, 0.0)
+        dark = theme.lerp_color(self.COLOR_STOPS, 1.0)
         self.assertNotEqual(theme.readable_on(bright), theme.readable_on(dark))
 
     def test_stylesheet_escapes_braces_and_uses_theme_colors(self):
@@ -149,94 +157,21 @@ class WidgetTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
-    def test_colour_scale_is_a_child_of_the_heatmap(self):
-        # 色标控件如果没挂到父控件上会变成独立顶层窗口，既不随热图移动也不显示。
-        view = Heatmap()
-        self.assertIs(view.scale.parent(), view)
+    def test_attitude_view_paints_without_data(self):
+        view = AttitudeView()
+        view.resize(360, 320)
+        self.assertFalse(view.grab().isNull())
+        view.deleteLater()
 
-    def test_zone_at_matches_the_flipped_paint_mapping(self):
-        view = Heatmap()
-        view.resize(400, 430)
-        rect = view.grid_rect()
-        cell = rect.width() / 8
-        for flip in (True, False):
-            view.flip = flip
-            for row in range(8):
-                for col in range(8):
-                    x = rect.left() + (col + 0.5) * cell
-                    y = rect.top() + (row + 0.5) * cell
-                    expected = row * 8 + col
-                    if flip:
-                        expected = 63 - expected
-                    self.assertEqual(view.zone_at(x, y), expected, (flip, row, col))
-
-    def test_zone_at_returns_none_outside_the_grid(self):
-        view = Heatmap()
-        view.resize(400, 430)
-        self.assertIsNone(view.zone_at(-5, -5))
-        self.assertIsNone(view.zone_at(view.width() + 5, view.height() + 5))
-
-    def test_value_range_follows_frame_extremes_only_in_auto_mode(self):
-        view = Heatmap()
-        view.frame = demonstration(0)[0]
-        low, high = view.value_range()
-        self.assertLess(low, high)
-        self.assertGreater(low, 1000)
-        self.assertLess(high, 2500)
-        view.auto_range = False
-        view.maximum = 4000
-        self.assertEqual(view.value_range(), (0.0, 4000.0))
-
-    def test_value_range_survives_a_frame_without_valid_zones(self):
-        view = Heatmap()
-        frame = demonstration(0)[0]
-        frame["status"] = [0] * 64
-        view.frame = frame
-        self.assertEqual(view.value_range(), (0.0, float(view.maximum)))
-
-    def test_value_range_expands_a_single_valued_frame(self):
-        # 全部测到同一距离时量程宽度为零，颜色映射会除零，必须人为展开。
-        view = Heatmap()
-        frame = demonstration(0)[0]
-        frame["distance_mm"] = [1500] * 64
-        frame["status"] = [5] * 64
-        view.frame = frame
-        low, high = view.value_range()
-        self.assertLess(low, high)
-        self.assertLessEqual(low, 1500)
-        self.assertGreaterEqual(high, 1500)
-
-    def test_widgets_paint_without_data(self):
-        for widget in (Heatmap(), SensorCard(0), AttitudeView(), Trend()):
-            with self.subTest(widget=type(widget).__name__):
-                widget.resize(360, 320)
-                self.assertFalse(widget.grab().isNull())
-                widget.deleteLater()
-
-    def test_theme_switch_repaints_custom_widgets(self):
-        card = SensorCard(0)
-        card.set_theme(True)
-        self.assertTrue(card.map.dark)
-        card.set_theme(False)
-        self.assertFalse(card.map.dark)
-        card.deleteLater()
-
-    def test_sensor_card_tracks_sequence_gaps(self):
-        card = SensorCard(0)
-        first = demonstration(0)[0]
-        card.receive(dict(first, sequence=1))
-        card.receive(dict(first, sequence=4))
-        self.assertEqual(card.missed, 2)
-        self.assertEqual(card.total, 2)
-        card.deleteLater()
-
-    def test_trend_reset_clears_both_series(self):
-        view = Trend()
-        view.values[0].append(1500)
-        view.values[1].append(1600)
-        view.reset()
-        self.assertEqual(len(view.values[0]), 0)
-        self.assertEqual(len(view.values[1]), 0)
+    def test_attitude_view_repaints_after_theme_change(self):
+        view = AttitudeView()
+        record = demonstration(1)[0]
+        view.angles = [record[key] for key in ("roll_deg", "pitch_deg", "yaw_deg")]
+        light = view.grab().toImage()
+        view.set_theme(True)
+        self.assertTrue(view.dark)
+        self.assertNotEqual(view.grab().toImage(), light)
+        view.deleteLater()
 
 
 @unittest.skipUnless(QApplication is not None, "PySide6 is required for UI checks")

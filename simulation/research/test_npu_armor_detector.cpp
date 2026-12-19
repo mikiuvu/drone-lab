@@ -513,6 +513,30 @@ void TestIndependentSlots() {
   }
   CheckLifetime(3, 2, 2, 1);
 }
+
+void TestAfterPreprocessVerifyTorn() {
+  ClearTrace();
+  const auto pixels = PatternImage();
+  {
+    NpuArmorDetector detector("detector-bf16", MOCK_CVIRUNTIME_PATH);
+    bool before_forward_called = false;
+    auto start = detector.beginInfer(
+        {pixels.data(), 640, 480}, pixels.size(), {},
+        [&]() { before_forward_called = true; },
+        []() { return false; });
+    Require(!start.token && !start.validation.ok &&
+                start.validation.error == "camera_frame_torn",
+            "failed after_preprocess_verify rejects with camera_frame_torn");
+    Require(!before_forward_called, "before_forward skipped when frame is torn");
+    Require(start.stage_ms[0] >= 0.0 && start.stage_ms[1] < 0.0,
+            "torn rejection preserves preprocess time and skips forward");
+    Require(Count(Trace(), "forward:") == 0, "no forward executed on torn frame");
+
+    // lease 已释放，下一帧可立即正常推理。
+    CheckFrame(detector.detect({pixels.data(), 640, 480}, pixels.size(), {}), false, false);
+  }
+  CheckLifetime(1);
+}
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -533,6 +557,7 @@ int main(int argc, char **argv) {
     TestTokenAbandonAndRepeat();
     TestTokenOutlivesDetector();
     TestIndependentSlots();
+    TestAfterPreprocessVerifyTorn();
     std::cout << "npu armor detector: OK (dtypes, staged tokens, isolation, tensor-file)\n";
     return 0;
   } catch (const std::exception &error) {

@@ -47,10 +47,7 @@ def main():
     compute = bundle["runs"]["compute_overload"]["result"]["metrics"]
     fifo, latest = compute["fifo"], compute["latest"]
     cfg = bundle["runs"]["compute_overload"]["result"]["config"]
-    geo = bundle["runs"]["geometry_horizontal"]["result"]
-    down = bundle["runs"]["geometry_downward"]["result"]
     integration = bundle["runs"]["integration_50ms"]["result"]
-    bandwidth = bundle["runs"]["bandwidth_400khz"]["result"]
     control = bundle["runs"]["control_faults"]["result"]
     rows = "".join(
         "<tr><td>"
@@ -68,28 +65,24 @@ def main():
     )
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>RM2027 无人机预研总览</title>
 <style>body{{font:16px 'Microsoft YaHei UI',sans-serif;line-height:1.7;margin:30px;color:#19334b;max-width:1180px}}h1,h2{{color:#126884}}table{{border-collapse:collapse;width:100%;margin:16px 0}}td,th{{border:1px solid #ccdce8;padding:10px;text-align:left;vertical-align:top}}img{{max-width:100%}}code,pre{{background:#eef3f8}}.note{{padding:16px;background:#fff3d4}}.cards{{display:flex;gap:14px;flex-wrap:wrap}}.card{{padding:16px;background:#edf5fa;border-radius:8px}}a{{color:#08758f}}</style></head><body>
-<h1>RV Nano 同时做视觉和定位：现在能确定什么</h1>
-<p>日期：2026-10-02。对象：DM-FC01 + LicheeRV Nano / SG2002 + 两颗 VL53L5CX，后续增加相机。研究采用电脑仿真与实现分析；硬件性能待板上测量。</p>
-<div class="note"><b>结论：</b>Nano 是否够用，不能由 1 TOPS 或电脑运行速度判定。当前更值得推进的基线是单 Linux CPU 预算、低频检测与必要的 ROI 跟踪、NPU独立推理、固定频率的小规模定位任务、有界最新帧槽，以及独立的状态新鲜度检查。最大风险同时来自视觉链路适配、应用可用内存、观测覆盖和时序，不只是数学计算量。</div>
-<div class="cards"><div class="card"><a href="compute.html">1. 算力、内存、相机与 NPU</a></div><div class="card"><a href="geometry.html">2. 双 ToF 几何仿真</a></div><div class="card"><a href="implementation.html">3. 最终代码与飞控接口</a></div><div class="card"><a href="collector-audit.html">4. 采集器接口与测试</a></div><div class="card"><a href="control-readiness.html">5. 失效与恢复状态机</a></div><div class="card"><a href="image-audit.html">6. Nano 镜像内容</a></div></div>
-<h2>三个需要先调整的方案假设</h2>
-<ol><li><b>当前没有已证实的连续里程计。</b>飞控 IMU 和两颗水平 ToF 不自动构成全场可靠 x/y/yaw。原方案的光流+下视测距被暂时移除后，需要补回这个角色，或者证明结构观测与有界预测在所有任务航段足够。</li>
-<li><b>标称 256 MB 不是全部可用堆内存。</b>官方在线配置存在较大的 ION/多媒体保留区。具体镜像的内存分区、VB池和模型工作区必须在后续板端测量；主核与辅助核也不能默认等同两个可用 Linux CPU 核。</li>
-<li><b>实时性看结果年龄和尾延迟。</b>低 CPU 百分比也可能伴随严重视觉积压。为避免旧目标继续影响导航，帧序号、源时间戳、epoch、队列上限和过期丢弃是代码接口的一部分。</li></ol>
+<h1>LicheeRV Nano 视觉与定位预研</h1>
+<p>适用平台为 DM-FC01 与 LicheeRV Nano（SG2002）。使用离线模型比较任务调度、时间错配和失效恢复策略。</p>
+<div class="cards"><div class="card"><a href="compute.html">算力、内存、相机与 NPU</a></div><div class="card"><a href="implementation.html">实现与飞控接口</a></div><div class="card"><a href="control-readiness.html">失效与恢复状态机</a></div><div class="card"><a href="image-audit.html">Nano 镜像内容</a></div></div>
+<h2>调度与定位假设</h2>
+<ul><li>使用单 Linux CPU 核预算、NPU 独立推理、有界最新帧槽与周期定位任务。应用可用内存取决于镜像的 ION、多媒体保留区、VB 池与模型工作区。</li>
+<li>连续定位依赖航路上的有效观测。以独立真值验证位置、航向误差和无观测时的不确定度增长。</li>
+<li>以结果帧龄、尾延迟和过期率评估实时性。接口保留帧序号、源时间戳与估计器代次。</li></ul>
 <h2>电脑仿真结果</h2>
-<p>以下布局、计算耗时和噪声都是显式合成假设，可在 Drone Lab 的“⑥ 预研与仿真”页面修改并重跑；完整参数见 <a href="../../research/results/baseline.json">baseline.json</a>。</p>
+<p>服务时间、输入延迟和故障事件采用模型参数。完整配置与指标见 <a href="../../research/results/baseline.json">baseline.json</a>。</p>
 <table><tr><th>测试</th><th>输入与结果</th><th>适用条件</th></tr>
 <tr><td>视觉过载排队</td><td>{cfg["camera_fps"]:g} fps 输入，CPU预处理{cfg["cpu_pre_ms"]:g} ms、后处理{cfg["cpu_post_ms"]:g} ms、NPU{cfg["npu_ms"]:g} ms、导航{cfg["nav_hz"]:g} Hz×{cfg["nav_ms"]:g} ms，运行{cfg["duration_s"]:g}秒。FIFO期末待完成 {fifo["frames"]["outstanding"]} 帧；已完成帧龄p95 {numeric(fifo["frames"]["age_ms"]["p95"])} ms。最新帧策略丢弃 {latest["frames"]["dropped"]} 帧、峰值持有 {latest["memory"]["max_held_frames"]} 帧、已完成帧龄p95 {numeric(latest["frames"]["age_ms"]["p95"])} ms，仍有 {latest["frames"]["stale_completed"]} 个已完成结果超过{cfg["frame_deadline_ms"]:g} ms。</td><td>有界队列仅限制应用帧引用，不含SDK/VB池；不能消除服务时间或确保每帧及时。所有服务时间与期限为研发输入，不是板上测试。</td></tr>
-<tr><td>局部可观测性与覆盖</td><td>{e(geo["summary"])}</td><td>局部秩的计算条件为已知关联及已知高度/roll/pitch；连续定位需评估全局匹配与观测覆盖。</td></tr>
-<tr><td>改变安装俯仰</td><td>{e(down["summary"])}</td><td>要优化视场和航路，而非只加滤波。真实区域脚印、反光、材料和遮挡会进一步改变结果。</td></tr>
 <tr><td>时间错配</td><td>{e(integration["summary"])}</td><td>解析误差敏感性，强调对时和运动补偿；不把两种误差简单求和或当实测RMSE。</td></tr>
-<tr><td>总线预算</td><td>{e(bandwidth["summary"])} UART RX {bandwidth["metrics"]["fc_to_nano_rx_utilization"] * 100:.1f}%、TX {bandwidth["metrics"]["nano_to_fc_tx_utilization"] * 100:.1f}%，按全双工分别计算。</td><td>默认1500字节/帧、2颗15 Hz、400 kHz。载荷须用实际驱动字节数替换；还未计时钟拉伸和操作系统开销。</td></tr>
 <tr><td>失效与恢复</td><td>{e(control["summary"])}</td><td>离线状态机验证数据准入和恢复逻辑，输出决策和恢复状态。</td></tr></table>
 <p><img src="figures/compute_overload.png" alt="过载时两种队列策略对比"></p>
-<p><img src="figures/geometry_horizontal.png" alt="水平安装的合成几何与可观测性"></p>
-<p><img src="figures/geometry_downward.png" alt="下俯安装的合成几何"></p>
-<h2>如何在图形界面复现</h2>
-<ol><li>重新打开桌面“Drone Lab 实验台”，选择“⑥ 预研与仿真”。</li><li>选择“任务调度与图像排队”，先默认运行，再将 NPU 服务时间改为60 ms、CPU预处理6 ms、后处理4 ms，重跑比较。</li><li>选择“双 ToF 几何与可观测性”，先保持高度2.5 m、量程3 m、安装俯仰0°，再改为−30°。正角朝上，负角朝下。</li><li>选择“时间错配与接口门控”，把错配从50 ms改成10 ms，查看误差变化。</li><li>每次结果保存到 research/results，含输入配置、UTC时间、模型源码SHA256以及指标；PNG可单独分享。模型迭代后应重新生成证据，不能只保留旧截图。</li></ol>
+<p><img src="figures/integration_50ms.png" alt="时间错配引起的平移和旋转误差"></p>
+<h2>如何复现离线模型</h2>
+<ol><li>运行 <code>python scripts/run_research.py</code> 重新生成默认基线、过载调度、时间错配和故障状态机结果。</li><li>单次参数试验可调用 <code>python -m research.runner --model compute|integration|control_policy --config-json &quot;{{...}}&quot; --output &lt;路径&gt;</code>。</li><li>运行 <code>python scripts/build_research_report.py</code> 更新本页总览。</li></ol>
+<p>结果保存在 <code>research/results</code>，包括输入配置、UTC 时间、模型源码 SHA256 与指标。</p>
 <h2>实现路径与取舍</h2>
 <table><tr><th>路径</th><th>采用条件</th><th>提前处理的成本</th></tr>
 <tr><td>当前 Nano + 轻量定位 + NPU检测</td><td>实际完整视觉链路帧龄/内存/温度达到任务要求，航路观测可靠</td><td>相机SDK、算子量化、内存所有权、CPU后处理、采样对时、检测/跟踪分频。建议作为首个可测基线。</td></tr>
@@ -101,7 +94,7 @@ def main():
 <table><tr><th>ID</th><th>问题</th><th>状态</th><th>处理路径</th><th>所需证据</th></tr>{rows}</table>
 <h2>板上验证与资料</h2>
 <p>Nano真实CPU/NPU帧率、摄像头驱动、功耗热设计、场地材料覆盖及最终规则需通过板上测量和正式资料确认。</p>
-<p>最新自动检查记录见 <a href="verification.json">verification.json</a>。原始预研PDF与2026-09-09前瞻手册作为资料来源，正式规则发布后需逐条更新。</p>
+<p>离线验证使用 <code>scripts/verify_research.py</code>，结果写入 <code>docs/research/verification.json</code>。</p>
 </body></html>"""
     (ROOT / "docs" / "research" / "index.html").write_text(page, encoding="utf-8")
 

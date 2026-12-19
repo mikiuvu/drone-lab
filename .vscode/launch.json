@@ -2,6 +2,25 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Nano: 真机机载主控程序监控 (onboard)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\scripts\\nano_cli.py",
+      "args": [
+        "run",
+        "--program",
+        "onboard",
+        "--deploy",
+        "--config",
+        "${workspaceFolder}\\onboard\\config\\onboard_example.json"
+      ],
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "编译真机机载主控程序 (onboard)",
+      "justMyCode": true
+    },
+    {
       "name": "Drone Lab 图形实验台",
       "type": "debugpy",
       "request": "launch",
@@ -12,21 +31,6 @@
       "justMyCode": true
     },
     {
-      "name": "Nano: 一键编译 + 下载 + 实机监控调试",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}\\scripts\\nano_cli.py",
-      "args": [
-        "run",
-        "--deploy"
-      ],
-      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "preLaunchTask": "编译 Nano 采集程序",
-      "justMyCode": true
-    },
-    {
       "name": "Nano: 实机连接与外设体检",
       "type": "debugpy",
       "request": "launch",
@@ -34,16 +38,6 @@
       "args": [
         "inspect"
       ],
-      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "justMyCode": true
-    },
-    {
-      "name": "Nano: 本地无板模拟自检 (WSL)",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}\\scripts\\check_collector.py",
       "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",

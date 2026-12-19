@@ -28,7 +28,6 @@ def main():
     )
     args = parser.parse_args()
     specifications = [
-        ("bandwidth_400khz", "bandwidth", "run_bandwidth", {}),
         ("control_faults", "control_policy", "run_control", {}),
         ("compute_baseline", "compute", "run_compute", {}),
         (
@@ -37,8 +36,6 @@ def main():
             "run_compute",
             {"npu_ms": 60, "cpu_pre_ms": 6, "cpu_post_ms": 4},
         ),
-        ("geometry_horizontal", "geometry", "run_geometry", {}),
-        ("geometry_downward", "geometry", "run_geometry", {"mount_pitch_deg": -30}),
         ("integration_50ms", "integration", "run_integration", {}),
     ]
     runs = {}
@@ -64,7 +61,7 @@ def main():
         "python": sys.version,
         "host_arch": platform.machine(),
         "runs": runs,
-        "warning": "Offline simulation with configured service times, noise and geometry.",
+        "assumptions": "Offline simulation with configured service times, timing offsets and fault events.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

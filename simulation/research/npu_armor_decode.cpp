@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <type_traits>
 
 #if defined(NPU_ARMOR_DECODE_C906_RVV07)
 #include <riscv_vector.h>
@@ -43,16 +44,32 @@ void sampleBilinear(const ArmorImage &image, double x, double y, uint8_t *rgb) {
   const double fy = clamped_y - y0;
   const double weights[4] = {(1.0 - fx) * (1.0 - fy), fx * (1.0 - fy),
                              (1.0 - fx) * fy, fx * fy};
-  const size_t offsets[4] = {
-      (static_cast<size_t>(y0) * image.width + x0) * 3,
-      (static_cast<size_t>(y0) * image.width + x1) * 3,
-      (static_cast<size_t>(y1) * image.width + x0) * 3,
-      (static_cast<size_t>(y1) * image.width + x1) * 3};
-  for (int channel = 0; channel < 3; ++channel) {
-    double value = 0.0;
-    for (int corner = 0; corner < 4; ++corner)
-      value += weights[corner] * image.rgb[offsets[corner] + channel];
-    rgb[channel] = static_cast<uint8_t>(std::lround(std::min(std::max(value, 0.0), 255.0)));
+  if (image.layout == ArmorPixelLayout::kRgbPlanar) {
+    const size_t src_plane = static_cast<size_t>(image.width) * image.height;
+    const size_t offsets[4] = {
+        static_cast<size_t>(y0) * image.width + x0,
+        static_cast<size_t>(y0) * image.width + x1,
+        static_cast<size_t>(y1) * image.width + x0,
+        static_cast<size_t>(y1) * image.width + x1};
+    for (int channel = 0; channel < 3; ++channel) {
+      const uint8_t *plane_ptr = image.rgb + static_cast<size_t>(channel) * src_plane;
+      double value = 0.0;
+      for (int corner = 0; corner < 4; ++corner)
+        value += weights[corner] * plane_ptr[offsets[corner]];
+      rgb[channel] = static_cast<uint8_t>(std::lround(std::min(std::max(value, 0.0), 255.0)));
+    }
+  } else {
+    const size_t offsets[4] = {
+        (static_cast<size_t>(y0) * image.width + x0) * 3,
+        (static_cast<size_t>(y0) * image.width + x1) * 3,
+        (static_cast<size_t>(y1) * image.width + x0) * 3,
+        (static_cast<size_t>(y1) * image.width + x1) * 3};
+    for (int channel = 0; channel < 3; ++channel) {
+      double value = 0.0;
+      for (int corner = 0; corner < 4; ++corner)
+        value += weights[corner] * image.rgb[offsets[corner] + channel];
+      rgb[channel] = static_cast<uint8_t>(std::lround(std::min(std::max(value, 0.0), 255.0)));
+    }
   }
 }
 
@@ -124,6 +141,17 @@ void StoreBf16RgbRvv(const std::uint8_t *source, std::uint16_t *red,
   }
 }
 
+// 连续三平面 RGB 直接单流顺序读并查 LUT 写 BF16，省去三通道解交错与三路分散写。
+void StoreBf16PlanarRvv(const std::uint8_t *source, std::uint16_t *destination,
+                        std::size_t count, const std::uint16_t *lut) {
+  for (std::size_t index = 0; index < count;) {
+    const word_type vl = vsetvl_e8m2(static_cast<word_type>(count - index));
+    const vuint8m2_t samples = vle8_v_u8m2(source + index, vl);
+    StoreBf16ValuesRvv(samples, destination + index, vl, lut);
+    index += static_cast<std::size_t>(vl);
+  }
+}
+
 // 仅处理完整 unscaled 图像。resize、padding、非 16B 对齐及异常输入都返回
 // false，由现有通用实现保持原语义。
 bool writeArmorInputRgbBf16RvvUnscaled(const ArmorImage &image,
@@ -139,6 +167,16 @@ bool writeArmorInputRgbBf16RvvUnscaled(const ArmorImage &image,
 
   const std::size_t plane =
       static_cast<std::size_t>(box.input_width) * box.input_height;
+  const std::uint16_t *lut = armorBf16InputLut().data();
+  if (image.layout == ArmorPixelLayout::kRgbPlanar) {
+    // vle8 为单字节元素连续加载，无 16 字节地址对齐约束；仅校验 BF16 输出与查表基址对齐。
+    if (!Aligned16(out) || !Aligned16(lut)) {
+      return false;
+    }
+    StoreBf16PlanarRvv(image.rgb, out, plane * 3, lut);
+    return true;
+  }
+
   const bool source_rows_aligned =
       image.height == 1 ||
       (static_cast<std::size_t>(image.width) * 3) % kBf16RvvAlignment == 0;
@@ -149,7 +187,6 @@ bool writeArmorInputRgbBf16RvvUnscaled(const ArmorImage &image,
           0;
   const bool planes_aligned =
       (plane * sizeof(std::uint16_t)) % kBf16RvvAlignment == 0;
-  const std::uint16_t *lut = armorBf16InputLut().data();
   if (!source_rows_aligned || !destination_rows_aligned || !planes_aligned ||
       !Aligned16(image.rgb) || !Aligned16(out) || !Aligned16(lut)) {
     return false;
@@ -181,9 +218,40 @@ void writeLetterboxRgbTo(const ArmorImage &image, const ArmorLetterbox &box,
   const bool unscaled =
       box.resized_width == image.width && box.resized_height == image.height;
   if (unscaled) {
+    const bool full_cover =
+        box.resized_width == box.input_width && box.resized_height == box.input_height &&
+        box.pad_x == 0 && box.pad_y == 0;
     // 复制区未覆盖整个输出时都要先填 124；居中取整后 pad 可能为 0，但右/下仍余 1 像素。
     if (box.resized_width != box.input_width || box.resized_height != box.input_height)
       std::fill(out, out + plane * 3, Traits::Fill(context));
+    if (image.layout == ArmorPixelLayout::kRgbPlanar) {
+      if (full_cover) {
+        if constexpr (std::is_same_v<typename Traits::Type, uint8_t>) {
+          std::memcpy(out, image.rgb, plane * 3);
+        } else {
+          const size_t total = plane * 3;
+          for (size_t i = 0; i < total; ++i) out[i] = Traits::From(context, image.rgb[i]);
+        }
+        return;
+      }
+      const size_t src_plane = static_cast<size_t>(image.width) * image.height;
+      for (int channel = 0; channel < 3; ++channel) {
+        const uint8_t *src_ch = image.rgb + static_cast<size_t>(channel) * src_plane;
+        typename Traits::Type *dst_ch = out + static_cast<size_t>(channel) * plane;
+        for (int y = 0; y < box.resized_height; ++y) {
+          const uint8_t *source_row = src_ch + static_cast<size_t>(y) * image.width;
+          typename Traits::Type *target_row =
+              dst_ch + static_cast<size_t>(y + box.pad_y) * box.input_width + box.pad_x;
+          if constexpr (std::is_same_v<typename Traits::Type, uint8_t>) {
+            std::memcpy(target_row, source_row, static_cast<size_t>(box.resized_width));
+          } else {
+            for (int x = 0; x < box.resized_width; ++x)
+              target_row[x] = Traits::From(context, source_row[x]);
+          }
+        }
+      }
+      return;
+    }
     for (int y = 0; y < box.resized_height; ++y) {
       const uint8_t *source_row = image.rgb + static_cast<size_t>(y) * image.width * 3;
       const size_t target_row =

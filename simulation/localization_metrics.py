@@ -259,6 +259,7 @@ class LocalizationMetrics:
         self.last_stamp = {
             kind: [None] * self.vehicle_count for kind in ("truth", "estimate")
         }
+        self.controls = [{} for _ in range(self.vehicle_count)]
         self.ended = [False] * self.vehicle_count
         self.landing_events = [None] * self.vehicle_count
         self.landings = [None] * self.vehicle_count
@@ -309,6 +310,72 @@ class LocalizationMetrics:
                 ):
                     self.ended[index - 1] = True
                     continue
+                if index and row.get("source") == "ESTIMATE" and row.get("vehicle") == index - 1:
+                    vid = index - 1
+                    if kind == "command_request" and isinstance(row.get("command"), str):
+                        self.controls[vid]["last_mav_command"] = row["command"]
+                        self.controls[vid]["last_mav_reason"] = row.get("reason", "")
+                        continue
+                    if kind == "operator_command" and isinstance(row.get("action"), str):
+                        self.controls[vid]["last_operator_action"] = row["action"]
+                        self.controls[vid]["last_operator_seq"] = row.get("sequence")
+                        if isinstance(row.get("target_enu_m"), list) and len(row["target_enu_m"]) == 3:
+                            try:
+                                tgt = [float(v) for v in row["target_enu_m"]]
+                                if all(math.isfinite(v) for v in tgt):
+                                    self.controls[vid]["target_enu_m"] = tgt
+                            except (TypeError, ValueError):
+                                pass
+                        continue
+                    if kind == "control_intention":
+                        try:
+                            vx = float(row.get("vx_flu_mps", 0.0))
+                            vy = float(row.get("vy_flu_mps", 0.0))
+                            vz = float(row.get("vz_flu_mps", 0.0))
+                            yr = float(row.get("yaw_rate_ref_rad_s", 0.0))
+                        except (TypeError, ValueError):
+                            continue
+                        if not all(math.isfinite(v) for v in (vx, vy, vz, yr)):
+                            continue
+                        yaw = row.get("yaw_rad")
+                        if not (isinstance(yaw, (int, float)) and math.isfinite(yaw)):
+                            yaw = self.counts[vid]["latest"].get("yaw_rad", 0.0) or 0.0
+                        yaw = float(yaw)
+                        vx_enu = vx * math.cos(yaw) - vy * math.sin(yaw)
+                        vy_enu = vx * math.sin(yaw) + vy * math.cos(yaw)
+                        target_enu = None
+                        raw_tgt = row.get("target_enu_m")
+                        if isinstance(raw_tgt, list) and len(raw_tgt) == 3:
+                            try:
+                                parsed_tgt = [float(v) for v in raw_tgt]
+                                if all(math.isfinite(v) for v in parsed_tgt):
+                                    target_enu = parsed_tgt
+                            except (TypeError, ValueError):
+                                target_enu = None
+                        prev_ctrl = self.controls[vid]
+                        self.controls[vid] = {
+                            "sim_time_us": row.get("sim_time_us"),
+                            "mode": row.get("mode") if isinstance(row.get("mode"), str) else "",
+                            "command_source": row.get("command_source") if isinstance(row.get("command_source"), str) else "mission",
+                            "vx_flu_mps": vx,
+                            "vy_flu_mps": vy,
+                            "vz_flu_mps": vz,
+                            "vx_enu_mps": vx_enu,
+                            "vy_enu_mps": vy_enu,
+                            "yaw_rate_ref_rad_s": yr,
+                            "yaw_rad": yaw,
+                            "target_enu_m": target_enu,
+                            "target_yaw_rad": float(row["target_yaw_rad"]) if isinstance(row.get("target_yaw_rad"), (int, float)) and math.isfinite(row["target_yaw_rad"]) else None,
+                            "armed": row.get("armed") is True,
+                            "landed": row.get("landed") is True,
+                            "offboard_active": row.get("offboard_active") is True,
+                            "safe_to_arm": row.get("safe_to_arm") is True,
+                            "last_mav_command": prev_ctrl.get("last_mav_command"),
+                            "last_mav_reason": prev_ctrl.get("last_mav_reason", ""),
+                            "last_operator_action": prev_ctrl.get("last_operator_action"),
+                            "last_operator_seq": prev_ctrl.get("last_operator_seq"),
+                        }
+                        continue
                 if index and kind == "fusion" and row.get("source") == "ESTIMATE":
                     sensor = row.get("sensor_kind")
                     if (
@@ -377,6 +444,10 @@ class LocalizationMetrics:
                             except (TypeError, ValueError, OverflowError):
                                 uncertainty = None
                     counts["latest"] = {
+                        "x_m": xy[0],
+                        "y_m": xy[1],
+                        "z_m": float(row["z_m"]) if isinstance(row.get("z_m"), (int, float)) and math.isfinite(row["z_m"]) else None,
+                        "yaw_rad": float(row["yaw_rad"]) if isinstance(row.get("yaw_rad"), (int, float)) and math.isfinite(row["yaw_rad"]) else None,
                         "xy_valid": row.get("xy_valid") if isinstance(row.get("xy_valid"), bool) else None,
                         "flow_valid": row.get("flow_valid") if isinstance(row.get("flow_valid"), bool) else None,
                         "position_confidence": row.get("position_confidence") if isinstance(row.get("position_confidence"), (int, float)) and math.isfinite(row["position_confidence"]) else None,
@@ -511,6 +582,7 @@ class LocalizationMetrics:
                 ),
                 "localization_mode": counts["localization_mode"],
                 "latest": dict(counts["latest"]),
+                "control": dict(self.controls[i]),
                 "fusion": dict(self.fusion[i]),
                 "matched_samples": stats["n"],
                 "rmse_m": math.sqrt(stats["sum_sq"] / stats["n"])

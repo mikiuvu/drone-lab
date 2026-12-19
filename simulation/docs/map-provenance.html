@@ -51,7 +51,7 @@
     <tr><td>Gazebo 插件</td><td>Physics、UserCommands、SceneBroadcaster、Imu、AirPressure、NavSat、Sensors（ogre2）。插件提供系统；机器人模型中创建 IMU、气压、ToF、相机及可选 NavSat 传感器实体。NavSat 的任意零点仅供 SITL 联调，不是无锚定位观测。</td></tr>
   </table>
   <h2>真实性与估计器边界</h2>
-  <p>该世界文件包含场景和配置；机器人模型由启动器加载。初始先验只在初始化使用。运行期间 Gazebo 真值位姿和目标世界坐标仅供生成/评价，不能作为估计器输入；视觉算法可使用靶自身的标定尺寸。发光材质不是 GC4653 的标定辐射模型，传感器安装误差、内参、曝光和真实 VL53L5CX 行为仍需分别说明。</p>
+  <p>世界文件定义场景和配置，机器人模型由启动器加载。估计器在初始化时使用位姿先验，运行中的 Gazebo 真值位姿和目标世界坐标用于观测生成与评估。视觉使用目标的标定尺寸，仿真灯条采用发光材质。</p>
   <h2>许可与资产</h2>
   <p>校准房间的 SDF 几何为盒体，材料采用数值颜色，无外部模型依赖。官方手册版权保持原权利人的声明。</p>
   <h2>场景验证</h2>
@@ -59,7 +59,7 @@
     <li><code>gz sdf -k simulation/worlds/calibration.sdf</code>：通过，gz-sim8 的 SDF 检查报告 <code>Valid.</code>。</li>
     <li>gz-sim 8.15.0 服务器短时加载：通过；以 <code>gz sim -s -r -v 3</code> 启动，运行 8 秒后由测试超时结束，日志确认世界 <code>calibration_not_official_field</code> 初始化并发布场景、状态和世界控制服务。</li>
     <li>JSON/SDF 一致性检查：通过；验证了 4 段有限墙、4 个不重叠起飞先验、2 个目标位姿、灯条尺寸/间距、7 个系统插件，以及无 robot include、sensor 实体和外部 URI。</li>
-    <li>未验证：PX4 四机动力学、传感器真实话题、GC4653/VL53L5CX 噪声模型、视觉算法识别率和官方全场几何。</li>
+    <li>此地图核验覆盖场景几何。飞行动力学、真实传感器噪声和视觉识别率需各自验证。</li>
   </ul>
   <p class="muted" id="verification">场景加载检查见上表；四机定位与飞行结果见<a href="status.html">标定房间实验记录</a>。</p>
 </main></body></html>

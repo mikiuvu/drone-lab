@@ -7,8 +7,8 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 
 
 def save_plot(model, result, path):
-    """@brief 绘制调度、几何或时间错配结果，保存到指定路径。
-    @param model compute、geometry 或 integration。
+    """@brief 绘制调度或时间错配结果，保存到指定路径。
+    @param model compute 或 integration。
     @param result 对应模型的结果字典，直接读取既有指标。
     @param path PNG 输出路径，父目录须已存在；已有文件会被覆盖。
     @return 已保存路径字符串；不支持的模型返回 None。
@@ -40,19 +40,6 @@ def save_plot(model, result, path):
         for i, value in enumerate(buffers):
             right.annotate(str(value), (i, value), ha="center", va="bottom")
         fig.suptitle("Synthetic CPU / NPU scheduling")
-    elif model == "geometry":
-        scenarios = result["scenarios"]
-        left, right = fig.subplots(1, 2)
-        names = [s["id"] for s in scenarios]
-        left.barh(names, [s["hit_count"] for s in scenarios], color="#168aad")
-        left.set_xlabel("Ideal zone-center ray hits")
-        left.set_title("Synthetic finite-height walls")
-        right.barh(names, [s["rank"] for s in scenarios], color="#e59a49")
-        right.set_xlim(0, 3.5)
-        right.set_xticks([0, 1, 2, 3])
-        right.set_xlabel("Local rank for (x, y, yaw), maximum 3")
-        right.set_title("Local observability with known association")
-        fig.suptitle("Dual ToF observability")
     elif model == "integration":
         axis = fig.subplots()
         values = [

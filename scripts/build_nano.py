@@ -1,6 +1,6 @@
 """@file build_nano.py
-@brief 在 Ubuntu-22.04 WSL 中交叉编译 Nano 的 RISC-V 静态采集器。
-@note 读取 config/toolchain.json，生成或更新 build/nano-riscv64；不上传到设备。
+@brief 在 Ubuntu-22.04 WSL 中交叉编译 Nano 的 RISC-V 静态发现信标守护程序（drone-beacon）。
+@note 读取 config/toolchain.json，生成或更新 build/nano-riscv64/drone-beacon；不上传到设备。
 """
 
 import pathlib
@@ -63,7 +63,7 @@ def main():
         "-DSTATIC_BUILD=ON",
     )
     run(*prefix, "cmake", "--build", root + "/build/nano-riscv64", "--parallel", "4")
-    run(*prefix, "file", root + "/build/nano-riscv64/drone-nano")
+    run(*prefix, "file", root + "/build/nano-riscv64/drone-beacon")
 
 
 if __name__ == "__main__":

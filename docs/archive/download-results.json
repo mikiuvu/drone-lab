@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "rufus-4.15p.exe",
+    "Bytes": 1989992,
+    "SHA256": "84C8A437F8AF89257524478489E5C85F1EDF25F761D299E2BCDE46AC0AFBE106",
+    "Url": "https://github.com/pbatard/rufus/releases/download/v4.15/rufus-4.15p.exe"
+  },
+  {
+    "Name": "MobaXterm_Portable_v26.5.zip",
+    "Bytes": 44223170,
+    "SHA256": "A26E7E4E2F7BD47A13FBC6D93D08A2D946F21C3E0D135B9E4F55149842C09EF6",
+    "Url": "https://download.mobatek.net/2652026082870834/MobaXterm_Portable_v26.5.zip"
+  },
+  {
+    "Name": "2026-01-14-16-03-d4003f.tar.xz",
+    "Bytes": 171913924,
+    "SHA256": "D6478170E923615CA28C97592A2C68A67971E6D07FCB967371B58791938698DD",
+    "Url": "https://github.com/sipeed/LicheeRV-Nano-Build/releases/download/20260114/2026-01-14-16-03-d4003f.tar.xz"
+  },
+  {
+    "Name": "QGroundControl-installer-AMD64.exe",
+    "Bytes": 135445404,
+    "SHA256": "5C3435932446461F5BEE5B6D2FE9EF977CA9B471EEB894E26E6B9209F09D0374",
+    "Url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl-installer-AMD64.exe"
+  }
+]

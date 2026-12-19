@@ -11,6 +11,9 @@ logs/
 build/
 config/local.json
 config/known_hosts
+config/drone_lab_ed25519
+config/drone_lab_ed25519.pub
+config/paired_boards.json
 research/image-inspection/
 research/results/
 docs/research/figures/
@@ -41,7 +44,6 @@ simulation/maps/preview-pages/
 docs/*.pdf
 docs/setup-status.json
 simulation/gazebo/*verification.json
-Robomaster codedronedownloadssitl-git*/
 
 # 预研产物：只保留复现所需的小型机器可读文件，原始日志、轨迹与构建产物不入库。
 !/logs/
@@ -75,6 +77,10 @@ Robomaster codedronedownloadssitl-git*/
 /npu_vision_*.f32
 /npu_vision_*.trace
 /npu_vision_*.fifo
+
+# 本地模型权重文件（保留 README 说明，权重二进制不入库）
+models/**/*.cvimodel
+models/**/*.onnx
 
 # 大体积赛场 CAD 原件与官方规则手册原版 PDF（保留 Markdown 与 sources.json 索引）
 docs/RMUC2027_V1.0.0装配体版本/
